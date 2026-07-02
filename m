@@ -1,20 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixbang: migrate to pyproject; use tag and hash
-Date: Thu, 02 Jul 2026 00:41:10 +0000
-Message-ID: <530369.rc3509795932@nixpkgs.nixlore.dev>
-In-Reply-To: <530369.rc3390051311@nixpkgs.nixlore.dev>
-References: <530369@nixpkgs.nixlore.dev> <530369.rc3390051311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryfs: fix static build and tests
+Date: Thu, 02 Jul 2026 08:00:31 +0000
+Message-ID: <530314.rc3511403858@nixpkgs.nixlore.dev>
+In-Reply-To: <530314.rc3500961215@nixpkgs.nixlore.dev>
+References: <530314@nixpkgs.nixlore.dev> <530314.rc3500961215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3509795932
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530314#discussion_r3511403858
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixbang/package.nix b/pkgs/by-name/ni/nixbang/package.nix
-> @@ -24,4 +26,4 @@ python3Packages.buildPythonApplication rec {
->      maintainers = [ lib.maintainers.madjar ];
->      platforms = lib.platforms.all;
+> diff --git a/pkgs/by-name/cr/cryfs/package.nix b/pkgs/by-name/cr/cryfs/package.nix
+> @@ -66,38 +59,49 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ./blockstore/blockstore-test
+> +    ./blobstore/blobstore-test
+> +    ./cryfs/cryfs-test
+> +    # skip tests trying to access /dev/fuse
+> +    ./fspp/fspp-test '--gtest_filter=' # skip all
+> +    ./cryfs-cli/cryfs-cli-test '--gtest_filter=*-CliTest.WorksWithCommasInBasedir:CliTest_IntegrityCheck.*:CliTest_Setup.*:CliTest_Unmount.*:RunningInForeground*'
+> +    set +x
+> +    cd -
 
-Looking at the project, it's superseded by nix-shell shebang, let's drop it instead: https://github.com/NixOS/nixpkgs/pull/537625.
+That is a dubious claim at best, but what has been asserted without proof can also be dismissed without proof.
