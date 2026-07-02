@@ -1,48 +1,38 @@
 From: "Tol Wassman" <tol@tol.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "buildMozillaMach: backport BZ 2047651 patch for 153"
-Date: Thu, 02 Jul 2026 19:16:10 +0000
-Message-ID: <537915.patch.f4f8338f0eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] firefox-devedition-unwrapped: 153.0b11 -> 153.0b13
+Date: Thu, 02 Jul 2026 19:16:11 +0000
+Message-ID: <537915.patch.ffb5b4b00089@nixpkgs.nixlore.dev>
 In-Reply-To: <537915@nixpkgs.nixlore.dev>
 References: <537915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537915/commits/f4f8338f0eed090c91b59755ddd1b6a8f8d965ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537915/commits/ffb5b4b00089f53578e47d4030d8f62cf2960fdc
 X-GitHub-Login: twassman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0374b4e5acc7609fe2cd0a67e48826e709df64f6.
 ---
- .../build-mozilla-mach/default.nix             | 18 ------------------
- 1 file changed, 18 deletions(-)
+ .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index f8298a4c6fe8..58f3f6000a56 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -349,24 +349,6 @@ buildStdenv.mkDerivation {
-       # https://bugzilla.mozilla.org/show_bug.cgi?id=2046162
-       ./153-cbindgen-0.29.4-compat.patch
-     ]
--    ++
--      # Fixes `ld.lld: error: undefined symbol: FREEBL_GetVector`
--      # https://bugzilla.mozilla.org/show_bug.cgi?id=2047651
--      lib.optionals
--        (
--          lib.versionAtLeast version "153"
--          && lib.versionOlder version "154"
--          # We don't set --with-system-nss on Darwin, so it should be
--          # unaffected.
--          && !stdenv.hostPlatform.isDarwin
--        )
--        [
--          (fetchpatch {
--            name = "link-freebl-explicitly-for-system-nss-builds.patch";
--            url = "https://hg-edge.mozilla.org/mozilla-central/raw-rev/1a56071ddc0fe97a55c3b825e1dd33c8422b9fc1";
--            hash = "sha256-+HiU7RMPmV7I7SIzjP0Q6iSDJL/vBjc3UcwUTg57lNQ=";
--          })
--        ]
-     ++ extraPatches;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+index c7133df13e16..23e821f4494e 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
+@@ -10,13 +10,13 @@
+ buildMozillaMach rec {
+   pname = "firefox-devedition";
+   binaryName = "firefox-devedition";
+-  version = "153.0b11";
++  version = "153.0b13";
+   applicationName = "Firefox Developer Edition";
+   requireSigning = false;
+   branding = "browser/branding/aurora";
+   src = fetchurl {
+     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "b9cba9de51157db94ae421fcb82e2172e3a3b5026b01b1049c858e45302603dde9e8d859a163d1ec00e225788516fb769c1b7b1a4bd4f4ed3785c9552aab4e78";
++    sha512 = "ee1a699ab3f390031e7eb85b6cc394d3431cc2e2960e97cabc393cc4edad1bd1a2ba62e7d834e2ae52fa7fcf3a08c6194c1801ba7e62fa3ceb98ee08ac27981d";
+   };
  
-   postPatch = ''
+   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
