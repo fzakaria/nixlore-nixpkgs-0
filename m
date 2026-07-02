@@ -1,32 +1,32 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] beam27Packages.erlang: 27.3.4.13 -> 27.3.4.14
-Date: Thu, 02 Jul 2026 19:35:55 +0000
-Message-ID: <537918.patch.31c99738268a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] beam28Packages.erlang: 28.5.0.2 -> 28.5.0.3
+Date: Thu, 02 Jul 2026 19:35:56 +0000
+Message-ID: <537918.patch.71d10c2425df@nixpkgs.nixlore.dev>
 In-Reply-To: <537918@nixpkgs.nixlore.dev>
 References: <537918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537918/commits/31c99738268a27c5f5663b4e522b860a7400e521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537918/commits/71d10c2425df4d9798e2ad69c066e38b71eb5e8a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.14
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-28.5.0.3
 ---
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ pkgs/development/interpreters/erlang/28.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index 0cd3bf547172..99ad45446ea0 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
+diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
+index 3901f643f41a..a407d86a72c2 100644
+--- a/pkgs/development/interpreters/erlang/28.nix
++++ b/pkgs/development/interpreters/erlang/28.nix
 @@ -1,6 +1,6 @@
  genericBuilder:
  
  genericBuilder {
--  version = "27.3.4.13";
--  hash = "sha256-2WF+EWq1S9IaDuUuG8IR09LjYvEq81E88oq6yFazkkM=";
-+  version = "27.3.4.14";
-+  hash = "sha256-vnD6+KAD2Hm21w+/RB9MxrCbxdFTd2YbE79dd4M5t4U=";
+-  version = "28.5.0.2";
+-  hash = "sha256-H25iMB+CvAd8yXv8jydBOCYfMm0LEwN1otRearNthYI=";
++  version = "28.5.0.3";
++  hash = "sha256-OCKR5lryM/jnFFB3hMpud4gQAzPISfK1d0spVXvj358=";
  }
