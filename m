@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.18.3 -> 3.19.1
-Date: Thu, 02 Jul 2026 02:34:52 +0000
-Message-ID: <537309.merged.1782959692@nixpkgs.nixlore.dev>
-In-Reply-To: <537309@nixpkgs.nixlore.dev>
-References: <537309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tmux: 3.7 -> 3.7b
+Date: Thu, 02 Jul 2026 02:48:31 +0000
+Message-ID: <537538.c4861732124@nixpkgs.nixlore.dev>
+In-Reply-To: <537538@nixpkgs.nixlore.dev>
+References: <537538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537309
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537538#issuecomment-4861732124
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb0089df6635e478703fb07fd4e23052815119a.
+The test failures appear to stem from libtmux and tmuxp with their tight coupling to the tmux version 😒
