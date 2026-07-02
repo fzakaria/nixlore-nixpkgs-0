@@ -1,59 +1,57 @@
-From: "PierreBorine" <PierreBorine@users.noreply.github.com>
+From: "PierreBorine" <git@thecakeis.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gitportal-nvim: update, moved to codeberg
-Date: Thu, 02 Jul 2026 22:36:28 +0000
-Message-ID: <537966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gitportal-nvim: update, moved to codeberg
+Date: Thu, 02 Jul 2026 22:36:29 +0000
+Message-ID: <537966.patch.1c9a787ac4b4@nixpkgs.nixlore.dev>
+In-Reply-To: <537966@nixpkgs.nixlore.dev>
+References: <537966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537966/commits/1c9a787ac4b4b3c29d51bf5e9fb5e9df64b948f3
 X-GitHub-Login: PierreBorine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the README on [github](https://github.com/trevorhauter/gitportal.nvim):
-
-This plugin has [moved to Codeberg](https://codeberg.org/trevorhauter/gitportal.nvim)
-
-**This repository is not mirrored.**
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 ++++++-------
+ .../editors/vim/plugins/vim-plugin-names            |  2 +-
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-Current version in nixpkgs is very outdated.
-
-I tried generating `generated.nix` using the instructions [here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/doc/languages-frameworks/vim.section.md) but had annoying python errors I did not know how to fix, so ended-up editing it by hand (despite the `Do not edit!` at file start sorry).
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/537966
-base-commit: 183640d5cc76adde9fdc4a4c5f63e205f3de119c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 954963bff0d2..875b2dbdc240 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6737,14 +6737,13 @@ final: prev: {
+ 
+   gitportal-nvim = buildVimPlugin {
+     pname = "gitportal.nvim";
+-    version = "0-unstable-2025-12-21";
+-    src = fetchFromGitHub {
+-      owner = "trevorhauter";
+-      repo = "gitportal.nvim";
+-      rev = "0c3e1c1d518c9e42e61e8df35ea0c0582a278a65";
+-      hash = "sha256-ag7t+G5TKRajLNc4ZrNuMufJSxqJQXPpWINZSFwEmx4=";
++    version = "0-unstable-2026-06-26";
++    src = fetchgit {
++      url = "https://codeberg.org/trevorhauter/gitportal.nvim";
++      rev = "ee5446aa17738a419e855e2e4c01cb65e378e4cb";
++      hash = "sha256-nt+4FjY+9IEBbUMNk0FpTwNfFu0/3k7DKeops+cGlxk=";
+     };
+-    meta.homepage = "https://github.com/trevorhauter/gitportal.nvim/";
++    meta.homepage = "https://codeberg.org/trevorhauter/gitportal.nvim";
+     meta.license = getLicenseFromSpdxId "MIT";
+     meta.hydraPlatforms = [ ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4f9d4e52d760..9ca852477c50 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -479,7 +479,7 @@ https://github.com/vim-scripts/gitignore.vim/,,
+ https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim,,
+ https://github.com/LionyxML/gitlineage.nvim/,,
+ https://github.com/ruifm/gitlinker.nvim/,,
+-https://github.com/trevorhauter/gitportal.nvim/,,
++https://codeberg.org/trevorhauter/gitportal.nvim/,,
+ https://github.com/gregsexton/gitv/,,
+ https://github.com/DNLHC/glance.nvim/,,
+ https://github.com/ellisonleao/glow.nvim/,,
