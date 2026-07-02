@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gearboy: 3.8.7 -> 3.8.8
-Date: Thu, 02 Jul 2026 15:28:21 +0000
-Message-ID: <536296.c4867437238@nixpkgs.nixlore.dev>
-In-Reply-To: <536296@nixpkgs.nixlore.dev>
-References: <536296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
+Date: Thu, 02 Jul 2026 15:39:54 +0000
+Message-ID: <536489.rc3514326258@nixpkgs.nixlore.dev>
+In-Reply-To: <536489.rc3511227908@nixpkgs.nixlore.dev>
+References: <536489@nixpkgs.nixlore.dev> <536489.rc3511227908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536296#issuecomment-4867437238
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3514326258
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nekowinston wants to merge this PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2672,6 +2672,8 @@ with pkgs;
+>      openrgb-plugin-hardwaresync
+>    ];
+>  
+> +  openscadPackages = dontRecurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
+`lib.dontRecurseIntoAttrs` is the opposite of `lib.recurseIntoAttrs`.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+If a package set is marked with `lib.recurseIntoAttrs` and its parent set is already recursed into, the following will happen:
+1. They will appear in the `nix search` search result.
+2. They will be checked during the CI and nixpkgs-review evaluation check.
+3. Hydra will decide whether to build them based on the `meta` attributes of each such package. (Hydra will simply skip package sets that are not recursed into.)
+
+> but then I saw that `python3Packages` had it so I thought "well, it must do something".
+
+We already added `lib.recurseIntoAttrs` to currently-supported `python3[0-9]+Packages` sets. Since packages in `python3Packages` always point to one of the supported sets, maybe the Python package maintainers would like to avoid repetition in the search result.
