@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oxvg: init at 0.0.5
-Date: Thu, 02 Jul 2026 19:44:34 +0000
-Message-ID: <537827.closed.1783021474@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 19:44:37 +0000
+Message-ID: <537827.reopened.1783021477@nixpkgs.nixlore.dev>
 In-Reply-To: <537827@nixpkgs.nixlore.dev>
 References: <537827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
