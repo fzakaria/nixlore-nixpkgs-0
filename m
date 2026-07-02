@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: minor refactor
-Date: Thu, 02 Jul 2026 15:35:45 +0000
-Message-ID: <537519.merged.1783006545@nixpkgs.nixlore.dev>
-In-Reply-To: <537519@nixpkgs.nixlore.dev>
-References: <537519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-critic: 0.14.3 -> 0.14.4
+Date: Thu, 02 Jul 2026 15:36:27 +0000
+Message-ID: <537439.r4619029906@nixpkgs.nixlore.dev>
+In-Reply-To: <537439@nixpkgs.nixlore.dev>
+References: <537439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537519
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537439#pullrequestreview-4619029906
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49db74e1fb0a1e92c04a807c7f303dc60508d5a5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
