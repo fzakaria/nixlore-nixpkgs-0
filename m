@@ -1,33 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.codespaces: 1.18.13 -> 1.18.14
-Date: Thu, 02 Jul 2026 17:26:46 +0000
-Message-ID: <537883.patch.cffd6449c85b@nixpkgs.nixlore.dev>
-In-Reply-To: <537883@nixpkgs.nixlore.dev>
-References: <537883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shogihome: 1.27.3 -> 1.28.0, fix build on darwin
+Date: Thu, 02 Jul 2026 17:26:51 +0000
+Message-ID: <537878.c4868676709@nixpkgs.nixlore.dev>
+In-Reply-To: <537878@nixpkgs.nixlore.dev>
+References: <537878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537883/commits/cffd6449c85b3b0b8b4c338749f0c4f79aaba2cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537878#issuecomment-4868676709
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/28608561471
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 7feb84d3a0be..28283ec4725f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1950,8 +1950,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "codespaces";
--          version = "1.18.13";
--          hash = "sha256-tvs35GA3bZ4jExiAe0NeHx/vQV/+2zio2Q0813/MAMU=";
-+          version = "1.18.14";
-+          hash = "sha256-i/J5inu6iJ3CPgoBf+pMFuM33Ex/0KqhfzfRl/BIe7Y=";
-         };
- 
-         meta = {
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537878`
+Commit: `c03414ca22b0b173b14055f74b6d078c42cc8dc1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
+
+---
+### `aarch64-darwin` - `sandbox=false`
+
+  :white_check_mark: 1 package built:
+
+- shogihome
