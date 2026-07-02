@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libjxl: 0.11.2 -> 0.12.0
-Date: Thu, 02 Jul 2026 00:09:26 +0000
-Message-ID: <537623.patch.c516683a6a4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libjxl: Update comments
+Date: Thu, 02 Jul 2026 00:09:27 +0000
+Message-ID: <537623.patch.b9d7f2b1a055@nixpkgs.nixlore.dev>
 In-Reply-To: <537623@nixpkgs.nixlore.dev>
 References: <537623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537623/commits/c516683a6a4fe1baac0a0d6d707fc1441dd79cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537623/commits/b9d7f2b1a0559d5434ff86984eb617058d4cb71a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* 0.12 removed the GIMP plugin as it's now in GIMP, see
+  https://github.com/NixOS/nixpkgs/pull/537623#issuecomment-4866205199
+* In genreal plugins are now built, so this got outdated by:
+  * https://github.com/NixOS/nixpkgs/pull/299988
+  * https://github.com/NixOS/nixpkgs/pull/306127
 ---
- pkgs/by-name/li/libjxl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libjxl/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libjxl/package.nix b/pkgs/by-name/li/libjxl/package.nix
-index ce50b109a961..c09bce6f9488 100644
+index c09bce6f9488..169c82036368 100644
 --- a/pkgs/by-name/li/libjxl/package.nix
 +++ b/pkgs/by-name/li/libjxl/package.nix
-@@ -31,7 +31,7 @@ in
+@@ -67,7 +67,6 @@ stdenv.mkDerivation rec {
+   # that the cmake build can apparently use:
+   #     OpenGL/GLUT (for Examples -> comparison with sjpeg)
+   #     viewer (see `cmakeFlags`)
+-  #     plugins like for GDK and GIMP (see `cmakeFlags`)
  
- stdenv.mkDerivation rec {
-   pname = "libjxl";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   outputs = [
-     "out"
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     owner = "libjxl";
-     repo = "libjxl";
-     tag = "v${version}";
--    hash = "sha256-L4/BY68ZBCpebQxryR7D1CxrsneYvw8B8EvW2mkF7bA=";
-+    hash = "sha256-rJyvJo1ZveE1pvMErK9ilFQA0NXkD2ka93L+1gXeqf8=";
-     # There are various submodules in `third_party/`.
-     fetchSubmodules = true;
-   };
+   # Vendored libraries:
+   # `libjxl` currently vendors many libraries as git submodules that they
+@@ -125,7 +124,6 @@ stdenv.mkDerivation rec {
+   ++ lib.optionals enablePlugins [
+     # Enable plugins, such as:
+     # * the `gdk-pixbuf` one, which allows applications like `eog` to load jpeg-xl files
+-    # * the `gimp` one, which allows GIMP to load jpeg-xl files
+     "-DJPEGXL_ENABLE_PLUGINS=ON"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isStatic [
