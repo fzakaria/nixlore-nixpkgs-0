@@ -1,15 +1,18 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "alexandrucaraus" <alexandrucaraus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.11.5 -> 1.11.8
-Date: Wed, 01 Jul 2026 22:02:36 +0000
-Message-ID: <527112.merged.1782943356@nixpkgs.nixlore.dev>
-In-Reply-To: <527112@nixpkgs.nixlore.dev>
-References: <527112@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tailscale: tailscaled network-online ordering is ineffective, combined with MagicDNS can break DNS
+Date: Thu, 02 Jul 2026 17:21:57 +0000
+Message-ID: <527403.c4868621882@nixpkgs.nixlore.dev>
+In-Reply-To: <527403@nixpkgs.nixlore.dev>
+References: <527403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527112
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527403#issuecomment-4868621882
+X-GitHub-Login: alexandrucaraus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b5ddf3ef95465ea182f39e4a22d42bc62d0104f.
+I also have the problem that DNS stops working sometimes after a restart, quite often actually.
+ping to 1.1.1.1 works but ping google.com does't. I figured it's DNS, and also remembered that I have tailscale, with 25.11 it was working nice, forgot about about it. Recently updated to 26.05 I was scratching my head about this, restarting routers multiple times and stuff.
+What helps for me to bring it back is to restart the tailscaled service: 
+`sudo systemctl restart tailscaled` though it's annoying.
