@@ -1,78 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] music-assistant: 2.9.4 -> 2.9.6
-Date: Thu, 02 Jul 2026 13:56:44 +0000
-Message-ID: <537811.patch.75d96b8f258f@nixpkgs.nixlore.dev>
-In-Reply-To: <537811@nixpkgs.nixlore.dev>
-References: <537811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.1.6 -> 1.1.7
+Date: Thu, 02 Jul 2026 13:56:45 +0000
+Message-ID: <537801.c4866528473@nixpkgs.nixlore.dev>
+In-Reply-To: <537801@nixpkgs.nixlore.dev>
+References: <537801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811/commits/75d96b8f258f2ce2441cade70afc4d206a0416e4
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537801#issuecomment-4866528473
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/server/compare/2.9.4...2.9.6
+## `nixpkgs-review` result
 
-Changelog: https://github.com/music-assistant/server/releases/tag/2.9.6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537801`
+Commit: `4ad5fc1a04f1307c10ae2cbfe3d1032d2dfdf0b5`
+
 ---
- pkgs/by-name/mu/music-assistant/package.nix   | 5 +++--
- pkgs/by-name/mu/music-assistant/providers.nix | 8 +++-----
- 2 files changed, 6 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 70d6420d7e86..38490bcda4d0 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -40,7 +40,7 @@ assert
- 
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "music-assistant";
--  version = "2.9.4";
-+  version = "2.9.6";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -48,7 +48,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     owner = "music-assistant";
-     repo = "server";
-     tag = finalAttrs.version;
--    hash = "sha256-PiSBghhlxknijRqghkO8wn1CB2XqaJrjrvGNvZUlNbo=";
-+    hash = "sha256-lEbWQi6iUvqL2MXk/ZqkdX4Ou5pFWIVi6qfSyWCs8uQ=";
-   };
- 
-   patches = [
-@@ -146,6 +146,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-       gql
-       ifaddr
-       librosa
-+      markdownify
-       mashumaro
-       modern-colorthief
-       music-assistant-frontend
-diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
-index 8c75a4f5c2c2..6d12a614238b 100644
---- a/pkgs/by-name/mu/music-assistant/providers.nix
-+++ b/pkgs/by-name/mu/music-assistant/providers.nix
-@@ -1,7 +1,7 @@
- # Do not edit manually, run ./update-providers.py
- 
- {
--  version = "2.9.4";
-+  version = "2.9.6";
-   builtins = [
-     "builtin"
-     "coverartarchive"
-@@ -272,10 +272,8 @@
-       ps: with ps; [
-         pkce
-       ];
--    spotify_connect =
--      ps: with ps; [
--        pkce
--      ];
-+    spotify_connect = ps: [
-+    ];
-     squeezelite =
-       ps: with ps; [
-         aioslimproto
+  :white_check_mark: 1 package built:
+
+- tombi
