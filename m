@@ -1,36 +1,37 @@
-From: "Maraxi" <Maraxi@users.noreply.github.com>
+From: "Ghastrum" <Ghastrum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delta: generate latest shell completions
-Date: Thu, 02 Jul 2026 23:12:58 +0000
-Message-ID: <537973.patch.4276bb8c974d@nixpkgs.nixlore.dev>
-In-Reply-To: <537973@nixpkgs.nixlore.dev>
-References: <537973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] torlink: init at 1.4.1
+Date: Thu, 02 Jul 2026 23:15:12 +0000
+Message-ID: <537974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537973/commits/4276bb8c974d723a897b94451d50d777d7ebf652
-X-GitHub-Login: Maraxi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537974
+X-GitHub-Login: Ghastrum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per documentation the shell completions provided in the source GitHub
-might not be up-to-date.
-https://dandavison.github.io/delta/tips-and-tricks/shell-completion.html
----
- pkgs/by-name/de/delta/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+# [torlink](https://github.com/baairon/torlink)
+Torlink is a torrent finder that lives in your terminal, with zero setup and nothing to configure.
 
-diff --git a/pkgs/by-name/de/delta/package.nix b/pkgs/by-name/de/delta/package.nix
-index e5ef35dec03f..44182f77bff7 100644
---- a/pkgs/by-name/de/delta/package.nix
-+++ b/pkgs/by-name/de/delta/package.nix
-@@ -44,7 +44,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     installShellCompletion --cmd delta \
--      etc/completion/completion.{bash,fish,zsh}
-+      --bash <($out/bin/delta --generate-completion bash) \
-+      --fish <($out/bin/delta --generate-completion zsh) \
-+      --zsh <($out/bin/delta --generate-completion fish)
-   '';
- 
-   # test_env_parsing_with_pager_set_to_bat sets environment variables,
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537974
+base-commit: 5b35bde2f3b11ce62309b711455a27dd8e8dcdf4
