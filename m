@@ -1,122 +1,51 @@
-From: "Defelo" <mail@defelo.de>
+From: "Leonidas-from-XIV" <Leonidas-from-XIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 7.2.1 -> 7.4.1
-Date: Thu, 02 Jul 2026 13:11:26 +0000
-Message-ID: <537795.patch.50da00f7b5f2@nixpkgs.nixlore.dev>
-In-Reply-To: <537795@nixpkgs.nixlore.dev>
-References: <537795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update license of OCaml
+Date: Thu, 02 Jul 2026 13:12:08 +0000
+Message-ID: <537796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537795/commits/50da00f7b5f298a8e063d77abc9821871ed5bfdd
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537796
+X-GitHub-Login: Leonidas-from-XIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SinTan1729/chhoto-url/releases/tag/7.4.1
-Diff: https://github.com/SinTan1729/chhoto-url/compare/7.2.1...7.4.1
----
- nixos/modules/services/web-apps/chhoto-url.nix |  4 ++--
- nixos/tests/chhoto-url.nix                     |  7 ++++++-
- pkgs/by-name/ch/chhoto-url/package.nix         | 14 ++++++++------
- 3 files changed, 16 insertions(+), 9 deletions(-)
+OCaml has switched away from QPL to LGPL2.1 around 10 years ago: https://github.com/ocaml/ocaml/commit/7fc2d214c4ee8853615fc3e5649f45e11d85378d at the 4.04 release.
 
-diff --git a/nixos/modules/services/web-apps/chhoto-url.nix b/nixos/modules/services/web-apps/chhoto-url.nix
-index 8b6df98dc53e..54cb6bd81e00 100644
---- a/nixos/modules/services/web-apps/chhoto-url.nix
-+++ b/nixos/modules/services/web-apps/chhoto-url.nix
-@@ -30,7 +30,7 @@ in
-     settings = lib.mkOption {
-       description = ''
-         Configuration of Chhoto URL.
--        See <https://github.com/SinTan1729/chhoto-url/blob/main/compose.yaml> for a list of options.
-+        See <https://github.com/SinTan1729/chhoto-url/blob/main/docs/INSTALLATION.md#configuration-options> for a list of options.
-       '';
-       example = {
-         port = 4567;
-@@ -152,7 +152,7 @@ in
-       description = ''
-         Files to load environment variables from in addition to [](#opt-services.chhoto-url.settings).
-         This is useful to avoid putting secrets into the nix store.
--        See <https://github.com/SinTan1729/chhoto-url/blob/main/compose.yaml> for a list of options.
-+        See <https://github.com/SinTan1729/chhoto-url/blob/main/docs/INSTALLATION.md#configuration-options> for a list of options.
-       '';
-     };
-   };
-diff --git a/nixos/tests/chhoto-url.nix b/nixos/tests/chhoto-url.nix
-index a2f443e9b0da..883b71117906 100644
---- a/nixos/tests/chhoto-url.nix
-+++ b/nixos/tests/chhoto-url.nix
-@@ -18,7 +18,6 @@
-   };
- 
-   interactive.nodes.machine = {
--    services.glitchtip.listenAddress = "0.0.0.0";
-     networking.firewall.allowedTCPPorts = [ 8000 ];
-     virtualisation.forwardPorts = [
-       {
-@@ -29,9 +28,13 @@
-     ];
-   };
- 
-+  interactive.sshBackdoor.enable = true;
-+  interactive.defaults.virtualisation.graphics = false;
-+
-   testScript = ''
-     import json
-     import re
-+    import time
- 
-     machine.wait_for_unit("chhoto-url.service")
-     machine.wait_for_open_port(8000)
-@@ -53,8 +56,10 @@
-     assert (match := re.search(r"(?m)^location: (.+?)\r?$", resp))
-     assert match[1] == "https://nixos.org/"
- 
-+    time.sleep(2)
-     resp = json.loads(machine.succeed(f"curl -H 'X-API-Key: api_key' localhost:8000/api/expand -d '{slug}'"))
-     assert resp["success"] is True
-+    assert resp["longurl"] == "https://nixos.org/"
-     assert resp["hits"] == 1
-   '';
- }
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index e40b1fb1ca42..36218ff6c94e 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,28 +8,30 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "7.2.1";
-+  version = "7.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-n8fCQeY0gIyZuACKWa8Fk9TQ680PpVS2MHMFy7UgDwk=";
-+    hash = "sha256-1kPXsN5gOfY8JyaV6J5X2cEH00Xm06nsU5GNuVDxBJo=";
-     fetchLFS = true;
-   };
- 
--  sourceRoot = "${finalAttrs.src.name}/actix";
-+  sourceRoot = "${finalAttrs.src.name}/backend";
- 
-   postPatch = ''
-     substituteInPlace src/{main.rs,services/get.rs,services/utils.rs} \
--      --replace-fail "./resources/" "${placeholder "out"}/share/chhoto-url/resources/"
-+      --replace-fail "./frontend/" "${placeholder "out"}/share/chhoto-url/frontend/"
-+    substituteInPlace Cargo.toml \
-+      --replace-fail 'rust-version = "1.96"' 'rust-version = "1.95"'
-   '';
- 
--  cargoHash = "sha256-9EVGsOipx9ObygpM37iZYLnhYjSMHFhHTDvjHkLWLz8=";
-+  cargoHash = "sha256-H3HrHu1y8wIc0j3cCIPOUnFe1jzpx1vCSfZvushIf70=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
--    cp -r ${finalAttrs.src}/resources $out/share/chhoto-url/resources
-+    cp -r ${finalAttrs.src}/frontend $out/share/chhoto-url/frontend
-   '';
- 
-   passthru = {
+Nixpkgs does not have such old versions so might as well set the version for all of them to `lgpl21`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537796
+base-commit: 386b5470735503544bd44058fda110f118ea5819
