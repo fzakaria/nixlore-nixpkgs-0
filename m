@@ -1,22 +1,30 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lark-cli: add updateScript
-Date: Thu, 02 Jul 2026 01:26:23 +0000
-Message-ID: <537416.rc3509908990@nixpkgs.nixlore.dev>
-In-Reply-To: <537416.patch.441c65f443dc@nixpkgs.nixlore.dev>
-References: <537416@nixpkgs.nixlore.dev> <537416.patch.441c65f443dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] acli: 1.3.19-stable -> 1.3.20-stable
+Date: Thu, 02 Jul 2026 01:27:30 +0000
+Message-ID: <537463.c4861386305@nixpkgs.nixlore.dev>
+In-Reply-To: <537463@nixpkgs.nixlore.dev>
+References: <537463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537416#discussion_r3509908990
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537463#issuecomment-4861386305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lark-cli/package.nix b/pkgs/by-name/la/lark-cli/package.nix
-> @@ -57,6 +57,8 @@ buildGoModule (finalAttrs: {
->      "-X github.com/larksuite/cli/internal/build.Date=2026-06-01"
->    ];
->  
-> +  passthru.updateScript = ./update.sh;
+@Moraxyc wants to merge this PR.
 
-What is wrong with just using gitUpdater or something that is already there?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
