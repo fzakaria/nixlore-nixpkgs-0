@@ -1,30 +1,44 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "zoharbabin" <zoharbabin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazydocker: add yvnth as maintainer
-Date: Thu, 02 Jul 2026 13:47:26 +0000
-Message-ID: <537806.patch.22e4bd92d2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <537806@nixpkgs.nixlore.dev>
-References: <537806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] web-researcher-mcp: init at 1.37.6
+Date: Thu, 02 Jul 2026 13:47:28 +0000
+Message-ID: <537807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537806/commits/22e4bd92d2a8852d91fbe4df0e862f92f10c4bb5
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537807
+X-GitHub-Login: zoharbabin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazydocker/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description
 
-diff --git a/pkgs/by-name/la/lazydocker/package.nix b/pkgs/by-name/la/lazydocker/package.nix
-index 99171a46f077..db5312136836 100644
---- a/pkgs/by-name/la/lazydocker/package.nix
-+++ b/pkgs/by-name/la/lazydocker/package.nix
-@@ -44,6 +44,7 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       das-g
-+      yvnth
-     ];
-     mainProgram = "lazydocker";
-   };
+Adds `web-researcher-mcp` to nixpkgs. This is a Model Context Protocol (MCP)
+server that gives AI assistants web search, content extraction, and multi-source
+research with verifiable citations.
+
+- Homepage: https://github.com/zoharbabin/web-researcher-mcp
+- License: MIT
+- Language: Go (pure Go, `CGO_ENABLED=0`, no C deps)
+- Binary name: `web-researcher-mcp`
+
+## Verification
+
+- `nix build` succeeds on x86_64-linux and aarch64-darwin
+- `web-researcher-mcp --help` exits 0
+- Lens JSON files installed to `$out/share/web-researcher-mcp/lenses/`
+- `passthru.updateScript = nix-update-script {}` wired for automated future bumps
+
+## Checklist
+
+- [x] `nix build` succeeds
+- [x] Tests pass (browser/network tests skipped — require display + network)
+- [x] `passthru.updateScript` set for automated future version bumps
+- [x] `meta.mainProgram` set
+- [x] `meta.changelog` set
+- [x] Uses `buildGoModule` per nixpkgs packaging guidelines
+- [x] Placed in `pkgs/by-name/we/web-researcher-mcp/package.nix` per by-name convention
+- [x] `zoharbabin` added to `maintainers/maintainer-list.nix`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537807
+base-commit: 400f9059b26dbb080ddbe938d9762c42ff956407
