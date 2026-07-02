@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian-headless: init at 0.0.14
-Date: Thu, 02 Jul 2026 12:30:04 +0000
-Message-ID: <537074.rc3513000308@nixpkgs.nixlore.dev>
-In-Reply-To: <537074.patch.39f82096d8d8@nixpkgs.nixlore.dev>
-References: <537074@nixpkgs.nixlore.dev> <537074.patch.39f82096d8d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/fixed-point-arguments: restructure chapter to make it more approachable
+Date: Thu, 02 Jul 2026 12:38:11 +0000
+Message-ID: <537509.merged.1782995891@nixpkgs.nixlore.dev>
+In-Reply-To: <537509@nixpkgs.nixlore.dev>
+References: <537509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537074#discussion_r3513000308
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537509
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/obsidian-headless/package.nix b/pkgs/by-name/ob/obsidian-headless/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib/obsidian-headless
-> +    cp -r cli.js btime node_modules package.json $out/lib/obsidian-headless/
-
-Should we strip dev only dependencies from node_modules before hand?
+Merged into master as fdefb4bb677dc5065659bff0e4f890dbb2a9a2c9.
