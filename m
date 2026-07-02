@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/39] python3Packages.google-cloud-dlp: 3.34.0 -> 3.38.0
-Date: Thu, 02 Jul 2026 11:06:45 +0000
-Message-ID: <537770.patch.ac6bdef3bc3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/39] python3Packages.google-cloud-monitoring: 2.30.0 -> 2.31.0
+Date: Thu, 02 Jul 2026 11:06:46 +0000
+Message-ID: <537770.patch.b6ae6284aead@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/ac6bdef3bc3f4d7fdadba68fc535e49e516e3a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/b6ae6284aead9b02260de6cc3cfda319bb8ad7d4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/googleapis/google-cloud-python/blob/google-cloud-dlp-v3.38.0/packages/google-cloud-dlp/CHANGELOG.md
+https://github.com/googleapis/google-cloud-python/tree/google-cloud-monitoring-v2.31.0/packages/google-cloud-monitoring
 ---
- pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
+ .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-index 4d6e46b35c30..cee8ca896753 100644
---- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+index eaa6fb87b374..ceeb26b8db3f 100644
+--- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
++++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+@@ -15,13 +15,13 @@
  
- buildPythonPackage rec {
-   pname = "google-cloud-dlp";
--  version = "3.34.0";
-+  version = "3.38.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-monitoring";
+-  version = "2.30.0";
++  version = "2.31.0";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "google_cloud_dlp";
-     inherit version;
--    hash = "sha256-bfoxclINWn+ozM5HqWIs3oFfA3tKpvttaZhP1Ze/gAc=";
-+    hash = "sha256-BcdlhL62CzBcE9xRMhp9Aebj7DHd8QXxjVDy+DT3toQ=";
+     pname = "google_cloud_monitoring";
+     inherit (finalAttrs) version;
+-    hash = "sha256-qVMKqaokbEkIEN+nvjLWfoNA0ZEIrMmcvALR7UlPunY=";
++    hash = "sha256-tMnTUoyGQ9TrS51ojLs8WRS8X2mzFP98XhtHvcBzqa4=";
    };
  
    build-system = [ setuptools ];
