@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: 0.2.21 -> 0.2.27
-Date: Thu, 02 Jul 2026 09:53:58 +0000
-Message-ID: <537755.patch.f41748c9828c@nixpkgs.nixlore.dev>
-In-Reply-To: <537755@nixpkgs.nixlore.dev>
-References: <537755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-06-11 -> 1.0.0.61-unstable-2026-06-25
+Date: Thu, 02 Jul 2026 09:54:00 +0000
+Message-ID: <537722.c4864440223@nixpkgs.nixlore.dev>
+In-Reply-To: <537722@nixpkgs.nixlore.dev>
+References: <537722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537755/commits/f41748c9828c519f19759131c8eac4692dabe45b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537722#issuecomment-4864440223
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 04124bed9b88..7afe31d217b8 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.2.21";
-+  version = "0.2.27";
- 
-   src = fetchFromGitHub {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cOoZWcioSv/iUMiKNqeMqHDj5BIOnunxXiJzrWlugc4=";
-+    hash = "sha256-sKw4BUPXMBjdKVuu0R707A44t+TzzFvo0DTDgkySMpo=";
-   };
- 
--  cargoHash = "sha256-imw1v9oRlw56Qp6zAgSNuh8NKTeEvDZ1R8I/E42Eb58=";
-+  cargoHash = "sha256-YHk0IirDoDR9R/qgR8CT8zcgQuBlM+qlsy3Xy7GDBCg=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537722`
+Commit: `0ebae630f637f595a4326613be98fdaf74354b03`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- steam-devices-udev-rules
