@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdash, tamatool: fixup build after splitting SDL2_ttf.dev
-Date: Thu, 02 Jul 2026 15:13:25 +0000
-Message-ID: <537744.merged.1783005205@nixpkgs.nixlore.dev>
-In-Reply-To: <537744@nixpkgs.nixlore.dev>
-References: <537744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: 1.9.1 -> 1.9.2
+Date: Thu, 02 Jul 2026 15:13:31 +0000
+Message-ID: <537790.r4618858551@nixpkgs.nixlore.dev>
+In-Reply-To: <537790@nixpkgs.nixlore.dev>
+References: <537790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537744
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537790#pullrequestreview-4618858551
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3246462030afd6f1b29bdf43f9d82bee6ef1a941.
+Approved.
+
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
