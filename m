@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: minor refactor
-Date: Thu, 02 Jul 2026 14:40:57 +0000
-Message-ID: <537519.c4866971649@nixpkgs.nixlore.dev>
-In-Reply-To: <537519@nixpkgs.nixlore.dev>
-References: <537519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k0sctl: 0.31.0 -> 0.31.1
+Date: Thu, 02 Jul 2026 14:44:48 +0000
+Message-ID: <537409.r4618608700@nixpkgs.nixlore.dev>
+In-Reply-To: <537409@nixpkgs.nixlore.dev>
+References: <537409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537519#issuecomment-4866971649
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537409#pullrequestreview-4618608700
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the actual intent here? I see some value in the cleanup, but I'd like to see the rationale.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
