@@ -1,59 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/39] python3Packages.google-cloud-logging: 3.13.0 -> 3.16.0
-Date: Thu, 02 Jul 2026 11:06:40 +0000
-Message-ID: <537770.patch.2edaccc3905e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/39] python3Packages.google-cloud-kms: 3.9.0 -> 3.14.0
+Date: Thu, 02 Jul 2026 11:06:41 +0000
+Message-ID: <537770.patch.7fb989d71db3@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/2edaccc3905ea7c0cf53ba3e2d4883ab8922e3cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/7fb989d71db3a347c90bf9a37221326f6dc481f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/googleapis/google-cloud-python/blob/3.16.0/packages/google-cloud-logging/CHANGELOG.md
+https://github.com/googleapis/google-cloud-python/blob/google-cloud-kms-v3.14.0/packages/google-cloud-kms/CHANGELOG.md
 ---
- .../python-modules/google-cloud-logging/default.nix    | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index b422a3dceab8..f4de6a36e21a 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
+index 46d1df626da1..7afa896fad59 100644
+--- a/pkgs/development/python-modules/google-cloud-kms/default.nix
++++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-logging";
--  version = "3.13.0";
-+  version = "3.16.0";
+   pname = "google-cloud-kms";
+-  version = "3.9.0";
++  version = "3.14.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "google_cloud_logging";
-     inherit version;
--    hash = "sha256-Oq4Fc7GhpPWezfRXH054gbWCO9Ep/kaVYcHEmn+opME=";
-+    hash = "sha256-CKMHa48PckIZ1vc7KiQu9p1R6LziJhM66+QaJfI/VAA=";
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "google-cloud-python";
+     tag = "google-cloud-kms-v${version}";
+-    hash = "sha256-JR3fcwCuMZkHyJHnMt4EGvTZZ7MLgQrgxCaTlJZ1zYE=";
++    hash = "sha256-ywRS1BfK6s+gcU8QRem0cSnfZq4BUQ2ABNcgnOa01LI=";
    };
  
-   build-system = [ setuptools ];
-@@ -77,8 +77,6 @@ buildPythonPackage rec {
-     # Tests require credentials
-     "tests/system/test_system.py"
-     "tests/unit/test__gapic.py"
--    # Exclude performance tests
--    "tests/performance/test_performance.py"
-   ];
- 
-   pythonImportsCheck = [
-@@ -88,8 +86,8 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Stackdriver Logging API client library";
--    homepage = "https://github.com/googleapis/python-logging";
--    changelog = "https://github.com/googleapis/python-logging/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-logging";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/${version}/packages/google-cloud-logging/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
+   sourceRoot = "${src.name}/packages/google-cloud-kms";
