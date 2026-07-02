@@ -1,17 +1,17 @@
-From: "elzorrorebelde" <elzorrorebelde@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: `zopen` does not exist
-Date: Thu, 02 Jul 2026 14:24:28 +0000
-Message-ID: <537131.c4866804003@nixpkgs.nixlore.dev>
-In-Reply-To: <537131@nixpkgs.nixlore.dev>
-References: <537131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pylance: 7.0.0 -> 8.0.0
+Date: Thu, 02 Jul 2026 14:24:29 +0000
+Message-ID: <537458.r4618410985@nixpkgs.nixlore.dev>
+In-Reply-To: <537458@nixpkgs.nixlore.dev>
+References: <537458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537131#issuecomment-4866804003
-X-GitHub-Login: elzorrorebelde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537458#pullrequestreview-4618410985
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what did this use to do? I just merged [#535954](https://github.com/NixOS/nixpkgs/pull/535954) but I never used zopen
+Approved.
 
-It apparently is used by Zoom to open things --specially when doing SSO login--, but I'm not really sure either because in the Zoom package it is a binary file.
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
