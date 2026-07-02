@@ -1,15 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "behrangsa" <behrangsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/security.pam.services: fprintd fingerprint authentication fails after suspend/resume due to stale PAM sessions in screen locker
-Date: Thu, 18 Jun 2026 13:10:18 +0000
-Message-ID: <432276.c4742252764@nixpkgs.nixlore.dev>
-In-Reply-To: <432276@nixpkgs.nixlore.dev>
-References: <432276@nixpkgs.nixlore.dev>
+Subject: Re: Sioyek: Couldn't load pipewire
+Date: Thu, 02 Jul 2026 23:18:30 +0000
+Message-ID: <432137.c4871237144@nixpkgs.nixlore.dev>
+In-Reply-To: <432137@nixpkgs.nixlore.dev>
+References: <432137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432276#issuecomment-4742252764
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432137#issuecomment-4871237144
+X-GitHub-Login: behrangsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wvhulle thank you for the fork! I vibe stole the patch. https://github.com/mio-19/config-public/blob/93cba7bf3a732e8b808984537f06cf9d4a8c3ec6/nixos/fprint-fix.patch
+I get a similar message when I start Dolphin in a directory that has .mp3 files.
+
+This might help: https://www.mail-archive.com/kde-freebsd@kde.org/msg42232.html.
