@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkdocs-build-plantml: 1.11.0 -> 2.1.0
-Date: Thu, 02 Jul 2026 09:55:40 +0000
-Message-ID: <537756.closed.1782986140@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 09:55:42 +0000
+Message-ID: <537756.reopened.1782986142@nixpkgs.nixlore.dev>
 In-Reply-To: <537756@nixpkgs.nixlore.dev>
 References: <537756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
