@@ -1,51 +1,30 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ioping: Fix cross compilation
-Date: Thu, 02 Jul 2026 12:08:37 +0000
-Message-ID: <537698.c4865508589@nixpkgs.nixlore.dev>
-In-Reply-To: <537698@nixpkgs.nixlore.dev>
-References: <537698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.25.2 -> 3.25.3
+Date: Thu, 02 Jul 2026 12:09:09 +0000
+Message-ID: <537775.c4865513001@nixpkgs.nixlore.dev>
+In-Reply-To: <537775@nixpkgs.nixlore.dev>
+References: <537775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537698#issuecomment-4865508589
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537775#issuecomment-4865513001
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@qbisi wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qbisi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qbisi is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 537698`
-Commit: [`9365e41dd2c87c48f33bfcd8fe0e231f901fcfe4`](https://github.com/NixOS/nixpkgs/commit/9365e41dd2c87c48f33bfcd8fe0e231f901fcfe4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9365e41dd2c87c48f33bfcd8fe0e231f901fcfe4..pull/537698/head))
-Merge: [`bb55e2c7ea01acabde684f9e08cc59e2e1f0578a`](https://github.com/NixOS/nixpkgs/commit/bb55e2c7ea01acabde684f9e08cc59e2e1f0578a)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28588510674/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ioping
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ioping
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ioping
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ioping
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
