@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg-headless: disable cuda-llvm support on Darwin
-Date: Thu, 02 Jul 2026 14:20:36 +0000
-Message-ID: <531960.reopened.1783002036@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 14:26:55 +0000
+Message-ID: <531960.merged.1783002415@nixpkgs.nixlore.dev>
 In-Reply-To: <531960@nixpkgs.nixlore.dev>
 References: <531960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging-next as 1868de14807be4d9cf00d7ee98caf513f8048190.
