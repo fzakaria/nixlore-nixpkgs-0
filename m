@@ -1,48 +1,42 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.29.2 -> 0.30.1
-Date: Thu, 02 Jul 2026 21:48:26 +0000
-Message-ID: <537880.c4870745303@nixpkgs.nixlore.dev>
-In-Reply-To: <537880@nixpkgs.nixlore.dev>
-References: <537880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyannote-audio: 4.0.5 -> 4.0.7
+Date: Thu, 02 Jul 2026 21:48:29 +0000
+Message-ID: <537851.c4870745512@nixpkgs.nixlore.dev>
+In-Reply-To: <537851@nixpkgs.nixlore.dev>
+References: <537851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537880#issuecomment-4870745303
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537851#issuecomment-4870745512
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 537880`
-Commit: [`6ad406483bc5f7da4f356642f6897aa3b907f904`](https://github.com/NixOS/nixpkgs/commit/6ad406483bc5f7da4f356642f6897aa3b907f904) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ad406483bc5f7da4f356642f6897aa3b907f904..pull/537880/head))
-Merge: [`e95f7053daf1659fda440cbc5ae00a07b2bbbdd4`](https://github.com/NixOS/nixpkgs/commit/e95f7053daf1659fda440cbc5ae00a07b2bbbdd4)
-
-Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/28623452902/attempts/1
+Command: `nixpkgs-review pr 537851`
+Commit: `04bb933edfd72b0acf7a92364e08a33e5a82e758`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- git-spice
+- python313Packages.pyannote-audio
+- whisperx (python313Packages.whisperx)
+- python314Packages.pyannote-audio
+- python314Packages.whisperx
+- whisper-ctranslate2
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- git-spice
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-spice
+- python313Packages.pyannote-audio
+- whisperx (python313Packages.whisperx)
+- python314Packages.pyannote-audio
+- python314Packages.whisperx
+- whisper-ctranslate2
