@@ -1,74 +1,142 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/39] python3Packages.google-cloud-storage: 3.10.1 -> 3.12.0
-Date: Thu, 02 Jul 2026 11:06:54 +0000
-Message-ID: <537770.patch.edee9eaae8d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/39] paperless-ngx: remove hacks
+Date: Thu, 02 Jul 2026 11:06:55 +0000
+Message-ID: <537770.patch.e4dcf195a38b@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/edee9eaae8d0c81d6879470d2d14f635c5d33744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/e4dcf195a38b04f5db507b3db3a8aeb79695297d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/googleapis/google-cloud-python/blob/google-cloud-storage-v3.12.0/packages/google-cloud-storage/CHANGELOG.md
 ---
- .../google-cloud-storage/default.nix          | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/by-name/pa/paperless-ngx/package.nix | 45 ++++++++---------------
+ 1 file changed, 15 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index 55e252a4f12c..10ca5fc8ec98 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -25,16 +25,18 @@
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index 8f6a53ea7034..93fb9c165ce2 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -8,7 +8,7 @@
+   nixosTests,
+   gettext,
+   # tests fail and eventually lock up on 3.14
+-  python313,
++  python313Packages,
+   ghostscript_headless,
+   imagemagickBig,
+   jbig2enc,
+@@ -42,27 +42,12 @@ let
  
- buildPythonPackage rec {
-   pname = "google-cloud-storage";
--  version = "3.10.1";
-+  version = "3.12.0";
+     # tesseract5 may be overwritten in the paperless module and we need to propagate that to make the closure reduction effective
+     ocrmypdf = prev.ocrmypdf_16.override { tesseract = tesseract5; };
+-
+-    # these are broken on 3.13
+-    google-cloud-firestore = null;
+-    google-cloud-iam = null;
+-    google-cloud-kms = null;
+-    google-cloud-monitoring = null;
+-    google-cloud-pubsub = null;
+-    google-cloud-storage = null;
+-
+-    # these depend on google-cloud stuff in tests
+-    celery = prev.celery.overridePythonAttrs { doCheck = false; };
+-    kombu = prev.kombu.overridePythonAttrs { doCheck = false; };
+   };
+ 
+-  python = python313.override {
+-    self = python;
+-    packageOverrides = lib.composeManyExtensions [
+-      defaultPythonPackageOverrides
+-      extraPythonPackageOverrides
+-    ];
+-  };
++  pythonPackages = python313Packages.overrideScope (
++    final: prev:
++    lib.composeManyExtensions [ defaultPythonPackageOverrides extraPythonPackageOverrides ] final prev
++  );
+ 
+   path = lib.makeBinPath [
+     ghostscript_headless
+@@ -84,7 +69,7 @@ let
+     ];
+   };
+ in
+-python.pkgs.buildPythonApplication (finalAttrs: {
++pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "paperless-ngx";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "googleapis";
--    repo = "python-storage";
--    tag = "v${version}";
--    hash = "sha256-pKy1A9RNyRlAn4bXclcdvbfW4kZOP9Z4HqKWwcrDePo=";
-+    repo = "google-cloud-python";
-+    tag = "google-cloud-storage-v${version}";
-+    hash = "sha256-4rmrRvYW9FOpvYY4a+vbDzQRcLXfFHGSCnv7yL6S1FM=";
-   };
+@@ -116,7 +101,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+       --replace-fail '--maxprocesses=16' "--numprocesses=$NIX_BUILD_CORES"
+   '';
  
-+  sourceRoot = "${src.name}/packages/google-cloud-storage";
-+
-   build-system = [ setuptools ];
+-  build-system = [ python.pkgs.setuptools ];
++  build-system = [ pythonPackages.setuptools ];
  
-   dependencies = [
-@@ -94,6 +96,16 @@ buildPythonPackage rec {
-     "test_update_user_agent_when_default_clientinfo_provided"
-     "test_update_user_agent_when_none_clientinfo_provided"
-     "test_update_user_agent_with_existing_user_agent"
-+    "test_403_permission_cache_fallback"
-+    "test_404_on_blob_bucket_deleted"
-+    "test_404_on_blob_but_bucket_exists"
-+    "test_cache_eviction_on_bucket_404"
-+    "test_cache_eviction_on_bucket_delete"
-+    "test_cache_stampede_protection"
-+    "test_disable_bucket_md_env_flag"
-+    "test_lru_bounded_capacity_eviction"
-+    "test_sequential_cache_priming"
-+    "test_sequential_cache_priming_multi_region"
+   nativeBuildInputs = [
+     gettext
+@@ -141,7 +126,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
    ];
  
-   disabledTestPaths = [
-@@ -117,8 +129,8 @@ buildPythonPackage rec {
+   dependencies =
+-    with python.pkgs;
++    with pythonPackages;
+     [
+       babel
+       bleach
+@@ -207,18 +192,18 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+   postBuild = ''
+     # Compile manually because `pythonRecompileBytecodeHook` only works
+     # for files in `python.sitePackages`
+-    ${python.pythonOnBuildForHost.interpreter} -OO -m compileall src
++    ${pythonPackages.python.pythonOnBuildForHost.interpreter} -OO -m compileall src
  
-   meta = {
-     description = "Google Cloud Storage API client library";
--    homepage = "https://github.com/googleapis/python-storage";
--    changelog = "https://github.com/googleapis/python-storage/blob/${src.tag}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-storage";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/${src.tag}/packages/google-cloud-storage/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sarahec ];
-   };
+     # Collect static files
+-    ${python.pythonOnBuildForHost.interpreter} src/manage.py collectstatic --clear --no-input
++    ${pythonPackages.python.pythonOnBuildForHost.interpreter} src/manage.py collectstatic --clear --no-input
+ 
+     # Compile string translations using gettext
+-    ${python.pythonOnBuildForHost.interpreter} src/manage.py compilemessages
++    ${pythonPackages.python.pythonOnBuildForHost.interpreter} src/manage.py compilemessages
+   '';
+ 
+   installPhase =
+     let
+-      pythonPath = python.pkgs.makePythonPath finalAttrs.passthru.dependencies;
++      pythonPath = pythonPackages.makePythonPath finalAttrs.passthru.dependencies;
+     in
+     ''
+       runHook preInstall
+@@ -230,7 +215,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+       makeWrapper $out/lib/paperless-ngx/src/manage.py $out/bin/paperless-ngx \
+         --prefix PYTHONPATH : "${pythonPath}" \
+         --prefix PATH : "${path}"
+-      makeWrapper ${lib.getExe python.pkgs.celery} $out/bin/celery \
++      makeWrapper ${lib.getExe pythonPackages.celery} $out/bin/celery \
+         --prefix PYTHONPATH : "${pythonPath}:$out/lib/paperless-ngx/src" \
+         --prefix PATH : "${path}"
+ 
+@@ -242,7 +227,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     find $out/lib/paperless-ngx -type d -name tests -exec rm -rv {} +
+   '';
+ 
+-  nativeCheckInputs = with python.pkgs; [
++  nativeCheckInputs = with pythonPackages; [
+     daphne
+     factory-boy
+     imagehash
+@@ -310,9 +295,9 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     inherit
+       nltkDataDir
+       path
+-      python
+       tesseract5
+       ;
++    inherit (pythonPackages) python;
+     tests = { inherit (nixosTests) paperless; };
+     updateScript = nix-update-script {
+       extraArgs = [
