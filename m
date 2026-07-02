@@ -1,31 +1,44 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_=EF=BB=BFmusic-assistant:_2.9.4_->_2.9.6;_go-li?= =?utf-8?q?brespot:_init_at_0.7.4?=
-Date: Thu, 02 Jul 2026 16:44:01 +0000
-Message-ID: <537811.rc3514722287@nixpkgs.nixlore.dev>
-In-Reply-To: <537811.patch.0a480f1316db@nixpkgs.nixlore.dev>
-References: <537811@nixpkgs.nixlore.dev> <537811.patch.0a480f1316db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] it-tools: 2024.10.22-7ca5933 -> 0-unstable-2026-06-08
+Date: Thu, 02 Jul 2026 16:44:09 +0000
+Message-ID: <537865.c4868139146@nixpkgs.nixlore.dev>
+In-Reply-To: <537865@nixpkgs.nixlore.dev>
+References: <537865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811#discussion_r3514722287
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537865#issuecomment-4868139146
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-librespot/package.nix b/pkgs/by-name/go/go-librespot/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    install -Dm755 $out/bin/daemon $out/bin/go-librespot
-> +  '';
-> +
-> +  meta = {
-> +    description = "Librespot daemon tailored for lazyspotify";
-> +    mainProgram = "lazyspotify-librespot";
+## :white_check_mark: `nixpkgs-review` result
 
-`lazyspotify-librespot` does not exist in the resulting `$out`. I think you mean `go-librespot`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-```suggestion
-    mainProgram = "go-librespot";
-```
+Command: `nixpkgs-review pr 537865`
+Commit: [`ea70c156a08b10dda966510e5cbb946d831f81ba`](https://github.com/NixOS/nixpkgs/commit/ea70c156a08b10dda966510e5cbb946d831f81ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea70c156a08b10dda966510e5cbb946d831f81ba..pull/537865/head))
+Merge: [`d1b5ceafbbfb65a71b6c7d78d245b190e01252b4`](https://github.com/NixOS/nixpkgs/commit/d1b5ceafbbfb65a71b6c7d78d245b190e01252b4)
+
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/28606104355/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- it-tools
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- it-tools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- it-tools
