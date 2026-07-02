@@ -1,117 +1,49 @@
-From: "web-researcher-mcp-bot" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] web-researcher-mcp: init at 1.37.6
-Date: Thu, 02 Jul 2026 13:47:29 +0000
-Message-ID: <537807.patch.f7d01ba10e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <537807@nixpkgs.nixlore.dev>
-References: <537807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.arviz-plots: disable flaky test
+Date: Thu, 02 Jul 2026 13:48:02 +0000
+Message-ID: <537808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537807/commits/f7d01ba10e9dcfe6c967545a6bfbebd03d7d1cec
-X-GitHub-Login: zoharbabin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537808
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 ++
- .../by-name/we/web-researcher-mcp/package.nix | 74 +++++++++++++++++++
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/we/web-researcher-mcp/package.nix
+discovered in https://github.com/NixOS/nixpkgs/pull/528833#issuecomment-4865692485
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9793aafd94f5..1a08933c3375 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -31393,6 +31393,12 @@
-     email = "zoey.spessanha@outlook.com";
-     keys = [ { fingerprint = "EAA1 51DB 472B 0122 109A  CB17 1E1E 889C DBD6 A315"; } ];
-   };
-+  zoharbabin = {
-+    email = "zohar@zoharbabin.com";
-+    github = "zoharbabin";
-+    githubId = 150514;
-+    name = "Zohar Babin";
-+  };
-   zohl = {
-     email = "zohl@fmap.me";
-     github = "zohl";
-diff --git a/pkgs/by-name/we/web-researcher-mcp/package.nix b/pkgs/by-name/we/web-researcher-mcp/package.nix
-new file mode 100644
-index 000000000000..0f273a3357ec
---- /dev/null
-+++ b/pkgs/by-name/we/web-researcher-mcp/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "web-researcher-mcp";
-+  version = "1.37.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "zoharbabin";
-+    repo = "web-researcher-mcp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Zc294TnsSknCezYitUtVgF/fOAVM2MlrpRVDX27wvsY=";
-+  };
-+
-+  # CGO_ENABLED=0 — pure Go, no C deps. No test network access needed.
-+  env.CGO_ENABLED = 0;
-+
-+  # vendor hash: run `nix build` with lib.fakeHash first, then paste the real
-+  # hash reported in the error. Or run: nix-prefetch-github --nix zoharbabin
-+  # web-researcher-mcp --rev v<VERSION> then compute vendorHash separately.
-+  vendorHash = "sha256-JsLlBCZQhij/ivcU6pjcWDzh1Z4hORCzJghre+ai49k=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  # go-rod launches a headless browser in tests; skip those — they require
-+  # network access and a display, neither of which is available in the sandbox.
-+  # The non-browser tests (unit + integration) all pass without network.
-+  checkFlags = [
-+    "-skip"
-+    "TestBrowserScrape|TestHeadless|TestRod"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    # Lens JSON files enable site-restricted search across 20+ domain categories.
-+    # The binary looks for them at $out/share/web-researcher-mcp/lenses/ when the
-+    # WEB_RESEARCHER_MCP_LENSES_DIR env var is unset, so we install them there.
-+    if [ -d lenses ]; then
-+      install -dm755 "$out/share/web-researcher-mcp/lenses"
-+      install -Dm644 lenses/*.json "$out/share/web-researcher-mcp/lenses/"
-+    fi
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "MCP server that gives AI assistants web search, content extraction, and multi-source research with verifiable citations";
-+    longDescription = ''
-+      web-researcher-mcp is a Model Context Protocol (MCP) server that gives AI
-+      assistants web search, content extraction, academic/patent/SEC filing/
-+      case-law/economic data lookup, and multi-step research with real, verifiable
-+      citations. Supports DuckDuckGo (zero-config), Google Custom Search, Brave,
-+      Exa, Tavily, and more. Runs over STDIO or HTTP transport.
-+    '';
-+    homepage = "https://github.com/zoharbabin/web-researcher-mcp";
-+    changelog = "https://github.com/zoharbabin/web-researcher-mcp/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ zoharbabin ];
-+    mainProgram = "web-researcher-mcp";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537808
+base-commit: e55282381577d63a400d141d70b284b6dd3f61e7
