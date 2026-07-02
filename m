@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycaption: 2.2.23 -> 2.2.26
-Date: Thu, 02 Jul 2026 23:02:19 +0000
-Message-ID: <537967.merged.1783033339@nixpkgs.nixlore.dev>
-In-Reply-To: <537967@nixpkgs.nixlore.dev>
-References: <537967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove redundant SETUPTOOLS_SCM_PRETEND_VERSION setters
+Date: Thu, 02 Jul 2026 23:03:03 +0000
+Message-ID: <537971.r4621660828@nixpkgs.nixlore.dev>
+In-Reply-To: <537971@nixpkgs.nixlore.dev>
+References: <537971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537967
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537971#pullrequestreview-4621660828
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 700eb6dd4a3b2760a3c9a8400a80bb52cdd93f88.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
