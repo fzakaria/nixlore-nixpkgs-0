@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] erlang: 27.3.4.13 -> 27.3.4.14, 28.5.0.2 -> 28.5.0.3, 29.0.2 -> 29.0.3
-Date: Thu, 02 Jul 2026 23:08:37 +0000
-Message-ID: <537953.c4871186048@nixpkgs.nixlore.dev>
-In-Reply-To: <537953@nixpkgs.nixlore.dev>
-References: <537953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gopodder: init at 1.2.1
+Date: Thu, 02 Jul 2026 23:08:49 +0000
+Message-ID: <537614.c4871187045@nixpkgs.nixlore.dev>
+In-Reply-To: <537614@nixpkgs.nixlore.dev>
+References: <537614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537953#issuecomment-4871186048
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537614#issuecomment-4871187045
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,255 +16,45 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 537953 --skip-package mercury`
-Commit: `ecdf2aba1dd03aa5aab2ced6a569a6be165d2ec8`
+Command: `nixpkgs-review pr 537614`
+Commit: `5bb57c8d2caab2758722c4c220b152207d1fac0c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 123 packages built:
+  :white_check_mark: 1 package built:
 
-- akkoma
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- beam27Packages.elixir_1_19
-- beam27Packages.elixir_1_20
-- beam27Packages.elvis-erlang
-- erlang_27 (beam27Packages.erlang)
-- beam27Packages.erlfmt
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.expert
-- beam27Packages.hex
-- lfe (beam27Packages.lfe)
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar
-- beam27Packages.rebar3
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- elixir_1_19 (beam28Packages.elixir_1_19)
-- beam28Packages.elixir_1_20
-- elvis-erlang (beam28Packages.elvis-erlang)
-- erlang (beam28Packages.erlang, erlang_28)
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar (beam28Packages.rebar)
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam29Packages.elixir-ls
-- beam29Packages.elixir_1_20
-- beam29Packages.elvis-erlang
-- beam29Packages.erlang
-- beam29Packages.erlfmt
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beam29Packages.pc
-- beam29Packages.rebar
-- beam29Packages.rebar3
-- beam29Packages.rebar3-nix
-- beam29Packages.rebar3-proper
-- beam29Packages.webdriver
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal29Packages.elixir-ls
-- beamMinimal29Packages.elixir_1_20
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.erlang
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- beamMinimal29Packages.webdriver
-- cl
-- couchdb3
-- ejabberd
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- gleam
-- mix2nix
-- mobilizon
-- notmuch-bower
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
-- rabbitmq-server
-- tsung
-- wings
-- yaws
+- gopodder
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gopodder
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 115 packages built:
+  :x: 1 package failed to build:
 
-- akkoma
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- beam27Packages.elixir_1_19
-- beam27Packages.elixir_1_20
-- beam27Packages.elvis-erlang
-- erlang_27 (beam27Packages.erlang)
-- beam27Packages.erlfmt
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.expert
-- beam27Packages.hex
-- lfe (beam27Packages.lfe)
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar
-- beam27Packages.rebar3
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- beam28Packages.elixir (beam28Packages.elixir_1_18)
-- beam28Packages.elixir-ls
-- elixir_1_19 (beam28Packages.elixir_1_19)
-- beam28Packages.elixir_1_20
-- elvis-erlang (beam28Packages.elvis-erlang)
-- erlang (beam28Packages.erlang, erlang_28)
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar (beam28Packages.rebar)
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam28Packages.webdriver
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam29Packages.elixir-ls
-- beam29Packages.elixir_1_20
-- beam29Packages.elvis-erlang
-- beam29Packages.erlang
-- beam29Packages.erlfmt
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beam29Packages.pc
-- beam29Packages.rebar
-- beam29Packages.rebar3
-- beam29Packages.rebar3-nix
-- beam29Packages.rebar3-proper
-- beam29Packages.webdriver
-- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
-- beamMinimal27Packages.elixir-ls
-- beamMinimal27Packages.elixir_1_17
-- beamMinimal27Packages.elixir_1_19
-- beamMinimal27Packages.elixir_1_20
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal27Packages.webdriver
-- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
-- beamMinimal28Packages.elixir-ls
-- beamMinimal28Packages.elixir_1_19
-- beamMinimal28Packages.elixir_1_20
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal28Packages.webdriver
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal29Packages.elixir-ls
-- beamMinimal29Packages.elixir_1_20
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.erlang
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- beamMinimal29Packages.webdriver
-- couchdb3
-- gleam
-- mix2nix
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
-- rabbitmq-server
-- tsung
+- gopodder
+
+---
+
+gopodder
+<pre>structuredAttrs is enabled
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/gfahym7whj51qclc4p3n9039vlnln4da-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Building subPackage ./cmd/gopodder
+# github.com/cbrgm/gopodder/cmd/gopodder
+/nix/store/kyai650rrywrzflnwda9mbk2c2j9w68r-go-1.26.4/share/go/pkg/tool/darwin_arm64/link: running clang failed: exit status 1
+/nix/store/qndx79izh6lanm535xj9pbayy6j8fz5n-clang-wrapper-21.1.8/bin/clang -arch arm64 -Wl,-S -Wl,-x -o $WORK/b001/exe/a.out -Qunused-arguments /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/go.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000000.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000001.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000002.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000003.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000004.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000005.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000006.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000007.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000008.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000009.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000010.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000011.o /nix/var/nix/builds/nix-6999-1039614376/go-link-499931196/000012.o -lresolv -O2 -g -O2 -g -framework CoreFoundation -framework CoreFoundation -framework Security -static
+ld: library not found for -lcrt0.o
+clang: error: linker command failed with exit code 1 (use -v to see invocation)</pre>
