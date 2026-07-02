@@ -1,52 +1,52 @@
 From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] libcups3: init at 3.0.2 early alpha
-Date: Thu, 02 Jul 2026 19:21:45 +0000
-Message-ID: <537916.patch.1e44d97ddef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pappl2: init at early alpha
+Date: Thu, 02 Jul 2026 19:21:46 +0000
+Message-ID: <537916.patch.8f890fb90bf6@nixpkgs.nixlore.dev>
 In-Reply-To: <537916@nixpkgs.nixlore.dev>
 References: <537916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537916/commits/1e44d97ddef89f614f6722d5b48e2785ed6ba4de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537916/commits/8f890fb90bf6322f990f527fb2c5f8a34d116082
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcups3/package.nix | 77 ++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/li/libcups3/package.nix
+ pkgs/by-name/pa/pappl2/package.nix | 80 ++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pappl2/package.nix
 
-diff --git a/pkgs/by-name/li/libcups3/package.nix b/pkgs/by-name/li/libcups3/package.nix
+diff --git a/pkgs/by-name/pa/pappl2/package.nix b/pkgs/by-name/pa/pappl2/package.nix
 new file mode 100644
-index 000000000000..cd8e7345fe47
+index 000000000000..1d801f919f76
 --- /dev/null
-+++ b/pkgs/by-name/li/libcups3/package.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/by-name/pa/pappl2/package.nix
+@@ -0,0 +1,80 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  pkg-config,
-+  zlib,
-+  gnutls,
++  libcups3,
 +  avahi,
++  zlib,
++  libjpeg,
 +  libpng,
-+  libiconv,
++  libusb1,
++  pam,
++  openssl,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libcups3";
-+  version = "3.0.2";
++  pname = "pappl";
++  version = "2.0b1-unstable-2026-07-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "nick-linux8";
-+    repo = "libcups";
-+    rev = "09d7031cb04d2a950619b63959a4db95623bb63f";
-+    # PDFio is a required git submodule; upstream explicitly documents the
-+    # GitHub zip archive as broken because it omits it.
-+    fetchSubmodules = true;
-+    hash = "sha256-S6V7QeEuTBGsH2g9tmKTb6hBr1Tnf6L9gp3kgJ1ZZPM=";
++    repo = "pappl";
++    rev = "72f5138a00b986d98c0335ad6965d0fa514e530a";
++    hash = "sha256-Zks9RlNis6LW87XfsGnG/lCzErMtCmtbRrY+AOgKDqU=";
 +  };
 +
 +  __structuredAttrs = true;
@@ -54,46 +54,49 @@ index 000000000000..cd8e7345fe47
 +  outputs = [
 +    "out"
 +    "dev"
++    "lib"
 +  ];
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  # Without this, the generic builder's default --sysconfdir=$out/etc gets
-+  # compiled into CUPS_SERVERROOT, so client.conf lookups resolve to an
-+  # immutable store path instead of the real /etc/cups - meaning no
-+  # libcups3-linked app (Firefox, GTK print dialogs, etc.) can ever be
-+  # pointed at the cups-local socket via client.conf.
-+  configureFlags = [ "--sysconfdir=/etc" ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
 +
 +  buildInputs = [
-+    zlib.dev
-+    gnutls
++    libcups3
 +    avahi
-+    libpng.dev
++    zlib
++    libjpeg
++    libpng
++    libusb1
++    openssl
 +  ]
-+  ++ lib.optional (!stdenv.hostPlatform.isLinux) libiconv;
++  ++ lib.optional stdenv.hostPlatform.isLinux pam;
 +
 +  strictDeps = true;
 +
-+  env = {
-+    NIX_LDFLAGS = "-lpng16";
-+  };
++  configureFlags = [
++    "--prefix=${placeholder "out"}"
++    "--with-papplstatedir=/var/lib"
++    "--with-papplsockdir=/run"
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [ "--disable-libpam" ];
 +
-+  postPatch = ''
-+    sed -i '/test -x \/usr\/sbin\/ldconfig/d' cups/Makefile
-+  '';
-+
-+  postConfigure = ''
-+    if [ -f pdfio/pdfio.pc ]; then
-+      sed -i '/^Requires.*libpng/d; /^Requires.*zlib/d' pdfio/pdfio.pc
++  postFixup = ''
++    pc="$dev/lib/pkgconfig/pappl2.pc"
++    if [ -f "$pc" ]; then
++      # Requires: line exists but is empty — replace it in place
++      sed -i 's/^Requires:[[:space:]]*$/Requires: cups3/' "$pc"
++      echo "patched pappl2.pc:"
++      cat "$pc"
 +    fi
 +  '';
 +
 +  meta = {
-+    description = "OpenPrinting CUPS 3.x library and IPP/HTTP client tools";
-+    homepage = "https://github.com/OpenPrinting/libcups";
-+    changelog = "https://github.com/OpenPrinting/libcups/blob/v${finalAttrs.version}/CHANGES.md";
-+    license = lib.licenses.asl20;
++    description = "PAPPL printer application framework, built as pappl2 against libcups3";
++    homepage = "https://github.com/michaelrsweet/pappl";
++    license = with lib.licenses; [
++      asl20
++    ];
 +    maintainers = with lib.maintainers; [
 +      nick-linux
 +    ];
