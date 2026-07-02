@@ -1,33 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.25.0 -> 0.25.1
-Date: Thu, 02 Jul 2026 06:45:07 +0000
-Message-ID: <537694.patch.43b5becdc57d@nixpkgs.nixlore.dev>
-In-Reply-To: <537694@nixpkgs.nixlore.dev>
-References: <537694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
+Date: Thu, 02 Jul 2026 06:45:10 +0000
+Message-ID: <537659.c4862930932@nixpkgs.nixlore.dev>
+In-Reply-To: <537659@nixpkgs.nixlore.dev>
+References: <537659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537694/commits/43b5becdc57d91f2214ebf57b6c689196ae6e0dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659#issuecomment-4862930932
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/victoriametrics-metrics-datasource/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd suggest splitting this PR into smaller more focussed ones. 
+Treewide: Improve performance is probably hard to review. As @adisbladis already seems to have spotted a regression. 
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-index 724d5650f561..22b8e1765b86 100644
---- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-metrics-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "victoriametrics-metrics-datasource";
--  version = "0.25.0";
--  zipHash = "sha256-eMXn1rBf0adc0obsMVbkPf3FPFpt7x+k0hr6rdCoGwE=";
-+  version = "0.25.1";
-+  zipHash = "sha256-6+XUzT0vSVd4u8UeRSa/Px7vDjwQ7YkOmArFNZBY5ts=";
-   meta = {
-     description = "VictoriaMetrics metrics datasource for Grafana";
-     license = lib.licenses.agpl3Only;
+I'd also suggest providing a reproducible script how eval improvement numbers were measured, such that a reviewer can run it and verify the numbers.
+
+Regressions in those changes are very well possible because LLMs lack context of our downstream stability guarantees and commonly misinterpret subtle behaviors of nix.
