@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ostree-full: 2026.1 -> 2026.2
-Date: Thu, 02 Jul 2026 00:49:11 +0000
-Message-ID: <537626.patch.6a94b9238fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <537626@nixpkgs.nixlore.dev>
-References: <537626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 6.4.0 -> 6.5.0
+Date: Thu, 02 Jul 2026 00:49:58 +0000
+Message-ID: <537575.c4861222741@nixpkgs.nixlore.dev>
+In-Reply-To: <537575@nixpkgs.nixlore.dev>
+References: <537575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537626/commits/6a94b9238fa7a2ea78143562e933bcddc52fb16c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537575#issuecomment-4861222741
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/ostree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I had a look at the changes in the release, it's probably fine to merge. Usually I wait a week though, there's always some kind of hot patch between releases where something doesn't work.
 
-diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
-index 7ea3dd668d4d..27ac716c9870 100644
---- a/pkgs/by-name/os/ostree/package.nix
-+++ b/pkgs/by-name/os/ostree/package.nix
-@@ -55,7 +55,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ostree";
--  version = "2026.1";
-+  version = "2026.2";
- 
-   outputs = [
-     "out"
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/ostreedev/ostree/releases/download/v${finalAttrs.version}/libostree-${finalAttrs.version}.tar.xz";
--    hash = "sha256-jnfChd1vpexfsGMTA5CXe+cn/hEQczXth3ikA4UGnpU=";
-+    hash = "sha256-ooHy22MfNyHs1Lnid5oer1bi0D8sxHYpqfARfxIBaoM=";
-   };
- 
-   patches = [
+Thanks for triggering the review @applePrincess
