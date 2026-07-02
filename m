@@ -1,19 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesla-fleet-api: 1.4.7 -> 1.5.1
-Date: Thu, 02 Jul 2026 21:28:29 +0000
-Message-ID: <537908.r4621270755@nixpkgs.nixlore.dev>
-In-Reply-To: <537908@nixpkgs.nixlore.dev>
-References: <537908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wsdiscovery: fix hash
+Date: Thu, 02 Jul 2026 21:28:40 +0000
+Message-ID: <537872.c4870625256@nixpkgs.nixlore.dev>
+In-Reply-To: <537872@nixpkgs.nixlore.dev>
+References: <537872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537908#pullrequestreview-4621270755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537872#issuecomment-4870625256
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 537872`
+Commit: `e69584ac86fda14a95426c1ea0c272edfe204bab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.wsdiscovery
+- python314Packages.wsdiscovery
+- tests.home-assistant-components.onvif
