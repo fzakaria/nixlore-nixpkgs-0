@@ -1,27 +1,27 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-06-11 -> 1.0.0.61-unstable-2026-06-25
-Date: Thu, 02 Jul 2026 09:54:00 +0000
-Message-ID: <537722.c4864440223@nixpkgs.nixlore.dev>
-In-Reply-To: <537722@nixpkgs.nixlore.dev>
-References: <537722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix vsce-sign integrity check
+Date: Thu, 02 Jul 2026 09:54:25 +0000
+Message-ID: <537736.rc3512110195@nixpkgs.nixlore.dev>
+In-Reply-To: <537736.rc3512101017@nixpkgs.nixlore.dev>
+References: <537736@nixpkgs.nixlore.dev> <537736.rc3512101017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537722#issuecomment-4864440223
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537736#discussion_r3512110195
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -474,9 +469,11 @@ stdenv.mkDerivation (
+> [...]
+>            $out/lib/${libraryName}/${executableName}
+>        ''
+> +      # restore original vsce-sign, which has integrity checks
+>        + (lib.optionalString hasVsceSign ''
+> +        cp -r ./resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign "$out/lib/vscode/resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign"
+>          patchelf \
+> -          --add-needed ${lib.getLib openssl}/lib/libssl.so \
+> +          --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537722`
-Commit: `0ebae630f637f595a4326613be98fdaf74354b03`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- steam-devices-udev-rules
+We don't necessarily, but if openssl ever changes soversion, this will likely break because the API will be broken.
