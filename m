@@ -1,27 +1,30 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.31.0 -> 0.39.3
-Date: Thu, 02 Jul 2026 15:28:35 +0000
-Message-ID: <537843.c4867439376@nixpkgs.nixlore.dev>
-In-Reply-To: <537843@nixpkgs.nixlore.dev>
-References: <537843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: 1.9.1 -> 1.9.2
+Date: Thu, 02 Jul 2026 15:28:46 +0000
+Message-ID: <537790.c4867441054@nixpkgs.nixlore.dev>
+In-Reply-To: <537790@nixpkgs.nixlore.dev>
+References: <537790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537843#issuecomment-4867439376
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537790#issuecomment-4867441054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jmbaur wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jmbaur is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 537843`
-Commit: `5ebbfed4c751f808c17b9a7e2f91e019074f6f1b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- immich-kiosk
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
