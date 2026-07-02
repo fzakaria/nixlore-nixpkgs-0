@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.125 -> 3.1.126
-Date: Thu, 02 Jul 2026 08:44:08 +0000
-Message-ID: <537695.merged.1782981848@nixpkgs.nixlore.dev>
-In-Reply-To: <537695@nixpkgs.nixlore.dev>
-References: <537695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-cli: 2.16.6 -> 2.16.7
+Date: Thu, 02 Jul 2026 08:45:00 +0000
+Message-ID: <537651.r4615870768@nixpkgs.nixlore.dev>
+In-Reply-To: <537651@nixpkgs.nixlore.dev>
+References: <537651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537695
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537651#pullrequestreview-4615870768
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44cc0552c5f56cc402b260d7aacc78cde702c239.
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
