@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GNU_libidn_before_1.44_is_prone_to_out-of-bounds_reads_of_?= =?utf-8?q?=E2=80=A6?=
-Date: Thu, 02 Jul 2026 20:18:54 +0000
-Message-ID: <534935.closed.1783023534@nixpkgs.nixlore.dev>
-In-Reply-To: <534935@nixpkgs.nixlore.dev>
-References: <534935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.32.0 -> 0.33.3
+Date: Thu, 02 Jul 2026 21:00:50 +0000
+Message-ID: <535002.c4870422726@nixpkgs.nixlore.dev>
+In-Reply-To: <535002@nixpkgs.nixlore.dev>
+References: <535002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534935
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535002#issuecomment-4870422726
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+for me the build was flaky, but it would eventually succeed.
