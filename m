@@ -1,17 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lean4: pin cmake deps via cmake-content.json; add updateScript
-Date: Thu, 02 Jul 2026 00:23:10 +0000
-Message-ID: <537536.c4861108855@nixpkgs.nixlore.dev>
-In-Reply-To: <537536@nixpkgs.nixlore.dev>
-References: <537536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-health-check: 4.4.2 -> 4.4.3
+Date: Thu, 02 Jul 2026 00:36:21 +0000
+Message-ID: <537546.c4861168217@nixpkgs.nixlore.dev>
+In-Reply-To: <537546@nixpkgs.nixlore.dev>
+References: <537546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537536#issuecomment-4861108855
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537546#issuecomment-4861168217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's now way less gross.
+@dav-wolff wants to merge this PR.
 
-But I would like a second opinion.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dav-wolff is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
