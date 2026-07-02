@@ -1,36 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticscm-client-gui-unwrapped: 11.0.16.10216 -> 11.0.16.10303
-Date: Thu, 02 Jul 2026 20:06:04 +0000
-Message-ID: <537923.patch.9aadf4beba77@nixpkgs.nixlore.dev>
-In-Reply-To: <537923@nixpkgs.nixlore.dev>
-References: <537923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psysh: 0.12.23 -> 0.12.24
+Date: Thu, 02 Jul 2026 20:07:39 +0000
+Message-ID: <537855.c4870053051@nixpkgs.nixlore.dev>
+In-Reply-To: <537855@nixpkgs.nixlore.dev>
+References: <537855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537923/commits/9aadf4beba77aadea5784989b0ea1838da3d24bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537855#issuecomment-4870053051
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticscm-client-gui-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plasticscm-client-gui-unwrapped/package.nix b/pkgs/by-name/pl/plasticscm-client-gui-unwrapped/package.nix
-index ba8879fb1cd3..488c2478cb34 100644
---- a/pkgs/by-name/pl/plasticscm-client-gui-unwrapped/package.nix
-+++ b/pkgs/by-name/pl/plasticscm-client-gui-unwrapped/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plasticscm-client-gui-unwrapped";
--  version = "11.0.16.10216";
-+  version = "11.0.16.10303";
- 
-   src = fetchurl {
-     url = "https://www.plasticscm.com/plasticrepo/stable/debian/amd64/plasticscm-client-gui_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-xlQ+cYjmPQEAyGXO1vtoFNWIvWLsjroUFd4bS0GLccc=";
-+    hash = "sha256-4P/2JNgB7ljH7Ud+IrOiCArY60nSnyW6dpRiuw/9T7c=";
-     nativeBuildInputs = [ dpkg ];
-     downloadToTemp = true;
-     recursiveHash = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537855`
+Commit: [`45ce10c079831fa3fbdc68cd79a59aa54b1d998a`](https://github.com/NixOS/nixpkgs/commit/45ce10c079831fa3fbdc68cd79a59aa54b1d998a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45ce10c079831fa3fbdc68cd79a59aa54b1d998a..pull/537855/head))
+Merge: [`80401e08593bad437e1765709c1c9585c6b687de`](https://github.com/NixOS/nixpkgs/commit/80401e08593bad437e1765709c1c9585c6b687de)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28618083209/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- psysh
