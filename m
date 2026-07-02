@@ -1,27 +1,30 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.9.2 -> 2.10.0, update source
-Date: Thu, 02 Jul 2026 03:54:09 +0000
-Message-ID: <537648.rc3510360597@nixpkgs.nixlore.dev>
-In-Reply-To: <537648.patch.489562d3b1e8@nixpkgs.nixlore.dev>
-References: <537648@nixpkgs.nixlore.dev> <537648.patch.489562d3b1e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.1.6 -> 0.2.0
+Date: Thu, 02 Jul 2026 03:57:49 +0000
+Message-ID: <537609.c4862058831@nixpkgs.nixlore.dev>
+In-Reply-To: <537609@nixpkgs.nixlore.dev>
+References: <537609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537648#discussion_r3510360597
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537609#issuecomment-4862058831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nc/ncdu/package.nix b/pkgs/by-name/nc/ncdu/package.nix
-> @@ -31,7 +36,29 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    done
-> +  '';
-> +
-> +  zigBuildFlags = [
-> +    "--system"
-> +    "zig-system-dir"
-> +  ]
-> +  ++ lib.optional pie "-Dpie=true";
+@r4v3n6101 wants to merge this PR.
 
-`${finalAttrs.deps}` from `zig.fetchDeps` is the *already materialized* `ZIG_GLOBAL_CACHE_DIR/p` tree (see `pkgs/development/compilers/zig/fetcher.nix`), not a directory of `.tar.gz` archives. The current `postPatch` loop tries to `tar -xzf` each entry and then points `--system` at a manually-constructed directory, which is very likely to fail at build time. A simpler and established pattern in nixpkgs is to copy the `fetchDeps` output into `$ZIG_GLOBAL_CACHE_DIR/p` during `postConfigure` (after `zig`’s setup hook creates the cache dir), and then omit `--system` entirely.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
