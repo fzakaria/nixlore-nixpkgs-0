@@ -1,34 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb: 2.28.0 -> 2.28.2
-Date: Thu, 02 Jul 2026 07:30:01 +0000
-Message-ID: <537518.c4863271640@nixpkgs.nixlore.dev>
-In-Reply-To: <537518@nixpkgs.nixlore.dev>
-References: <537518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plumed: 2.10.0 -> 2.10.1
+Date: Thu, 02 Jul 2026 07:30:38 +0000
+Message-ID: <537553.r4615367543@nixpkgs.nixlore.dev>
+In-Reply-To: <537553@nixpkgs.nixlore.dev>
+References: <537553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537518#issuecomment-4863271640
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537553#pullrequestreview-4615367543
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537518`
-Commit: `f4f3cc613ff7a9d0e551f39784591dc39591df3d`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- postgresql15Packages.timescaledb
-- postgresql15Packages.timescaledb-apache
-- postgresql16Packages.timescaledb
-- postgresql16Packages.timescaledb-apache
-- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
-- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
-- postgresql18Packages.timescaledb
-- postgresql18Packages.timescaledb-apache
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
