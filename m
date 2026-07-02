@@ -1,16 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchCargoVendor: make crates.io URL configurable
-Date: Thu, 02 Jul 2026 16:45:25 +0000
-Message-ID: <537057.c4868155221@nixpkgs.nixlore.dev>
-In-Reply-To: <537057@nixpkgs.nixlore.dev>
-References: <537057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean4: pin cmake deps via cmake-content.json; add updateScript
+Date: Thu, 02 Jul 2026 16:48:29 +0000
+Message-ID: <537536.c4868193067@nixpkgs.nixlore.dev>
+In-Reply-To: <537536@nixpkgs.nixlore.dev>
+References: <537536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537057#issuecomment-4868155221
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537536#issuecomment-4868193067
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt Understood, I just undid those changes, looking forward to your feedback on the other changes.
-@SandaruKasa I'll leave the `__structuredAttrs` and `enableParallelBuilding` changes to you.
+Still a PITA as one has to set the lean specific config, that the update bot is not going to update.
