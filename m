@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tideways-cli: 1.2.18 -> 1.2.20
-Date: Thu, 02 Jul 2026 08:00:40 +0000
-Message-ID: <537621.c4863515745@nixpkgs.nixlore.dev>
-In-Reply-To: <537621@nixpkgs.nixlore.dev>
-References: <537621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: 0.9.19 -> 0.9.20
+Date: Thu, 02 Jul 2026 08:00:42 +0000
+Message-ID: <537638.c4863516002@nixpkgs.nixlore.dev>
+In-Reply-To: <537638@nixpkgs.nixlore.dev>
+References: <537638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537621#issuecomment-4863515745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537638#issuecomment-4863516002
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shyim wants to merge this PR.
+@herbetom wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shyim is a maintainer of all touched packages on the master branch.
+- :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: herbetom is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
