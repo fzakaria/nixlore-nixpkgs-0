@@ -1,57 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.should-dsl: modernize
-Date: Thu, 02 Jul 2026 07:19:37 +0000
-Message-ID: <537707.patch.da2a4097c979@nixpkgs.nixlore.dev>
-In-Reply-To: <537707@nixpkgs.nixlore.dev>
-References: <537707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.shellescape: migrate to pyproject
+Date: Thu, 02 Jul 2026 07:20:09 +0000
+Message-ID: <537708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537707/commits/da2a4097c979c5458bf85ad3933ef7ca4b585aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537708
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/should-dsl/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/should-dsl/default.nix b/pkgs/development/python-modules/should-dsl/default.nix
-index fa1266668078..97ae7466caa0 100644
---- a/pkgs/development/python-modules/should-dsl/default.nix
-+++ b/pkgs/development/python-modules/should-dsl/default.nix
-@@ -5,15 +5,17 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "should-dsl";
-   version = "2.1.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "should_dsl";
--    sha256 = "0ai30dxgygwzaj9sgdzyfr9p5b7gwc9piq59nzr4xy5x1zcm7xrn";
-+    hash = "sha256-NvdT2Q+9+E7yt6ngeBPj76xyU3b+t6eTVJ8//3oDIyo=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -21,10 +23,12 @@ buildPythonPackage rec {
-   # There are no tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "should_dsl" ];
-+
-   meta = {
-     description = "Should assertions in Python as clear and readable as possible";
-     homepage = "https://github.com/nsi-iff/should-dsl";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jluttine ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537708
+base-commit: 862f55cbb2784218f5a105782d5e50b2c2aec89e
