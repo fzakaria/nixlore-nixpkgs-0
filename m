@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2026-05-08 -> 0-unstable-2026-06-25
-Date: Thu, 02 Jul 2026 09:25:26 +0000
-Message-ID: <537524.merged.1782984326@nixpkgs.nixlore.dev>
-In-Reply-To: <537524@nixpkgs.nixlore.dev>
-References: <537524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 30.2.4 -> 30.2.6
+Date: Thu, 02 Jul 2026 09:25:54 +0000
+Message-ID: <537510.c4864214964@nixpkgs.nixlore.dev>
+In-Reply-To: <537510@nixpkgs.nixlore.dev>
+References: <537510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537510#issuecomment-4864214964
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 713fd436b8f4bd3c812b6f413626101db3d7c9cd.
+Successfully created backport PR for `release-26.05`:
+- #537743
