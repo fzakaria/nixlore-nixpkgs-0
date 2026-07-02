@@ -1,105 +1,80 @@
 From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] pappl2: init at early alpha
-Date: Thu, 02 Jul 2026 19:21:46 +0000
-Message-ID: <537916.patch.8f890fb90bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] ipp-usb3: init at v0.9.34
+Date: Thu, 02 Jul 2026 19:21:47 +0000
+Message-ID: <537916.patch.e87238cfcf3d@nixpkgs.nixlore.dev>
 In-Reply-To: <537916@nixpkgs.nixlore.dev>
 References: <537916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537916/commits/8f890fb90bf6322f990f527fb2c5f8a34d116082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537916/commits/e87238cfcf3d26fea6c0188911af1769c5c6ac3d
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pappl2/package.nix | 80 ++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/pa/pappl2/package.nix
+ pkgs/by-name/ip/ipp-usb3/package.nix | 55 ++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/ip/ipp-usb3/package.nix
 
-diff --git a/pkgs/by-name/pa/pappl2/package.nix b/pkgs/by-name/pa/pappl2/package.nix
+diff --git a/pkgs/by-name/ip/ipp-usb3/package.nix b/pkgs/by-name/ip/ipp-usb3/package.nix
 new file mode 100644
-index 000000000000..1d801f919f76
+index 000000000000..96fa0bc4a448
 --- /dev/null
-+++ b/pkgs/by-name/pa/pappl2/package.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/ip/ipp-usb3/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  stdenv,
++  buildGoModule,
 +  fetchFromGitHub,
 +  pkg-config,
-+  libcups3,
-+  avahi,
-+  zlib,
-+  libjpeg,
-+  libpng,
 +  libusb1,
-+  pam,
-+  openssl,
++  avahi,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pappl";
-+  version = "2.0b1-unstable-2026-07-01";
++buildGoModule (finalAttrs: {
++  pname = "ipp-usb";
++  version = "0.9.34";
 +
 +  src = fetchFromGitHub {
-+    owner = "nick-linux8";
-+    repo = "pappl";
-+    rev = "72f5138a00b986d98c0335ad6965d0fa514e530a";
-+    hash = "sha256-Zks9RlNis6LW87XfsGnG/lCzErMtCmtbRrY+AOgKDqU=";
++    owner = "OpenPrinting";
++    repo = "ipp-usb";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-4xZf8Q1MfQcB13vHRdb8dQyZWrwnJzubdi+zln1lRc8=";
 +  };
 +
 +  __structuredAttrs = true;
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+    "lib"
-+  ];
++  vendorHash = null;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
++  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    libcups3
-+    avahi
-+    zlib
-+    libjpeg
-+    libpng
 +    libusb1
-+    openssl
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isLinux pam;
++    avahi
++  ];
 +
 +  strictDeps = true;
 +
-+  configureFlags = [
-+    "--prefix=${placeholder "out"}"
-+    "--with-papplstatedir=/var/lib"
-+    "--with-papplsockdir=/run"
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [ "--disable-libpam" ];
++  env.CGO_ENABLED = "1";
 +
-+  postFixup = ''
-+    pc="$dev/lib/pkgconfig/pappl2.pc"
-+    if [ -f "$pc" ]; then
-+      # Requires: line exists but is empty — replace it in place
-+      sed -i 's/^Requires:[[:space:]]*$/Requires: cups3/' "$pc"
-+      echo "patched pappl2.pc:"
-+      cat "$pc"
-+    fi
++  postInstall = ''
++    install -Dm444 ipp-usb.conf -t "$out/share/ipp-usb"
++    install -Dm444 ipp-usb.8 -t "$out/share/man/man8"
++    cp -r ipp-usb-quirks "$out/share/ipp-usb/quirks"
++
++    install -Dm444 systemd-udev/*.rules -t "$out/lib/udev/rules.d"
++    install -Dm444 systemd-udev/*.service -t "$out/lib/systemd/system"
 +  '';
 +
 +  meta = {
-+    description = "PAPPL printer application framework, built as pappl2 against libcups3";
-+    homepage = "https://github.com/michaelrsweet/pappl";
-+    license = with lib.licenses; [
-+      asl20
-+    ];
++    description = "HTTP reverse proxy exposing IPP-over-USB printers/scanners as local IPP/eSCL services";
++    homepage = "https://github.com/OpenPrinting/ipp-usb";
++    license = lib.licenses.bsd2;
++    mainProgram = "ipp-usb";
 +    maintainers = with lib.maintainers; [
 +      nick-linux
 +    ];
-+    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
 +  };
 +})
