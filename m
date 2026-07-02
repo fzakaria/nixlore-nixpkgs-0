@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 5.2.0 -> 5.3.0
-Date: Thu, 02 Jul 2026 16:03:13 +0000
-Message-ID: <537860.patch.af53f654b196@nixpkgs.nixlore.dev>
-In-Reply-To: <537860@nixpkgs.nixlore.dev>
-References: <537860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-kiosk: 0.31.0 -> 0.39.3
+Date: Thu, 02 Jul 2026 16:03:23 +0000
+Message-ID: <537843.rc3514478326@nixpkgs.nixlore.dev>
+In-Reply-To: <537843.patch.0f6ad288ba28@nixpkgs.nixlore.dev>
+References: <537843@nixpkgs.nixlore.dev> <537843.patch.0f6ad288ba28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537860/commits/af53f654b196f4d3083a35463017ef31fff21e4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537843#discussion_r3514478326
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
+> @@ -3,68 +3,61 @@
+> [...]
+> +    hash = "sha256-ByszLd5y0J9hHjG/ZNVuXzC+tdTdQbBortuyxIFoXdQ=";
+>    };
+>  
+>    # Delete vendor directory to regenerate it consistently across platforms
+> +  # go.mod requires Go 1.26.4 but nixpkgs has Go 1.26.x
+>    postPatch = ''
+>      rm -rf vendor
+> +    substituteInPlace go.mod --replace-fail 'go 1.26.4' 'go 1.26'
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index f1cc52d211f5..54b5bece0a47 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "5.2.0";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     tag = "v${version}";
--    hash = "sha256-sKfsPn8CV62TXY0LoquQYEUgSBVDRiKW0Z3/py1RFng=";
-+    hash = "sha256-Vq1CJcneoFYGlQjJgAZsPN8kR/xrnsF7abG7HACkdKA=";
-   };
- 
--  vendorHash = "sha256-1cYmWaj6gvmM6207dj8E7kVKIOJlS4js9EwNXhnv13A=";
-+  vendorHash = "sha256-aEM+iHtwy/axoI5KwG2BnqSYKEwmuUPr5KcmdaO1mho=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Is go this sensitive for the patch version? It built for me on x86_64-linux when I removed this line.
