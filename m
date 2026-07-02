@@ -1,19 +1,51 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plan for merging coqPackages and rocqPackages.
-Date: Thu, 02 Jul 2026 14:19:58 +0000
-Message-ID: <537813.c4866761580@nixpkgs.nixlore.dev>
-In-Reply-To: <537813@nixpkgs.nixlore.dev>
-References: <537813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lerobot: disable flaky test
+Date: Thu, 02 Jul 2026 14:20:00 +0000
+Message-ID: <537822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537813#issuecomment-4866761580
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537822
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i strongly agree with this. also i feel like there's the need of cleaning up meta-fetch logic that's used by both coq scope and rocq scope (though this will cause pretty big change in coq-nix-toolbox
+discovered in https://github.com/NixOS/nixpkgs/pull/528833#issuecomment-4865692485
 
-Maybe in the newly merged scope, we can try and experiment by-name discoveries of packages
+full log: https://gist.github.com/pbsbot/ec0c610cc2d36b8803182649d61c6d63
 
-ref https://github.com/NixOS/nixpkgs/issues/436776
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537822
+base-commit: da9a8e9ae6b6b4b045c6ce09503f8c44032d894e
