@@ -1,42 +1,54 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.145.0 -> 1.146.0
-Date: Thu, 02 Jul 2026 18:33:34 +0000
-Message-ID: <537900.patch.0f2d4e38342b@nixpkgs.nixlore.dev>
-In-Reply-To: <537900@nixpkgs.nixlore.dev>
-References: <537900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nut: 2.8.4 -> 2.8.5
+Date: Thu, 02 Jul 2026 18:34:03 +0000
+Message-ID: <537685.c4869345295@nixpkgs.nixlore.dev>
+In-Reply-To: <537685@nixpkgs.nixlore.dev>
+References: <537685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537900/commits/0f2d4e38342b8fedb23c3654fe76691b481a9b2c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537685#issuecomment-4869345295
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.146.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.145.0...v1.146.0
+## :x: `nixpkgs-review` result
 
-(cherry picked from commit 57c2e76cd4cf8b5bc78d99bca2ae7489c5e695b1)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537685`
+Commit: [`4adb9cf87e13ac5215f6daf158a05509ae402061`](https://github.com/NixOS/nixpkgs/commit/4adb9cf87e13ac5215f6daf158a05509ae402061) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4adb9cf87e13ac5215f6daf158a05509ae402061..pull/537685/head))
+Merge: [`8edd1e016b92bfdd7c50e831873676d1cfc50030`](https://github.com/NixOS/nixpkgs/commit/8edd1e016b92bfdd7c50e831873676d1cfc50030)
+
+Triggered by @tree-sapii (144389458)
+Logs: https://github.com/tree-sapii/nixpkgs-review-gha/actions/runs/28568788047/attempts/2
+
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:x: 2 packages failed to build:
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 710d39a63429..484d203349d1 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.145.0";
-+  version = "1.146.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nKG2ei1Gn1mU5TtD5YLYUHaJrM4fSxm/uUdY4tIGeVE=";
-+    hash = "sha256-EWRVbUeugyLsExP3NyPVLd7v2kwbRg5OjFg2WAY1FuM=";
-   };
- 
-   vendorHash = null;
+- indi-3rdparty.indi-nut
+- indi-full-nonfree
+:white_check_mark: 1 package built:
+
+- nut
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- indi-3rdparty.indi-nut
+- indi-full-nonfree
+:white_check_mark: 1 package built:
+
+- nut
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nut
