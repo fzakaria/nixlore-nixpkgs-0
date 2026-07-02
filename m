@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_7_0: remove
-Date: Thu, 02 Jul 2026 23:36:07 +0000
-Message-ID: <536138.closed.1783035367@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 23:36:08 +0000
+Message-ID: <536138.reopened.1783035368@nixpkgs.nixlore.dev>
 In-Reply-To: <536138@nixpkgs.nixlore.dev>
 References: <536138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
