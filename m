@@ -1,53 +1,76 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioping: Fix cross compilation
-Date: Thu, 02 Jul 2026 06:54:54 +0000
-Message-ID: <537698.patch.9365e41dd2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <537698@nixpkgs.nixlore.dev>
-References: <537698@nixpkgs.nixlore.dev>
+Subject: nixos/kea: include in settings
+Date: Thu, 02 Jul 2026 06:55:43 +0000
+Message-ID: <537699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537698/commits/9365e41dd2c87c48f33bfcd8fe0e231f901fcfe4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537699
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b265f0d684fa43dc53f0d6bd7781a7a38cb539cd)
----
- pkgs/by-name/io/ioping/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/io/ioping/package.nix b/pkgs/by-name/io/ioping/package.nix
-index 125a3ab42eb2..7f2a08763bab 100644
---- a/pkgs/by-name/io/ioping/package.nix
-+++ b/pkgs/by-name/io/ioping/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  pkgsCross,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -15,13 +16,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-9lJEjns8ttjgI52ZXeWgL77GMd7o7IvefBJ5UH9y9ks=";
-   };
- 
--  makeFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "CC:=$(CC)"
-+  ];
- 
-   outputs = [
-     "out"
-     "man"
-   ];
- 
-+  passthru.tests = {
-+    aarch64-cross = pkgsCross.aarch64-multiplatform.ioping;
-+  };
-+
-   meta = {
-     description = "Disk I/O latency measuring tool";
-     maintainers = with lib.maintainers; [ raskin ];
+- Unstable (26.11)
+
+### Describe the bug
+
+In settings it's impossible to specify files inclusion:
+
+Kea docs: https://kea.readthedocs.io/en/latest/arm/config.html#configuration-files-inclusion
+
+It's a very useful feature as for example you could keep your static leases in a separate static file, apart from nixos configuration.
+
+### Steps to reproduce
+
+-
+
+### Expected behaviour
+
+there should be a way to declare:
+```
+<?include "[PATH]"?>
+```
+-
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+current nixpkgs master
+
+### Notify maintainers
+
+@mweinelt
+@fpletz
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537699
