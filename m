@@ -1,44 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastmri: cleanup, add missing test dependency
+Subject: [PATCH 4/5] vtk: propagate qttools
 Date: Thu, 02 Jul 2026 08:16:05 +0000
-Message-ID: <537715.c4863638924@nixpkgs.nixlore.dev>
-In-Reply-To: <537715@nixpkgs.nixlore.dev>
-References: <537715@nixpkgs.nixlore.dev>
+Message-ID: <537721.patch.795a776aac5c@nixpkgs.nixlore.dev>
+In-Reply-To: <537721@nixpkgs.nixlore.dev>
+References: <537721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537715#issuecomment-4863638924
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537721/commits/795a776aac5c6b33ac910693880f6b5287594817
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537715`
-Commit: `df9b11b953eb7b28fad63ec081fe0eff21ae03ee`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/pa/parmmg/package.nix         | 9 ++++++---
+ pkgs/development/libraries/vtk/generic.nix | 3 +--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.fastmri
-- python314Packages.fastmri
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.fastmri
-- python314Packages.fastmri
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.fastmri
-- python314Packages.fastmri
+diff --git a/pkgs/by-name/pa/parmmg/package.nix b/pkgs/by-name/pa/parmmg/package.nix
+index 0d1681c04f2c..9623b341eb53 100644
+--- a/pkgs/by-name/pa/parmmg/package.nix
++++ b/pkgs/by-name/pa/parmmg/package.nix
+@@ -10,10 +10,13 @@
+   metis,
+   mmg,
+   scotch,
+-  vtk-full,
++  vtk,
+   withVtk ? true,
+   testers,
+ }:
++let
++  vtk-mpi = vtk.override { mpiSupport = true; };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "parmmg";
+   version = "1.5.0";
+@@ -53,10 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
+     scotch
+     (mmg.override {
+       inherit withVtk;
+-      vtk = vtk-full;
++      vtk = vtk-mpi;
+     })
+   ]
+-  ++ lib.optional withVtk vtk-full;
++  ++ lib.optional withVtk vtk-mpi;
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 536499f718aa..b09439d68196 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -169,7 +169,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libxrender
+     libxcursor
+   ]
+-  ++ lib.optional withQt6 qt6.qttools
+   ++ lib.optional mpiSupport mpi
+   ++ lib.optional pythonSupport tk;
+ 
+@@ -219,6 +218,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     gl2ps
+   ]
++  ++ lib.optionals withQt6 [ qt6.qttools ]
+   # create meta package providing dist-info for python3Pacakges.vtk that common cmake build does not do
+   ++ lib.optionals pythonSupport [
+     (python3Packages.mkPythonMetaPackage {
+@@ -319,7 +319,6 @@ stdenv.mkDerivation (finalAttrs: {
+         package = finalAttrs.finalPackage;
+ 
+         nativeBuildInputs = lib.optionals withQt6 [
+-          qt6.qttools
+           qt6.wrapQtAppsHook
+         ];
+       };
