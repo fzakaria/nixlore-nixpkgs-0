@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.17.9 -> 1.17.12
-Date: Thu, 02 Jul 2026 15:26:30 +0000
-Message-ID: <537299.merged.1783005990@nixpkgs.nixlore.dev>
-In-Reply-To: <537299@nixpkgs.nixlore.dev>
-References: <537299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/fixed-point-arguments: restructure chapter to make it more approachable
+Date: Thu, 02 Jul 2026 15:27:48 +0000
+Message-ID: <537509.r4618884783@nixpkgs.nixlore.dev>
+In-Reply-To: <537509@nixpkgs.nixlore.dev>
+References: <537509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537299
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537509#pullrequestreview-4618884783
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a52f5f766d518dd63db455caaae3195091dd50a.
+I'm a bit late to the party.
+
+Thank you so much [Johannes](https://github.com/hsjobeki) and [Valentin](https://github.com/fricklerhandwerk) for rephrasing this chapter! It is now so much cleaner and pleasant to read!
