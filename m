@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] c3nav: init at 39c3; nixos/c3nav: init
-Date: Thu, 02 Jul 2026 13:22:59 +0000
-Message-ID: <534671.rc3513343429@nixpkgs.nixlore.dev>
-In-Reply-To: <534671.rc3513149715@nixpkgs.nixlore.dev>
-References: <534671@nixpkgs.nixlore.dev> <534671.rc3513149715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 26.04.0.73 -> 26.04.0.105
+Date: Thu, 02 Jul 2026 13:25:18 +0000
+Message-ID: <534861.c4866221745@nixpkgs.nixlore.dev>
+In-Reply-To: <534861@nixpkgs.nixlore.dev>
+References: <534861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534671#discussion_r3513343429
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534861#issuecomment-4866221745
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/c3nav.nix b/nixos/modules/services/web-apps/c3nav.nix
-> @@ -0,0 +1,484 @@
-> [...]
-> +        recommendedProxySettings = lib.mkDefault true;
-> +        recommendedTlsSettings = lib.mkDefault true;
-> +        upstreams.c3nav.servers."unix:/run/c3nav/c3nav.sock" = { };
-> +        virtualHosts.${cfg.nginx.domain} = {
-> +          extraConfig = ''
-> +            more_set_headers "Referrer-Policy: same-origin";
-> +            more_set_headers "X-Content-Type-Options: nosniff";
-> +          '';
-
-It is loaded per default
+I just downloaded and got the same hash as the PR again. Make sure you're grabbing the correct download. We're using the technical preview with gcc 11 support, the error message should link to it properly.
