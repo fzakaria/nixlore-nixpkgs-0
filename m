@@ -1,27 +1,36 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.1.6 -> 1.1.7
+Subject: [PATCH 4/4] nixos/music-assistant: use go-librespot for spotify_connect
 Date: Thu, 02 Jul 2026 13:56:45 +0000
-Message-ID: <537801.c4866528473@nixpkgs.nixlore.dev>
-In-Reply-To: <537801@nixpkgs.nixlore.dev>
-References: <537801@nixpkgs.nixlore.dev>
+Message-ID: <537811.patch.59395418b0c0@nixpkgs.nixlore.dev>
+In-Reply-To: <537811@nixpkgs.nixlore.dev>
+References: <537811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537801#issuecomment-4866528473
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811/commits/59395418b0c067afb0349784cf90d76c872ef9d4
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537801`
-Commit: `4ad5fc1a04f1307c10ae2cbfe3d1032d2dfdf0b5`
-
 ---
-### `x86_64-linux`
+ nixos/modules/services/audio/music-assistant.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-  :white_check_mark: 1 package built:
-
-- tombi
+diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
+index 8be485f1ec76..be69ad9ba057 100644
+--- a/nixos/modules/services/audio/music-assistant.nix
++++ b/nixos/modules/services/audio/music-assistant.nix
+@@ -146,9 +146,12 @@ in
+         ++ lib.optionals (lib.elem "airplay_receiver" cfg.providers) [
+           shairport-sync
+         ]
+-        ++ lib.optionals (lib.elem "spotify" cfg.providers || lib.elem "spotify_connect" cfg.providers) [
++        ++ lib.optionals (lib.elem "spotify" cfg.providers) [
+           librespot-ma
+         ]
++        ++ lib.optionals (lib.elem "spotify_connect" cfg.providers) [
++          go-librespot
++        ]
+         ++ lib.optionals (lib.elem "snapcast" cfg.providers) [
+           snapcast
+         ]
