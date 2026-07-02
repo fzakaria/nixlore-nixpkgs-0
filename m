@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.55 -> 0.0.56
-Date: Thu, 02 Jul 2026 08:22:47 +0000
-Message-ID: <537632.merged.1782980567@nixpkgs.nixlore.dev>
-In-Reply-To: <537632@nixpkgs.nixlore.dev>
-References: <537632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.19 -> 0.9.20
+Date: Thu, 02 Jul 2026 08:23:48 +0000
+Message-ID: <537717.r4615718927@nixpkgs.nixlore.dev>
+In-Reply-To: <537717@nixpkgs.nixlore.dev>
+References: <537717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537632
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537717#pullrequestreview-4615718927
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 4c71d50f5a414840ba71e856a59724f40e7c06ae.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
