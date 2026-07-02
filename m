@@ -1,38 +1,51 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keka: 1.6.0 -> 1.6.7
-Date: Thu, 02 Jul 2026 14:52:11 +0000
-Message-ID: <537832.patch.d6b5a6979f9d@nixpkgs.nixlore.dev>
-In-Reply-To: <537832@nixpkgs.nixlore.dev>
-References: <537832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mitm-cache: fetch: drop query
+Date: Thu, 02 Jul 2026 14:56:51 +0000
+Message-ID: <537833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537832/commits/d6b5a6979f9d350a2cac259b1381f659e8ccc73b
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537833
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aonez/Keka/releases/tag/v1.6.7
-Diff: https://github.com/aonez/Keka/compare/v1.6.0...v1.6.7
----
- pkgs/by-name/ke/keka/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+mitm-cache ignores the query:
+https://github.com/chayleaf/mitm-cache/blob/382b822/src/main.rs#L90
 
-diff --git a/pkgs/by-name/ke/keka/package.nix b/pkgs/by-name/ke/keka/package.nix
-index b9b6aab74111..2dbdb9d454bc 100644
---- a/pkgs/by-name/ke/keka/package.nix
-+++ b/pkgs/by-name/ke/keka/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "keka";
--  version = "1.6.0";
-+  version = "1.6.7";
- 
-   src = fetchzip {
-     url = "https://github.com/aonez/Keka/releases/download/v${finalAttrs.version}/Keka-${finalAttrs.version}.zip";
--    hash = "sha256-E0KvDgjx86myZk5+QsydonDaT31CS+B1QGOUXCOaJxY=";
-+    hash = "sha256-6zC8lQLkJ/Qppyo3XwK6fy4f/bLsIg0L+4GwFfiVlvg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+This fixes fetching URLs with query parameters.
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537833
+base-commit: 51f94999233f7a58fea13cd96659194b286f6174
