@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchtune: drop (unmaintained)
-Date: Thu, 02 Jul 2026 20:22:53 +0000
-Message-ID: <537830.merged.1783023773@nixpkgs.nixlore.dev>
-In-Reply-To: <537830@nixpkgs.nixlore.dev>
-References: <537830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] hypr*: Enable separateDebugInfo
+Date: Thu, 02 Jul 2026 20:23:42 +0000
+Message-ID: <537866.merged.1783023822@nixpkgs.nixlore.dev>
+In-Reply-To: <537866@nixpkgs.nixlore.dev>
+References: <537866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537830
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537866
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f0825febe33fcda9a8477982f4ff58806229090.
+Merged into master as 1eec389aeb2d481ba79edd763b7b7b1f998dae5a.
