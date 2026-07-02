@@ -1,52 +1,54 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pinentry-mac: fix build
-Date: Thu, 02 Jul 2026 07:32:03 +0000
-Message-ID: <537712.patch.3aa4bf236f9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gtk-mac-integration: Fix build on darwin
+Date: Thu, 02 Jul 2026 07:32:04 +0000
+Message-ID: <537712.patch.30585245b959@nixpkgs.nixlore.dev>
 In-Reply-To: <537712@nixpkgs.nixlore.dev>
 References: <537712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537712/commits/3aa4bf236f9cc482420331fdbe805465e37fc564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537712/commits/30585245b95977313ae04446f15f1447818be62e
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pinentry/mac.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/gt/gtk-mac-integration/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-index 6b354ef48d23..fd9dee1723a7 100644
---- a/pkgs/tools/security/pinentry/mac.nix
-+++ b/pkgs/tools/security/pinentry/mac.nix
-@@ -10,6 +10,8 @@
-   common-updater-scripts,
-   writers,
-   re-plistbuddy,
+diff --git a/pkgs/by-name/gt/gtk-mac-integration/package.nix b/pkgs/by-name/gt/gtk-mac-integration/package.nix
+index 19976e462e15..26b30559c991 100644
+--- a/pkgs/by-name/gt/gtk-mac-integration/package.nix
++++ b/pkgs/by-name/gt/gtk-mac-integration/package.nix
+@@ -9,6 +9,8 @@
+   gtk ? gtk3,
+   gtk3,
+   gobject-introspection,
 +  # TODO: Clean up on `staging`
 +  llvmPackages,
  }:
  
  stdenv.mkDerivation rec {
-@@ -47,6 +49,8 @@ stdenv.mkDerivation rec {
-     makeBinaryWrapper
-     texinfo
-     re-plistbuddy
+@@ -28,6 +30,8 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gtk-doc
+     gobject-introspection
 +    # TODO: Clean up on `staging`
 +    llvmPackages.lld
    ];
- 
-   configureFlags = [
-@@ -56,6 +60,11 @@ stdenv.mkDerivation rec {
-     "--with-libassuan-prefix=${libassuan.dev}"
-   ];
+   buildInputs = [ glib ];
+   propagatedBuildInputs = [ gtk ];
+@@ -36,6 +40,13 @@ stdenv.mkDerivation rec {
+     gtkdocize
+   '';
  
 +  # Fix for ld64 hardening issue
 +  #
 +  # TODO: Clean up on `staging`
-+  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  };
 +
-   installPhase = ''
-     mkdir -p $out/Applications $out/bin
-     mv macosx/pinentry-mac.app $out/Applications
+   meta = {
+     description = "Provides integration for GTK applications into the Mac desktop";
+     license = lib.licenses.lgpl21;
