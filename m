@@ -1,24 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Thu, 02 Jul 2026 17:21:52 +0000
-Message-ID: <536489.rc3514953986@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 18:10:49 +0000
+Message-ID: <536489.rc3515230509@nixpkgs.nixlore.dev>
+In-Reply-To: <536489.rc3511227908@nixpkgs.nixlore.dev>
+References: <536489@nixpkgs.nixlore.dev> <536489.rc3511227908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3514953986
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3515230509
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscad/wrapper.nix b/pkgs/by-name/op/openscad/wrapper.nix
-> @@ -9,15 +9,15 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2672,6 +2672,8 @@ with pkgs;
+>      openrgb-plugin-hardwaresync
+>    ];
 >  
->  f:
->  
-> -assert lib.assertMsg (builtins.isFunction f)
-> -  "openscad.withPackages: Expected a function (e.g., 'ps: [ ps.bosl2 ]'), but received a ${builtins.typeOf f}.";
-> +assert lib.assertMsg (lib.isFunction f || (lib.isAttrs f && f ? __functor))
+> +  openscadPackages = dontRecurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
 
-`lib.isFunction` treats a callable-set as a function.
+I understand, thank you for clarifying
