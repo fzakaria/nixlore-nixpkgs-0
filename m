@@ -1,25 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: minor refactor
-Date: Thu, 02 Jul 2026 15:48:49 +0000
-Message-ID: <537519.c4867625794@nixpkgs.nixlore.dev>
-In-Reply-To: <537519@nixpkgs.nixlore.dev>
-References: <537519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.protego: 0.6.1 -> 0.6.2
+Date: Thu, 02 Jul 2026 15:49:34 +0000
+Message-ID: <537428.merged.1783007374@nixpkgs.nixlore.dev>
+In-Reply-To: <537428@nixpkgs.nixlore.dev>
+References: <537428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537519#issuecomment-4867625794
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537428
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my config:
-```
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
-```
+Merged into master as 24dec790d79e32ee01b00081076dd007bbd14633.
