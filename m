@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.awkward: 2.9.1 -> 2.10.0
-Date: Thu, 02 Jul 2026 22:31:29 +0000
-Message-ID: <537935.c4870994078@nixpkgs.nixlore.dev>
-In-Reply-To: <537935@nixpkgs.nixlore.dev>
-References: <537935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyannote-audio: add undeclared pyyaml dependency
+Date: Thu, 02 Jul 2026 22:35:31 +0000
+Message-ID: <537964.c4871014528@nixpkgs.nixlore.dev>
+In-Reply-To: <537964@nixpkgs.nixlore.dev>
+References: <537964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537935#issuecomment-4870994078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537964#issuecomment-4871014528
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,41 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 537935`
-Commit: `000a904846b5100f4cfc6b3925c2fe4b315597ca`
+Command: `nixpkgs-review pr 537964`
+Commit: `aa3aea3241a4d392cec493cfcab73e05ca1003bf`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.awkward
-- python313Packages.awkward-cpp
-- python313Packages.awkward-pandas
-- python313Packages.correctionlib
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.awkward
-- python314Packages.awkward-cpp
-- python314Packages.awkward-pandas
-- python314Packages.correctionlib
-- python314Packages.mplhep
-- python314Packages.uproot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.awkward
-- python313Packages.awkward-cpp
-- python313Packages.awkward-pandas
-- python313Packages.correctionlib
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.awkward
-- python314Packages.awkward-cpp
-- python314Packages.awkward-pandas
-- python314Packages.correctionlib
-- python314Packages.mplhep
-- python314Packages.uproot
+- python313Packages.pyannote-audio
+- whisperx (python313Packages.whisperx)
+- python314Packages.pyannote-audio
+- python314Packages.whisperx
+- whisper-ctranslate2
