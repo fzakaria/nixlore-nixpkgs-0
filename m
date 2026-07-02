@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matrix-authentication-service: fail read secret file
-Date: Thu, 02 Jul 2026 17:32:51 +0000
-Message-ID: <537365.c4868735949@nixpkgs.nixlore.dev>
-In-Reply-To: <537365@nixpkgs.nixlore.dev>
-References: <537365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: replace gnu parallel with xargs for paralellism
+Date: Thu, 02 Jul 2026 17:37:17 +0000
+Message-ID: <537418.merged.1783013837@nixpkgs.nixlore.dev>
+In-Reply-To: <537418@nixpkgs.nixlore.dev>
+References: <537418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537365#issuecomment-4868735949
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537418
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also voting for 3, just be aware that LoadCredential does not (currently) work with reload, you have to restart the unit to refresh the credentials.
+Merged into master as ce3a43579d3f4feacf7175bfc60abba833b93a09.
