@@ -1,17 +1,24 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydriller: 2.9 -> 2.10
-Date: Thu, 02 Jul 2026 06:16:27 +0000
-Message-ID: <537688.r4614965818@nixpkgs.nixlore.dev>
-In-Reply-To: <537688@nixpkgs.nixlore.dev>
-References: <537688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] filebeat8: 8.19.16 -> 8.19.17
+Date: Thu, 02 Jul 2026 06:16:43 +0000
+Message-ID: <537689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537688#pullrequestreview-4614965818
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #536006.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537689
+base-commit: a88cc24d9d9e9a89614298fe908aba6d289654d3
