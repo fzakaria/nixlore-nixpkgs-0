@@ -1,49 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Kansattica" <Kansattica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.9.2 -> 2.10.0, update source
-Date: Thu, 02 Jul 2026 18:50:17 +0000
-Message-ID: <537648.c4869470336@nixpkgs.nixlore.dev>
-In-Reply-To: <537648@nixpkgs.nixlore.dev>
-References: <537648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] peertube: 8.1.8 -> 8.2.2
+Date: Thu, 02 Jul 2026 18:51:15 +0000
+Message-ID: <537906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537648#issuecomment-4869470336
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537906
+X-GitHub-Login: Kansattica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Important security fix.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+According to https://github.com/Chocobozzz/PeerTube/blob/develop/CHANGELOG.md, version 8.2.2 contains urgent security fixes.  Otherwise just a version bump.
 
-Command: `nixpkgs-review pr 537648`
-Commit: [`489562d3b1e895ac40b02ae8766093095b27641d`](https://github.com/NixOS/nixpkgs/commit/489562d3b1e895ac40b02ae8766093095b27641d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/489562d3b1e895ac40b02ae8766093095b27641d..pull/537648/head))
-Merge: [`45b0fabdacbf4cd5aa1641ed34d90565ad94c145`](https://github.com/NixOS/nixpkgs/commit/45b0fabdacbf4cd5aa1641ed34d90565ad94c145)
+## Things done
 
-Triggered by @tree-sapii (144389458)
-Logs: https://github.com/tree-sapii/nixpkgs-review-gha/actions/runs/28562992890/attempts/2
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- ncdu
-- ncdu_1
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- ncdu
-- ncdu_1
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- ncdu
-- ncdu_1
+GitHub: https://github.com/NixOS/nixpkgs/pull/537906
+base-commit: 1c0fc59a961424afd95e00966e6b6021b65ef605
