@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.molecule: 26.4.0 -> 26.6.0
-Date: Thu, 02 Jul 2026 15:39:11 +0000
-Message-ID: <537246.merged.1783006751@nixpkgs.nixlore.dev>
-In-Reply-To: <537246@nixpkgs.nixlore.dev>
-References: <537246@nixpkgs.nixlore.dev>
+Subject: Re: nixos/matrix-authentication-service: fail read secret file
+Date: Thu, 02 Jul 2026 15:39:53 +0000
+Message-ID: <537365.c4867546744@nixpkgs.nixlore.dev>
+In-Reply-To: <537365@nixpkgs.nixlore.dev>
+References: <537365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537246
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537365#issuecomment-4867546744
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd06b679d8d8f33dc1ede003d3b9da4594ce9fe7.
+I am definitely in favor of solution 3 because it keeps the hardening provided by `DynamicUser=` and @Ma27 pointed out that it is okay to manually interpolate `$CREDENTIALS_DIRECTORY` as `/run/credentials/${unitName}`.
