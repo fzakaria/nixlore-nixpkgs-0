@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.4.10 -> 3.4.12
+Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.11 -> 36.0.12
 Date: Thu, 02 Jul 2026 15:27:58 +0000
-Message-ID: <537596.merged.1783006078@nixpkgs.nixlore.dev>
-In-Reply-To: <537596@nixpkgs.nixlore.dev>
-References: <537596@nixpkgs.nixlore.dev>
+Message-ID: <537669.r4618963846@nixpkgs.nixlore.dev>
+In-Reply-To: <537669@nixpkgs.nixlore.dev>
+References: <537669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537596
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537669#pullrequestreview-4618963846
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 83c911be365604dcb4882df8de42ffa04ed7c1bc.
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
