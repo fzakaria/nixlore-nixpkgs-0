@@ -1,15 +1,15 @@
 From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
-Date: Thu, 02 Jul 2026 08:23:09 +0000
-Message-ID: <537429.c4863694724@nixpkgs.nixlore.dev>
-In-Reply-To: <537429@nixpkgs.nixlore.dev>
-References: <537429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systems: add wasip2
+Date: Thu, 02 Jul 2026 08:25:41 +0000
+Message-ID: <537433.c4863714837@nixpkgs.nixlore.dev>
+In-Reply-To: <537433@nixpkgs.nixlore.dev>
+References: <537433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#issuecomment-4863694724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537433#issuecomment-4863714837
 X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks - actually, that's early enough, in configurePhase, that I can hit it myself, so that's fixed and now firefox-unwrapped gets into buildPhase.
+One more wrinkle that should at least be thought about before merging: making sure `NIX_LDFLAGS` always gets applied the correct amount of times. If a wrapped wasm-component-ld invokes a wrapped wasm-ld, flags might get duplicated. The right thing is probably wrapped wasm-component-ld invoking an unwrapped wasm-ld, so that you can set flags specific to wasm-component-ld in `NIX_LDFLAGS`.
