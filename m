@@ -1,17 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: add shell completions
-Date: Thu, 02 Jul 2026 08:01:49 +0000
-Message-ID: <537602.r4615568709@nixpkgs.nixlore.dev>
-In-Reply-To: <537602@nixpkgs.nixlore.dev>
-References: <537602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tideways-cli: 1.2.18 -> 1.2.20
+Date: Thu, 02 Jul 2026 08:05:50 +0000
+Message-ID: <537621.merged.1782979550@nixpkgs.nixlore.dev>
+In-Reply-To: <537621@nixpkgs.nixlore.dev>
+References: <537621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537602#pullrequestreview-4615568709
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Kupac <Kupac@users.noreply.github.com>
+Merged into master as 630e6d1a30aff8b3c77c12ac063666e1f845e135.
