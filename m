@@ -1,49 +1,55 @@
-From: "FrdrCkII" <FrdrCkII@users.noreply.github.com>
+From: "FrdrCkII" <FrdrCkII@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/emptty: init module
-Date: Thu, 02 Jul 2026 14:18:09 +0000
-Message-ID: <537820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emptty: drop libx11 dependency and add x11Support option
+Date: Thu, 02 Jul 2026 14:18:10 +0000
+Message-ID: <537820.patch.847c4ebc8efb@nixpkgs.nixlore.dev>
+In-Reply-To: <537820@nixpkgs.nixlore.dev>
+References: <537820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537820/commits/847c4ebc8efb76737752a47d563d1d55f486a1fc
 X-GitHub-Login: FrdrCkII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added a NixOS module for [emptty](https://github.com/tvrzna/emptty) display manager.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537820
-base-commit: 89398540ce75cbf329217a5d8c1abb1ff5e5130f
+ pkgs/by-name/em/emptty/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/em/emptty/package.nix b/pkgs/by-name/em/emptty/package.nix
+index 5f63898830a3..f6847f142269 100644
+--- a/pkgs/by-name/em/emptty/package.nix
++++ b/pkgs/by-name/em/emptty/package.nix
+@@ -2,9 +2,12 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
+-  libx11,
+   pam,
+   stdenv,
++  util-linux,
++  x11Support ? true,
++  xauth,
++  xorg-server,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -20,11 +23,17 @@ buildGoModule (finalAttrs: {
+ 
+   buildInputs = [
+     pam
+-    libx11
+   ];
+ 
+   vendorHash = "sha256-PLyemAUcCz9H7+nAxftki3G7rQoEeyPzY3YUEj2RFn4=";
+ 
++  postPatch = lib.optionalString x11Support ''
++    substituteInPlace src/session_xorg.go \
++      --replace-fail '/usr/bin/mcookie' '${lib.getExe' util-linux "mcookie"}' \
++      --replace-fail '/usr/bin/xauth' '${lib.getExe xauth}' \
++      --replace-fail '/usr/bin/Xorg' '${lib.getExe' xorg-server "Xorg"}'
++  '';
++
+   meta = {
+     description = "Dead simple CLI Display Manager on TTY";
+     homepage = "https://github.com/tvrzna/emptty";
