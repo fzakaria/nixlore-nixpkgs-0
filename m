@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] egctl: 1.8.0 -> 1.8.2
-Date: Thu, 02 Jul 2026 09:42:04 +0000
-Message-ID: <537752.patch.0a2625dd619c@nixpkgs.nixlore.dev>
-In-Reply-To: <537752@nixpkgs.nixlore.dev>
-References: <537752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sage: tweak cpu threshold to decrease test flakiness
+Date: Thu, 02 Jul 2026 09:42:55 +0000
+Message-ID: <537753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537752/commits/0a2625dd619cab07d88c7803f397603db1e05efe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eg/egctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #537530.
 
-diff --git a/pkgs/by-name/eg/egctl/package.nix b/pkgs/by-name/eg/egctl/package.nix
-index 283ee5d608ee..4fbb1c0fb1b5 100644
---- a/pkgs/by-name/eg/egctl/package.nix
-+++ b/pkgs/by-name/eg/egctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "egctl";
--  version = "1.8.0";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "envoyproxy";
-     repo = "gateway";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KvXOLyMWtl4ycz6P4LQalODD95ptCY7tQtxtYG2x+28=";
-+    hash = "sha256-givYesuucfw/gumEwxpU/NTtyfZQgmGXg7u+xg9Yx0s=";
-   };
- 
--  vendorHash = "sha256-wiehH9qmDVLho+ZDQH5IbckO0LP3FLxHhYXBMA8aBjs=";
-+  vendorHash = "sha256-5Hlycq0+/wvboP81MKlKBFLEgxa545eyXwPtueHONNE=";
-   # Fix case-insensitive conflicts producing platform-dependent checksums
-   # https://github.com/microsoft/go-mssqldb/issues/234
-   proxyVendor = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537753
+base-commit: 42e86618c7869e8b86b3347b3582473da5198aea
