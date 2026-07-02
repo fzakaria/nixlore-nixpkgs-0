@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.pyprojectVersionPatchHook: init
-Date: Thu, 02 Jul 2026 22:50:41 +0000
-Message-ID: <537886.rc3516491462@nixpkgs.nixlore.dev>
-In-Reply-To: <537886.rc3516419130@nixpkgs.nixlore.dev>
-References: <537886@nixpkgs.nixlore.dev> <537886.rc3516419130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gopodder: init at 1.2.1
+Date: Thu, 02 Jul 2026 22:52:39 +0000
+Message-ID: <537614.rc3516499605@nixpkgs.nixlore.dev>
+In-Reply-To: <537614.patch.94b29b15e747@nixpkgs.nixlore.dev>
+References: <537614@nixpkgs.nixlore.dev> <537614.patch.94b29b15e747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537886#discussion_r3516491462
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537614#discussion_r3516499605
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/pyproject-version-patch-hook.sh b/pkgs/development/interpreters/python/hooks/pyproject-version-patch-hook.sh
+> diff --git a/pkgs/by-name/go/gopodder/package.nix b/pkgs/by-name/go/gopodder/package.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +    except NonExistentKey:
-> +        continue
-> +else:
-> +    print('No patchable version specification found in pyproject.toml.')
-> +with open('pyproject.toml', 'w') as f:
-> +    dump(pyproject, f)
-> +EOM
-> +)
+> +  vendorHash = "sha256-iG2IUfBVLQ7P0W4HOiGShVyD4mGUQ0dfGjG4XIYVtWU=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-extldflags -static"
+> +    "-X main.Version=${finalAttrs.version}"
+> +    "-X main.Revision=${finalAttrs.version}"
 
-You're right, this got way too long.
+```suggestion
+    "-X main.Revision=${finalAttrs.src.tag}"
+```
