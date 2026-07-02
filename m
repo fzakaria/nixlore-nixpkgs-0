@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/fixed-point-arguments: restructure chapter to make it more approachable
-Date: Thu, 02 Jul 2026 12:38:11 +0000
-Message-ID: <537509.merged.1782995891@nixpkgs.nixlore.dev>
-In-Reply-To: <537509@nixpkgs.nixlore.dev>
-References: <537509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpnc-scripts: unstable-2023-01-03 -> unstable-2026-06-29
+Date: Thu, 02 Jul 2026 12:50:00 +0000
+Message-ID: <537286.c4865859971@nixpkgs.nixlore.dev>
+In-Reply-To: <537286@nixpkgs.nixlore.dev>
+References: <537286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537509
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537286#issuecomment-4865859971
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdefb4bb677dc5065659bff0e4f890dbb2a9a2c9.
+It's a busy time at $job but I will try to test this with our VPN as soon as I can.
