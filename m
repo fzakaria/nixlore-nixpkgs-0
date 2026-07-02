@@ -1,53 +1,71 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lime-juice: init at 0.2.4
-Date: Thu, 02 Jul 2026 22:54:31 +0000
-Message-ID: <537970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lime-juice: init at 0.2.4
+Date: Thu, 02 Jul 2026 22:54:32 +0000
+Message-ID: <537970.patch.5341b566891f@nixpkgs.nixlore.dev>
+In-Reply-To: <537970@nixpkgs.nixlore.dev>
+References: <537970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537970/commits/5341b566891f6d862723a4f18b4184271b1e8ad7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/FuzionCD/lime-juice
-
-Have been using this over the past few months to mess with existing game translations, and start a game translation of my own. Will likely continue using this, and have seen other ppl in the relevant niche interest circles using this.
-
-https://github.com/user-attachments/assets/d8c2cc05-0f89-435b-8920-a1bf1fdc5ee1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537970
-base-commit: bb4e18de325789e10d2b8547749adcae237be2cf
+ pkgs/by-name/li/lime-juice/package.nix | 46 ++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/li/lime-juice/package.nix
+
+diff --git a/pkgs/by-name/li/lime-juice/package.nix b/pkgs/by-name/li/lime-juice/package.nix
+new file mode 100644
+index 000000000000..e91c7a6b222f
+--- /dev/null
++++ b/pkgs/by-name/li/lime-juice/package.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  testers,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lime-juice";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "FuzionCD";
++    repo = "lime-juice";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SIXOdJXg9w9zsrVPxChHPG6hSOPEPlMPczfPghcQZPk=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  passthru = {
++    updateScript = gitUpdater {
++      rev-prefix = "v";
++    };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      version = "v${finalAttrs.version}";
++    };
++  };
++
++  meta = {
++    description = "C++ port of Tomyun's 'Juice' de/recompiler for PC-98 games using the ADV engine";
++    homepage = "https://github.com/FuzionCD/lime-juice";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "juice";
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.unix;
++  };
++})
