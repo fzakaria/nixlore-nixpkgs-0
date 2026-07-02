@@ -1,39 +1,34 @@
-From: "mksafavi" <mksafavi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ariang: Pin nodejs to version 22
-Date: Thu, 02 Jul 2026 22:03:52 +0000
-Message-ID: <537959.patch.f10c7fb55204@nixpkgs.nixlore.dev>
-In-Reply-To: <537959@nixpkgs.nixlore.dev>
-References: <537959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260625 -> 1.0.2.20260702
+Date: Thu, 02 Jul 2026 22:04:03 +0000
+Message-ID: <537956.c4870831584@nixpkgs.nixlore.dev>
+In-Reply-To: <537956@nixpkgs.nixlore.dev>
+References: <537956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537959/commits/f10c7fb55204355b09027765249b9b816e3f8107
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537956#issuecomment-4870831584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/ariang/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/ariang/package.nix b/pkgs/by-name/ar/ariang/package.nix
-index 45ec0b597869..1aeb512c61ce 100644
---- a/pkgs/by-name/ar/ariang/package.nix
-+++ b/pkgs/by-name/ar/ariang/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  nodejs_22,
-   buildNpmPackage,
-   copyDesktopItems,
-   imagemagick,
-@@ -19,6 +20,8 @@ buildNpmPackage rec {
-     hash = "sha256-u4MnjGMvnnb9EGHwK2QYpW7cuX1e1+6z2/1X1baR8iA=";
-   };
- 
-+  nodejs = nodejs_22;
-+
-   npmDepsHash = "sha256-kxoSEdM8H7M9s6U2dtCdfuvqVROEk35jAkO7MgyVVRg=";
- 
-   makeCacheWritable = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537956`
+Commit: `bf6a764936d4680b57d667f41a9dca80ba3b3eae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- parsedmarc (python313Packages.parsedmarc)
+- pretalx
+- python313Packages.checkdmarc
+- python313Packages.publicsuffixlist
+- python314Packages.checkdmarc
+- python314Packages.parsedmarc
+- python314Packages.publicsuffixlist
+- trustymail
