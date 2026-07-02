@@ -1,15 +1,24 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lmstudio: fails to build on aarch64-darwin
-Date: Thu, 02 Jul 2026 18:59:37 +0000
-Message-ID: <537765.c4869541322@nixpkgs.nixlore.dev>
-In-Reply-To: <537765@nixpkgs.nixlore.dev>
-References: <537765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] remnote: 1.26.11 -> 1.26.20
+Date: Thu, 02 Jul 2026 18:59:44 +0000
+Message-ID: <537909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537765#issuecomment-4869541322
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537909
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like a good idea! Tag me in a PR and I'll get that in.
+Bot-based backport to `release-26.05`, triggered by a label in #537180.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537909
+base-commit: 5863b64722a3967028f5ad22f79875b52ce82007
