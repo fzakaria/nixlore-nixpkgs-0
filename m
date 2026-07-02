@@ -1,150 +1,29 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] _2bwm: migrate to by-name
-Date: Thu, 02 Jul 2026 13:57:25 +0000
-Message-ID: <537812.patch.908cb40c7ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <537812@nixpkgs.nixlore.dev>
-References: <537812@nixpkgs.nixlore.dev>
+Subject: Plan for merging coqPackages and rocqPackages.
+Date: Thu, 02 Jul 2026 13:58:22 +0000
+Message-ID: <537813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537812/commits/908cb40c7ed9c18b94b8ad74d56c1e6475300138
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537813
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Gemini Pro 3.5
----
- .../window-managers/2bwm/default.nix          | 51 -------------------
- pkgs/by-name/_2/_2bwm/package.nix             | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 51 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/2bwm/default.nix
- create mode 100644 pkgs/by-name/_2/_2bwm/package.nix
+We discussed with @CohenCyril during [Rocq'n'share](https://proofs.swiss/rocq-n-share/2026/) about the current duplication that exists between `coqPackages` and `rocqPackages` and the confusion that results from this. Here is our assessment of the situation and our plans to make it change.
 
-diff --git a/pkgs/applications/window-managers/2bwm/default.nix b/pkgs/applications/window-managers/2bwm/default.nix
-deleted file mode 100644
-index 40d3c6aa013a..000000000000
---- a/pkgs/applications/window-managers/2bwm/default.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  config,
--  libxcb,
--  libxcb-keysyms,
--  libxcb-wm,
--  libx11,
--  libxcb-util,
--  xcbutilxrm,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  version = "0.3";
--  pname = "2bwm";
--
--  src = fetchFromGitHub {
--    owner = "venam";
--    repo = "2bwm";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-p1GnSQbNNQ+eeriXQ8r1l7aEJpM2FurTy2RDJYJZkfc=";
--  };
--
--  # Allow users to set their own list of patches
--  patches = config."2bwm".patches or [ ];
--
--  strictDeps = true;
--  __structuredAttrs = true;
--
--  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
--
--  buildInputs = [
--    libxcb
--    libxcb-keysyms
--    libxcb-wm
--    libx11
--    libxcb-util
--    xcbutilxrm
--  ];
--
--  installPhase = "make install DESTDIR=$out PREFIX=\"\"";
--
--  meta = {
--    homepage = "https://github.com/venam/2bwm";
--    description = "Fast floating WM written over the XCB library and derived from mcwm";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.sternenseemann ];
--    platforms = lib.platforms.unix;
--  };
--})
-diff --git a/pkgs/by-name/_2/_2bwm/package.nix b/pkgs/by-name/_2/_2bwm/package.nix
-new file mode 100644
-index 000000000000..40d3c6aa013a
---- /dev/null
-+++ b/pkgs/by-name/_2/_2bwm/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  config,
-+  libxcb,
-+  libxcb-keysyms,
-+  libxcb-wm,
-+  libx11,
-+  libxcb-util,
-+  xcbutilxrm,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "0.3";
-+  pname = "2bwm";
-+
-+  src = fetchFromGitHub {
-+    owner = "venam";
-+    repo = "2bwm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-p1GnSQbNNQ+eeriXQ8r1l7aEJpM2FurTy2RDJYJZkfc=";
-+  };
-+
-+  # Allow users to set their own list of patches
-+  patches = config."2bwm".patches or [ ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-+  buildInputs = [
-+    libxcb
-+    libxcb-keysyms
-+    libxcb-wm
-+    libx11
-+    libxcb-util
-+    xcbutilxrm
-+  ];
-+
-+  installPhase = "make install DESTDIR=$out PREFIX=\"\"";
-+
-+  meta = {
-+    homepage = "https://github.com/venam/2bwm";
-+    description = "Fast floating WM written over the XCB library and derived from mcwm";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.sternenseemann ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df0908f2dbac..a351b883b8a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8194,8 +8194,6 @@ with pkgs;
- 
-   ### APPLICATIONS
- 
--  _2bwm = callPackage ../applications/window-managers/2bwm { };
--
-   inherit (callPackage ../applications/office/activitywatch { })
-     aw-qt
-     aw-notify
+cc @NixOS/coq @proux01 @stepbrobd 
+
+Current situation:
+
+- The current logic is based on the idea that packages which do not need the compatibility binaries should be in `rocqPackages` (currently, there are not many of them), and those that need the compatibility binaries should be in `coqPackages`. This idea is directly inspired by how packages are managed in the official opam repository (`rocq-` vs `coq-` packages). However, while in opam this distinction is justified because as soon as you have `coq` in your transitive dependencies, you pollute your own environment with the compatibility binaries, this is not the case with Nix, where you don't get them unless you directly depend on them. Therefore, this separation in two package sets is not really justified, and it additionally creates confusion.
+- Furthermore, the way it was implemented is with a lot of code duplication, which makes maintenance difficult and can easily create divergence. E.g., a `coq.withPackages` function was introduced in `coqPackages`, but it doesn't exist in `rocqPackages`.
+
+Proposed solution: stop the separation in different attribute sets and stop the code duplication. In particular:
+
+- `coqPackages` should just be an alias for `rocqPackages` for Rocq >= 9, but with a deprecation warning.
+- To avoid code duplication, `mkCoqDerivation` should be an alias for `rocqPackages` which just sets an argument to enable the compatibility binaries (and may put `coq-` instead of `rocq-` in the package full name). This argument is part of the attribute sets passed to `mkRocqDerivation` and it can also be used to conditionally build with Coq or Rocq depending on the version (similar to what is supported for Dune).
+- To avoid code duplication, every derivation should be defined in `rocq-modules/` (even if they are not compatible with Rocq >= 9).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537813
