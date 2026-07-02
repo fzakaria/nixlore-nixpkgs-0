@@ -1,15 +1,24 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfel-llm: 1.6.1 -> 1.7.0
-Date: Thu, 02 Jul 2026 10:31:58 +0000
-Message-ID: <537664.merged.1782988318@nixpkgs.nixlore.dev>
-In-Reply-To: <537664@nixpkgs.nixlore.dev>
-References: <537664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] Reapply "postgresql: fix overrides being forgotten on withPackages"
+Date: Thu, 02 Jul 2026 10:32:35 +0000
+Message-ID: <537761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537664
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0288f429bc1ca98e4145acfd2e8784c95df7961.
+Bot-based backport to `release-26.05`, triggered by a label in #536758.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537761
+base-commit: 350e5194b6bb7e40a3323479c07558ec434cb536
