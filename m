@@ -1,49 +1,42 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ukmm: 0.17.0-1 -> 0.17.1
-Date: Thu, 02 Jul 2026 15:44:53 +0000
-Message-ID: <537850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ukmm: 0.17.0-1 -> 0.17.1
+Date: Thu, 02 Jul 2026 15:44:54 +0000
+Message-ID: <537850.patch.6d1e37b0d795@nixpkgs.nixlore.dev>
+In-Reply-To: <537850@nixpkgs.nixlore.dev>
+References: <537850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537850/commits/6d1e37b0d79565a672f46597b10ad2f673185f04
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NiceneNerd/ukmm/blob/refs/tags/v0.17.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537850
-base-commit: a50717bfe51a19d34277bae5a80663eff5fac30a
+ pkgs/by-name/uk/ukmm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/uk/ukmm/package.nix b/pkgs/by-name/uk/ukmm/package.nix
+index 7a635ab6a2f9..16a6417e556d 100644
+--- a/pkgs/by-name/uk/ukmm/package.nix
++++ b/pkgs/by-name/uk/ukmm/package.nix
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ukmm";
+-  version = "0.17.0-1";
++  version = "0.17.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NiceneNerd";
+     repo = "ukmm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iNqWNF+X5qFRNpo7OXxCNCP8HR28EukgMAx8a025Ai8=";
++    hash = "sha256-1qhBBa6Mzo8XqvzwiHKnP0W9Oo26nvMiwZTzRAnLtfs=";
+   };
+ 
+-  cargoHash = "sha256-3qg5yTzalaKoOXYb1yo0K3AT6itJP1DErEQ2S8EfLNg=";
++  cargoHash = "sha256-I39SPTBH4JUx5z65eD2w2ntWKfjWSxweSco6QE9V5sM=";
+ 
+   nativeBuildInputs = [
+     cmake
