@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] acli: 1.3.19-stable -> 1.3.20-stable
-Date: Thu, 02 Jul 2026 00:51:53 +0000
-Message-ID: <537463.c4861230360@nixpkgs.nixlore.dev>
-In-Reply-To: <537463@nixpkgs.nixlore.dev>
-References: <537463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lens: 2024.11.261604 -> 2026.6.260931, add update script and maintainer
+Date: Thu, 02 Jul 2026 01:00:20 +0000
+Message-ID: <537554.r4613754512@nixpkgs.nixlore.dev>
+In-Reply-To: <537554@nixpkgs.nixlore.dev>
+References: <537554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537463#issuecomment-4861230360
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537554#pullrequestreview-4613754512
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
