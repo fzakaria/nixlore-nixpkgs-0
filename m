@@ -1,45 +1,43 @@
 From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mkCoqDerivation/mkRocqDerivation: update ref to Rocq-community
-Date: Thu, 02 Jul 2026 14:00:54 +0000
-Message-ID: <537814.patch.7e160edd5d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mkCoqDerivation: clean up enableParallelBuilding warning logic
+Date: Thu, 02 Jul 2026 14:00:55 +0000
+Message-ID: <537814.patch.301164d8e03e@nixpkgs.nixlore.dev>
 In-Reply-To: <537814@nixpkgs.nixlore.dev>
 References: <537814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537814/commits/7e160edd5d0a7458c15aca6ec72817d5bc492df1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537814/commits/301164d8e03ed475315fb562597ac4948db0472d
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not necessary anymore.
 ---
- pkgs/build-support/coq/default.nix  | 2 +-
- pkgs/build-support/rocq/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/coq/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-index c649a493c8ff..81d867993607 100644
+index 81d867993607..8785947e5cb4 100644
 --- a/pkgs/build-support/coq/default.nix
 +++ b/pkgs/build-support/coq/default.nix
-@@ -41,7 +41,7 @@ in
-   pname,
-   version ? null,
-   fetcher ? null,
--  owner ? "coq-community",
-+  owner ? "rocq-community",
-   domain ? "github.com",
-   repo ? pname,
-   defaultVersion ? null,
-diff --git a/pkgs/build-support/rocq/default.nix b/pkgs/build-support/rocq/default.nix
-index 8b86867d67d4..a6b751a53b23 100644
---- a/pkgs/build-support/rocq/default.nix
-+++ b/pkgs/build-support/rocq/default.nix
-@@ -41,7 +41,7 @@ in
-   pname,
-   version ? null,
-   fetcher ? null,
--  owner ? "coq-community",
-+  owner ? "rocq-community",
-   domain ? "github.com",
-   repo ? pname,
-   defaultVersion ? null,
+@@ -98,7 +98,6 @@ let
+       "dropAttrs"
+       "dropDerivationAttrs"
+       "keepAttrs"
+-      "enableParallelBuilding"
+     ]
+     ++ dropAttrs
+   ) keepAttrs;
+@@ -202,10 +201,7 @@ stdenv.mkDerivation (
+         );
+       buildInputs =
+         args.overrideBuildInputs or ([ coq ] ++ (args.buildInputs or [ ]) ++ extraBuildInputs);
+-      enableParallelBuilding =
+-        lib.warnIf (args ? enableParallelBuilding && args.enableParallelBuilding == true)
+-          "mkCoqDerivation: enableParallelBuilding is enabled by default; remove the explicit setting"
+-          enableParallelBuilding;
++      inherit enableParallelBuilding;
+ 
+       meta =
+         (
