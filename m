@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] drawio: 30.2.4 -> 30.2.6
-Date: Thu, 02 Jul 2026 09:25:51 +0000
-Message-ID: <537743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: 30.2.4 -> 30.2.6
+Date: Thu, 02 Jul 2026 09:25:52 +0000
+Message-ID: <537743.patch.c7045770f6c5@nixpkgs.nixlore.dev>
+In-Reply-To: <537743@nixpkgs.nixlore.dev>
+References: <537743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537743/commits/c7045770f6c5665ba3498d4ca0a70c3849cf98c7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #537510.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/jgraph/drawio-desktop/releases/tag/v30.2.6
+(cherry picked from commit 2a17cd796c22284651b25ed708d03b872770097e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537743
-base-commit: bed8ff325a68c34dca8ccf284ca2d9e5fad01ec1
+ pkgs/by-name/dr/drawio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
+index 268bff9dd8e7..0d88e62ee094 100644
+--- a/pkgs/by-name/dr/drawio/package.nix
++++ b/pkgs/by-name/dr/drawio/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "drawio";
+-  version = "30.2.4";
++  version = "30.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jgraph";
+     repo = "drawio-desktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+Lmv9I+9dShnvdR5v8O8enj8G2iXBzWTd5ImkNkDioI=";
++    hash = "sha256-hn+Lrsn+aNZqVFcyLinuJjUiQgai0o4F5d5cT9CvtLA=";
+   };
+ 
+   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = fetchNpmDeps {
+     src = finalAttrs.src;
+-    hash = "sha256-87Z+abu9tH/BUT9Rey5Je1YeSGdWaD0TXP7ZJGIv6hI=";
++    hash = "sha256-PnYUy0Arxo5uTYyYfUEkbd4u7oIOHkEc0/ufp0umBhE=";
+   };
+ 
+   nativeBuildInputs = [
