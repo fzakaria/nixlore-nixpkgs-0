@@ -1,23 +1,21 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lux-cli: 0.33.3 -> 0.35.0
+Subject: [PATCH 0/1] python3Packages.wsdiscovery: fix hash
 Date: Thu, 02 Jul 2026 16:42:14 +0000
-Message-ID: <537871@nixpkgs.nixlore.dev>
+Message-ID: <537872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537871
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537872
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-See https://github.com/NixOS/nixpkgs/pull/535002#issuecomment-4863452046
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
@@ -45,5 +43,5 @@ See https://github.com/NixOS/nixpkgs/pull/535002#issuecomment-4863452046
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537871
+GitHub: https://github.com/NixOS/nixpkgs/pull/537872
 base-commit: 0725faa6c775b050bb74573626d3e68fc0449c6b
