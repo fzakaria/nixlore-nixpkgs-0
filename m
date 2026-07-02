@@ -1,51 +1,40 @@
 From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tombi: 1.1.6 -> 1.1.7
-Date: Thu, 02 Jul 2026 13:31:37 +0000
-Message-ID: <537801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tombi: 1.1.6 -> 1.1.7
+Date: Thu, 02 Jul 2026 13:31:38 +0000
+Message-ID: <537801.patch.4ad5fc1a04f1@nixpkgs.nixlore.dev>
+In-Reply-To: <537801@nixpkgs.nixlore.dev>
+References: <537801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537801/commits/4ad5fc1a04f1307c10ae2cbfe3d1032d2dfdf0b5
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump tombi from 1.1.6 to 1.1.7
-
-Changelog: https://github.com/tombi-toml/tombi/releases/tag/v1.1.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537801
-base-commit: 386b5470735503544bd44058fda110f118ea5819
+ pkgs/by-name/to/tombi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
+index 8fc30b2a8e1d..a5ff79c98f2b 100644
+--- a/pkgs/by-name/to/tombi/package.nix
++++ b/pkgs/by-name/to/tombi/package.nix
+@@ -9,7 +9,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tombi";
+-  version = "1.1.6";
++  version = "1.1.7";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "tombi-toml";
+     repo = "tombi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-h8P93ZgrTh5xgsvIDrbJPF1C4JJiovRht2oGLtWnyio=";
++    hash = "sha256-Pm+OMtVd0zSPiE56N5WjpF8mM5pft+jVEQJufqiTkG8=";
+   };
+ 
+   # Tests relies on the presence of network
