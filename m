@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] k3s: update all packages
-Date: Thu, 02 Jul 2026 09:36:43 +0000
-Message-ID: <536549.merged.1782985003@nixpkgs.nixlore.dev>
-In-Reply-To: <536549@nixpkgs.nixlore.dev>
-References: <536549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wgpu-py: 0.31.0 -> 0.31.1, python3Packages.rendercanvas: 2.5.2 -> 2.6.3
+Date: Thu, 02 Jul 2026 09:55:27 +0000
+Message-ID: <536378.c4864452467@nixpkgs.nixlore.dev>
+In-Reply-To: <536378@nixpkgs.nixlore.dev>
+References: <536378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536549
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536378#issuecomment-4864452467
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 42e86618c7869e8b86b3347b3582473da5198aea.
+@niklaskorz example has been removed, it's not necessary for this to get merged anyway
