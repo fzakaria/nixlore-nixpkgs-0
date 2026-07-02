@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwm: 7.4 -> 7.9, add iamanaws as maintainer
-Date: Thu, 02 Jul 2026 18:48:41 +0000
-Message-ID: <533662.merged.1783018121@nixpkgs.nixlore.dev>
-In-Reply-To: <533662@nixpkgs.nixlore.dev>
-References: <533662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.biomejs.biome: 2026.3.311859 -> 2026.6.181955
+Date: Thu, 02 Jul 2026 19:08:21 +0000
+Message-ID: <533741.merged.1783019301@nixpkgs.nixlore.dev>
+In-Reply-To: <533741@nixpkgs.nixlore.dev>
+References: <533741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533662
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533741
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 533cff12a6d94473395e818400a86041e1080124.
+Merged into master as be4e876b912c36dd3271629015b48151340cdb65.
