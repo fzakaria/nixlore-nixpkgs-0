@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 27.3.4.13 -> 27.3.4.14, 28.5.0.2 -> 28.5.0.3, 29.0.2 -> 29.0.3
-Date: Thu, 02 Jul 2026 21:42:07 +0000
-Message-ID: <537918.merged.1783028527@nixpkgs.nixlore.dev>
-In-Reply-To: <537918@nixpkgs.nixlore.dev>
-References: <537918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.36.0 -> 1.37.0
+Date: Thu, 02 Jul 2026 21:42:09 +0000
+Message-ID: <537951.c4870705982@nixpkgs.nixlore.dev>
+In-Reply-To: <537951@nixpkgs.nixlore.dev>
+References: <537951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537918
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537951#issuecomment-4870705982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ed6bd1dc6012dfc9645ab6daae6e0b8471ca0a7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537951`
+Commit: `cb50a58e36c6b57ed12784bf66cac016f4a6fd1d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerva
