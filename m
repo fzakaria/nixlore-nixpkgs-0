@@ -1,15 +1,15 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lomiri.mediascanner2: 0.200 -> 0.201, init lomiri-qt6 variant
-Date: Thu, 02 Jul 2026 20:52:42 +0000
-Message-ID: <534039.merged.1783025562@nixpkgs.nixlore.dev>
-In-Reply-To: <534039@nixpkgs.nixlore.dev>
-References: <534039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lomiri,lomiri-qt6}.lomiri-thumbnailer: 3.1.1 -> 3.1.2
+Date: Thu, 02 Jul 2026 23:25:50 +0000
+Message-ID: <534045.merged.1783034750@nixpkgs.nixlore.dev>
+In-Reply-To: <534045@nixpkgs.nixlore.dev>
+References: <534045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534045
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7804e2c2327874d0b6769e91ffdac1f83e865c4.
+Merged into master as 99ee83027f666ae288e9bf6c721ddb9ab379a1b0.
