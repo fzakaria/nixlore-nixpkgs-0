@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kopuz: init at 0.6.0
-Date: Wed, 01 Jul 2026 12:09:24 +0000
-Message-ID: <518849.merged.1782907764@nixpkgs.nixlore.dev>
-In-Reply-To: <518849@nixpkgs.nixlore.dev>
-References: <518849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadow: enable upstream system tests
+Date: Thu, 02 Jul 2026 10:38:40 +0000
+Message-ID: <519044.c4864801864@nixpkgs.nixlore.dev>
+In-Reply-To: <519044@nixpkgs.nixlore.dev>
+References: <519044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518849
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519044#issuecomment-4864801864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1633c603f967670a869bb722dee066011c361435.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7165
