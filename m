@@ -1,31 +1,17 @@
-From: "Burfeind, Jan-Niklas" <jan-niklas.burfeind@sennheiser.com>
+From: "xlambein" <xlambein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] enscript: Adopt by aiyion
-Date: Thu, 02 Jul 2026 14:05:38 +0000
-Message-ID: <537815.patch.dbc7e7e673f4@nixpkgs.nixlore.dev>
-In-Reply-To: <537815@nixpkgs.nixlore.dev>
-References: <537815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autosuspend: 10.1.0 -> 11.3.0
+Date: Thu, 02 Jul 2026 14:05:51 +0000
+Message-ID: <537809.r4618239838@nixpkgs.nixlore.dev>
+In-Reply-To: <537809@nixpkgs.nixlore.dev>
+References: <537809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537815/commits/dbc7e7e673f48f8053d265dd09da87e31a500e81
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537809#pullrequestreview-4618239838
+X-GitHub-Login: xlambein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enscript/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/en/enscript/package.nix b/pkgs/by-name/en/enscript/package.nix
-index 8ff18c3e8f07..4520c612c322 100644
---- a/pkgs/by-name/en/enscript/package.nix
-+++ b/pkgs/by-name/en/enscript/package.nix
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     homepage = "https://www.gnu.org/software/enscript/";
- 
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ aiyion ];
-     platforms = lib.platforms.all;
-     mainProgram = "enscript";
-   };
+Reviewed-by: xlambein <xlambein@users.noreply.github.com>
