@@ -1,16 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] c3nav: init at 39c3; nixos/c3nav: init
-Date: Thu, 02 Jul 2026 13:31:58 +0000
-Message-ID: <534671.c4866290009@nixpkgs.nixlore.dev>
-In-Reply-To: <534671@nixpkgs.nixlore.dev>
-References: <534671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.32.0 -> 0.33.3
+Date: Thu, 02 Jul 2026 14:17:12 +0000
+Message-ID: <535002.c4866735853@nixpkgs.nixlore.dev>
+In-Reply-To: <535002@nixpkgs.nixlore.dev>
+References: <535002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534671#issuecomment-4866290009
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535002#issuecomment-4866735853
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then we should instruct the user how to look up available settings from 
-settings.py.
+> latest version seem to build failure for me:
+
+Can reproduce on x86_64-linux. Looking into it...
+Not sure why it's failing all of a sudden (this never used to be an issue). It seems like it can't find the test resources.
+
+- https://github.com/lumen-oss/lux/pull/1646
