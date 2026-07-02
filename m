@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_opencode_1.1.14_=E2=86=92_1.1.53?=
-Date: Thu, 02 Jul 2026 06:52:04 +0000
-Message-ID: <490159.closed.1782975124@nixpkgs.nixlore.dev>
-In-Reply-To: <490159@nixpkgs.nixlore.dev>
-References: <490159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shelter: init at 0-unstable-2026-06-05
+Date: Thu, 02 Jul 2026 21:40:01 +0000
+Message-ID: <490308.merged.1783028401@nixpkgs.nixlore.dev>
+In-Reply-To: <490308@nixpkgs.nixlore.dev>
+References: <490308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490159
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490308
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 7384fb55dc042d50175672cd9ec48c2792b98639.
