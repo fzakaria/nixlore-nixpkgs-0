@@ -1,15 +1,15 @@
-From: "farahfinn" <farahfinn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes: init at 2.3.0
-Date: Thu, 02 Jul 2026 16:32:21 +0000
-Message-ID: <531516.c4868000535@nixpkgs.nixlore.dev>
-In-Reply-To: <531516@nixpkgs.nixlore.dev>
-References: <531516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.32.1 -> 1.32.5
+Date: Thu, 02 Jul 2026 18:03:32 +0000
+Message-ID: <531258.merged.1783015412@nixpkgs.nixlore.dev>
+In-Reply-To: <531258@nixpkgs.nixlore.dev>
+References: <531258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531516#issuecomment-4868000535
-X-GitHub-Login: farahfinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531258
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I'll reach out if I have any questions
+Merged into master as b32d19eb4b6ab5f701cf7ee00bff7e38bc1a4ee2.
