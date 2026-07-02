@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixpkgs-vet: add Nixpkgs CI team as maintainers
-Date: Thu, 02 Jul 2026 17:16:38 +0000
-Message-ID: <537879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-vet: add Nixpkgs CI team as maintainers
+Date: Thu, 02 Jul 2026 17:16:39 +0000
+Message-ID: <537879.patch.4819e0467d86@nixpkgs.nixlore.dev>
+In-Reply-To: <537879@nixpkgs.nixlore.dev>
+References: <537879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537879/commits/4819e0467d86f0873c6c83364d7a5a82be864462
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #537805.
+Kept explicit non-team maintainers as-is, even though some of them are
+also CI team members.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 164a955217fe2fc6f7b8adb2cf9d447a4c2d216f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537879
-base-commit: 721be2608f425037939026ef94839680fe67b9a4
+ pkgs/by-name/ni/nixpkgs-vet/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+index a764d2e627c7..ce4457998d9c 100644
+--- a/pkgs/by-name/ni/nixpkgs-vet/package.nix
++++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+@@ -31,5 +31,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       philiptaron
+       willbush
+     ];
++    teams = [ lib.teams.ci ];
+   };
+ })
