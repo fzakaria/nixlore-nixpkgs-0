@@ -1,48 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.zigpy-xbee: use pyprojectVersionPatchHook
-Date: Thu, 02 Jul 2026 17:38:20 +0000
-Message-ID: <537886.patch.d105df0916dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.sendspin: use pyprojectVersionPatchHook
+Date: Thu, 02 Jul 2026 17:38:21 +0000
+Message-ID: <537886.patch.ff58e678db10@nixpkgs.nixlore.dev>
 In-Reply-To: <537886@nixpkgs.nixlore.dev>
 References: <537886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537886/commits/d105df0916dc7eadbc8eab4880cdeb3ef0c4f018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537886/commits/ff58e678db1001db10034933b12d023688f70562
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-xbee/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sendspin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-xbee/default.nix b/pkgs/development/python-modules/zigpy-xbee/default.nix
-index 37d64f73dca5..661d641efc75 100644
---- a/pkgs/development/python-modules/zigpy-xbee/default.nix
-+++ b/pkgs/development/python-modules/zigpy-xbee/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/sendspin/default.nix b/pkgs/development/python-modules/sendspin/default.nix
+index 64c212f41054..9a05c54cd0ee 100644
+--- a/pkgs/development/python-modules/sendspin/default.nix
++++ b/pkgs/development/python-modules/sendspin/default.nix
+@@ -8,6 +8,7 @@
+   numpy,
+   pulsectl-asyncio,
+   pychromecast,
 +  pyprojectVersionPatchHook,
    pytest-asyncio,
    pytestCheckHook,
-   pyserial-asyncio-fast,
-@@ -23,12 +24,15 @@ buildPythonPackage rec {
+   qrcode,
+@@ -29,10 +30,9 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-B375jsOik0IdLtozH3t3hZKqoO+dtqkzX2bk5YuoO9Y=";
+   };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail ', "setuptools-git-versioning<2"' "" \
--      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail ', "setuptools-git-versioning<2"' ""
-   '';
- 
-   build-system = [ setuptools ];
- 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+-  '';
 +  nativeBuildInputs = [
 +    pyprojectVersionPatchHook
 +  ];
-+
-   dependencies = [
-     zigpy
-   ];
+ 
+   build-system = [ setuptools ];
+ 
