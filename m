@@ -1,33 +1,33 @@
 From: "Lee Bousfield" <ljbousfield@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] hypridle: Enable separateDebugInfo
-Date: Thu, 02 Jul 2026 20:24:56 +0000
-Message-ID: <537928.patch.e24bbbbf6619@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] hyprpaper: Enable separateDebugInfo
+Date: Thu, 02 Jul 2026 20:24:57 +0000
+Message-ID: <537928.patch.3f4ab5a717da@nixpkgs.nixlore.dev>
 In-Reply-To: <537928@nixpkgs.nixlore.dev>
 References: <537928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537928/commits/e24bbbbf661980241b90c7eb72318acb434e4dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537928/commits/3f4ab5a717dabaa0a40cc475ddaf349db06b9b68
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff659d853bfec43dc24e16b7b04031c6ae559f33)
+(cherry picked from commit 0b5763d605cd081f1001cd29e6dc3f45c0fc341e)
 ---
- pkgs/by-name/hy/hypridle/package.nix | 3 +++
+ pkgs/by-name/hy/hyprpaper/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hypridle/package.nix b/pkgs/by-name/hy/hypridle/package.nix
-index d09e81d9aac4..6ee8b3d9a6b0 100644
---- a/pkgs/by-name/hy/hypridle/package.nix
-+++ b/pkgs/by-name/hy/hypridle/package.nix
-@@ -45,6 +45,9 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
-     wayland-protocols
-   ];
+diff --git a/pkgs/by-name/hy/hyprpaper/package.nix b/pkgs/by-name/hy/hyprpaper/package.nix
+index b1d4bf5ed9c2..c0b3cfda74cf 100644
+--- a/pkgs/by-name/hy/hyprpaper/package.nix
++++ b/pkgs/by-name/hy/hyprpaper/package.nix
+@@ -90,6 +90,9 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
 +  cmakeBuildType = "RelWithDebInfo";
 +  separateDebugInfo = true;
 +
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+   meta = {
+     inherit (finalAttrs.src.meta) homepage;
+     description = "Blazing fast wayland wallpaper utility";
