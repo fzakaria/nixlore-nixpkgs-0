@@ -1,17 +1,17 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
-Date: Fri, 03 Jul 2026 12:54:28 +0000
-Message-ID: <535237.r4625903819@nixpkgs.nixlore.dev>
-In-Reply-To: <535237@nixpkgs.nixlore.dev>
-References: <535237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbus-fast: fix tests on darwin
+Date: Fri, 03 Jul 2026 13:02:31 +0000
+Message-ID: <535453.c4876610068@nixpkgs.nixlore.dev>
+In-Reply-To: <535453@nixpkgs.nixlore.dev>
+References: <535453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535237#pullrequestreview-4625903819
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535453#issuecomment-4876610068
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: skaphi <skaphi@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7177
