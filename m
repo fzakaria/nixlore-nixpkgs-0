@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/stage: abort lazily in internallyDisallowedAttrPathsOverlay
-Date: Fri, 03 Jul 2026 06:08:16 +0000
-Message-ID: <537799.rc3517812738@nixpkgs.nixlore.dev>
-In-Reply-To: <537799.patch.beefc61e16a7@nixpkgs.nixlore.dev>
-References: <537799@nixpkgs.nixlore.dev> <537799.patch.beefc61e16a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.30.0 -> 4.31.0
+Date: Fri, 03 Jul 2026 06:08:33 +0000
+Message-ID: <538035.c4873068678@nixpkgs.nixlore.dev>
+In-Reply-To: <538035@nixpkgs.nixlore.dev>
+References: <538035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537799#discussion_r3517812738
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538035#issuecomment-4873068678
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -319,15 +319,27 @@ let
->      if config.attrPathsDisallowedForInternalUse == [ ] then
->        { }
->      else
-> +      let
-> +        # Similar to lib.warnOnInstantiate, but additionally allows reading `version` and `passthru`
-
-Why don't we allow these attributes on warnOnInstantiate too?
+@nadja-y I requested your review on this draft as you are the author of https://github.com/leanprover/lean4/pull/13196 and I'm new to CMake's FetchContent.
