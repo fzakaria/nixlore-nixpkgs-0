@@ -1,16 +1,24 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
-Date: Fri, 03 Jul 2026 22:42:38 +0000
-Message-ID: <538223.c4879693849@nixpkgs.nixlore.dev>
-In-Reply-To: <538223@nixpkgs.nixlore.dev>
-References: <538223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] r2modman: 3.2.17 -> 3.2.18
+Date: Fri, 03 Jul 2026 22:47:07 +0000
+Message-ID: <538258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#issuecomment-4879693849
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @TomaSajt,
-I've added myself to the maintainers list for this package to help you to maintain it and ensure it stays up to date with future releases.
+Bot-based backport to `release-26.05`, triggered by a label in #538115.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538258
+base-commit: 3d3618ab18e46deba6094d3a5e206e0768722293
