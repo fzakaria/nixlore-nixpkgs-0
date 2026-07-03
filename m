@@ -1,40 +1,24 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xaos: fix desktop file install
-Date: Fri, 03 Jul 2026 03:48:02 +0000
-Message-ID: <538018.patch.95533ecf3d93@nixpkgs.nixlore.dev>
-In-Reply-To: <538018@nixpkgs.nixlore.dev>
-References: <538018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
+Date: Fri, 03 Jul 2026 03:48:52 +0000
+Message-ID: <537659.rc3517358513@nixpkgs.nixlore.dev>
+In-Reply-To: <537659.rc3516765844@nixpkgs.nixlore.dev>
+References: <537659@nixpkgs.nixlore.dev> <537659.rc3516765844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538018/commits/95533ecf3d93fba9749df4808c2bf8ab6d12a904
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659#discussion_r3517358513
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xaos/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/lib/meta-types.nix b/lib/meta-types.nix
+> @@ -145,7 +147,11 @@ lib.fix (self: {
+>      in
+>      {
+>        name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
+> -      verify = v: any (func: func v) funcs;
+> +      # Composed once at construction to avoid a closure allocation and an `any` primop call per verification.
+> +      verify = foldl' (
 
-diff --git a/pkgs/by-name/xa/xaos/package.nix b/pkgs/by-name/xa/xaos/package.nix
-index dae3ccd98241..b3e117834837 100644
---- a/pkgs/by-name/xa/xaos/package.nix
-+++ b/pkgs/by-name/xa/xaos/package.nix
-@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qmake
-     qt6.qttools
-     qt6.wrapQtAppsHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     copyDesktopItems
-   ];
- 
-@@ -52,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-         "QMAKE_APPLE_DEVICE_ARCHS = ${if stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64"}"
-   '';
- 
--  desktopItems = [ "xdg/xaos.desktop" ];
-+  desktopItems = [ "xdg/io.github.xaos_project.XaoS.desktop" ];
- 
-   postInstall = ''
-     mkdir -p "${datapath}"
+Ugh -.- I completely brainfarted on this. Of course it has to.
