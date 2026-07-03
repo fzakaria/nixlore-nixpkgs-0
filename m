@@ -1,35 +1,36 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/fixed-point-arguments: add an example of wrapping with transformDrv and miscelaneous fixes
-Date: Fri, 03 Jul 2026 12:28:03 +0000
-Message-ID: <537881.rc3519836117@nixpkgs.nixlore.dev>
-In-Reply-To: <537881.patch.1c8c1cc2a796@nixpkgs.nixlore.dev>
-References: <537881@nixpkgs.nixlore.dev> <537881.patch.1c8c1cc2a796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkpolicy: 3.10 -> 3.11
+Date: Fri, 03 Jul 2026 12:28:16 +0000
+Message-ID: <537627.r4625756190@nixpkgs.nixlore.dev>
+In-Reply-To: <537627@nixpkgs.nixlore.dev>
+References: <537627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537881#discussion_r3519836117
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537627#pullrequestreview-4625756190
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
-> @@ -65,3 +74,72 @@ To apply extra changes to the result derivation, pass `transformDrv` to `lib.ext
->  ```nix
->  lib.customisation.extendMkDerivation { transformDrv = drv: /...; }
->  ```
-> +
-> +For example, `buildPythonPackage` uses `lib.extendMkDerivation`'s `transformDrv` to apply `toPythonModule` to the result derivation.
-> +
-> +Another classic scenario of using `transformDrv` is when a build helper constructs an inner derivation using the arguments it takes and then builds a wrapper derivation around it:
+Approved.
 
-State what the user will do, then what is special about it.
+## `nixpkgs-review` result
 
-For example in two sentences:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-Construct a wrapper derivation around another derivation using `transformDrv`
+Command: `nixpkgs-review pr 537627`
+Commit: `5fd4aa12e09f7eaf75ec6a9cdc997f9403647989`
 
-The wrapper has access to the original arguments
-```
+---
+### `x86_64-linux`
 
-Small and digestible, a new terms (`transformDrv`) at the end of the sentence or only after the example introduced them. So readers don't feel overwhelmed upfront or struggle reading a term they dont know yet.
+  :white_check_mark: 6 packages built:
+
+- checkpolicy
+- selinux-python
+- selinux-refpolicy
+- selinux-sandbox
+- selinuxPackages.setools
+- selinuxPackages.setools.dist
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
