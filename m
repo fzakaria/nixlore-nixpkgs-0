@@ -1,38 +1,23 @@
-From: "Mathias Sven" <mathiassven2@hotmail.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenwallet: use wrapGAppsHook3
-Date: Fri, 03 Jul 2026 13:31:47 +0000
-Message-ID: <538121.patch.b6f223dfc7d2@nixpkgs.nixlore.dev>
-In-Reply-To: <538121@nixpkgs.nixlore.dev>
-References: <538121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yggdrasil: Fix stray 0-byte /private-key file
+Date: Fri, 03 Jul 2026 13:40:49 +0000
+Message-ID: <538065.rc3520215258@nixpkgs.nixlore.dev>
+In-Reply-To: <538065.rc3520083233@nixpkgs.nixlore.dev>
+References: <538065@nixpkgs.nixlore.dev> <538065.rc3520083233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538121/commits/b6f223dfc7d2055ca69e32e421cb3fb9bc5351c0
-X-GitHub-Login: MathiasSven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538065#discussion_r3520215258
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenwallet/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+> @@ -33,17 +33,15 @@ let
+>      else
+>        null;
+>  
+> -  # Build base configuration with systemd credential path override
+> +  # Read the key straight from the credentials dir; bind-mounting it onto a
 
-diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
-index a49e95b8b1a1..a4a1ecfc074a 100644
---- a/pkgs/by-name/ei/eigenwallet/package.nix
-+++ b/pkgs/by-name/ei/eigenwallet/package.nix
-@@ -4,6 +4,7 @@
-   stdenv,
-   dpkg,
-   autoPatchelfHook,
-+  wrapGAppsHook3,
-   cairo,
-   gdk-pixbuf,
-   webkitgtk_4_1,
-@@ -22,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     dpkg
-     autoPatchelfHook
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
+Removed. Is already mentioned in the commit message.
