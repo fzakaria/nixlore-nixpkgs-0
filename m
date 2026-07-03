@@ -1,24 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
-Date: Fri, 03 Jul 2026 16:05:18 +0000
-Message-ID: <537659.rc3520927377@nixpkgs.nixlore.dev>
-In-Reply-To: <537659.rc3516765844@nixpkgs.nixlore.dev>
-References: <537659@nixpkgs.nixlore.dev> <537659.rc3516765844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddccontrol-db: 20260611 -> 20260702
+Date: Fri, 03 Jul 2026 16:07:20 +0000
+Message-ID: <537945.merged.1783094840@nixpkgs.nixlore.dev>
+In-Reply-To: <537945@nixpkgs.nixlore.dev>
+References: <537945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659#discussion_r3520927377
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537945
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta-types.nix b/lib/meta-types.nix
-> @@ -145,7 +147,11 @@ lib.fix (self: {
->      in
->      {
->        name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
-> -      verify = v: any (func: func v) funcs;
-> +      # Composed once at construction to avoid a closure allocation and an `any` primop call per verification.
-> +      verify = foldl' (
-
-I was thinking of that, but it's still worse perf than `either` / `both`. For n > 2, my instinct is that `any` / `all` starts becoming fine enough.
+Merged into master as ce51d0b53ef2e69b220e996baa49bda5ca1b6f02.
