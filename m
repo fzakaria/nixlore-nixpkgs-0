@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credspy: init at 1.0.0-unstable-2026-06-22
-Date: Fri, 03 Jul 2026 18:55:56 +0000
-Message-ID: <538176.c4878771658@nixpkgs.nixlore.dev>
-In-Reply-To: <538176@nixpkgs.nixlore.dev>
-References: <538176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obliteratus: 0.1.2-unstable-2026-03-05 -> 0-unstable-2026-06-17
+Date: Fri, 03 Jul 2026 18:56:21 +0000
+Message-ID: <538183.c4878773536@nixpkgs.nixlore.dev>
+In-Reply-To: <538183@nixpkgs.nixlore.dev>
+References: <538183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538176#issuecomment-4878771658
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538183#issuecomment-4878773536
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 538176`
-Commit: `22c5a89ecd435fa33e1ef90d4696e8449885f48a`
+Command: `nixpkgs-review pr 538183`
+Commit: `4ed0e68851d523833197e5de09d0bceda3aac395`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- credspy
+- obliteratus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obliteratus
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- obliteratus
