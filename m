@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsebcli: 3.27.2 -> 3.27.3
-Date: Fri, 03 Jul 2026 20:31:41 +0000
-Message-ID: <538224.patch.2522c876111e@nixpkgs.nixlore.dev>
-In-Reply-To: <538224@nixpkgs.nixlore.dev>
-References: <538224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] worktrunk-sync: init at 0.1.2
+Date: Fri, 03 Jul 2026 20:31:49 +0000
+Message-ID: <538225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538224/commits/2522c876111eb36ff3a0d7a2ac74f11927345f87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538225
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awsebcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes:
+- Add worktrunk-sync 0.1.2 as a Rust by-name package.
 
-diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
-index 580885fb4d06..6efd8d221e81 100644
---- a/pkgs/by-name/aw/awsebcli/package.nix
-+++ b/pkgs/by-name/aw/awsebcli/package.nix
-@@ -27,7 +27,7 @@ in
- 
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "awsebcli";
--  version = "3.27.2";
-+  version = "3.27.3";
-   pyproject = true;
-   doInstallCheck = true;
- 
-@@ -35,7 +35,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "aws";
-     repo = "aws-elastic-beanstalk-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-hTRgNqccwbXxpS4F+JD2h19N/U671NjCBEMiDp6Jbio=";
-+    hash = "sha256-p7W9HoFND28jcqrMp7cFOzmarxvcA3wFhrOCHyvoj5E=";
-   };
- 
-   pythonRelaxDeps = [
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538225
+base-commit: c428cc1a3e1963cccb50532c34294aec34fef03d
