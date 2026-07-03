@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmedeus: init at 5.0.3
-Date: Fri, 03 Jul 2026 07:23:29 +0000
-Message-ID: <531663.c4873772060@nixpkgs.nixlore.dev>
-In-Reply-To: <531663@nixpkgs.nixlore.dev>
-References: <531663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nvibrant: 1.1.0 -> 1.2.0-unstable-595.58.03, 1.2.0-unstable-595.58.03 -> 1.2.1-unstable-610.43.02
+Date: Fri, 03 Jul 2026 07:57:20 +0000
+Message-ID: <531579.c4874063471@nixpkgs.nixlore.dev>
+In-Reply-To: <531579@nixpkgs.nixlore.dev>
+References: <531579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531663#issuecomment-4873772060
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531579#issuecomment-4874063471
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531663`
-Commit: `c1fd35342b6b6eb9e4381f6cdba9c2645e8cb368`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- osmedeus
+@SuperSandro2000 could you merge this?
