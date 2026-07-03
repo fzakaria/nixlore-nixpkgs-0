@@ -1,18 +1,30 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/matrix-authentication-service: fix extra config file loading
-Date: Fri, 03 Jul 2026 16:18:31 +0000
-Message-ID: <537261.c4877967982@nixpkgs.nixlore.dev>
-In-Reply-To: <537261@nixpkgs.nixlore.dev>
-References: <537261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.27.1 -> 1.27.2
+Date: Fri, 03 Jul 2026 16:20:50 +0000
+Message-ID: <537413.c4877981485@nixpkgs.nixlore.dev>
+In-Reply-To: <537413@nixpkgs.nixlore.dev>
+References: <537413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537261#issuecomment-4877967982
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537413#issuecomment-4877981485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A friend had a crazy idea ^^.
-What about catching all the _file attributes and automatically replacing them using the credential feature (with an option to be able  to turn it off)
+@tembleking wants to merge this PR.
 
-Or in a more surgical method, catch only the attributes we now (oidc secret_file, matrix secret_file, secrets key_file, ...) This is work for maintainers, but we have a lot of them !
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tembleking is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tembleking is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
