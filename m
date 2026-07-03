@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-documents: 0.8.2 -> 0.8.4
-Date: Fri, 03 Jul 2026 13:54:18 +0000
-Message-ID: <537787.merged.1783086858@nixpkgs.nixlore.dev>
-In-Reply-To: <537787@nixpkgs.nixlore.dev>
-References: <537787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 5.2.0 -> 5.3.0
+Date: Fri, 03 Jul 2026 14:07:44 +0000
+Message-ID: <537860.r4626343284@nixpkgs.nixlore.dev>
+In-Reply-To: <537860@nixpkgs.nixlore.dev>
+References: <537860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537860#pullrequestreview-4626343284
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 665fa9e6bc2682050e4a5619c1754f1be8e0ba11.
+Approved.
+
+Reviewed-by: airone01 <airone01@users.noreply.github.com>
