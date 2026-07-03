@@ -1,90 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.valhallaapi: init at 0.5.2
-Date: Fri, 03 Jul 2026 20:39:53 +0000
-Message-ID: <538227.patch.a48b3e7c7d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <538227@nixpkgs.nixlore.dev>
-References: <538227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.stix2: 3.0.1 -> 3.0.2, python3Packages.stix2-validator: 3.2.0 -> 3.3.1, python3Packages.stix2-patterns: 2.0.0 -> 2.1.2
+Date: Fri, 03 Jul 2026 20:40:42 +0000
+Message-ID: <538228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538227/commits/a48b3e7c7d6e5cb3ce208ea7ab50a9d333fbb112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538228
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Valhalla API Client
+## Things done
 
-https://github.com/NextronSystems/valhallaAPI
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/valhallaapi/default.nix    | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/valhallaapi/default.nix
-
-diff --git a/pkgs/development/python-modules/valhallaapi/default.nix b/pkgs/development/python-modules/valhallaapi/default.nix
-new file mode 100644
-index 000000000000..0ac99d469f2a
---- /dev/null
-+++ b/pkgs/development/python-modules/valhallaapi/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  configparser,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  packaging,
-+  requests,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "valhallaapi";
-+  version = "0.5.2";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "NextronSystems";
-+    repo = "valhallaAPI";
-+    tag = finalAttrs.version;
-+    hash = "sha256-B4nF1t+d6J7XXu51NjbvIUercBn/pQaXWkWpX99ok/M=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    configparser
-+    packaging
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [ "valhallaAPI" ];
-+
-+  # Tests require network access
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Valhalla API Client";
-+    homepage = "https://github.com/NextronSystems/valhallaAPI";
-+    changelog = "https://github.com/NextronSystems/valhallaAPI/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c5a40510b08..7b73fb493943 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21352,6 +21352,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/vacuum-map-parser-roborock
-       { };
- 
-+  valhallaapi = callPackage ../development/python-modules/valhallaapi { };
-+
-   validate-email = callPackage ../development/python-modules/validate-email { };
- 
-   validator-collection = callPackage ../development/python-modules/validator-collection { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/538228
+base-commit: 3062c0412a49a04a5dbfda63e911944f9917cf6c
