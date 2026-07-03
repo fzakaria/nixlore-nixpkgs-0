@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ubiquiti-community_unifi: 0.53.0 -> 0.54.0
-Date: Fri, 03 Jul 2026 22:57:23 +0000
-Message-ID: <538244.merged.1783119443@nixpkgs.nixlore.dev>
-In-Reply-To: <538244@nixpkgs.nixlore.dev>
-References: <538244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6.qtwebengine: fix on darwin, cleanup
+Date: Fri, 03 Jul 2026 22:58:36 +0000
+Message-ID: <538261.r4628373861@nixpkgs.nixlore.dev>
+In-Reply-To: <538261@nixpkgs.nixlore.dev>
+References: <538261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538244
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538261#pullrequestreview-4628373861
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64245d34fcfbd53a376c06ed8dd82aa8035ec998.
+Changes requested.
+
+The PR's base branch is set to `master`, and this PR causes 732 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
