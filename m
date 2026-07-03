@@ -1,17 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 3.2.9 -> 3.3.6
-Date: Fri, 03 Jul 2026 10:54:16 +0000
-Message-ID: <537169.rc3519376893@nixpkgs.nixlore.dev>
-In-Reply-To: <537169.rc3513589118@nixpkgs.nixlore.dev>
-References: <537169@nixpkgs.nixlore.dev> <537169.rc3513589118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gram: 2.2.0 -> 3.0.1
+Date: Fri, 03 Jul 2026 11:33:40 +0000
+Message-ID: <537461.c4875710519@nixpkgs.nixlore.dev>
+In-Reply-To: <537461@nixpkgs.nixlore.dev>
+References: <537461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537169#discussion_r3519376893
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537461#issuecomment-4875710519
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vue-language-server/update.sh b/pkgs/by-name/vu/vue-language-server/update.sh
+## `nixpkgs-review` result
 
-I've seen you correctly force pushed the adjusted commit message. Do you plan to address this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537461`
+Commit: `0e7d2c4689ea854c0692d2081080e4680dd4beea`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gram
