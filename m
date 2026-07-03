@@ -1,48 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxp: 1.71.0 -> 1.73.0
-Date: Fri, 03 Jul 2026 18:09:49 +0000
-Message-ID: <538180.c4878529700@nixpkgs.nixlore.dev>
-In-Reply-To: <538180@nixpkgs.nixlore.dev>
-References: <538180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obliteratus: 0.1.2-unstable-2026-03-05 -> 0-unstable-2026-06-17
+Date: Fri, 03 Jul 2026 18:10:54 +0000
+Message-ID: <538183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538180#issuecomment-4878529700
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538183
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+## Things done
 
-Command: `nixpkgs-review pr 538180`
-Commit: [`6df237182979eed3cf2af2d3b79fd57a24fe7edb`](https://github.com/NixOS/nixpkgs/commit/6df237182979eed3cf2af2d3b79fd57a24fe7edb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6df237182979eed3cf2af2d3b79fd57a24fe7edb..pull/538180/head))
-Merge: [`8cbb60f658f587f48f2d20f5d403a0fce96dc6ab`](https://github.com/NixOS/nixpkgs/commit/8cbb60f658f587f48f2d20f5d403a0fce96dc6ab)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28676547297/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- tmuxp
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- tmuxp
-
----
-### `x86_64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- tmuxp
-
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- tmuxp
+GitHub: https://github.com/NixOS/nixpkgs/pull/538183
+base-commit: 85d4c37e51bbc2357fcaa82c8f84cc9157386e13
