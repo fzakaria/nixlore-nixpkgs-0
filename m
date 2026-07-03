@@ -1,31 +1,28 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
-Date: Tue, 30 Jun 2026 16:47:18 +0000
-Message-ID: <498040.c4845889870@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 07:34:56 +0000
+Message-ID: <498040.rc3518223560@nixpkgs.nixlore.dev>
 In-Reply-To: <498040@nixpkgs.nixlore.dev>
 References: <498040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#issuecomment-4845889870
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#discussion_r3518223560
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This still doesn't build for me. Is this building for you? Am I supposed to do something unusual to get this working?
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
 
-## `nixpkgs-review` result
+DeepGEMM was added as a CUDA-only dependency, so this now needs to point `"DEEPGEMM_SRC_DIR"` to something like this:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+          deepgemm = final.fetchFromGitHub {
+            owner = "deepseek-ai";
+            repo = "DeepGEMM";
+            rev = "891d57b4db1071624b5c8fa0d1e51cb317fa709f";
+            hash = "sha256-xbgkpMvh5NXuTk7nXkgPs9Pa91XQaTXRronHnSGPfHM=";
+          };
+```
 
-Command: `nixpkgs-review pr 498040 --checkout commit`
-Commit: `97406f489a7827bba9c81f807f4c3a245e0f2282`
-
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- python313Packages.kserve
-- python313Packages.torchrl
-- vllm (python313Packages.vllm)
+Some other changes are needed for the CUDA-build (mainly version bumps), but I'm still looking through those.
