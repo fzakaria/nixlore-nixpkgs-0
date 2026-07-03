@@ -1,36 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schemacrawler: 17.11.3 -> 17.11.4
-Date: Fri, 03 Jul 2026 18:18:13 +0000
-Message-ID: <538184.patch.acdaf5e49710@nixpkgs.nixlore.dev>
-In-Reply-To: <538184@nixpkgs.nixlore.dev>
-References: <538184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.59.0 -> 0.60.0
+Date: Fri, 03 Jul 2026 18:19:20 +0000
+Message-ID: <538181.c4878573604@nixpkgs.nixlore.dev>
+In-Reply-To: <538181@nixpkgs.nixlore.dev>
+References: <538181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538184/commits/acdaf5e4971082ca71defad4171acab0a1ff0089
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538181#issuecomment-4878573604
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/schemacrawler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/schemacrawler/package.nix b/pkgs/by-name/sc/schemacrawler/package.nix
-index b552e4c9a967..9e150843f327 100644
---- a/pkgs/by-name/sc/schemacrawler/package.nix
-+++ b/pkgs/by-name/sc/schemacrawler/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "schemacrawler";
--  version = "17.11.3";
-+  version = "17.11.4";
- 
-   src = fetchzip {
-     url = "https://github.com/schemacrawler/SchemaCrawler/releases/download/v${finalAttrs.version}/schemacrawler-${finalAttrs.version}-bin.zip";
--    hash = "sha256-8xE8mGLMtU90wJtCVMTf0kstFnh2Bxr9Ld2PkiUpQuw=";
-+    hash = "sha256-BiTGq5tGQZTglSQlssdHw7AuawwNdO1qNDPvYHLb2aw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 538181`
+Commit: [`9e8564fb057f5cf3e8171653c099eaf33c96c5fa`](https://github.com/NixOS/nixpkgs/commit/9e8564fb057f5cf3e8171653c099eaf33c96c5fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e8564fb057f5cf3e8171653c099eaf33c96c5fa..pull/538181/head))
+Merge: [`39b9daae7807be69e631001f34b6135130990f42`](https://github.com/NixOS/nixpkgs/commit/39b9daae7807be69e631001f34b6135130990f42)
+
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28676565391/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- tmuxp
+:white_check_mark: 6 packages built:
+
+- arsenal
+- python313Packages.libtmux
+- python313Packages.presenterm-export
+- python314Packages.libtmux
+- python314Packages.presenterm-export
+- tmuxPlugins.tmux-window-name
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tmuxp
+:white_check_mark: 6 packages built:
+
+- arsenal
+- python313Packages.libtmux
+- python313Packages.presenterm-export
+- python314Packages.libtmux
+- python314Packages.presenterm-export
+- tmuxPlugins.tmux-window-name
+
+---
+### `x86_64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- tmuxp
+:white_check_mark: 6 packages built:
+
+- arsenal
+- python313Packages.libtmux
+- python313Packages.presenterm-export
+- python314Packages.libtmux
+- python314Packages.presenterm-export
+- tmuxPlugins.tmux-window-name
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- tmuxp
+:white_check_mark: 6 packages built:
+
+- arsenal
+- python313Packages.libtmux
+- python313Packages.presenterm-export
+- python314Packages.libtmux
+- python314Packages.presenterm-export
+- tmuxPlugins.tmux-window-name
