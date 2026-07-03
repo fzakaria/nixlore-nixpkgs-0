@@ -1,17 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gwq: init at 0.1.1
-Date: Mon, 22 Jun 2026 14:19:35 +0000
-Message-ID: <465521.r4544934934@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 19:43:03 +0000
+Message-ID: <465521.merged.1783107783@nixpkgs.nixlore.dev>
 In-Reply-To: <465521@nixpkgs.nixlore.dev>
 References: <465521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521#pullrequestreview-4544934934
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+Merged into master as 2727b65d6cb34ff0ff4d59f15f1138a4a0ff6af5.
