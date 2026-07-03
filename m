@@ -1,19 +1,17 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.7.1 -> 1.8.0
-Date: Fri, 03 Jul 2026 19:52:54 +0000
-Message-ID: <537093.r4627827745@nixpkgs.nixlore.dev>
-In-Reply-To: <537093@nixpkgs.nixlore.dev>
-References: <537093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/matrix-authentication-service: fix extra config file loading
+Date: Fri, 03 Jul 2026 19:55:10 +0000
+Message-ID: <537261.r4627820187@nixpkgs.nixlore.dev>
+In-Reply-To: <537261@nixpkgs.nixlore.dev>
+References: <537261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537093#pullrequestreview-4627827745
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537261#pullrequestreview-4627820187
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I've upgraded my conduit instance to this since v1.8.0 added migration support and it works perfectly.
-
-Reviewed-by: meenzen <meenzen@users.noreply.github.com>
+Reviewed-by: flashonfire <flashonfire@users.noreply.github.com>
