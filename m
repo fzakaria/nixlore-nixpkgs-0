@@ -1,54 +1,30 @@
-From: "Neo" <chojs990222@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] concord-tui: 2.2.7 -> 2.2.12
-Date: Fri, 03 Jul 2026 03:06:47 +0000
-Message-ID: <538016.patch.4056e9ae9e85@nixpkgs.nixlore.dev>
-In-Reply-To: <538016@nixpkgs.nixlore.dev>
-References: <538016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-06-23 -> 0-unstable-2026-07-03
+Date: Fri, 03 Jul 2026 03:07:13 +0000
+Message-ID: <537994.c4872223712@nixpkgs.nixlore.dev>
+In-Reply-To: <537994@nixpkgs.nixlore.dev>
+References: <537994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538016/commits/4056e9ae9e85c26b7d9e35df87c78a1b8222144f
-X-GitHub-Login: chojs23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537994#issuecomment-4872223712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/concord-tui/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+@vmfunc wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
-index ea8bf1c28fd9..b8dfebebee76 100644
---- a/pkgs/by-name/co/concord-tui/package.nix
-+++ b/pkgs/by-name/co/concord-tui/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "concord-tui";
--  version = "2.2.7";
-+  version = "2.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "chojs23";
-     repo = "concord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WSZsN1+ZhFWTHl9BvKERrr0lQj06N392Jo2nYjNm5QY=";
-+    hash = "sha256-oohoQIShX6zZC4fEPQnkvJVqhJSmU21ZrbfN9bDTnQI=";
-   };
- 
--  cargoHash = "sha256-LJnwO9507nLptKARCih58+wKrHzLGu+qQ/guf1oezX8=";
-+  cargoHash = "sha256-TFjph7qSc3dHaMRUC7kUwvblfB8zdyvcMT16aHFm8wo=";
- 
-   buildInputs = [
-     opus
-@@ -40,7 +40,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Feature-rich TUI client for Discord, written in Rust";
-     homepage = "https://github.com/chojs23/concord";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ Simon-Weij ];
-+    maintainers = with lib.maintainers; [
-+      Simon-Weij
-+      neo
-+    ];
-     mainProgram = "concord";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: vmfunc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vmfunc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
