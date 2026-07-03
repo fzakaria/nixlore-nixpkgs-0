@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_7_0: remove
-Date: Fri, 03 Jul 2026 14:24:25 +0000
-Message-ID: <536138.c4877219266@nixpkgs.nixlore.dev>
-In-Reply-To: <536138@nixpkgs.nixlore.dev>
-References: <536138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server{,-library}: add update script
+Date: Fri, 03 Jul 2026 21:05:57 +0000
+Message-ID: <536057.c4879332637@nixpkgs.nixlore.dev>
+In-Reply-To: <536057@nixpkgs.nixlore.dev>
+References: <536057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536138#issuecomment-4877219266
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536057#issuecomment-4879332637
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #538131
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7179
