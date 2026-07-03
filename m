@@ -1,42 +1,91 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] rustPlatform.fetchCargoVendor: make hash argument overridable
-Date: Fri, 03 Jul 2026 23:20:44 +0000
-Message-ID: <538272.patch.0518f09f2b31@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] rustPlatform.fetchCargoVendor: format after lib.extendMkDerivation restructuring
+Date: Fri, 03 Jul 2026 23:20:45 +0000
+Message-ID: <538272.patch.9144c6c4fb44@nixpkgs.nixlore.dev>
 In-Reply-To: <538272@nixpkgs.nixlore.dev>
 References: <538272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/0518f09f2b313c5bf5852b905b51ca846c79766b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/9144c6c4fb4491ca7192c88c355ca0f604fc4114
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/fetch-cargo-vendor.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../build-support/rust/fetch-cargo-vendor.nix | 55 ++++++++++---------
+ 1 file changed, 29 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index b47dcb3bed59..192d6cf5b7eb 100644
+index 192d6cf5b7eb..1e2e04ab450b 100644
 --- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
 +++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -63,6 +63,10 @@ lib.extendMkDerivation {
+@@ -54,14 +54,18 @@ lib.extendMkDerivation {
  
- # TODO: add asserts about pname version and name
-     {
-+      inherit
-+        hash
-+        ;
+   extendDrvArgs =
+     finalAttrs:
+-{
+-  name ? if finalAttrs ? pname && finalAttrs ? version then "${finalAttrs.pname}-${finalAttrs.version}" else "cargo-deps",
+-  hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
+-  nativeBuildInputs ? [ ],
+-  ...
+-}@args:
+-
+-# TODO: add asserts about pname version and name
++    {
++      name ?
++        if finalAttrs ? pname && finalAttrs ? version then
++          "${finalAttrs.pname}-${finalAttrs.version}"
++        else
++          "cargo-deps",
++      hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
++      nativeBuildInputs ? [ ],
++      ...
++    }@args:
 +
-       name = "${name}-vendor-staging";
++    # TODO: add asserts about pname version and name
+     {
+       inherit
+         hash
+@@ -104,24 +108,23 @@ lib.extendMkDerivation {
  
-       impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-@@ -92,7 +96,7 @@ lib.extendMkDerivation {
-       dontInstall = true;
-       dontFixup = true;
- 
--      outputHash = if hash == "" then lib.fakeHash else hash;
-+      outputHash = if finalAttrs.hash == "" then lib.fakeHash else finalAttrs.hash;
-       outputHashMode = "recursive";
-     }
-     # Trick to avoid repetitive `{ <attrname> = args.<attrname> or ...; }`
+   transformDrv =
+     vendorStaging:
+-    (
+-runCommand "${lib.replaceString "-vendor-staging" "-vendor" vendorStaging.name}"
+-  {
+-    inherit vendorStaging;
+-    nativeBuildInputs = [
+-      fetchCargoVendorUtil
+-      cargo
+-      replaceWorkspaceValues
+-    ];
+-  }
+-  ''
+-    fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
+-  ''
+-    # TODO(@ShamrockLee): Remove after converting to stdenvNoCC.mkDerivation
+-    ).overrideAttrs (
+-      finalAttrs: previousAttrs:
++    (runCommand "${lib.replaceString "-vendor-staging" "-vendor" vendorStaging.name}"
+       {
+-        name = lib.replaceString "-vendor-staging" "-vendor" finalAttrs.vendorStaging.name;
++        inherit vendorStaging;
++        nativeBuildInputs = [
++          fetchCargoVendorUtil
++          cargo
++          replaceWorkspaceValues
++        ];
+       }
+-    );
++      ''
++        fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
++      ''
++      # TODO(@ShamrockLee): Remove after converting to stdenvNoCC.mkDerivation
++    ).overrideAttrs
++      (
++        finalAttrs: previousAttrs: {
++          name = lib.replaceString "-vendor-staging" "-vendor" finalAttrs.vendorStaging.name;
++        }
++      );
+ }
