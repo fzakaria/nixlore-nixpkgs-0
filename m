@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JoePricey" <JoePricey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghdl-llvm-jit: init at 6.0.0
-Date: Fri, 03 Jul 2026 20:57:29 +0000
-Message-ID: <536971.merged.1783112249@nixpkgs.nixlore.dev>
-In-Reply-To: <536971@nixpkgs.nixlore.dev>
-References: <536971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nextcloud34 & package updates
+Date: Fri, 03 Jul 2026 21:16:05 +0000
+Message-ID: <536719.c4879372286@nixpkgs.nixlore.dev>
+In-Reply-To: <536719@nixpkgs.nixlore.dev>
+References: <536719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536971
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536719#issuecomment-4879372286
+X-GitHub-Login: JoePricey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8045b5f517bb71fecf482250373956929818b81e.
+A [34 compatible memories release just dropped](https://github.com/pulsejet/memories/releases/tag/v8.1.0) Which I'll try to update this with as soon as I get to a laptop.
