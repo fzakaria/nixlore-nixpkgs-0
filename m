@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] seafile-shared: 9.0.15 -> 9.0.20
-Date: Wed, 24 Jun 2026 10:12:18 +0000
-Message-ID: <477730.c4788159235@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 06:14:12 +0000
+Message-ID: <477730.c4873099621@nixpkgs.nixlore.dev>
 In-Reply-To: <477730@nixpkgs.nixlore.dev>
 References: <477730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477730#issuecomment-4788159235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477730#issuecomment-4873099621
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for seafile-shared is: https://github.com/haiwen/seafile
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/haiwen/seafile/compare/v9.0.15...v9.0.19)
+- [Compare changes on GitHub](https://github.com/haiwen/seafile/compare/v9.0.15...v9.0.20)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for seafile-shared is: https://github.com/haiwen/seafile
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 9.0.19 with grep in /nix/store/apyrxx9n3xf4cmhmgpgc80ilk5m20201-seafile-shared-9.0.19
-- found 9.0.19 in filename of file in /nix/store/apyrxx9n3xf4cmhmgpgc80ilk5m20201-seafile-shared-9.0.19
+- found 9.0.20 with grep in /nix/store/3aybl2rbgxd501nckcymi4s4p3wlzh20-seafile-shared-9.0.20
+- found 9.0.20 in filename of file in /nix/store/3aybl2rbgxd501nckcymi4s4p3wlzh20-seafile-shared-9.0.20
 
 ---
 
@@ -55,7 +55,7 @@ seafile-shared
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/apyrxx9n3xf4cmhmgpgc80ilk5m20201-seafile-shared-9.0.19 \
+nix-store -r /nix/store/3aybl2rbgxd501nckcymi4s4p3wlzh20-seafile-shared-9.0.20 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A seafile-shared https://github.com/r-ryantm/nixpkgs/archive/9c862e1124ea4e235736d709e9fc53de6ea1a751.tar.gz
+nix-build -A seafile-shared https://github.com/r-ryantm/nixpkgs/archive/1254819b0d54f53394e98c4bfaf58b3039e561ac.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/9c862e1124ea4e235736d709e9fc53de6ea1a751#seafile-shared
+nix build github:r-ryantm/nixpkgs/1254819b0d54f53394e98c4bfaf58b3039e561ac#seafile-shared
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/apyrxx9n3xf4cmhmgpgc80ilk5m20201-seafile-shared-9.0.19
-ls -la /nix/store/apyrxx9n3xf4cmhmgpgc80ilk5m20201-seafile-shared-9.0.19/bin
+ls -la /nix/store/3aybl2rbgxd501nckcymi4s4p3wlzh20-seafile-shared-9.0.20
+ls -la /nix/store/3aybl2rbgxd501nckcymi4s4p3wlzh20-seafile-shared-9.0.20/bin
 ```
 ---
 
@@ -94,7 +94,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `9c862e1124ea4e235736d709e9fc53de6ea1a751`
+Commit: `1254819b0d54f53394e98c4bfaf58b3039e561ac`
 
 ---
 ### `x86_64-linux`
