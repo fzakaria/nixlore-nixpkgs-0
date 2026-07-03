@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tuya-device-handlers: 0.0.22 -> 0.0.24
-Date: Fri, 03 Jul 2026 11:37:25 +0000
-Message-ID: <538097.patch.d161857196fb@nixpkgs.nixlore.dev>
-In-Reply-To: <538097@nixpkgs.nixlore.dev>
-References: <538097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] plakar: 1.0.6 -> 1.1.3
+Date: Fri, 03 Jul 2026 11:37:49 +0000
+Message-ID: <538094.c4875737796@nixpkgs.nixlore.dev>
+In-Reply-To: <538094@nixpkgs.nixlore.dev>
+References: <538094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538097/commits/d161857196fbab4305e876c565f296defa6fbc32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538094#issuecomment-4875737796
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tuya-device-handlers/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tuya-device-handlers/default.nix b/pkgs/development/python-modules/tuya-device-handlers/default.nix
-index 7edead4f082c..d5036e207ca2 100644
---- a/pkgs/development/python-modules/tuya-device-handlers/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-handlers/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tuya-device-handlers";
--  version = "0.0.22";
-+  version = "0.0.24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "tuya-device-handlers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6zAzHjOzCaPYNP+dwz4/2o0/WXvEAZzPIoJW5Nwenu8=";
-+    hash = "sha256-O08/NRB3xPjCGWjv5GHJJmn8/rL1rP6J7OlqR17zHeA=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538094`
+Commit: `2a85e9d63c982557f5cabab6dc7bc21a5ebbc6f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plakar
