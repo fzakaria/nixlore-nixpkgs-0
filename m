@@ -1,37 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.6.42 -> 1.6.45
-Date: Fri, 03 Jul 2026 12:42:10 +0000
-Message-ID: <538111.patch.9c06a6653d95@nixpkgs.nixlore.dev>
-In-Reply-To: <538111@nixpkgs.nixlore.dev>
-References: <538111@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: Nextcloud home directory not automatically created, when specified non-default `home` directory,
+Date: Fri, 03 Jul 2026 12:43:49 +0000
+Message-ID: <538078.c4876413765@nixpkgs.nixlore.dev>
+In-Reply-To: <538078@nixpkgs.nixlore.dev>
+References: <538078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538111/commits/9c06a6653d95e38ad3cd5bbecc7f0891963e137e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538078#issuecomment-4876413765
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memcached/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `/srv/nextcloud` must first exist. I'd have to manually or using tmpfiles create `/srv/nextcloud`, then ensure the systemd ordering of the mounts and tmpfile creation/checking is correct.
 
-diff --git a/pkgs/by-name/me/memcached/package.nix b/pkgs/by-name/me/memcached/package.nix
-index e0b63e959ece..60dbfce191c3 100644
---- a/pkgs/by-name/me/memcached/package.nix
-+++ b/pkgs/by-name/me/memcached/package.nix
-@@ -8,12 +8,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.42";
-+  version = "1.6.45";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/memcached-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-UPCLh51PnTbeqdkF6eqt4Vxwjjjbfppz/CHci0U5Xec=";
-+    sha256 = "sha256-02LGTm2NUocVNQHqv3yFtKdhQy+/U/XXsIXQuxZTwd0=";
-   };
- 
-   configureFlags = [
+What I don't understand: if Nextcloud would create the directory, how would it make sure the larger disk is mounted? That's not the responsibility of the nextcloud module. So in my view, you need to ensure with some configuration that /srv/nextcloud both exists and a larger disk is mounted.
+
+> Further for me, bindmounts have various systemd unit ordering issues
+
+Can you point me to those, please?
+
+I think having something along the lines of `systemd.services.nextcloud-setup.unitConfig.RequiresMountsFor = "/var/lib/nextcloud/data";` + a mount unit that bind-mounts `/srv/nextcloud` into `/var/lib/nextcloud/data` or something should be enough?
+
+Also, if a mount is what you want anyways, how does Nextcloud creating the mountpoint solve this if it doesn't handle the mount (and I'd argue that this is out of scope for a service module).
