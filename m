@@ -1,56 +1,34 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.swi-tools: init at 1.6
-Date: Fri, 03 Jul 2026 11:53:12 +0000
-Message-ID: <537727.c4875835847@nixpkgs.nixlore.dev>
-In-Reply-To: <537727@nixpkgs.nixlore.dev>
-References: <537727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsepol: 3.10 -> 3.11
+Date: Fri, 03 Jul 2026 11:58:06 +0000
+Message-ID: <537562.r4625579323@nixpkgs.nixlore.dev>
+In-Reply-To: <537562@nixpkgs.nixlore.dev>
+References: <537562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537727#issuecomment-4875835847
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537562#pullrequestreview-4625579323
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result for [#537727](https://github.com/NixOS/nixpkgs/pull/537727)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 537727`
-Commit: [`f145403467d64396569a425c2645e2ed856c208d`](https://github.com/NixOS/nixpkgs/commit/f145403467d64396569a425c2645e2ed856c208d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f145403467d64396569a425c2645e2ed856c208d..pull/537727/head))
-Merge: [`353248f72f0489f293ccaa32d918aaba6ee281b1`](https://github.com/NixOS/nixpkgs/commit/353248f72f0489f293ccaa32d918aaba6ee281b1)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/28610530011/attempts/1
+Command: `nixpkgs-review pr 537562 --package libsepol`
+Commit: `4c551237f8eea52c06127c6ac628c8b138bcf3e2`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- python314Packages.swi-tools
+- libsepol
+- libsepol.bin (libsepol.bin.bin, libsepol.bin.dev, libsepol.bin.man)
+- libsepol.dev (libsepol.dev.bin, libsepol.dev.dev, libsepol.dev.man)
+- libsepol.man (libsepol.man.bin, libsepol.man.dev, libsepol.man.man)
 
-  :white_check_mark: 1 package built:
-
-- python313Packages.swi-tools
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- python314Packages.swi-tools
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.swi-tools
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- python314Packages.swi-tools
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.swi-tools
+Reviewed-by: numinit <numinit@users.noreply.github.com>
