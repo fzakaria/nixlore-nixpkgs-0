@@ -1,51 +1,94 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.2.17 -> 3.2.18
-Date: Fri, 03 Jul 2026 17:14:54 +0000
-Message-ID: <538115.c4878260934@nixpkgs.nixlore.dev>
-In-Reply-To: <538115@nixpkgs.nixlore.dev>
-References: <538115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytensor: 3.0.7 -> 3.1.1
+Date: Fri, 03 Jul 2026 17:15:48 +0000
+Message-ID: <538146.c4878265593@nixpkgs.nixlore.dev>
+In-Reply-To: <538146@nixpkgs.nixlore.dev>
+References: <538146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538115#issuecomment-4878260934
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538146#issuecomment-4878265593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#538115](https://github.com/NixOS/nixpkgs/pull/538115)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 538115`
-Commit: [`91c209262d84fbb375fcc6ce1310dcef74061030`](https://github.com/NixOS/nixpkgs/commit/91c209262d84fbb375fcc6ce1310dcef74061030) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91c209262d84fbb375fcc6ce1310dcef74061030..pull/538115/head))
-Merge: [`87fcd4a4116878a40d485df713371a64d7023030`](https://github.com/NixOS/nixpkgs/commit/87fcd4a4116878a40d485df713371a64d7023030)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/28674171957/attempts/1
+Command: `nixpkgs-review pr 538146`
+Commit: `d64d3004496f70e048e0602f98d407786b794b6b`
 
 ---
 ### `x86_64-linux`
 
+  :x: 3 packages failed to build:
+
+- python313Packages.bambi
+- python313Packages.nutpie
+- python313Packages.pymc
+
   :white_check_mark: 1 package built:
 
-- r2modman
+- python313Packages.pytensor
 
 ---
 ### `aarch64-linux`
 
+  :x: 3 packages failed to build:
+
+- python313Packages.bambi
+- python313Packages.nutpie
+- python313Packages.pymc
+
   :white_check_mark: 1 package built:
 
-- r2modman
+- python313Packages.pytensor
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
-
-- r2modman
+python313Packages.pymc
+<pre>adding &#x27;pymc/variational/minibatch_rv.py&#x27;
+adding &#x27;pymc/variational/operators.py&#x27;
+adding &#x27;pymc/variational/opvi.py&#x27;
+adding &#x27;pymc/variational/stein.py&#x27;
+adding &#x27;pymc/variational/test_functions.py&#x27;
+adding &#x27;pymc/variational/updates.py&#x27;
+adding &#x27;pymc-6.0.0.dist-info/licenses/LICENSE&#x27;
+adding &#x27;pymc-6.0.0.dist-info/METADATA&#x27;
+adding &#x27;pymc-6.0.0.dist-info/WHEEL&#x27;
+adding &#x27;pymc-6.0.0.dist-info/top_level.txt&#x27;
+adding &#x27;pymc-6.0.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built pymc-6.0.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pymc-6.0.0-py3-none-any.whl
+  - pytensor&lt;3.1,&gt;=3.0.2 not satisfied by version 3.1.1</pre>
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
-
-- r2modman
+python313Packages.pymc
+<pre>adding &#x27;pymc/variational/inference.py&#x27;
+adding &#x27;pymc/variational/minibatch_rv.py&#x27;
+adding &#x27;pymc/variational/operators.py&#x27;
+adding &#x27;pymc/variational/opvi.py&#x27;
+adding &#x27;pymc/variational/stein.py&#x27;
+adding &#x27;pymc/variational/test_functions.py&#x27;
+adding &#x27;pymc/variational/updates.py&#x27;
+adding &#x27;pymc-6.0.0.dist-info/licenses/LICENSE&#x27;
+adding &#x27;pymc-6.0.0.dist-info/METADATA&#x27;
+adding &#x27;pymc-6.0.0.dist-info/WHEEL&#x27;
+adding &#x27;pymc-6.0.0.dist-info/top_level.txt&#x27;
+adding &#x27;pymc-6.0.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-aarch64/wheel
+Successfully built pymc-6.0.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pymc-6.0.0-py3-none-any.whl
+  - pytensor&lt;3.1,&gt;=3.0.2 not satisfied by version 3.1.1</pre>
