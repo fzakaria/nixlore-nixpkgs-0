@@ -1,15 +1,17 @@
-From: "akrine346b" <akrine346b@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: stcgal
-Date: Fri, 03 Jul 2026 12:58:47 +0000
-Message-ID: <538114.closed.1783083527@nixpkgs.nixlore.dev>
-In-Reply-To: <538114@nixpkgs.nixlore.dev>
-References: <538114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zennotes-desktop: 2.8.0 -> 2.10.0
+Date: Fri, 03 Jul 2026 13:00:09 +0000
+Message-ID: <538106.r4625938309@nixpkgs.nixlore.dev>
+In-Reply-To: <538106@nixpkgs.nixlore.dev>
+References: <538106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538114
-X-GitHub-Login: akrine346b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538106#pullrequestreview-4625938309
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
