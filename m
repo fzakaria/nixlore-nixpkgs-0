@@ -1,15 +1,16 @@
-From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shogihome: 1.27.3 -> 1.28.0
-Date: Fri, 03 Jul 2026 16:37:26 +0000
-Message-ID: <537159.closed.1783096646@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 16:38:09 +0000
+Message-ID: <537159.c4878076945@nixpkgs.nixlore.dev>
 In-Reply-To: <537159@nixpkgs.nixlore.dev>
 References: <537159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537159
-X-GitHub-Login: github-merge-queue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537159#issuecomment-4878076945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #538158
