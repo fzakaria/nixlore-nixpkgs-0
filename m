@@ -1,17 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "MacaylaMarvelous81" <MacaylaMarvelous81@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] holo-daemon: 0.8.0 -> 0.9.0; init modular service
-Date: Fri, 03 Jul 2026 10:51:32 +0000
-Message-ID: <533562.r4625211883@nixpkgs.nixlore.dev>
-In-Reply-To: <533562@nixpkgs.nixlore.dev>
-References: <533562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fire-alpaca: init at 2.16.3
+Date: Fri, 03 Jul 2026 15:01:53 +0000
+Message-ID: <533820.r4622929689@nixpkgs.nixlore.dev>
+In-Reply-To: <533820@nixpkgs.nixlore.dev>
+References: <533820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533562#pullrequestreview-4625211883
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533820#pullrequestreview-4622929689
+X-GitHub-Login: MacaylaMarvelous81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+I tested basic drawing on x86_64-linux and it worked fine.
+
+Reviewed-by: MacaylaMarvelous81 <MacaylaMarvelous81@users.noreply.github.com>
