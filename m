@@ -1,15 +1,15 @@
-From: "hhhhhhh2019" <hhhhhhh2019@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glycin in flatpak apps fails to launch, all SVG rendering broken, "Loader process exited early with status '1'Command"
-Date: Fri, 03 Jul 2026 12:19:38 +0000
-Message-ID: <535787.c4876123402@nixpkgs.nixlore.dev>
-In-Reply-To: <535787@nixpkgs.nixlore.dev>
-References: <535787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextflow: 25.10.2 -> 26.04.4
+Date: Fri, 03 Jul 2026 15:48:12 +0000
+Message-ID: <535746.c4877788477@nixpkgs.nixlore.dev>
+In-Reply-To: <535746@nixpkgs.nixlore.dev>
+References: <535746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535787#issuecomment-4876123402
-X-GitHub-Login: hhhhhhh2019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535746#issuecomment-4877788477
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also happens with UPnPRouterControl and Rnote
+Can you squash these commits into single one? (`maintainers: add David-Moody` and `nextflow: 25.10.2 -> 26.04.4`)
