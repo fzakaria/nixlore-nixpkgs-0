@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] filebeat8: 8.19.16 -> 8.19.17
-Date: Fri, 03 Jul 2026 10:37:10 +0000
-Message-ID: <537689.merged.1783075030@nixpkgs.nixlore.dev>
-In-Reply-To: <537689@nixpkgs.nixlore.dev>
-References: <537689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Symmetric mkRocqDerivation / mkCoqDerivation
+Date: Fri, 03 Jul 2026 10:40:19 +0000
+Message-ID: <537814.r4625151239@nixpkgs.nixlore.dev>
+In-Reply-To: <537814@nixpkgs.nixlore.dev>
+References: <537814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537689
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537814#pullrequestreview-4625151239
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a7482478189dd445f2a2f5d7e947a994352fc66d.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
