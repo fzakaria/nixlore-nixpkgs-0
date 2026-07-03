@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Kansattica" <Kansattica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/moonlight-qt: add module
-Date: Fri, 03 Jul 2026 22:03:21 +0000
-Message-ID: <537882.rc3521975848@nixpkgs.nixlore.dev>
-In-Reply-To: <537882.patch.3b93c072014c@nixpkgs.nixlore.dev>
-References: <537882@nixpkgs.nixlore.dev> <537882.patch.3b93c072014c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.1.8 -> 8.2.2
+Date: Fri, 03 Jul 2026 22:14:06 +0000
+Message-ID: <537906.c4879603501@nixpkgs.nixlore.dev>
+In-Reply-To: <537906@nixpkgs.nixlore.dev>
+References: <537906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537882#discussion_r3521975848
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537906#issuecomment-4879603501
+X-GitHub-Login: Kansattica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/moonlight-qt.nix b/nixos/modules/programs/moonlight-qt.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +}:
-> +
-> +let
-> +  cfg = config.programs.moonlight-qt;
-> +in
-> +{
-> +  options.programs.moonlight-qt = {
-> +    enable = lib.mkEnableOption "Moonlight Qt";
+## `nixpkgs-review` result
 
-Please add a few more words, like "[...], a client for playing your PC games on almost any device". This helps so much with discoverability, IMHO.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `226ce00c26490130f8f5497305ebde1c3071bb50`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- peertube
