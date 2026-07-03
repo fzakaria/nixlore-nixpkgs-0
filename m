@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.7.4 -> 5.7.5
-Date: Fri, 03 Jul 2026 16:43:32 +0000
-Message-ID: <538155.c4878104199@nixpkgs.nixlore.dev>
-In-Reply-To: <538155@nixpkgs.nixlore.dev>
-References: <538155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: 3.1.0 -> 3.2.0
+Date: Fri, 03 Jul 2026 16:45:30 +0000
+Message-ID: <538156.r4627159260@nixpkgs.nixlore.dev>
+In-Reply-To: <538156@nixpkgs.nixlore.dev>
+References: <538156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538155#issuecomment-4878104199
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538156#pullrequestreview-4627159260
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,35 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 538155`
-Commit: `dcc6fe72fae7378098fd3a119b2ac8d1a59f3b16`
+Command: `nixpkgs-review pr 538156 --additional-package umami.tests`
+Commit: `d9114b31e57e71bb896630f4cc18c226180d9d0d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.mplhep
-- python314Packages.uproot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.mplhep
-- python314Packages.uproot
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.mplhep
-- python314Packages.uproot
+- umami
+- umami.tests.umami
