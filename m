@@ -1,49 +1,106 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pastebinit: 1.6.2 -> 1.8.0
-Date: Fri, 03 Jul 2026 07:22:16 +0000
-Message-ID: <538048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pastebinit: 1.6.2 -> 1.8.0
+Date: Fri, 03 Jul 2026 07:22:17 +0000
+Message-ID: <538048.patch.3f1fda31fc86@nixpkgs.nixlore.dev>
+In-Reply-To: <538048@nixpkgs.nixlore.dev>
+References: <538048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538048/commits/3f1fda31fc865a5ea3aa76abdc7baeff7e04629a
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested. sadly currently the default pastebin (bpa.st) seems to return 400 errors, but that's an upstream issue. dpaste.com does seem to work.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+tested. Needed to switch the default implementation as the default
+doesn't work (https://github.com/pastebinit/pastebinit/issues/16).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538048
-base-commit: 73413a3bfd59762f328d79de044d036563504ebb
+ pkgs/by-name/pa/pastebinit/package.nix        |  6 +++--
+ .../pa/pastebinit/switch-default.patch        | 22 +++++++++++++++++++
+ pkgs/by-name/pa/pastebinit/use-drv-etc.patch  | 20 ++++++++---------
+ 3 files changed, 36 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pastebinit/switch-default.patch
+
+diff --git a/pkgs/by-name/pa/pastebinit/package.nix b/pkgs/by-name/pa/pastebinit/package.nix
+index 75c908817b33..7ebc03854636 100644
+--- a/pkgs/by-name/pa/pastebinit/package.nix
++++ b/pkgs/by-name/pa/pastebinit/package.nix
+@@ -9,18 +9,20 @@
+   callPackage,
+ }:
+ stdenv.mkDerivation rec {
+-  version = "1.6.2";
++  version = "1.8.0";
+   pname = "pastebinit";
+ 
+   src = fetchFromGitHub {
+     owner = "pastebinit";
+     repo = "pastebinit";
+     rev = version;
+-    hash = "sha256-vuAWkHlQM6QTWarThpSbY0qrxzej0GvLU0jT2JOS/qc=";
++    hash = "sha256-+2vcpLueYUMrOJvSPo7Uxk3PWHR2MB0z1YtGeqJMsSM=";
+   };
+ 
+   patches = [
+     ./use-drv-etc.patch
++    # https://github.com/pastebinit/pastebinit/pull/19
++    ./switch-default.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/pa/pastebinit/switch-default.patch b/pkgs/by-name/pa/pastebinit/switch-default.patch
+new file mode 100644
+index 000000000000..ec7f34f6cf07
+--- /dev/null
++++ b/pkgs/by-name/pa/pastebinit/switch-default.patch
+@@ -0,0 +1,22 @@
++commit c293318b5102225cba39adf8fc166b762c5ad564
++Author: Arnout Engelen <arnout@bzzt.net>
++Date:   Tue Oct 20 12:30:32 2026 +0100
++
++    switch default from dpa.st to paste.opendev.org
++    
++    Since dpa.st currently doesn't work
++    https://github.com/pastebinit/pastebinit/issues/16
++
++diff --git a/pastebinit b/pastebinit
++index 90575d8..2cebeb7 100755
++--- a/pastebinit
+++++ b/pastebinit
++@@ -42,7 +42,7 @@ except ImportError:
++ version = "1.8.0"
++ 
++ # Set the default pastebin
++-defaultPB = "bpa.st"
+++defaultPB = "paste.opendev.org"
++ 
++ # Now try to override it with a distributor pastebin
++ try:
+diff --git a/pkgs/by-name/pa/pastebinit/use-drv-etc.patch b/pkgs/by-name/pa/pastebinit/use-drv-etc.patch
+index 6ccd7897ddf2..14c3d4c489c3 100644
+--- a/pkgs/by-name/pa/pastebinit/use-drv-etc.patch
++++ b/pkgs/by-name/pa/pastebinit/use-drv-etc.patch
+@@ -1,13 +1,13 @@
+ diff --git a/pastebinit b/pastebinit
+-index 4e5f9ce..fe06bd3 100755
++index 90575d8..3d1d6d0 100755
+ --- a/pastebinit
+ +++ b/pastebinit
+-@@ -91,7 +91,7 @@ try:
+-         # Files found later override files found earlier.
+-         pastebind = {}
+-         confdirs = []
+--        for confdir in ['/usr/share', '/usr/local/share'] \
+-+        for confdir in ['@etc@', '/usr/share', '/usr/local/share'] \
+-                 + list(reversed(os.environ.get('XDG_DATA_DIRS', '').split(':'))) \
+-                 + list(reversed(os.environ.get('XDG_CONFIG_DIRS', '').split(':'))) \
+-                 + ['/etc', '/usr/local/etc',
++@@ -76,7 +76,7 @@ def preloadPastebins():
++     # Files found later override files found earlier.
++     pastebind = {}
++     confdirs = []
++-    for confdir in ['/usr/share', '/usr/local/share'] \
+++    for confdir in ['@etc@', '/usr/share', '/usr/local/share'] \
++             + list(reversed(os.environ.get('XDG_DATA_DIRS', '').split(':'))) \
++             + list(reversed(os.environ.get('XDG_CONFIG_DIRS', '').split(':'))) \
++             + ['/etc', '/usr/local/etc',
