@@ -1,21 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD RDNA3 fails to load driver, falls back to software renderer (swrast)
-Date: Fri, 03 Jul 2026 06:26:14 +0000
-Message-ID: <538006.c4873175573@nixpkgs.nixlore.dev>
-In-Reply-To: <538006@nixpkgs.nixlore.dev>
-References: <538006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.198 -> 2.1.199
+Date: Fri, 03 Jul 2026 06:28:49 +0000
+Message-ID: <538039.c4873196595@nixpkgs.nixlore.dev>
+In-Reply-To: <538039@nixpkgs.nixlore.dev>
+References: <538039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538006#issuecomment-4873175573
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538039#issuecomment-4873196595
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just did an unstable upgrade from late May to yesterday's commits
+## :white_check_mark: `nixpkgs-review` result
 
-Have you **rebooted**?  In particular, is the mesa version in `/run/opengl-driver` up to date as well as your packages?  e.g. run
-```bash
-realpath /run/opengl-driver/lib
-```
-(unless I'm mistaken, this symlink doesn't normally update on `nixos-rebuild switch` immediately)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538039`
+Commit: [`1086cde474c7d23bdb68106e711360e641bfdefb`](https://github.com/NixOS/nixpkgs/commit/1086cde474c7d23bdb68106e711360e641bfdefb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1086cde474c7d23bdb68106e711360e641bfdefb..pull/538039/head))
+Merge: [`40d90ab0f870d34a064a18d8b9b8567acb4ca776`](https://github.com/NixOS/nixpkgs/commit/40d90ab0f870d34a064a18d8b9b8567acb4ca776)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/28642661046/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
