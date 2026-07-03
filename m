@@ -1,15 +1,15 @@
-From: "selenelunii" <selenelunii@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glycin in flatpak apps fails to launch, all SVG rendering broken, "Loader process exited early with status '1'Command"
-Date: Fri, 03 Jul 2026 16:59:42 +0000
-Message-ID: <535787.c4878185050@nixpkgs.nixlore.dev>
-In-Reply-To: <535787@nixpkgs.nixlore.dev>
-References: <535787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-mono: init at 0.300
+Date: Fri, 03 Jul 2026 17:04:42 +0000
+Message-ID: <535804.merged.1783098282@nixpkgs.nixlore.dev>
+In-Reply-To: <535804@nixpkgs.nixlore.dev>
+References: <535804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535787#issuecomment-4878185050
-X-GitHub-Login: selenelunii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535804
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kicad also fails , Rnote and xournal ++
+Merged into master as 9b3476db0f218b8a7efa28034f8dc211f8b28854.
