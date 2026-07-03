@@ -1,60 +1,15 @@
-From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.platforms: move primary systems to the beginning of the list
-Date: Fri, 03 Jul 2026 22:55:01 +0000
-Message-ID: <538262.patch.25a7ae8e4c86@nixpkgs.nixlore.dev>
-In-Reply-To: <538262@nixpkgs.nixlore.dev>
-References: <538262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ubiquiti-community_unifi: 0.53.0 -> 0.54.0
+Date: Fri, 03 Jul 2026 22:57:23 +0000
+Message-ID: <538244.merged.1783119443@nixpkgs.nixlore.dev>
+In-Reply-To: <538244@nixpkgs.nixlore.dev>
+References: <538244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538262/commits/25a7ae8e4c86afa2ed78af02b60bc0bc666897d3
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538244
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/doubles.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 6c7457930e09..3970b69735a9 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -14,13 +14,16 @@ let
-   inherit (lib.attrsets) matchAttrs;
- 
-   all = [
-+    # our primary systems. at the top of the list for fastest matching
-+    # inside check-meta
-+    "x86_64-linux"
-+    "aarch64-darwin"
-+    "aarch64-linux"
-+
-     # Cygwin
-     "i686-cygwin"
-     "x86_64-cygwin"
- 
--    # Darwin
--    "aarch64-darwin"
--
-     # FreeBSD
-     "i686-freebsd"
-     "x86_64-freebsd"
-@@ -37,8 +40,7 @@ let
-     # JS
-     "javascript-ghcjs"
- 
--    # Linux
--    "aarch64-linux"
-+    # Linux (excluding the primary two at the top)
-     "arc-linux"
-     "armv5tel-linux"
-     "armv6l-linux"
-@@ -61,7 +63,6 @@ let
-     "riscv64-linux"
-     "s390-linux"
-     "s390x-linux"
--    "x86_64-linux"
- 
-     # MMIXware
-     "mmix-mmixware"
+Merged into master as 64245d34fcfbd53a376c06ed8dd82aa8035ec998.
