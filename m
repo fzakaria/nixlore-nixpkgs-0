@@ -1,69 +1,55 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] rustPlatform.fetchCargoVendor: restructure with lib.extendMkDerivation
-Date: Fri, 03 Jul 2026 23:20:42 +0000
-Message-ID: <538272.patch.bcf10e3efebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] rustPlatform.fetchCargoVendor: make name attributes overridable
+Date: Fri, 03 Jul 2026 23:20:43 +0000
+Message-ID: <538272.patch.1d3893140c8d@nixpkgs.nixlore.dev>
 In-Reply-To: <538272@nixpkgs.nixlore.dev>
 References: <538272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/bcf10e3efebf384d7c63378f1924e3c76d3e72b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/1d3893140c8db23340a3d77547d5496950b4efbf
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Construct vendorStaging with extendDrvArgs
-and wrap it with transformDrv
 ---
- .../build-support/rust/fetch-cargo-vendor.nix | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/build-support/rust/fetch-cargo-vendor.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index 70d178364171..438a13d0f34b 100644
+index 438a13d0f34b..b47dcb3bed59 100644
 --- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
 +++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -49,6 +49,11 @@ let
-   } (builtins.readFile ./fetch-cargo-vendor-util.py);
- in
- 
-+lib.extendMkDerivation {
-+  constructDrv = stdenvNoCC.mkDerivation;
-+
-+  extendDrvArgs =
-+    finalAttrs:
+@@ -55,7 +55,7 @@ lib.extendMkDerivation {
+   extendDrvArgs =
+     finalAttrs:
  {
-   name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
+-  name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
++  name ? if finalAttrs ? pname && finalAttrs ? version then "${finalAttrs.pname}-${finalAttrs.version}" else "cargo-deps",
    hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
-@@ -57,9 +62,6 @@ in
- }@args:
+   nativeBuildInputs ? [ ],
+   ...
+@@ -100,7 +100,8 @@ lib.extendMkDerivation {
  
- # TODO: add asserts about pname version and name
--
--let
--  vendorStaging = stdenvNoCC.mkDerivation (
-     {
-       name = "${name}-vendor-staging";
- 
-@@ -94,10 +96,11 @@ let
-       outputHashMode = "recursive";
-     }
-     # Trick to avoid repetitive `{ <attrname> = args.<attrname> or ...; }`
--    // removeAttrs args priorityArgs
--  );
--in
--runCommand "${name}-vendor"
-+    // removeAttrs args priorityArgs;
-+
-+  transformDrv =
-+    vendorStaging:
-+runCommand "${lib.removeSuffix "-staging" vendorStaging.name}"
+   transformDrv =
+     vendorStaging:
+-runCommand "${lib.removeSuffix "-staging" vendorStaging.name}"
++    (
++runCommand "${lib.replaceString "-vendor-staging" "-vendor" vendorStaging.name}"
    {
      inherit vendorStaging;
      nativeBuildInputs = [
-@@ -108,4 +111,5 @@ runCommand "${name}-vendor"
+@@ -111,5 +112,12 @@ runCommand "${lib.removeSuffix "-staging" vendorStaging.name}"
    }
    ''
      fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
--  ''
-+  '';
-+}
+-  '';
++  ''
++    # TODO(@ShamrockLee): Remove after converting to stdenvNoCC.mkDerivation
++    ).overrideAttrs (
++      finalAttrs: previousAttrs:
++      {
++        name = lib.replaceString "-vendor-staging" "-vendor" finalAttrs.vendorStaging.name;
++      }
++    );
+ }
