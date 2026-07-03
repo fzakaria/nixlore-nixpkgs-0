@@ -1,13 +1,13 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "chojs23" <chojs23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: init @ 0.2.82
-Date: Fri, 03 Jul 2026 03:13:55 +0000
-Message-ID: <538004.c4872257692@nixpkgs.nixlore.dev>
-In-Reply-To: <538004@nixpkgs.nixlore.dev>
-References: <538004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.2.7 -> 2.2.12
+Date: Fri, 03 Jul 2026 03:18:09 +0000
+Message-ID: <538016.c4872276346@nixpkgs.nixlore.dev>
+In-Reply-To: <538016@nixpkgs.nixlore.dev>
+References: <538016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538004#issuecomment-4872257692
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538016#issuecomment-4872276346
+X-GitHub-Login: chojs23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 538004`
-Commit: `863d3274b979d81804cda19a93f9e8ca8402b422`
+Command: `nixpkgs-review pr 538016`
+Commit: `4056e9ae9e85c26b7d9e35df87c78a1b8222144f`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- grok-build
+- concord-tui
