@@ -2,14 +2,14 @@ From: "Gemefoll" <Gemefoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_obsidian_1.12.7_=E2=86=92_1.13.1?=
 Date: Fri, 03 Jul 2026 10:44:56 +0000
-Message-ID: <538076.c4875361966@nixpkgs.nixlore.dev>
+Message-ID: <538076.closed.1783075496@nixpkgs.nixlore.dev>
 In-Reply-To: <538076@nixpkgs.nixlore.dev>
 References: <538076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538076#issuecomment-4875361966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538076
 X-GitHub-Login: Gemefoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I so sorry, my bad
+Closed.
