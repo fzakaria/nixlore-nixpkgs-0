@@ -1,22 +1,55 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm_10_29_2: mark insecure
-Date: Fri, 03 Jul 2026 08:54:55 +0000
-Message-ID: <535889.c4874508954@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 10:14:45 +0000
+Message-ID: <535889.c4875145344@nixpkgs.nixlore.dev>
 In-Reply-To: <535889@nixpkgs.nixlore.dev>
 References: <535889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889#issuecomment-4874508954
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889#issuecomment-4875145344
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya thanks for letting us know which packages are important to you :)
+@gepbird It seems that pnpm 10.34.0 is also marked as insecure, that's why in my `nixpkgs.config.permittedInsecurePackages` example I specifically have `pnpm-10.34.0`, because that is what is refusing to evaluate:
+```console
+error: Refusing to evaluate package 'pnpm-10.34.0' in /nix/store/w8w3fia26p35xays42lixahnzigsl8dv-source/pkgs/development/tools/pnpm/generic.nix:164 because it is marked as insecure
 
-`tailwindcss-language-server` is fixed and it has reached 26.11, updating your nixpkgs will fix the insecurity warning: https://nixpk.gs/pr-tracker.html?pr=536291
+       Known issues:
+        - CVE-2026-55487
+        - CVE-2026-55698
+        - CVE-2026-55180
+        - CVE-2026-55697
 
-The rest of the packages you mentioned were not affected by this breakage, they are on `pnpm_10` (that is not marked is insecure) and not `pnpm_10_29_2`:
-- `bash-language-server`
-- `svelte-language-server`
-- `session-desktop`
+       You can install it anyway by allowing this package, using the
+       following methods:
+
+       a) To temporarily allow all insecure packages, you can use an environment
+          variable for a single invocation of the nix tools:
+
+            $ export NIXPKGS_ALLOW_INSECURE=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) for `nixos-rebuild` you can add ‘pnpm-10.34.0’ to
+          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+          like so:
+
+            {
+              nixpkgs.config.permittedInsecurePackages = [
+                "pnpm-10.34.0"
+              ];
+            }
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+          ‘pnpm-10.34.0’ to `permittedInsecurePackages` in
+          ~/.config/nixpkgs/config.nix, like so:
+
+            {
+              permittedInsecurePackages = [
+                "pnpm-10.34.0"
+              ];
+            }
+```
