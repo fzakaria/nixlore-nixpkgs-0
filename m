@@ -1,19 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/phpfpm: escape ini values
-Date: Fri, 03 Jul 2026 16:53:54 +0000
-Message-ID: <516530.c4878156495@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 18:48:51 +0000
+Message-ID: <516530.c4878738511@nixpkgs.nixlore.dev>
 In-Reply-To: <516530@nixpkgs.nixlore.dev>
 References: <516530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516530#issuecomment-4878156495
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516530#issuecomment-4878738511
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I see, got it.
+@Ma27 I think I agree with you, we shouldn't escape `$` because they might be useful, e.g., `env[PASSWORD_FILE] = "${CREDENTIALS_DIRECTORY}/password"`.
+Even the current example for the `services.phpfpm.pools.<name>.phpEnv` option has an entry with a `$`.
 
-I wonder if it makes sense to only escape dollar-signs inside a string? Sorry if I'm rehashing something that was talked about before, but I don't think it's too unlikely somebody relies on the dollar sign for vars anywhere, no?
+Another edge-case that is proving difficult is line breaks (`\n`). I was struggling to understand why [`parse_ini_file`](https://www.php.net/manual/en/function.parse-ini-file.php)/`parse_ini_string` could successfully parse the following config, but `php-fpm` couldn't:
+```ini
+[pool]
+env[long_text] = "Hello
+ world"
+```
+It appears like php-fpm reads the config file line by line (splitting on `\n`) and calls `parse_ini_string` on each line separately, which tries to parse the second and third line of the example above separately, failing. https://github.com/php/php-src/blob/php-8.4.21/sapi/fpm/fpm/fpm_conf.c#L1664-L1716
 
-Anyways, your plan sounds good. Would be appreciated if you could port the test-changes as well though.
+My workaround for this would be to replace `\n` with `" PHP_EOL "`, which works on all platforms except for Windows ([where `PHP_EOL` is `\r\n` instead](https://github.com/php/php-src/blob/470b424843de999dea9a98998a1f37fa9f7677f8/main/php.h#L55-L72)).  Don't think it matters because these are NixOS options, but I'm not sure if this is too hacky. What do you think?
