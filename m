@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sunsama: 3.1.1 -> 3.4.6
-Date: Fri, 03 Jul 2026 19:34:39 +0000
-Message-ID: <529744.c4878944816@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 19:39:56 +0000
+Message-ID: <529744.merged.1783107596@nixpkgs.nixlore.dev>
 In-Reply-To: <529744@nixpkgs.nixlore.dev>
 References: <529744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529744#issuecomment-4878944816
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529744
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529744`
-Commit: `a4d0b6d4eb2a66467a9bc5270f3e3de196ee7674`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sunsama
+Merged into master as b86a03d88dca57dac9836f2fa259cfdd46ebd7ed.
