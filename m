@@ -1,57 +1,97 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asn1c: 0.9.28 -> 0.9.29
-Date: Fri, 03 Jul 2026 08:02:37 +0000
-Message-ID: <538052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asn1c: 0.9.28 -> 0.9.29
+Date: Fri, 03 Jul 2026 08:02:38 +0000
+Message-ID: <538052.patch.afacd7d03f3c@nixpkgs.nixlore.dev>
+In-Reply-To: <538052@nixpkgs.nixlore.dev>
+References: <538052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538052/commits/afacd7d03f3cae63600e09277e4d9b7735514a53
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First release in 8 years :confetti_ball:
-
-Security release: https://github.com/vlm/asn1c/releases/tag/v0.9.29
-
-Compiled code seems like it mostly had memory leaks that were fixed and an XER crash; `unber` tool had a buffer overflow.
-
-Move the crfc2asn1 output to a split output so we don't carry a runtime dependency on perl.
-
-Use the github source instead of the tarball, which means we need autoreconfHook.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538052
-base-commit: a6fd7dfad05233a11571bcc5fd0e1620a1f07d4a
+ pkgs/by-name/as/asn1c/package.nix | 45 ++++++++++++++++++++++++-------
+ 1 file changed, 35 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/as/asn1c/package.nix b/pkgs/by-name/as/asn1c/package.nix
+index 1072090c2112..9f07efcb9169 100644
+--- a/pkgs/by-name/as/asn1c/package.nix
++++ b/pkgs/by-name/as/asn1c/package.nix
+@@ -1,39 +1,64 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  autoreconfHook,
++  versionCheckHook,
++  fetchFromGitHub,
+   perl,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "asn1c";
+-  version = "0.9.28";
++  version = "0.9.29";
+ 
+-  src = fetchurl {
+-    url = "https://lionet.info/soft/asn1c-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-gAdEC2R+8t2ftz2THDOsEXZOavskN9vmOLtOX8gjhrk=";
++  src = fetchFromGitHub {
++    owner = "vlm";
++    repo = "asn1c";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ms4+tzlVdV0pVGhdBod8sepjHGS4OVxJb3HdrFKv9Cc=";
+   };
+ 
+   outputs = [
+     "out"
+     "doc"
+     "man"
+-  ];
+ 
+-  buildInputs = [ perl ];
++    # for the one perl utility
++    "crfc2asn1"
++  ];
+ 
+-  preConfigure = ''
++  postPatch = ''
+     patchShebangs examples/crfc2asn1.pl
+   '';
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++    versionCheckHook
++  ];
++
++  buildInputs = [ perl ];
++
++  enableParallelBuilding = true;
++
+   postInstall = ''
+     cp -r skeletons/standard-modules $out/share/asn1c
+   '';
+ 
+-  doCheck = true;
++  # Barely anyone uses this, so make it a split-output
++  # so we don't carry the dependency on perl into bin.
++  postFixup = ''
++    mkdir -p $crfc2asn1/bin
++    mv $out/bin/crfc2asn1.pl $crfc2asn1/bin/crfc2asn1
++  '';
++
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    homepage = "http://lionet.info/asn1c/compiler.html";
++    mainProgram = "asn1c";
++    homepage = "https://lionet.info/asn1c/compiler.html";
+     description = "Open Source ASN.1 Compiler";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.unix;
