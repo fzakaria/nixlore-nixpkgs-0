@@ -1,53 +1,61 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mass Assignment via Onboarding Endpoint Allows Unauthenticated JWT_SECRET Overwrite
-Date: Fri, 03 Jul 2026 19:59:15 +0000
-Message-ID: <538208@nixpkgs.nixlore.dev>
+Subject: CGI::Session::ID::md5 versions before 4.49 for Perl generate predictable session ids from low-entropy sources
+Date: Fri, 03 Jul 2026 19:59:17 +0000
+Message-ID: <538209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538209
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2057)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2058)
 
-## [CVE-2026-50160](https://nvd.nist.gov/vuln/detail/CVE-2026-50160)
+## [CVE-2026-56016](https://nvd.nist.gov/vuln/detail/CVE-2026-56016)
 
-**10.0 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Integrity (I): None (N)
 - Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): None (N)
 
-**Mass Assignment via Onboarding Endpoint Allows Unauthenticated JWT_SECRET Overwrite**
-Hoppscotch is an API development ecosystem. In self-hosted deployments of hoppscotch-backend from version 2026.4.1 and earlier, the unauthenticated POST /v1/onboarding/config endpoint is vulnerable to mass assignment. The global NestJS ValidationPipe is configured without whitelist: true, so extra properties on the request body that are not declared in SaveOnboardingConfigRequest are not stripped and are iterated in the service layer as if they were legitimate InfraConfig entries. Because keys such as JWT_SECRET and SESSION_SECRET are valid InfraConfigEnum values and are not explicitly rejected during validation, an unauthenticated attacker who can reach a fresh instance before onboarding completes (or when no users exist) can overwrite these values in the database. Overwriting JWT_SECRET gives the attacker control of the JWT signing key, allowing them to forge tokens for any user, including administrators, and results in full server compromise. The issue is fixed in hoppscotch 2026.5.0.
+**CGI::Session::ID::md5 versions before 4.49 for Perl generate predictable session ids from low-entropy sources**
+CGI::Session::ID::md5 versions before 4.49 for Perl generate predictable session ids from low-entropy sources.
+
+The generate_id method builds the session id from a MD5 digest of the process id, the epoch time, and the built-in rand() function. All three are predictable, low-entropy sources: the PID is drawn from a small range, the epoch time can be guessed or read from the HTTP Date header, and Perl's rand() is unsuitable for security purposes because it is predictable and reversible.
+
+An attacker who predicts a session id can impersonate the corresponding session and bypass authentication.
 
 ### References
 
-- [https://github.com/hoppscotch/hoppscotch/security/advisories/GHSA-j542-4rch-8hwf](https://github.com/hoppscotch/hoppscotch/security/advisories/GHSA-j542-4rch-8hwf) (`x_refsource_CONFIRM`, `exploit`)
-- [https://github.com/hoppscotch/hoppscotch/pull/6171](https://github.com/hoppscotch/hoppscotch/pull/6171) (`x_refsource_MISC`)
-- http://www.openwall.com/lists/oss-security/2026/06/23/7
+- https://metacpan.org/release/MARKSTOS/CGI-Session-4.49/changes (`release-notes`)
+- https://metacpan.org/release/MARKSTOS/CGI-Session-4.49/source/lib/CGI/Session/ID/md5.pm (`related`)
+- http://www.openwall.com/lists/oss-security/2026/07/01/6
 
 ### Affected packages
 
-- `hoppscotch` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hoppscotch+in%3Atitle+-%3E+in%3Atitle))
-  - 26.4.1-0@nixos-26.05
-  - 26.5.0-0@nixos-unstable
-Affected package maintainers: cc @DataHearth
+- `perlPackages.CGISession` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.CGISession+in%3Atitle+-%3E+in%3Atitle))
+  - 4.48@nixos-26.05
+  - 4.48@nixos-unstable
+- `perl5Packages.CGISession` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.CGISession+in%3Atitle+-%3E+in%3Atitle))
+  - 4.48@nixos-26.05
+  - 4.48@nixos-unstable
+- `perl538Packages.CGISession` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl538Packages.CGISession+in%3Atitle+-%3E+in%3Atitle))
+- `perl540Packages.CGISession` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl540Packages.CGISession+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -55,4 +63,4 @@ Affected package maintainers: cc @DataHearth
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/538208
+GitHub: https://github.com/NixOS/nixpkgs/issues/538209
