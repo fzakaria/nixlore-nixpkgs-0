@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wsjtz: 2.0.16 -> 2.0.9
-Date: Fri, 03 Jul 2026 12:48:03 +0000
-Message-ID: <538113.patch.48c248edae33@nixpkgs.nixlore.dev>
-In-Reply-To: <538113@nixpkgs.nixlore.dev>
-References: <538113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202607021 -> 0.1.202607031
+Date: Fri, 03 Jul 2026 12:49:02 +0000
+Message-ID: <538063.c4876472004@nixpkgs.nixlore.dev>
+In-Reply-To: <538063@nixpkgs.nixlore.dev>
+References: <538063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538113/commits/48c248edae332613d08b746f137088884e1d6e17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538063#issuecomment-4876472004
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ws/wsjtz/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ws/wsjtz/package.nix b/pkgs/by-name/ws/wsjtz/package.nix
-index a18366c48128..70d1c6f633e0 100644
---- a/pkgs/by-name/ws/wsjtz/package.nix
-+++ b/pkgs/by-name/ws/wsjtz/package.nix
-@@ -7,13 +7,13 @@
- wsjtx.overrideAttrs (
-   finalAttrs: old: {
-     pname = "wsjtz";
--    version = "2.0.16";
-+    version = "2.0.9";
- 
-     src = fetchFromGitHub {
-       owner = "sq9fve";
-       repo = "wsjt-z";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-O7HHAr3am4bH4b/RldoaB9LWWhciUbDc+u+lPO60UUY=";
-+      hash = "sha256-3E8iyU8bNjiReYrLrN/8mlol3P5TJjmFplVVj4536Io=";
-     };
- 
-     postInstall = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538063`
+Commit: `17e28d19248ce66d26562929c327b768871138ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
