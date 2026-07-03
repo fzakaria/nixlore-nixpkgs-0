@@ -1,52 +1,48 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-desktop: 0.12.0 -> 0.13.0
-Date: Fri, 03 Jul 2026 18:06:53 +0000
-Message-ID: <538182.patch.e886b7d92cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <538182@nixpkgs.nixlore.dev>
-References: <538182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxp: 1.71.0 -> 1.73.0
+Date: Fri, 03 Jul 2026 18:09:49 +0000
+Message-ID: <538180.c4878529700@nixpkgs.nixlore.dev>
+In-Reply-To: <538180@nixpkgs.nixlore.dev>
+References: <538180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538182/commits/e886b7d92cc68c4db521596bbdb428f372c88c65
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538180#issuecomment-4878529700
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4D5UCArafTzTQpDZNQRuqswh3ury/tree/CHANGELOG.md
----
- pkgs/by-name/ra/radicle-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/radicle-desktop/package.nix b/pkgs/by-name/ra/radicle-desktop/package.nix
-index 7f70f73de9da..280879f22948 100644
---- a/pkgs/by-name/ra/radicle-desktop/package.nix
-+++ b/pkgs/by-name/ra/radicle-desktop/package.nix
-@@ -26,13 +26,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-desktop";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4D5UCArafTzTQpDZNQRuqswh3ury";
-     tag = "releases/${finalAttrs.version}";
--    hash = "sha256-lbLBtLOBLf+w2Oq56JwXtouDykNrRZyrMxYX9131lf8=";
-+    hash = "sha256-XpzOzyUwAGLF/klXXbBFX5oLRSURB+AsL8n9WWv5x7s=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git_head
-@@ -53,10 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-7dXQ7wRJ2ZzuSplFdZTlfMetYPYA6/GODkuYjFRWfu0=";
-+    hash = "sha256-EigvRDUmiuz/wt5vZ3NSxovxjvxHVGrHdA9HIod/fO8=";
-   };
- 
--  cargoHash = "sha256-UOk9v6tNshe6pNYU2djz50Ep7BEdUd4bLkGadO5VUb0=";
-+  cargoHash = "sha256-HInTwQYuLVFnRCbQq2hNRPGJP1I9gBRQZQ9ul3DWtBQ=";
- 
-   twemojiAssets = fetchFromGitHub {
-     owner = "twitter";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 538180`
+Commit: [`6df237182979eed3cf2af2d3b79fd57a24fe7edb`](https://github.com/NixOS/nixpkgs/commit/6df237182979eed3cf2af2d3b79fd57a24fe7edb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6df237182979eed3cf2af2d3b79fd57a24fe7edb..pull/538180/head))
+Merge: [`8cbb60f658f587f48f2d20f5d403a0fce96dc6ab`](https://github.com/NixOS/nixpkgs/commit/8cbb60f658f587f48f2d20f5d403a0fce96dc6ab)
+
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28676547297/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- tmuxp
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tmuxp
+
+---
+### `x86_64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- tmuxp
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- tmuxp
