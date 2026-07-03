@@ -1,44 +1,422 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.95.0 -> 2.96.0
-Date: Fri, 03 Jul 2026 01:32:20 +0000
-Message-ID: <537999.patch.7493c1c27d30@nixpkgs.nixlore.dev>
-In-Reply-To: <537999@nixpkgs.nixlore.dev>
-References: <537999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove redundant SETUPTOOLS_SCM_PRETEND_VERSION setters
+Date: Fri, 03 Jul 2026 01:34:42 +0000
+Message-ID: <537971.c4871826215@nixpkgs.nixlore.dev>
+In-Reply-To: <537971@nixpkgs.nixlore.dev>
+References: <537971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537999/commits/7493c1c27d300414314aaffd48bddbbdd40a187e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537971#issuecomment-4871826215
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index d1acb9b209b7..6e4bbbbc4380 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gh";
--  version = "2.95.0";
-+  version = "2.96.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hzdod8dJuwFv3mNa4Nflqf8uy45RpoeO93sFSMq3D5E=";
-+    hash = "sha256-+Roh0eR3Cm+ktLRHwWkvTiEvMGxsj7ngODJnjajL2x4=";
-   };
- 
--  vendorHash = "sha256-tqbo791t7phe6ip5UzBiLer0rGcKqpKGF0bqwxr3j78=";
-+  vendorHash = "sha256-pQNepOGVEHF8rwdgnaUCnFe/mzDxabYqhouN2V0WkOo=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537971`
+Commit: `bd6fb4b88d2dce44e9b6086779b864d14614c62b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple-vm
+
+  :white_check_mark: 392 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- alpine-make-vm-image
+- android-image-kitchen
+- argononed
+- barbicanclient (python313Packages.python-barbicanclient)
+- barbicanclient.dist (python313Packages.python-barbicanclient.dist)
+- binwalk
+- cloud-init
+- cloud-init.dist
+- cloud-utils
+- cloud-utils.guest
+- colima
+- copyparty
+- copyparty-full-buggy
+- copyparty-full-buggy.dist
+- copyparty-most
+- copyparty-most.dist
+- copyparty.dist
+- cot (python313Packages.cot)
+- cot.dist (python313Packages.cot.dist)
+- culvert
+- debos
+- depthcharge-tools
+- depthcharge-tools.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- dt-schema (python313Packages.dtschema)
+- dt-schema.dist (python313Packages.dtschema.dist)
+- dtc
+- dumpyara
+- dumpyara.dist
+- fwts
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- glanceclient (python313Packages.python-glanceclient)
+- glanceclient.dist (python313Packages.python-glanceclient.dist)
+- gnome-boxes
+- goldboot
+- heatclient (python313Packages.python-heatclient)
+- heatclient.dist (python313Packages.python-heatclient.dist)
+- ironicclient (python313Packages.python-ironicclient)
+- ironicclient.dist (python313Packages.python-ironicclient.dist)
+- kata-runtime
+- libguestfs (python313Packages.guestfs)
+- libguestfs.guestfsd (python313Packages.guestfs.guestfsd)
+- lima
+- lima-full
+- magnumclient (python313Packages.python-magnumclient)
+- magnumclient.dist (python313Packages.python-magnumclient.dist)
+- manilaclient (python313Packages.python-manilaclient)
+- manilaclient.dist (python313Packages.python-manilaclient.dist)
+- mistralclient (python313Packages.python-mistralclient)
+- mistralclient.dist (python313Packages.python-mistralclient.dist)
+- mkosi-full
+- mkosi-full.dist
+- mkosi-full.man
+- nemu
+- neutronclient (python313Packages.python-neutronclient)
+- neutronclient.dist (python313Packages.python-neutronclient.dist)
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- openstackclient (python313Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python313Packages.python-openstackclient.dist)
+- out-of-tree
+- prowler
+- prowler.dist
+- python313Packages.amd-aiter
+- python313Packages.amd-aiter.dist
+- python313Packages.brax
+- python313Packages.brax.dist
+- python313Packages.control
+- python313Packages.control.dist
+- python313Packages.cvxopt
+- python313Packages.cvxopt.dist
+- python313Packages.cvxpy
+- python313Packages.cvxpy.dist
+- python313Packages.flash-attn-4
+- python313Packages.flash-attn-4.dist
+- python313Packages.geoarrow-c
+- python313Packages.geoarrow-c.dist
+- python313Packages.geoarrow-pyarrow
+- python313Packages.geoarrow-pyarrow.dist
+- python313Packages.geoarrow-types
+- python313Packages.geoarrow-types.dist
+- python313Packages.jaxopt
+- python313Packages.jaxopt.dist
+- python313Packages.keystoneauth1
+- python313Packages.keystoneauth1.dist
+- python313Packages.libfdt
+- python313Packages.mim-solvers
+- python313Packages.nipreps-versions
+- python313Packages.nipreps-versions.dist
+- python313Packages.niworkflows
+- python313Packages.niworkflows.dist
+- python313Packages.openstacksdk
+- python313Packages.openstacksdk.dist
+- python313Packages.openstacksdk.man
+- python313Packages.os-client-config
+- python313Packages.os-client-config.dist
+- python313Packages.osc-lib
+- python313Packages.osc-lib.dist
+- python313Packages.osc-placement
+- python313Packages.osc-placement.dist
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-concurrency.dist
+- python313Packages.oslo-db
+- python313Packages.oslo-db.dist
+- python313Packages.oslo-log
+- python313Packages.oslo-log.dist
+- python313Packages.oslo-metrics
+- python313Packages.oslo-metrics.dist
+- python313Packages.oslo-serialization
+- python313Packages.oslo-serialization.dist
+- python313Packages.oslo-utils
+- python313Packages.oslo-utils.dist
+- python313Packages.osprofiler
+- python313Packages.osprofiler.dist
+- python313Packages.osqp
+- python313Packages.osqp.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pepit
+- python313Packages.pepit.dist
+- python313Packages.picos
+- python313Packages.picos.dist
+- python313Packages.pillow-jpls
+- python313Packages.pillow-jpls.dist
+- python313Packages.pyfatfs
+- python313Packages.pyfatfs.dist
+- python313Packages.python-aodhclient
+- python313Packages.python-aodhclient.dist
+- python313Packages.python-cinderclient
+- python313Packages.python-cinderclient.dist
+- python313Packages.python-designateclient
+- python313Packages.python-designateclient.dist
+- python313Packages.python-keystoneclient
+- python313Packages.python-keystoneclient.dist
+- python313Packages.python-novaclient
+- python313Packages.python-novaclient.dist
+- python313Packages.python-octaviaclient
+- python313Packages.python-octaviaclient.dist
+- python313Packages.python-otcextensions
+- python313Packages.python-otcextensions.dist
+- swiftclient (python313Packages.python-swiftclient)
+- swiftclient.dist (python313Packages.python-swiftclient.dist)
+- troveclient (python313Packages.python-troveclient)
+- troveclient.dist (python313Packages.python-troveclient.dist)
+- watcherclient (python313Packages.python-watcherclient)
+- watcherclient.dist (python313Packages.python-watcherclient.dist)
+- python313Packages.python-zaqarclient
+- python313Packages.python-zaqarclient.dist
+- zunclient (python313Packages.python-zunclient)
+- zunclient.dist (python313Packages.python-zunclient.dist)
+- python313Packages.qpsolvers
+- python313Packages.qpsolvers.dist
+- python313Packages.qutip
+- python313Packages.qutip.dist
+- python313Packages.riscv-model
+- python313Packages.riscv-model.dist
+- python313Packages.scikit-survival
+- python313Packages.scikit-survival.dist
+- python313Packages.sebaubuntu-libs
+- python313Packages.sebaubuntu-libs.dist
+- python313Packages.tempest
+- python313Packages.tempest.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+- python313Packages.trsfile
+- python313Packages.trsfile.dist
+- python314Packages.amd-aiter
+- python314Packages.amd-aiter.dist
+- python314Packages.control
+- python314Packages.control.dist
+- python314Packages.cot
+- python314Packages.cot.dist
+- python314Packages.cvxopt
+- python314Packages.cvxopt.dist
+- python314Packages.cvxpy
+- python314Packages.cvxpy.dist
+- python314Packages.dtschema
+- python314Packages.dtschema.dist
+- python314Packages.flash-attn-4
+- python314Packages.flash-attn-4.dist
+- python314Packages.geoarrow-c
+- python314Packages.geoarrow-c.dist
+- python314Packages.geoarrow-pyarrow
+- python314Packages.geoarrow-pyarrow.dist
+- python314Packages.geoarrow-types
+- python314Packages.geoarrow-types.dist
+- python314Packages.guestfs
+- python314Packages.guestfs.guestfsd
+- python314Packages.jaxopt
+- python314Packages.jaxopt.dist
+- python314Packages.keystoneauth1
+- python314Packages.keystoneauth1.dist
+- python314Packages.libfdt
+- python314Packages.mim-solvers
+- python314Packages.nipreps-versions
+- python314Packages.nipreps-versions.dist
+- python314Packages.niworkflows
+- python314Packages.niworkflows.dist
+- python314Packages.openstacksdk
+- python314Packages.openstacksdk.dist
+- python314Packages.openstacksdk.man
+- python314Packages.os-client-config
+- python314Packages.os-client-config.dist
+- python314Packages.osc-lib
+- python314Packages.osc-lib.dist
+- python314Packages.osc-placement
+- python314Packages.osc-placement.dist
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-concurrency.dist
+- python314Packages.oslo-db
+- python314Packages.oslo-db.dist
+- python314Packages.oslo-log
+- python314Packages.oslo-log.dist
+- python314Packages.oslo-metrics
+- python314Packages.oslo-metrics.dist
+- python314Packages.oslo-serialization
+- python314Packages.oslo-serialization.dist
+- python314Packages.oslo-utils
+- python314Packages.oslo-utils.dist
+- python314Packages.osprofiler
+- python314Packages.osprofiler.dist
+- python314Packages.osqp
+- python314Packages.osqp.dist
+- python314Packages.pandera
+- python314Packages.pandera.dist
+- python314Packages.pepit
+- python314Packages.pepit.dist
+- python314Packages.picos
+- python314Packages.picos.dist
+- python314Packages.pillow-jpls
+- python314Packages.pillow-jpls.dist
+- python314Packages.python-aodhclient
+- python314Packages.python-aodhclient.dist
+- python314Packages.python-barbicanclient
+- python314Packages.python-barbicanclient.dist
+- python314Packages.python-cinderclient
+- python314Packages.python-cinderclient.dist
+- python314Packages.python-designateclient
+- python314Packages.python-designateclient.dist
+- python314Packages.python-glanceclient
+- python314Packages.python-glanceclient.dist
+- python314Packages.python-heatclient
+- python314Packages.python-heatclient.dist
+- python314Packages.python-ironicclient
+- python314Packages.python-ironicclient.dist
+- python314Packages.python-keystoneclient
+- python314Packages.python-keystoneclient.dist
+- python314Packages.python-magnumclient
+- python314Packages.python-magnumclient.dist
+- python314Packages.python-manilaclient
+- python314Packages.python-manilaclient.dist
+- python314Packages.python-mistralclient
+- python314Packages.python-mistralclient.dist
+- python314Packages.python-neutronclient
+- python314Packages.python-neutronclient.dist
+- python314Packages.python-novaclient
+- python314Packages.python-novaclient.dist
+- python314Packages.python-octaviaclient
+- python314Packages.python-octaviaclient.dist
+- python314Packages.python-openstackclient
+- python314Packages.python-openstackclient.dist
+- python314Packages.python-otcextensions
+- python314Packages.python-otcextensions.dist
+- python314Packages.python-swiftclient
+- python314Packages.python-swiftclient.dist
+- python314Packages.python-troveclient
+- python314Packages.python-troveclient.dist
+- python314Packages.python-watcherclient
+- python314Packages.python-watcherclient.dist
+- python314Packages.python-zaqarclient
+- python314Packages.python-zaqarclient.dist
+- python314Packages.python-zunclient
+- python314Packages.python-zunclient.dist
+- python314Packages.qpsolvers
+- python314Packages.qpsolvers.dist
+- python314Packages.qutip
+- python314Packages.qutip.dist
+- python314Packages.riscv-model
+- python314Packages.riscv-model.dist
+- python314Packages.scikit-survival
+- python314Packages.scikit-survival.dist
+- python314Packages.sebaubuntu-libs
+- python314Packages.sebaubuntu-libs.dist
+- python314Packages.tempest
+- python314Packages.tempest.dist
+- python314Packages.templateflow
+- python314Packages.templateflow.dist
+- python314Packages.trsfile
+- python314Packages.trsfile.dist
+- qemu
+- qemu-utils
+- qemu-utils.debug
+- qemu-utils.doc
+- qemu.debug
+- qemu.doc
+- qemu.ga
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- qemu_kvm
+- qemu_kvm.debug
+- qemu_kvm.doc
+- qemu_kvm.ga
+- qemu_test
+- qemu_test.debug
+- qemu_test.doc
+- qemu_test.ga
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- qtemu
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- restool
+- sage
+- sageWithDoc
+- savepagenow
+- savepagenow.dist
+- seconlay
+- skypilot
+- skypilot.dist
+- snagboot
+- snagboot.dist
+- solo5
+- solo5.debug
+- spike
+- sunxi-tools
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.references
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
+- ubootPythonTools.binman
+- ubootPythonTools.binman.dist
+- ubootPythonTools.dtoc
+- ubootPythonTools.dtoc.dist
+- ubootQemuX86
+- ubootQemuX86_64
+- ubootTools
+- ubootTools.man
+- unblob
+- unblob.dist
+- vagrant
+- virt-v2v
+- vmctl
+- youtrack
+- zpool-auto-expand-partitions
