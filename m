@@ -1,49 +1,100 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openobserve: 0.50.3 -> 0.91.1
-Date: Fri, 03 Jul 2026 11:32:43 +0000
-Message-ID: <538095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openobserve: 0.50.3 -> 0.91.1
+Date: Fri, 03 Jul 2026 11:32:44 +0000
+Message-ID: <538095.patch.a22886c580b2@nixpkgs.nixlore.dev>
+In-Reply-To: <538095@nixpkgs.nixlore.dev>
+References: <538095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538095/commits/a22886c580b2939f09450903b40ccfdc55b613fe
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside from the version bump, I've removed some more breaking tests and added versionCheckHook and meta.platforms.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538095
-base-commit: 9470a54d29d6d754da19ac10584564c963413ab4
+ pkgs/by-name/op/openobserve/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
+index b276dee7d84b..bde76c4d7db2 100644
+--- a/pkgs/by-name/op/openobserve/package.nix
++++ b/pkgs/by-name/op/openobserve/package.nix
+@@ -12,6 +12,7 @@
+   xz,
+   zlib,
+   zstd,
++  versionCheckHook,
+   buildNpmPackage,
+   gitUpdater,
+ }:
+@@ -25,7 +26,7 @@ rustPlatform.buildRustPackage (
+ 
+       sourceRoot = "${finalAttrs.src.name}/web";
+ 
+-      npmDepsHash = "sha256-UNdFqUJI/pdHJjjA5Aebnvq1T7oITJ1R96rEQOBxTug=";
++      npmDepsHash = "sha256-te8uABzndzLRb6GQVSn33aaleQau2U/xo8LnMynTtx0=";
+ 
+       preBuild = ''
+         # Patch vite config to not open the browser to visualize plugin composition
+@@ -49,13 +50,13 @@ rustPlatform.buildRustPackage (
+   in
+   {
+     pname = "openobserve";
+-    version = "0.50.3";
++    version = "0.91.1";
+ 
+     src = fetchFromGitHub {
+       owner = "openobserve";
+       repo = "openobserve";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-eL1Qvl6M8idBHXSNHHQsTsu6g/CbTOt8NUTTaNZuB8M=";
++      hash = "sha256-4Oe1YRblkJg9aNG/aLvP89zrHIysA67GP7GN7oCTdd8=";
+     };
+ 
+     patches = [
+@@ -67,7 +68,7 @@ rustPlatform.buildRustPackage (
+       cp -r ${web}/share/openobserve-ui web/dist
+     '';
+ 
+-    cargoHash = "sha256-d67ZeAth0Q8h8xXJZl+2Z2/+M54Ef4xFlsPT9CnrwK4=";
++    cargoHash = "sha256-PIhHHEP9kJmliOGtom1gDf7wt5C4RicWKgQe0hkW+4M=";
+ 
+     nativeBuildInputs = [
+       pkg-config
+@@ -129,11 +130,17 @@ rustPlatform.buildRustPackage (
+ 
+     # requires network access or filesystem mutations
+     checkFlags = [
++      "--skip=cli::basic::http::tests::test_node_operations_network_failure"
++      "--skip=cli::basic::http::tests::test_query_valid_time_range"
++      "--skip=common::meta::telemetry::test_telemetry::test_telemetry_send_track_event_without_base_info_or_zo_data"
+       "--skip=handler::http::router::tests::test_get_proxy_routes"
+       "--skip=tests::e2e_test"
+       "--skip=tests::test_setup_logs"
+       "--skip=handler::http::router::middlewares::compress::Compress"
++      "--skip=service::alerts::destinations::tests::test_alert_destination_requires_template"
++      "--skip=service::enrichment_table::url_processor"
+       "--skip=service::github"
++      "--skip=service::sourcemaps"
+       # Tests are not threadsafe. Most likely can only run one test at a time,
+       # due to altering shared database state.
+       # This option already in upstream code: https://github.com/openobserve/openobserve/pull/7084
+@@ -141,6 +148,9 @@ rustPlatform.buildRustPackage (
+       "--test-threads=1"
+     ];
+ 
++    doInstallCheck = true;
++    nativeInstallCheckInputs = [ versionCheckHook ];
++
+     passthru.updateScript = gitUpdater {
+       rev-prefix = "v";
+       ignoredVersions = "rc";
+@@ -153,6 +163,7 @@ rustPlatform.buildRustPackage (
+       license = lib.licenses.asl20;
+       maintainers = with lib.maintainers; [ happysalada ];
+       mainProgram = "openobserve";
++      platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     };
+   }
+ )
