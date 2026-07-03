@@ -1,19 +1,17 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restate: 1.6.2 -> 1.7.0
-Date: Fri, 03 Jul 2026 19:39:57 +0000
-Message-ID: <538008.r4627791469@nixpkgs.nixlore.dev>
-In-Reply-To: <538008@nixpkgs.nixlore.dev>
-References: <538008@nixpkgs.nixlore.dev>
+Subject: Re: nixos/image/repart: nondeterminstic 2/5 of the time
+Date: Fri, 03 Jul 2026 19:44:05 +0000
+Message-ID: <537940.c4878985776@nixpkgs.nixlore.dev>
+In-Reply-To: <537940@nixpkgs.nixlore.dev>
+References: <537940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538008#pullrequestreview-4627791469
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537940#issuecomment-4878985776
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The UUID difference only appears in the logs: `Minimize = "guess";` creates a temporary filesystem first (with a randomized UUID), uses it to determine the minimal size, and then writes the final filesystem with a stable UUID.
 
-Thanks
-
-Reviewed-by: myypo <myypo@users.noreply.github.com>
+The random UUID is created here, I think: https://github.com/systemd/systemd/blob/19ddfe27b4a2f039866d365cffbc377f5c242b31/src/repart/repart.c#L9752
