@@ -1,51 +1,46 @@
-From: "Ivan Petkov" <ivanppetkov@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zizmor: 1.25.2 -> 1.26.1
-Date: Fri, 03 Jul 2026 22:01:05 +0000
-Message-ID: <538250.patch.5f91f9d09028@nixpkgs.nixlore.dev>
-In-Reply-To: <538250@nixpkgs.nixlore.dev>
-References: <538250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
+Date: Fri, 03 Jul 2026 22:10:08 +0000
+Message-ID: <538223.c4879590296@nixpkgs.nixlore.dev>
+In-Reply-To: <538223@nixpkgs.nixlore.dev>
+References: <538223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538250/commits/5f91f9d090287cdf833d0ad2391de9ba23287644
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#issuecomment-4879590296
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zizmor/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
-index b6672bd42191..668d20d678fc 100644
---- a/pkgs/by-name/zi/zizmor/package.nix
-+++ b/pkgs/by-name/zi/zizmor/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zizmor";
--  version = "1.25.2";
-+  version = "1.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "zizmorcore";
-     repo = "zizmor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nmhmW+e/Mys/PVGA0V2NalFDQ/qkcvT0F80XrmIZYb4=";
-+    hash = "sha256-AL4y9lB60zvWhr5U6vzVyg0DhxFCaKkP8+6DWdg2vYA=";
-   };
- 
--  cargoHash = "sha256-3ALVZJNpk0HiwmDGQigoSXuOdJR94nEKOWWiP5aggxo=";
-+  cargoHash = "sha256-PGU9R6EKT+9ZdgxBgQqlvvmyEtDRG6zT2EdQPzlPIM0=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
-@@ -39,6 +39,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_actions_setup_node"
-     "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_multiple_vulnerable_actions"
-     "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_third_party_action"
-+    # insta snapshot appears to depend on checkout structure
-+    "--skip=e2e::issue_1745"
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538223`
+Commit: [`c6b1fe881014de0dd0a64ae1e624dffc7d8dd40f`](https://github.com/NixOS/nixpkgs/commit/c6b1fe881014de0dd0a64ae1e624dffc7d8dd40f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6b1fe881014de0dd0a64ae1e624dffc7d8dd40f..pull/538223/head))
+Merge: [`ec0efaca611348a3cb8816c19d7d55f172efcb67`](https://github.com/NixOS/nixpkgs/commit/ec0efaca611348a3cb8816c19d7d55f172efcb67)
+
+Triggered by @lukas-sgx (68616614)
+Logs: https://github.com/lukas-sgx/nixpkgs-review-gha/actions/runs/28685272448/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- nanoboyadvance
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nanoboyadvance
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- nanoboyadvance
