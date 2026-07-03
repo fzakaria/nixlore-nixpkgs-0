@@ -1,23 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/fixed-point-arguments: add an example of wrapping with transformDrv and miscelaneous fixes
-Date: Fri, 03 Jul 2026 12:30:50 +0000
-Message-ID: <537881.rc3519849209@nixpkgs.nixlore.dev>
-In-Reply-To: <537881.rc3519805314@nixpkgs.nixlore.dev>
-References: <537881@nixpkgs.nixlore.dev> <537881.rc3519805314@nixpkgs.nixlore.dev>
+Subject: Re: mailspring: no longer includes Mailspring.desktop
+Date: Fri, 03 Jul 2026 12:32:22 +0000
+Message-ID: <538021.c4876280775@nixpkgs.nixlore.dev>
+In-Reply-To: <538021@nixpkgs.nixlore.dev>
+References: <538021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537881#discussion_r3519849209
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538021#issuecomment-4876280775
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
-> @@ -65,3 +74,72 @@ To apply extra changes to the result derivation, pass `transformDrv` to `lib.ext
->  ```nix
->  lib.customisation.extendMkDerivation { transformDrv = drv: /...; }
->  ```
-> +
-> +For example, `buildPythonPackage` uses `lib.extendMkDerivation`'s `transformDrv` to apply `toPythonModule` to the result derivation.
+There is also a desktop file in the upstream source: https://github.com/Foundry376/Mailspring/blob/master/app/build/resources/linux/Mailspring.desktop.in
 
-I think we can remove this introductory sentence entirely
+So one could probably just install that (it uses template vars, so a few `substituteInPlace` calls might be needed).
