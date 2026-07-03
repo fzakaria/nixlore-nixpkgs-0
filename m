@@ -1,12 +1,12 @@
 From: =?utf-8?q?C=C3=A9dric_Prezelin?= <cedric.prezelin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.mediapipe: init at 1.0.1
-Date: Fri, 03 Jul 2026 14:44:40 +0000
-Message-ID: <538136.patch.c96edb1803c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nvbroadcast: init at 1.5.2
+Date: Fri, 03 Jul 2026 14:44:41 +0000
+Message-ID: <538136.patch.7b662b090e64@nixpkgs.nixlore.dev>
 In-Reply-To: <538136@nixpkgs.nixlore.dev>
 References: <538136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538136/commits/c96edb1803c6f13f4c3c1d31e0b9064ab26769fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538136/commits/7b662b090e64d961694b1a72d2c78cbedb79170c
 X-GitHub-Login: Tenshock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,438 +14,433 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-5)
 ---
- .../mediapipe/bazel-output-base.patch         |  23 ++
- .../python-modules/mediapipe/default.nix      | 245 ++++++++++++++++++
- .../python-modules/mediapipe/nix-build.patch  | 105 ++++++++
- .../mediapipe/xnnpack-python.patch            |  14 +
- pkgs/top-level/python-packages.nix            |   2 +
- 5 files changed, 389 insertions(+)
- create mode 100644 pkgs/development/python-modules/mediapipe/bazel-output-base.patch
- create mode 100644 pkgs/development/python-modules/mediapipe/default.nix
- create mode 100644 pkgs/development/python-modules/mediapipe/nix-build.patch
- create mode 100644 pkgs/development/python-modules/mediapipe/xnnpack-python.patch
+ pkgs/by-name/nv/nvbroadcast/package.nix       | 332 ++++++++++++++++++
+ .../by-name/nv/nvbroadcast/runtime-site.patch |  80 +++++
+ 2 files changed, 412 insertions(+)
+ create mode 100644 pkgs/by-name/nv/nvbroadcast/package.nix
+ create mode 100644 pkgs/by-name/nv/nvbroadcast/runtime-site.patch
 
-diff --git a/pkgs/development/python-modules/mediapipe/bazel-output-base.patch b/pkgs/development/python-modules/mediapipe/bazel-output-base.patch
+diff --git a/pkgs/by-name/nv/nvbroadcast/package.nix b/pkgs/by-name/nv/nvbroadcast/package.nix
 new file mode 100644
-index 000000000000..a2f56274a933
+index 000000000000..7f50f78de74a
 --- /dev/null
-+++ b/pkgs/development/python-modules/mediapipe/bazel-output-base.patch
-@@ -0,0 +1,23 @@
-+diff --git a/setup.py b/setup.py
-+index 1e0a9c3..a7551e6 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -158,5 +158,18 @@
-+ def _invoke_shell_command(shell_commands):
-+   """Invokes shell command from the list of arguments."""
-++  if shell_commands[0] == 'bazel':
-++    shell_commands[1:1] = [
-++        '--output_base=' + os.environ['bazelOut'],
-++        '--output_user_root=' + os.environ['bazelUserRoot'],
-++    ]
-++    shell_commands.extend([
-++        '--python_path=' + os.environ['PYTHON_BIN_PATH'],
-++        '--registry=file://@registry@',
-++        '--override_repository=llvm-raw=@llvmSrc@',
-++        '--repo_env=JAVA_HOME=' + os.environ['JAVA_HOME'],
-++        '--repo_env=HERMETIC_PYTHON_VERSION=@hermeticPythonVersion@',
-++    ])
-++
-+   print('Invoking:', shlex.join(shell_commands))
-+   try:
-+     subprocess.run(shell_commands, check=True)
-diff --git a/pkgs/development/python-modules/mediapipe/default.nix b/pkgs/development/python-modules/mediapipe/default.nix
-new file mode 100644
-index 000000000000..c7f16225bd68
---- /dev/null
-+++ b/pkgs/development/python-modules/mediapipe/default.nix
-@@ -0,0 +1,245 @@
++++ b/pkgs/by-name/nv/nvbroadcast/package.nix
+@@ -0,0 +1,332 @@
 +{
 +  lib,
 +  stdenv,
-+  autoPatchelfHook,
-+  bazel_7,
-+  buildBazelPackage,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  jdk_headless,
++  fetchurl,
++  nixosTests,
++  python313Packages,
++  runCommand,
++  wrapGAppsHook4,
++  gobject-introspection,
++  cairo,
++  coreutils,
++  gawk,
++  gdk-pixbuf,
++  glib,
++  graphene,
++  gst_all_1,
++  gtk4,
++  libadwaita,
 +  libglvnd,
-+  opencv4,
-+  patchelf,
-+  python,
-+  setuptools,
-+  wheel,
-+  absl-py,
-+  certifi,
-+  flatbuffers,
-+  matplotlib,
-+  nukeReferences,
-+  numpy,
-+  opencv-contrib-python,
-+  perl,
-+  sounddevice,
++  libxcb,
++  makeShellWrapper,
++  pango,
++  pipewire,
++  psmisc,
++  pulseaudio,
++  replaceVars,
++  v4l-utils,
++  writableTmpDirAsHomeHook,
++  writeShellScript,
++  zlib,
 +}:
 +
 +let
-+  pname = "mediapipe";
-+  version = "1.0.1";
-+  # MediaPipe 1.0.1 only ships hermetic dependency locks through Python 3.12.
-+  # PYTHON_BIN_PATH still selects the interpreter and ABI used for the wheel.
-+  hermeticPythonVersion = "3.12";
-+  pythonTag = "cp${lib.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
-+  wheelPlatformTag = "linux_${stdenv.hostPlatform.parsed.cpu.name}";
++  av = python313Packages.av.overridePythonAttrs (oldAttrs: rec {
++    version = "17.0.1";
++    src = fetchFromGitHub {
++      owner = "PyAV-Org";
++      repo = "PyAV";
++      tag = "v${version}";
++      hash = "sha256-IS+qSwvpNbhOazkgZh9hzzaTLxSgU7uZjGmaOIkhskc=";
++    };
++    disabledTests = (oldAttrs.disabledTests or [ ]) ++ [ "test_skip_samples_remux" ];
++  });
++
++  audiolab = python313Packages.audiolab.override { inherit av; };
++
++  pyrnnoise = python313Packages.pyrnnoise.override { inherit audiolab; };
++
++  onnxruntime = python313Packages.onnxruntime.overridePythonAttrs (oldAttrs: rec {
++    version = "1.24.4";
++    src = fetchurl {
++      url = "https://files.pythonhosted.org/packages/7f/72/105ec27a78c5aa0154a7c0cd8c41c19a97799c3b12fc30392928997e3be3/onnxruntime-${version}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl";
++      hash = "sha256-4wyXK8AuBykRqrtokUU+xzeVOGwK8rdhtlREuKTEdF8=";
++    };
++    unpackPhase = ''
++      mkdir dist
++      cp "$src" "dist/onnxruntime-${version}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
++    '';
++    meta = oldAttrs.meta // {
++      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++      platforms = [ "x86_64-linux" ];
++    };
++  });
++
++  pythonDeps =
++    (with python313Packages; [
++      av
++      click
++      mediapipe
++      numpy
++      onnx
++      packaging
++      pillow
++      psutil
++      pygobject3
++      pyrnnoise
++      scipy
++    ])
++    ++ [
++      onnxruntime
++    ];
++
++  pythonPath = python313Packages.makePythonPath pythonDeps;
++
++  v4l-utils-headless = v4l-utils.override {
++    withBPF = false;
++    withGUI = false;
++  };
++
++  requirementsCheck = writeShellScript "nvbroadcast-requirements-check" ''
++    if [ -n "''${NVBROADCAST_SKIP_REQUIREMENTS_CHECK:-}" ]; then
++      exit 0
++    fi
++
++    warn() {
++      printf 'nvbroadcast: warning: %s\n' "$*" >&2
++    }
++
++    if [ ! -e /dev/nvidiactl ] && [ ! -e /proc/driver/nvidia/version ]; then
++      warn "NVIDIA driver was not detected; upstream recommends NVIDIA driver 525 or newer."
++    fi
++
++    if command -v nvidia-smi >/dev/null 2>&1; then
++      driver_version="$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null)"
++      driver_version="''${driver_version%%$'\n'*}"
++      driver_major="''${driver_version%%.*}"
++      case "$driver_major" in
++        "" | *[!0-9]*)
++          warn "could not read NVIDIA driver version; upstream recommends 525 or newer."
++          ;;
++        *)
++          if [ "$driver_major" -lt 525 ]; then
++            warn "NVIDIA driver $driver_version detected; upstream recommends 525 or newer."
++          fi
++          ;;
++      esac
++    elif [ -e /dev/nvidiactl ] || [ -e /proc/driver/nvidia/version ]; then
++      warn "nvidia-smi is not in PATH; cannot verify upstream NVIDIA driver 525+ requirement."
++    fi
++
++    if [ ! -d /sys/module/v4l2loopback ]; then
++      warn "v4l2loopback is not loaded; virtual camera output may be unavailable."
++    fi
++
++    if ! ${pipewire}/bin/pw-cli info 0 >/dev/null 2>&1; then
++      warn "PipeWire does not appear reachable; camera/audio routing may fail."
++    fi
++
++    if ! ${pulseaudio}/bin/pactl info >/dev/null 2>&1; then
++      warn "PulseAudio-compatible server does not appear reachable; virtual microphone routing may fail."
++    fi
++  '';
++in
++python313Packages.buildPythonApplication (finalAttrs: {
++  pname = "nvbroadcast";
++  version = "1.5.2";
++  pyproject = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "google-ai-edge";
-+    repo = "mediapipe";
-+    rev = "02d83cb8eb451099dfb24c02a8784ed996a1710c";
-+    hash = "sha256-YWUvyS5+xBej4qQTP2XA44OKXyaV5JZgVIELdqvcFcI=";
++    owner = "Hkshoonya";
++    repo = "nvidia-broadcast-linux";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-z/OGeSOlnKKv9vFpY+8gD3ghwQriUVTEBq4BTFAbE5o=";
 +  };
 +
-+  registry = fetchFromGitHub {
-+    owner = "bazelbuild";
-+    repo = "bazel-central-registry";
-+    rev = "00fcec28592ebb759fbfa229e91b76ca6ffd4886";
-+    hash = "sha256-WDgW1nK8aY4jhje244czmVuxNOnKZkhbpDmq6M8SHfM=";
-+  };
-+
-+  llvmSrc = fetchFromGitHub {
-+    owner = "llvm";
-+    repo = "llvm-project";
-+    rev = "909041e4802c4b9a2223ca04099f35bf1dbbd460";
-+    hash = "sha256-qKSAIW3eVXJILCkIBsCdTKIBvLfTRZ4rt/24gYSz4GY=";
-+    # The GitHub archive changes when LLVM's dynamic Git abbreviation length changes.
-+    forceFetchGit = true;
-+    # Bazel requires a repository marker and a root package for //:WORKSPACE.
-+    postFetch = "touch $out/BUILD $out/WORKSPACE";
-+  };
-+
-+  bazelTargets = [
-+    "//mediapipe/tasks/c:libmediapipe.so"
-+    "//mediapipe/tasks/metadata:image_segmenter_metadata_schema_py"
-+    "//mediapipe/tasks/metadata:metadata_schema_py"
-+    "//mediapipe/tasks/metadata:object_detector_metadata_schema_py"
-+    "//mediapipe/tasks/metadata:schema_py"
++  patches = [
++    (replaceVars ./runtime-site.patch {
++      pip = lib.getExe' python313Packages.pip "pip";
++      inherit (finalAttrs) version;
++    })
 +  ];
 +
-+  bazelBuild = buildBazelPackage {
-+    name = "${pname}-${version}-wheel";
-+    inherit src;
++  build-system = with python313Packages; [
++    setuptools
++    wheel
++  ];
 +
-+    bazel = bazel_7;
-+    removeLocal = false;
-+    removeRulesCC = false;
++  pythonRemoveDeps = [
++    # mediapipe already propagates opencv-contrib-python, which provides cv2.
++    "opencv-python-headless"
++  ];
 +
-+    # TODO: remove these release-specific compatibility patches when upstream's
-+    # build supports an offline Nix toolchain without source-tree rewrites.
-+    patches = [
-+      ./bazel-output-base.patch
-+      ./nix-build.patch
-+    ];
++  pythonRelaxDeps = [
++    "av"
++    "protobuf"
++  ];
 +
-+    postPatch = ''
-+      rm .bazelversion
-+      substituteInPlace setup.py \
-+        --replace-fail "@version@" "${version}" \
-+        --replace-fail "@registry@" "${registry}" \
-+        --replace-fail "@llvmSrc@" "${llvmSrc}" \
-+        --replace-fail "@hermeticPythonVersion@" "${hermeticPythonVersion}"
-+      substituteInPlace third_party/opencv_linux.BUILD \
-+        --replace-fail "@opencv4@" "${opencv4}"
-+      substituteInPlace WORKSPACE \
-+        --replace-fail "@opencv4@" "${opencv4}"
-+      rm -rf mediapipe/tasks/c/prebuilts
-+    '';
++  dependencies = pythonDeps;
 +
-+    nativeBuildInputs = [
-+      perl
-+      python
-+      setuptools
-+      wheel
-+    ];
-+
-+    buildInputs = [
-+      libglvnd
-+      opencv4
-+    ];
-+
-+    PYTHON_BIN_PATH = python.interpreter;
-+    JAVA_HOME = jdk_headless.home;
-+    # Match upstream Linux wheels, which include the OpenGL ES/EGL GPU path.
-+    MEDIAPIPE_DISABLE_GPU = "0";
-+
-+    bazelFlags = [
-+      "--action_env=PYTHON_BIN_PATH=${python.interpreter}"
-+      "--copt=-DEGL_NO_X11"
-+      "--copt=-DMEDIAPIPE_OMIT_EGL_WINDOW_BIT"
-+      "--copt=-DMESA_EGL_NO_X11_HEADERS"
-+      "--copt=-DTFLITE_GPU_EXTRA_GLES_DEPS"
-+      "--python_path=${python.interpreter}"
-+      "--registry=file://${registry}"
-+      "--override_repository=llvm-raw=${llvmSrc}"
-+      "--repo_env=JAVA_HOME=${jdk_headless.home}"
-+      "--repo_env=HERMETIC_PYTHON_VERSION=${hermeticPythonVersion}"
-+    ];
-+
-+    fetchAttrs = {
-+      inherit bazelTargets;
-+      sha256 = "sha256-RWFY38roh0KRVm0ulCTF+ZT/Y4EHJObucqZS8ju+7Ro=";
-+
-+      preInstall = ''
-+        chmod -R +w "$bazelOut/external"
-+        find "$bazelOut/external" -mindepth 1 -maxdepth 1 \
-+          -name 'local_*' \
-+          ! -name local_config_cuda \
-+          ! -name local_config_tensorrt \
-+          -exec rm -rf {} +
-+        find "$bazelOut/external" -mindepth 1 -maxdepth 1 \
-+          -name '@local_*' \
-+          ! -name '@local_config_cuda.marker' \
-+          ! -name '@local_config_tensorrt.marker' \
-+          -exec rm -rf {} +
-+        rm -rf \
-+          "$bazelOut/external/linux_opencv" \
-+          "$bazelOut/external/@linux_opencv.marker" \
-+          "$bazelOut"/external/*~local_jdk \
-+          "$bazelOut"/external/*~local_jdk.marker \
-+          "$bazelOut"/external/*build_bazel_rules_swift_local_config* \
-+          "$bazelOut"/external/*local_config_shell* \
-+          "$bazelOut"/external/*aspect_tools_telemetry_report*
-+        ${nukeReferences}/bin/nuke-refs \
-+          "$bazelOut/external/local_config_cuda/crosstool/BUILD"
-+      '';
-+    };
-+
-+    buildAttrs = {
-+      buildPhase = ''
-+        runHook preBuild
-+        patch -d "$bazelOut/external/XNNPACK" -p1 < ${./xnnpack-python.patch}
-+        substituteInPlace "$bazelOut/external/XNNPACK/BUILD.bazel" \
-+          --replace-fail "@python@" "${python.interpreter}"
-+        python setup.py bdist_wheel --dist-dir dist
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p "$out"
-+        cp dist/*.whl "$out/"
-+        runHook postInstall
-+      '';
-+    };
-+  };
-+
-+  wheelFile = "${bazelBuild}/${pname}-${version}-${pythonTag}-${pythonTag}-${wheelPlatformTag}.whl";
-+in
-+buildPythonPackage {
-+  inherit pname version;
-+  format = "wheel";
-+
-+  src = wheelFile;
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
++  nativeBuildInputs = [
++    gobject-introspection
++    makeShellWrapper
++    wrapGAppsHook4
++  ];
 +
 +  buildInputs = [
-+    libglvnd
-+    opencv4
-+    stdenv.cc.cc.lib
++    cairo
++    gdk-pixbuf
++    glib
++    graphene
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gtk4
++    libadwaita
++    pango
 +  ];
 +
-+  dependencies = [
-+    absl-py
-+    certifi
-+    flatbuffers
-+    matplotlib
-+    numpy
-+    opencv-contrib-python
-+    sounddevice
++  nativeCheckInputs = [
++    pipewire
++    psmisc
++    pulseaudio
++    python313Packages.pytestCheckHook
++    v4l-utils-headless
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "mediapipe" ];
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    ${python.interpreter} - <<'PY'
-+    import pathlib
-+    import subprocess
-+
-+    import mediapipe as mp
-+    import numpy as np
-+
-+    data = np.zeros((2, 2, 3), dtype=np.uint8)
-+    image = mp.Image(image_format=mp.ImageFormat.SRGB, data=data)
-+    assert np.array_equal(data, image.numpy_view())
-+
-+    library = pathlib.Path(mp.__file__).parent / "tasks/c/libmediapipe.so"
-+    needed = set(
-+        subprocess.check_output(
-+            ["${lib.getExe patchelf}", "--print-needed", library],
-+            text=True,
-+        ).splitlines()
-+    )
-+    assert {"libEGL.so.1", "libGLESv2.so.2"} <= needed
-+    PY
-+    runHook postInstallCheck
++  preCheck = ''
++    export MPLCONFIGDIR=$TMPDIR/matplotlib
++    export NVBROADCAST_RUNTIME_SITE=$TMPDIR/runtime-site
 +  '';
 +
-+  MPLCONFIGDIR = "/tmp/matplotlib";
++  # Requires real GPU, camera, and v4l2loopback devices.
++  disabledTestPaths = [ "tests/test_integration.py" ];
++
++  pythonImportsCheck = [ "nvbroadcast" ];
++
++  dontWrapGApps = true;
++
++  postPatch = ''
++    # Python's sys.prefix points at the interpreter, not this application output.
++    substituteInPlace src/nvbroadcast/core/resources.py \
++      --replace-fail 'Path(sys.prefix) / "share"' \
++        'Path("${placeholder "out"}") / "share"'
++
++    # Upstream's fixed system PATH is empty in the Nix build sandbox.
++    substituteInPlace scripts/native_package_upgrade.sh.in \
++      --replace-fail 'PATH=/usr/sbin:/usr/bin:/sbin:/bin' \
++        'PATH=${
++          lib.makeBinPath [
++            coreutils
++            gawk
++          ]
++        }:/usr/sbin:/usr/bin:/sbin:/bin'
++  '';
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  makeWrapperArgs = [
++    "--prefix"
++    "GST_PLUGIN_SYSTEM_PATH_1_0"
++    ":"
++    (lib.makeSearchPath "lib/gstreamer-1.0" [
++      gst_all_1.gst-plugins-bad
++      gst_all_1.gst-plugins-base
++      gst_all_1.gst-plugins-good
++    ])
++    "--prefix"
++    "LD_LIBRARY_PATH"
++    ":"
++    (lib.makeLibraryPath [
++      cairo
++      glib
++      gtk4
++      libadwaita
++      libglvnd
++      libxcb
++      stdenv.cc.cc
++      zlib
++    ])
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      pipewire
++      psmisc
++      pulseaudio
++      v4l-utils-headless
++    ])
++    # Upstream launches child Python processes via sys.executable.
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    "${placeholder "out"}/${python313Packages.python.sitePackages}:${pythonPath}"
++  ];
++
++  postFixup = ''
++    mv "$out/bin/nvbroadcast" "$out/bin/.nvbroadcast-gapps-wrapped"
++    makeShellWrapper "$out/bin/.nvbroadcast-gapps-wrapped" "$out/bin/nvbroadcast" \
++      --run ${requirementsCheck}
++  '';
 +
 +  passthru = {
-+    inherit bazelBuild;
++    tests = {
++      help = runCommand "${finalAttrs.pname}-help-test" { } ''
++        export MPLCONFIGDIR=$TMPDIR/matplotlib
++        export NVBROADCAST_SKIP_REQUIREMENTS_CHECK=1
++        export NVBROADCAST_RUNTIME_SITE=$TMPDIR/runtime-site
++        ${lib.getExe finalAttrs.finalPackage} --help > help.txt
++        ${finalAttrs.finalPackage}/bin/nvbroadcast-vcam --help > vcam-help.txt
++        grep -F "Show help options" help.txt
++        grep -F "Virtual Camera Service" vcam-help.txt
++        ! grep -F "Runtime dependency installation is disabled" \
++          ${finalAttrs.finalPackage}/${python313Packages.python.sitePackages}/nvbroadcast/core/dependency_installer.py
++        grep -F 'getattr(b, "_MAX_INFER_HEIGHT", "?")' \
++          ${finalAttrs.finalPackage}/${python313Packages.python.sitePackages}/nvbroadcast/app.py
++        PYTHONPATH=${finalAttrs.finalPackage}/${python313Packages.python.sitePackages}:${pythonPath} \
++          ${python313Packages.python.interpreter} -c '
++        import os
++        import sys
++        import mediapipe
++        import onnxruntime
++        from nvbroadcast.core import dependency_installer, resources
++        assert onnxruntime.__version__ == "1.24.4"
++        runtime_site = os.environ["NVBROADCAST_RUNTIME_SITE"]
++        assert runtime_site not in sys.path
++        assert not os.path.exists(runtime_site)
++        dependency_installer._ensure_runtime_site()
++        assert runtime_site in sys.path
++        assert os.path.isdir(runtime_site)
++        assert resources.find_app_icon().is_file()
++        assert resources.find_app_icon_png().is_file()
++        assert resources.find_backgrounds_dir().is_dir()
++        '
++        touch $out
++      '';
++
++      inherit (nixosTests) nvbroadcast;
++    };
 +  };
 +
 +  meta = {
-+    description = "On-device machine learning pipelines";
-+    homepage = "https://github.com/google-ai-edge/mediapipe";
-+    changelog = "https://pypi.org/project/mediapipe/${version}/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ Tenshock ];
-+    # TODO: enable aarch64-linux after producing its Bazel dependency hash and
-+    # validating the locally built wheel on that platform.
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/mediapipe/nix-build.patch b/pkgs/development/python-modules/mediapipe/nix-build.patch
-new file mode 100644
-index 000000000000..590d17edb305
---- /dev/null
-+++ b/pkgs/development/python-modules/mediapipe/nix-build.patch
-@@ -0,0 +1,105 @@
-+diff --git a/WORKSPACE b/WORKSPACE
-+--- a/WORKSPACE
-++++ b/WORKSPACE
-+@@ -344,7 +344,10 @@
-+ 
-+ load("@rules_foreign_cc//foreign_cc:repositories.bzl", "rules_foreign_cc_dependencies")
-+ 
-+-rules_foreign_cc_dependencies()
-++rules_foreign_cc_dependencies(
-++    register_built_tools = False,
-++    register_default_tools = False,
-++)
-+ 
-+ load("@bazel_features//:deps.bzl", "bazel_features_deps")
-+ 
-+@@ -479,7 +482,7 @@
-+ new_local_repository(
-+     name = "linux_opencv",
-+     build_file = "@//third_party:opencv_linux.BUILD",
-+-    path = "/usr",
-++    path = "@opencv4@",
-+ )
-+ 
-+ new_local_repository(
-+diff --git a/setup.py b/setup.py
-+--- a/setup.py
-++++ b/setup.py
-+@@ -30,7 +30,7 @@
-+ from setuptools.command import build_py
-+ from setuptools.command import install
-+ 
-+-__version__ = 'dev'
-++__version__ = '@version@'
-+ MP_DISABLE_GPU = os.environ.get('MEDIAPIPE_DISABLE_GPU') != '0'
-+ IS_WINDOWS = (platform.system() == 'Windows')
-+ IS_MAC = (platform.system() == 'Darwin')
-+@@ -231,7 +231,7 @@
-+   boolean_options = build_ext.build_ext.boolean_options + ['link-opencv']
-+ 
-+   def initialize_options(self):
-+-    self.link_opencv = False
-++    self.link_opencv = True
-+     self.skip_build_ext = os.environ.get('SKIP_LIBMEDIAPIPE_BUILD') is not None
-+     build_ext.build_ext.initialize_options(self)
-+ 
-+@@ -259,7 +259,6 @@
-+         'build',
-+         '--compilation_mode=opt',
-+         '--copt=-DNDEBUG',
-+-        '--keep_going',
-+         str(ext.bazel_target),
-+     ] + GPU_OPTIONS
-+ 
-+@@ -302,7 +301,7 @@
-+   boolean_options = build_py.build_py.boolean_options + ['link-opencv']
-+ 
-+   def initialize_options(self):
-+-    self.link_opencv = False
-++    self.link_opencv = True
-+     build_py.build_py.initialize_options(self)
-+ 
-+   def finalize_options(self):
-+@@ -327,7 +326,7 @@
-+   boolean_options = install.install.boolean_options + ['link-opencv']
-+ 
-+   def initialize_options(self):
-+-    self.link_opencv = False
-++    self.link_opencv = True
-+     install.install.initialize_options(self)
-+ 
-+   def finalize_options(self):
-+diff --git a/third_party/opencv_linux.BUILD b/third_party/opencv_linux.BUILD
-+--- a/third_party/opencv_linux.BUILD
-++++ b/third_party/opencv_linux.BUILD
-+@@ -18,16 +18,17 @@
-+         #"include/aarch64-linux-gnu/opencv4/opencv2/cvconfig.h",
-+         #"include/arm-linux-gnueabihf/opencv4/opencv2/cvconfig.h",
-+         #"include/x86_64-linux-gnu/opencv4/opencv2/cvconfig.h",
-+-        #"include/opencv4/opencv2/**/*.h*",
-++        "include/opencv4/opencv2/**/*.h*",
-+     ]),
-+     includes = [
-+         # For OpenCV 4.x
-+         #"include/aarch64-linux-gnu/opencv4/",
-+         #"include/arm-linux-gnueabihf/opencv4/",
-+         #"include/x86_64-linux-gnu/opencv4/",
-+-        #"include/opencv4/",
-++        "include/opencv4/",
-+     ],
-+     linkopts = [
-++        "-L@opencv4@/lib",
-+         "-l:libopencv_core.so",
-+         "-l:libopencv_calib3d.so",
-+         "-l:libopencv_features2d.so",
-+diff --git a/third_party/zlib.BUILD b/third_party/zlib.BUILD
-+--- a/third_party/zlib.BUILD
-++++ b/third_party/zlib.BUILD
-+@@ -8,7 +8,6 @@
-+     "@platforms//os:windows": [],
-+     "//conditions:default": [
-+         "-Wno-dangling-else",
-+-        "-Wno-format",
-+         "-Wno-implicit-function-declaration",
-+         "-Wno-incompatible-pointer-types",
-+         "-Wno-incompatible-pointer-types-discards-qualifiers",
-diff --git a/pkgs/development/python-modules/mediapipe/xnnpack-python.patch b/pkgs/development/python-modules/mediapipe/xnnpack-python.patch
-new file mode 100644
-index 000000000000..05f6afc5e89e
---- /dev/null
-+++ b/pkgs/development/python-modules/mediapipe/xnnpack-python.patch
-@@ -0,0 +1,14 @@
-+diff --git a/BUILD.bazel b/BUILD.bazel
-+--- a/BUILD.bazel
-++++ b/BUILD.bazel
-+@@ -648,8 +648,8 @@ genrule(
-+         ":build_identifier_ukernel_srcs",
-+     ],
-+     outs = ["src/build_identifier.c"],
-+-    cmd = "$(location generate_build_identifier_py) --output $@ --input_file_list $(location :build_identifier_ukernel_srcs_list)",
-+-    tools = [":generate_build_identifier_py"],
-++    cmd = "@python@ $(location scripts/generate-build-identifier.py) --output $@ --input_file_list $(location :build_identifier_ukernel_srcs_list)",
-++    tools = ["scripts/generate-build-identifier.py"],
-+ )
-+ 
-+ xnnpack_cc_library(
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1004932c80bc..93dcf5fa5499 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10708,6 +10708,8 @@ self: super: with self; {
- 
-   mediafile = callPackage ../development/python-modules/mediafile { };
- 
-+  mediapipe = callPackage ../development/python-modules/mediapipe { };
++    description = "AI-powered virtual camera with background removal and noise cancellation";
++    longDescription = ''
++      NV Broadcast — Unofficial NVIDIA Broadcast for Linux and other OS.
 +
-   mediapy = callPackage ../development/python-modules/mediapy { };
- 
-   mediawiki-langcodes = callPackage ../development/python-modules/mediawiki-langcodes { };
++      AI-powered virtual camera with background removal, blur, replacement,
++      video enhancement, and noise cancellation. GPU accelerated. Open source.
++    '';
++    homepage = "https://github.com/Hkshoonya/nvidia-broadcast-linux";
++    changelog = "https://github.com/Hkshoonya/nvidia-broadcast-linux/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ Tenshock ];
++    mainProgram = "nvbroadcast";
++    platforms = python313Packages.mediapipe.meta.platforms;
++  };
++})
+diff --git a/pkgs/by-name/nv/nvbroadcast/runtime-site.patch b/pkgs/by-name/nv/nvbroadcast/runtime-site.patch
+new file mode 100644
+index 000000000000..c866b6fa95fa
+--- /dev/null
++++ b/pkgs/by-name/nv/nvbroadcast/runtime-site.patch
+@@ -0,0 +1,80 @@
++diff --git a/src/nvbroadcast/core/dependency_installer.py b/src/nvbroadcast/core/dependency_installer.py
++--- a/src/nvbroadcast/core/dependency_installer.py
+++++ b/src/nvbroadcast/core/dependency_installer.py
++@@ -39,3 +39,36 @@ from nvbroadcast.core.platform import (
+++RUNTIME_SITE = Path(
+++    os.environ.get(
+++        "NVBROADCAST_RUNTIME_SITE",
+++        Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+++        / "nvbroadcast"
+++        / "runtime"
+++        / "@version@"
+++        / f"python{sys.version_info.major}.{sys.version_info.minor}",
+++    )
+++)
+++
+++
+++def _activate_runtime_site() -> Path:
+++    if not RUNTIME_SITE.is_dir():
+++        return RUNTIME_SITE
+++    runtime_site = str(RUNTIME_SITE)
+++    if runtime_site not in sys.path:
+++        sys.path.insert(0, runtime_site)
+++    pythonpath = os.environ.get("PYTHONPATH", "")
+++    paths = [path for path in pythonpath.split(os.pathsep) if path]
+++    if runtime_site not in paths:
+++        os.environ["PYTHONPATH"] = os.pathsep.join([runtime_site, *paths])
+++    return RUNTIME_SITE
+++
+++
+++def _ensure_runtime_site() -> Path:
+++    RUNTIME_SITE.mkdir(mode=0o700, parents=True, exist_ok=True)
+++    return _activate_runtime_site()
+++
+++
+++_activate_runtime_site()
+++
+++
++ CUDA_RUNTIME_PACKAGES = [
++     "cupy-cuda12x>=14.1.1,<15",
++     "onnxruntime-gpu==1.24.4",
++@@ -435,2 +468,4 @@ class DependencyInstaller(GObject.Object):
++         label_prefix = f"{prefix}: " if prefix else ""
+++        runtime_site = _ensure_runtime_site()
+++        venv_pip = Path("@pip@")
++         install_steps = spec.get("install_steps") or [spec["install_args"]]
++@@ -446,7 +481,15 @@ class DependencyInstaller(GObject.Object):
++             step_prefix = ""
++             if len(install_steps) > 1:
++                 step_prefix = f"Step {step_index}/{len(install_steps)}: "
++-            cmd = [sys.executable, "-m", "pip", *install_args, "--progress-bar", "off"]
+++            cmd = [
+++                str(venv_pip),
+++                *install_args,
+++                "--target",
+++                str(runtime_site),
+++                "--no-input",
+++                "--progress-bar",
+++                "off",
+++            ]
++             try:
++                 proc = subprocess.Popen(
++                     cmd,
++diff --git a/tests/test_dependency_installer.py b/tests/test_dependency_installer.py
++--- a/tests/test_dependency_installer.py
+++++ b/tests/test_dependency_installer.py
++@@ -205,8 +205,12 @@ class DependencyInstallerTests(unittest.TestCase):
++         self.assertTrue(success)
++         first_cmd = popen.call_args_list[0].args[0]
++         second_cmd = popen.call_args_list[1].args[0]
++-        self.assertEqual(first_cmd[:3], [dependency_installer.sys.executable, "-m", "pip"])
++-        self.assertEqual(second_cmd[:3], [dependency_installer.sys.executable, "-m", "pip"])
+++        self.assertEqual(first_cmd[0], "@pip@")
+++        self.assertEqual(second_cmd[0], "@pip@")
+++        self.assertIn("--target", first_cmd)
+++        self.assertIn(str(dependency_installer.RUNTIME_SITE), first_cmd)
+++        self.assertIn("--target", second_cmd)
+++        self.assertIn(str(dependency_installer.RUNTIME_SITE), second_cmd)
++         self.assertIn("--no-deps", first_cmd)
++         self.assertIn("faster-whisper", first_cmd)
++         self.assertNotIn("ctranslate2", first_cmd)
