@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.psql: 18.00.0001 -> 18.00.0002
-Date: Fri, 03 Jul 2026 12:47:04 +0000
-Message-ID: <537983.r4625859424@nixpkgs.nixlore.dev>
-In-Reply-To: <537983@nixpkgs.nixlore.dev>
-References: <537983@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_=EF=BB=BFmusic-assistant:_2.9.4_->_2.9.6;_go-li?= =?utf-8?q?brespot:_init_at_0.7.4?=
+Date: Fri, 03 Jul 2026 12:47:33 +0000
+Message-ID: <537811.rc3519931082@nixpkgs.nixlore.dev>
+In-Reply-To: <537811.rc3514728487@nixpkgs.nixlore.dev>
+References: <537811@nixpkgs.nixlore.dev> <537811.rc3514728487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537983#pullrequestreview-4625859424
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811#discussion_r3519931082
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/go-librespot/package.nix b/pkgs/by-name/go/go-librespot/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/devgianlu/go-librespot.version=v${finalAttrs.version}"
+> +  ];
+> +
+> +  postInstall = ''
+> +    install -Dm755 $out/bin/daemon $out/bin/go-librespot
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+no 🙈
