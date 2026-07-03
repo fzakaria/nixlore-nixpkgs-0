@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-schema-diff: 1.0.5 -> 1.0.7
-Date: Fri, 03 Jul 2026 21:51:40 +0000
-Message-ID: <538167.r4628158424@nixpkgs.nixlore.dev>
-In-Reply-To: <538167@nixpkgs.nixlore.dev>
-References: <538167@nixpkgs.nixlore.dev>
+Subject: Re: Gradio < 6.16.0 Path Traversal via FileExplorer.preprocess()
+Date: Fri, 03 Jul 2026 21:52:43 +0000
+Message-ID: <538207.c4879522707@nixpkgs.nixlore.dev>
+In-Reply-To: <538207@nixpkgs.nixlore.dev>
+References: <538207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538167#pullrequestreview-4628158424
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538207#issuecomment-4879522707
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Git commit looks good, it builds and runs.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+* https://github.com/NixOS/nixpkgs/pull/525155
