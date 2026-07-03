@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backintime-common: modernize
-Date: Thu, 02 Jul 2026 23:36:20 +0000
-Message-ID: <531716.merged.1783035380@nixpkgs.nixlore.dev>
-In-Reply-To: <531716@nixpkgs.nixlore.dev>
-References: <531716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxfmt: 0.53.0 -> 0.57.0
+Date: Fri, 03 Jul 2026 01:21:06 +0000
+Message-ID: <531676.merged.1783041666@nixpkgs.nixlore.dev>
+In-Reply-To: <531676@nixpkgs.nixlore.dev>
+References: <531676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531716
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531676
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2080f7b595b90ee611f1d2dd0004d4f2afc23cb.
+Merged into master as 61c74cfb3660e99dc26b218342d0c3d205764722.
