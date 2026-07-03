@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrcx: Use electron 41
-Date: Fri, 03 Jul 2026 20:59:23 +0000
-Message-ID: <537903.c4879305075@nixpkgs.nixlore.dev>
-In-Reply-To: <537903@nixpkgs.nixlore.dev>
-References: <537903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] xquartz: Fix (nontrusted) X forwarding and crashloop
+Date: Fri, 03 Jul 2026 21:06:00 +0000
+Message-ID: <537679.c4879332866@nixpkgs.nixlore.dev>
+In-Reply-To: <537679@nixpkgs.nixlore.dev>
+References: <537679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537903#issuecomment-4879305075
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537679#issuecomment-4879332866
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 537903`
-Commit: `2bfec9251e5871b424c879531e4763ad6fbc51dd`
+Command: `nixpkgs-review pr 537679`
+Commit: `4a35131769a3c06c37232d60a1c3f1eb37392377`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 10 packages built:
 
-- vrcx
+- xdummy
+- xf86-input-void
+- xf86-video-dummy
+- xf86-video-nested
+- xf86-video-suncg6
+- xf86-video-sunffb
+- xf86-video-sunleo
+- xinit
+- xorg-server
+- xquartz
