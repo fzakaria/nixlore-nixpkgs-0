@@ -1,28 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Delete duplicated code and make mkCoqDerivation a wrapper on top of mkRocqDerivation
-Date: Fri, 03 Jul 2026 09:42:49 +0000
-Message-ID: <537856.rc3518997075@nixpkgs.nixlore.dev>
-In-Reply-To: <537856.rc3518712965@nixpkgs.nixlore.dev>
-References: <537856@nixpkgs.nixlore.dev> <537856.rc3518712965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-mig-parted: 0.14.2 -> 0.14.3
+Date: Fri, 03 Jul 2026 09:42:57 +0000
+Message-ID: <538005.c4874903400@nixpkgs.nixlore.dev>
+In-Reply-To: <538005@nixpkgs.nixlore.dev>
+References: <538005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537856#discussion_r3518997075
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538005#issuecomment-4874903400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -26,22 +26,31 @@ let
-> [...]
->            fetchzip
->            fetchurl
->            ;
->        };
-> -      mkCoqDerivation = lib.makeOverridable (callPackage ../build-support/coq { });
-> +      mkRocqDerivation = lib.makeOverridable (callPackage ../build-support/rocq { });
-> +      mkCoqDerivation =
-> +        args:
+@jherland wants to merge this PR.
 
-Specifically, I’m worried about this:
-https://github.com/NixOS/nixpkgs/blob/e82846a7a7c5c5eb6ef2bdd08a99a5eca90bfafb/pkgs/development/coq-modules/coq-elpi/default.nix#L37
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jherland is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jherland is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
