@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/adguardhome: fix shellcheck error in pre-start script
-Date: Fri, 03 Jul 2026 16:57:31 +0000
-Message-ID: <538161.merged.1783097851@nixpkgs.nixlore.dev>
-In-Reply-To: <538161@nixpkgs.nixlore.dev>
-References: <538161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.warnOnInstantiate: only warn when instantiating
+Date: Fri, 03 Jul 2026 17:00:10 +0000
+Message-ID: <538143.rc3521123566@nixpkgs.nixlore.dev>
+In-Reply-To: <538143.rc3520946677@nixpkgs.nixlore.dev>
+References: <538143@nixpkgs.nixlore.dev> <538143.rc3520946677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538161
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#discussion_r3521123566
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 734e0279722dc5edc02c6bc56ff71f3bdf769b54.
+> diff --git a/lib/derivations.nix b/lib/derivations.nix
+> @@ -254,19 +266,14 @@ in
+> [...]
+> -      drvToWrap = removeAttrs drv [
+> -        "meta"
+> -        "name"
+> -        "type"
+> -        "outputName"
+> -      ];
+> +      outputs = drv.outputs or [ ];
+> +      paths = map (output: output + "Path") outputs ++ optional (drv ? drvPath) "drvPath";
+
+Latest push should handle it correctly. I updated and re-ran the LLM test script too.
