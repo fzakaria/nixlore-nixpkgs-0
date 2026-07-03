@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rojo: 7.6.1 -> 7.7.0
-Date: Fri, 03 Jul 2026 18:32:18 +0000
-Message-ID: <537674.r4627531004@nixpkgs.nixlore.dev>
-In-Reply-To: <537674@nixpkgs.nixlore.dev>
-References: <537674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handy: 0.8.3 -> 0.9.0; add faukah to maintainers
+Date: Fri, 03 Jul 2026 18:35:23 +0000
+Message-ID: <537725.merged.1783103723@nixpkgs.nixlore.dev>
+In-Reply-To: <537725@nixpkgs.nixlore.dev>
+References: <537725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537674#pullrequestreview-4627531004
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537725
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Merged into master as 1363dd59164e26a596d8203de1f2395251a78650.
