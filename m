@@ -1,30 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.notebook: quier lerna progress bar
-Date: Fri, 03 Jul 2026 23:14:18 +0000
-Message-ID: <538269.patch.bd17e6c54464@nixpkgs.nixlore.dev>
-In-Reply-To: <538269@nixpkgs.nixlore.dev>
-References: <538269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.locust-cloud: disable set of flaky tests
+Date: Fri, 03 Jul 2026 23:16:28 +0000
+Message-ID: <538270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538269/commits/bd17e6c54464e2b87340f2259f700f93e15d5bba
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notebook/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #535598.
 
-diff --git a/pkgs/development/python-modules/notebook/default.nix b/pkgs/development/python-modules/notebook/default.nix
-index e71a21eeb12b..2d756476dc10 100644
---- a/pkgs/development/python-modules/notebook/default.nix
-+++ b/pkgs/development/python-modules/notebook/default.nix
-@@ -81,6 +81,7 @@ buildPythonPackage rec {
-   ];
- 
-   env = {
-+    CI = 1; # quiet lerna progress bar
-     JUPYTER_PLATFORM_DIRS = 1;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538270
+base-commit: b6a627afa7827eb8811e20094f6071cc382ae533
