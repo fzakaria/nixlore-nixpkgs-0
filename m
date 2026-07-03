@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ical: 13.2.5 -> 13.3.0
-Date: Fri, 03 Jul 2026 01:17:38 +0000
-Message-ID: <536776.merged.1783041458@nixpkgs.nixlore.dev>
-In-Reply-To: <536776@nixpkgs.nixlore.dev>
-References: <536776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
+Date: Fri, 03 Jul 2026 06:16:42 +0000
+Message-ID: <537028.c4873113643@nixpkgs.nixlore.dev>
+In-Reply-To: <537028@nixpkgs.nixlore.dev>
+References: <537028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536776
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#issuecomment-4873113643
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8411fe5068a86cc94ab6598fdb7730b3ccbfe3.
+Seems odd. `nix-build` worked for me.
