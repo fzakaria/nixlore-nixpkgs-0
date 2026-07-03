@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certspotter: 0.24.1 -> 0.24.2
-Date: Fri, 03 Jul 2026 00:37:42 +0000
-Message-ID: <537987.patch.3add6faf8c52@nixpkgs.nixlore.dev>
-In-Reply-To: <537987@nixpkgs.nixlore.dev>
-References: <537987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] xquartz: Fix (nontrusted) X forwarding and crashloop
+Date: Fri, 03 Jul 2026 00:38:29 +0000
+Message-ID: <537679.c4871587353@nixpkgs.nixlore.dev>
+In-Reply-To: <537679@nixpkgs.nixlore.dev>
+References: <537679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537987/commits/3add6faf8c52eed53a9690905a9c99812e967681
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537679#issuecomment-4871587353
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/certspotter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ce/certspotter/package.nix b/pkgs/by-name/ce/certspotter/package.nix
-index 369b70cc1886..f9da2caba12a 100644
---- a/pkgs/by-name/ce/certspotter/package.nix
-+++ b/pkgs/by-name/ce/certspotter/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "certspotter";
--  version = "0.24.1";
-+  version = "0.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "SSLMate";
-     repo = "certspotter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-yV0IiTHGEMsdTafrw/juu/vsCq/Ofoxik7vS2huwIKw=";
-+    hash = "sha256-0GwESNuwvwC3HgNy+1dXxgGshlj5sFCnPj25TnDXbFw=";
-   };
- 
-   vendorHash = "sha256-JA/HZrbeauCD0TA2Egy49nYWXHqVRkOs9OmgaAR1z/c=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537679`
+Commit: `4a35131769a3c06c37232d60a1c3f1eb37392377`
+
+---
+### `aarch64-darwin`
+
+  :x: 10 packages failed to build:
+
+- xdummy
+- xf86-input-void
+- xf86-video-dummy
+- xf86-video-nested
+- xf86-video-suncg6
+- xf86-video-sunffb
+- xf86-video-sunleo
+- xinit
+- xorg-server
+- xquartz
