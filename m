@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbvfiod: 0.1.0 -> 0.2.0
-Date: Fri, 03 Jul 2026 08:39:23 +0000
-Message-ID: <538037.merged.1783067963@nixpkgs.nixlore.dev>
-In-Reply-To: <538037@nixpkgs.nixlore.dev>
-References: <538037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove redundant SETUPTOOLS_SCM_PRETEND_VERSION setters
+Date: Fri, 03 Jul 2026 08:39:48 +0000
+Message-ID: <537971.merged.1783067988@nixpkgs.nixlore.dev>
+In-Reply-To: <537971@nixpkgs.nixlore.dev>
+References: <537971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d61e9ee73b31fcb85647e3f125c2a77c898a7ad5.
+Merged into staging-nixos as 33cf9579587bf96667249e4c6e6a735ba43eb578.
