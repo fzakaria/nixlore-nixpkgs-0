@@ -1,70 +1,24 @@
-From: "yaaaarn" <30006414+yaaaarn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpond: init at 0-unstable-2025-11-23
-Date: Fri, 03 Jul 2026 22:14:58 +0000
-Message-ID: <538252.patch.4e722f57f57d@nixpkgs.nixlore.dev>
-In-Reply-To: <538252@nixpkgs.nixlore.dev>
-References: <538252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.2 -> 4.6.3
+Date: Fri, 03 Jul 2026 22:17:28 +0000
+Message-ID: <538253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538252/commits/4e722f57f57d17141044c8914e1f91027c9ff844
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpond/package.nix | 45 +++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/cp/cpond/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #538179.
 
-diff --git a/pkgs/by-name/cp/cpond/package.nix b/pkgs/by-name/cp/cpond/package.nix
-new file mode 100644
-index 000000000000..95fb3e96bd1b
---- /dev/null
-+++ b/pkgs/by-name/cp/cpond/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ncurses,
-+}:
-+stdenv.mkDerivation {
-+  pname = "cpond";
-+  version = "0-unstable-2025-11-23";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ayuzur";
-+    repo = "cpond";
-+    rev = "b6d2827c73080b144ff07a70ec61757baff6a73b";
-+    hash = "sha256-feRGJ2CIa82eEiGG65WwFlh6dhhIvhW70FJMObWvi1Q=";
-+  };
-+
-+  buildInputs = [ ncurses ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail '$(eflags)$(ncursesw_macros)' '$(eflags) $(ncursesw_macros)'
-+  ''
-+  + lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile \
-+      --replace-fail '-lncursesw' '-lncurses'
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp cpond $out/bin/
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/ayuzur/cpond";
-+    description = "Procedurally animated fish for your terminal";
-+    license = lib.licenses.mit;
-+    mainProgram = "cpond";
-+    maintainers = with lib.maintainers; [ yarn ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538253
+base-commit: 3d3618ab18e46deba6094d3a5e206e0768722293
