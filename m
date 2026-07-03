@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.mypy-boto3-mediatailor: 1.43.4 -> 1.43.40
-Date: Fri, 03 Jul 2026 20:47:10 +0000
-Message-ID: <538231.patch.36f8f47d64ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.mypy-boto3-outposts: 1.43.31 -> 1.43.40
+Date: Fri, 03 Jul 2026 20:47:11 +0000
+Message-ID: <538231.patch.b0acbf0b17a1@nixpkgs.nixlore.dev>
 In-Reply-To: <538231@nixpkgs.nixlore.dev>
 References: <538231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538231/commits/36f8f47d64ae2888e664b9cb6af9d26a2cd8fa7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538231/commits/b0acbf0b17a18f30610aab8f81e37ec64d58705a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index a870875c7386..da3ae2df8db2 100644
+index da3ae2df8db2..dcac6cd77478 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -886,8 +886,8 @@ in
-       "sha256-8K0Xm6PMo+daS6xt4kBqaVvO2/LruFV7PVvugI7sNDU=";
+@@ -990,8 +990,8 @@ in
+       "sha256-0rAEnU+3VsESGKlu8OTnY//rzwRqvROhRFga+vnwd1k=";
  
-   mypy-boto3-mediatailor =
--    buildMypyBoto3Package "mediatailor" "1.43.4"
--      "sha256-HZuUYGeTGlBaEbBrm31HRV1Xtaw8+nAQL1nBpiwRur4=";
-+    buildMypyBoto3Package "mediatailor" "1.43.40"
-+      "sha256-Khj9f1GD4q8Bjk5LsI2yJQvtKm910epVlJMz5WxgPpw=";
+   mypy-boto3-outposts =
+-    buildMypyBoto3Package "outposts" "1.43.31"
+-      "sha256-pCoCP49nPBy/qhPn4gYGiDdQSp4/4e6WlUCKv6q7uog=";
++    buildMypyBoto3Package "outposts" "1.43.40"
++      "sha256-f+z9dYLo4uhsRvaCUcR+dbYpEv7xmlfgvUR1+eM+NeU=";
  
-   mypy-boto3-medical-imaging =
-     buildMypyBoto3Package "medical-imaging" "1.43.4"
+   mypy-boto3-panorama =
+     buildMypyBoto3Package "panorama" "1.43.0"
