@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/matrix-authentication-service: fix extra config file loading
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.27.1 -> 1.27.2
 Date: Fri, 03 Jul 2026 15:53:46 +0000
-Message-ID: <537261.r4626946976@nixpkgs.nixlore.dev>
-In-Reply-To: <537261@nixpkgs.nixlore.dev>
-References: <537261@nixpkgs.nixlore.dev>
+Message-ID: <537413.r4626947004@nixpkgs.nixlore.dev>
+In-Reply-To: <537413@nixpkgs.nixlore.dev>
+References: <537413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537261#pullrequestreview-4626946976
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537413#pullrequestreview-4626947004
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a good interface, now you need to make your whole OIDC config part of a secret.
+Approved.
 
-Counter-proposal: https://github.com/NixOS/nixpkgs/pull/538148
+Reviewed-by: tembleking <tembleking@users.noreply.github.com>
