@@ -1,27 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.warnOnInstantiate: only warn when instantiating
-Date: Fri, 03 Jul 2026 15:58:49 +0000
-Message-ID: <538143.rc3520902468@nixpkgs.nixlore.dev>
-In-Reply-To: <538143.patch.45b1d86440bf@nixpkgs.nixlore.dev>
-References: <538143@nixpkgs.nixlore.dev> <538143.patch.45b1d86440bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.05] linux_7_0: remove
+Date: Fri, 03 Jul 2026 16:02:38 +0000
+Message-ID: <538131.merged.1783094558@nixpkgs.nixlore.dev>
+In-Reply-To: <538131@nixpkgs.nixlore.dev>
+References: <538131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#discussion_r3520902468
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538131
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/derivations.nix b/lib/derivations.nix
-> @@ -254,19 +266,14 @@ in
-> [...]
-> -    // (
-> -      if drv ? overrideAttrs && builtins.isFunction drv.overrideAttrs then
-> -        { overrideAttrs = x: lib.derivations.warnOnInstantiate msg (drv.overrideAttrs x); }
-> -      else
-> -        { }
-> -    );
-> +    // genAttrs paths (name: warn msg drv.${name})
-> +    // genAttrs outputs (name: warnOnInstantiate msg drv.${name})
-
-Since `paths` is defined as a map over `outputs`, what if instead of using `genAttrs`, we used `listToAttrs (concatMap` on each output?
+Merged into staging-nixos-26.05 as cf2a5d3ae492ebe2fba11f6da0ff6bc04f51ee51.
