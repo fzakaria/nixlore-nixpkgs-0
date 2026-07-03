@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.gcc16: fails to build on aarch64-apple-darwin
-Date: Fri, 03 Jul 2026 05:08:27 +0000
-Message-ID: <537828.c4872785550@nixpkgs.nixlore.dev>
-In-Reply-To: <537828@nixpkgs.nixlore.dev>
-References: <537828@nixpkgs.nixlore.dev>
+Subject: Re: mailspring: no longer includes Mailspring.desktop
+Date: Fri, 03 Jul 2026 05:18:44 +0000
+Message-ID: <538021.c4872831798@nixpkgs.nixlore.dev>
+In-Reply-To: <538021@nixpkgs.nixlore.dev>
+References: <538021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537828#issuecomment-4872785550
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538021#issuecomment-4872831798
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Hydra e.g. https://hydra.nixos.org/build/332946535/nixlog/1/tail
+So sorry, I overlooked this when transitioning to a source build, will be fixable with [`makeDesktopItem`](https://noogle.dev/f/pkgs/makeDesktopItem) 
 
-Honestly, I personally won't be putting significant effort into fixing gcc on darwin, but perhaps others might.
+I can open a pr once I'm back home, but this won't be for a few days
