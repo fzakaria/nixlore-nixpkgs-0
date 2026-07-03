@@ -1,64 +1,86 @@
-From: "jack5github" <jack5github@users.noreply.github.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_outfox_0.5.0-pre043_=E2=86=92_0.5.0-pre-043-Fin?= =?utf-8?q?al?=
-Date: Fri, 03 Jul 2026 11:13:25 +0000
-Message-ID: <538091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github: Bump korthout/backport-action from 4.5.2 to 4.6.0
+Date: Fri, 03 Jul 2026 11:22:50 +0000
+Message-ID: <538092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538091
-X-GitHub-Login: jack5github
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538092
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 4.5.2 to 4.6.0.
 
-- Stable (26.05)
+Release notes
+*Sourced from korthout/backport-action's releases <https://github.com/korthout/backport-action/releases>.*
+<blockquote>
+<h2>Backport-action v4.6.0</h2>
+<h2>What's Changed</h2>
 
-### Package name
+- Add opt-in whitespace-tolerant cherry-picking merge mode by `@​korthout` <https://github.com/korthout> in korthout/backport-action#664 <https://redirect.github.com/korthout/backport-action/pull/664>
 
-outfox
+<h2>Updated dependencies</h2>
 
-### Upstream version
+- Update korthout/backport-action action to v4.5.2 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#642 <https://redirect.github.com/korthout/backport-action/pull/642>
+- Update madhead/semver-utils action to v5 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#643 <https://redirect.github.com/korthout/backport-action/pull/643>
+- Update dependency vitest to v4.1.6 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#644 <https://redirect.github.com/korthout/backport-action/pull/644>
+- Update dependency `@​types/node` to v24.12.4 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#645 <https://redirect.github.com/korthout/backport-action/pull/645>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#646 <https://redirect.github.com/korthout/backport-action/pull/646>
+- Update dependency vitest to v4.1.7 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#648 <https://redirect.github.com/korthout/backport-action/pull/648>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#649 <https://redirect.github.com/korthout/backport-action/pull/649>
+- Update actions/checkout action to v6.0.3 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#650 <https://redirect.github.com/korthout/backport-action/pull/650>
+- Update vitest monorepo to v4.1.8 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#651 <https://redirect.github.com/korthout/backport-action/pull/651>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#653 <https://redirect.github.com/korthout/backport-action/pull/653>
+- Update dependency prettier to v3.8.4 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#655 <https://redirect.github.com/korthout/backport-action/pull/655>
+- Update dependency esbuild to v0.28.1 [SECURITY] by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#656 <https://redirect.github.com/korthout/backport-action/pull/656>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#657 <https://redirect.github.com/korthout/backport-action/pull/657>
+- Update vitest monorepo to v4.1.9 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#658 <https://redirect.github.com/korthout/backport-action/pull/658>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#660 <https://redirect.github.com/korthout/backport-action/pull/660>
+- Update dependency `@​types/node` to v24.13.2 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#652 <https://redirect.github.com/korthout/backport-action/pull/652>
+- Update actions/checkout action to v7 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#659 <https://redirect.github.com/korthout/backport-action/pull/659>
+- Lock file maintenance by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#666 <https://redirect.github.com/korthout/backport-action/pull/666>
+- Update dependency prettier to v3.8.5 by `@​renovate` <https://github.com/renovate>[bot] in korthout/backport-action#667 <https://redirect.github.com/korthout/backport-action/pull/667>
 
-0.5.0-pre-043-Final
+<h2>Maintenance changes</h2>
 
-### Nixpkgs version
+- Introduce grill me with docs by `@​korthout` <https://github.com/korthout> in korthout/backport-action#665 <https://redirect.github.com/korthout/backport-action/pull/665>
 
-0.5.0-pre043
+**Full Changelog**: https://github.com/korthout/backport-action/compare/v4.5.2...v4.6.0 <https://github.com/korthout/backport-action/compare/v4.5.2...v4.6.0>
+</blockquote>
 
-### Changelog
+Commits
 
-https://projectoutfox.com/releases/0.5.0-pre-043-Final
+- `2e830a1` <https://github.com/korthout/backport-action/commit/2e830a1d0b8269505846ddd407a70876913ad1f8> dist: release 4.6.0
+- `a705b68` <https://github.com/korthout/backport-action/commit/a705b6806cb4dfa25a5938dc52111fefcd1aedab> dist: build new artifacts
+- `e9e331c` <https://github.com/korthout/backport-action/commit/e9e331c8e50356179311761deecc91cba607e3c4> Merge pull request #664 <https://redirect.github.com/korthout/backport-action/issues/664> from korthout/wind-grass
+- `98dc40c` <https://github.com/korthout/backport-action/commit/98dc40c97f52721ee68b166fc70883b40b0bde32> Merge pull request #667 <https://redirect.github.com/korthout/backport-action/issues/667> from korthout/renovate/prettier-3.x
+- `21aa91b` <https://github.com/korthout/backport-action/commit/21aa91bae5512683faceb7f1215ef6c653f0f4d7> Update dependency prettier to v3.8.5
+- `3991d1d` <https://github.com/korthout/backport-action/commit/3991d1d6038caf94818e5c8411bb29581a1d3aea> Sharpen cherry_picking_merge_mode description
+- `18fe351` <https://github.com/korthout/backport-action/commit/18fe3511d4867e0d45030332c76e2df9f27230ed> Merge pull request #666 <https://redirect.github.com/korthout/backport-action/issues/666> from korthout/renovate/lock-file-maintenance
+- `0ce3ce5` <https://github.com/korthout/backport-action/commit/0ce3ce50898f62156ddb25b61625a3ec6471d74c> Lock file maintenance
+- `0c8029b` <https://github.com/korthout/backport-action/commit/0c8029bf3f353333e4460fe639e32d75d497b3db> Document merge=union as a concrete trigger for whitespace_tolerant mode
+- `cca46da` <https://github.com/korthout/backport-action/commit/cca46daac293427f9aadbbfef9f14c9804b750cd> Prove fix: whitespace_tolerant mode applies cleanly (reproducer green)
+- Additional commits viewable in compare view <https://github.com/korthout/backport-action/compare/66065406958f46e82238fd59546f5a99e69e22aa...2e830a1d0b8269505846ddd407a70876913ad1f8>
 
-### Additional context
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=korthout/backport-action&package-manager=github_actions&previous-version=4.5.2&new-version=4.6.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
 
-In addition to updating the version number and download locations, please remove the `patchPhase` instructions from the Nix script for the following reasons:
-- Project Outfox's behaviour has changed too much from baseline StepMania, and attempting to enforce StepMania's folder structure is bad practice in the long term.
-- It is only partially possible to synchronise the NixOS version of Project Outfox with those on other Linux distributions when using Syncthing. All appearance-related changes cannot be synchronised because of the changed folder structure.
-- Future updates to Project Outfox are planned, which (according to the development team on Discord) will break the game if the folder structure remains as it is currently implemented.
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
 
-### Notify maintainers
-
-@Maxwell-lt
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/538091
+GitHub: https://github.com/NixOS/nixpkgs/pull/538092
+base-commit: 9470a54d29d6d754da19ac10584564c963413ab4
