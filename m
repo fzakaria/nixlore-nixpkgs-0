@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.44 -> 1.45
-Date: Fri, 03 Jul 2026 21:45:24 +0000
-Message-ID: <537870.merged.1783115124@nixpkgs.nixlore.dev>
-In-Reply-To: <537870@nixpkgs.nixlore.dev>
-References: <537870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cups3: Init Module and Packages
+Date: Fri, 03 Jul 2026 21:52:52 +0000
+Message-ID: <537916.c4879523240@nixpkgs.nixlore.dev>
+In-Reply-To: <537916@nixpkgs.nixlore.dev>
+References: <537916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537870
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537916#issuecomment-4879523240
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100842a002d663fd6d252279c0382413eb25b690.
+No need to close the pr. You can just force push your changes here.
