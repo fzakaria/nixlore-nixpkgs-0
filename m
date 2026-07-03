@@ -1,27 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
-Date: Thu, 02 Jul 2026 18:54:27 +0000
-Message-ID: <529621.rc3515458289@nixpkgs.nixlore.dev>
-In-Reply-To: <529621.patch.8572535e7349@nixpkgs.nixlore.dev>
-References: <529621@nixpkgs.nixlore.dev> <529621.patch.8572535e7349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunsama: 3.1.1 -> 3.4.6
+Date: Fri, 03 Jul 2026 19:34:39 +0000
+Message-ID: <529744.c4878944816@nixpkgs.nixlore.dev>
+In-Reply-To: <529744@nixpkgs.nixlore.dev>
+References: <529744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#discussion_r3515458289
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529744#issuecomment-4878944816
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-> @@ -0,0 +1,476 @@
-> [...]
-> +  # pkgs.formats.yaml (serializableValueWith).
-> +  # The alternative would be something like types.any, which is too weak, or a hard-coded
-> +  # max-depth by chaining multiple types.oneOf and types.attrsOf together, which is both
-> +  # longer in code and less future-proof.
-> +  pathType = types.pathWith {
-> +    inStore = false;
-> +    absolute = true;
-> +  };
+## `nixpkgs-review` result
 
-saw today that this is the same as [`lib.types.externalPath`](https://github.com/NixOS/nixpkgs/blob/master/lib/types.nix#L652-L655)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529744`
+Commit: `a4d0b6d4eb2a66467a9bc5270f3e3de196ee7674`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sunsama
