@@ -1,31 +1,31 @@
-From: "Ian Kilgore" <iank@iank.org>
+From: "iank" <iank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] liquid-dsp: run tests
-Date: Fri, 03 Jul 2026 06:15:55 +0000
-Message-ID: <538038.patch.e386d14879aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] liquid-dsp: 1.6.0 -> 1.8.0
+Date: Fri, 03 Jul 2026 06:21:11 +0000
+Message-ID: <538038.c4873138110@nixpkgs.nixlore.dev>
 In-Reply-To: <538038@nixpkgs.nixlore.dev>
 References: <538038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538038/commits/e386d14879aa642d21aa7c4059466ac57aab3b1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538038#issuecomment-4873138110
 X-GitHub-Login: iank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liquid-dsp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/liquid-dsp/default.nix b/pkgs/development/libraries/liquid-dsp/default.nix
-index c13ee64b5119..6b4ce1c17233 100644
---- a/pkgs/development/libraries/liquid-dsp/default.nix
-+++ b/pkgs/development/libraries/liquid-dsp/default.nix
-@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
-     ./include-stdarg.patch
-   ];
- 
-+  doCheck = true;
-+
-   meta = {
-     homepage = "https://liquidsdr.org/";
-     description = "Digital signal processing library for software-defined radios";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538038`
+Commit: `1536d370d499750b3adc87eb8869d7ebd769a2b3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- cubicsdr
+- dumphfdl
+- fm-tune
+- inspectrum
+- liquid-dsp
