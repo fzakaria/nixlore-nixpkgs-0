@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tuya-device-handlers: 0.0.22 -> 0.0.24
-Date: Fri, 03 Jul 2026 14:02:07 +0000
-Message-ID: <538097.r4626303043@nixpkgs.nixlore.dev>
-In-Reply-To: <538097@nixpkgs.nixlore.dev>
-References: <538097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost-desktop: 6.1.2 -> 6.2.2
+Date: Fri, 03 Jul 2026 14:03:55 +0000
+Message-ID: <538064.merged.1783087435@nixpkgs.nixlore.dev>
+In-Reply-To: <538064@nixpkgs.nixlore.dev>
+References: <538064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538097#pullrequestreview-4626303043
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538064
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Merged into master as ac7e3a79f6bc957fd05f7dc4a1dea6cc5a2e5a50.
