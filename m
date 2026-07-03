@@ -1,45 +1,30 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagstamon: 3.16.2 -> 3.18.2
-Date: Fri, 03 Jul 2026 05:56:51 +0000
-Message-ID: <537942.c4873009933@nixpkgs.nixlore.dev>
-In-Reply-To: <537942@nixpkgs.nixlore.dev>
-References: <537942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: 2.12.2 -> 2.13.0
+Date: Fri, 03 Jul 2026 05:57:11 +0000
+Message-ID: <537912.c4873011484@nixpkgs.nixlore.dev>
+In-Reply-To: <537912@nixpkgs.nixlore.dev>
+References: <537912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537942#issuecomment-4873009933
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537912#issuecomment-4873011484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@Tom94 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Tom94 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Tom94 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 537942`
-Commit: [`eebeaea8cfe66dce2ca8c347b5152c57670e48c6`](https://github.com/NixOS/nixpkgs/commit/eebeaea8cfe66dce2ca8c347b5152c57670e48c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eebeaea8cfe66dce2ca8c347b5152c57670e48c6..pull/537942/head))
-Merge: [`c505dec3543d2161a684c0423bd66b7456ca7aea`](https://github.com/NixOS/nixpkgs/commit/c505dec3543d2161a684c0423bd66b7456ca7aea)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/28641421019/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nagstamon
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nagstamon
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
