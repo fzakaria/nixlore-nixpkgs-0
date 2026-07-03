@@ -1,104 +1,87 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.tf-playwright-stealth: init at 1.2.2-unstable-2026-06-30
-Date: Fri, 03 Jul 2026 08:46:56 +0000
-Message-ID: <538059.patch.20701d54228d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.patchright: init at 1.58.0
+Date: Fri, 03 Jul 2026 08:46:57 +0000
+Message-ID: <538059.patch.2920ff399d36@nixpkgs.nixlore.dev>
 In-Reply-To: <538059@nixpkgs.nixlore.dev>
 References: <538059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059/commits/20701d54228d74ede003b354b726e6cf89001774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059/commits/2920ff399d36fdffc2c26c2d93241fa3fae670d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for using playwright stealthy
+Undetected Python version of the Playwright testing and automation
+library
 
-https://github.com/tinyfish-io/tf-playwright-stealth
+https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python
 ---
- .../tf-playwright-stealth/default.nix         | 62 +++++++++++++++++++
+ .../python-modules/patchright/default.nix     | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/tf-playwright-stealth/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/patchright/default.nix
 
-diff --git a/pkgs/development/python-modules/tf-playwright-stealth/default.nix b/pkgs/development/python-modules/tf-playwright-stealth/default.nix
+diff --git a/pkgs/development/python-modules/patchright/default.nix b/pkgs/development/python-modules/patchright/default.nix
 new file mode 100644
-index 000000000000..3da1803b3b0b
+index 000000000000..f36176539867
 --- /dev/null
-+++ b/pkgs/development/python-modules/tf-playwright-stealth/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/patchright/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fake-http-header,
 +  fetchFromGitHub,
-+  idna,
-+  mockito,
 +  playwright,
-+  poetry-core,
-+  pytestCheckHook,
-+  urllib3,
++  setuptools,
++  toml,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "tf-playwright-stealth";
-+  version = "1.2.2-unstable-2026-06-30";
++  pname = "patchright";
++  version = "1.58.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "tinyfish-io";
-+    repo = "tf-playwright-stealth";
-+    rev = "01b1b7a436edee4363a5d6f78f626a602550138b";
-+    hash = "sha256-dUU0JqnEda0s6nVzJNmU1l536YZ05SI3DYhb7onuBwY=";
++    owner = "Kaliiiiiiiiii-Vinyzu";
++    repo = "patchright-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-msV0CbVbTDSAB1BgxkUOpuzQDr8vMK2/wxJy1SSUU80=";
 +  };
 +
-+  pythonRelaxDeps = [
-+    "idna"
-+    "urllib3"
-+  ];
-+
-+  pythonRemoveDeps = [ "agentql" ];
-+
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    fake-http-header
-+    idna
 +    playwright
-+    urllib3
++    toml
 +  ];
 +
-+  nativeCheckInputs = [
-+    mockito
-+    pytestCheckHook
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "playwright_stealth" ];
++  # pythonImportsCheck disabled: module attempts filesystem writes at import time
++  pythonImportsCheck = [ ];
 +
-+  disabledTestPaths = [
-+    # Requires agentql
-+    "tests/e2e/"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module for using playwright stealthy";
-+    homepage = "https://github.com/tinyfish-io/tf-playwright-stealth";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
++  meta = {
++    description = "Undetected Python version of the Playwright testing and automation library";
++    homepage = "https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python";
++    changelog = "https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python/releases/tag/v${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e1566f213be7..22bb66f98868 100644
+index 22bb66f98868..ea234bf8c583 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19878,6 +19878,8 @@ self: super: with self; {
+@@ -12563,6 +12563,8 @@ self: super: with self; {
  
-   tf-keras = callPackage ../development/python-modules/tf-keras { };
+   patchpy = callPackage ../development/python-modules/patchpy { };
  
-+  tf-playwright-stealth = callPackage ../development/python-modules/tf-playwright-stealth { };
++  patchright = callPackage ../development/python-modules/patchright { };
 +
-   tf2onnx = callPackage ../development/python-modules/tf2onnx { };
+   path = callPackage ../development/python-modules/path { };
  
-   tflearn = callPackage ../development/python-modules/tflearn { };
+   path-and-address = callPackage ../development/python-modules/path-and-address { };
