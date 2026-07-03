@@ -1,15 +1,28 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sope: 5.12.8 -> 5.12.9
-Date: Wed, 01 Jul 2026 11:25:10 +0000
-Message-ID: <525639.closed.1782905110@nixpkgs.nixlore.dev>
-In-Reply-To: <525639@nixpkgs.nixlore.dev>
-References: <525639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cope: unbreak
+Date: Fri, 03 Jul 2026 19:34:19 +0000
+Message-ID: <525681.c4878943217@nixpkgs.nixlore.dev>
+In-Reply-To: <525681@nixpkgs.nixlore.dev>
+References: <525681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525639
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525681#issuecomment-4878943217
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525681`
+Commit: `26d180eac2014aa909faf0168eda40e25d5bf860`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cope
+- cope.devdoc
