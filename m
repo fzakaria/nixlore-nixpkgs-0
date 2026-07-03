@@ -1,53 +1,45 @@
-From: "Emily" <vcs@emily.moe>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] qemu: work around `ld64` hardening issue
-Date: Fri, 03 Jul 2026 16:07:23 +0000
-Message-ID: <538151.patch.7a83e820ddc2@nixpkgs.nixlore.dev>
-In-Reply-To: <538151@nixpkgs.nixlore.dev>
-References: <538151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.warnOnInstantiate: only warn when instantiating
+Date: Fri, 03 Jul 2026 16:08:53 +0000
+Message-ID: <538143.rc3520940570@nixpkgs.nixlore.dev>
+In-Reply-To: <538143.rc3520902468@nixpkgs.nixlore.dev>
+References: <538143@nixpkgs.nixlore.dev> <538143.rc3520902468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538151/commits/7a83e820ddc2dd54a2ff6038ffe5a2f7a4005fb8
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#discussion_r3520940570
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qe/qemu/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/lib/derivations.nix b/lib/derivations.nix
+> @@ -254,19 +266,14 @@ in
+> [...]
+> -    // (
+> -      if drv ? overrideAttrs && builtins.isFunction drv.overrideAttrs then
+> -        { overrideAttrs = x: lib.derivations.warnOnInstantiate msg (drv.overrideAttrs x); }
+> -      else
+> -        { }
+> -    );
+> +    // genAttrs paths (name: warn msg drv.${name})
+> +    // genAttrs outputs (name: warnOnInstantiate msg drv.${name})
 
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index 5bd6c6e0f8c7..80362ffd6757 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -123,6 +123,9 @@
-   minimal ? toolsOnly || userOnly,
-   gitUpdater,
-   qemu-utils, # for tests attribute
-+
-+  # TODO: Clean up on `staging`.
-+  llvmPackages,
- }:
- 
- assert lib.assertMsg (
-@@ -180,6 +183,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals hexagonSupport [ glib ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.sigtool
-+
-+    # TODO: Clean up on `staging`.
-+    llvmPackages.lld
-   ]
-   ++ lib.optionals (!userOnly) [ dtc ];
- 
-@@ -425,6 +431,10 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
-   '';
- 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
-+
-   passthru = {
-     qemu-system-i386 = "bin/qemu-system-i386";
-     tests = lib.optionalAttrs (!toolsOnly) {
+
+I started off with something like:
+
+```nix
+// listToAttrs (
+  map (output: rec {
+    name = output + "Path";
+    value = warn msg drv.${name};
+  }) (drv.outputs or [] + ["drv"])
+)
+```
+
+before I realized we also need to recurse into the output-attrs. A concatMap that also handles output attrs would be even messier, and would also need to handle `drvPath` separately.
+
+IMO the separate `genAttrs` are much more declarative and readable.
+
+I'm not sure if you were thinking from a performance perspective, but if so I don't think that's too relevant to `warnOnInstantiate`, which is typically only applied to deprecated packages. Typically, only a handful of `warnOnInstantiate`-wrapped packages will be ever be evaluated in a user's config, for example.
+
+[^1]: most usage of nixpkgs will only ever evaluate one or two packages with warnings
