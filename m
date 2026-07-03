@@ -1,56 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] murmure: 1.9.0 -> 1.10.0
-Date: Fri, 03 Jul 2026 13:44:25 +0000
-Message-ID: <538123.patch.b39852acfb2e@nixpkgs.nixlore.dev>
-In-Reply-To: <538123@nixpkgs.nixlore.dev>
-References: <538123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-v8: remove not strictly needed dependencies
+Date: Fri, 03 Jul 2026 13:50:42 +0000
+Message-ID: <538090.c4876969191@nixpkgs.nixlore.dev>
+In-Reply-To: <538090@nixpkgs.nixlore.dev>
+References: <538090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538123/commits/b39852acfb2e1a3ee3bd736c71d0bc039faf8162
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538090#issuecomment-4876969191
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/murmure/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/murmure/package.nix b/pkgs/by-name/mu/murmure/package.nix
-index 900e2d806e2a..8f7e93a5a90b 100644
---- a/pkgs/by-name/mu/murmure/package.nix
-+++ b/pkgs/by-name/mu/murmure/package.nix
-@@ -45,7 +45,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "murmure";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   __structuredAttrs = true;
- 
-@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Kieirra";
-     repo = "murmure";
-     tag = finalAttrs.version;
--    hash = "sha256-Yh1XWpwTKrYIPhbOqi0XGfqV+kVB/QVXX4y7Hb+iqrM=";
-+    hash = "sha256-zJ9OvpAfREyDWDISKYKCUyQSWdkQlVrSzX+wvwKk6Yk=";
-   };
- 
-   # The libappindicator_sys crate loads these libraries at runtime
-@@ -71,13 +71,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       src
-       ;
-     fetcherVersion = 3;
--    hash = "sha256-Jtd+sxpievLyNozMJW6JAHQEKA6UVPvgLEB/3Q2Pl/s=";
-+    hash = "sha256-BPukv+nFcXncEwRvBd5JEmUNsX3JIXYldbaOGXakhJA=";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-PRp04YHkifhFY9W03IQDu9Dd8y05zd4d9o8CDySf+Nw=";
-+  cargoHash = "sha256-wV0drkKgn58Yxjy+Mv2QLTQXTDwWk6/uEfk76HaMuow=";
- 
-   env.OPENSSL_NO_VENDOR = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 538090 -p deno`
+Commit: [`12eeb30e1d959f7c7476c9657d2cb4867123db2b`](https://github.com/NixOS/nixpkgs/commit/12eeb30e1d959f7c7476c9657d2cb4867123db2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12eeb30e1d959f7c7476c9657d2cb4867123db2b..pull/538090/head))
+Merge: [`2c8fb32b24dd80304b9dba48cabd08ee03fe6a21`](https://github.com/NixOS/nixpkgs/commit/2c8fb32b24dd80304b9dba48cabd08ee03fe6a21)
+
+Triggered by @Mynacol (26695166)
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/28656715752/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- deno
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- deno
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- deno
