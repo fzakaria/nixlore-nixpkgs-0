@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iqmol: init at 3.2.2
-Date: Thu, 02 Jul 2026 19:31:24 +0000
-Message-ID: <522151.rc3515641479@nixpkgs.nixlore.dev>
-In-Reply-To: <522151.patch.3dc972d899e4@nixpkgs.nixlore.dev>
-References: <522151@nixpkgs.nixlore.dev> <522151.patch.3dc972d899e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {vscode-extensions.Google.gemini-cli-vscode-ide-companion,gemini-cli,gemini-cli-bin}: add warning
+Date: Fri, 03 Jul 2026 17:07:24 +0000
+Message-ID: <522364.c4878223618@nixpkgs.nixlore.dev>
+In-Reply-To: <522364@nixpkgs.nixlore.dev>
+References: <522364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522151#discussion_r3515641479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#issuecomment-4878223618
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/iq/iqmol/package.nix b/pkgs/by-name/iq/iqmol/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +
-> +    install -Dm644 $src/doc/IQmolUserGuide.pdf $out/share/doc/iqmol/IQmolUserGuide.pdf
-> +    install -Dm644 $src/share/man/man7/iqmol.7.gz $out/share/man/man7/iqmol.7.gz
-> +    install -Dm644 $src/resources/IQmol.png $out/share/icons/hicolor/512x512/apps/iqmol.png
-> +    install -Dm644 $src/resources/IQmol.appdata.xml $out/share/metainfo/iqmol.appdata.xml
-> +    mkdir -p $out/share/applications
-> +
-> +    substitute $src/resources/iqmol.desktop $out/share/applications/iqmol.desktop \
+It's all green !
 
-same as above
+But as @taranarmo say:
+> it seems like the former won't be deprecated for a while but kept for corporate users
+
+Should we merge anyway ?
