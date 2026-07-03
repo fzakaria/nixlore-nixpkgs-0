@@ -1,18 +1,17 @@
-From: "akrine346b" <akrine346b@users.noreply.github.com>
+From: "fstracke" <fstracke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: stcgal
-Date: Fri, 03 Jul 2026 12:58:09 +0000
-Message-ID: <538114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtz: 2.0.16 -> 2.0.9
+Date: Fri, 03 Jul 2026 12:58:11 +0000
+Message-ID: <538113.r4625926184@nixpkgs.nixlore.dev>
+In-Reply-To: <538113@nixpkgs.nixlore.dev>
+References: <538113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538114
-X-GitHub-Login: akrine346b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538113#pullrequestreview-4625926184
+X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Issues for new package requests are not accepted. Please open a Pull Request instead.
+Changes requested.
 
-- [ ] I didn't read any of that.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/538114
+This is a version downgrade.
