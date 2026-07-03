@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/virtualisation/vmware-guest.nix: Unable to mount filesystem after flake update
-Date: Fri, 03 Jul 2026 00:10:21 +0000
-Message-ID: <536590.c4871466624@nixpkgs.nixlore.dev>
-In-Reply-To: <536590@nixpkgs.nixlore.dev>
-References: <536590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.blinkpy: 0.25.6 -> 0.25.7
+Date: Fri, 03 Jul 2026 01:17:38 +0000
+Message-ID: <536707.merged.1783041458@nixpkgs.nixlore.dev>
+In-Reply-To: <536707@nixpkgs.nixlore.dev>
+References: <536707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536590#issuecomment-4871466624
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536707
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirming this update broke mounting the host Windows drive on the VMware guest NixOS
+Merged into master as 077c007f3d8e5ee57d8607b02719f734094be789.
