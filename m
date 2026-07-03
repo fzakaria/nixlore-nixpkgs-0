@@ -1,37 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 149.0.7827.200-1 -> 150.0.7871.46-1
-Date: Fri, 03 Jul 2026 23:31:32 +0000
-Message-ID: <538264.r4628457691@nixpkgs.nixlore.dev>
-In-Reply-To: <538264@nixpkgs.nixlore.dev>
-References: <538264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ta-lib: 0.6.4 -> 0.7.1
+Date: Fri, 03 Jul 2026 23:31:52 +0000
+Message-ID: <538190.c4879849691@nixpkgs.nixlore.dev>
+In-Reply-To: <538190@nixpkgs.nixlore.dev>
+References: <538190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538264#pullrequestreview-4628457691
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538190#issuecomment-4879849691
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@rafa-dot-el wants to merge this PR.
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/617v292p0iixxnk172lnn6wvv72zhqax-vm-test-run-chromium-ungoogled
-~~~
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: rafa-dot-el is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rafa-dot-el is a maintainer of all touched packages on the master branch.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538264`
-Commit: `4e29180a4c1fdf7f41c49547e31ca3902fa36bea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ungoogled-chromium
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
