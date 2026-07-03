@@ -1,15 +1,923 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "code-instable" <code-instable@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.skanpage: enable all tesseract languages by default
-Date: Fri, 03 Jul 2026 13:08:34 +0000
-Message-ID: <538089.c4876661644@nixpkgs.nixlore.dev>
-In-Reply-To: <538089@nixpkgs.nixlore.dev>
-References: <538089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-07-03
+Date: Fri, 03 Jul 2026 13:11:03 +0000
+Message-ID: <538117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538089#issuecomment-4876661644
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538117
+X-GitHub-Login: code-instable
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I'm thinking of Spectacle specifically here, though it's possible that we can make a combined module work if there's not 30 different versions of it all over the tree like there used to be.
+Updates typstPackages to match the Typst Universe as of 2026-07-03, at commit f4b65c3d2da734f78019866481b9d61f76377879.
+
+It was regenerated with maintainers/scripts/update-typst-packages.py.
+
+- Typst Packages Data source: typst/packages@f4b65c3.
+- Nixpkgs Upstream reference: NixOS/nixpkgs@d114360
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+
+🆕 340 packages added:
+
+- typstPackages.abbr_0_3_0 (init at 0.3.0)
+- typstPackages.abntyp_0_1_3 (init at 0.1.3)
+- typstPackages.accelerated-jacow_0_14_0 (init at 0.14.0)
+- typstPackages.admon-blk (init at 0.1.0)
+- typstPackages.aero-dhbw_0_1_1 (init at 0.1.1)
+- typstPackages.alchemist_0_1_10 (init at 0.1.10)
+- typstPackages.alchemist_0_1_9 (init at 0.1.9)
+- typstPackages.alertoni (init at 1.0.0)
+- typstPackages.altacv (init at 1.5.0)
+- typstPackages.ankify (init at 0.1.0)
+- typstPackages.ansi-render_0_8_0 (init at 0.8.0)
+- typstPackages.ansi-render_0_9_0 (init at 0.9.0)
+- typstPackages.approximate-acmsmall_0_1_0 (init at 0.1.0)
+- typstPackages.approximate-acmsmall (init at 0.2.0)
+- typstPackages.arch-plotter_0_1_0 (init at 0.1.0)
+- typstPackages.athena-tu-darmstadt-exercise_0_2_0 (init at 0.2.0)
+- typstPackages.auto-bihua (init at 0.1.0)
+- typstPackages.basho (init at 0.1.0)
+- typstPackages.basic-report_0_4_0 (init at 0.4.0)
+- typstPackages.beautiframe_0_1_0 (init at 0.1.0)
+- typstPackages.beautitled_0_1_0 (init at 0.1.0)
+- typstPackages.beautitled_0_2_0 (init at 0.2.0)
+- typstPackages.beautitled_0_2_6 (init at 0.2.6)
+- typstPackages.bhs-school-bundle_0_2_0 (init at 0.2.0)
+- typstPackages.bhs-school-bundle (init at 0.3.0)
+- typstPackages.biaoge_0_1_0 (init at 0.1.0)
+- typstPackages.biaoge (init at 0.1.1)
+- typstPackages.black-angular-frame (init at 0.1.0)
+- typstPackages.blockst_0_2_0 (init at 0.2.0)
+- typstPackages.bookly_3_1_1 (init at 3.1.1)
+- typstPackages.bookly_4_0_0 (init at 4.0.0)
+- typstPackages.briefs_0_2_0 (init at 0.2.0)
+- typstPackages.bubble-sysu (init at 0.1.0)
+- typstPackages.bulb_0_1_0 (init at 0.1.0)
+- typstPackages.bulb_0_2_0 (init at 0.2.0)
+- typstPackages.bypst_0_2_0 (init at 0.2.0)
+- typstPackages.bypst_0_3_0 (init at 0.3.0)
+- typstPackages.calendaring (init at 0.1.0)
+- typstPackages.calepin (init at 0.0.1)
+- typstPackages.campanile (init at 0.1.0)
+- typstPackages.cap-able_0_1_0 (init at 0.1.0)
+- typstPackages.catiche (init at 0.1.0)
+- typstPackages.cetz_0_5_0 (init at 0.5.0)
+- typstPackages.cetz_0_5_1 (init at 0.5.1)
+- typstPackages.cetz-plot_0_1_3 (init at 0.1.3)
+- typstPackages.cetz-venn_0_1_4 (init at 0.1.4)
+- typstPackages.chemformula_0_1_2 (init at 0.1.2)
+- typstPackages.cheq_0_3_1 (init at 0.3.1)
+- typstPackages.chicv-ripoff (init at 1.1.4)
+- typstPackages.citrus_0_2_0 (init at 0.2.0)
+- typstPackages.cjk-spacer_0_2_0 (init at 0.2.0)
+- typstPackages.clean-cnam-template_1_6_4 (init at 1.6.4)
+- typstPackages.clean-dhbw_0_4_0 (init at 0.4.0)
+- typstPackages.clean-math-paper_0_2_6 (init at 0.2.6)
+- typstPackages.clean-othaw_0_3_4 (init at 0.3.4)
+- typstPackages.cmarker_0_1_8 (init at 0.1.8)
+- typstPackages.codepoint_0_1_1 (init at 0.1.1)
+- typstPackages.codepoint_0_2_0 (init at 0.2.0)
+- typstPackages.codepoint (init at 0.2.1)
+- typstPackages.community-itu-thesis (init at 0.2.0)
+- typstPackages.community-ostfalia-thesis_0_1_0 (init at 0.1.0)
+- typstPackages.community-ostfalia-thesis_0_2_0 (init at 0.2.0)
+- typstPackages.complete-unsaac_0_2_2 (init at 0.2.2)
+- typstPackages.complete-unsaac (init at 0.2.3)
+- typstPackages.coquille-st-jacques (init at 0.1.0)
+- typstPackages.cthesis (init at 0.1.0)
+- typstPackages.ctxjs_0_4_1 (init at 0.4.1)
+- typstPackages.deal-us-tfc-template_1_1_1 (init at 1.1.1)
+- typstPackages.deal-us-tfc-template_1_2_0 (init at 1.2.0)
+- typstPackages.deixis_0_1_0 (init at 0.1.0)
+- typstPackages.deixis (init at 0.1.1)
+- typstPackages.diatypst_0_9_1 (init at 0.9.1)
+- typstPackages.diorama (init at 0.1.0)
+- typstPackages.distro_0_1_0 (init at 0.1.0)
+- typstPackages.distro (init at 0.2.0)
+- typstPackages.drawmatrix (init at 0.1.0)
+- typstPackages.dudi-colorful-slides (init at 0.1.0)
+- typstPackages.easy-abi-ausarbeitung (init at 0.1.0)
+- typstPackages.easy-hgb-thesis (init at 0.1.0)
+- typstPackages.easy-paper_0_2_1 (init at 0.2.1)
+- typstPackages.echarm_0_3_1 (init at 0.3.1)
+- typstPackages.econ-working-paper_0_3_1 (init at 0.3.1)
+- typstPackages.econ-working-paper_0_4_0 (init at 0.4.0)
+- typstPackages.eggs_0_7_0 (init at 0.7.0)
+- typstPackages.elegant-polimi-thesis_0_2_0 (init at 0.2.0)
+- typstPackages.elsearticle_3_0_0 (init at 3.0.0)
+- typstPackages.epsi-thesis (init at 0.1.0)
+- typstPackages.eqrun_0_1_0 (init at 0.1.0)
+- typstPackages.equate_0_3_2 (init at 0.3.2)
+- typstPackages.examify_0_1_1 (init at 0.1.1)
+- typstPackages.examora_0_1_0 (init at 0.1.0)
+- typstPackages.exercise-bank_0_4_0 (init at 0.4.0)
+- typstPackages.exercise-bank_0_5_0 (init at 0.5.0)
+- typstPackages.exercism_1_0_0 (init at 1.0.0)
+- typstPackages.exzellenz-tum-thesis_0_2_0 (init at 0.2.0)
+- typstPackages.fdu-bubble (init at 0.1.0)
+- typstPackages.feyndrawgram (init at 1.0.0)
+- typstPackages.fine-lncs_0_5_1 (init at 0.5.1)
+- typstPackages.fine-lncs_0_6_0 (init at 0.6.0)
+- typstPackages.fine-lncs_0_6_3 (init at 0.6.3)
+- typstPackages.fine-lncs_0_6_4 (init at 0.6.4)
+- typstPackages.flyingcircus_4_0_0 (init at 4.0.0)
+- typstPackages.folio (init at 0.0.1)
+- typstPackages.folklore_0_1_0 (init at 0.1.0)
+- typstPackages.fontawesome_0_6_0 (init at 0.6.0)
+- typstPackages.fontawesome_0_6_1 (init at 0.6.1)
+- typstPackages.formal_0_1_0 (init at 0.1.0)
+- typstPackages.framefit (init at 0.1.0)
+- typstPackages.fun-article (init at 0.1.0)
+- typstPackages.furiruby (init at 0.1.0)
+- typstPackages.gairm-import (init at 0.8.1)
+- typstPackages.gallus-hsg_1_0_1 (init at 1.0.1)
+- typstPackages.genotypst_0_10_0 (init at 0.10.0)
+- typstPackages.glossy_0_9_1 (init at 0.9.1)
+- typstPackages.glotter (init at 0.1.0)
+- typstPackages.golixp-resume-zh-cn_0_1_1 (init at 0.1.1)
+- typstPackages.govern_0_1_0 (init at 0.1.0)
+- typstPackages.govern_0_2_0 (init at 0.2.0)
+- typstPackages.govern (init at 0.2.1)
+- typstPackages.grayness_0_6_0 (init at 0.6.0)
+- typstPackages.gribouille_0_1_0 (init at 0.1.0)
+- typstPackages.gribouille_0_1_1 (init at 0.1.1)
+- typstPackages.gribouille_0_2_1 (init at 0.2.1)
+- typstPackages.gribouille_0_3_0 (init at 0.3.0)
+- typstPackages.gribouille (init at 0.4.1)
+- typstPackages.gwanak-snu-thesis (init at 0.1.0)
+- typstPackages.gzu-thesis-unofficial (init at 0.1.0)
+- typstPackages.h-brs-thesis-unofficial_0_1_1 (init at 0.1.1)
+- typstPackages.habaneraa-one-page-resume-zh (init at 0.1.0)
+- typstPackages.hanqing (init at 0.1.0)
+- typstPackages.headcount_0_1_0 (init at 0.1.0)
+- typstPackages.hei-synd-report_0_3_0 (init at 0.3.0)
+- typstPackages.htlium_1_1_1 (init at 1.1.1)
+- typstPackages.hydra_0_6_2 (init at 0.6.2)
+- typstPackages.ilm_2_0_0 (init at 2.0.0)
+- typstPackages.ilm_2_1_0 (init at 2.1.0)
+- typstPackages.infodoc-unr10 (init at 0.1.0)
+- typstPackages.inv-cmarker (init at 0.1.0)
+- typstPackages.invoice-pro_0_3_0 (init at 0.3.0)
+- typstPackages.invoice-pro_0_3_1 (init at 0.3.1)
+- typstPackages.isc-hei-bthesis_0_7_1 (init at 0.7.1)
+- typstPackages.isc-hei-bthesis_0_7_9 (init at 0.7.9)
+- typstPackages.isc-hei-bthesis_0_8_0 (init at 0.8.0)
+- typstPackages.isc-hei-document_0_7_1 (init at 0.7.1)
+- typstPackages.isc-hei-document_0_7_9 (init at 0.7.9)
+- typstPackages.isc-hei-document_0_8_0 (init at 0.8.0)
+- typstPackages.isc-hei-exec-summary_0_7_1 (init at 0.7.1)
+- typstPackages.isc-hei-exec-summary_0_7_9 (init at 0.7.9)
+- typstPackages.isc-hei-exec-summary_0_8_0 (init at 0.8.0)
+- typstPackages.isc-hei-poster_0_7_9 (init at 0.7.9)
+- typstPackages.isc-hei-poster_0_8_0 (init at 0.8.0)
+- typstPackages.isc-hei-poster (init at 0.8.1)
+- typstPackages.isc-hei-report_0_7_1 (init at 0.7.1)
+- typstPackages.isc-hei-report_0_7_9 (init at 0.7.9)
+- typstPackages.isc-hei-report_0_8_0 (init at 0.8.0)
+- typstPackages.isc-hei-tb-assignment_0_7_1 (init at 0.7.1)
+- typstPackages.isc-hei-tb-assignment_0_7_9 (init at 0.7.9)
+- typstPackages.isc-hei-tb-assignment_0_8_0 (init at 0.8.0)
+- typstPackages.jaconf_0_7_0 (init at 0.7.0)
+- typstPackages.jurlstify_0_1_0 (init at 0.1.0)
+- typstPackages.jurlstify_0_2_0 (init at 0.2.0)
+- typstPackages.justwhitee-notes_0_2_0 (init at 0.2.0)
+- typstPackages.justwhitee-notes_0_2_1 (init at 0.2.1)
+- typstPackages.juti_0_0_3 (init at 0.0.3)
+- typstPackages.karnaugh-express_0_1_0 (init at 0.1.0)
+- typstPackages.kauderwelsch (init at 0.1.0)
+- typstPackages.kdl-unofficial-template_0_1_0 (init at 0.1.0)
+- typstPackages.keyle_0_2_0 (init at 0.2.0)
+- typstPackages.keyless (init at 0.1.0)
+- typstPackages.kthesis_0_1_5 (init at 0.1.5)
+- typstPackages.kthesis_0_1_6 (init at 0.1.6)
+- typstPackages.lambda (init at 0.1.0)
+- typstPackages.lambdabe (init at 0.1.0)
+- typstPackages.lemming_0_2_0 (init at 0.2.0)
+- typstPackages.lemming_0_3_0 (init at 0.3.0)
+- typstPackages.luminar-cv (init at 0.1.0)
+- typstPackages.magic-isprs (init at 0.1.0)
+- typstPackages.mannot_0_3_3 (init at 0.3.3)
+- typstPackages.maquette_0_1_0 (init at 0.1.0)
+- typstPackages.mazed_0_1_0 (init at 0.1.0)
+- typstPackages.meander_0_4_2 (init at 0.4.2)
+- typstPackages.meander_0_4_3 (init at 0.4.3)
+- typstPackages.meppp_0_2_1 (init at 0.2.1)
+- typstPackages.merman (init at 0.1.0)
+- typstPackages.metropole-report (init at 0.1.0)
+- typstPackages.min-book_1_4_0 (init at 1.4.0)
+- typstPackages.minerva-thesis_0_2_1 (init at 0.2.1)
+- typstPackages.modern-buaa-thesis_0_2_0 (init at 0.2.0)
+- typstPackages.modern-hust-cse-report_0_1_2 (init at 0.1.2)
+- typstPackages.modern-ruc-thesis_0_1_2 (init at 0.1.2)
+- typstPackages.modern-swjtu-thesis_0_1_3 (init at 0.1.3)
+- typstPackages.modern-tongji-thesis (init at 0.2.0)
+- typstPackages.modern-tud-thesis (init at 1.0.0)
+- typstPackages.modern-upc-thesis_0_1_0 (init at 0.1.0)
+- typstPackages.modpattern_0_1_0 (init at 0.1.0)
+- typstPackages.molchemist_0_1_1 (init at 0.1.1)
+- typstPackages.molfig_0_1_0 (init at 0.1.0)
+- typstPackages.molfig (init at 0.1.1)
+- typstPackages.navigator_0_1_5 (init at 0.1.5)
+- typstPackages.neat-cv_1_0_0 (init at 1.0.0)
+- …and 140 more
+
+🔄 154 packages updated:
+
+- typstPackages.abbr (0.3.0 → 0.3.1)
+- typstPackages.abntyp (0.1.3 → 0.1.5)
+- typstPackages.accelerated-jacow (0.14.0 → 0.14.1)
+- typstPackages.aero-dhbw (0.1.1 → 0.2.0)
+- typstPackages.alchemist (0.1.9 → 0.2.0)
+- typstPackages.ansi-render (0.8.0 → 0.9.1)
+- typstPackages.arch-plotter (0.1.0 → 0.2.0)
+- typstPackages.athena-tu-darmstadt-exercise (0.2.0 → 0.3.0)
+- typstPackages.basic-report (0.4.0 → 0.5.0)
+- typstPackages.beautiframe (0.1.0 → 0.3.0)
+- typstPackages.beautitled (0.1.0 → 0.2.7)
+- typstPackages.blockst (0.2.0 → 0.2.1)
+- typstPackages.bookly (3.1.1 → 4.0.1)
+- typstPackages.briefs (0.2.0 → 0.3.0)
+- typstPackages.bulb (0.1.0 → 0.2.1)
+- typstPackages.bypst (0.2.0 → 0.4.0)
+- typstPackages.cap-able (0.1.0 → 0.1.1)
+- typstPackages.cetz (0.5.0 → 0.5.2)
+- typstPackages.cetz-plot (0.1.3 → 0.1.4)
+- typstPackages.cetz-venn (0.1.4 → 0.2.0)
+- typstPackages.chemformula (0.1.2 → 0.1.3)
+- typstPackages.cheq (0.3.1 → 0.4.0)
+- typstPackages.citrus (0.2.0 → 0.2.1)
+- typstPackages.cjk-spacer (0.2.0 → 0.2.1)
+- typstPackages.clean-cnam-template (1.6.4 → 1.6.6)
+- typstPackages.clean-dhbw (0.4.0 → 0.5.0)
+- typstPackages.clean-math-paper (0.2.6 → 0.2.7)
+- typstPackages.clean-othaw (0.3.4 → 0.3.5)
+- typstPackages.cmarker (0.1.8 → 0.1.9)
+- typstPackages.community-ostfalia-thesis (0.1.0 → 0.2.1)
+- typstPackages.ctxjs (0.4.1 → 0.5.0)
+- typstPackages.deal-us-tfc-template (1.1.1 → 1.2.1)
+- typstPackages.diatypst (0.9.1 → 0.9.3)
+- typstPackages.easy-paper (0.2.1 → 0.2.2)
+- typstPackages.echarm (0.3.1 → 0.4.0)
+- typstPackages.econ-working-paper (0.3.1 → 0.5.1)
+- typstPackages.eggs (0.7.0 → 0.8.0)
+- typstPackages.elegant-polimi-thesis (0.2.0 → 0.2.1)
+- typstPackages.elsearticle (3.0.0 → 3.1.0)
+- typstPackages.eqrun (0.1.0 → 0.1.1)
+- typstPackages.equate (0.3.2 → 0.3.3)
+- typstPackages.examify (0.1.1 → 0.1.2)
+- typstPackages.examora (0.1.0 → 0.2.0)
+- typstPackages.exercise-bank (0.4.0 → 0.5.1)
+- typstPackages.exercism (1.0.0 → 1.1.0)
+- typstPackages.exzellenz-tum-thesis (0.2.0 → 0.2.1)
+- typstPackages.fine-lncs (0.5.1 → 0.6.5)
+- typstPackages.flyingcircus (4.0.0 → 4.0.1)
+- typstPackages.folklore (0.1.0 → 0.2.0)
+- typstPackages.fontawesome (0.6.0 → 0.6.2)
+- typstPackages.formal (0.1.0 → 0.2.0)
+- typstPackages.gallus-hsg (1.0.1 → 1.1.0)
+- typstPackages.genotypst (0.10.0 → 0.11.0)
+- typstPackages.glossy (0.9.1 → 0.9.2)
+- typstPackages.golixp-resume-zh-cn (0.1.1 → 0.1.2)
+- typstPackages.grayness (0.6.0 → 0.7.0)
+- typstPackages.h-brs-thesis-unofficial (0.1.1 → 0.1.2)
+- typstPackages.headcount (0.1.0 → 0.1.1)
+- typstPackages.hei-synd-report (0.3.0 → 0.4.0)
+- typstPackages.htlium (1.1.1 → 1.6.0)
+- typstPackages.hydra (0.6.2 → 0.6.3)
+- typstPackages.ilm (2.0.0 → 2.1.1)
+- typstPackages.invoice-pro (0.3.0 → 0.3.2)
+- typstPackages.isc-hei-bthesis (0.7.1 → 0.8.1)
+- typstPackages.isc-hei-document (0.7.1 → 0.8.1)
+- typstPackages.isc-hei-exec-summary (0.7.1 → 0.8.1)
+- typstPackages.isc-hei-report (0.7.1 → 0.8.1)
+- typstPackages.isc-hei-tb-assignment (0.7.1 → 0.8.1)
+- typstPackages.jaconf (0.7.0 → 0.7.1)
+- typstPackages.jurlstify (0.1.0 → 0.2.1)
+- typstPackages.justwhitee-notes (0.2.0 → 0.2.2)
+- typstPackages.juti (0.0.3 → 0.1.0)
+- typstPackages.karnaugh-express (0.1.0 → 0.1.1)
+- typstPackages.kdl-unofficial-template (0.1.0 → 0.1.1)
+- typstPackages.keyle (0.2.0 → 0.3.0)
+- typstPackages.kthesis (0.1.5 → 0.1.7)
+- typstPackages.lemming (0.2.0 → 0.3.1)
+- typstPackages.mannot (0.3.3 → 0.4.0)
+- typstPackages.maquette (0.1.0 → 0.1.1)
+- typstPackages.mazed (0.1.0 → 0.1.1)
+- typstPackages.meander (0.4.2 → 0.4.4)
+- typstPackages.meppp (0.2.1 → 0.2.2)
+- typstPackages.min-book (1.4.0 → 1.5.0)
+- typstPackages.minerva-thesis (0.2.1 → 0.2.2)
+- typstPackages.modern-buaa-thesis (0.2.0 → 0.3.0)
+- typstPackages.modern-hust-cse-report (0.1.2 → 0.1.3)
+- typstPackages.modern-ruc-thesis (0.1.2 → 0.1.3)
+- typstPackages.modern-swjtu-thesis (0.1.3 → 0.1.4)
+- typstPackages.modern-upc-thesis (0.1.0 → 0.2.0)
+- typstPackages.modpattern (0.1.0 → 0.2.0)
+- typstPackages.molchemist (0.1.1 → 0.1.2)
+- typstPackages.navigator (0.1.5 → 0.1.6)
+- typstPackages.neat-cv (1.0.0 → 1.2.0)
+- typstPackages.niram-css (0.1.0 → 0.2.0)
+- typstPackages.non-unlabeled (0.1.0 → 0.2.0)
+- typstPackages.noteworthy (0.3.0 → 0.4.0)
+- typstPackages.ntust-thesis-unofficial (1.0.1 → 1.1.0)
+- typstPackages.num2words (0.1.0 → 0.2.0)
+- typstPackages.oicana (0.1.1 → 0.2.0)
+- typstPackages.parize (0.1.0 → 0.2.1)
+- typstPackages.parsely (0.1.0 → 0.1.1)
+- typstPackages.phonokit (0.5.8 → 0.5.11)
+- typstPackages.presentate (0.2.5 → 0.2.6)
+- typstPackages.primaviz (0.6.0 → 0.8.0)
+- typstPackages.proteograph (0.2.2 → 0.2.3)
+- typstPackages.quan (0.1.0 → 0.2.1)
+- typstPackages.quill (0.7.2 → 0.7.3)
+- typstPackages.ratsch-bmim (0.2.0 → 0.3.0)
+- typstPackages.retrofit (0.1.2 → 0.2.0)
+- typstPackages.revtyp (0.14.0 → 0.15.0)
+- typstPackages.rezvan-chalmers-cse-thesis (0.1.0 → 0.2.0)
+- typstPackages.rivet (0.3.0 → 0.3.1)
+- typstPackages.sanor (0.1.0 → 0.2.1)
+- typstPackages.scholarly-tauthesis (0.21.0 → 0.22.0)
+- typstPackages.scoryst (0.1.1 → 0.1.3)
+- typstPackages.sdu-touying-simpl (1.0.1 → 1.1.0)
+- typstPackages.sertyp (0.1.3 → 0.1.4)
+- typstPackages.shuimu-touying (0.3.0 → 0.4.0)
+- typstPackages.shuxuejuan (0.1.3 → 0.2.0)
+- typstPackages.simple-plot (0.3.0 → 0.9.0)
+- typstPackages.simplebnf (0.1.2 → 0.2.0)
+- typstPackages.sns-polylux-template (0.2.0 → 0.2.1)
+- typstPackages.solo-lu-df (2.0.0 → 2.1.0)
+- typstPackages.spreet (0.1.0 → 0.2.0)
+- typstPackages.supercharged-hm (0.1.2 → 1.0.0)
+- typstPackages.synkit (0.0.2 → 0.0.41)
+- typstPackages.syntree (0.2.1 → 0.3.1)
+- typstPackages.tableau-icons (0.340.0 → 0.344.0)
+- typstPackages.tfguf (0.0.4 → 0.0.5)
+- typstPackages.timble (1.0.0 → 1.1.0)
+- typstPackages.tntt (0.5.2 → 0.5.3)
+- typstPackages.to-stuff (0.5.1 → 1.1.0)
+- typstPackages.touying (0.7.3 → 0.7.4)
+- typstPackages.touying-aqua (0.7.3 → 0.7.4)
+- typstPackages.touying-htwk-stripes (1.0.0 → 1.0.1)
+- typstPackages.touying-pres-uge (0.1.0 → 0.1.1)
+- typstPackages.touying-quarto-clean (0.1.4 → 0.2.0)
+- typstPackages.touying-simpl-swufe (0.2.0 → 0.2.1)
+- typstPackages.trompet (0.1.0 → 0.1.1)
+- typstPackages.ttt-utils (0.2.0 → 0.3.0)
+- typstPackages.typarium (0.1.0 → 0.1.1)
+- typstPackages.typcas (0.2.1 → 0.2.3)
+- typstPackages.typixel (0.1.1 → 0.1.2)
+- typstPackages.typshade (0.1.0 → 0.1.3)
+- typstPackages.typsium (0.3.1 → 0.3.2)
+- typstPackages.typsium-iso-7010 (7010-0.1.0 → 7010-0.1.1)
+- typstPackages.typslides (1.3.3 → 1.3.4)
+- typstPackages.unify (0.8.0 → 0.8.1)
+- typstPackages.unofficial-eirb-report (0.1.0 → 0.1.1)
+- typstPackages.unofficial-monash-touying (0.1.1 → 0.1.2)
+- typstPackages.unofficial-ouc-bachelor-thesis (0.2.1 → 0.3.1)
+- typstPackages.unofficial-sorbonne-presentation (0.4.0 → 0.5.0)
+- typstPackages.unofficial-tyut-thesis (0.1.1 → 0.2.2)
+- typstPackages.xodec (0.2.0 → 0.3.0)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 494 packages built:
+
+- typstPackages.abbr
+- typstPackages.abbr_0_3_0
+- typstPackages.abntyp
+- typstPackages.abntyp_0_1_3
+- typstPackages.accelerated-jacow
+- typstPackages.accelerated-jacow_0_14_0
+- typstPackages.admon-blk
+- typstPackages.aero-dhbw
+- typstPackages.aero-dhbw_0_1_1
+- typstPackages.alchemist
+- typstPackages.alchemist_0_1_10
+- typstPackages.alchemist_0_1_9
+- typstPackages.alertoni
+- typstPackages.altacv
+- typstPackages.ankify
+- typstPackages.ansi-render
+- typstPackages.ansi-render_0_8_0
+- typstPackages.ansi-render_0_9_0
+- typstPackages.approximate-acmsmall
+- typstPackages.approximate-acmsmall_0_1_0
+- typstPackages.arch-plotter
+- typstPackages.arch-plotter_0_1_0
+- typstPackages.athena-tu-darmstadt-exercise
+- typstPackages.athena-tu-darmstadt-exercise_0_2_0
+- typstPackages.auto-bihua
+- typstPackages.basho
+- typstPackages.basic-report
+- typstPackages.basic-report_0_4_0
+- typstPackages.beautiframe
+- typstPackages.beautiframe_0_1_0
+- typstPackages.beautitled
+- typstPackages.beautitled_0_1_0
+- typstPackages.beautitled_0_2_0
+- typstPackages.beautitled_0_2_6
+- typstPackages.bhs-school-bundle
+- typstPackages.bhs-school-bundle_0_2_0
+- typstPackages.biaoge
+- typstPackages.biaoge_0_1_0
+- typstPackages.black-angular-frame
+- typstPackages.blockst
+- typstPackages.blockst_0_2_0
+- typstPackages.bookly
+- typstPackages.bookly_3_1_1
+- typstPackages.bookly_4_0_0
+- typstPackages.briefs
+- typstPackages.briefs_0_2_0
+- typstPackages.bubble-sysu
+- typstPackages.bulb
+- typstPackages.bulb_0_1_0
+- typstPackages.bulb_0_2_0
+- typstPackages.bypst
+- typstPackages.bypst_0_2_0
+- typstPackages.bypst_0_3_0
+- typstPackages.calendaring
+- typstPackages.calepin
+- typstPackages.campanile
+- typstPackages.cap-able
+- typstPackages.cap-able_0_1_0
+- typstPackages.catiche
+- typstPackages.cetz
+- typstPackages.cetz-plot
+- typstPackages.cetz-plot_0_1_3
+- typstPackages.cetz-venn
+- typstPackages.cetz-venn_0_1_4
+- typstPackages.cetz_0_5_0
+- typstPackages.cetz_0_5_1
+- typstPackages.chemformula
+- typstPackages.chemformula_0_1_2
+- typstPackages.cheq
+- typstPackages.cheq_0_3_1
+- typstPackages.chicv-ripoff
+- typstPackages.citrus
+- typstPackages.citrus_0_2_0
+- typstPackages.cjk-spacer
+- typstPackages.cjk-spacer_0_2_0
+- typstPackages.clean-cnam-template
+- typstPackages.clean-cnam-template_1_6_4
+- typstPackages.clean-dhbw
+- typstPackages.clean-dhbw_0_4_0
+- typstPackages.clean-math-paper
+- typstPackages.clean-math-paper_0_2_6
+- typstPackages.clean-othaw
+- typstPackages.clean-othaw_0_3_4
+- typstPackages.cmarker
+- typstPackages.cmarker_0_1_8
+- typstPackages.codepoint
+- typstPackages.codepoint_0_1_1
+- typstPackages.codepoint_0_2_0
+- typstPackages.community-itu-thesis
+- typstPackages.community-ostfalia-thesis
+- typstPackages.community-ostfalia-thesis_0_1_0
+- typstPackages.community-ostfalia-thesis_0_2_0
+- typstPackages.complete-unsaac
+- typstPackages.complete-unsaac_0_2_2
+- typstPackages.coquille-st-jacques
+- typstPackages.cthesis
+- typstPackages.ctxjs
+- typstPackages.ctxjs_0_4_1
+- typstPackages.deal-us-tfc-template
+- typstPackages.deal-us-tfc-template_1_1_1
+- typstPackages.deal-us-tfc-template_1_2_0
+- typstPackages.deixis
+- typstPackages.deixis_0_1_0
+- typstPackages.diatypst
+- typstPackages.diatypst_0_9_1
+- typstPackages.diorama
+- typstPackages.distro
+- typstPackages.distro_0_1_0
+- typstPackages.drawmatrix
+- typstPackages.dudi-colorful-slides
+- typstPackages.easy-abi-ausarbeitung
+- typstPackages.easy-hgb-thesis
+- typstPackages.easy-paper
+- typstPackages.easy-paper_0_2_1
+- typstPackages.echarm
+- typstPackages.echarm_0_3_1
+- typstPackages.econ-working-paper
+- typstPackages.econ-working-paper_0_3_1
+- typstPackages.econ-working-paper_0_4_0
+- typstPackages.eggs
+- typstPackages.eggs_0_7_0
+- typstPackages.elegant-polimi-thesis
+- typstPackages.elegant-polimi-thesis_0_2_0
+- typstPackages.elsearticle
+- typstPackages.elsearticle_3_0_0
+- typstPackages.epsi-thesis
+- typstPackages.eqrun
+- typstPackages.eqrun_0_1_0
+- typstPackages.equate
+- typstPackages.equate_0_3_2
+- typstPackages.examify
+- typstPackages.examify_0_1_1
+- typstPackages.examora
+- typstPackages.examora_0_1_0
+- typstPackages.exercise-bank
+- typstPackages.exercise-bank_0_4_0
+- typstPackages.exercise-bank_0_5_0
+- typstPackages.exercism
+- typstPackages.exercism_1_0_0
+- typstPackages.exzellenz-tum-thesis
+- typstPackages.exzellenz-tum-thesis_0_2_0
+- typstPackages.fdu-bubble
+- typstPackages.feyndrawgram
+- typstPackages.fine-lncs
+- typstPackages.fine-lncs_0_5_1
+- typstPackages.fine-lncs_0_6_0
+- typstPackages.fine-lncs_0_6_3
+- typstPackages.fine-lncs_0_6_4
+- typstPackages.flyingcircus
+- typstPackages.flyingcircus_4_0_0
+- typstPackages.folio
+- typstPackages.folklore
+- typstPackages.folklore_0_1_0
+- typstPackages.fontawesome
+- typstPackages.fontawesome_0_6_0
+- typstPackages.fontawesome_0_6_1
+- typstPackages.formal
+- typstPackages.formal_0_1_0
+- typstPackages.framefit
+- typstPackages.fun-article
+- typstPackages.furiruby
+- typstPackages.gairm-import
+- typstPackages.gallus-hsg
+- typstPackages.gallus-hsg_1_0_1
+- typstPackages.genotypst
+- typstPackages.genotypst_0_10_0
+- typstPackages.glossy
+- typstPackages.glossy_0_9_1
+- typstPackages.glotter
+- typstPackages.golixp-resume-zh-cn
+- typstPackages.golixp-resume-zh-cn_0_1_1
+- typstPackages.govern
+- typstPackages.govern_0_1_0
+- typstPackages.govern_0_2_0
+- typstPackages.grayness
+- typstPackages.grayness_0_6_0
+- typstPackages.gribouille
+- typstPackages.gribouille_0_1_0
+- typstPackages.gribouille_0_1_1
+- typstPackages.gribouille_0_2_1
+- typstPackages.gribouille_0_3_0
+- typstPackages.gwanak-snu-thesis
+- typstPackages.gzu-thesis-unofficial
+- typstPackages.h-brs-thesis-unofficial
+- typstPackages.h-brs-thesis-unofficial_0_1_1
+- typstPackages.habaneraa-one-page-resume-zh
+- typstPackages.hanqing
+- typstPackages.headcount
+- typstPackages.headcount_0_1_0
+- typstPackages.hei-synd-report
+- typstPackages.hei-synd-report_0_3_0
+- typstPackages.htlium
+- typstPackages.htlium_1_1_1
+- typstPackages.hydra
+- typstPackages.hydra_0_6_2
+- typstPackages.ilm
+- typstPackages.ilm_2_0_0
+- typstPackages.ilm_2_1_0
+- typstPackages.infodoc-unr10
+- typstPackages.inv-cmarker
+- typstPackages.invoice-pro
+- typstPackages.invoice-pro_0_3_0
+- typstPackages.invoice-pro_0_3_1
+- typstPackages.isc-hei-bthesis
+- typstPackages.isc-hei-bthesis_0_7_1
+- typstPackages.isc-hei-bthesis_0_7_9
+- typstPackages.isc-hei-bthesis_0_8_0
+- typstPackages.isc-hei-document
+- typstPackages.isc-hei-document_0_7_1
+- typstPackages.isc-hei-document_0_7_9
+- typstPackages.isc-hei-document_0_8_0
+- typstPackages.isc-hei-exec-summary
+- typstPackages.isc-hei-exec-summary_0_7_1
+- typstPackages.isc-hei-exec-summary_0_7_9
+- typstPackages.isc-hei-exec-summary_0_8_0
+- typstPackages.isc-hei-poster
+- typstPackages.isc-hei-poster_0_7_9
+- typstPackages.isc-hei-poster_0_8_0
+- typstPackages.isc-hei-report
+- typstPackages.isc-hei-report_0_7_1
+- typstPackages.isc-hei-report_0_7_9
+- typstPackages.isc-hei-report_0_8_0
+- typstPackages.isc-hei-tb-assignment
+- typstPackages.isc-hei-tb-assignment_0_7_1
+- typstPackages.isc-hei-tb-assignment_0_7_9
+- typstPackages.isc-hei-tb-assignment_0_8_0
+- typstPackages.jaconf
+- typstPackages.jaconf_0_7_0
+- typstPackages.jurlstify
+- typstPackages.jurlstify_0_1_0
+- typstPackages.jurlstify_0_2_0
+- typstPackages.justwhitee-notes
+- typstPackages.justwhitee-notes_0_2_0
+- typstPackages.justwhitee-notes_0_2_1
+- typstPackages.juti
+- typstPackages.juti_0_0_3
+- typstPackages.karnaugh-express
+- typstPackages.karnaugh-express_0_1_0
+- typstPackages.kauderwelsch
+- typstPackages.kdl-unofficial-template
+- typstPackages.kdl-unofficial-template_0_1_0
+- typstPackages.keyle
+- typstPackages.keyle_0_2_0
+- typstPackages.keyless
+- typstPackages.kthesis
+- typstPackages.kthesis_0_1_5
+- typstPackages.kthesis_0_1_6
+- typstPackages.lambda
+- typstPackages.lambdabe
+- typstPackages.lemming
+- typstPackages.lemming_0_2_0
+- typstPackages.lemming_0_3_0
+- typstPackages.luminar-cv
+- typstPackages.magic-isprs
+- typstPackages.mannot
+- typstPackages.mannot_0_3_3
+- typstPackages.maquette
+- typstPackages.maquette_0_1_0
+- typstPackages.mazed
+- typstPackages.mazed_0_1_0
+- typstPackages.meander
+- typstPackages.meander_0_4_2
+- typstPackages.meander_0_4_3
+- typstPackages.meppp
+- typstPackages.meppp_0_2_1
+- typstPackages.merman
+- typstPackages.metropole-report
+- typstPackages.min-book
+- typstPackages.min-book_1_4_0
+- typstPackages.minerva-thesis
+- typstPackages.minerva-thesis_0_2_1
+- typstPackages.modern-buaa-thesis
+- typstPackages.modern-buaa-thesis_0_2_0
+- typstPackages.modern-hust-cse-report
+- typstPackages.modern-hust-cse-report_0_1_2
+- typstPackages.modern-ruc-thesis
+- typstPackages.modern-ruc-thesis_0_1_2
+- typstPackages.modern-swjtu-thesis
+- typstPackages.modern-swjtu-thesis_0_1_3
+- typstPackages.modern-tongji-thesis
+- typstPackages.modern-tud-thesis
+- typstPackages.modern-upc-thesis
+- typstPackages.modern-upc-thesis_0_1_0
+- typstPackages.modpattern
+- typstPackages.modpattern_0_1_0
+- typstPackages.molchemist
+- typstPackages.molchemist_0_1_1
+- typstPackages.molfig
+- typstPackages.molfig_0_1_0
+- typstPackages.navigator
+- typstPackages.navigator_0_1_5
+- typstPackages.neat-cv
+- typstPackages.neat-cv_1_0_0
+- typstPackages.neat-cv_1_1_0
+- typstPackages.nidaros-ntnu-thesis
+- typstPackages.niram-css
+- typstPackages.niram-css_0_1_0
+- typstPackages.nomos
+- typstPackages.non-unlabeled
+- typstPackages.non-unlabeled_0_1_0
+- typstPackages.nonodraw
+- typstPackages.normale-internship
+- typstPackages.noteworthy
+- typstPackages.noteworthy_0_3_0
+- typstPackages.ntust-thesis-unofficial
+- typstPackages.ntust-thesis-unofficial_1_0_1
+- typstPackages.ntust-thesis-unofficial_1_0_2
+- typstPackages.num2words
+- typstPackages.num2words_0_1_0
+- typstPackages.obelisk
+- typstPackages.oicana
+- typstPackages.oicana_0_1_1
+- typstPackages.ornamentalyst
+- typstPackages.parize
+- typstPackages.parize_0_1_0
+- typstPackages.parize_0_2_0
+- typstPackages.parsely
+- typstPackages.parsely_0_1_0
+- typstPackages.phonokit
+- typstPackages.phonokit_0_5_10
+- typstPackages.phonokit_0_5_8
+- typstPackages.phonokit_0_5_9
+- typstPackages.pi-games
+- typstPackages.pillole
+- typstPackages.pivot
+- typstPackages.povrayst
+- typstPackages.precis-upb-cs
+- typstPackages.presentate
+- typstPackages.presentate_0_2_5
+- typstPackages.presio
+- typstPackages.presio_0_1_0
+- typstPackages.presio_0_2_0
+- typstPackages.primaviz
+- typstPackages.primaviz_0_6_0
+- typstPackages.primaviz_0_7_0
+- typstPackages.primeone
+- typstPackages.proteograph
+- typstPackages.proteograph_0_2_2
+- typstPackages.proxim
+- typstPackages.quan
+- typstPackages.quan_0_1_0
+- typstPackages.quan_0_2_0
+- typstPackages.quill
+- typstPackages.quill_0_7_2
+- typstPackages.ratsch-bmim
+- typstPackages.ratsch-bmim_0_2_0
+- typstPackages.retrofit
+- typstPackages.retrofit_0_1_2
+- typstPackages.revtyp
+- typstPackages.revtyp_0_14_0
+- typstPackages.rezvan-chalmers-cse-thesis
+- typstPackages.rezvan-chalmers-cse-thesis_0_1_0
+- typstPackages.rivet
+- typstPackages.rivet_0_3_0
+- typstPackages.roster-cjk
+- typstPackages.sanor
+- typstPackages.sanor_0_1_0
+- typstPackages.scholarly-tauthesis
+- typstPackages.scholarly-tauthesis_0_21_0
+- typstPackages.scholia
+- typstPackages.scoryst
+- typstPackages.scoryst_0_1_1
+- typstPackages.scoryst_0_1_2
+- typstPackages.sdu-touying-simpl
+- typstPackages.sdu-touying-simpl_1_0_1
+- typstPackages.sertyp
+- typstPackages.sertyp_0_1_3
+- typstPackages.sheetwise
+- typstPackages.shuimu-touying
+- typstPackages.shuimu-touying_0_3_0
+- typstPackages.shuxuejuan
+- typstPackages.shuxuejuan_0_1_3
+- typstPackages.simple-csp
+- typstPackages.simple-plot
+- typstPackages.simple-plot_0_3_0
+- typstPackages.simple-plot_0_8_0
+- typstPackages.simple-todo
+- typstPackages.simplebnf
+- typstPackages.simplebnf_0_1_2
+- typstPackages.slr8
+- typstPackages.sns-polylux-template
+- typstPackages.sns-polylux-template_0_2_0
+- typstPackages.solo-lu-df
+- typstPackages.solo-lu-df_2_0_0
+- typstPackages.spreet
+- typstPackages.spreet_0_1_0
+- typstPackages.sprintf
+- typstPackages.spryst
+- typstPackages.spryst_0_1_0
+- typstPackages.structured-mse-thesis
+- typstPackages.structured-mse-thesis_0_1_0
+- typstPackages.sudokyst
+- typstPackages.supercharged-hm
+- typstPackages.supercharged-hm_0_1_2
+- typstPackages.synapse
+- typstPackages.synkit
+- typstPackages.synkit_0_0_2
+- typstPackages.synkit_0_0_3
+- typstPackages.synkit_0_0_4
+- typstPackages.syntree
+- typstPackages.syntree_0_2_1
+- typstPackages.syntree_0_3_0
+- typstPackages.tableau-icons
+- typstPackages.tableau-icons_0_340_0
+- typstPackages.tableau-icons_0_342_0
+- typstPackages.telereport
+- typstPackages.texam
+- typstPackages.tfguf
+- typstPackages.tfguf_0_0_4
+- typstPackages.thwildau-telematics
+- typstPackages.tidymind
+- typstPackages.timble
+- typstPackages.timble_1_0_0
+- typstPackages.tiny-bingo
+- typstPackages.tntt
+- typstPackages.tntt_0_5_2
+- typstPackages.to-stuff
+- typstPackages.to-stuff_0_5_1
+- typstPackages.to-stuff_1_0_0
+- typstPackages.touying
+- typstPackages.touying-aqua
+- typstPackages.touying-aqua_0_7_3
+- typstPackages.touying-au-community
+- typstPackages.touying-au-community_0_1_0
+- typstPackages.touying-htwk-stripes
+- typstPackages.touying-htwk-stripes_1_0_0
+- typstPackages.touying-matcha
+- typstPackages.touying-pres-uge
+- typstPackages.touying-pres-uge_0_1_0
+- typstPackages.touying-quarto-clean
+- typstPackages.touying-quarto-clean_0_1_4
+- typstPackages.touying-simpl-swufe
+- typstPackages.touying-simpl-swufe_0_2_0
+- typstPackages.touying_0_7_3
+- typstPackages.trompet
+- typstPackages.trompet_0_1_0
+- typstPackages.ttt-utils
+- typstPackages.ttt-utils_0_2_0
+- typstPackages.tudelft-prime-presentation
+- typstPackages.tudelft-prime-presentation_0_1_2
+- typstPackages.typarium
+- typstPackages.typarium_0_1_0
+- typstPackages.typart
+- typstPackages.typcas
+- typstPackages.typcas_0_2_1
+- typstPackages.typed-smiles
+- typstPackages.typed-smiles_0_1_0
+- typstPackages.typed-smiles_0_1_1
+- typstPackages.typed-smiles_0_2_0
+- typstPackages.typed-smiles_0_3_0
+- typstPackages.typed-smiles_0_4_0
+- typstPackages.typed-smiles_0_4_1
+- typstPackages.typhoon
+- typstPackages.typixel
+- typstPackages.typixel_0_1_1
+- typstPackages.typshade
+- typstPackages.typshade_0_1_0
+- typstPackages.typshade_0_1_1
+- typstPackages.typshade_0_1_2
+- typstPackages.typsium
+- typstPackages.typsium-iso-7010
+- typstPackages.typsium-iso-7010_0_1_0
+- typstPackages.typsium_0_3_1
+- typstPackages.typslides
+- typstPackages.typslides_1_3_3
+- typstPackages.unify
+- typstPackages.unify_0_8_0
+- typstPackages.unofficial-eirb-report
+- typstPackages.unofficial-eirb-report_0_1_0
+- typstPackages.unofficial-hso-thesis
+- typstPackages.unofficial-monash-touying
+- typstPackages.unofficial-monash-touying_0_1_1
+- typstPackages.unofficial-ouc-bachelor-thesis
+- typstPackages.unofficial-ouc-bachelor-thesis_0_2_1
+- typstPackages.unofficial-ouc-bachelor-thesis_0_3_0
+- typstPackages.unofficial-sorbonne-presentation
+- typstPackages.unofficial-sorbonne-presentation_0_4_0
+- typstPackages.unofficial-stu-bachelor-thesis
+- typstPackages.unofficial-tyut-thesis
+- typstPackages.unofficial-tyut-thesis_0_1_1
+- typstPackages.unofficial-tyut-thesis_0_2_1
+- typstPackages.unofficial-ucy-thesis
+- typstPackages.unofficial-whu-lab-report
+- typstPackages.verseatile
+- typstPackages.verseatile_0_1_0
+- typstPackages.verseatile_0_1_1
+- typstPackages.verseatile_0_2_0
+- typstPackages.vivid-cv
+- typstPackages.vivid-cv_0_1_0
+- typstPackages.vuln-calc
+- typstPackages.xodec
+- typstPackages.xodec_0_2_0
+- typstPackages.xwysyy
+- typstPackages.yak
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538117
+base-commit: 2855d22caca962ecb6e7965b185101b40fd0f1bc
