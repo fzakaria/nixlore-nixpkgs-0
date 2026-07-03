@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_freeoffice_2024.1220_=E2=86=92_2024.1234?=
-Date: Fri, 03 Jul 2026 11:51:30 +0000
-Message-ID: <537863.closed.1783079490@nixpkgs.nixlore.dev>
-In-Reply-To: <537863@nixpkgs.nixlore.dev>
-References: <537863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeoffice: 2024.1220 -> 2024.1234
+Date: Fri, 03 Jul 2026 11:52:08 +0000
+Message-ID: <537901.c4875829069@nixpkgs.nixlore.dev>
+In-Reply-To: <537901@nixpkgs.nixlore.dev>
+References: <537901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537863
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537901#issuecomment-4875829069
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #538100
