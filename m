@@ -1,19 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
-Date: Fri, 03 Jul 2026 17:38:09 +0000
-Message-ID: <537028.r4627349488@nixpkgs.nixlore.dev>
-In-Reply-To: <537028@nixpkgs.nixlore.dev>
-References: <537028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add acmeS3BucketHost option to virtualHosts
+Date: Fri, 03 Jul 2026 18:07:57 +0000
+Message-ID: <536986.c4878521119@nixpkgs.nixlore.dev>
+In-Reply-To: <536986@nixpkgs.nixlore.dev>
+References: <536986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#pullrequestreview-4627349488
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536986#issuecomment-4878521119
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> what's the use-case for having an nginx plus this option?
 
-I will just approve this pr and go off @toastal nixpkgs-review and assume everything is fine. Idk what is going wrong with my Linux builder, when I am building both: a. normal pr's, b. staging pr's that fails on bash.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+I believe The S3 provider of Lego only do the upload part, it does not serve the bucket over http. The bucket content need to be served somehow under the domain of the requested cert at `/.well-known/acme-challenge`.
