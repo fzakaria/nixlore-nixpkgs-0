@@ -1,24 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
-Date: Fri, 03 Jul 2026 15:34:34 +0000
-Message-ID: <537659.rc3520809225@nixpkgs.nixlore.dev>
-In-Reply-To: <537659.rc3516765844@nixpkgs.nixlore.dev>
-References: <537659@nixpkgs.nixlore.dev> <537659.rc3516765844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] objfw: 1.5.5 -> 1.5.6
+Date: Fri, 03 Jul 2026 15:36:42 +0000
+Message-ID: <538009.r4626873070@nixpkgs.nixlore.dev>
+In-Reply-To: <538009@nixpkgs.nixlore.dev>
+References: <538009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659#discussion_r3520809225
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538009#pullrequestreview-4626873070
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta-types.nix b/lib/meta-types.nix
-> @@ -145,7 +147,11 @@ lib.fix (self: {
->      in
->      {
->        name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
-> -      verify = v: any (func: func v) funcs;
-> +      # Composed once at construction to avoid a closure allocation and an `any` primop call per verification.
-> +      verify = foldl' (
+Approved.
 
-Seems like the canonical kind of case you’d want `foldr` instead?
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: steeleduncan <steeleduncan@users.noreply.github.com>
