@@ -1,263 +1,53 @@
-From: "DrymarchonShaun" <40149778+drymarchonshaun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] millennium: init at 3.6.2
-Date: Fri, 03 Jul 2026 20:39:35 +0000
-Message-ID: <538226.patch.4e6076943313@nixpkgs.nixlore.dev>
-In-Reply-To: <538226@nixpkgs.nixlore.dev>
-References: <538226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pymisp: init at 2.5.34.1
+Date: Fri, 03 Jul 2026 20:39:50 +0000
+Message-ID: <538227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226/commits/4e6076943313191f61c2221156969f4337d1b778
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538227
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/millennium/package.nix        | 186 ++++++++++++++++++
- .../st/steamWithMillennium/package.nix        |  44 +++++
- 2 files changed, 230 insertions(+)
- create mode 100644 pkgs/by-name/mi/millennium/package.nix
- create mode 100644 pkgs/by-name/st/steamWithMillennium/package.nix
+Python library using the MISP Rest API
 
-diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
-new file mode 100644
-index 000000000000..6acf67f6d627
---- /dev/null
-+++ b/pkgs/by-name/mi/millennium/package.nix
-@@ -0,0 +1,186 @@
-+{
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  bun,
-+  rustPlatform,
-+  nodejs,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+
-+  lib,
-+  stdenvNoCC,
-+  stdenv,
-+  pkgsi686Linux,
-+  libx11,
-+  libxi,
-+  libxtst,
-+  re2,
-+
-+}:
-+pkgsi686Linux.stdenv.mkDerivation (finalAttrs: {
-+  pname = "millennium";
-+  version = "3.6.2";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SteamClientHomebrew";
-+    repo = "Millennium";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-We8OIJP/5q0nv2RVHQYfjRaHK6ZQuSM88eKa9BezUPk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    bun
-+    nodejs
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "DISTRO_NIX" true)
-+    (lib.cmakeBool "MILLENNIUM_BUILD_TESTS" false)
-+  ];
-+
-+  typescript-deps = stdenvNoCC.mkDerivation {
-+    pname = "millennium-typescript-deps";
-+    inherit (finalAttrs) src version;
-+
-+    sourceRoot = "${finalAttrs.src.name}/src/typescript";
-+
-+    nativeBuildInputs = [
-+      writableTmpDirAsHomeHook
-+      bun
-+    ];
-+
-+    buildPhase = ''
-+      bun install  --frozen-lockfile \
-+        --ignore-scripts \
-+        --no-progress \
-+        --os="*" \
-+        --cpu="*"
-+
-+      (cd ttc && bun node_modules/.bin/rollup -c)
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      for dir in "./." "ttc"  "sdk" "frontend"; do
-+          mkdir -p "$out/src/typescript/$dir"
-+          cp -r "$dir/node_modules" "$out/src/typescript/$dir/node_modules"
-+      done
-+
-+      cp -r "ttc/dist" "$out/src/typescript/ttc/dist"
-+    '';
-+
-+    outputHashMode = "recursive";
-+    outputHashAlgo = "sha256";
-+    outputHash = "sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=";
-+  };
-+
-+  millennium-64-bit-libs = stdenv.mkDerivation (finalAttrs64: {
-+    pname = "millennium-64-bit";
-+    inherit (finalAttrs) src version;
-+
-+    nativeBuildInputs = finalAttrs.nativeBuildInputs ++ [
-+      rustPlatform.cargoSetupHook
-+      rustPlatform.rust.cargo
-+      rustPlatform.rust.rustc
-+    ];
-+
-+    cargoRoot = "src/instrumentation/loopback";
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-+      inherit (finalAttrs64) src cargoRoot;
-+      hash = "sha256-8XGEBVYgNYEgkfR67m5pKxCEovSAhctAWoB87Y5JAuM=";
-+    };
-+
-+    buildInputs = [
-+      libx11
-+      libxi
-+      libxtst
-+      re2
-+    ];
-+
-+    cmakeFlags = finalAttrs.cmakeFlags ++ [
-+      (lib.cmakeBool "MILLENNIUM_NIX_64BIT" true)
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/lib/
-+      install -Dm555 libmillennium_hhx64.so           $out/lib/libmillennium_hhx64.so
-+      install -Dm555 libmillennium_pvs64              $out/lib/libmillennium_pvs64
-+      install -Dm555 libmillennium_bootstrap_hhx64.so $out/lib/libmillennium_bootstrap_hhx64.so
-+      runHook postInstall
-+    '';
-+  });
-+
-+  buildInputs = [
-+    pkgsi686Linux.libx11
-+    pkgsi686Linux.libxi
-+    pkgsi686Linux.libxtst
-+    pkgsi686Linux.openssl
-+    pkgsi686Linux.curl
-+    pkgsi686Linux.minizip-ng
-+    pkgsi686Linux.bzip2
-+    pkgsi686Linux.xz
-+    pkgsi686Linux.zstd
-+    pkgsi686Linux.nlohmann_json
-+    pkgsi686Linux.zlib
-+    pkgsi686Linux.luajit
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/system/environment.cc \
-+      --replace-fail "/usr/lib/millennium/libmillennium_x86.so" "${placeholder "out"}/lib/libmillennium_x86.so"
-+    substituteInPlace src/bootstrap/linux/libmillennium_bootstrap.c \
-+      --replace-fail "/usr/lib/millennium/libmillennium_x86.so" "${placeholder "out"}/lib/libmillennium_x86.so"
-+
-+    cp -r ${finalAttrs.typescript-deps}/src .
-+    chmod -R u+w src/typescript/ttc/dist
-+
-+    patchShebangs src/typescript/node_modules
-+    for dir in "ttc/" "sdk/" "frontend/"; do
-+        (cd "src/typescript/$dir" && bun run build)
-+    done
-+
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/lib/
-+    install -Dm555 libmillennium_x86.so           $out/lib/libmillennium_x86.so
-+    install -Dm555 libmillennium_luavm_x86        $out/lib/libmillennium_luavm_x86
-+    install -Dm555 libmillennium_bootstrap_x86.so $out/lib/libmillennium_bootstrap_x86.so
-+    cp -r ${finalAttrs.millennium-64-bit-libs}/lib/* $out/lib/
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    patchelf --force-rpath --set-rpath \
-+      "$(patchelf --print-rpath $out/lib/libmillennium_x86.so)" $out/lib/libmillennium_x86.so
-+    patchelf --force-rpath --set-rpath \
-+      "$(patchelf --print-rpath $out/lib/libmillennium_bootstrap_x86.so)" $out/lib/libmillennium_bootstrap_x86.so
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--subpackage=typescript-deps"
-+    ];
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/SteamClientHomebrew/Millennium";
-+    license = lib.licenses.mit;
-+    description = "Modding framework to create, manage and use themes/plugins for Steam";
-+    longDescription = "An open-source low-code modding framework to create, manage and use themes/plugins for the desktop Steam Client without any low-level internal interaction or overhead";
-+
-+    maintainers = [ lib.maintainers.DrymarchonShaun ];
-+    platforms = [ "i686-linux" ];
-+  };
-+
-+})
-diff --git a/pkgs/by-name/st/steamWithMillennium/package.nix b/pkgs/by-name/st/steamWithMillennium/package.nix
-new file mode 100644
-index 000000000000..10191c1b3a01
---- /dev/null
-+++ b/pkgs/by-name/st/steamWithMillennium/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  millennium,
-+  steam,
-+  extraPkgs ? pkgs: [ ],
-+  extraLibraries ? pkgs: [ ],
-+  extraProfile ? "",
-+  extraPreBwrapCmds ? "",
-+  extraBwrapArgs ? [ ],
-+  extraArgs ? "",
-+  extraEnv ? { },
-+  privateTmp ? true,
-+  ...
-+}:
-+(steam.override (prevArgs: {
-+  extraPkgs = pkgs: (prevArgs.extraPkgs or (_: [ ])) pkgs ++ extraPkgs pkgs;
-+  extraPreBwrapCmds = (prevArgs.extraPreBwrapCmds or "") + extraPreBwrapCmds;
-+  extraBwrapArgs = (prevArgs.extraBwrapArgs or [ ]) ++ extraBwrapArgs;
-+  extraArgs = (prevArgs.extraArgs or "") + extraArgs;
-+  extraEnv = (prevArgs.extraEnv or { }) // extraEnv;
-+
-+  # If privateTmp is false (the non-default value) in either the steam package or this package, use false
-+  privateTmp = (prevArgs.privateTmp or true) && privateTmp;
-+
-+  extraLibraries =
-+    pkgs: (prevArgs.extraLibraries or (_: [ ])) pkgs ++ extraLibraries pkgs ++ [ millennium ];
-+
-+  extraProfile =
-+    (prevArgs.extraProfile or "")
-+    + extraProfile
-+    + ''
-+      mkdir -p "$HOME"/.local/share/Steam/ubuntu12_{32,64}
-+      ln -sf ${millennium}/lib/libmillennium_bootstrap_x86.so "$HOME/.local/share/Steam/ubuntu12_32/libXtst.so.6"
-+      ln -sf ${millennium}/lib/libmillennium_bootstrap_hhx64.so "$HOME/.local/share/Steam/ubuntu12_64/libXtst.so.6"
-+    '';
-+})).overrideAttrs
-+  (old: {
-+    pname = "steam-with-millennium";
-+    meta = old.meta // {
-+      description = "${old.meta.description} (with Millennium theming support)";
-+      maintainers = [ lib.maintainers.DrymarchonShaun ];
-+      teams = [ ];
-+    };
-+  })
+https://github.com/MISP/PyMISP
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538227
+base-commit: 3062c0412a49a04a5dbfda63e911944f9917cf6c
