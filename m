@@ -1,51 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdfried: move env variables into env for structuredAttrs
-Date: Fri, 03 Jul 2026 18:24:35 +0000
-Message-ID: <538186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdfried: move env variables into env for structuredAttrs
+Date: Fri, 03 Jul 2026 18:24:36 +0000
+Message-ID: <538186.patch.4af074100f49@nixpkgs.nixlore.dev>
+In-Reply-To: <538186@nixpkgs.nixlore.dev>
+References: <538186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538186/commits/4af074100f497298d819887b22a1b4efead158f3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 New instances of environment variables outside of env should not be introduced.
-
-I cannot test for Darwin myself, but this looks correct? Should have no rebuild for Darwin.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538186
-base-commit: 5483cd4d2a6afb8beed16e6b4d1afc79fdc2d29f
+ pkgs/by-name/md/mdfried/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
+index c6ff3e1ca665..52eac913a73a 100644
+--- a/pkgs/by-name/md/mdfried/package.nix
++++ b/pkgs/by-name/md/mdfried/package.nix
+@@ -59,8 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libiconv
+   ];
+ 
+-  CFLAGS_aarch64_apple_darwin = lib.optionalString stdenv.hostPlatform.isDarwin "-UTARGET_OS_MAC";
+-  CXXFLAGS_aarch64_apple_darwin = lib.optionalString stdenv.hostPlatform.isDarwin "-UTARGET_OS_MAC";
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    CFLAGS_aarch64_apple_darwin = "-UTARGET_OS_MAC";
++    CXXFLAGS_aarch64_apple_darwin = "-UTARGET_OS_MAC";
++  };
+ 
+   doCheck = true;
+ 
