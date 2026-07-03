@@ -1,77 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.fake-http-header: init at 0.3.5-unstable-2025-07-09
-Date: Fri, 03 Jul 2026 08:46:55 +0000
-Message-ID: <538059.patch.d42663c1e2cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.tf-playwright-stealth: init at 1.2.2-unstable-2026-06-30
+Date: Fri, 03 Jul 2026 08:46:56 +0000
+Message-ID: <538059.patch.20701d54228d@nixpkgs.nixlore.dev>
 In-Reply-To: <538059@nixpkgs.nixlore.dev>
 References: <538059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059/commits/d42663c1e2cd886b499b53c5da581047909fcc90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059/commits/20701d54228d74ede003b354b726e6cf89001774
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generates random request fields for a http request header
+Module for using playwright stealthy
 
-https://github.com/MichaelTatarski/fake-http-header
+https://github.com/tinyfish-io/tf-playwright-stealth
 ---
- .../fake-http-header/default.nix              | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/fake-http-header/default.nix
+ .../tf-playwright-stealth/default.nix         | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tf-playwright-stealth/default.nix
 
-diff --git a/pkgs/development/python-modules/fake-http-header/default.nix b/pkgs/development/python-modules/fake-http-header/default.nix
+diff --git a/pkgs/development/python-modules/tf-playwright-stealth/default.nix b/pkgs/development/python-modules/tf-playwright-stealth/default.nix
 new file mode 100644
-index 000000000000..9f5e78110fe4
+index 000000000000..3da1803b3b0b
 --- /dev/null
-+++ b/pkgs/development/python-modules/fake-http-header/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/tf-playwright-stealth/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  fake-http-header,
 +  fetchFromGitHub,
++  idna,
++  mockito,
++  playwright,
++  poetry-core,
 +  pytestCheckHook,
-+  setuptools,
++  urllib3,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "fake-http-header";
-+  version = "0.3.5-unstable-2025-07-09";
++  pname = "tf-playwright-stealth";
++  version = "1.2.2-unstable-2026-06-30";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "MichaelTatarski";
-+    repo = "fake-http-header";
-+    # https://github.com/MichaelTatarski/fake-http-header/issues/4
-+    rev = "0f110477d3ecae916e88608a123360227bfb6109";
-+    hash = "sha256-CznvDjzUeA0THsiIhuzvEDb4gXsP8IujpSCjt857qSo=";
++    owner = "tinyfish-io";
++    repo = "tf-playwright-stealth";
++    rev = "01b1b7a436edee4363a5d6f78f626a602550138b";
++    hash = "sha256-dUU0JqnEda0s6nVzJNmU1l536YZ05SI3DYhb7onuBwY=";
 +  };
-+  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonRelaxDeps = [
++    "idna"
++    "urllib3"
++  ];
 +
-+  pythonImportsCheck = [ "fake_http_header" ];
++  pythonRemoveDeps = [ "agentql" ];
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    fake-http-header
++    idna
++    playwright
++    urllib3
++  ];
++
++  nativeCheckInputs = [
++    mockito
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "playwright_stealth" ];
++
++  disabledTestPaths = [
++    # Requires agentql
++    "tests/e2e/"
++  ];
 +
 +  meta = with lib; {
-+    description = "Generates random request fields for a http request header";
-+    homepage = "https://github.com/MichaelTatarski/fake-http-header";
++    description = "Module for using playwright stealthy";
++    homepage = "https://github.com/tinyfish-io/tf-playwright-stealth";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a2f579f4ce4..e1566f213be7 100644
+index e1566f213be7..22bb66f98868 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5503,6 +5503,8 @@ self: super: with self; {
-     };
-   };
+@@ -19878,6 +19878,8 @@ self: super: with self; {
  
-+  fake-http-header = callPackage ../development/python-modules/fake-http-header { };
+   tf-keras = callPackage ../development/python-modules/tf-keras { };
+ 
++  tf-playwright-stealth = callPackage ../development/python-modules/tf-playwright-stealth { };
 +
-   fake-useragent = callPackage ../development/python-modules/fake-useragent { };
+   tf2onnx = callPackage ../development/python-modules/tf2onnx { };
  
-   faker = callPackage ../development/python-modules/faker { };
+   tflearn = callPackage ../development/python-modules/tflearn { };
