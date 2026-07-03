@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zennotes-desktop: 2.8.0 -> 2.10.0
-Date: Fri, 03 Jul 2026 13:05:37 +0000
-Message-ID: <538106.merged.1783083937@nixpkgs.nixlore.dev>
-In-Reply-To: <538106@nixpkgs.nixlore.dev>
-References: <538106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.skanpage: enable all tesseract languages by default
+Date: Fri, 03 Jul 2026 13:06:49 +0000
+Message-ID: <538089.c4876649119@nixpkgs.nixlore.dev>
+In-Reply-To: <538089@nixpkgs.nixlore.dev>
+References: <538089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538106
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538089#issuecomment-4876649119
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f285efce5578e0ae842496ae112df6f8b068162c.
+To make sure I understand correctly:
+Were you thinking of a nixos module for tesseract in general? So one could globally change the tesseract languages?
+It would probably set TESSDATA_PREFIX in the environment and pull in the languages in this path.
