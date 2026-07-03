@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
-Date: Mon, 29 Jun 2026 17:04:32 +0000
-Message-ID: <498806.rc3493436340@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 17:28:11 +0000
+Message-ID: <498806.rc3521217645@nixpkgs.nixlore.dev>
 In-Reply-To: <498806.rc3487601658@nixpkgs.nixlore.dev>
 References: <498806@nixpkgs.nixlore.dev> <498806.rc3487601658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3493436340
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3521217645
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  constructDrv = stdenv.mkDerivation;
 > +  excludeDrvArgNames = [
 
-> maybe another option would be for the derivation to inherit all the arguments, prefix all of them with finalAttrs and not use makeOverridable
+Coming back to this, I was looking at adding the changes you suggested, but I ran into another problem: you can't get arguments from `finalAttrs` if they're not defined in the leaf derivation: eg. if you wrap an appimage but don't set `extraPreBwrapCmds`, evaluation will fail saying that finalAttrs doesn't have extraPreBwrapCmds, which makes sense since it's never put by anyone in the derivation's attributes.
 
-I think most would prefer wrapping it with makeOverridable. Passing those args to mkdrv would cause args to be passed as envvars causing unnecessary rebuilds (and might cause side effects)
-
-> if i understand well we have to prefix is with finalAttrs
-
-you need to read what's passed into the call. `bin` is a local let-in so there's no `finalAttrs.bin` to pass. for `executableNames`, yes
+A solution would be to do something like `${finalAttrs.extraPreBwrapCmds or extraPreBwrapCmds}` but that feels kind of cumbersome, especially since you'd have to write it for every parameter; the other option is to make buildFhsEnv inherit all the parameters in the derivation attributes.
