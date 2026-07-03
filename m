@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-26.05] motioneye: 0.43.1 -> 0.44.0
-Date: Fri, 03 Jul 2026 19:54:09 +0000
-Message-ID: <535771.merged.1783108449@nixpkgs.nixlore.dev>
-In-Reply-To: <535771@nixpkgs.nixlore.dev>
-References: <535771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: split into standalone wrapper
+Date: Fri, 03 Jul 2026 23:15:02 +0000
+Message-ID: <535810.c4879798624@nixpkgs.nixlore.dev>
+In-Reply-To: <535810@nixpkgs.nixlore.dev>
+References: <535810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535771
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535810#issuecomment-4879798624
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 43b92ea932268b5941453e82c50e8df94f43e366.
+I've updated the PR and I also added another commit so it's easier to understand the changes made by this PR.
+
+First commit: move from package.nix to unwrapped.nix. To ensure the commit still builds, I added an `import ./unwrapped.nix` to `package.nix`.
+
+Second commit: the actual wrapper changes.
