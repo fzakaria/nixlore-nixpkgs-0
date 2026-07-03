@@ -1,15 +1,18 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "alikaansun" <alikaansun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poptracker: 0.35.1 -> 0.35.3
-Date: Thu, 02 Jul 2026 20:50:12 +0000
-Message-ID: <523316.merged.1783025412@nixpkgs.nixlore.dev>
-In-Reply-To: <523316@nixpkgs.nixlore.dev>
-References: <523316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nbpreview and dependencies: init
+Date: Fri, 03 Jul 2026 08:41:51 +0000
+Message-ID: <523294.c4874402632@nixpkgs.nixlore.dev>
+In-Reply-To: <523294@nixpkgs.nixlore.dev>
+References: <523294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523316
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523294#issuecomment-4874402632
+X-GitHub-Login: alikaansun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 623b72ada798fa6e8f6c747025aa27dc45cb2886.
+Dear reviewer, can you please have a quick look. 
+I believe its very basic packages I like to merge @natsukium 
+
+Best,
