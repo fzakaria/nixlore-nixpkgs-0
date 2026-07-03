@@ -1,27 +1,15 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: init @ 0.2.82
-Date: Fri, 03 Jul 2026 17:35:40 +0000
-Message-ID: <538004.rc3521239621@nixpkgs.nixlore.dev>
-In-Reply-To: <538004.rc3519508559@nixpkgs.nixlore.dev>
-References: <538004@nixpkgs.nixlore.dev> <538004.rc3519508559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.2.7 -> 2.2.12
+Date: Fri, 03 Jul 2026 17:37:51 +0000
+Message-ID: <538016.c4878377957@nixpkgs.nixlore.dev>
+In-Reply-To: <538016@nixpkgs.nixlore.dev>
+References: <538016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538004#discussion_r3521239621
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538016#issuecomment-4878377957
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grok-build/package.nix b/pkgs/by-name/gr/grok-build/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    tests = {
-> +      version = testers.testVersion {
-> +        package = grok-build;
-> +        version = "grok ${finalAttrs.version}";
-> +      };
-> +      agent-symlink = runCommand "grok-build-agent-symlink-test" { } ''
-> +        test "$(readlink -n ${grok-build}/bin/agent)" = grok
-> +        ${grok-build}/bin/agent --version | grep -Fq "grok ${finalAttrs.version}"
-
-So, checking for broken symlinks is automatic--the idea of this test is just to assert that we really do intend two different entry points get installed. Agreed that it could live in `installCheckPhase`.
+@r-ryantm considers packages that have had a PR merged recently low priority. That's why it's a couple versions behind. I don't think there's much to do against that. And manually making PR's requires committers to look at your PR which is also annoying to get merged.
