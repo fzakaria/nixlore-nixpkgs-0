@@ -1,27 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.4.0 -> 2.4.1
-Date: Fri, 03 Jul 2026 15:16:34 +0000
-Message-ID: <537713.c4877589642@nixpkgs.nixlore.dev>
-In-Reply-To: <537713@nixpkgs.nixlore.dev>
-References: <537713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/pipewire: minor refactor"
+Date: Fri, 03 Jul 2026 15:17:09 +0000
+Message-ID: <537898.rc3520729165@nixpkgs.nixlore.dev>
+In-Reply-To: <537898.rc3520657762@nixpkgs.nixlore.dev>
+References: <537898@nixpkgs.nixlore.dev> <537898.rc3520657762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537713#issuecomment-4877589642
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537898#discussion_r3520729165
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+> @@ -58,11 +53,27 @@ let
+> [...]
+> +        location: config:
+> +        mapAttrs' (
+> +          name: value:
+> +          nameValuePair "share/pipewire/${location}.conf.d/${name}.conf" (json.generate name value)
+> +        ) config
+> +      )
+> +      # cfg.extraConfig contains deprecated options, i.e. client-rt
+> +      (
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537713`
-Commit: `544d585a05017acdaf6148e6edf846c1eabc38ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- orca-slicer
+Indeed, I've revised it. How does it look now?
