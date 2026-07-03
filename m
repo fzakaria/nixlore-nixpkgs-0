@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardinfo2: 2.2.16 -> 2.3.1
-Date: Fri, 03 Jul 2026 21:54:04 +0000
-Message-ID: <538239.merged.1783115644@nixpkgs.nixlore.dev>
-In-Reply-To: <538239@nixpkgs.nixlore.dev>
-References: <538239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.91 -> 3.16.94
+Date: Fri, 03 Jul 2026 21:54:40 +0000
+Message-ID: <538247.r4628169094@nixpkgs.nixlore.dev>
+In-Reply-To: <538247@nixpkgs.nixlore.dev>
+References: <538247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538239
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538247#pullrequestreview-4628169094
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 975c7c0efbb89fea530ebad5fbe57176a5f63da4.
+Approved.
+
+LGTM, will merge in 2 days if it hasn't been merged already :)
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
