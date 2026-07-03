@@ -1,87 +1,161 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pydeep2: init at 0.5.1
-Date: Fri, 03 Jul 2026 20:39:51 +0000
-Message-ID: <538227.patch.66db2a07b50a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pymisp: init at 2.5.34.1
+Date: Fri, 03 Jul 2026 20:39:52 +0000
+Message-ID: <538227.patch.9e2158d29d48@nixpkgs.nixlore.dev>
 In-Reply-To: <538227@nixpkgs.nixlore.dev>
 References: <538227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538227/commits/66db2a07b50ab36d98ef786c6e54ea31734c930c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538227/commits/9e2158d29d485ec6c73ccb823b2989fba79d2adf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python bindings for ssdeep
+Python library using the MISP Rest API
 
-https://github.com/JakubOnderka/pydeep
+https://github.com/MISP/PyMISP
 ---
- .../python-modules/pydeep2/default.nix        | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydeep2/default.nix
+ .../python-modules/pymisp/default.nix         | 119 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 121 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymisp/default.nix
 
-diff --git a/pkgs/development/python-modules/pydeep2/default.nix b/pkgs/development/python-modules/pydeep2/default.nix
+diff --git a/pkgs/development/python-modules/pymisp/default.nix b/pkgs/development/python-modules/pymisp/default.nix
 new file mode 100644
-index 000000000000..cb0ff562013a
+index 000000000000..076d8a210b2c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydeep2/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pymisp/default.nix
+@@ -0,0 +1,119 @@
 +{
 +  lib,
++  beautifulsoup4,
 +  buildPythonPackage,
++  deprecated,
++  docutils,
++  extract-msg,
 +  fetchFromGitHub,
++  lief,
++  myst-parser,
++  neo4j,
 +  nix-update-script,
-+  setuptools,
-+  ssdeep,
++  oletools,
++  poetry-core,
++  pure-magic-rs,
++  pydeep2,
++  pyfaup-rs,
++  pytestCheckHook,
++  python-dateutil,
++  reportlab,
++  requests,
++  rtfde,
++  sphinx-autodoc-typehints,
++  sphinx,
++  urllib3,
++  validators,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pydeep2";
-+  version = "0.5.1";
++  pname = "pymisp";
++  version = "2.5.34.1";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "JakubOnderka";
-+    repo = "pydeep";
++    owner = "MISP";
++    repo = "PyMISP";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qeE+ckYIDOeXaDC3Rxh4LmS0oN+Tqvjwe2tGDDt7YgA=";
++    hash = "sha256-68XJ6lqoNGnUneNIu0ZOKZhrumrt6CPLAt45UaZC5q0=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  buildInputs = [ ssdeep ];
++  dependencies = [
++    deprecated
++    python-dateutil
++    requests
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail '"/usr/local/include/"' '"${ssdeep}/include"' \
-+      --replace-fail '"/usr/local/lib/"' '"${ssdeep}/lib"'
-+  '';
++  optional-dependencies = {
++    brotli = [ urllib3 ];
++    docs = [
++      docutils
++      myst-parser
++      sphinx
++      sphinx-autodoc-typehints
++    ];
++    email = [
++      extract-msg
++      oletools
++      rtfde
++    ];
++    fileobjects = [
++      lief
++      pure-magic-rs
++      pydeep2
++    ];
++    neo4j = [ neo4j ];
++    openioc = [ beautifulsoup4 ];
++    pdfexport = [ reportlab ];
++    url = [ pyfaup-rs ];
++    virustotal = [ validators ];
++  };
 +
-+  pythonImportsCheck = [ "pydeep" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  disabledTestPaths = [
++    # Test requires network access
++    "tests/test_reportlab.py"
++  ];
++
++  disabledTests = [
++    # AttributeError
++    "test_analyst_data_object_object_attribute_alternative"
++    "test_analyst_data_on_object"
++    "test_analyst_data_on_object_alternative"
++    "test_analyst_data_on_object_attribute"
++    "test_bom_encoded"
++    "test_default_attributes"
++    "test_feed"
++    "test_git_vuln_finder"
++    "test_handling_of_various_email_types"
++    "test_mail_1"
++    "test_mail_1_headers_only"
++    "test_mail_multiple_to"
++    "test_mimeType"
++    "test_msg"
++    "test_obj_default_values"
++    "test_object_galaxy"
++    "test_object_tag"
++    "test_to_dict_json_format"
++  ];
++
++  pythonImportsCheck = [ "pymisp" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python bindings for ssdeep";
-+    homepage = "https://github.com/JakubOnderka/pydeep";
-+    changelog = "https://github.com/JakubOnderka/pydeep/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
++    description = "Python library using the MISP Rest API";
++    homepage = "https://github.com/MISP/PyMISP";
++    changelog = "https://github.com/MISP/PyMISP/blob/${finalAttrs.src.rev}/CHANGELOG.txt";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8085f85f449f..ba961d21e0ed 100644
+index ba961d21e0ed..9c5a40510b08 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14053,6 +14053,8 @@ self: super: with self; {
+@@ -14765,6 +14765,8 @@ self: super: with self; {
  
-   pydeconz = callPackage ../development/python-modules/pydeconz { };
+   pymilvus = callPackage ../development/python-modules/pymilvus { };
  
-+  pydeep2 = callPackage ../development/python-modules/pydeep2 { inherit (pkgs) ssdeep; };
++  pymisp = callPackage ../development/python-modules/pymisp { };
 +
-   pydelijn = callPackage ../development/python-modules/pydelijn { };
+   pymitsubishi = callPackage ../development/python-modules/pymitsubishi { };
  
-   pydemumble = callPackage ../development/python-modules/pydemumble { };
+   pymitv = callPackage ../development/python-modules/pymitv { };
