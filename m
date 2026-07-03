@@ -1,17 +1,17 @@
-From: "Tchekda" <Tchekda@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/bird-lg: init
-Date: Tue, 23 Jun 2026 13:58:22 +0000
-Message-ID: <447460.r4553986506@nixpkgs.nixlore.dev>
-In-Reply-To: <447460@nixpkgs.nixlore.dev>
-References: <447460@nixpkgs.nixlore.dev>
+Subject: Re: Blender: (Enhancement) add oneAPI support
+Date: Fri, 03 Jul 2026 19:26:54 +0000
+Message-ID: <447245.c4878908642@nixpkgs.nixlore.dev>
+In-Reply-To: <447245@nixpkgs.nixlore.dev>
+References: <447245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447460#pullrequestreview-4553986506
-X-GitHub-Login: Tchekda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447245#issuecomment-4878908642
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+you sure that this is blocked by #367722? blender says it needs intel-compute-runtime and oneAPI Level-Zero Loader which both seem to be present in nixpkgs: `intel-compute-runtime` and `level-zero`.
 
-Reviewed-by: Tchekda <Tchekda@users.noreply.github.com>
+I also have the required hardware which I could test on.
