@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server{,-library}: add update script
-Date: Fri, 03 Jul 2026 21:05:57 +0000
-Message-ID: <536057.c4879332637@nixpkgs.nixlore.dev>
-In-Reply-To: <536057@nixpkgs.nixlore.dev>
-References: <536057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.{neovim-project,neovim-session-manager}: init
+Date: Fri, 03 Jul 2026 21:43:45 +0000
+Message-ID: <536100.c4879477603@nixpkgs.nixlore.dev>
+In-Reply-To: <536100@nixpkgs.nixlore.dev>
+References: <536100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536057#issuecomment-4879332637
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536100#issuecomment-4879477603
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7179
+Fixed
