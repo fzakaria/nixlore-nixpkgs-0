@@ -1,29 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
-Date: Fri, 03 Jul 2026 17:28:11 +0000
-Message-ID: <498806.rc3521217645@nixpkgs.nixlore.dev>
-In-Reply-To: <498806.rc3487601658@nixpkgs.nixlore.dev>
-References: <498806@nixpkgs.nixlore.dev> <498806.rc3487601658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beetcamp: 0.24.2 -> 0.24.3
+Date: Fri, 03 Jul 2026 21:47:10 +0000
+Message-ID: <498603.merged.1783115230@nixpkgs.nixlore.dev>
+In-Reply-To: <498603@nixpkgs.nixlore.dev>
+References: <498603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3521217645
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498603
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-> @@ -11,342 +11,345 @@
-> [...]
-> -    optionalString
-> -    splitString
-> -    ;
-> -
-> -  inherit (lib.attrsets) removeAttrs;
-> +lib.extendMkDerivation {
-> +  constructDrv = stdenv.mkDerivation;
-> +  excludeDrvArgNames = [
-
-Coming back to this, I was looking at adding the changes you suggested, but I ran into another problem: you can't get arguments from `finalAttrs` if they're not defined in the leaf derivation: eg. if you wrap an appimage but don't set `extraPreBwrapCmds`, evaluation will fail saying that finalAttrs doesn't have extraPreBwrapCmds, which makes sense since it's never put by anyone in the derivation's attributes.
-
-A solution would be to do something like `${finalAttrs.extraPreBwrapCmds or extraPreBwrapCmds}` but that feels kind of cumbersome, especially since you'd have to write it for every parameter; the other option is to make buildFhsEnv inherit all the parameters in the derivation attributes.
+Merged into master as 4cfd7d8583843e1ceeedddaef4f39c4a6b2fad41.
