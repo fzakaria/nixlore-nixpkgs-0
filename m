@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-mig-parted: 0.14.2 -> 0.14.3
-Date: Fri, 03 Jul 2026 09:42:57 +0000
-Message-ID: <538005.c4874903400@nixpkgs.nixlore.dev>
-In-Reply-To: <538005@nixpkgs.nixlore.dev>
-References: <538005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/stage: abort lazily in internallyDisallowedAttrPathsOverlay
+Date: Fri, 03 Jul 2026 09:45:47 +0000
+Message-ID: <537799.rc3519016080@nixpkgs.nixlore.dev>
+In-Reply-To: <537799.rc3517812738@nixpkgs.nixlore.dev>
+References: <537799@nixpkgs.nixlore.dev> <537799.rc3517812738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538005#issuecomment-4874903400
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537799#discussion_r3519016080
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jherland wants to merge this PR.
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -319,15 +319,27 @@ let
+>      if config.attrPathsDisallowedForInternalUse == [ ] then
+>        { }
+>      else
+> +      let
+> +        # Similar to lib.warnOnInstantiate, but additionally allows reading `version` and `passthru`
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jherland is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jherland is a maintainer of all touched packages on the master branch.
+Honestly, I don't know.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Both implementations are more like "warn on any usage except a few explicitly allowed" rather than _literally_ on instantiate, so maybe it's just an oversight or maybe it's just a confusing function name?
+
+`pname` may be another candidate, I'm sure there are plenty others. There was some discussion on matrix about also filtering out passthru attrs too, here that'd look like adding `drv ? passthru.${name}` to the if condition.
+
+Or we could consider replacing the "simple" `mapAttrs` with an output paths implementation instead, which would better match the _name_, if not the historical implementation.
