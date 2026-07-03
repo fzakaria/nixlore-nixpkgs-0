@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD RDNA3 fails to load driver, falls back to software renderer (swrast)
-Date: Fri, 03 Jul 2026 15:22:53 +0000
-Message-ID: <538006.c4877629015@nixpkgs.nixlore.dev>
-In-Reply-To: <538006@nixpkgs.nixlore.dev>
-References: <538006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/pipewire: minor refactor"
+Date: Fri, 03 Jul 2026 15:25:20 +0000
+Message-ID: <537898.merged.1783092320@nixpkgs.nixlore.dev>
+In-Reply-To: <537898@nixpkgs.nixlore.dev>
+References: <537898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538006#issuecomment-4877629015
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537898
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I meant asking the original poster really but I forgot that there were two people reporting now 😅
+Merged into master as 6325d65875b665dca43ff12a79b902414e73a490.
