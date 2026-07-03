@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freeoffice: 2024.1220 -> 2024.1234
-Date: Fri, 03 Jul 2026 13:23:06 +0000
-Message-ID: <538100.merged.1783084986@nixpkgs.nixlore.dev>
-In-Reply-To: <538100@nixpkgs.nixlore.dev>
-References: <538100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelter: pnpm_9 -> pnpm_10
+Date: Fri, 03 Jul 2026 13:23:16 +0000
+Message-ID: <538074.c4876767286@nixpkgs.nixlore.dev>
+In-Reply-To: <538074@nixpkgs.nixlore.dev>
+References: <538074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538100
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538074#issuecomment-4876767286
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9119d5cdbc3445a519df54db8f2fc6c5ae9c8a2d.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-538074-to-release-26.05 origin/release-26.05
+cd .worktree/backport-538074-to-release-26.05
+git switch --create backport-538074-to-release-26.05
+git cherry-pick -x 3c127b57b629107fcbcab0ea365ab6fcc68144b7
+```
