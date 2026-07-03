@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
-Date: Thu, 02 Jul 2026 23:12:30 +0000
-Message-ID: <535046.c4871209866@nixpkgs.nixlore.dev>
-In-Reply-To: <535046@nixpkgs.nixlore.dev>
-References: <535046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stump: refactor code to use finalAttrs more & enable auto update PRs
+Date: Fri, 03 Jul 2026 00:10:29 +0000
+Message-ID: <534569.c4871467186@nixpkgs.nixlore.dev>
+In-Reply-To: <534569@nixpkgs.nixlore.dev>
+References: <534569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#issuecomment-4871209866
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534569#issuecomment-4871467186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * torchmd-net
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've pushed a fix for `torchmd-net`. Can you re-run `nixpkgs-review` please? We should probably address `gradio` in #525155.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7171
