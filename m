@@ -1,17 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: fix desktop file name and StartupWMClass to match app_id
-Date: Fri, 03 Jul 2026 23:11:16 +0000
-Message-ID: <538256.c4879787651@nixpkgs.nixlore.dev>
-In-Reply-To: <538256@nixpkgs.nixlore.dev>
-References: <538256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.platforms: move primary systems to the beginning of the list
+Date: Fri, 03 Jul 2026 23:12:11 +0000
+Message-ID: <538262.c4879790262@nixpkgs.nixlore.dev>
+In-Reply-To: <538262@nixpkgs.nixlore.dev>
+References: <538262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538256#issuecomment-4879787651
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538262#issuecomment-4879790262
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:eyes: `share/applications/ai.opencode.desktop.desktop`
-
-indeed intended https://github.com/anomalyco/opencode/blob/b44bc0ad0740afe80beae0a1981c2c4d96f67173/packages/desktop/electron-builder.config.ts#L49
+All the rebuilds that aren't the typical 6 seem to be from packages that have `platforms` leaking outside of meta.
+https://github.com/user-attachments/assets/64661114-a994-4c3d-b73c-70086e8bd79c
