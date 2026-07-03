@@ -1,25 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: Nextcloud home directory not automatically created, when specified non-default `home` directory,
-Date: Fri, 03 Jul 2026 14:26:04 +0000
-Message-ID: <538078.c4877230396@nixpkgs.nixlore.dev>
-In-Reply-To: <538078@nixpkgs.nixlore.dev>
-References: <538078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-casts: Bump electron version to 42
+Date: Fri, 03 Jul 2026 14:26:25 +0000
+Message-ID: <538132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538078#issuecomment-4877230396
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538132
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Argh, we've had too many iterations on this in the past, so that I conflated multiple different states of the module in my memory, I'm so sorry!!
+Upstream already pinned Electron to 42 in their `package.json` for v0.13.0.
 
-So: You're right, cfg.home is actually being created via systemd-tmpfiles in here. You mention that specifying it a second time in your config solved your problem. Can you check for me if the entries about `/srv/nextcloud` are twice in `/etc/tmpfiles.d/00-nixos.conf` on your system, please? (That should be the case, just to rule out the obvious thing).
+## Things done
 
-The logs indicate that nextcloud-setup failed at `Jul 03 15:46:53`. Can you check with `journalctl -u systemd-tmpfiles-resetup --since 'Jul 03 15:46:00'` whether that unit was started at that time? That's the one supposed to be urn on system activation that should create `/srv/nextcloud`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Finally, you mentioned that /srv/nextcloud is a mount. Can you share the configuration for that, please? Is the mountpoint /srv/ or /srv/nextcloud? Can you confirm that it was mounted before your first nixos-rebuild switch?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Apologies again for the confusion on my side. Should've checked my assumptions first, that's kinda what happens when having a lot of iterations over >6 six years on that side 🙈 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Moving forward, I guess the other todo is to check if there are some traps I don't know of re. setting up nextcloud with bind-mounts: on a fresh setup it should be ensured that the mount happens between tmpfiles and nextcloud-setup.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538132
+base-commit: 6f4e7409586d54e4b33b3657918e6291221b3a40
