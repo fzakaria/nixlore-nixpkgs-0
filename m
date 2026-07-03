@@ -1,19 +1,30 @@
-From: "idoc1923" <idoc1923@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: Nextcloud home directory not automatically created, when specified non-default `home` directory,
-Date: Fri, 03 Jul 2026 12:49:36 +0000
-Message-ID: <538078.c4876478108@nixpkgs.nixlore.dev>
-In-Reply-To: <538078@nixpkgs.nixlore.dev>
-References: <538078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mscerts: 2026.4.30 -> 2026.7.1
+Date: Fri, 03 Jul 2026 12:49:45 +0000
+Message-ID: <538061.c4876479459@nixpkgs.nixlore.dev>
+In-Reply-To: <538061@nixpkgs.nixlore.dev>
+References: <538061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538078#issuecomment-4876478108
-X-GitHub-Login: idoc1923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538061#issuecomment-4876479459
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I wasn't clear. I thought it was obvious that *whatever tool* `nextcloud` uses internally to check and create directories would do the checking for the target directory, and
-1. crash loudly if any parent directories don't exist
-2. quietly create the target directory declaratively, if all its' parent directories exist.
+## `nixpkgs-review` result
 
-Doesn't the `nextcloud` module do this automatically anyway, for `/var/lib/nextcloud`? Even if you delete the `nextcloud` folder from that, it'll just regenerate it. That's the behaviour I was expecting, but for all directories.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538061`
+Commit: `42f2ec4584eec9dd9eee6c6072257c534cc0a2c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mscerts
+- python313Packages.signify
+- python314Packages.mscerts
+- python314Packages.signify
