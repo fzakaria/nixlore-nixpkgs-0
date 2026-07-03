@@ -1,58 +1,54 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python{313,314}Packages.matplotlib: work around `ld64` hardening issue
-Date: Fri, 03 Jul 2026 16:07:18 +0000
-Message-ID: <538151.patch.e39e53c6c6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] qt6.qtbase: work around `ld64` hardening issue
+Date: Fri, 03 Jul 2026 16:07:19 +0000
+Message-ID: <538151.patch.fc952632d96e@nixpkgs.nixlore.dev>
 In-Reply-To: <538151@nixpkgs.nixlore.dev>
 References: <538151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538151/commits/e39e53c6c6a82f41bef75c5e0a3d01315d17bb88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538151/commits/fc952632d96e506faa958a807771a6577b48cf1a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/matplotlib/default.nix         | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../libraries/qt-6/modules/qtbase/default.nix         | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index ab1d363fc6ab..bee69a777e5e 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -62,6 +62,9 @@
- 
-   # Reverse dependency
-   sage,
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index 7686093f4d75..e3f60553ee63 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -89,6 +89,9 @@
+   # options
+   qttranslations ? null,
+   fetchpatch,
 +
 +  # TODO: Clean up on `staging`.
 +  llvmPackages,
  }:
  
  let
-@@ -104,7 +107,12 @@ buildPythonPackage (finalAttrs: {
-         --replace-fail libwayland-client.so.0 ${wayland}/lib/libwayland-client.so.0
-     '';
+@@ -197,7 +200,11 @@ stdenv.mkDerivation {
+     cmake
+     ninja
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ moveBuildTree ];
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    moveBuildTree
++    # TODO: Clean up on `staging`.
++    llvmPackages.lld
++  ];
  
--  nativeBuildInputs = [ pkg-config ] ++ lib.optionals enableGtk3 [ gobject-introspection ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ]
-+  ++ lib.optionals enableGtk3 [ gobject-introspection ]
-+  # TODO: Clean up on `staging`.
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
- 
-   buildInputs = [
-     ffmpeg-headless
-@@ -160,6 +168,11 @@ buildPythonPackage (finalAttrs: {
-     b_lto = false;
-   };
- 
-+  # TODO: Clean up on `staging`.
-+  env.${if stdenv.hostPlatform.isDarwin then "CC_LD" else null} = "lld";
-+  env.${if stdenv.hostPlatform.isDarwin then "CXX_LD" else null} = "lld";
-+  env.${if stdenv.hostPlatform.isDarwin then "OBJC_LD" else null} = "lld";
-+
-   passthru.tests = {
-     inherit sage;
-   };
+   propagatedNativeBuildInputs = [
+     lndir
+@@ -312,6 +319,8 @@ stdenv.mkDerivation {
+     # When this variable is not set, cmake tries to execute xcodebuild
+     # to query the version.
+     "-DQT_INTERNAL_XCODE_VERSION=0.1"
++    # TODO: Clean up on `staging`.
++    (lib.cmakeFeature "CMAKE_LINKER_TYPE" "LLD")
+   ]
+   ++ lib.optionals isCrossBuild [
+     "-DQT_HOST_PATH=${pkgsBuildBuild.qt6.qtbase}"
