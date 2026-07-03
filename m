@@ -1,28 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cope: unbreak
-Date: Fri, 03 Jul 2026 19:34:19 +0000
-Message-ID: <525681.c4878943217@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 19:39:31 +0000
+Message-ID: <525681.merged.1783107571@nixpkgs.nixlore.dev>
 In-Reply-To: <525681@nixpkgs.nixlore.dev>
 References: <525681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525681#issuecomment-4878943217
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525681
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525681`
-Commit: `26d180eac2014aa909faf0168eda40e25d5bf860`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cope
-- cope.devdoc
+Merged into master as 787839e0f5347892c764649608437c6a4d09926b.
