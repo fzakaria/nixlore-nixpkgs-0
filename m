@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "UndefProphet" <UndefProphet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tap: init at 0.1.10, nixos/tap: init
-Date: Fri, 03 Jul 2026 15:03:17 +0000
-Message-ID: <532445.merged.1783090997@nixpkgs.nixlore.dev>
-In-Reply-To: <532445@nixpkgs.nixlore.dev>
-References: <532445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: enableParallelBuildingByDefault
+Date: Fri, 03 Jul 2026 15:51:07 +0000
+Message-ID: <532128.c4877805740@nixpkgs.nixlore.dev>
+In-Reply-To: <532128@nixpkgs.nixlore.dev>
+References: <532128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532445
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532128#issuecomment-4877805740
+X-GitHub-Login: UndefProphet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7098d2f523462423cd671c0a775d87e90b6b4afd.
+Here is an issue for tracking Rust reproducibility problems. https://github.com/rust-lang/rust/issues/129080 and here is an issue which is caused by parallel build inconsistencies https://github.com/rust-lang/rust/issues/150451
