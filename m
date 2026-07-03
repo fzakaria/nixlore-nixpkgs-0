@@ -1,37 +1,41 @@
-From: "Colin" <colin@uninsane.org>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv-unwrapped: drop legacy aliases
-Date: Fri, 03 Jul 2026 02:48:12 +0000
-Message-ID: <538012.patch.14a664ac5c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <538012@nixpkgs.nixlore.dev>
-References: <538012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] krunkit: install missing firmware; krunkit: add boot regression test; podman-desktop: add krunkit to closure on darwin
+Date: Fri, 03 Jul 2026 02:48:16 +0000
+Message-ID: <537683.c4872142086@nixpkgs.nixlore.dev>
+In-Reply-To: <537683@nixpkgs.nixlore.dev>
+References: <537683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538012/commits/14a664ac5c6e9894b4a4cd25c98a1be1dc3e292f
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537683#issuecomment-4872142086
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these were added during the by-name migration 58c1eb6eae88.
+## `nixpkgs-review` result
 
-users on master have had 6 months to act; users of the nixos-26.05
-branch get the entire release cycle to act (don't backport).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537683 --package krunkit.passthru.tests`
+Commit: `2701da8aeee48de6387d9a45b25fcf296297378f`
+
 ---
- pkgs/by-name/mp/mpv-unwrapped/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-index 85293e0b650d..4333d1ce35f5 100644
---- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
-+++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-@@ -304,10 +304,6 @@ stdenv.mkDerivation (finalAttrs: {
-       vapoursynth
-       ;
- 
--    # Should be removed in the future. These can't be added to `pkgs/top-level/aliases.nix`.
--    scripts = throw "'mpv-unwrapped.scripts' has been removed. Please use 'mpvScripts' instead."; # Added 2025-12-29
--    wrapper = throw "'mpv-unwrapped.wrapper' has been removed. Please use 'mpv.override' instead."; # Added 2025-12-29
--
-     tests = {
-       inherit (nixosTests) mpv;
- 
+  :fast_forward: 1 package marked as broken and skipped:
+
+- krunkit.passthru.tests.boot
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- krunkit.passthru.tests.boot
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- krunkit.passthru.tests.boot
