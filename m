@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclaw: 2026.6.5 -> 2026.6.11
-Date: Fri, 03 Jul 2026 07:24:50 +0000
-Message-ID: <538045.c4873783728@nixpkgs.nixlore.dev>
-In-Reply-To: <538045@nixpkgs.nixlore.dev>
-References: <538045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfs: install userspace utils for the new NTFS (NTFSPLUS) driver
+Date: Fri, 03 Jul 2026 07:25:44 +0000
+Message-ID: <538047.rc3518174711@nixpkgs.nixlore.dev>
+In-Reply-To: <538047.patch.a1161a601c5e@nixpkgs.nixlore.dev>
+References: <538047@nixpkgs.nixlore.dev> <538047.patch.a1161a601c5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538045#issuecomment-4873783728
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538047#discussion_r3518174711
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/tasks/filesystems/ntfs.nix b/nixos/modules/tasks/filesystems/ntfs.nix
+> @@ -4,15 +4,26 @@
+> [...]
+> -
+> -with lib;
+> -
+> +let
+> +  ntfsEnabled = config.boot.supportedFilesystems.ntfs or false;
+> +  ntfs3gEnabled = config.boot.supportedFilesystems.ntfs-3g or false;
+> +  ntfsPlusSupported = config.boot.kernelPackages.kernelAtLeast "7.1";
+> +  initrdSupport = config.boot.initrd.supportFilesystems.ntfs or false;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
-
-Command: `nixpkgs-review pr 538045`
-Commit: [`a536e09247a4175736ac17ca30b2376b9be13348`](https://github.com/NixOS/nixpkgs/commit/a536e09247a4175736ac17ca30b2376b9be13348) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a536e09247a4175736ac17ca30b2376b9be13348..pull/538045/head))
-Merge: [`6bd2415e090013cf8005ad5694509e60e6458e09`](https://github.com/NixOS/nixpkgs/commit/6bd2415e090013cf8005ad5694509e60e6458e09)
-
-Triggered by @atlarator (233668878)
-Logs: https://github.com/atlarator/nixpkgs-review-gha/actions/runs/28645153559/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 1 package marked as broken and skipped:
-
-- openclaw
-
----
-### `aarch64-linux`
-:fast_forward: 1 package marked as broken and skipped:
-
-- openclaw
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package marked as broken and skipped:
-
-- openclaw
+Typo in option path: `boot.initrd.supportFilesystems` does not exist (other filesystem modules use `boot.initrd.supportedFilesystems`). As written, `initrdSupport` will always evaluate to false, so the initrd module additions below will never activate.
