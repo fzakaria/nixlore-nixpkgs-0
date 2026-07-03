@@ -1,47 +1,30 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/captive-browser: update default arguments passed to Chromium
-Date: Fri, 03 Jul 2026 13:17:16 +0000
-Message-ID: <538118.patch.6b6b3a6cd82e@nixpkgs.nixlore.dev>
-In-Reply-To: <538118@nixpkgs.nixlore.dev>
-References: <538118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 2.1.3 -> 2.1.4
+Date: Fri, 03 Jul 2026 13:17:21 +0000
+Message-ID: <538062.c4876724730@nixpkgs.nixlore.dev>
+In-Reply-To: <538062@nixpkgs.nixlore.dev>
+References: <538062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538118/commits/6b6b3a6cd82e2f05c460aa9a8f26fac4ab1bf644
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538062#issuecomment-4876724730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #533452
+@matthiasbeyer wants to merge this PR.
 
-Taken from https://github.com/pacoorozco/captive-browser/blob/9f75ef3/config_examples/captive-browser-linux-networkmanager.toml
----
- nixos/modules/programs/captive-browser.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
 
-diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
-index ba1b2e6114b9..95c5c37e92be 100644
---- a/nixos/modules/programs/captive-browser.nix
-+++ b/nixos/modules/programs/captive-browser.nix
-@@ -28,11 +28,20 @@ let
-       "${chromium}/bin/chromium"
-       "--user-data-dir=\${XDG_DATA_HOME:-$HOME/.local/share}/chromium-captive"
-       ''--proxy-server="socks5://$PROXY"''
--      ''--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE localhost"''
-+      ''--proxy-bypass-list="<-loopback>"''
-       "--no-first-run"
-       "--new-window"
-       "--incognito"
-       "-no-default-browser-check"
-+      "--no-crash-upload"
-+      "--disable-extensions"
-+      "--disable-sync"
-+      "--disable-background-networking"
-+      "--disable-client-side-phishing-detection"
-+      "--disable-component-update"
-+      "--disable-translate"
-+      "--disable-web-resources"
-+      "--safebrowsing-disable-auto-update"
-       "http://cache.nixos.org/"
-     ];
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
