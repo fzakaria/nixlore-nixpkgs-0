@@ -1,33 +1,42 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] rustPlatform.fetchCargoVendor: pass pname, version and hash to vendorStaging
-Date: Fri, 03 Jul 2026 23:20:40 +0000
-Message-ID: <538272.patch.64b3573c7d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] rustPlatform.fetchCargoVendor: make argument precedence explicit
+Date: Fri, 03 Jul 2026 23:20:41 +0000
+Message-ID: <538272.patch.758a07fab9d9@nixpkgs.nixlore.dev>
 In-Reply-To: <538272@nixpkgs.nixlore.dev>
 References: <538272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/64b3573c7d81da1f2f8565b2071cfab1815dad8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/758a07fab9d9beded16fbfae6a15f6f194019003
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/fetch-cargo-vendor.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/build-support/rust/fetch-cargo-vendor.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index b061a35ec7d7..25d0b4a17023 100644
+index 25d0b4a17023..70d178364171 100644
 --- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
 +++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -31,10 +31,7 @@ let
+@@ -29,7 +29,8 @@ let
+     git-lfs = null;
+   };
  
-   removedArgs = [
+-  removedArgs = [
++  # Arguments not overwritten by `args`
++  priorityArgs = [
      "name"
--    "pname"
--    "version"
      "nativeBuildInputs"
--    "hash"
    ];
- 
-   fetchCargoVendorUtil = writers.writePython3Bin "fetch-cargo-vendor-util" {
+@@ -92,7 +93,8 @@ let
+       outputHash = if hash == "" then lib.fakeHash else hash;
+       outputHashMode = "recursive";
+     }
+-    // removeAttrs args removedArgs
++    # Trick to avoid repetitive `{ <attrname> = args.<attrname> or ...; }`
++    // removeAttrs args priorityArgs
+   );
+ in
+ runCommand "${name}-vendor"
