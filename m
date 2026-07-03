@@ -1,19 +1,30 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: Propagate qt6 when built withQt6
-Date: Fri, 03 Jul 2026 13:38:42 +0000
-Message-ID: <536748.c4876885367@nixpkgs.nixlore.dev>
-In-Reply-To: <536748@nixpkgs.nixlore.dev>
-References: <536748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pkgs: 0.16.2 -> 0.17.0
+Date: Fri, 03 Jul 2026 14:12:03 +0000
+Message-ID: <536701.c4877124254@nixpkgs.nixlore.dev>
+In-Reply-To: <536701@nixpkgs.nixlore.dev>
+References: <536701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536748#issuecomment-4876885367
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536701#issuecomment-4877124254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That means we (or vtk) should make `find_package(Qt6 ...)` optional?
+@bnjmnt4n wants to merge this PR.
 
-I'm not sure. `find_package(Qt6 ...)` is present only when somebody explicitly sets `withQt6 = true` (directly or via `vtk-full`), because the default is false in nixpkgs. In that case, it is IMHO reasonable to require additional attributes in dependent derivations.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bnjmnt4n is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bnjmnt4n is a maintainer of all touched packages on the master branch.
 
-If we want to modify VTK's CMake files to call `find_package(Qt6 ...)` optionally, dependent project would need to update their CMake files too. And at least for me, it would be easier to add an Nix attribute than to figure out, which CMake logic to implement in dependent packages. Also the change of VTK's CMake files would require non-trivial effort. I looked at it a bit and VTK's CMake files are full of autodetection and metaprogramming, and honestly, I'm not really sure what happens there and how to implement such a change.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
