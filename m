@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prow: 0-unstable-2026-06-24 -> 0-unstable-2026-07-02
-Date: Fri, 03 Jul 2026 23:08:20 +0000
-Message-ID: <538145.r4628399430@nixpkgs.nixlore.dev>
-In-Reply-To: <538145@nixpkgs.nixlore.dev>
-References: <538145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: fix desktop file name and StartupWMClass to match app_id
+Date: Fri, 03 Jul 2026 23:11:16 +0000
+Message-ID: <538256.c4879787646@nixpkgs.nixlore.dev>
+In-Reply-To: <538256@nixpkgs.nixlore.dev>
+References: <538256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538145#pullrequestreview-4628399430
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538256#issuecomment-4879787646
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538256`
+Commit: `99f3e057bb3ea44ad2f5ba6fe78ef6413a6cfc03`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
