@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix webUISupport build
-Date: Fri, 03 Jul 2026 14:34:33 +0000
-Message-ID: <538020.merged.1783089273@nixpkgs.nixlore.dev>
-In-Reply-To: <538020@nixpkgs.nixlore.dev>
-References: <538020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/pipewire: minor refactor"
+Date: Fri, 03 Jul 2026 14:35:35 +0000
+Message-ID: <537898.c4877302083@nixpkgs.nixlore.dev>
+In-Reply-To: <537898@nixpkgs.nixlore.dev>
+References: <537898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538020
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537898#issuecomment-4877302083
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c2e1e22a6c76683ccfe07d1821f3e3482c7d9b0.
+Please fix the commit message, the bot doesn't understand "reapply".
