@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Delete duplicated code and make mkCoqDerivation a wrapper on top of mkRocqDerivation
-Date: Fri, 03 Jul 2026 11:42:38 +0000
-Message-ID: <537856.rc3519611780@nixpkgs.nixlore.dev>
-In-Reply-To: <537856.rc3518712965@nixpkgs.nixlore.dev>
-References: <537856@nixpkgs.nixlore.dev> <537856.rc3518712965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeoffice: 2024.1220 -> 2024.1234
+Date: Fri, 03 Jul 2026 11:46:13 +0000
+Message-ID: <537901.r4625515055@nixpkgs.nixlore.dev>
+In-Reply-To: <537901@nixpkgs.nixlore.dev>
+References: <537901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537856#discussion_r3519611780
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537901#pullrequestreview-4625515055
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -26,22 +26,31 @@ let
-> [...]
->            fetchzip
->            fetchurl
->            ;
->        };
-> -      mkCoqDerivation = lib.makeOverridable (callPackage ../build-support/coq { });
-> +      mkRocqDerivation = lib.makeOverridable (callPackage ../build-support/rocq { });
-> +      mkCoqDerivation =
-> +        args:
+Approved.
 
-WDYM? Evaluation fails (error: expected a set but found a function).
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
