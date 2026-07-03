@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-desktop: 3.6.1 -> 3.6.3
-Date: Fri, 03 Jul 2026 01:31:11 +0000
-Message-ID: <537998.patch.9908253b56e1@nixpkgs.nixlore.dev>
-In-Reply-To: <537998@nixpkgs.nixlore.dev>
-References: <537998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
+Date: Fri, 03 Jul 2026 01:31:21 +0000
+Message-ID: <537659.rc3516934862@nixpkgs.nixlore.dev>
+In-Reply-To: <537659.rc3516765844@nixpkgs.nixlore.dev>
+References: <537659@nixpkgs.nixlore.dev> <537659.rc3516765844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537998/commits/9908253b56e10111d281bb0278629e63d68d0efe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659#discussion_r3516934862
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/lib/meta-types.nix b/lib/meta-types.nix
+> @@ -145,7 +147,11 @@ lib.fix (self: {
+>      in
+>      {
+>        name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
+> -      verify = v: any (func: func v) funcs;
+> +      # Composed once at construction to avoid a closure allocation and an `any` primop call per verification.
+> +      verify = foldl' (
 
-diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index 03239cf812e0..1ea308c16d5e 100644
---- a/pkgs/by-name/gi/github-desktop/package.nix
-+++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -29,19 +29,19 @@
- 
- let
-   inherit (stdenv.hostPlatform.node) arch platform;
--  cacheRootHash = "sha256-/3niIma45fx3cmplxZsSxmnuS+vGtzjF2wqqZ5DcuJI=";
--  cacheAppHash = "sha256-/hmUmaPNGoIaIY9qdlP5CG/IKn2nnKCpOqf9Wvj1AwM=";
-+  cacheRootHash = "sha256-2LV8hZCuX96h1KYYcL6b6XGC3uGcH5IQM4D61R7Em/U=";
-+  cacheAppHash = "sha256-zX4V9mg7ljQ1AKl1fgATPVrFpx1a6jsyiLzN2VixpFE=";
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "github-desktop";
--  version = "3.6.1";
-+  version = "3.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "desktop";
-     repo = "desktop";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-S4lWh+6tOP3hw5nAgg6i6//Sd+gaI2aQnoRDQzHsxUg=";
-+    hash = "sha256-HzfecIgPp/Hof5djWkKrrZD83Z0Afr1iC2WbzQrOyyI=";
-     fetchSubmodules = true;
-     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
-   };
+The way I'm reading this code is that it essentially "compiles" into a series of `||` so it should retain early cutoff.
