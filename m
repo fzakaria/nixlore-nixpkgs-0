@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.skanpage: enable all tesseract languages by default
-Date: Fri, 03 Jul 2026 12:04:47 +0000
-Message-ID: <538089.c4875930847@nixpkgs.nixlore.dev>
-In-Reply-To: <538089@nixpkgs.nixlore.dev>
-References: <538089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.6.3 -> 0.7.8
+Date: Fri, 03 Jul 2026 12:08:49 +0000
+Message-ID: <538081.r4625648209@nixpkgs.nixlore.dev>
+In-Reply-To: <538081@nixpkgs.nixlore.dev>
+References: <538081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538089#issuecomment-4875930847
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538081#pullrequestreview-4625648209
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's a problem. We should really not do this unconditionally for every language.
+Approved.
+
+Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
