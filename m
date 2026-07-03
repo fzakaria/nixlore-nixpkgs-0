@@ -1,21 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-26.05] cmake: 4.1.2 -> 4.1.6
-Date: Fri, 03 Jul 2026 20:17:52 +0000
-Message-ID: <537976.r4627906282@nixpkgs.nixlore.dev>
-In-Reply-To: <537976@nixpkgs.nixlore.dev>
-References: <537976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfk: 0.10.2 -> 0.14.19
+Date: Fri, 03 Jul 2026 20:44:55 +0000
+Message-ID: <537884.c4879249521@nixpkgs.nixlore.dev>
+In-Reply-To: <537884@nixpkgs.nixlore.dev>
+References: <537884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537976#pullrequestreview-4627906282
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537884#issuecomment-4879249521
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-diff: https://github.com/Kitware/CMake/compare/v4.1.2...v4.1.6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Changes LGTM. Built on `x86_64-linux` and `aarch64-linux`. Built a few dependencies.
+Command: `nixpkgs-review pr 537884`
+Commit: `a7dc04b8e09d6ba0c8430cdcc3b87ee2e29966b5`
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lfk
