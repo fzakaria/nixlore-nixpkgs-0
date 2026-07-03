@@ -1,10 +1,12 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lix: use `mesonCheckPhase` for `installCheckPhase`
-Date: Fri, 03 Jul 2026 23:34:11 +0000
-Message-ID: <538275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix: use `mesonCheckPhase` for `installCheckPhase`
+Date: Fri, 03 Jul 2026 23:34:12 +0000
+Message-ID: <538275.patch.22b5de3bae52@nixpkgs.nixlore.dev>
+In-Reply-To: <538275@nixpkgs.nixlore.dev>
+References: <538275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538275/commits/22b5de3bae52972d456a71fd5a10b0094ad34604
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +19,28 @@ Port of upstream [0] and [1].
 [0]: https://git.lix.systems/lix-project/lix/commit/e6da29ad6b6d15b67fdd6f862f2a939a4542ee7b
 [1]: https://git.lix.systems/lix-project/lix/commit/52872026fb77054c51a9b79c6ae93a17ecec8d89
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Emily <hello@emily.moe>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538275
-base-commit: 17aa0a067925f05408c35ff6a9710f8bf3e6b3e2
+ pkgs/tools/package-management/lix/common-lix.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index 924780ba78b5..0247befc396c 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -463,8 +463,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    flagsArray=($mesonInstallCheckFlags "''${mesonInstallCheckFlagsArray[@]}")
+-    meson test --no-rebuild "''${flagsArray[@]}"
++
++    (
++      unset -v preCheck preCheckHooks postCheck postCheckHooks
++      mesonCheckFlags=("''${mesonInstallCheckFlags[@]}")
++      mesonCheckPhase
++    )
++
+     runHook postInstallCheck
+   '';
+   hardeningDisable = [
