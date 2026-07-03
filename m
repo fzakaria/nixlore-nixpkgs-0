@@ -1,27 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6Packages: avoid using kdePackages
-Date: Fri, 03 Jul 2026 13:12:48 +0000
-Message-ID: <528151.rc3520065832@nixpkgs.nixlore.dev>
-In-Reply-To: <528151@nixpkgs.nixlore.dev>
-References: <528151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamlib: update hamlib to version 4.7.1
+Date: Fri, 03 Jul 2026 13:17:34 +0000
+Message-ID: <528494.c4876726286@nixpkgs.nixlore.dev>
+In-Reply-To: <528494@nixpkgs.nixlore.dev>
+References: <528494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528151#discussion_r3520065832
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494#issuecomment-4876726286
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/third-party/ktactilefeedback/default.nix b/pkgs/kde/third-party/ktactilefeedback/default.nix
-> @@ -27,22 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    # Library
->    dontWrapQtApps = true;
->  
-> -  cmakeFlags = [
-> +  extraCmakeFlags = [
->      # Need to run these post-install, so QML import path exists
-> -    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doInstallCheck)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Nit: no reason to remove the fixed-point recursive reference here.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7178
