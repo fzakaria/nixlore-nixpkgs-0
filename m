@@ -1,91 +1,24 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] rustPlatform.fetchCargoVendor: format after lib.extendMkDerivation restructuring
-Date: Fri, 03 Jul 2026 23:20:45 +0000
-Message-ID: <538272.patch.9144c6c4fb44@nixpkgs.nixlore.dev>
-In-Reply-To: <538272@nixpkgs.nixlore.dev>
-References: <538272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xaos: fix desktop file install
+Date: Fri, 03 Jul 2026 23:20:53 +0000
+Message-ID: <538273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272/commits/9144c6c4fb4491ca7192c88c355ca0f604fc4114
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-support/rust/fetch-cargo-vendor.nix | 55 ++++++++++---------
- 1 file changed, 29 insertions(+), 26 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #538018.
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index 192d6cf5b7eb..1e2e04ab450b 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -54,14 +54,18 @@ lib.extendMkDerivation {
- 
-   extendDrvArgs =
-     finalAttrs:
--{
--  name ? if finalAttrs ? pname && finalAttrs ? version then "${finalAttrs.pname}-${finalAttrs.version}" else "cargo-deps",
--  hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
--  nativeBuildInputs ? [ ],
--  ...
--}@args:
--
--# TODO: add asserts about pname version and name
-+    {
-+      name ?
-+        if finalAttrs ? pname && finalAttrs ? version then
-+          "${finalAttrs.pname}-${finalAttrs.version}"
-+        else
-+          "cargo-deps",
-+      hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
-+      nativeBuildInputs ? [ ],
-+      ...
-+    }@args:
-+
-+    # TODO: add asserts about pname version and name
-     {
-       inherit
-         hash
-@@ -104,24 +108,23 @@ lib.extendMkDerivation {
- 
-   transformDrv =
-     vendorStaging:
--    (
--runCommand "${lib.replaceString "-vendor-staging" "-vendor" vendorStaging.name}"
--  {
--    inherit vendorStaging;
--    nativeBuildInputs = [
--      fetchCargoVendorUtil
--      cargo
--      replaceWorkspaceValues
--    ];
--  }
--  ''
--    fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
--  ''
--    # TODO(@ShamrockLee): Remove after converting to stdenvNoCC.mkDerivation
--    ).overrideAttrs (
--      finalAttrs: previousAttrs:
-+    (runCommand "${lib.replaceString "-vendor-staging" "-vendor" vendorStaging.name}"
-       {
--        name = lib.replaceString "-vendor-staging" "-vendor" finalAttrs.vendorStaging.name;
-+        inherit vendorStaging;
-+        nativeBuildInputs = [
-+          fetchCargoVendorUtil
-+          cargo
-+          replaceWorkspaceValues
-+        ];
-       }
--    );
-+      ''
-+        fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
-+      ''
-+      # TODO(@ShamrockLee): Remove after converting to stdenvNoCC.mkDerivation
-+    ).overrideAttrs
-+      (
-+        finalAttrs: previousAttrs: {
-+          name = lib.replaceString "-vendor-staging" "-vendor" finalAttrs.vendorStaging.name;
-+        }
-+      );
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538273
+base-commit: b6a627afa7827eb8811e20094f6071cc382ae533
