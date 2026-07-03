@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: add smoke passthru test
-Date: Fri, 03 Jul 2026 00:41:35 +0000
-Message-ID: <534190.merged.1783039295@nixpkgs.nixlore.dev>
-In-Reply-To: <534190@nixpkgs.nixlore.dev>
-References: <534190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] TMP: staging-next experiment - DO NOT MERGE, ever
+Date: Fri, 03 Jul 2026 08:56:01 +0000
+Message-ID: <534162.closed.1783068961@nixpkgs.nixlore.dev>
+In-Reply-To: <534162@nixpkgs.nixlore.dev>
+References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534190
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2da40287384f481cf82d3df8aaaaca95d50a5820.
+Closed without merging.
