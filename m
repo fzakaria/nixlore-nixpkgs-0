@@ -1,24 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/manual: init example packaging guide
-Date: Fri, 03 Jul 2026 10:34:19 +0000
-Message-ID: <537480.rc3519278370@nixpkgs.nixlore.dev>
-In-Reply-To: <537480.rc3519180786@nixpkgs.nixlore.dev>
-References: <537480@nixpkgs.nixlore.dev> <537480.rc3519180786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 3.2.9 -> 3.3.6
+Date: Fri, 03 Jul 2026 10:54:16 +0000
+Message-ID: <537169.rc3519376893@nixpkgs.nixlore.dev>
+In-Reply-To: <537169.rc3513589118@nixpkgs.nixlore.dev>
+References: <537169@nixpkgs.nixlore.dev> <537169.rc3513589118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537480#discussion_r3519278370
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537169#discussion_r3519376893
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/index.md b/doc/languages-frameworks/index.md
-> @@ -2,6 +2,8 @@
->  
->  The [standard build environment](#chap-stdenv) makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accommodated by overriding the appropriate phases of `stdenv`. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
->  
-> +New to packaging? Start with [](#chap-first-package), then return here for the ecosystem you need.
+> diff --git a/pkgs/by-name/vu/vue-language-server/update.sh b/pkgs/by-name/vu/vue-language-server/update.sh
 
-Not sure what you mean by "entrypoint" its more like: "if you landed here"
-
-Personally don't agree on the DAG claim. Link structure is not a strict DAG. (Though there is no a graph written down anywhere) user workflows are non-linear
+I've seen you correctly force pushed the adjusted commit message. Do you plan to address this?
