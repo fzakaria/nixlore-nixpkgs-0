@@ -1,27 +1,32 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Delete duplicated code and make mkCoqDerivation a wrapper on top of mkRocqDerivation
-Date: Fri, 03 Jul 2026 09:32:04 +0000
-Message-ID: <537856.rc3518931780@nixpkgs.nixlore.dev>
-In-Reply-To: <537856.rc3518712965@nixpkgs.nixlore.dev>
-References: <537856@nixpkgs.nixlore.dev> <537856.rc3518712965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: build with pnpm 10
+Date: Fri, 03 Jul 2026 09:35:38 +0000
+Message-ID: <537778.c4874844924@nixpkgs.nixlore.dev>
+In-Reply-To: <537778@nixpkgs.nixlore.dev>
+References: <537778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537856#discussion_r3518931780
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537778#issuecomment-4874844924
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-> @@ -26,22 +26,31 @@ let
-> [...]
->            fetchzip
->            fetchurl
->            ;
->        };
-> -      mkCoqDerivation = lib.makeOverridable (callPackage ../build-support/coq { });
-> +      mkRocqDerivation = lib.makeOverridable (callPackage ../build-support/rocq { });
-> +      mkCoqDerivation =
-> +        args:
+I'm not sure why you don't get broken with nixpkgs-review:
 
-Would a solution just be that if you want to use this, you just do `mkRocqDerivation.override`? Or are you talking about the `.override` of any package built with `mkCoqDerivation`? And do you have a suggestion on how to do this better?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537778`
+Commit: `7b452b5d39284b6b3d1a89abddd8592b1fc44bd3`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- dorion
+
+The problem is `dorion` depends on `shelter` (since 82c1517ecf9d) that depends on insecure `pnpm_9`.
+Edit: it recently got merged in https://github.com/NixOS/nixpkgs/pull/490308
