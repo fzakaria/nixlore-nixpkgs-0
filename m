@@ -1,26 +1,41 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
-Date: Fri, 03 Jul 2026 00:28:32 +0000
-Message-ID: <537659.rc3516765844@nixpkgs.nixlore.dev>
-In-Reply-To: <537659.patch.45ecf43c516f@nixpkgs.nixlore.dev>
-References: <537659@nixpkgs.nixlore.dev> <537659.patch.45ecf43c516f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpclient: patch libexec fallback paths
+Date: Fri, 03 Jul 2026 00:28:41 +0000
+Message-ID: <537981.c4871545436@nixpkgs.nixlore.dev>
+In-Reply-To: <537981@nixpkgs.nixlore.dev>
+References: <537981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659#discussion_r3516765844
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537981#issuecomment-4871545436
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta-types.nix b/lib/meta-types.nix
-> @@ -145,7 +147,11 @@ lib.fix (self: {
->      in
->      {
->        name = "union<${concatStringsSep "," (map (t: t.name) types)}>";
-> -      verify = v: any (func: func v) funcs;
-> +      # Composed once at construction to avoid a closure allocation and an `any` primop call per verification.
-> +      verify = foldl' (
+## `nixpkgs-review` result
 
-This will require iterating through all elements, even if the first one evaluated to false.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Looking at `check-meta`, all of our calls are done with two elements. How about we just add a `types.either` and use it in `check-meta.nix`?
+Command: `nixpkgs-review pr 537981`
+Commit: `9fa6dd7cb9190bfee4d5bd1ecf45fff44d1dfe27`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpclient
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpclient
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gpclient
