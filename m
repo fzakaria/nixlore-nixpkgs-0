@@ -1,28 +1,75 @@
-From: "Darks1de42" <Darks1de42@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Autorecon: init at 0-unstable-2025-11-16
-Date: Fri, 03 Jul 2026 06:12:21 +0000
-Message-ID: <525356.rc3517828865@nixpkgs.nixlore.dev>
-In-Reply-To: <525356.rc3515647678@nixpkgs.nixlore.dev>
-References: <525356@nixpkgs.nixlore.dev> <525356.rc3515647678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gradio: 6.9.0 -> 6.19.0
+Date: Fri, 03 Jul 2026 15:41:00 +0000
+Message-ID: <525155.c4877744617@nixpkgs.nixlore.dev>
+In-Reply-To: <525155@nixpkgs.nixlore.dev>
+References: <525155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356#discussion_r3517828865
-X-GitHub-Login: Darks1de42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525155#issuecomment-4877744617
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autorecon/package.nix b/pkgs/by-name/au/autorecon/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +      }
-> +  '';
-> +
-> +  pythonImportsCheck = [ "autorecon" ];
-> +
-> +  meta = {
-> +    description = "AutoRecon is a multi-threaded network reconnaissance tool which performs automated enumeration of services. ";
-> +    license = lib.licenses.gpl3;
+## `nixpkgs-review` result
 
-I think it should be gpl3Only since it's from 2007 and has nothing with plus mentioned:
-https://github.com/AutoRecon/AutoRecon/blob/main/LICENSE
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525155`
+Commit: `23342d0553a2ee4603ff0037674e57291c26015c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-pdf
+- python313Packages.hf-gradio
+- python313Packages.smolagents
+- python313Packages.txtai
+- python314Packages.gradio
+- python314Packages.gradio-client
+- python314Packages.gradio-pdf
+- python314Packages.hf-gradio
+- python314Packages.smolagents
+- python314Packages.txtai
+- rembg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-pdf
+- python313Packages.hf-gradio
+- python313Packages.smolagents
+- python313Packages.txtai
+- python314Packages.gradio
+- python314Packages.gradio-client
+- python314Packages.gradio-pdf
+- python314Packages.hf-gradio
+- python314Packages.smolagents
+- python314Packages.txtai
+- rembg
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 11 packages built:
+
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-pdf
+- python313Packages.hf-gradio
+- python313Packages.smolagents
+- python314Packages.gradio
+- python314Packages.gradio-client
+- python314Packages.gradio-pdf
+- python314Packages.hf-gradio
+- python314Packages.smolagents
+- rembg
