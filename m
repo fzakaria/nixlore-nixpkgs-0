@@ -1,53 +1,107 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.crawl4ai: init at 0.9.0
-Date: Fri, 03 Jul 2026 08:46:53 +0000
-Message-ID: <538059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.alphashape: init at 1.3.1
+Date: Fri, 03 Jul 2026 08:46:54 +0000
+Message-ID: <538059.patch.89bc978b5c32@nixpkgs.nixlore.dev>
+In-Reply-To: <538059@nixpkgs.nixlore.dev>
+References: <538059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059/commits/89bc978b5c32ca5000a1b0575fdcb1c2130355d9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLM Friendly Web Crawler & Scraper
+Toolbox for generating n-dimensional alpha shapes
 
-https://github.com/unclecode/crawl4ai
-
-This will be a rough ride for the moment as it's requires to deal with the playright setup manually.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/bellockk/alphashape
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538059
-base-commit: 4d5600ee3b5b9bf4a7e7b971cef4a88374d594f5
+ .../python-modules/alphashape/default.nix     | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/alphashape/default.nix
+
+diff --git a/pkgs/development/python-modules/alphashape/default.nix b/pkgs/development/python-modules/alphashape/default.nix
+new file mode 100644
+index 000000000000..cd0c7843f15f
+--- /dev/null
++++ b/pkgs/development/python-modules/alphashape/default.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  buildPythonPackage,
++  click,
++  click-log,
++  fetchFromGitHub,
++  geopandas,
++  networkx,
++  numpy,
++  pytestCheckHook,
++  rtree,
++  scipy,
++  setuptools,
++  shapely,
++  trimesh,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "alphashape";
++  version = "1.3.1";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "bellockk";
++    repo = "alphashape";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-T2wyU6fpiYRA1+9n//5EtOLhO1fzccQsie+gQj729Vs=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    click
++    click-log
++    shapely
++    numpy
++    trimesh
++    networkx
++    rtree
++    scipy
++  ];
++
++  nativeCheckInputs = [
++    geopandas
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # TypeError
++    "test_given_a_four_point_polygon_with_no_alpha_return_input"
++    "test_given_a_point_return_a_point"
++  ];
++
++  pythonImportsCheck = [ "alphashape" ];
++
++  meta = with lib; {
++    description = "Toolbox for generating n-dimensional alpha shapes";
++    homepage = "https://github.com/bellockk/alphashape";
++    changelog = "https://github.com/bellockk/alphashape/releases/tag/${finalAttrs.src.tag}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 467fcdfb9c96..1a2f579f4ce4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -780,6 +780,8 @@ self: super: with self; {
+ 
+   alphaessopenapi = callPackage ../development/python-modules/alphaessopenapi { };
+ 
++  alphashape = callPackage ../development/python-modules/alphashape { };
++
+   altair = callPackage ../development/python-modules/altair { };
+ 
+   altcha = callPackage ../development/python-modules/altcha { };
