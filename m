@@ -1,46 +1,46 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
+Subject: [PATCH 1/1] picgo: 2.5.3 -> 3.0.0
 Date: Fri, 03 Jul 2026 20:59:19 +0000
-Message-ID: <538223.c4879304844@nixpkgs.nixlore.dev>
-In-Reply-To: <538223@nixpkgs.nixlore.dev>
-References: <538223@nixpkgs.nixlore.dev>
+Message-ID: <538234.patch.cc43c0f7e2cd@nixpkgs.nixlore.dev>
+In-Reply-To: <538234@nixpkgs.nixlore.dev>
+References: <538234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#issuecomment-4879304844
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538234/commits/cc43c0f7e2cd1894cf2bf10d0c985aa4b3868509
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
-
-Command: `nixpkgs-review pr 538223`
-Commit: [`871a2a1d4b9ca0c20eb083d538e4b4e3468ecfd9`](https://github.com/NixOS/nixpkgs/commit/871a2a1d4b9ca0c20eb083d538e4b4e3468ecfd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/871a2a1d4b9ca0c20eb083d538e4b4e3468ecfd9..pull/538223/head))
-Merge: [`2d78ff09ca361cc8bdc5c7c901bec22dab567778`](https://github.com/NixOS/nixpkgs/commit/2d78ff09ca361cc8bdc5c7c901bec22dab567778)
-
-Triggered by @lukas-sgx (68616614)
-Logs: https://github.com/lukas-sgx/nixpkgs-review-gha/actions/runs/28682961140/attempts/1
-
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/pi/picgo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-- nanoboyadvance
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nanoboyadvance
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- nanoboyadvance
+diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
+index 6692f1434b70..b0960b4b9968 100644
+--- a/pkgs/by-name/pi/picgo/package.nix
++++ b/pkgs/by-name/pi/picgo/package.nix
+@@ -18,20 +18,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "picgo";
+-  version = "2.5.3";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Molunerfinn";
+     repo = "PicGo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4Ih7PPBo6scJoUS8yTAR0iyG5vxNc/c0CCw5FGaIbHM=";
++    hash = "sha256-ruTgNgZsjpdu2Cc2Q4HxPdoQHUww1UTbvLazglaz75c=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) version src;
+     inherit pnpm;
+     pname = "picgo";
+-    hash = "sha256-tILvWDoHAN5XT1F/cJYgfeMzowuO/fhiughI+0FvHzc=";
++    hash = "sha256-IAuTtI0Ljm4+xCeMGIQAf7lK37CQ6qf7PJsksLIti7Q=";
+     fetcherVersion = 3; # lockfileVersion 9.0 corresponds to fetcherVersion 3
+   };
+ 
