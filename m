@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kkimdev" <kkimdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.6.0 -> 2026.6.1
-Date: Fri, 03 Jul 2026 21:50:10 +0000
-Message-ID: <537130.merged.1783115410@nixpkgs.nixlore.dev>
-In-Reply-To: <537130@nixpkgs.nixlore.dev>
-References: <537130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: fix desktop file name and StartupWMClass to match app_id
+Date: Fri, 03 Jul 2026 22:32:41 +0000
+Message-ID: <537240.c4879662905@nixpkgs.nixlore.dev>
+In-Reply-To: <537240@nixpkgs.nixlore.dev>
+References: <537240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537130
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537240#issuecomment-4879662905
+X-GitHub-Login: kkimdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c5a003d0bfc898a7904e4fe258f64e954830069.
+Superseded by #538256 (renamed branch to `fix-opencode-desktop-app-id`)
