@@ -1,23 +1,17 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] far2l: Enable plugins
-Date: Fri, 03 Jul 2026 03:50:51 +0000
-Message-ID: <536419.rc3517365105@nixpkgs.nixlore.dev>
-In-Reply-To: <536419.rc3516527477@nixpkgs.nixlore.dev>
-References: <536419@nixpkgs.nixlore.dev> <536419.rc3516527477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sigima: 1.1.4 -> 1.1.5
+Date: Fri, 03 Jul 2026 10:50:58 +0000
+Message-ID: <536545.r4625209180@nixpkgs.nixlore.dev>
+In-Reply-To: <536545@nixpkgs.nixlore.dev>
+References: <536545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536419#discussion_r3517365105
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536545#pullrequestreview-4625209180
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/is/isle-portable/package.nix b/pkgs/by-name/is/isle-portable/package.nix
-> @@ -18,7 +18,7 @@ let
->  
->    unpackedIso = runCommand "LEGO_ISLANDI-unpacked" { nativeBuildInputs = [ _7zz ]; } ''
->      mkdir "$out"
-> -    7zz x ${legoIslandIso} -o"$out"
-> +    ${_7zz}/bin/7zz x ${legoIslandIso} -o"$out"
+Approved.
 
-Anyway, I reverted this change. Judging from other similar updates in nixpkgs, it is not my responsibility to ensure this package is working after my changes.
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
