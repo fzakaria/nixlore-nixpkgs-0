@@ -1,17 +1,27 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-07-03
-Date: Fri, 03 Jul 2026 20:44:18 +0000
-Message-ID: <538117.r4627975424@nixpkgs.nixlore.dev>
-In-Reply-To: <538117@nixpkgs.nixlore.dev>
-References: <538117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: drop electron version pin
+Date: Fri, 03 Jul 2026 20:44:30 +0000
+Message-ID: <538084.c4879247813@nixpkgs.nixlore.dev>
+In-Reply-To: <538084@nixpkgs.nixlore.dev>
+References: <538084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538117#pullrequestreview-4627975424
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538084#issuecomment-4879247813
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538084`
+Commit: `276f50ae6695bf6258907dea1e826a8f6c959135`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obsidian
