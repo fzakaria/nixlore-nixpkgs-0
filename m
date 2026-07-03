@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_build2_0.17.0_=E2=86=92_0.18.1?=
-Date: Thu, 02 Jul 2026 23:41:41 +0000
-Message-ID: <510888.closed.1783035701@nixpkgs.nixlore.dev>
-In-Reply-To: <510888@nixpkgs.nixlore.dev>
-References: <510888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 4.1.2 -> 4.2.3
+Date: Fri, 03 Jul 2026 13:58:35 +0000
+Message-ID: <510840.c4877026601@nixpkgs.nixlore.dev>
+In-Reply-To: <510840@nixpkgs.nixlore.dev>
+References: <510840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510888
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510840#issuecomment-4877026601
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This one bumps to 4.3.4 https://github.com/NixOS/nixpkgs/pull/529977
+Both attempts will likely be futile without some Matrix coordination. 
+As you can see, PRs can easily be ignored for months.
