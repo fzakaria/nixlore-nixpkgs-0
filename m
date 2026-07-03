@@ -1,41 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.74.0 -> 0.74.2
-Date: Fri, 03 Jul 2026 17:34:18 +0000
-Message-ID: <538171.patch.1355a38d2d30@nixpkgs.nixlore.dev>
-In-Reply-To: <538171@nixpkgs.nixlore.dev>
-References: <538171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.warnOnInstantiate: only warn when instantiating
+Date: Fri, 03 Jul 2026 17:36:24 +0000
+Message-ID: <538143.c4878370889@nixpkgs.nixlore.dev>
+In-Reply-To: <538143@nixpkgs.nixlore.dev>
+References: <538143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538171/commits/1355a38d2d3040cd0dfabade997fadfa1cf02984
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#issuecomment-4878370889
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.74.0...v0.74.2
+Personally, I'd only expect passthrus to warn when they _actually_ depends on the deprecated drv's instantiation, which should already be there case.
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.74.2
----
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If I wanted everything under a package to warn, including its passthrus, then I wouldn't (intuitively) choose a function named "on instantiate".
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 55919ad5b4cd..1f342526688d 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -73,13 +73,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.74.0";
-+  version = "0.74.2";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lichQPWqlphUjod3nsqJokDFIIEiwIykc9fWjSn5fzs=";
-+    hash = "sha256-+BGWZzw6a8Fp8NlhtbX81OA3hCTcQ9r6nLuXTsbXCZ8=";
-   };
- 
-   overrideModAttrs = final: prev: {
+Perhaps there's a secondary demand for a _"warn on any kind of use, except nix search metadata"_ function? (Which to me seems unrelated to instantiation)
