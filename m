@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matrix-authentication-service: fail read secret file
-Date: Fri, 03 Jul 2026 04:30:33 +0000
-Message-ID: <537365.c4872602446@nixpkgs.nixlore.dev>
-In-Reply-To: <537365@nixpkgs.nixlore.dev>
-References: <537365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-kms: 3.9.0 -> 3.14.0
+Date: Fri, 03 Jul 2026 06:54:38 +0000
+Message-ID: <537551.c4873467304@nixpkgs.nixlore.dev>
+In-Reply-To: <537551@nixpkgs.nixlore.dev>
+References: <537551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537365#issuecomment-4872602446
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537551#issuecomment-4873467304
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks for your help, I updated pr #537261 according to this
+Done already by 7fb989d71db3a347c90bf9a37221326f6dc481f0
