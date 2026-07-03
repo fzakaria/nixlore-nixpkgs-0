@@ -1,15 +1,30 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkroot-utils: init at 0.5.3
-Date: Fri, 03 Jul 2026 09:30:57 +0000
-Message-ID: <536717.c4874794968@nixpkgs.nixlore.dev>
-In-Reply-To: <536717@nixpkgs.nixlore.dev>
-References: <536717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: 6.1.0 -> 6.2.0
+Date: Fri, 03 Jul 2026 09:42:55 +0000
+Message-ID: <536575.c4874903164@nixpkgs.nixlore.dev>
+In-Reply-To: <536575@nixpkgs.nixlore.dev>
+References: <536575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536717#issuecomment-4874794968
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536575#issuecomment-4874903164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the conflict by dropping a commit that must've snuck in in a rebase. Also squashed everything into a single init commit.
+@hrenard wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hrenard is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hrenard is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
