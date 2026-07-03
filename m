@@ -1,49 +1,41 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lib/testing: don't require kvm if only containers are specified
-Date: Fri, 03 Jul 2026 23:20:23 +0000
-Message-ID: <538271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lib/testing: `builtins.length (lib.attrNames ...) > 0 -> != to the empty set
+Date: Fri, 03 Jul 2026 23:20:24 +0000
+Message-ID: <538271.patch.244057cf9fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <538271@nixpkgs.nixlore.dev>
+References: <538271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271/commits/244057cf9fe516aad51a689de8519daedf49dc97
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows containers to be run on systems that don't have the `kvm` feature enabled, like VMs that don't support nested virt.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538271
-base-commit: 25fd1e288cf81a80bb44864d8db7f45778c4386a
+ nixos/lib/testing/run.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index 0b35007f0c0b..b8a850489ffe 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -35,8 +35,7 @@ let
+     options = {
+       devnet = mkOption {
+         type = types.bool;
+-        default =
+-          builtins.length (lib.attrNames containers) > 0 && builtins.length (lib.attrNames nodes) > 0;
++        default = containers != { } && nodes != { };
+         defaultText = lib.literalMD "`true` if both VMs and containers are present.";
+         description = ''
+           This heuristic setting that assumes that the majority of tests requires VMs and containers
+@@ -52,7 +51,7 @@ let
+       };
+       uid-range = mkOption {
+         type = types.bool;
+-        default = builtins.length (lib.attrNames containers) > 0;
++        default = containers != { };
+         defaultText = lib.literalMD "`true` if containers are present.";
+         description = "Containers use systemd-nspawn, which requires pid 0 inside of the sandbox. `uid-range` enables that.";
+       };
