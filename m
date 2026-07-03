@@ -1,23 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc/fixed-point-arguments: add an example of wrapping with transformDrv and miscelaneous fixes
-Date: Fri, 03 Jul 2026 12:16:01 +0000
-Message-ID: <537881.rc3519778797@nixpkgs.nixlore.dev>
-In-Reply-To: <537881.patch.1c8c1cc2a796@nixpkgs.nixlore.dev>
-References: <537881@nixpkgs.nixlore.dev> <537881.patch.1c8c1cc2a796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vips: 8.18.2 -> 8.18.3
+Date: Fri, 03 Jul 2026 12:16:18 +0000
+Message-ID: <537730.merged.1783080978@nixpkgs.nixlore.dev>
+In-Reply-To: <537730@nixpkgs.nixlore.dev>
+References: <537730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537881#discussion_r3519778797
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537730
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
-> @@ -3,6 +3,10 @@
->  `stdenv.mkDerivation` also accepts a [fixed-point function](#function-library-lib.fixedPoints.fix) instead of a plain attribute set:
->  
->  ```nix
-> +{
-> +  stdetv,
-
-typo ?
+Merged into release-26.05 as f915bb397406d6214028c84dda64b7e4c1935a09.
