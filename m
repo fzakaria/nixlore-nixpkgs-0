@@ -1,66 +1,38 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: 6.1.2 -> 6.2.2
-Date: Fri, 03 Jul 2026 08:57:07 +0000
-Message-ID: <538064.patch.522d597d2af7@nixpkgs.nixlore.dev>
-In-Reply-To: <538064@nixpkgs.nixlore.dev>
-References: <538064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.crawl4ai: init at 0.9.0
+Date: Fri, 03 Jul 2026 09:06:44 +0000
+Message-ID: <538059.c4874607354@nixpkgs.nixlore.dev>
+In-Reply-To: <538059@nixpkgs.nixlore.dev>
+References: <538059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538064/commits/522d597d2af77e49db2856af82e6cba00350f4d0
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538059#issuecomment-4874607354
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost-desktop/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 89dde4b56f85..df0057ea8468 100644
---- a/pkgs/by-name/ma/mattermost-desktop/package.nix
-+++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildNpmPackage,
--  electron_40,
-+  electron_41,
-   makeWrapper,
-   testers,
-   mattermost-desktop,
-@@ -10,21 +10,21 @@
- }:
- 
- let
--  electron = electron_40;
-+  electron = electron_41;
- in
- 
- buildNpmPackage rec {
-   pname = "mattermost-desktop";
--  version = "6.1.2";
-+  version = "6.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "desktop";
-     tag = "v${version}";
--    hash = "sha256-EI1bDSiWdLCXlhUk1CmbUyYU7giey366cZLuhs0qtqY=";
-+    hash = "sha256-KSyFJrYy+pueSrX20SPBoudWfiHmy5L2O8TdzLJRiYk=";
-   };
- 
--  npmDepsHash = "sha256-7XUZ2rt2fZiQNpW8iHnNDbCSuK4/srWqIEKOKM6xty8=";
-+  npmDepsHash = "sha256-70TBP4iDKuF4X9Tf0tsbUQ3N7bluoPn65OdfdcWin4Y=";
-   npmBuildScript = "build-prod";
-   makeCacheWritable = true;
- 
-@@ -47,7 +47,7 @@ buildNpmPackage rec {
-     chmod -R u+w electron-dist
- 
-     npm exec electron-builder -- \
--        --config electron-builder.json \
-+        --config electron-builder.ts \
-         --dir \
-         -c.electronDist=electron-dist \
-         -c.electronVersion=${electron.version}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538059`
+Commit: `2fa7554065defd166e019426849ace88d7dc8a73`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.alphashape
+- python313Packages.crawl4ai
+- python313Packages.fake-http-header
+- python313Packages.patchright
+- python313Packages.tf-playwright-stealth
+- python313Packages.unclecode-litellm
+- python314Packages.alphashape
+- python314Packages.crawl4ai
+- python314Packages.fake-http-header
+- python314Packages.patchright
+- python314Packages.tf-playwright-stealth
+- python314Packages.unclecode-litellm
