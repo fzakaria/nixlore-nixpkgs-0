@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddccontrol-db: 20260611 -> 20260702
-Date: Fri, 03 Jul 2026 16:07:20 +0000
-Message-ID: <537945.merged.1783094840@nixpkgs.nixlore.dev>
-In-Reply-To: <537945@nixpkgs.nixlore.dev>
-References: <537945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 26.6.0 -> 26.7.0
+Date: Fri, 03 Jul 2026 16:18:56 +0000
+Message-ID: <537949.r4627063848@nixpkgs.nixlore.dev>
+In-Reply-To: <537949@nixpkgs.nixlore.dev>
+References: <537949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537945
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537949#pullrequestreview-4627063848
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce51d0b53ef2e69b220e996baa49bda5ca1b6f02.
+Approved.
+
+Reviewed-by: yash-garg <yash-garg@users.noreply.github.com>
