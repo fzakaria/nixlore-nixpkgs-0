@@ -1,47 +1,54 @@
-From: "chojs23" <chojs23@users.noreply.github.com>
+From: "Neo" <chojs990222@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] concord-tui: 2.2.7 -> 2.2.12
-Date: Fri, 03 Jul 2026 03:06:46 +0000
-Message-ID: <538016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] concord-tui: 2.2.7 -> 2.2.12
+Date: Fri, 03 Jul 2026 03:06:47 +0000
+Message-ID: <538016.patch.4056e9ae9e85@nixpkgs.nixlore.dev>
+In-Reply-To: <538016@nixpkgs.nixlore.dev>
+References: <538016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538016/commits/4056e9ae9e85c26b7d9e35df87c78a1b8222144f
 X-GitHub-Login: chojs23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538016
-base-commit: 7008f632a9c5162d4ad399018ba10ffd13af4c90
+ pkgs/by-name/co/concord-tui/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
+index ea8bf1c28fd9..b8dfebebee76 100644
+--- a/pkgs/by-name/co/concord-tui/package.nix
++++ b/pkgs/by-name/co/concord-tui/package.nix
+@@ -10,16 +10,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "concord-tui";
+-  version = "2.2.7";
++  version = "2.2.12";
+ 
+   src = fetchFromGitHub {
+     owner = "chojs23";
+     repo = "concord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WSZsN1+ZhFWTHl9BvKERrr0lQj06N392Jo2nYjNm5QY=";
++    hash = "sha256-oohoQIShX6zZC4fEPQnkvJVqhJSmU21ZrbfN9bDTnQI=";
+   };
+ 
+-  cargoHash = "sha256-LJnwO9507nLptKARCih58+wKrHzLGu+qQ/guf1oezX8=";
++  cargoHash = "sha256-TFjph7qSc3dHaMRUC7kUwvblfB8zdyvcMT16aHFm8wo=";
+ 
+   buildInputs = [
+     opus
+@@ -40,7 +40,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Feature-rich TUI client for Discord, written in Rust";
+     homepage = "https://github.com/chojs23/concord";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ Simon-Weij ];
++    maintainers = with lib.maintainers; [
++      Simon-Weij
++      neo
++    ];
+     mainProgram = "concord";
+   };
+ })
