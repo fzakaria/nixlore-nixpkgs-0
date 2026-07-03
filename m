@@ -1,80 +1,60 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.59.0 -> 0.60.0
-Date: Fri, 03 Jul 2026 18:19:20 +0000
-Message-ID: <538181.c4878573604@nixpkgs.nixlore.dev>
-In-Reply-To: <538181@nixpkgs.nixlore.dev>
-References: <538181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus: disable Python 2 bindings
+Date: Fri, 03 Jul 2026 18:21:17 +0000
+Message-ID: <538185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538181#issuecomment-4878573604
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538185
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Disable ibus' Python 2 binding path explicitly.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+IBus 1.5.33 defaults `--enable-python2`; if `python2` is not found, upstream `configure.ac` falls back to `PYTHON2=$PYTHON`. In nixpkgs that means the Python 2 and Python 3 pygobject override installs both target the Python 3 output path and can race over `gi/overrides/IBus.py` during parallel install.
 
-Command: `nixpkgs-review pr 538181`
-Commit: [`9e8564fb057f5cf3e8171653c099eaf33c96c5fa`](https://github.com/NixOS/nixpkgs/commit/9e8564fb057f5cf3e8171653c099eaf33c96c5fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e8564fb057f5cf3e8171653c099eaf33c96c5fa..pull/538181/head))
-Merge: [`39b9daae7807be69e631001f34b6135130990f42`](https://github.com/NixOS/nixpkgs/commit/39b9daae7807be69e631001f34b6135130990f42)
+This keeps parallel builds enabled and removes the duplicate install target instead of serializing the whole package or the pygobject directory.
 
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28676565391/attempts/1
+Local validation:
+- `nix build -L .#ibus .#ibusMinimal`
+- `nix fmt -- pkgs/by-name/ib/ibus/package.nix`
+- `./ci/nixpkgs-vet.sh master https://github.com/NixOS/nixpkgs.git`
 
----
-### `x86_64-linux`
-:x: 1 package failed to build:
+nixpkgs-review-gha is running: https://github.com/caniko/nixpkgs-review-gha/actions/runs/28678522360
 
-- tmuxp
-:white_check_mark: 6 packages built:
+## Things done
 
-- arsenal
-- python313Packages.libtmux
-- python313Packages.presenterm-export
-- python314Packages.libtmux
-- python314Packages.presenterm-export
-- tmuxPlugins.tmux-window-name
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `aarch64-linux`
-:x: 1 package failed to build:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- tmuxp
-:white_check_mark: 6 packages built:
-
-- arsenal
-- python313Packages.libtmux
-- python313Packages.presenterm-export
-- python314Packages.libtmux
-- python314Packages.presenterm-export
-- tmuxPlugins.tmux-window-name
-
----
-### `x86_64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- tmuxp
-:white_check_mark: 6 packages built:
-
-- arsenal
-- python313Packages.libtmux
-- python313Packages.presenterm-export
-- python314Packages.libtmux
-- python314Packages.presenterm-export
-- tmuxPlugins.tmux-window-name
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- tmuxp
-:white_check_mark: 6 packages built:
-
-- arsenal
-- python313Packages.libtmux
-- python313Packages.presenterm-export
-- python314Packages.libtmux
-- python314Packages.presenterm-export
-- tmuxPlugins.tmux-window-name
+GitHub: https://github.com/NixOS/nixpkgs/pull/538185
+base-commit: 85d4c37e51bbc2357fcaa82c8f84cc9157386e13
