@@ -1,23 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/stage: abort lazily in internallyDisallowedAttrPathsOverlay
-Date: Fri, 03 Jul 2026 15:46:56 +0000
-Message-ID: <537799.rc3520857129@nixpkgs.nixlore.dev>
-In-Reply-To: <537799.rc3517812738@nixpkgs.nixlore.dev>
-References: <537799@nixpkgs.nixlore.dev> <537799.rc3517812738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: 2.4.0 -> 2.4.1
+Date: Fri, 03 Jul 2026 15:47:45 +0000
+Message-ID: <537713.r4626921547@nixpkgs.nixlore.dev>
+In-Reply-To: <537713@nixpkgs.nixlore.dev>
+References: <537713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537799#discussion_r3520857129
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537713#pullrequestreview-4626921547
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -319,15 +319,27 @@ let
->      if config.attrPathsDisallowedForInternalUse == [ ] then
->        { }
->      else
-> +      let
-> +        # Similar to lib.warnOnInstantiate, but additionally allows reading `version` and `passthru`
+Approved.
 
-If https://github.com/NixOS/nixpkgs/pull/538143 gets positive feedback I'll follow a similar approach here and/or try to extract a common implementation (`applyOnInstantiate`?).
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
