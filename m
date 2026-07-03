@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: Bump electron version to 42
-Date: Fri, 03 Jul 2026 14:50:18 +0000
-Message-ID: <538132.merged.1783090218@nixpkgs.nixlore.dev>
-In-Reply-To: <538132@nixpkgs.nixlore.dev>
-References: <538132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pocket-casts: Bump electron version to 42
+Date: Fri, 03 Jul 2026 14:51:10 +0000
+Message-ID: <538137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538132
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b4e759e84353279524e23661cd1622f76df6ed.
+Bot-based backport to `release-26.05`, triggered by a label in #538132.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538137
+base-commit: 6bcdf817ea7bcced3a37a1766183d6035e34e961
