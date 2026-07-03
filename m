@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fvm: 4.1.1 -> 4.1.2
-Date: Fri, 03 Jul 2026 07:09:47 +0000
-Message-ID: <538044.patch.d92d1ddb6b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <538044@nixpkgs.nixlore.dev>
-References: <538044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 13.27.0 -> 13.27.4
+Date: Fri, 03 Jul 2026 07:14:13 +0000
+Message-ID: <537957.c4873682135@nixpkgs.nixlore.dev>
+In-Reply-To: <537957@nixpkgs.nixlore.dev>
+References: <537957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538044/commits/d92d1ddb6b7a07e77bcc371fdaab6fc4e8ebaef5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537957#issuecomment-4873682135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fv/fvm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fv/fvm/package.nix b/pkgs/by-name/fv/fvm/package.nix
-index 8edb7b4aefd5..21bcd18bfeee 100644
---- a/pkgs/by-name/fv/fvm/package.nix
-+++ b/pkgs/by-name/fv/fvm/package.nix
-@@ -9,13 +9,13 @@
- }:
- 
- let
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "leoafarias";
-     repo = "fvm";
-     tag = version;
--    hash = "sha256-5XQK90aJ32A74FWV9ukwg0lRmRUU62ENy2SEjwsu+Os=";
-+    hash = "sha256-Kyxyt2UsrQ6Bc6EuYJjpEFdYwcus2/bcVrWsd/gs3Ok=";
-   };
- in
- buildDartApplication {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537957`
+Commit: `afd9ab832d2dd447f22d59161070005f2b4d154a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnspec
