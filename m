@@ -1,19 +1,15 @@
-From: "praseodym" <praseodym@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 2.7.5 -> 3.0.0
-Date: Fri, 03 Jul 2026 08:48:38 +0000
-Message-ID: <537930.c4874453422@nixpkgs.nixlore.dev>
-In-Reply-To: <537930@nixpkgs.nixlore.dev>
-References: <537930@nixpkgs.nixlore.dev>
+Subject: Re: Electron 40 EOL
+Date: Fri, 03 Jul 2026 08:57:21 +0000
+Message-ID: <537847.c4874526627@nixpkgs.nixlore.dev>
+In-Reply-To: <537847@nixpkgs.nixlore.dev>
+References: <537847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537930#issuecomment-4874453422
-X-GitHub-Login: praseodym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537847#issuecomment-4874526627
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to [search.nixpkgs.org](https://search.nixos.org/packages?channel=26.05&query=jellyfin-ffmpeg#show=jellyfin-ffmpeg) jellyfin-ffmpeg does include ffprobe and I can confirm it with `nix shell`:
-```
-> nix shell nixpkgs#jellyfin-ffmpeg --command ffprobe --version
-ffprobe version 7.1.4-Jellyfin Copyright (c) 2007-2026 the FFmpeg developers
-```
+mattermost-desktop: #538064
