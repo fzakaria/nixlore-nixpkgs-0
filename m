@@ -1,60 +1,51 @@
-From: "hz2" <hz2@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gtsam
-Date: Fri, 03 Jul 2026 17:13:59 +0000
-Message-ID: <538168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.17 -> 3.2.18
+Date: Fri, 03 Jul 2026 17:14:54 +0000
+Message-ID: <538115.c4878260934@nixpkgs.nixlore.dev>
+In-Reply-To: <538115@nixpkgs.nixlore.dev>
+References: <538115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538168
-X-GitHub-Login: hz2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538115#issuecomment-4878260934
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## :white_check_mark: `nixpkgs-review` result for [#538115](https://github.com/NixOS/nixpkgs/pull/538115)
 
-[GTSAM](https://github.com/borglab/gtsam) (Georgia Tech Smoothing and
-Mapping) is a widely-used C++ library for factor-graph-based optimization,
-underlying a large fraction of open-source SLAM/robotics/structure-from-
-motion work (ORB-SLAM-adjacent tooling, many ROS packages, various academic
-SLAM stacks). BSD-3-Clause licensed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-nixpkgs currently has no `gtsam` package (confirmed via `nix search nixpkgs
-gtsam`, zero results) and I couldn't find any prior packaging discussion.
+Command: `nixpkgs-review pr 538115`
+Commit: [`91c209262d84fbb375fcc6ce1310dcef74061030`](https://github.com/NixOS/nixpkgs/commit/91c209262d84fbb375fcc6ce1310dcef74061030) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91c209262d84fbb375fcc6ce1310dcef74061030..pull/538115/head))
+Merge: [`87fcd4a4116878a40d485df713371a64d7023030`](https://github.com/NixOS/nixpkgs/commit/87fcd4a4116878a40d485df713371a64d7023030)
 
-## Packaging notes from getting it building under Nix myself
-
-I've been building GTSAM as a standalone flake derivation (not yet proposed
-here, wanted to raise this issue first) and ran into a few things worth
-flagging for whoever picks this up:
-
-- **Boost is only optional on unreleased dev trunk, not the latest tag.**
-  `GTSAM_ENABLE_BOOST_SERIALIZATION` / `GTSAM_USE_BOOST_FEATURES` (both
-  default ON) were merged 2026-05-24 and let the whole Boost dependency be
-  dropped, but the latest tag (4.2.2, 2026-06-30) predates that merge - at
-  that tag, `cmake/HandleBoost.cmake` unconditionally requires Boost with
-  `FATAL_ERROR` if missing. So packaging against a stable tag today means
-  keeping Boost as a dependency; dropping it means tracking an unreleased
-  commit, which is more maintenance burden than nixpkgs typically wants for
-  a new package. Might be worth waiting for (or asking upstream about) a
-  tag that includes this, rather than packaging trunk.
-- `GTSAM_WITH_TBB` is a separate optional flag (default ON), fine to disable
-  for a smaller closure.
-- The build has other common toggles worth setting explicitly for a
-  library-only package: `GTSAM_BUILD_TESTS`, `GTSAM_BUILD_EXAMPLES_ALWAYS`,
-  `GTSAM_BUILD_PYTHON`, `GTSAM_BUILD_UNSTABLE` (all default ON except
-  Python).
-- Ran into an upstream bug independent of Nix: the vendored
-  `gtsam/3rdparty/cephes` math library isn't linked against libm itself
-  despite calling libm functions directly, which can crash the dynamic
-  linker under certain link orders. Filed
-  [borglab/gtsam#2590](https://github.com/borglab/gtsam/pull/2590) for
-  that; shouldn't block packaging (workaroundable via
-  `CMAKE_SHARED_LINKER_FLAGS`) but worth knowing about if `libcephes-gtsam`
-  loading crashes come up.
-
-Happy to share the working (if currently unreleased-commit-pinned) flake
-derivation with whoever wants to pick this up once there's a good tag to
-target.
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/28674171957/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/538168
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
