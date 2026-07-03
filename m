@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] TMP: staging-next experiment - DO NOT MERGE, ever
-Date: Fri, 03 Jul 2026 08:56:01 +0000
-Message-ID: <534162.closed.1783068961@nixpkgs.nixlore.dev>
-In-Reply-To: <534162@nixpkgs.nixlore.dev>
-References: <534162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] katvan: init at 0.12.1
+Date: Fri, 03 Jul 2026 16:47:29 +0000
+Message-ID: <534314.merged.1783097249@nixpkgs.nixlore.dev>
+In-Reply-To: <534314@nixpkgs.nixlore.dev>
+References: <534314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534314
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0c190cd98e1f30cdbeff0ca149b2b17564a4a30e.
