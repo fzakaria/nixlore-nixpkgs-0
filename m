@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adif-multitool: 0.1.20 -> 0.1.22
-Date: Fri, 03 Jul 2026 20:01:58 +0000
-Message-ID: <525679.c4879066951@nixpkgs.nixlore.dev>
+Date: Fri, 03 Jul 2026 20:07:08 +0000
+Message-ID: <525679.merged.1783109228@nixpkgs.nixlore.dev>
 In-Reply-To: <525679@nixpkgs.nixlore.dev>
 References: <525679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525679#issuecomment-4879066951
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525679
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525679`
-Commit: `08c56e4d4f520fb718fbeb7e09df74dd63b1cd52`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- adif-multitool
+Merged into master as 0c27858cdcbb807317881ba1e6703cfdbe0e2ed4.
