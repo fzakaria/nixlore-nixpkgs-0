@@ -1,15 +1,23 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Delete duplicated code and make mkCoqDerivation a wrapper on top of mkRocqDerivation
-Date: Fri, 03 Jul 2026 08:44:04 +0000
-Message-ID: <537856.c4874419113@nixpkgs.nixlore.dev>
-In-Reply-To: <537856@nixpkgs.nixlore.dev>
-References: <537856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cups3: Init Module and Packages
+Date: Fri, 03 Jul 2026 08:47:04 +0000
+Message-ID: <537916.r4624334445@nixpkgs.nixlore.dev>
+In-Reply-To: <537916@nixpkgs.nixlore.dev>
+References: <537916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537856#issuecomment-4874419113
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537916#pullrequestreview-4624334445
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am surprised that this has changed the derivations and required rebuilding, but at least it doesn't seem to break anything (would have to be double-checked with the Coq Nix Toolbox CI).
+Changes requested.
+
+Not looking at the code yet, something very weird is going on with the commit ordering. You have states in between that fail to eval, which will be exceedingly irritating should anyone have to bisect stuff in the future.
+
+Typical ordering is:
+- package additions (one commit per new package, ordered according to the dependency tree)
+- module additions (one commit per new module - including module registration in the module init commits, ordered according to the dependency tree)
+- test additions (one commit per new test - including registration)
+- add tests to package `passthru.tests`
