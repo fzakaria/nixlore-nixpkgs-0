@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-gateway: 2.19.0 -> 3.0.1
-Date: Fri, 03 Jul 2026 20:29:22 +0000
-Message-ID: <538212.r4627937834@nixpkgs.nixlore.dev>
-In-Reply-To: <538212@nixpkgs.nixlore.dev>
-References: <538212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-07-03
+Date: Fri, 03 Jul 2026 20:30:56 +0000
+Message-ID: <538117.r4627941563@nixpkgs.nixlore.dev>
+In-Reply-To: <538117@nixpkgs.nixlore.dev>
+References: <538117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538212#pullrequestreview-4627937834
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538117#pullrequestreview-4627941563
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
