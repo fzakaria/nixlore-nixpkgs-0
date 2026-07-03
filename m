@@ -1,15 +1,15 @@
-From: "inomish" <inomish@users.noreply.github.com>
+From: "Kansattica" <Kansattica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: 2.2.7 -> 2.2.12
-Date: Fri, 03 Jul 2026 17:39:58 +0000
-Message-ID: <538016.c4878388341@nixpkgs.nixlore.dev>
-In-Reply-To: <538016@nixpkgs.nixlore.dev>
-References: <538016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.1.8 -> 8.2.2
+Date: Fri, 03 Jul 2026 17:40:20 +0000
+Message-ID: <537906.c4878390504@nixpkgs.nixlore.dev>
+In-Reply-To: <537906@nixpkgs.nixlore.dev>
+References: <537906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538016#issuecomment-4878388341
-X-GitHub-Login: inomish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537906#issuecomment-4878390504
+X-GitHub-Login: Kansattica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only reliable way to get a fully up-to-date version is the flake in the repository. Or you'll need to slow down releases by making less frequent, larger releases. But that might be annoying just for nixpkgs.
+Still not passing review, looking into it.
