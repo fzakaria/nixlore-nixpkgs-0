@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-exploretraces-app: 2.0.4 -> 2.1.0
-Date: Fri, 03 Jul 2026 22:23:57 +0000
-Message-ID: <538254.patch.7c2e39f2a3db@nixpkgs.nixlore.dev>
-In-Reply-To: <538254@nixpkgs.nixlore.dev>
-References: <538254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] wol: fix Darwin build with gnu17
+Date: Fri, 03 Jul 2026 22:24:35 +0000
+Message-ID: <538255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538254/commits/7c2e39f2a3dba3c14150905ff0672f1220c8ff95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-exploretraces-app/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #519842.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-index 60ecc076f2ee..fae8aecd7ace 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-exploretraces-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-exploretraces-app";
--  version = "2.0.4";
--  zipHash = "sha256-pNmHq7kRlpucwd2taNaPa/m3+yBPUJwBLFoWpxe8eVQ=";
-+  version = "2.1.0";
-+  zipHash = "sha256-RKcA+boUtcyLlimXOPPkskR38KgN1LcT6tXG5iF61jI=";
-   meta = {
-     description = "Opinionated traces app";
-     license = lib.licenses.agpl3Only;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538255
+base-commit: 3d3618ab18e46deba6094d3a5e206e0768722293
