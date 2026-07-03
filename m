@@ -1,28 +1,28 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gtksourceview4: enable __structuredAttrs, strictDeps, checks
-Date: Fri, 03 Jul 2026 11:00:45 +0000
-Message-ID: <538088.patch.e3f6b42e4181@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gtksourceview5: enable __structuredAttrs, strictDeps
+Date: Fri, 03 Jul 2026 11:00:46 +0000
+Message-ID: <538088.patch.7595a7a03a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <538088@nixpkgs.nixlore.dev>
 References: <538088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538088/commits/e3f6b42e41814fafdd4b77acbe6a522f9996e216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538088/commits/7595a7a03a5d7dc76f8485a93fcc0b1ba5573805
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtksourceview/4.x.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gtksourceview/5.x.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
-index aa57a11453f7..74c2c68efada 100644
---- a/pkgs/development/libraries/gtksourceview/4.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/4.x.nix
-@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index 4e63c082a5ad..e75b616bbb55 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "gtksourceview";
-   version = "4.8.4";
+   version = "5.20.0";
  
 +  __structuredAttrs = true;
 +  strictDeps = true;
@@ -30,22 +30,11 @@ index aa57a11453f7..74c2c68efada 100644
    outputs = [
      "out"
      "dev"
-@@ -70,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-     gobject-introspection
+@@ -55,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
      vala
+     gi-docgen
+     gtk4 # for gtk4-update-icon-cache checked during configure
 +    libxml2 # xmllint
    ];
  
    buildInputs = [
-@@ -100,9 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace "if generate_vapi" "if false"
-   '';
- 
--  # Broken by PCRE 2 bump in GLib.
--  # https://gitlab.gnome.org/GNOME/gtksourceview/-/issues/283
--  doCheck = false;
-+  doCheck = stdenv.hostPlatform.isLinux;
- 
-   checkPhase = ''
-     runHook preCheck
