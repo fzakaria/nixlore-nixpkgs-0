@@ -1,15 +1,19 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samrewritten: 1.4.3 -> 1.4.4
-Date: Sat, 04 Jul 2026 00:30:28 +0000
-Message-ID: <538238.c4880007115@nixpkgs.nixlore.dev>
-In-Reply-To: <538238@nixpkgs.nixlore.dev>
-References: <538238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.29.24 -> 1.29.25
+Date: Sat, 04 Jul 2026 00:36:14 +0000
+Message-ID: <538165.r4628560990@nixpkgs.nixlore.dev>
+In-Reply-To: <538165@nixpkgs.nixlore.dev>
+References: <538165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538238#issuecomment-4880007115
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538165#pullrequestreview-4628560990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
