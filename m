@@ -1,15 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_nanoboyadvance:_1.8.2_=E2=86=92_1.8.3-unstable-?= =?utf-8?q?2026-05-17?=
-Date: Sat, 04 Jul 2026 21:23:13 +0000
-Message-ID: <537471.c4883847209@nixpkgs.nixlore.dev>
-In-Reply-To: <537471@nixpkgs.nixlore.dev>
-References: <537471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] electron-mail: 5.3.7 -> 5.3.8
+Date: Sat, 04 Jul 2026 22:40:09 +0000
+Message-ID: <537500.merged.1783204809@nixpkgs.nixlore.dev>
+In-Reply-To: <537500@nixpkgs.nixlore.dev>
+References: <537500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537471#issuecomment-4883847209
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537500
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check my PR #538223 to see how I've resolved it !
+Merged into release-26.05 as cbe2bee06f376d8b916e7c8bda33180ba228b3dc.
