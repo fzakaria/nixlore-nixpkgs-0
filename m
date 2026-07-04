@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: codex
-Date: Sat, 04 Jul 2026 04:20:09 +0000
-Message-ID: <536319.closed.1783138809@nixpkgs.nixlore.dev>
-In-Reply-To: <536319@nixpkgs.nixlore.dev>
-References: <536319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autopush-rs: 1.81.3 -> 1.82.1
+Date: Sat, 04 Jul 2026 06:40:25 +0000
+Message-ID: <536520.r4629034158@nixpkgs.nixlore.dev>
+In-Reply-To: <536520@nixpkgs.nixlore.dev>
+References: <536520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536319
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536520#pullrequestreview-4629034158
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+works as expected
+
+Reviewed-by: zimward <zimward@users.noreply.github.com>
