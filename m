@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.thinqconnect: 1.0.12 -> 1.0.13
-Date: Sat, 04 Jul 2026 22:50:16 +0000
-Message-ID: <538525.patch.02adfaa8c509@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.uiprotect: 10.17.0 -> 15.4.1
+Date: Sat, 04 Jul 2026 22:50:17 +0000
+Message-ID: <538525.patch.34d5ffdb69d5@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/02adfaa8c5095f9041fd4d8914253b4d50c94b5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/34d5ffdb69d5c8e8915f5a16ff839e5f4ec90c4a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thinq-connect/pythinqconnect/blob/1.0.13/RELEASE_NOTES.md
+https://github.com/uilibs/uiprotect/blob/v15.4.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/thinqconnect/default.nix | 4 ++--
+ pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thinqconnect/default.nix b/pkgs/development/python-modules/thinqconnect/default.nix
-index f4c881de90aa..d8b1a1a566a9 100644
---- a/pkgs/development/python-modules/thinqconnect/default.nix
-+++ b/pkgs/development/python-modules/thinqconnect/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 44222a54167b..815ad685f6b0 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -39,14 +39,14 @@
  
- buildPythonPackage rec {
-   pname = "thinqconnect";
--  version = "1.0.12";
-+  version = "1.0.13";
+ buildPythonPackage (finalAttrs: {
+   pname = "uiprotect";
+-  version = "10.17.0";
++  version = "15.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "thinq-connect";
-     repo = "pythinqconnect";
-     tag = version;
--    hash = "sha256-LOIqh/f9NiaBpkJqre1TejdUN0gbguSM3s8faGPcf54=";
-+    hash = "sha256-0efPQ0fvBLi+Bp+JbBMRJPYFqRKBVpPQFyQ9rvHpEnY=";
+     owner = "uilibs";
+     repo = "uiprotect";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-q02gSnEruUM1sF4LnMWwqNRzbFhZRRxTZ3pAuRb+XDc=";
++    hash = "sha256-qsGLheVKhIM1aEq/KRsclf3ZQtRhtX/S8cQ5Aem8dEw=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
