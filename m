@@ -1,12 +1,12 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/62] linux_5_15: 5.15.210 -> 5.15.211
-Date: Sat, 04 Jul 2026 22:22:57 +0000
-Message-ID: <538512.patch.77c8470b04eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/62] linux_5_10: 5.10.259 -> 5.10.260
+Date: Sat, 04 Jul 2026 22:22:58 +0000
+Message-ID: <538512.patch.f95ba6fbb8dd@nixpkgs.nixlore.dev>
 In-Reply-To: <538512@nixpkgs.nixlore.dev>
 References: <538512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538512/commits/77c8470b04eb90c4cd31e654f7a06038cab18cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538512/commits/f95ba6fbb8ddf0ccc5483b9205e8e29c07d4b5c8
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index a2836cf15976..35d6d8ad4e5a 100644
+index 35d6d8ad4e5a..5da7c32252b6 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
-         "lts": true
-     },
-     "5.15": {
--        "version": "5.15.210",
--        "hash": "sha256:008a55av0x9fa3fspcz43sycik143gqxg2agcalrax2yw5ma82wi",
-+        "version": "5.15.211",
-+        "hash": "sha256:0qfry534wl5sbm6b4hf6fxqrr6mzf1k9pa2435sqp4hp6vjm9fdy",
+@@ -15,8 +15,8 @@
          "lts": true
      },
      "5.10": {
+-        "version": "5.10.259",
+-        "hash": "sha256:02dn8rf9p0afkl8kbdv28ijq974zfnv8zdsqcqbmapjm19c8wpma",
++        "version": "5.10.260",
++        "hash": "sha256:113bka32apz5pfqjfnv97k9hf9arkn5asfcd6cw7snsh65qjka27",
+         "lts": true
+     },
+     "6.6": {
