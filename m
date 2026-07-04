@@ -1,40 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.pymodbus: 3.12.1 -> 3.13.1
-Date: Sat, 04 Jul 2026 22:50:01 +0000
-Message-ID: <538525.patch.b1c4d5455094@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.pyoverkiz: 1.20.6 -> 2.0.3
+Date: Sat, 04 Jul 2026 22:50:02 +0000
+Message-ID: <538525.patch.22fcb50a338b@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/b1c4d5455094467ec7975e5bd031767b745300fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/22fcb50a338b77e5dfebe897806c76d0c547aa52
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.13.1
+https://github.com/iMicknl/python-overkiz-api/releases/tag/v2.0.3
 ---
- pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyoverkiz/default.nix        | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index 9837885ecb5f..148015d169bb 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 6a45385fbc15..28d49bf3d6f1 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -5,9 +5,9 @@
+   backoff,
+   boto3,
+   buildPythonPackage,
++  cattrs,
+   fetchFromGitHub,
+   hatchling,
+-  pyhumps,
+   pytest-asyncio,
+   pytestCheckHook,
+   warrant-lite,
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pymodbus";
--  version = "3.12.1";
-+  version = "3.13.1";
+   pname = "pyoverkiz";
+-  version = "1.20.6";
++  version = "2.0.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pymodbus-dev";
-     repo = "pymodbus";
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ISfAqZu6BSuXoISo8me7Z7BjvoEj6c2KgvuScjEiqd4=";
-+    hash = "sha256-gaCD3bhwBXF08vn3v9OU2mT1WJycrqgtxUC8sRLmZ8Y=";
+-    hash = "sha256-Zbz4l5bPvFQaek6/Nbn+PzAzLS3l2PyetuxOBVsuLPk=";
++    hash = "sha256-kKaT9YimH9o5yI7x9T9TSrcvwKEQ5M/HRnZp5S4xbGE=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = [ hatchling ];
+@@ -31,11 +31,16 @@ buildPythonPackage (finalAttrs: {
+     aiohttp
+     attrs
+     backoff
+-    boto3
+-    pyhumps
+-    warrant-lite
++    cattrs
+   ];
+ 
++  optional-dependencies = {
++    nexity = [
++      boto3
++      warrant-lite
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
