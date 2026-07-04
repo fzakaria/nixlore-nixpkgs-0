@@ -1,77 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.pygti: 0.10.0 -> 1.1.1
-Date: Sat, 04 Jul 2026 22:49:55 +0000
-Message-ID: <538525.patch.f86232f8a9d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.fido2: 2.1.1 -> 2.2.1
+Date: Sat, 04 Jul 2026 22:49:56 +0000
+Message-ID: <538525.patch.9ddc67a89eba@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/f86232f8a9d2925d8dc080489d07f21321131597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/9ddc67a89ebac61626e6f8dcc1e911c9b1343ce8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vigonotion/pygti/releases/tag/v1.1.1
+https://github.com/Yubico/python-fido2/releases/tag/2.2.1
 ---
- .../python-modules/pygti/default.nix          | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../python-modules/fido2/default.nix            | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygti/default.nix b/pkgs/development/python-modules/pygti/default.nix
-index a9ee409a15ae..f557ffef4610 100644
---- a/pkgs/development/python-modules/pygti/default.nix
-+++ b/pkgs/development/python-modules/pygti/default.nix
-@@ -2,28 +2,34 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
-   aiohttp,
-+  pydantic,
-   pytz,
-   voluptuous,
+diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
+index f279e558460d..6329cfb442ef 100644
+--- a/pkgs/development/python-modules/fido2/default.nix
++++ b/pkgs/development/python-modules/fido2/default.nix
+@@ -8,14 +8,14 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pygti";
--  version = "0.10.0";
-+  version = "1.1.1";
+   pname = "fido2";
+-  version = "2.1.1";
++  version = "2.2.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "vigonotion";
-     repo = "pygti";
--    tag = version;
--    hash = "sha256-2T4Yw4XEOkv+IWyB4Xa2dPu929VH0tLeUjQ5S8EVXz0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-B+jz91xoN7GiU4PnJTG5Kt1eA4ST63d+ZEgRrr9Xio8=";
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-8TefhFhwzH/GTH8HMjw85B6MlsNwVOeeCs1WMLP+xaw=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-hXh0KKlMP46vcvD/MK+6mDtVmhsbeVyTMYyBtK1AYsQ=";
    };
  
--  build-system = [ setuptools-scm ];
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
+   build-system = [ poetry-core ];
+@@ -28,7 +28,10 @@ buildPythonPackage rec {
+     pcsc = [ pyscard ];
+   };
  
-   dependencies = [
-     aiohttp
-+    pydantic
-     pytz
-     voluptuous
-   ];
-@@ -38,10 +44,10 @@ buildPythonPackage rec {
-   ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
+   pytestFlags = [
+     "-v"
+@@ -40,8 +43,8 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/vigonotion/pygti/releases/tag/${src.tag}";
-+    changelog = "https://github.com/vigonotion/pygti/releases/tag/${finalAttrs.src.tag}";
-     description = "Access public transport information in Hamburg, Germany";
-     homepage = "https://github.com/vigonotion/pygti";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
+     description = "Provides library functionality for FIDO 2.0, including communication with a device over USB";
+     homepage = "https://github.com/Yubico/python-fido2";
+-    changelog = "https://github.com/Yubico/python-fido2/releases/tag/${version}";
++    changelog = "https://github.com/Yubico/python-fido2/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ prusnak ];
    };
 -}
 +})
