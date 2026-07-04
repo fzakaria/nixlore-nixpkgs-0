@@ -1,100 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.knx-telegram-store: init at 0.4.0
-Date: Sat, 04 Jul 2026 22:50:29 +0000
-Message-ID: <538525.patch.6f8e12d2907f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] home-assistant.intents: 2026.6.1 -> 2026.6.24
+Date: Sat, 04 Jul 2026 22:50:30 +0000
+Message-ID: <538525.patch.4da5c8f6d4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/6f8e12d2907fc42ea6bc0ea45c33888ab7316b27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/4da5c8f6d4b24246f796683a8c56d853bd0c7a80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/OHF-Voice/intents-package/releases/tag/2026.6.24
 ---
- .../knx-telegram-store/default.nix            | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/knx-telegram-store/default.nix
+ pkgs/servers/home-assistant/intents.nix | 23 +++--------------------
+ 1 file changed, 3 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-telegram-store/default.nix b/pkgs/development/python-modules/knx-telegram-store/default.nix
-new file mode 100644
-index 000000000000..cdbda0cf2b4b
---- /dev/null
-+++ b/pkgs/development/python-modules/knx-telegram-store/default.nix
-@@ -0,0 +1,61 @@
-+{
-+  aiosqlite,
-+  asyncpg,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  setuptools,
-+  sqlalchemy,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "knx-telegram-store";
-+  version = "0.4.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "XKNX";
-+    repo = "knx-telegram-store";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-t4Bmm5n9+XSBiR2Rvm6UKAKweH9fQuZwaNqG1W2q3Co=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  optional-dependencies = {
-+    postgres = [
-+      asyncpg
-+      sqlalchemy
-+    ];
-+    sqlite = [
-+      aiosqlite
-+      sqlalchemy
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.sqlite;
-+
-+  pythonImportsCheck = [
-+    "knx_telegram_store"
-+  ];
-+
-+  meta = {
-+    description = "Standalone, host-agnostic Python library for KNX telegram persistence";
-+    homepage = "https://github.com/XKNX/knx-telegram-store";
-+    changelog = "https://github.com/XKNX/knx-telegram-store/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b68f61638724..33a6856db31c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8633,6 +8633,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index 98b12fd38dbb..d61c4c01aa6b 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -19,37 +19,20 @@
+   pytestCheckHook,
+ }:
  
-   knx-frontend = callPackage ../development/python-modules/knx-frontend { };
+-let
+-  intents = fetchFromGitHub {
+-    owner = "OHF-Voice";
+-    repo = "intents";
+-    rev = "4178d174018d408209879c44e98aa150335a1656";
+-    hash = "sha256-xMH3lZaI4sSvicSMFaGCeYlcr5SrhA8nB/krrN0kyQo=";
+-  };
+-in
+-
+ buildPythonPackage (finalAttrs: {
+   pname = "home-assistant-intents";
+-  version = "2026.6.1";
++  version = "2026.6.24";
+   pyproject = true;
  
-+  knx-telegram-store = callPackage ../development/python-modules/knx-telegram-store { };
-+
-   kokoro = callPackage ../development/python-modules/kokoro { };
+   src = fetchFromGitHub {
+     owner = "OHF-Voice";
+     repo = "intents-package";
+     # https://github.com/OHF-Voice/intents-package/issues/14
+-    tag = "2026.5.5";
++    tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-R6PPZSiDiFvB+lNxyuIHwMIgpQvVI0oqrucnw4jnYNU=";
++    hash = "sha256-fuVS+s3l/oStgrRdeLzHrzCr9cmFesq6sYV8EgNNsIo=";
+   };
  
-   kombu = callPackage ../development/python-modules/kombu { };
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail '2026.5.5' '2026.6.1'
+-
+-    rm -rf intents
+-    ln -sf ${intents} intents
+-  '';
+-
+   build-system = [
+     setuptools
+ 
