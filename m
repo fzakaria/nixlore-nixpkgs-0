@@ -1,42 +1,17 @@
-From: "Nivayu" <nivalux@web.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 2.1.0 -> 2.1.1
-Date: Sat, 04 Jul 2026 13:29:09 +0000
-Message-ID: <538375.patch.f2d0b08c73f0@nixpkgs.nixlore.dev>
-In-Reply-To: <538375@nixpkgs.nixlore.dev>
-References: <538375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] obsidian: drop electron version pin
+Date: Sat, 04 Jul 2026 13:29:33 +0000
+Message-ID: <538232.r4629665089@nixpkgs.nixlore.dev>
+In-Reply-To: <538232@nixpkgs.nixlore.dev>
+References: <538232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538375/commits/f2d0b08c73f0fa5d7d46eb87d628bcb97159be98
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538232#pullrequestreview-4629665089
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
-index 7b963e50ca41..d6f857ab86c8 100644
---- a/pkgs/by-name/sy/syncthing/package.nix
-+++ b/pkgs/by-name/sy/syncthing/package.nix
-@@ -22,16 +22,16 @@ assert builtins.elem target [
- 
- buildGoModule (finalAttrs: {
-   pname = "syncthing";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "syncthing";
-     repo = "syncthing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sTtFmZBPJIHMksaFFLmA3Abt9EhAC8Nz/ibdzg2LMd4=";
-+    hash = "sha256-OwR1OiwtlJSRnFXFEyyHcL3q6NdDUQd4JEy0YSQ18fg=";
-   };
- 
--  vendorHash = "sha256-rOsdg98WVAKqjV7AxH+m4oSf8Z4FPru4NSbgGFtUMVE=";
-+  vendorHash = "sha256-gfGuXBvGdQr+o8zV4MM1FYnOy2fpytIIEdQ9waGNSW4=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     # Recent versions of macOS seem to require binaries to be signed when
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
