@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2026-06-16 -> 0-unstable-2026-07-03
-Date: Sat, 04 Jul 2026 17:02:53 +0000
-Message-ID: <538407.merged.1783184573@nixpkgs.nixlore.dev>
-In-Reply-To: <538407@nixpkgs.nixlore.dev>
-References: <538407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-06-24 -> 0-unstable-2026-06-29
+Date: Sat, 04 Jul 2026 17:04:14 +0000
+Message-ID: <538413.merged.1783184654@nixpkgs.nixlore.dev>
+In-Reply-To: <538413@nixpkgs.nixlore.dev>
+References: <538413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538413
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43817ebd3315b82847c3a98f7e8f76501c256665.
+Merged into master as c8752cc7f3c4af38add23870092cd093aff4d4fc.
