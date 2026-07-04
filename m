@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] home-assistant-custom-components.battery_notes: 3.4.7 -> 3.4.8
-Date: Sat, 04 Jul 2026 22:50:50 +0000
-Message-ID: <538525.patch.71951d55ce81@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] home-assistant-custom-components.blitzortung: 1.5.0 -> 1.7.0
+Date: Sat, 04 Jul 2026 22:50:51 +0000
+Message-ID: <538525.patch.e09dfb3124c1@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/71951d55ce81e219c44b9de8a367d4ef205445d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/e09dfb3124c1db62d38d4460702e52010bc996e6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.4.8
+https://github.com/mrk-its/homeassistant-blitzortung/releases/tag/v1.7.0
 ---
- .../custom-components/battery_notes/package.nix               | 4 ++--
+ .../home-assistant/custom-components/blitzortung/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-index cd7fab37282d..da76ab824d4b 100644
---- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "andrew-codechimp";
-   domain = "battery_notes";
--  version = "3.4.7";
-+  version = "3.4.8";
+diff --git a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
+index 3982a1142782..102ba62329cd 100644
+--- a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "mrk-its";
+   domain = "blitzortung";
+-  version = "1.5.0";
++  version = "1.7.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "HA-Battery-Notes";
-     tag = version;
--    hash = "sha256-28yWBODUDJXSmuHgBI5+kLsPjpRM2OxUQnU1nGz83v0=";
-+    hash = "sha256-Kc4ATfEEi8SRvl10msLotmBa3/RNff2yD4moRPsk8j8=";
+     owner = "mrk-its";
+     repo = "homeassistant-blitzortung";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-hed7XBBV7LID12Md0FWA0KkAjEH0RB7MQ1XJOm0W3sw=";
++    hash = "sha256-8/KIPOmQdaaSFFrjliBBNjboPx8ewzG9/W/grBuex6s=";
    };
  
-   # has no tests
+   dependencies = [
