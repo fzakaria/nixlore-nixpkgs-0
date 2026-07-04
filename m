@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asn1c: 0.9.28 -> 0.9.29
-Date: Sat, 04 Jul 2026 00:46:57 +0000
-Message-ID: <538052.c4880051486@nixpkgs.nixlore.dev>
-In-Reply-To: <538052@nixpkgs.nixlore.dev>
-References: <538052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-build: init @ 0.2.82
+Date: Sat, 04 Jul 2026 01:32:51 +0000
+Message-ID: <538004.r4628644320@nixpkgs.nixlore.dev>
+In-Reply-To: <538004@nixpkgs.nixlore.dev>
+References: <538004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538052#issuecomment-4880051486
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538004#pullrequestreview-4628644320
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #538280
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538004`
+Commit: `3b7103bd9184d91fd48f1b932e9664b86550d4bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grok-build
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
