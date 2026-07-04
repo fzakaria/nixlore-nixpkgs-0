@@ -1,93 +1,90 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.python-clementine-remote: drop
-Date: Sat, 04 Jul 2026 22:50:38 +0000
-Message-ID: <538525.patch.182c0a75bf7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.eliqonline: drop
+Date: Sat, 04 Jul 2026 22:50:39 +0000
+Message-ID: <538525.patch.7ed81b51f388@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/182c0a75bf7f4b18ae1852af29a585588dd52fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/7ed81b51f3885802342390b66ddcf75b82f29915
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-clementine-remote/default.nix      | 41 -------------------
+ .../python-modules/eliqonline/default.nix     | 38 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-clementine-remote/default.nix
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/eliqonline/default.nix
 
-diff --git a/pkgs/development/python-modules/python-clementine-remote/default.nix b/pkgs/development/python-modules/python-clementine-remote/default.nix
+diff --git a/pkgs/development/python-modules/eliqonline/default.nix b/pkgs/development/python-modules/eliqonline/default.nix
 deleted file mode 100644
-index 00abc62b2075..000000000000
---- a/pkgs/development/python-modules/python-clementine-remote/default.nix
+index 06135070f86d..000000000000
+--- a/pkgs/development/python-modules/eliqonline/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,38 +0,0 @@
 -{
 -  lib,
+-  aiohttp,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  protobuf,
+-  docopt,
+-  fetchPypi,
+-  pyyaml,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "python-clementine-remote";
--  version = "1.0.3";
--  pyproject = true;
+-  pname = "eliqonline";
+-  version = "1.2.2";
+-  format = "setuptools";
 -
--  src = fetchFromGitHub {
--    owner = "jjmontesl";
--    repo = "python-clementine-remote";
--    tag = version;
--    hash = "sha256-tPaxRBvt+tW4yV5Ap3YxMQxK3o7BJF3nP/wzBJeDgic=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "hOUN4cA4pKVioIrfJM02GOnZdDRc7xbNtvHfoD3//bM=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [ protobuf ];
+-  propagatedBuildInputs = [
+-    aiohttp
+-    docopt
+-    pyyaml
+-  ];
 -
 -  # Project has no tests
 -  doCheck = false;
 -
--  env = {
--    # https://github.com/jjmontesl/python-clementine-remote/pull/7
--    PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
--  };
--
--  pythonImportsCheck = [ "clementineremote" ];
+-  pythonImportsCheck = [ "eliqonline" ];
 -
 -  meta = {
--    description = "Python library and CLI for the Clementine Music Player remote protocol";
--    homepage = "https://github.com/jjmontesl/python-clementine-remote";
--    license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.jamiemagee ];
+-    description = "Python client to the Eliq Online API";
+-    mainProgram = "eliqonline";
+-    homepage = "https://github.com/molobrakos/eliqonline";
+-    license = lib.licenses.lgpl3Only;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 31d5669dacc0..505da33ae12a 100644
+index 505da33ae12a..8b966abac3cc 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -512,6 +512,7 @@ mapAliases {
-   pytestquickcheck = throw "'pytestquickcheck' has been renamed to/replaced by 'pytest-quickcheck'"; # Converted to throw 2025-10-29
-   pytestrunner = throw "'pytestrunner' has been renamed to/replaced by 'pytest-runner'"; # Converted to throw 2025-10-29
-   python-bring-api = throw "python-bring-api was removed because Home Assistant switched to bring-api"; # added 2025-10-03
-+  python-clementine-remote = throw "'python-clementine-remote' was removed because Home Assistant droppped the integration"; # Added 2026-06-04
-   python-ethtool = throw "'python-ethtool' has been renamed to/replaced by 'ethtool'"; # Converted to throw 2025-10-29
-   python-igraph = throw "'python-igraph' has been renamed to/replaced by 'igraph'"; # Converted to throw 2025-10-29
-   python-jsonrpc-server = throw "python-jsonrpc-server has been removed because it was no longer used by anything"; # added 2025-11-11
+@@ -208,6 +208,7 @@ mapAliases {
+   EasyProcess = throw "'EasyProcess' has been renamed to/replaced by 'easyprocess'"; # Converted to throw 2025-10-29
+   editdistance-s = throw "editdistance-s has been removed since it was added solely for the identity package, which has moved on to ukkonen"; # added 2025-08-04
+   elegy = throw "elegy has been removed because it has transitively been marked as broken since 2023."; # Added 2025-10-11
++  eliqonline = throw "'eligonline' was removed because Home Assistant dropped the integation"; # Added 2026-06-04
+   email_validator = throw "'email_validator' has been renamed to/replaced by 'email-validator'"; # Converted to throw 2025-10-29
+   emailthreads = throw "'emailthreads' has been removed because the upstream repository was archived in 2024"; # Added 2026-04-09
+   enocean = throw "'enocean' was removed because Home Assistant switched to 'enocean-async'"; # added 2026-03-31
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5be6c8531a35..302a451ea574 100644
+index 302a451ea574..93d20ed2c91f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16093,8 +16093,6 @@ self: super: with self; {
+@@ -5133,8 +5133,6 @@ self: super: with self; {
  
-   python-citybikes = callPackage ../development/python-modules/python-citybikes { };
+   eliot = callPackage ../development/python-modules/eliot { };
  
--  python-clementine-remote = callPackage ../development/python-modules/python-clementine-remote { };
+-  eliqonline = callPackage ../development/python-modules/eliqonline { };
 -
-   python-code-minimap = callPackage ../development/python-modules/python-code-minimap { };
+   elkm1-lib = callPackage ../development/python-modules/elkm1-lib { };
  
-   python-codon-tables = callPackage ../development/python-modules/python-codon-tables { };
+   elkoep-aio-mqtt = callPackage ../development/python-modules/elkoep-aio-mqtt { };
