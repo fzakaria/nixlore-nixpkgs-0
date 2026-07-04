@@ -1,49 +1,56 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcstar: 1.8.0 -> 1.8.1
-Date: Sat, 04 Jul 2026 16:18:38 +0000
-Message-ID: <538428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcstar: 1.8.0 -> 1.8.1
+Date: Sat, 04 Jul 2026 16:18:39 +0000
+Message-ID: <538428.patch.6321ef9e9279@nixpkgs.nixlore.dev>
+In-Reply-To: <538428@nixpkgs.nixlore.dev>
+References: <538428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538428/commits/6321ef9e927983896aa145d69905e7cf09c136a1
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped version (changelog here: https://gitlab.com/GCstar/GCstar/-/blob/main/gcstar/CHANGELOG ) and adjusted perl dependencies. LocaleCodes perl package dependency was added and LANG env variable was set to C.UTF-8.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538428
-base-commit: 282544020eaab5f3d221325486504bfaeca5821e
+ pkgs/by-name/gc/gcstar/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gc/gcstar/package.nix b/pkgs/by-name/gc/gcstar/package.nix
+index 0f282e663f7e..3388908e8d99 100644
+--- a/pkgs/by-name/gc/gcstar/package.nix
++++ b/pkgs/by-name/gc/gcstar/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gcstar";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchFromGitLab {
+     owner = "Kerenoc";
+     repo = "GCstar";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-37yjKI4l/nUzDnra1AGxDQxNafMsLi1bSifG6pz33zg=";
++    hash = "sha256-cVDOu1BH3WEHhaHa5d8usTrc5M8ZKaKCLNzsSIC+HsU=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook3 ];
+@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     JSON
+     ImageExifTool
+     librelative
++    LocaleCodes
+     LWP
+     LWPProtocolHttps
+     MP3Info
+@@ -45,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+     XMLParser
+   ];
+ 
++  # DateTime::Format::Strptime requires lang locale to be defined for correct date formatting.
++  env.LANG = "C.UTF-8";
++
+   installPhase = ''
+     runHook preInstall
+ 
