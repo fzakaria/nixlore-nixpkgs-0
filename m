@@ -1,46 +1,34 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] idevicerestore: 1.0.0-unstable-2025-10-02 -> 1.0.0-unstable-2026-07-26
-Date: Sat, 04 Jul 2026 12:20:48 +0000
-Message-ID: <538357.patch.108b0263ca95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] idevicerestore: add flokli to maintainers
+Date: Sat, 04 Jul 2026 12:20:49 +0000
+Message-ID: <538357.patch.e18b99e4307f@nixpkgs.nixlore.dev>
 In-Reply-To: <538357@nixpkgs.nixlore.dev>
 References: <538357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538357/commits/108b0263ca953a4d7763f8cbb34b3f0aaf6e4c23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538357/commits/e18b99e4307ff808c2fc6752628cf58c8c1caaad
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
- - 45145e9 restore: Add support for restoring macOS 27 IPSWs via DFU
- - 405fcd1 asr: Increase timeouts for slow devices
- - 6163635 logger: fix crash and undefined behavior in logger_dump_hex with zero-length buffers
- - 74e3bd9 endianness.h: Default to little endian
- - a499b62 configure: Bump libimobiledevice and libirecovery version requirements
 ---
- pkgs/by-name/id/idevicerestore/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/id/idevicerestore/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/id/idevicerestore/package.nix b/pkgs/by-name/id/idevicerestore/package.nix
-index 5b1bad477867..1bf831259ba6 100644
+index 1bf831259ba6..5174a524df2d 100644
 --- a/pkgs/by-name/id/idevicerestore/package.nix
 +++ b/pkgs/by-name/id/idevicerestore/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "idevicerestore";
--  version = "1.0.0-unstable-2025-10-02";
-+  version = "1.0.0-unstable-2026-07-26";
- 
-   src = fetchFromGitHub {
-     owner = "libimobiledevice";
-     repo = "idevicerestore";
--    rev = "f4d0f7e83105cc362527566315abee07b0840848";
--    hash = "sha256-fqTVAHTxamk2lIllr7ZNHOJ1YTJHM4JpVQylMV33CJI=";
-+    rev = "45145e9fdc8458022c61a4b87bd029b866d5bcdc";
-+    hash = "sha256-0W0DEnO8eZx2G3JKjp7SilLH8vmpfkiJxrwkudyf5rM=";
+@@ -61,7 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.lgpl21Plus;
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ nh2 ];
++    maintainers = with lib.maintainers; [
++      flokli
++      nh2
++    ];
+     mainProgram = "idevicerestore";
    };
- 
-   nativeBuildInputs = [
+ })
