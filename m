@@ -1,65 +1,74 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: improve overriding
-Date: Sat, 04 Jul 2026 10:51:02 +0000
-Message-ID: <538272.c4881678095@nixpkgs.nixlore.dev>
-In-Reply-To: <538272@nixpkgs.nixlore.dev>
-References: <538272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pikpaktui: init at 0.0.56
+Date: Sat, 04 Jul 2026 10:55:08 +0000
+Message-ID: <538325.c4881690444@nixpkgs.nixlore.dev>
+In-Reply-To: <538325@nixpkgs.nixlore.dev>
+References: <538325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272#issuecomment-4881678095
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538325#issuecomment-4881690444
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-Command: `nixpkgs-review pr 538272`
-Commit: [`9144c6c4fb4491ca7192c88c355ca0f604fc4114`](https://github.com/NixOS/nixpkgs/commit/9144c6c4fb4491ca7192c88c355ca0f604fc4114) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9144c6c4fb4491ca7192c88c355ca0f604fc4114..pull/538272/head))
-Merge: [`2bf570fff4c484a7605ff9a449b9924b770916a9`](https://github.com/NixOS/nixpkgs/commit/2bf570fff4c484a7605ff9a449b9924b770916a9)
+Command: `nixpkgs-review pr 538325`
+Commit: [`f5d6cc45069a050aecfa4c276fb78a1a77375deb`](https://github.com/NixOS/nixpkgs/commit/f5d6cc45069a050aecfa4c276fb78a1a77375deb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5d6cc45069a050aecfa4c276fb78a1a77375deb..pull/538325/head))
+Merge: [`e95726fe5ffc902d7e59514fd9f7926fa409fa5e`](https://github.com/NixOS/nixpkgs/commit/e95726fe5ffc902d7e59514fd9f7926fa409fa5e)
 
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/28703757323/attempts/1
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/28703772281/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/ky3y24hbg3d8ha41dy8j1hqx8wmai9b5-pikpaktui-0.0.56
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/mhykch8dxp0h4dnv9vj4i0qszcyy55k6-pikpaktui-0.0.56
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/3l2fxdh5vhi4mkwbsaqjf8ix9v3w0r08-pikpaktui-0.0.56
+```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 7 packages built:
-
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.pnpm.pnpm-fixup-state-db
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- tests.testers.runCommand.bork
+- pikpaktui
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 7 packages built:
-
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.pnpm.pnpm-fixup-state-db
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- tests.testers.runCommand.bork
+- pikpaktui
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :x: 3 packages failed to build:
-
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v3
-
-  :white_check_mark: 4 packages built:
-
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.pnpm.pnpm-fixup-state-db
-- tests.pnpm.pnpm_11_v4
-- tests.testers.runCommand.bork
+- pikpaktui
