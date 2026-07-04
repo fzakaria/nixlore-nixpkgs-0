@@ -1,83 +1,39 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <git@benno.five.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsc-cyberjack: add udev rules
+Subject: [PATCH 1/1] zapzap: 6.5.2.4 -> 6.5.2.5
 Date: Sat, 04 Jul 2026 13:39:15 +0000
-Message-ID: <538378.patch.1096b0e7b7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <538378@nixpkgs.nixlore.dev>
-References: <538378@nixpkgs.nixlore.dev>
+Message-ID: <538379.patch.91e34a3c20f3@nixpkgs.nixlore.dev>
+In-Reply-To: <538379@nixpkgs.nixlore.dev>
+References: <538379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538378/commits/1096b0e7b7cf15b03ee514f2d7824c1d1038fc98
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538379/commits/91e34a3c20f3fa9b419d0657dc1b7f3526935363
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcscd runs as user/group pcscd, so those udev rules are needed for it to
-work. With these rules, pkgs.pcsc-cyberjack can be added to
-services.udev.packages to get the necessary rules.
 ---
- pkgs/by-name/pc/pcsc-cyberjack/package.nix | 38 +++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ pkgs/by-name/za/zapzap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pc/pcsc-cyberjack/package.nix b/pkgs/by-name/pc/pcsc-cyberjack/package.nix
-index 8fe7d8722d0a..eacdbe93211e 100644
---- a/pkgs/by-name/pc/pcsc-cyberjack/package.nix
-+++ b/pkgs/by-name/pc/pcsc-cyberjack/package.nix
-@@ -6,12 +6,43 @@
-   pkg-config,
-   libusb1,
-   pcsclite,
-+  writeText,
- }:
+diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+index 9190f5c1cf47..0ae9f8dce25b 100644
+--- a/pkgs/by-name/za/zapzap/package.nix
++++ b/pkgs/by-name/za/zapzap/package.nix
+@@ -7,14 +7,14 @@
  
- let
-   version = "3.99.5";
-   suffix = "SP15";
-   tarBall = "${version}final.${suffix}";
-+  # source: https://salsa.debian.org/debian/pcsc-cyberjack/-/blob/master/debian/libifd-cyberjack6.udev?ref_type=heads
-+  udevRules = writeText "pcsc-cyberjack.rules" ''
-+    # If not adding the device, go away
-+    ACTION!="add", GOTO="cyberjack_rules_end"
-+    SUBSYSTEM!="usb", GOTO="cyberjack_rules_end"
-+    ENV{DEVTYPE}!="usb_device", GOTO="cyberjack_rules_end"
-+
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0100", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0300", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0400", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0401", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0412", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0485", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0500", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0501", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0502", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0503", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0504", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0505", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0506", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0507", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0525", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0580", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="2000", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="0551", MODE="660", GROUP="pcscd"
-+    ATTR{idVendor}=="0c4b", ATTR{idProduct}=="2002", MODE="660", GROUP="pcscd"
-+
-+    # All done
-+    LABEL="cyberjack_rules_end"
-+  '';
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "zapzap";
+-  version = "6.5.2.4";
++  version = "6.5.2.5";
+   pyproject = true;
  
- in
- stdenv.mkDerivation rec {
-@@ -47,7 +78,12 @@ stdenv.mkDerivation rec {
-     "--bindir=${placeholder "tools"}/bin"
-   ];
+   src = fetchFromGitHub {
+     owner = "rafatosta";
+     repo = "zapzap";
+     tag = finalAttrs.version;
+-    hash = "sha256-yig3goxiq/84RtuyRe97ZbzwDVJP5nTYpFQfR2YNvVE=";
++    hash = "sha256-VybcZNB0k1DwAmluQpEMuM7cHKI8sGyG284g9E3YcP8=";
+   };
  
--  postInstall = "make -C tools/cjflash install";
-+  postInstall = ''
-+    make -C tools/cjflash install
-+
-+    mkdir -p $out/lib/udev/rules.d
-+    ln -s "${udevRules}" $out/lib/udev/rules.d/90-pcsc-cyberjack.rules
-+  '';
- 
-   meta = {
-     description = "REINER SCT cyberJack USB chipcard reader user space driver";
+   nativeBuildInputs = [
