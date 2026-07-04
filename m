@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] home-assistant-custom-components.bodymiscale: 2026.5.6 -> 2026.7.0
-Date: Sat, 04 Jul 2026 22:50:49 +0000
-Message-ID: <538525.patch.727dd56e5120@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] home-assistant-custom-components.battery_notes: 3.4.7 -> 3.4.8
+Date: Sat, 04 Jul 2026 22:50:50 +0000
+Message-ID: <538525.patch.71951d55ce81@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/727dd56e5120159ff36ba287c5cef63f3ca8db37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/71951d55ce81e219c44b9de8a367d4ef205445d5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dckiller51/bodymiscale/compare/2026.5.6...2026.7.0
+https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.4.8
 ---
- .../home-assistant/custom-components/bodymiscale/package.nix  | 4 ++--
+ .../custom-components/battery_notes/package.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-index 76a7492c91a6..2b944d5846e6 100644
---- a/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/bodymiscale/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+index cd7fab37282d..da76ab824d4b 100644
+--- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "dckiller51";
-   domain = "bodymiscale";
--  version = "2026.5.6";
-+  version = "2026.7.0";
+   owner = "andrew-codechimp";
+   domain = "battery_notes";
+-  version = "3.4.7";
++  version = "3.4.8";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = domain;
-     rev = version;
--    hash = "sha256-IUGQrUVaDw4XlxFGzYsSeg4Y1UxQgbOECL6OiB3cdsg=";
-+    hash = "sha256-xBxK5V+DwXkoaC0D5HNlH2hHn+W2KUJAZ7rk0KxIy4U=";
+     repo = "HA-Battery-Notes";
+     tag = version;
+-    hash = "sha256-28yWBODUDJXSmuHgBI5+kLsPjpRM2OxUQnU1nGz83v0=";
++    hash = "sha256-Kc4ATfEEi8SRvl10msLotmBa3/RNff2yD4moRPsk8j8=";
    };
  
-   dependencies = [
+   # has no tests
