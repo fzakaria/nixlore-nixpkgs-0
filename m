@@ -1,17 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 4.1.2 -> 4.3.4
-Date: Fri, 03 Jul 2026 20:45:40 +0000
-Message-ID: <529977.r4627978652@nixpkgs.nixlore.dev>
-In-Reply-To: <529977@nixpkgs.nixlore.dev>
-References: <529977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing: 2.0.15 -> 2.1.0
+Date: Sat, 04 Jul 2026 14:26:22 +0000
+Message-ID: <529739.c4882425587@nixpkgs.nixlore.dev>
+In-Reply-To: <529739@nixpkgs.nixlore.dev>
+References: <529739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529977#pullrequestreview-4627978652
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529739#issuecomment-4882425587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #538396
