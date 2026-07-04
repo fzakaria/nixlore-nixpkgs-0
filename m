@@ -1,68 +1,94 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "LucasOe" <LucasOe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glog: disable optimization-dependent stacktrace test
-Date: Sat, 04 Jul 2026 04:42:28 +0000
-Message-ID: <538302.patch.c4df48e4e22a@nixpkgs.nixlore.dev>
-In-Reply-To: <538302@nixpkgs.nixlore.dev>
-References: <538302@nixpkgs.nixlore.dev>
+Subject: firefox-devedition-unwrapped: Enabling `nixpkgs.config.cudaSupport = true` causes Firefox to rebuild from source
+Date: Sat, 04 Jul 2026 04:49:16 +0000
+Message-ID: <538303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538302/commits/c4df48e4e22af2fa166c129edfeec07c5f7b4a42
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538303
+X-GitHub-Login: LucasOe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test fails under GCC 16. It appears to be because it makes
-assumptions that certain compiler optimizations do not occur. It clearly
-is compiler-specific and tries to work around specific compiler
-optimizations upstream. In particular, an analysis of the test
-https://github.com/google/glog/blob/53d58e4531c7c90f71ddab503d915e027432447a/src/stacktrace_unittest.cc#L218
-shows that it would be very plausible/correct for GCC to place labels
-such that the `INIT_ADDRESS_RANGE` macro has `start` and `end` labels
-that have the same address. While the functions are labeled NOINLINE,
-interprocedural analysis could *plausibly* produce this result. While
-we are not completely certain that this is the case, it seems likely
-that this is not a genuine issue and just a questionable test.
----
- pkgs/by-name/gl/glog/package.nix | 28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gl/glog/package.nix b/pkgs/by-name/gl/glog/package.nix
-index cfe37529d3b3..cf34a44394ab 100644
---- a/pkgs/by-name/gl/glog/package.nix
-+++ b/pkgs/by-name/gl/glog/package.nix
-@@ -69,18 +69,22 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkPhase =
-     let
--      excludedTests =
--        lib.optionals stdenv.hostPlatform.isDarwin [
--          "mock-log"
--        ]
--        ++ [
--          "logging" # works around segfaults for now
--        ]
--        ++ lib.optionals (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isBigEndian) [
--          # CHECK_STREQ failed: symbol == "non_inline_func" ((/build/source/build/symbolize_unittest+0x1000b840) vs. non_inline_func)
--          # TestWithPCInsideNonInlineFunction doesn't use TEST(), so can't exclude via GTEST_FILTER
--          "symbolize"
--        ];
-+      excludedTests = [
-+        "logging" # works around segfaults for now
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isGnu [
-+        # Test appears to make strong assumptions about compiler optimizations
-+        # that appear to be broken under GCC 16.
-+        "stacktrace"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        "mock-log"
-+      ]
-+      ++ lib.optionals (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isBigEndian) [
-+        # CHECK_STREQ failed: symbol == "non_inline_func" ((/build/source/build/symbolize_unittest+0x1000b840) vs. non_inline_func)
-+        # TestWithPCInsideNonInlineFunction doesn't use TEST(), so can't exclude via GTEST_FILTER
-+        "symbolize"
-+      ];
-       excludedTestsRegex = lib.optionalString (
-         excludedTests != [ ]
-       ) "(${lib.concatStringsSep "|" excludedTests})";
+- Unstable (26.11)
+
+### Describe the bug
+
+Enabling `nixpkgs.config.cudaSupport = true;` causes `firefox-devedition-unwrapped` to rebuild from source instead of substituting from Hydra.
+
+Overriding `onnxruntime` and `openvino` to disable CUDA support for `opencv` restores the Hydra-compatible Firefox derivation:
+```nix
+firefox-devedition-unwrapped =
+  prev.firefox-devedition-unwrapped.override {
+    onnxruntime = prev.onnxruntime.override {
+      cudaSupport = false;
+      openvino = prev.openvino.override {
+        opencv = prev.opencv.override {
+          enableCuda = false;
+        };
+      };
+    };
+  };
+```
+
+### Steps to reproduce
+
+1. Enable CUDA globally: `nixpkgs.config.cudaSupport = true;`
+2. Configure Firefox normally (or even with the `onnxruntime` override shown above)
+3. Build Firefox or rebuild the system
+4. Firefox is rebuilt from source instead of being substituted from Hydra
+
+### Expected behaviour
+
+Enabling `nixpkgs.config.cudaSupport = true` should not require rebuilding Firefox from source.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+**AI disclaimer:** I used ChatGPT to help with the investigation and writing this report. The reproduction steps, derivation comparisons, and workaround were all verified manually on my system.
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.18.37, NixOS, 26.11 (Zokor), 26.11.20260702.6517942`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.34.7`
+- nixpkgs: `/nix/store/wlk9a5827bc2pdqisypjkgcv5j72xia8-source`
+
+### Notify maintainers
+
+@booxter @mweinelt @jopejoe1 @rhendric @puffnfresh @ck3d
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/538303
