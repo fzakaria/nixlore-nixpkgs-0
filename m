@@ -1,47 +1,66 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftPackages.swift{,NoSwiftDriver}: work around `ld64` hardening issue
-Date: Sat, 04 Jul 2026 17:35:19 +0000
-Message-ID: <538444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.swift{,NoSwiftDriver}: work around `ld64` hardening issue
+Date: Sat, 04 Jul 2026 17:35:20 +0000
+Message-ID: <538444.patch.eb22b856d1d0@nixpkgs.nixlore.dev>
+In-Reply-To: <538444@nixpkgs.nixlore.dev>
+References: <538444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538444/commits/eb22b856d1d0d35f75ebf991f9163b8d1d314b13
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538444
-base-commit: a94d0002f14df211682b737bfe6a6b6146b6e88d
+ .../development/compilers/swift/swiftpm/default.nix |  5 +++++
+ .../development/compilers/swift/wrapper/default.nix | 13 +++++++++++++
+ 2 files changed, 18 insertions(+)
+
+diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
+index 9d8e414b72c9..2d5db28d68c7 100644
+--- a/pkgs/development/compilers/swift/swiftpm/default.nix
++++ b/pkgs/development/compilers/swift/swiftpm/default.nix
+@@ -135,6 +135,11 @@ let
+           # so we don't have to account for that scenario.
+           "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
+         ];
++
++        # TODO: Clean up on `staging`.
++        env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++          NIX_LDFLAGS = "-headerpad_max_install_names";
++        };
+       }
+     );
+ 
+diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
+index e446bec66868..0bd4a818da6d 100644
+--- a/pkgs/development/compilers/swift/wrapper/default.nix
++++ b/pkgs/development/compilers/swift/wrapper/default.nix
+@@ -5,6 +5,10 @@
+   useSwiftDriver ? true,
+   swift-driver,
+   clang,
++
++  # TODO: Clean up on `staging`.
++  llvmPackages,
++  writeShellScriptBin,
+ }:
+ 
+ stdenv.mkDerivation (
+@@ -90,6 +94,15 @@ stdenv.mkDerivation (
+           cp "$input" "$out/nix-support/$(basename "$input")"
+         done
+       fi
++    ''
++    # TODO: Clean up on `staging`.
++    + lib.optionalString stdenv.targetPlatform.isDarwin ''
++      printf "NIX_SWIFTFLAGS_COMPILE+=' -use-ld=lld -tools-directory %s'\n" \
++        ${writeShellScriptBin "ld" ''
++          exec ${lib.getExe' llvmPackages.lld "ld64.lld"} "$@"
++        ''}/bin \
++        >> $out/nix-support/setup-hook
++      printf '%s\n' ${lib.getBin llvmPackages.lld} >> $out/nix-support/propagated-build-inputs
+     '';
+ 
+     passthru = {
