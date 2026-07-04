@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagstamon: 3.16.2 -> 3.18.2
-Date: Sat, 04 Jul 2026 19:36:03 +0000
-Message-ID: <537942.rc3523751921@nixpkgs.nixlore.dev>
-In-Reply-To: <537942.patch.f6c3e9f7d186@nixpkgs.nixlore.dev>
-References: <537942@nixpkgs.nixlore.dev> <537942.patch.f6c3e9f7d186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 1.9.1 -> 1.9.2
+Date: Sat, 04 Jul 2026 20:55:43 +0000
+Message-ID: <537846.merged.1783198543@nixpkgs.nixlore.dev>
+In-Reply-To: <537846@nixpkgs.nixlore.dev>
+References: <537846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537942#discussion_r3523751921
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537846
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nagstamon/package.nix b/pkgs/by-name/na/nagstamon/package.nix
-> @@ -7,14 +7,17 @@
-> [...]
->    pname = "nagstamon";
-> -  version = "3.16.2";
-> +  version = "3.18.2";
->    pyproject = true;
->  
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
-> +
-
-```suggestion
-
-```
-Already enabled by default by `buildPythonApplication`.
+Merged into master as 5d19b635d08cc870c87a4aac0f4e73971937e52e.
