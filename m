@@ -1,54 +1,83 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "staslyakhov" <staslyakhov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
-Date: Sat, 04 Jul 2026 16:37:34 +0000
-Message-ID: <512162.c4883082537@nixpkgs.nixlore.dev>
-In-Reply-To: <512162@nixpkgs.nixlore.dev>
-References: <512162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: 1.13.20 -> 2.0.8
+Date: Sat, 04 Jul 2026 22:43:24 +0000
+Message-ID: <512244.c4884035268@nixpkgs.nixlore.dev>
+In-Reply-To: <512244@nixpkgs.nixlore.dev>
+References: <512244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#issuecomment-4883082537
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512244#issuecomment-4884035268
+X-GitHub-Login: staslyakhov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result for [#512244](https://github.com/NixOS/nixpkgs/pull/512244)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-Command: `nixpkgs-review pr 512162`
-Commit: [`34065f8ba9c20c5d4f9aac2640d676588f877e84`](https://github.com/NixOS/nixpkgs/commit/34065f8ba9c20c5d4f9aac2640d676588f877e84) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34065f8ba9c20c5d4f9aac2640d676588f877e84..pull/512162/head))
-Merge: [`d3e4fd9b71e18b68891c4a0f86d2d076f49e6811`](https://github.com/NixOS/nixpkgs/commit/d3e4fd9b71e18b68891c4a0f86d2d076f49e6811)
+Command: `nixpkgs-review pr 512244`
+Commit: [`33f33233b15c551b703ebb61f7a1210c39867db0`](https://github.com/NixOS/nixpkgs/commit/33f33233b15c551b703ebb61f7a1210c39867db0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33f33233b15c551b703ebb61f7a1210c39867db0..pull/512244/head))
+Merge: [`2e3b16909f891f951013accd4db7972eb14f79d2`](https://github.com/NixOS/nixpkgs/commit/2e3b16909f891f951013accd4db7972eb14f79d2)
 
-Triggered by @4evy (57304299)
-Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/28712543826/attempts/1
+Logs: https://github.com/staslyakhov/nixpkgs-review-gha/actions/runs/28349834960/attempts/1
 
 ---
 ### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
+  :white_check_mark: 24 packages built:
 
-- hister
+- chipsec
+- chipsec1
+- linuxKernel.packages.linux_5_10.chipsec
+- linuxKernel.packages.linux_5_10.chipsec1
+- linuxKernel.packages.linux_5_15.chipsec
+- linuxKernel.packages.linux_5_15.chipsec1
+- linuxKernel.packages.linux_6_1.chipsec
+- linuxKernel.packages.linux_6_1.chipsec1
+- linuxKernel.packages.linux_6_12.chipsec
+- linuxKernel.packages.linux_6_12.chipsec1
+- linuxPackages.chipsec (linuxKernel.packages.linux_6_18.chipsec)
+- linuxPackages.chipsec1 (linuxKernel.packages.linux_6_18.chipsec1)
+- linuxKernel.packages.linux_6_6.chipsec
+- linuxKernel.packages.linux_6_6.chipsec1
+- linuxKernel.packages.linux_7_0.chipsec
+- linuxKernel.packages.linux_7_0.chipsec1
+- linuxPackages_latest.chipsec (linuxKernel.packages.linux_7_1.chipsec)
+- linuxPackages_latest.chipsec1 (linuxKernel.packages.linux_7_1.chipsec1)
+- linuxPackages_xanmod.chipsec (linuxKernel.packages.linux_xanmod.chipsec)
+- linuxPackages_xanmod.chipsec1 (linuxKernel.packages.linux_xanmod.chipsec1)
+- linuxPackages_xanmod_latest.chipsec (linuxKernel.packages.linux_xanmod_latest.chipsec, linuxPackages_xanmod_stable.chipsec)
+- linuxPackages_xanmod_latest.chipsec1 (linuxKernel.packages.linux_xanmod_latest.chipsec1, linuxPackages_xanmod_stable.chipsec1)
+- linuxPackages_zen.chipsec (linuxKernel.packages.linux_zen.chipsec)
+- linuxPackages_zen.chipsec1 (linuxKernel.packages.linux_zen.chipsec1)
 
 ---
 ### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- hister
+- chipsec
+- chipsec1
+
+Command: `nixpkgs-review pr 512244 --build-arg="-j1"`
+Commit: [`33f33233b15c551b703ebb61f7a1210c39867db0`](https://github.com/NixOS/nixpkgs/commit/33f33233b15c551b703ebb61f7a1210c39867db0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33f33233b15c551b703ebb61f7a1210c39867db0..pull/512244/head))
+Merge: [`2e3b16909f891f951013accd4db7972eb14f79d2`](https://github.com/NixOS/nixpkgs/commit/2e3b16909f891f951013accd4db7972eb14f79d2)
+
+Logs: https://github.com/staslyakhov/nixpkgs-review-gha/actions/runs/28349858195/attempts/1
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- chipsec
+- chipsec1
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- hister
+  :white_check_mark: 2 packages built:
+
+- chipsec
+- chipsec1
