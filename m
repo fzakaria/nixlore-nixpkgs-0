@@ -1,93 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] home-assistant-custom-lovelace-modules.advanced-camera-card: make src fod reproducible
-Date: Sat, 04 Jul 2026 22:51:10 +0000
-Message-ID: <538525.patch.2d05a1c42284@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] home-assistant-custom-components.emporia_vue: 0.12.1 -> 0.12.2
+Date: Sat, 04 Jul 2026 22:51:11 +0000
+Message-ID: <538525.patch.9ed506a2afc2@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/2d05a1c42284413ef9a06e0b174b278aabf931c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/9ed506a2afc2cd429415cbccae5e88594c7d46cc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/magico13/ha-emporia-vue/releases/tag/v0.12.2
 ---
- .../advanced-camera-card/gitinfo.patch        | 37 +++++++++++++++++++
- .../advanced-camera-card/package.nix          | 11 +++++-
- 2 files changed, 46 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/gitinfo.patch
+ .../home-assistant/custom-components/emporia_vue/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/gitinfo.patch b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/gitinfo.patch
-new file mode 100644
-index 000000000000..19b178b4629d
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/gitinfo.patch
-@@ -0,0 +1,37 @@
-+diff --git a/rollup.config.js b/rollup.config.js
-+index 9a8b5a17..cb0b7e62 100644
-+--- a/rollup.config.js
-++++ b/rollup.config.js
-+@@ -1,4 +1,5 @@
-+ import commonjs from '@rollup/plugin-commonjs';
-++import fs from 'node:fs';
-+ import image from '@rollup/plugin-image';
-+ import json from '@rollup/plugin-json';
-+ import { nodeResolve } from '@rollup/plugin-node-resolve';
-+@@ -27,11 +28,16 @@ const serveopts = {
-+   },
-+ };
-+ 
-++const hasDotGit = fs.existsSync('git');
-++const gitInfoPlugin = hasDotGit
-++  ? [gitInfo.default({ enableBuildDate: true, updateVersion: false })]
-++  : [];
-++
-+ /**
-+  * @type {import('rollup').RollupOptions['plugins']}
-+  */
-+ const plugins = [
-+-  gitInfo.default({ enableBuildDate: true, updateVersion: false }),
-++  ...gitInfoPlugin,
-+   styles({
-+     modules: false,
-+     // Behavior of inject mode, without actually injecting style
-+@@ -55,7 +61,7 @@ const plugins = [
-+     inlineSources: dev,
-+     exclude: ['dist/**', 'tests/**/*.test.ts'],
-+   }),
-+-  json({ exclude: 'package.json' }),
-++  json({ exclude: hasDotGit ? 'package.json' : undefined }),
-+   replace({
-+     preventAssignment: true,
-+     values: {
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-index c8a14915f633..042ccb0f8436 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-@@ -16,16 +16,23 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "dermotduffy";
-     repo = "advanced-camera-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GHSyDdKGgPPMbcPIqlQbRA0V8gPd1YsId8gqPF0VgTs=";
--    leaveDotGit = true; # gitInfo plugin
-+    hash = "sha256-NdWP2nYzDEzmO4DpwVUpn3/KsungKNOzOQf8FxZ4fGw=";
+diff --git a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
+index cda6f31556be..f97477297b8f 100644
+--- a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "magico13";
+   domain = "emporia_vue";
+-  version = "0.12.1";
++  version = "0.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "magico13";
+     repo = "ha-emporia-vue";
+     rev = "v${version}";
+-    hash = "sha256-kdTM5keDxRNz46uwq+tXIv7Hz80lxmbQVVzk7bmRm1w=";
++    hash = "sha256-3S9ko1CN8eM3xVl91bwfLnRwU5T5bgXnY6slQ3u8Lk4=";
    };
  
-   patches = [
-     # Remove after upstream updates to Yarn 4.14
-     # https://github.com/dermotduffy/advanced-camera-card/blob/main/package.json#L201
-     ./yarn-4.14-support.patch
-+
-+    # Drop hard dependency on .git repo during build
-+    ./gitinfo.patch
+   dependencies = [
+@@ -22,6 +22,7 @@ buildHomeAssistantComponent rec {
    ];
  
-+  postPatch = ''
-+    substituteInPlace package.json \
-+      --replace-fail "0.0.0-dev" "${finalAttrs.version}"
-+  '';
-+
-   missingHashes = ./missing-hashes.json;
+   ignoreVersionRequirement = [
++    "boto3"
+     "pyemvue"
+   ];
  
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
