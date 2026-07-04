@@ -1,26 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.7.5 -> 3.0.1
-Date: Sat, 04 Jul 2026 16:50:00 +0000
-Message-ID: <538371.rc3523534394@nixpkgs.nixlore.dev>
-In-Reply-To: <538371.patch.f76955e38608@nixpkgs.nixlore.dev>
-References: <538371@nixpkgs.nixlore.dev> <538371.patch.f76955e38608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taws: init at 1.2.1
+Date: Sat, 04 Jul 2026 16:52:12 +0000
+Message-ID: <538434.c4883124550@nixpkgs.nixlore.dev>
+In-Reply-To: <538434@nixpkgs.nixlore.dev>
+References: <538434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538371#discussion_r3523534394
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538434#issuecomment-4883124550
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich-cli/package.nix b/pkgs/by-name/im/immich-cli/package.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
->    inherit (immich) version src pnpmDeps;
->  
->    postPatch = ''
-> -    local -r cli_version="$(jq -r .version cli/package.json)"
-> +    local -r cli_version="$(jq -r .version packages/cli/package.json)"
->      test "$cli_version" = ${finalAttrs.version} \
->        || (echo "error: update immich-cli version to $cli_version" && exit 1)
->    '';
+## :white_check_mark: `nixpkgs-review` result
 
-Can be removed. They now have the same version and we have `versionCheckHook` anyway.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538434`
+Commit: [`c924c25be1fcd3954689ab32fb72d2f6662a93b1`](https://github.com/NixOS/nixpkgs/commit/c924c25be1fcd3954689ab32fb72d2f6662a93b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c924c25be1fcd3954689ab32fb72d2f6662a93b1..pull/538434/head))
+Merge: [`bf50f260cc8b6ff27f24d8fa3baf12d4f16a92a0`](https://github.com/NixOS/nixpkgs/commit/bf50f260cc8b6ff27f24d8fa3baf12d4f16a92a0)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/28712921549/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- taws
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- taws
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- taws
