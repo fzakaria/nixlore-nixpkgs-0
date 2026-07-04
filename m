@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbget: 26.1 -> 26.2
-Date: Sat, 04 Jul 2026 21:01:02 +0000
-Message-ID: <536033.c4883792880@nixpkgs.nixlore.dev>
-In-Reply-To: <536033@nixpkgs.nixlore.dev>
-References: <536033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upterm: set Version variable in build
+Date: Sat, 04 Jul 2026 21:30:41 +0000
+Message-ID: <536025.c4883865106@nixpkgs.nixlore.dev>
+In-Reply-To: <536025@nixpkgs.nixlore.dev>
+References: <536025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536033#issuecomment-4883792880
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536025#issuecomment-4883865106
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3144
+@NixOS/nixpkgs-merge-bot merge
