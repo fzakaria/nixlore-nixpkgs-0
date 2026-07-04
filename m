@@ -1,170 +1,164 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/temporal-ui: init module
-Date: Sat, 04 Jul 2026 10:29:16 +0000
-Message-ID: <538339.patch.385f5195a9ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/temporal: tests: Add temporal-ui-server node
+Date: Sat, 04 Jul 2026 10:29:17 +0000
+Message-ID: <538339.patch.2b5501c5a3fe@nixpkgs.nixlore.dev>
 In-Reply-To: <538339@nixpkgs.nixlore.dev>
 References: <538339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538339/commits/385f5195a9aca861e56d1a816d15425a42fe4493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538339/commits/2b5501c5a3fe2ce3b62b3eebb7d5f0eba608b5ed
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/cluster/temporal-ui/default.nix  | 132 ++++++++++++++++++
- 2 files changed, 133 insertions(+)
- create mode 100644 nixos/modules/services/cluster/temporal-ui/default.nix
+ nixos/tests/temporal.nix | 114 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 113 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5c360229753f..cfbb9de9ff69 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -500,6 +500,7 @@
-   ./services/cluster/patroni/default.nix
-   ./services/cluster/rancher/default.nix
-   ./services/cluster/spark/default.nix
-+  ./services/cluster/temporal-ui/default.nix
-   ./services/cluster/temporal/default.nix
-   ./services/computing/boinc/client.nix
-   ./services/computing/foldingathome/client.nix
-diff --git a/nixos/modules/services/cluster/temporal-ui/default.nix b/nixos/modules/services/cluster/temporal-ui/default.nix
-new file mode 100644
-index 000000000000..54c4c497d261
---- /dev/null
-+++ b/nixos/modules/services/cluster/temporal-ui/default.nix
-@@ -0,0 +1,132 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.temporal-ui;
+diff --git a/nixos/tests/temporal.nix b/nixos/tests/temporal.nix
+index 9373e5ad3e7e..88f389874398 100644
+--- a/nixos/tests/temporal.nix
++++ b/nixos/tests/temporal.nix
+@@ -104,6 +104,12 @@
+             enable = true;
+             settings = {
+               # Based on https://github.com/temporalio/temporal/blob/main/config/development-sqlite.yaml
++              global = {
++                membership = {
++                  maxJoinDuration = "30s";
++                  broadcastAddress = "0.0.0.0";
++                };
++              };
+               log = {
+                 stdout = true;
+                 level = "info";
+@@ -113,7 +119,7 @@
+                   rpc = {
+                     grpcPort = 7233;
+                     membershipPort = 6933;
+-                    bindOnLocalHost = true;
++                    bindOnIP = "0.0.0.0";
+                     httpPort = 7243;
+                   };
+                 };
+@@ -258,6 +264,93 @@
+             };
+           };
+         };
 +
-+  settingsFormat = pkgs.formats.yaml { };
++      temporal-ui =
++        { config, pkgs, ... }:
++        {
++          networking.useDHCP = false;
++          networking.firewall.allowedTCPPorts = [ 8080 ];
 +
-+  usingDefaultUserAndGroup = cfg.user == "temporal-ui" && cfg.group == "temporal-ui";
-+in
-+{
-+  meta.maintainers = [ lib.maintainers.jpds ];
++          services.temporal-ui = {
++            enable = true;
++            settings = {
++              temporalGrpcAddress = "temporal:7233";
++              port = 8080;
++              enableUi = true;
++              defaultNamespace = "default";
++            };
++          };
++        };
 +
-+  options.services.temporal-ui = {
-+    enable = lib.mkEnableOption "Temporal Web UI";
++      browser =
++        {
++          config,
++          lib,
++          pkgs,
++          ...
++        }:
++        {
++          virtualisation.memorySize = 1024 * 2;
 +
-+    package = lib.mkPackageOption pkgs "temporal-ui-server" { };
++          environment.systemPackages =
++            let
++              temporalUiSeleniumScript =
++                pkgs.writers.writePython3Bin "temporal-ui-selenium-script"
++                  {
++                    libraries = [ pkgs.python3Packages.selenium ];
++                  }
++                  ''
++                    from selenium import webdriver
++                    from selenium.webdriver.common.by import By
++                    from selenium.webdriver.firefox.options import Options
++                    from selenium.webdriver.support import expected_conditions as EC
++                    from selenium.webdriver.support.ui import WebDriverWait
 +
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = settingsFormat.type;
-+      };
++                    options = Options()
++                    options.add_argument("--headless")
++                    service = webdriver.FirefoxService(
++                      executable_path="${lib.getExe pkgs.geckodriver}")  # noqa: E501
 +
-+      default = { };
++                    driver = webdriver.Firefox(options=options, service=service)
++                    driver.implicitly_wait(10)
 +
-+      example = {
-+        temporalGrpcAddress = "127.0.0.1:7233";
-+        port = 8080;
-+      };
++                    driver.get("http://temporal-ui:8080/")
++                    wait = WebDriverWait(driver, 60)
 +
-+      description = ''
-+        Temporal Web UI server configuration. `temporalGrpcAddress` must be
-+        set to the address of the Temporal frontend service, see
-+        [](#opt-services.temporal.settings).
++                    # Navigate via the side nav's link text
++                    wait.until(EC.element_to_be_clickable(
++                      (By.LINK_TEXT, "Namespaces"))).click()
++                    wait.until(EC.url_contains("/namespaces"))
 +
-+        See <https://github.com/temporalio/ui-server/blob/main/config/base.yaml>
-+        for the full set of available options.
-+      '';
-+    };
++                    wait.until(EC.element_to_be_clickable(
++                      (By.LINK_TEXT, "default"))).click()
++                    wait.until(EC.url_contains("/namespaces/default"))
 +
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = "temporal-ui";
-+      description = ''
-+        The user Temporal Web UI runs as. Should be left at default unless
-+        you have very specific needs.
-+      '';
-+    };
++                    wait.until(EC.element_to_be_clickable(
++                      (By.LINK_TEXT, "Workflows"))).click()
++                    wait.until(EC.url_contains("/namespaces/default/workflows"))
 +
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "temporal-ui";
-+      description = ''
-+        The group Temporal Web UI runs as. Should be left at default unless
-+        you have very specific needs.
-+      '';
-+    };
++                    # Find by Workflow ID, not position or a generated class name
++                    row = wait.until(EC.presence_of_element_located((
++                      By.XPATH,
++                      "//tr[@data-testid='workflows-summary-configurable-table-row']"
++                      "[.//text()[contains(., 'hello-activity-workflow-id')]]",
++                    )))
 +
-+    restartIfChanged = lib.mkOption {
-+      type = lib.types.bool;
-+      description = ''
-+        Automatically restart the service on config change.
-+        This can be set to false to defer restarts on a server or cluster.
-+        Please consider the security implications of inadvertently running an older version,
-+        and the possibility of unexpected behavior caused by inconsistent versions across a cluster when disabling this option.
-+      '';
-+      default = true;
-+    };
-+  };
++                    status = row.find_element(
++                      By.XPATH, ".//*[@data-testid='workflow-status']").text
++                    assert "Completed" in status, f"unexpected workflow status: {status!r}"
 +
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.settings ? temporalGrpcAddress && cfg.settings.temporalGrpcAddress != "";
-+        message = "services.temporal-ui.settings.temporalGrpcAddress must be set to the Temporal frontend gRPC address.";
-+      }
-+    ];
++                    driver.close()
++                  '';
++            in
++            [
++              pkgs.curl
++              pkgs.firefox-unwrapped
++              pkgs.geckodriver
++              temporalUiSeleniumScript
++            ];
++        };
+     };
+ 
+     testScript = ''
+@@ -322,6 +415,25 @@
+       temporal.log(temporal.succeed(
+         "systemd-analyze security temporal.service | grep -v '✓'"
+       ))
 +
-+    environment.etc."temporal-ui/config/base.yaml".source =
-+      settingsFormat.generate "temporal-ui-base.yaml" cfg.settings;
++      temporal_ui.wait_for_unit("temporal-ui-server")
++      temporal_ui.wait_for_open_port(8080)
 +
-+    systemd.services.temporal-ui-server = {
-+      description = "Temporal Web UI server";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      inherit (cfg) restartIfChanged;
-+      restartTriggers = [ config.environment.etc."temporal-ui/config/base.yaml".source ];
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${lib.getExe cfg.package} --root /etc/temporal-ui start
-+        '';
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Restart = "on-failure";
-+        DynamicUser = usingDefaultUserAndGroup;
-+        CapabilityBoundingSet = [ "" ];
-+        DevicePolicy = "closed";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectControlGroups = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RestrictAddressFamilies = [
-+          "AF_NETLINK"
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service @resources"
-+          "~@privileged"
-+        ];
-+      };
-+    };
-+  };
-+}
++      temporal_ui.wait_until_succeeds(
++        "curl -sf http://localhost:8080/healthz | grep '\"OK\"'"
++      )
++
++      temporal_ui.log(temporal_ui.succeed(
++        "systemd-analyze security temporal-ui-server.service | grep -v '✓'"
++      ))
++
++      browser.systemctl("start network-online.target")
++      browser.wait_for_unit("network-online.target")
++
++      browser.succeed("curl -sSf http://temporal-ui:8080/healthz")
++
++      # Confirm the hello-workflow shows up as completed in the actual UI
++      browser.succeed("PYTHONUNBUFFERED=1 temporal-ui-selenium-script")
+     '';
+   }
+ )
