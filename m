@@ -1,62 +1,396 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.idea: 2026.1.3 -> 2026.1.4
-Date: Sat, 04 Jul 2026 21:08:13 +0000
-Message-ID: <538492.patch.5c0e5053ef10@nixpkgs.nixlore.dev>
-In-Reply-To: <538492@nixpkgs.nixlore.dev>
-References: <538492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php85: 8.5.7 -> 8.5.8
+Date: Sat, 04 Jul 2026 21:11:07 +0000
+Message-ID: <538417.c4883818037@nixpkgs.nixlore.dev>
+In-Reply-To: <538417@nixpkgs.nixlore.dev>
+References: <538417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538492/commits/5c0e5053ef10917093580bdfce7d74835958e5c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538417#issuecomment-4883818037
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/idea.nix           | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/idea.nix b/pkgs/applications/editors/jetbrains/ides/idea.nix
-index bf9dbdae54be..e77c6a800f61 100644
---- a/pkgs/applications/editors/jetbrains/ides/idea.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/idea.nix
-@@ -15,20 +15,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.3.tar.gz";
--      hash = "sha256-pvBJcW2h0J2eDsFQDGC/AaX/ig/iQZF43R/y/bK3dWM=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.4.tar.gz";
-+      hash = "sha256-MQTYXZUH/4ggZeP465UGQCtKgSkJLSaCZiu26cTwY/w=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.3-aarch64.tar.gz";
--      hash = "sha256-dlnnkWCSM8Pmv2fBv8yG9foRdkd8pYFa5hJbDq6EqIs=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.4-aarch64.tar.gz";
-+      hash = "sha256-MDZFuLrUxcCIc0Zhi4QhgKPeU7Pgs9oJ/FxQH1n3gBM=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.3.dmg";
--      hash = "sha256-Sv6A37Y5yIkaE+qnFEGDBq/q9fSSSZPjJC59NB2Fsns=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.4.dmg";
-+      hash = "sha256-8K+LiewiINP4S9eqV0kGWtfy2Ff/zvBwX89iX7mYZ78=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.3-aarch64.dmg";
--      hash = "sha256-LRyg2DLmTgChdFKR8NMGGjWDZTAWnjQpoTp3NIBvYrI=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.1.4-aarch64.dmg";
-+      hash = "sha256-XIBK/+Lxaz9dX+Lxl7HXsl+Z3Z7GBzSuDxNssb/4A2s=";
-     };
-   };
-   # update-script-end: urls
-@@ -43,8 +43,8 @@ mkJetBrainsProduct {
-   productShort = "IDEA";
- 
-   # update-script-start: version
--  version = "2026.1.3";
--  buildNumber = "261.25134.95";
-+  version = "2026.1.4";
-+  buildNumber = "261.26222.65";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538417`
+Commit: [`dcb03f89ed43a336c1b96b13b909d7870898e4d5`](https://github.com/NixOS/nixpkgs/commit/dcb03f89ed43a336c1b96b13b909d7870898e4d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcb03f89ed43a336c1b96b13b909d7870898e4d5..pull/538417/head))
+Merge: [`485b388f342949f3a2592ca98c0d60aba3a18b46`](https://github.com/NixOS/nixpkgs/commit/485b388f342949f3a2592ca98c0d60aba3a18b46)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28719009306/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 119 packages built:
+
+- firefly-iii
+- firefly-iii-data-importer
+- grocy
+- php85
+- php85Extensions.amqp
+- php85Extensions.apcu
+- php85Extensions.ast
+- php85Extensions.bcmath
+- php85Extensions.bz2
+- php85Extensions.calendar
+- php85Extensions.ctype
+- php85Extensions.curl
+- php85Extensions.datadog_trace
+- php85Extensions.dba
+- php85Extensions.decimal
+- php85Extensions.dom
+- php85Extensions.ds
+- php85Extensions.enchant
+- php85Extensions.event
+- php85Extensions.excimer
+- php85Extensions.exif
+- php85Extensions.ffi
+- php85Extensions.fileinfo
+- php85Extensions.filter
+- php85Extensions.ftp
+- php85Extensions.gd
+- php85Extensions.gettext
+- php85Extensions.gmp
+- php85Extensions.gnupg
+- php85Extensions.grpc
+- php85Extensions.iconv
+- php85Extensions.imagick
+- php85Extensions.imap
+- php85Extensions.inotify
+- php85Extensions.intl
+- php85Extensions.ldap
+- php85Extensions.luasandbox
+- php85Extensions.mailparse
+- php85Extensions.maxminddb
+- php85Extensions.mbstring
+- php85Extensions.memcached
+- php85Extensions.meminfo
+- php85Extensions.memprof
+- php85Extensions.mongodb
+- php85Extensions.msgpack
+- php85Extensions.mysqli
+- php85Extensions.mysqlnd
+- php85Extensions.oci8
+- php85Extensions.openssl
+- php85Extensions.openswoole
+- php85Extensions.opentelemetry
+- php85Extensions.pcntl
+- php85Extensions.pcov
+- php85Extensions.pdlib
+- php85Extensions.pdo
+- php85Extensions.pdo_dblib
+- php85Extensions.pdo_mysql
+- php85Extensions.pdo_oci
+- php85Extensions.pdo_odbc
+- php85Extensions.pdo_pgsql
+- php85Extensions.pdo_sqlite
+- php85Extensions.pgsql
+- php85Extensions.pinba
+- php85Extensions.posix
+- php85Extensions.protobuf
+- php85Extensions.pspell
+- php85Extensions.rdkafka
+- php85Extensions.readline
+- php85Extensions.redis
+- php85Extensions.relay
+- php85Extensions.rrd
+- php85Extensions.session
+- php85Extensions.shmop
+- php85Extensions.simplexml
+- php85Extensions.smbclient
+- php85Extensions.snmp
+- php85Extensions.snuffleupagus
+- php85Extensions.soap
+- php85Extensions.sockets
+- php85Extensions.sodium
+- php85Extensions.spx
+- php85Extensions.sqlite3
+- php85Extensions.sqlsrv
+- php85Extensions.ssh2
+- php85Extensions.systemd
+- php85Extensions.sysvmsg
+- php85Extensions.sysvsem
+- php85Extensions.sysvshm
+- php85Extensions.tidy
+- php85Extensions.tokenizer
+- php85Extensions.uuid
+- php85Extensions.uv
+- php85Extensions.vld
+- php85Extensions.wikidiff2
+- php85Extensions.xdebug
+- php85Extensions.xml
+- php85Extensions.xmlreader
+- php85Extensions.xmlwriter
+- php85Extensions.xsl
+- php85Extensions.yaml
+- php85Extensions.zend_test
+- php85Extensions.zip
+- php85Extensions.zlib
+- php85Extensions.zstd
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.phpspy
+- php85Packages.psalm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 118 packages built:
+
+- firefly-iii
+- firefly-iii-data-importer
+- grocy
+- php85
+- php85Extensions.amqp
+- php85Extensions.apcu
+- php85Extensions.ast
+- php85Extensions.bcmath
+- php85Extensions.bz2
+- php85Extensions.calendar
+- php85Extensions.ctype
+- php85Extensions.curl
+- php85Extensions.datadog_trace
+- php85Extensions.dba
+- php85Extensions.decimal
+- php85Extensions.dom
+- php85Extensions.ds
+- php85Extensions.enchant
+- php85Extensions.event
+- php85Extensions.excimer
+- php85Extensions.exif
+- php85Extensions.ffi
+- php85Extensions.fileinfo
+- php85Extensions.filter
+- php85Extensions.ftp
+- php85Extensions.gd
+- php85Extensions.gettext
+- php85Extensions.gmp
+- php85Extensions.gnupg
+- php85Extensions.grpc
+- php85Extensions.iconv
+- php85Extensions.imagick
+- php85Extensions.imap
+- php85Extensions.inotify
+- php85Extensions.intl
+- php85Extensions.ldap
+- php85Extensions.luasandbox
+- php85Extensions.mailparse
+- php85Extensions.maxminddb
+- php85Extensions.mbstring
+- php85Extensions.memcached
+- php85Extensions.meminfo
+- php85Extensions.memprof
+- php85Extensions.mongodb
+- php85Extensions.msgpack
+- php85Extensions.mysqli
+- php85Extensions.mysqlnd
+- php85Extensions.oci8
+- php85Extensions.openssl
+- php85Extensions.openswoole
+- php85Extensions.opentelemetry
+- php85Extensions.pcntl
+- php85Extensions.pcov
+- php85Extensions.pdlib
+- php85Extensions.pdo
+- php85Extensions.pdo_dblib
+- php85Extensions.pdo_mysql
+- php85Extensions.pdo_oci
+- php85Extensions.pdo_odbc
+- php85Extensions.pdo_pgsql
+- php85Extensions.pdo_sqlite
+- php85Extensions.pgsql
+- php85Extensions.pinba
+- php85Extensions.posix
+- php85Extensions.protobuf
+- php85Extensions.pspell
+- php85Extensions.rdkafka
+- php85Extensions.readline
+- php85Extensions.redis
+- php85Extensions.relay
+- php85Extensions.rrd
+- php85Extensions.session
+- php85Extensions.shmop
+- php85Extensions.simplexml
+- php85Extensions.smbclient
+- php85Extensions.snmp
+- php85Extensions.snuffleupagus
+- php85Extensions.soap
+- php85Extensions.sockets
+- php85Extensions.sodium
+- php85Extensions.spx
+- php85Extensions.sqlite3
+- php85Extensions.sqlsrv
+- php85Extensions.ssh2
+- php85Extensions.systemd
+- php85Extensions.sysvmsg
+- php85Extensions.sysvsem
+- php85Extensions.sysvshm
+- php85Extensions.tidy
+- php85Extensions.tokenizer
+- php85Extensions.uuid
+- php85Extensions.uv
+- php85Extensions.vld
+- php85Extensions.wikidiff2
+- php85Extensions.xdebug
+- php85Extensions.xml
+- php85Extensions.xmlreader
+- php85Extensions.xmlwriter
+- php85Extensions.xsl
+- php85Extensions.yaml
+- php85Extensions.zend_test
+- php85Extensions.zip
+- php85Extensions.zlib
+- php85Extensions.zstd
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 19 packages failed to build:
+
+- firefly-iii-data-importer
+- grocy
+- php85
+- php85Extensions.apcu
+- php85Extensions.zlib
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+
+  :white_check_mark: 92 packages built:
+
+- php85Extensions.amqp
+- php85Extensions.ast
+- php85Extensions.bcmath
+- php85Extensions.bz2
+- php85Extensions.calendar
+- php85Extensions.ctype
+- php85Extensions.curl
+- php85Extensions.datadog_trace
+- php85Extensions.dba
+- php85Extensions.decimal
+- php85Extensions.dom
+- php85Extensions.ds
+- php85Extensions.enchant
+- php85Extensions.event
+- php85Extensions.excimer
+- php85Extensions.exif
+- php85Extensions.ffi
+- php85Extensions.fileinfo
+- php85Extensions.filter
+- php85Extensions.ftp
+- php85Extensions.gd
+- php85Extensions.gettext
+- php85Extensions.gmp
+- php85Extensions.gnupg
+- php85Extensions.grpc
+- php85Extensions.iconv
+- php85Extensions.imagick
+- php85Extensions.imap
+- php85Extensions.intl
+- php85Extensions.ldap
+- php85Extensions.mailparse
+- php85Extensions.maxminddb
+- php85Extensions.mbstring
+- php85Extensions.memcached
+- php85Extensions.meminfo
+- php85Extensions.memprof
+- php85Extensions.mongodb
+- php85Extensions.msgpack
+- php85Extensions.mysqli
+- php85Extensions.mysqlnd
+- php85Extensions.oci8
+- php85Extensions.openssl
+- php85Extensions.openswoole
+- php85Extensions.opentelemetry
+- php85Extensions.pcntl
+- php85Extensions.pcov
+- php85Extensions.pdlib
+- php85Extensions.pdo
+- php85Extensions.pdo_mysql
+- php85Extensions.pdo_oci
+- php85Extensions.pdo_odbc
+- php85Extensions.pdo_pgsql
+- php85Extensions.pdo_sqlite
+- php85Extensions.pgsql
+- php85Extensions.pinba
+- php85Extensions.posix
+- php85Extensions.protobuf
+- php85Extensions.pspell
+- php85Extensions.rdkafka
+- php85Extensions.readline
+- php85Extensions.redis
+- php85Extensions.relay
+- php85Extensions.rrd
+- php85Extensions.session
+- php85Extensions.shmop
+- php85Extensions.simplexml
+- php85Extensions.smbclient
+- php85Extensions.snmp
+- php85Extensions.snuffleupagus
+- php85Extensions.soap
+- php85Extensions.sockets
+- php85Extensions.sodium
+- php85Extensions.spx
+- php85Extensions.sqlite3
+- php85Extensions.sqlsrv
+- php85Extensions.ssh2
+- php85Extensions.sysvmsg
+- php85Extensions.sysvsem
+- php85Extensions.sysvshm
+- php85Extensions.tidy
+- php85Extensions.tokenizer
+- php85Extensions.vld
+- php85Extensions.wikidiff2
+- php85Extensions.xdebug
+- php85Extensions.xml
+- php85Extensions.xmlreader
+- php85Extensions.xmlwriter
+- php85Extensions.xsl
+- php85Extensions.yaml
+- php85Extensions.zend_test
+- php85Extensions.zip
+- php85Extensions.zstd
