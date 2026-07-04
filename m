@@ -1,19 +1,15 @@
-From: "sometreee" <sometreee@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxibooru: init at 0.9.0; nixos/oxibooru: init at 0.9.0
-Date: Sat, 04 Jul 2026 16:05:27 +0000
-Message-ID: <533760.r4629899873@nixpkgs.nixlore.dev>
-In-Reply-To: <533760@nixpkgs.nixlore.dev>
-References: <533760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sosreport: 4.11.1 -> 4.11.2
+Date: Sat, 04 Jul 2026 17:34:50 +0000
+Message-ID: <533748.merged.1783186490@nixpkgs.nixlore.dev>
+In-Reply-To: <533748@nixpkgs.nixlore.dev>
+References: <533748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533760#pullrequestreview-4629899873
-X-GitHub-Login: sometreee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533748
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-have been running this for about a week now and works just fine
-
-Reviewed-by: sometreee <sometreee@users.noreply.github.com>
+Merged into master as a594d780cd4da85665ea6593ad63536b5bc05c01.
