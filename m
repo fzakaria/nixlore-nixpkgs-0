@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pretender: 1.3.2 -> 1.4.1
-Date: Sat, 04 Jul 2026 00:38:32 +0000
-Message-ID: <538124.r4628563355@nixpkgs.nixlore.dev>
-In-Reply-To: <538124@nixpkgs.nixlore.dev>
-References: <538124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.29.24 -> 1.29.25
+Date: Sat, 04 Jul 2026 00:41:25 +0000
+Message-ID: <538165.merged.1783125685@nixpkgs.nixlore.dev>
+In-Reply-To: <538165@nixpkgs.nixlore.dev>
+References: <538165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538124#pullrequestreview-4628563355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538165
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 34e8fe78ccc7fea5f377a8b4948f6a17b21c633d.
