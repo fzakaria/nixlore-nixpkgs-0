@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigfetch: 0.25.0 -> 0.27.1
-Date: Fri, 03 Jul 2026 20:08:08 +0000
-Message-ID: <521949.merged.1783109288@nixpkgs.nixlore.dev>
-In-Reply-To: <521949@nixpkgs.nixlore.dev>
-References: <521949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: mark license as agpl3Plus + unfree
+Date: Sat, 04 Jul 2026 07:33:24 +0000
+Message-ID: <521817.c4881147957@nixpkgs.nixlore.dev>
+In-Reply-To: <521817@nixpkgs.nixlore.dev>
+References: <521817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521949
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521817#issuecomment-4881147957
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56d6bf551bdad8ceacb0e7fea568687209abdfa1.
+> Does the package actually work for any NixOS users? https://discourse.nixos.org/t/bambu-studio-any-working-method/62272/28
+
+If you do not log in (or, I presume, connect to printers) then it does. I think, ideally, we’d want the functionality provided by the “plugins” gated at the expression level, then this could be used to only add `unfree` when this functionality is enabled, right?
