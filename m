@@ -1,50 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.vulture: migrate to finalAttrs
-Date: Sat, 04 Jul 2026 15:32:18 +0000
-Message-ID: <538412.patch.dd909fe2547a@nixpkgs.nixlore.dev>
-In-Reply-To: <538412@nixpkgs.nixlore.dev>
-References: <538412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umple: use headless jre
+Date: Sat, 04 Jul 2026 15:36:03 +0000
+Message-ID: <538410.c4882849988@nixpkgs.nixlore.dev>
+In-Reply-To: <538410@nixpkgs.nixlore.dev>
+References: <538410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538412/commits/dd909fe2547a9db60eae158618ed51a3e3e42863
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538410#issuecomment-4882849988
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vulture/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/vulture/default.nix b/pkgs/development/python-modules/vulture/default.nix
-index 846f01994414..46dbad9a02f4 100644
---- a/pkgs/development/python-modules/vulture/default.nix
-+++ b/pkgs/development/python-modules/vulture/default.nix
-@@ -9,13 +9,13 @@
-   toml,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "vulture";
-   version = "2.16";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-+Nn24q8DARZko8bCQMl2Wz85KRfTE1/dym1qaNNZ9xc=";
-   };
- 
-@@ -33,9 +33,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Finds unused code in Python programs";
-     homepage = "https://github.com/jendrikseipp/vulture";
--    changelog = "https://github.com/jendrikseipp/vulture/releases/tag/v${version}";
-+    changelog = "https://github.com/jendrikseipp/vulture/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mcwitt ];
-     mainProgram = "vulture";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538410`
+Commit: [`28676cd0973d803ea9ad7fd9b954e233aedceb8f`](https://github.com/NixOS/nixpkgs/commit/28676cd0973d803ea9ad7fd9b954e233aedceb8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28676cd0973d803ea9ad7fd9b954e233aedceb8f..pull/538410/head))
+Merge: [`868df102803d4f9436e2a91ee375b127c7ecef40`](https://github.com/NixOS/nixpkgs/commit/868df102803d4f9436e2a91ee375b127c7ecef40)
+
+Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/28710859602/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- umple
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- umple
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
