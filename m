@@ -1,15 +1,27 @@
-From: "paul-snively" <paul-snively@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minikube: set libvirt to LD_LIBRARY_PATH to avoid 'Failed to open libvirt.so.0' error
-Date: Wed, 01 Jul 2026 12:30:47 +0000
-Message-ID: <515059.c4854817050@nixpkgs.nixlore.dev>
-In-Reply-To: <515059@nixpkgs.nixlore.dev>
-References: <515059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberia: init at 0.2.8
+Date: Sat, 04 Jul 2026 18:39:19 +0000
+Message-ID: <515090.rc3523682838@nixpkgs.nixlore.dev>
+In-Reply-To: <515090.rc3383886719@nixpkgs.nixlore.dev>
+References: <515090@nixpkgs.nixlore.dev> <515090.rc3383886719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515059#issuecomment-4854817050
-X-GitHub-Login: paul-snively
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515090#discussion_r3523682838
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Chili-Man @vdemeester Can we please review and merge this? It seems to be taking an inordinate amount of time, and completely blocks Minikube on Linux with KVM 2.
+> diff --git a/pkgs/by-name/cy/cyberia/package.nix b/pkgs/by-name/cy/cyberia/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  };
+> +
+> +  cargoRoot = "src-tauri";
+> +  buildAndTestSubdir = finalAttrs.cargoRoot;
+> +  cargoHash = "sha256-LM/bqklNHIIFdhSYT4ndtB9j3uX7XYWL5fHZTxyeJ84=";
+> +
+> +  npmDeps = fetchNpmDeps {
+> +    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+
+@SuperSandro2000 I tried looking into this again, and i still dont know if i should or what version i should set it to, so please either let me know, or resolve this conversation.
