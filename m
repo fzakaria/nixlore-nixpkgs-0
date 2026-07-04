@@ -1,27 +1,15 @@
-From: "CommentatorForAll" <CommentatorForAll@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lix: init buildMachines
-Date: Sat, 04 Jul 2026 12:02:02 +0000
-Message-ID: <537162.rc3523166800@nixpkgs.nixlore.dev>
-In-Reply-To: <537162.rc3523162984@nixpkgs.nixlore.dev>
-References: <537162@nixpkgs.nixlore.dev> <537162.rc3523162984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.149.16 -> 0.150.0
+Date: Sat, 04 Jul 2026 12:23:15 +0000
+Message-ID: <537395.closed.1783167795@nixpkgs.nixlore.dev>
+In-Reply-To: <537395@nixpkgs.nixlore.dev>
+References: <537395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#discussion_r3523166800
-X-GitHub-Login: CommentatorForAll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/lix-remote-build.nix b/nixos/modules/config/lix-remote-build.nix
-> @@ -0,0 +1,212 @@
-> [...]
-> +                      The number of concurrent jobs the build machine supports. The
-> +                      build machine will enforce its own limits, but this allows hydra
-> +                      to schedule better since there is no work-stealing between build
-> +                      machines.
-> +                    '';
-> +                  };
-> +                  speed-factor = mkOption {
-> +                    type = types.int;
-
-yes, we do. thanks for pointing that out
+Closed without merging.
