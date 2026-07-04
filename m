@@ -1,37 +1,30 @@
-From: "Sergey" <merdedok@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add Merded
-Date: Sat, 04 Jul 2026 14:02:31 +0000
-Message-ID: <538384.patch.a65e01270f66@nixpkgs.nixlore.dev>
-In-Reply-To: <538384@nixpkgs.nixlore.dev>
-References: <538384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] umami: 3.1.0 -> 3.2.0
+Date: Sat, 04 Jul 2026 14:03:03 +0000
+Message-ID: <538344.c4882318086@nixpkgs.nixlore.dev>
+In-Reply-To: <538344@nixpkgs.nixlore.dev>
+References: <538344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538384/commits/a65e01270f665847ea0154693b8432fc714cfdcc
-X-GitHub-Login: Merded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538344#issuecomment-4882318086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@diogotcorreia wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 14f2417297a4..6bcc2a34d102 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17920,6 +17920,14 @@
-     github = "Mephistophiles";
-     githubId = 4850908;
-   };
-+  Merded = {
-+    name = "Sergey";
-+    github = "Merded";
-+    githubId = 41290484;
-+    email = "merdedok@gmail.com";
-+    matrix = "@merededdo:matrix.org";
-+    keys = [ { fingerprint = "86F3 EBA7 B264 E805 9E42  8B52 8C44 1853 4EC1 2580"; } ];
-+  };
-   Merikei = {
-     name = "Merikei";
-     github = "Merikei";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: diogotcorreia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: diogotcorreia is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
