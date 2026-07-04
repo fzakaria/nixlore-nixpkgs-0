@@ -1,27 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python{313,314}Packages.pendulum: fix the build on Darwin
-Date: Sat, 04 Jul 2026 18:20:10 +0000
-Message-ID: <538441.c4883373661@nixpkgs.nixlore.dev>
-In-Reply-To: <538441@nixpkgs.nixlore.dev>
-References: <538441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdt-language-server: add yvnth as maintainer
+Date: Sat, 04 Jul 2026 18:21:07 +0000
+Message-ID: <538453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538441#issuecomment-4883373661
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538453
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please don't use such a convoluted commit message.
+Add myself as maintainer because I use this package regularly.
 
-Please argue why we don't accept such a commit message within the rules of nixpkgs contribution guidelines, else I would consider it a stylistic nit, which we don't allow.
+## Things done
 
-With that being said:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-> See [NixOS/ofborg#automatic-building](https://github.com/NixOS/ofborg?rgh-link-date=2026-07-04T18%3A12%3A09Z#automatic-building) which explicitly documents this format, too.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-
-This was indeed the default with ofborg, because it expanded the shell-style braces. Nowaydays I care much less about the ofborg results, so we can in practice let go and just use `python3Packages`. In practice you are touching all package sets from `python311Packages` to `python315Packages` and we don't list those either.
-
-So unless a fix is package set specific, lets' stick with `python3Packages` and update the contributing guide accordingly. WDYT?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538453
+base-commit: e91a72db6ddebf8c0cce4efa5abe6af633d19dd7
