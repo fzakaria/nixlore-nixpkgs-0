@@ -1,54 +1,39 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] firefox-esr: migrate to by-name
-Date: Sat, 04 Jul 2026 23:45:00 +0000
-Message-ID: <538533.patch.8dabdbf2c9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] ci/OWNERS: update firefox paths for by-name migration
+Date: Sat, 04 Jul 2026 23:45:01 +0000
+Message-ID: <538533.patch.a0cdff5ecb58@nixpkgs.nixlore.dev>
 In-Reply-To: <538533@nixpkgs.nixlore.dev>
 References: <538533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538533/commits/8dabdbf2c9e9a87a21879e2257a22f0500c398f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538533/commits/a0cdff5ecb58f5baac31a94be674ee647d97e3c2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefox-esr/package.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix         |  7 +------
- 2 files changed, 11 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/fi/firefox-esr/package.nix
+Updates the paths for the firefox family of packages to reflect their
+new locations under the RFC 140 pkgs/by-name directory structure.
+Replaces individual file targets with a wildcard directory match to
+satisfy the codeowners-validator CI check.
 
-diff --git a/pkgs/by-name/fi/firefox-esr/package.nix b/pkgs/by-name/fi/firefox-esr/package.nix
-new file mode 100644
-index 000000000000..e25d04876aa5
---- /dev/null
-+++ b/pkgs/by-name/fi/firefox-esr/package.nix
-@@ -0,0 +1,10 @@
-+{
-+  wrapFirefox,
-+  firefox-esr-unwrapped,
-+}:
-+
-+wrapFirefox firefox-esr-unwrapped {
-+  nameSuffix = "-esr";
-+  wmClass = "firefox-esr";
-+  icon = "firefox-esr";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4297a297426e..736fbb20c20d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8674,12 +8674,7 @@ with pkgs;
+Assisted-by: Gemini 3.1 Pro
+---
+ ci/OWNERS | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index e2153236ced0..982498ff455e 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -238,9 +238,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
  
-   firefox-esr-140-unwrapped = firefox-esr-unwrapped;
- 
--  firefox-esr-140 = wrapFirefox firefox-esr-140-unwrapped {
--    nameSuffix = "-esr";
--    wmClass = "firefox-esr";
--    icon = "firefox-esr";
--  };
--  firefox-esr = firefox-esr-140;
-+  firefox-esr-140 = firefox-esr;
- 
-   firefoxpwa = wrapFirefox firefoxpwa-unwrapped { };
+ # Browsers
+ /pkgs/build-support/build-mozilla-mach @mweinelt
+-/pkgs/applications/networking/browsers/firefox/update.nix
+-/pkgs/applications/networking/browsers/firefox/packages/firefox.nix @mweinelt
+-/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-*.nix @mweinelt
++/pkgs/by-name/fi/firefox*/ @mweinelt
+ /pkgs/applications/networking/browsers/chromium @emilylange @networkException
+ /nixos/tests/chromium.nix @emilylange @networkException
  
