@@ -1,95 +1,152 @@
-From: "Daniel Schaefer" <dhs@frame.work>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreboot-toolchain: 26.03 -> 26.06
-Date: Sat, 04 Jul 2026 16:11:16 +0000
-Message-ID: <538427.patch.88f5e71492e7@nixpkgs.nixlore.dev>
-In-Reply-To: <538427@nixpkgs.nixlore.dev>
-References: <538427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php82: 8.2.31 -> 8.2.32
+Date: Sat, 04 Jul 2026 16:15:46 +0000
+Message-ID: <538414.c4883019150@nixpkgs.nixlore.dev>
+In-Reply-To: <538414@nixpkgs.nixlore.dev>
+References: <538414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538427/commits/88f5e71492e70e79a41b0f9fa5c2a9bbc90a206d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538414#issuecomment-4883019150
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Daniel Schaefer <dhs@frame.work>
-(cherry picked from commit e12059e66d886d3559b22af9a5bb8dbc94320bd3)
----
- .../tools/misc/coreboot-toolchain/default.nix |  4 +--
- .../tools/misc/coreboot-toolchain/stable.nix  | 31 ++++++++++++-------
- 2 files changed, 21 insertions(+), 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index 2279ff8e5d4f..64359f53bd22 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -26,12 +26,12 @@ let
- 
-       stdenvNoCC.mkDerivation (finalAttrs: {
-         pname = "coreboot-toolchain-${arch}";
--        version = "26.03";
-+        version = "26.06";
- 
-         src = fetchgit {
-           url = "https://review.coreboot.org/coreboot";
-           rev = finalAttrs.version;
--          hash = "sha256-9ollzu6vtU+uHibvV/B5N70ZVl701kuI/orWlFZLjIU=";
-+          hash = "sha256-MESai+UGo/Ref5t1VcgCrgQk+2ZeZW4Vh0xk3Z5v8ZE=";
-           fetchSubmodules = false;
-           leaveDotGit = true;
-           postFetch = ''
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-index 192c1e3fe3e0..008cf2d4e1ed 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-@@ -22,31 +22,38 @@
-     };
-   }
-   {
--    name = "gcc-14.2.0.tar.xz";
-+    name = "gcc-15.2.0.tar.xz";
-     archive = fetchurl {
--      sha256 = "1j9wdznsp772q15w1kl5ip0gf0bh8wkanq2sdj12b7mzkk39pcx7";
--      url = "mirror://gnu/gcc/gcc-14.2.0/gcc-14.2.0.tar.xz";
-+      sha256 = "0knj4ph6y7r7yhnp1v4339af7mki5nkh7ni9b948433bhabdk3s3";
-+      url = "mirror://gnu/gcc/gcc-15.2.0/gcc-15.2.0.tar.xz";
-     };
-   }
-   {
--    name = "binutils-2.45.tar.xz";
-+    name = "binutils-2.45.1.tar.xz";
-     archive = fetchurl {
--      sha256 = "1lpmpszs3lk9mcg7yn0m312745kbc8vlazn95h79i25ikizhw365";
--      url = "mirror://gnu/binutils/binutils-2.45.tar.xz";
-+      sha256 = "199sa5igipbvz2zg0j1zgvrybphgcznq2bcnjpngs64xzvk03qaz";
-+      url = "mirror://gnu/binutils/binutils-2.45.1.tar.xz";
-     };
-   }
-   {
--    name = "acpica-unix-20250807.tar.gz";
-+    name = "acpica-unix-20251212.tar.gz";
-     archive = fetchurl {
--      sha256 = "0cwfm7i5a2fqq35hznnal38pgxgmnkm0v2xkb82jm1yv9014rjpa";
--      url = "https://downloadmirror.intel.com/864114/acpica-unix-20250807.tar.gz";
-+      sha256 = "06azmpymppycmri6wf64pgf100k7gl2sxaddnl5xsm41bwj26r28";
-+      url = "https://github.com/acpica/acpica/releases/download/20251212/acpica-unix-20251212.tar.gz";
-     };
-   }
-   {
--    name = "nasm-2.16.03.tar.bz2";
-+    name = "cmake-4.0.3.tar.gz";
-     archive = fetchurl {
--      sha256 = "0mwynbnn7c4ay4rpcsyp99j49sa6j3p8gk5pigwssqfdkcaxxwxy";
--      url = "https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/nasm-2.16.03.tar.bz2";
-+      sha256 = "1yrzkwkr2nxl8hcjkk333l9ycbw9prkg363k4km609kknyvkfdcd";
-+      url = "https://cmake.org/files/v4.0/cmake-4.0.3.tar.gz";
-+    };
-+  }
-+  {
-+    name = "nasm-3.01.tar.bz2";
-+    archive = fetchurl {
-+      sha256 = "1cf08p8ak15sksbzfyjxaiqggkjwc35f9yzjc9w29wzfn3riyyvs";
-+      url = "https://www.nasm.us/pub/nasm/releasebuilds/3.01/nasm-3.01.tar.bz2";
-     };
-   }
- ]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538414`
+Commit: `b4830988e7bd47e9aff92ed69b2c4919f46cb7ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 126 packages built:
+
+- agorakit
+- php82
+- php82Extensions.amqp
+- php82Extensions.apcu
+- php82Extensions.ast
+- php82Extensions.bcmath
+- php82Extensions.bz2
+- php82Extensions.calendar
+- php82Extensions.couchbase
+- php82Extensions.ctype
+- php82Extensions.curl
+- php82Extensions.datadog_trace
+- php82Extensions.dba
+- php82Extensions.decimal
+- php82Extensions.dom
+- php82Extensions.ds
+- php82Extensions.enchant
+- php82Extensions.event
+- php82Extensions.excimer
+- php82Extensions.exif
+- php82Extensions.ffi
+- php82Extensions.fileinfo
+- php82Extensions.filter
+- php82Extensions.ftp
+- php82Extensions.gd
+- php82Extensions.gettext
+- php82Extensions.gmp
+- php82Extensions.gnupg
+- php82Extensions.grpc
+- php82Extensions.iconv
+- php82Extensions.igbinary
+- php82Extensions.imagick
+- php82Extensions.imap
+- php82Extensions.inotify
+- php82Extensions.intl
+- php82Extensions.ldap
+- php82Extensions.luasandbox
+- php82Extensions.mailparse
+- php82Extensions.maxminddb
+- php82Extensions.mbstring
+- php82Extensions.memcache
+- php82Extensions.memcached
+- php82Extensions.meminfo
+- php82Extensions.memprof
+- php82Extensions.mongodb
+- php82Extensions.msgpack
+- php82Extensions.mysqli
+- php82Extensions.mysqlnd
+- php82Extensions.oci8
+- php82Extensions.opcache
+- php82Extensions.openssl
+- php82Extensions.opentelemetry
+- php82Extensions.pcntl
+- php82Extensions.pcov
+- php82Extensions.pdlib
+- php82Extensions.pdo
+- php82Extensions.pdo_dblib
+- php82Extensions.pdo_mysql
+- php82Extensions.pdo_oci
+- php82Extensions.pdo_odbc
+- php82Extensions.pdo_pgsql
+- php82Extensions.pdo_sqlite
+- php82Extensions.pdo_sqlsrv
+- php82Extensions.pgsql
+- php82Extensions.phalcon
+- php82Extensions.pinba
+- php82Extensions.posix
+- php82Extensions.protobuf
+- php82Extensions.pspell
+- php82Extensions.rdkafka
+- php82Extensions.readline
+- php82Extensions.redis
+- php82Extensions.relay
+- php82Extensions.rrd
+- php82Extensions.session
+- php82Extensions.shmop
+- php82Extensions.simplexml
+- php82Extensions.smbclient
+- php82Extensions.snmp
+- php82Extensions.snuffleupagus
+- php82Extensions.soap
+- php82Extensions.sockets
+- php82Extensions.sodium
+- php82Extensions.spx
+- php82Extensions.sqlite3
+- php82Extensions.sqlsrv
+- php82Extensions.ssh2
+- php82Extensions.swoole
+- php82Extensions.systemd
+- php82Extensions.sysvmsg
+- php82Extensions.sysvsem
+- php82Extensions.sysvshm
+- php82Extensions.tidy
+- php82Extensions.tokenizer
+- php82Extensions.uuid
+- php82Extensions.uv
+- php82Extensions.vld
+- php82Extensions.wikidiff2
+- php82Extensions.xdebug
+- php82Extensions.xml
+- php82Extensions.xmlreader
+- php82Extensions.xmlwriter
+- php82Extensions.xsl
+- php82Extensions.yaml
+- php82Extensions.zend_test
+- php82Extensions.zip
+- php82Extensions.zlib
+- php82Extensions.zstd
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.phpspy
+- php82Packages.psalm
+- robo
+- unit
