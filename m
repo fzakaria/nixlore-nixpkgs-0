@@ -1,19 +1,17 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: set Version variable in build
-Date: Sat, 04 Jul 2026 11:52:14 +0000
-Message-ID: <536025.r4629530704@nixpkgs.nixlore.dev>
-In-Reply-To: <536025@nixpkgs.nixlore.dev>
-References: <536025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.6.3 -> 26.6.4
+Date: Sat, 04 Jul 2026 16:34:05 +0000
+Message-ID: <535875.r4629935896@nixpkgs.nixlore.dev>
+In-Reply-To: <535875@nixpkgs.nixlore.dev>
+References: <535875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536025#pullrequestreview-4629530704
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535875#pullrequestreview-4629935896
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Nice work, thank you.
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
