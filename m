@@ -1,86 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.gitterpy: drop
-Date: Sat, 04 Jul 2026 22:50:40 +0000
-Message-ID: <538525.patch.e9d6b4dd4707@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.greenwavereality: drop
+Date: Sat, 04 Jul 2026 22:50:41 +0000
+Message-ID: <538525.patch.23e934853081@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/e9d6b4dd4707d6e270cee018564a8b64926dd5f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/23e93485308191ccc5809486ef45aad9fede4caa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gitterpy/default.nix       | 34 -------------------
+ .../greenwavereality/default.nix              | 40 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/python-modules/gitterpy/default.nix
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/greenwavereality/default.nix
 
-diff --git a/pkgs/development/python-modules/gitterpy/default.nix b/pkgs/development/python-modules/gitterpy/default.nix
+diff --git a/pkgs/development/python-modules/greenwavereality/default.nix b/pkgs/development/python-modules/greenwavereality/default.nix
 deleted file mode 100644
-index ee35d962d1d8..000000000000
---- a/pkgs/development/python-modules/gitterpy/default.nix
+index b49b9cd01a94..000000000000
+--- a/pkgs/development/python-modules/greenwavereality/default.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
 -  setuptools,
 -  requests,
+-  xmltodict,
+-  urllib3,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "gitterpy";
--  version = "0.1.7";
+-  pname = "greenwavereality";
+-  version = "0.5.1";
 -  pyproject = true;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    hash = "sha256-nmZ6sVjrHRLfvXMr/fYiN+a4Wly87YKwAR+heP/sNkE=";
+-    hash = "sha256-bNTO9qHoOe3A7TYiUwLBVq4eWyGoIfCoguizM1hKk/Y=";
 -  };
 -
 -  build-system = [ setuptools ];
 -
--  dependencies = [ requests ];
+-  dependencies = [
+-    requests
+-    xmltodict
+-    urllib3
+-  ];
 -
--  # Package has no tests
+-  # Module has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "gitterpy" ];
+-  pythonImportsCheck = [ "greenwavereality" ];
 -
 -  meta = {
--    description = "Python interface for the Gitter API";
--    homepage = "https://github.com/MichaelYusko/GitterPy";
+-    description = "Control of Greenwave Reality Lights";
+-    homepage = "https://github.com/dfiel/greenwavereality";
 -    license = lib.licenses.mit;
 -    maintainers = [ lib.maintainers.jamiemagee ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 8b966abac3cc..9010ec4ff87b 100644
+index 9010ec4ff87b..2b9c33ab593d 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -256,6 +256,7 @@ mapAliases {
-   ghidra-bridge = throw "'ghidra-bridge' has been removed as it was unmaintained upstream"; # Added 2026-04-05
-   github3_py = throw "'github3_py' has been renamed to/replaced by 'github3-py'"; # Converted to throw 2025-10-29
-   GitPython = throw "'GitPython' has been renamed to/replaced by 'gitpython'"; # Converted to throw 2025-10-29
-+  gitterpy = throw "'gitterpy' was removed. The service was migrated to Matrix"; # Added 2026-06-04
-   google_api_python_client = throw "'google_api_python_client' has been renamed to/replaced by 'google-api-python-client'"; # Converted to throw 2025-10-29
-   googleapis_common_protos = throw "'googleapis_common_protos' has been renamed to/replaced by 'googleapis-common-protos'"; # Converted to throw 2025-10-29
-   gotrue = throw "'gotrue' has been replaced by 'supabase-auth'"; # Added 2026-03-08
+@@ -267,6 +267,7 @@ mapAliases {
+   gradient_statsd = throw "'gradient_statsd' has been renamed to/replaced by 'gradient-statsd'"; # Converted to throw 2025-10-29
+   grapheme = throw "'grapheme' has been removed as it is unmaintained upstream. Consider using 'graphemeu' instead."; # Converted to throw 2025-12-22
+   grappelli_safe = throw "'grappelli_safe' has been renamed to/replaced by 'grappelli-safe'"; # Converted to throw 2025-10-29
++  greenwavereality = throw "'greenwavereality' has been removed because Home Assistant dropped support"; # Added 2026-06-04
+   groestlcoin_hash = throw "'groestlcoin_hash' has been renamed to/replaced by 'groestlcoin-hash'"; # Converted to throw 2025-10-29
+   grpc_google_iam_v1 = throw "'grpc_google_iam_v1' has been renamed to/replaced by 'grpc-google-iam-v1'"; # Converted to throw 2025-10-29
+   gtimelog = throw "'gtimelog' has been renamed to/replaced by 'gtimelog'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 93d20ed2c91f..f242801c9c0b 100644
+index f242801c9c0b..49843885a9af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6513,8 +6513,6 @@ self: super: with self; {
+@@ -6919,8 +6919,6 @@ self: super: with self; {
  
-   gitpython = callPackage ../development/python-modules/gitpython { };
+   greenplanet-energy-api = callPackage ../development/python-modules/greenplanet-energy-api { };
  
--  gitterpy = callPackage ../development/python-modules/gitterpy { };
+-  greenwavereality = callPackage ../development/python-modules/greenwavereality { };
 -
-   giturlparse = callPackage ../development/python-modules/giturlparse { };
+   gremlinpython = callPackage ../development/python-modules/gremlinpython { };
  
-   glad = callPackage ../development/python-modules/glad { };
+   grep-ast = callPackage ../development/python-modules/grep-ast { };
