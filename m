@@ -1,19 +1,53 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/authelia: All secrets are globally readable in nix store
-Date: Sat, 04 Jul 2026 22:18:38 +0000
-Message-ID: <538350.c4883978511@nixpkgs.nixlore.dev>
-In-Reply-To: <538350@nixpkgs.nixlore.dev>
-References: <538350@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] [Backport release-26.05] tmux: 3.7 -> 3.7b, tmuxp: 1.71.0 -> 1.73.0, python3Packages.libtmux: 0.59.0 -> 0.60.0
+Date: Sat, 04 Jul 2026 22:21:13 +0000
+Message-ID: <538510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538350#issuecomment-4883978511
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538510
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was confused why the authelia module wants paths instead of strings
+Diff: tmux/tmux@3.7...3.7b
 
-It doesn't? It's a bit confusing, options with "type" `lib.types.path`  accept either strings or paths (as in Nix path types). Confusing, right? So I think just converting your definitions from path literals to strings would suffice.
+Changelog: https://github.com/tmux/tmux/raw/3.7a/CHANGES
+Changelog: https://github.com/tmux/tmux/raw/3.7b/CHANGES
+(cherry picked from commit 40b0a76)
 
-Though of course there needs to be a better type in the module system to guard against such mishaps.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538510
+base-commit: 975d13ed451890e73b929939261f982644e16ad9
