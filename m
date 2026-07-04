@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umami: 3.1.0 -> 3.2.0
+Subject: Re: [PATCH 0/1] dnsproxy: 0.81.4 -> 0.82.1
 Date: Sat, 04 Jul 2026 11:10:41 +0000
-Message-ID: <538156.merged.1783163441@nixpkgs.nixlore.dev>
-In-Reply-To: <538156@nixpkgs.nixlore.dev>
-References: <538156@nixpkgs.nixlore.dev>
+Message-ID: <538278.merged.1783163441@nixpkgs.nixlore.dev>
+In-Reply-To: <538278@nixpkgs.nixlore.dev>
+References: <538278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538278
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cdac93063a28d8d8232776115daf6c266ad4b7c.
+Merged into master as 7ba179f2e480b46d1a73b59e8967d1cdb3710e0f.
