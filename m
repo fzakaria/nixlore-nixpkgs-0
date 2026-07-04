@@ -1,19 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-vet: 0.3.3 -> 0.3.4
-Date: Sat, 04 Jul 2026 21:52:34 +0000
-Message-ID: <538443.r4630309250@nixpkgs.nixlore.dev>
-In-Reply-To: <538443@nixpkgs.nixlore.dev>
-References: <538443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-core: init at 1.0.1
+Date: Sat, 04 Jul 2026 21:52:41 +0000
+Message-ID: <538483.c4883918309@nixpkgs.nixlore.dev>
+In-Reply-To: <538483@nixpkgs.nixlore.dev>
+References: <538483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538443#pullrequestreview-4630309250
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538483#issuecomment-4883918309
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 538483 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.cuda-core.gpuCheck --package python3Packages.cuda-core.gpuCheck`
+Commit: `0261ce88860eae8ff9d0156f4f1114acc3b5763d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.cuda-core.gpuCheck
+- python3Packages.cuda-core.gpuCheck
