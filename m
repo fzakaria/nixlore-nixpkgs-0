@@ -1,44 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poppler: fix build with Clang
-Date: Sat, 04 Jul 2026 14:29:57 +0000
-Message-ID: <538398.patch.c79bfd86cb0a@nixpkgs.nixlore.dev>
-In-Reply-To: <538398@nixpkgs.nixlore.dev>
-References: <538398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.35.0 -> 0.35.1
+Date: Sat, 04 Jul 2026 14:31:00 +0000
+Message-ID: <538391.merged.1783175460@nixpkgs.nixlore.dev>
+In-Reply-To: <538391@nixpkgs.nixlore.dev>
+References: <538391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538398/commits/c79bfd86cb0a2914c78f6767678e6d06adbe29f6
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538391
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/poppler/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index a993e864d200..19b690099e07 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   fetchFromGitLab,
-   cairo,
-+  clang-tools,
-   cmake,
-   boost,
-   curl,
-@@ -81,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (!minimal) [
-     glib # for glib-mkenums
-+  ]
-+  ++ lib.optionals stdenv.cc.isClang [
-+    # Pick up the `clang-scan-deps` wrapper for CMake; see:
-+    #
-+    # * <https://github.com/NixOS/nixpkgs/issues/452260>
-+    # * <https://github.com/NixOS/nixpkgs/pull/514323>
-+    clang-tools
-   ];
- 
-   buildInputs = [
+Merged into master as 24c738e60782c5fbf93eb4c4b348132a43180df5.
