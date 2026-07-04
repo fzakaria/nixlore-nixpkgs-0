@@ -1,91 +1,87 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.tinyhtml: init 1.3.0
-Date: Sat, 04 Jul 2026 22:49:57 +0000
-Message-ID: <538525.patch.00ab60e03a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.pyicloud: 2.4.1 -> 2.6.5
+Date: Sat, 04 Jul 2026 22:49:58 +0000
+Message-ID: <538525.patch.469497c7cad0@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/00ab60e03a7329a951bbabd1ca943dd2f4b8c307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/469497c7cad018d50eaec4553a42b792fd1f9c7b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for pyicloud.
+https://github.com/timlaing/pyicloud/releases/tag/2.6.5
 ---
- .../python-modules/tinyhtml/default.nix       | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/tinyhtml/default.nix
+ .../python-modules/pyicloud/default.nix       | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinyhtml/default.nix b/pkgs/development/python-modules/tinyhtml/default.nix
-new file mode 100644
-index 000000000000..1b41c1802129
---- /dev/null
-+++ b/pkgs/development/python-modules/tinyhtml/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  jinja2,
-+  pandas,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "tinyhtml";
-+  version = "1.3.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "niklasf";
-+    repo = "python-tinyhtml";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1DPQFszrNsGNEpEl4c1SNdnNfwi3bcHzCrOWdu+dTGA=";
+diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
+index b5ab00d1a7aa..6b5464f6ee97 100644
+--- a/pkgs/development/python-modules/pyicloud/default.nix
++++ b/pkgs/development/python-modules/pyicloud/default.nix
+@@ -7,27 +7,32 @@
+   fido2,
+   keyring,
+   keyrings-alt,
++  protobuf,
++  pydantic,
+   pytest-mock,
+   pytest-socket,
+   pytestCheckHook,
+   pythonAtLeast,
+   requests,
++  rich,
+   setuptools,
+   setuptools-scm,
+   srp,
++  tinyhtml,
++  typer,
+   tzlocal,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyicloud";
+-  version = "2.4.1";
++  version = "2.6.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "timlaing";
+     repo = "pyicloud";
+     tag = finalAttrs.version;
+-    hash = "sha256-6Z5YhEqRzThQM5nHG0o+q4Rm/+A/ss3N6RDRz6mPJm4=";
++    hash = "sha256-wlBVQPGGt8Q6EeLceORfRn+MtRKtmum+z3WAG6ZR+2Q=";
+   };
+ 
+   build-system = [
+@@ -41,16 +46,27 @@ buildPythonPackage (finalAttrs: {
+     fido2
+     keyring
+     keyrings-alt
++    protobuf
++    pydantic
+     requests
+     srp
++    tinyhtml
+     tzlocal
+   ];
+ 
++  optional-dependencies = {
++    cli = [
++      rich
++      typer
++    ];
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    pandas
-+    jinja2
-+  ];
-+
-+  # https://github.com/niklasf/python-tinyhtml/blob/master/tox.ini
-+  checkPhase = ''
-+    runHook preCheck
-+    python -m doctest README.rst
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [
-+    "tinyhtml"
-+  ];
-+
-+  meta = {
-+    description = "Tiny library to safely render compact HTML5 from Python expressions";
-+    homepage = "https://github.com/niklasf/python-tinyhtml";
-+    changelog = "https://github.com/niklasf/python-tinyhtml/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54ed7f7ed900..f8abd21d0af1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20029,6 +20029,8 @@ self: super: with self; {
+   nativeCheckInputs = [
+     pytest-mock
+     pytest-socket
+     pytestCheckHook
+-  ];
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-   tinygrad = callPackage ../development/python-modules/tinygrad { };
+   pythonImportsCheck = [ "pyicloud" ];
  
-+  tinyhtml = callPackage ../development/python-modules/tinyhtml { };
-+
-   tinyhtml5 = callPackage ../development/python-modules/tinyhtml5 { };
- 
-   tinyio = callPackage ../development/python-modules/tinyio { };
