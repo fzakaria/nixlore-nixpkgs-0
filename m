@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dix: 2.1.0 -> 2.2.0
-Date: Sat, 04 Jul 2026 16:39:56 +0000
-Message-ID: <538433.patch.ef3d91f6808a@nixpkgs.nixlore.dev>
-In-Reply-To: <538433@nixpkgs.nixlore.dev>
-References: <538433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] coreboot-toolchain: 26.03 -> 26.06
+Date: Sat, 04 Jul 2026 16:40:08 +0000
+Message-ID: <538427.c4883090177@nixpkgs.nixlore.dev>
+In-Reply-To: <538427@nixpkgs.nixlore.dev>
+References: <538427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538433/commits/ef3d91f6808a3ae87ba44dd000a4bd55bc8d3be6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538427#issuecomment-4883090177
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/dix/package.nix b/pkgs/by-name/di/dix/package.nix
-index efc2a406dd28..4679ba104917 100644
---- a/pkgs/by-name/di/dix/package.nix
-+++ b/pkgs/by-name/di/dix/package.nix
-@@ -7,7 +7,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dix";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "manic-systems";
-     repo = "dix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+9I6WuPOc8Lj7NAxe19phlFiDypGQywopZ3dZK9d6F4=";
-+    hash = "sha256-U7zKSFQsmAkG4Um0DxgkgsGKh+/MqT1H3llUVd/i8UE=";
-   };
- 
--  cargoHash = "sha256-k/of0KX2wBWh/etybbKn81O5UgJF0ylc2fl+HK8uIRQ=";
-+  cargoHash = "sha256-m2jRDMjZTJHKbe0Ep76SFT3tV1xytThvaRAt6A0CF3A=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
