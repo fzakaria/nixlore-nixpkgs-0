@@ -1,33 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.keras: disable failing test
-Date: Sat, 04 Jul 2026 11:01:00 +0000
-Message-ID: <538342.patch.58faee2f3e93@nixpkgs.nixlore.dev>
-In-Reply-To: <538342@nixpkgs.nixlore.dev>
-References: <538342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mo-viewer: 1.6.2 -> 1.6.3
+Date: Sat, 04 Jul 2026 11:05:32 +0000
+Message-ID: <538139.c4881731904@nixpkgs.nixlore.dev>
+In-Reply-To: <538139@nixpkgs.nixlore.dev>
+References: <538139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538342/commits/58faee2f3e93d1d6974accfd07fab08db10f2c96
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538139#issuecomment-4881731904
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keras/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@ryota2357 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index 9de28fa56d6d..cfaa0ac635c7 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -130,6 +130,10 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   disabledTestPaths = [
-+    # np.cross is deprecated for 2d arrays starting from numpy 2.5.0
-+    # ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 3 and 2 dimensional instead
-+    "keras/src/ops/numpy_test.py::NumpyTwoInputOpsCorrectnessTest::test_cross"
-+
-     # Require unpackaged `grain`
-     "keras/src/layers/preprocessing/data_layer_test.py"
-     "keras/src/layers/preprocessing/discretization_test.py"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryota2357 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryota2357 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
