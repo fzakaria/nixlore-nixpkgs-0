@@ -1,32 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stamp: init at 0-unstable-2026-07-14
-Date: Sat, 04 Jul 2026 12:18:22 +0000
-Message-ID: <538354.rc3523184534@nixpkgs.nixlore.dev>
-In-Reply-To: <538354.patch.101865f667dd@nixpkgs.nixlore.dev>
-References: <538354@nixpkgs.nixlore.dev> <538354.patch.101865f667dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: disable failing test
+Date: Sat, 04 Jul 2026 12:18:32 +0000
+Message-ID: <538342.c4881968014@nixpkgs.nixlore.dev>
+In-Reply-To: <538342@nixpkgs.nixlore.dev>
+References: <538342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538354#discussion_r3523184534
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538342#issuecomment-4881968014
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stamp/package.nix b/pkgs/by-name/st/stamp/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  libportal-gtk4,
-> +  libpsl,
-> +  glib,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "stamp";
-> +  version = "0-unstable-2026-07-03";
-
-```suggestion
-  pname = "stamp";
-  version = "0-unstable-2026-07-03";
-  __structuredAttrs = true;
-  strictDeps = true;
-```
+Note: you apparently use `python313Packages.keras`.  Now 3.14 is the default and `python3Packages.keras` won't even eval (!) &ndash; because our `tensorflow-bin` isn't ready for 3.14 yet.
