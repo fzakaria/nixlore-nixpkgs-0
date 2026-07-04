@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] home-assistant-custom-components.oref_alert: 6.20.1 -> 6.20.2
-Date: Sat, 04 Jul 2026 22:50:57 +0000
-Message-ID: <538525.patch.b28b22d08a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] home-assistant-custom-components.smarthq: 1.1.0 -> 1.2.1
+Date: Sat, 04 Jul 2026 22:50:58 +0000
+Message-ID: <538525.patch.7cb0c7cdafaa@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/b28b22d08a9989dcda0172744f57cca1aaefa4d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/7cb0c7cdafaa89a038bbebe40e80c65a6e3a037b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amitfin/oref_alert/releases/tag/v6.20.2
+https://github.com/geappliances/geappliances-smarthq-integration/releases/tag/v1.2.1
 ---
- .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
+ .../home-assistant/custom-components/smarthq/package.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-index 6e396bbd4a97..b8bd319c3465 100644
---- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
-@@ -15,13 +15,13 @@
- buildHomeAssistantComponent rec {
-   owner = "amitfin";
-   domain = "oref_alert";
--  version = "6.20.1";
-+  version = "6.20.2";
+diff --git a/pkgs/servers/home-assistant/custom-components/smarthq/package.nix b/pkgs/servers/home-assistant/custom-components/smarthq/package.nix
+index 301fa4e15907..496dc54787cf 100644
+--- a/pkgs/servers/home-assistant/custom-components/smarthq/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/smarthq/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "geappliances";
+   domain = "smarthq";
+-  version = "1.1.0";
++  version = "1.2.1";
  
    src = fetchFromGitHub {
-     owner = "amitfin";
-     repo = "oref_alert";
-     tag = "v${version}";
--    hash = "sha256-O4A4Aiddq4YzPx5g9akCepWjEeFdlwTWe5xkPtAmuYE=";
-+    hash = "sha256-jDrSFIFlp9BVytIVUiW3lAKAmG6N0NYS0TaUxQC26eE=";
+     owner = "geappliances";
+     repo = "geappliances-smarthq-integration";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LTLlkl4Mh0nSZfNVyLEItVPnQkM1nnDkPjsM98otp3w=";
++    hash = "sha256-8DAnALqtFuMfEXF4Kcu/RMmcK2LS7TLrvgrFP+Jwo/4=";
    };
  
-   # Do not publish cards, currently broken, attempting to write to nix store.
+   dependencies = [
