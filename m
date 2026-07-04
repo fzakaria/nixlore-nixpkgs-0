@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cockpit-zfs
-Date: Sat, 04 Jul 2026 10:05:30 +0000
-Message-ID: <530137.closed.1783159530@nixpkgs.nixlore.dev>
-In-Reply-To: <530137@nixpkgs.nixlore.dev>
-References: <530137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rnsd: init
+Date: Sat, 04 Jul 2026 12:37:12 +0000
+Message-ID: <530406.r4629597683@nixpkgs.nixlore.dev>
+In-Reply-To: <530406@nixpkgs.nixlore.dev>
+References: <530406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530406#pullrequestreview-4629597683
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Approving redirects
+
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
