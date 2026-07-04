@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scramp: update src to reflect upstream move to Codeberg
-Date: Fri, 03 Jul 2026 20:20:37 +0000
-Message-ID: <497952.merged.1783110037@nixpkgs.nixlore.dev>
-In-Reply-To: <497952@nixpkgs.nixlore.dev>
-References: <497952@nixpkgs.nixlore.dev>
+Subject: Re: docker-buildx: docker cannot locate docker-buildx binary
+Date: Sat, 04 Jul 2026 09:21:15 +0000
+Message-ID: <497647.c4881446085@nixpkgs.nixlore.dev>
+In-Reply-To: <497647@nixpkgs.nixlore.dev>
+References: <497647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497952
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497647#issuecomment-4881446085
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d022a675c0924dc5d2cb7f85d680ed00e36f9b.
+It's just ddev from nixpkgs, nothing fancy.
+
+> Edit: it seems there's been a window when this wasn't working, but should be fixed by now: https://github.com/ddev/ddev/issues/8183
+
+Ah, this makes a lot of sense. I need to test this to be sure it's related. I'll update this thread once I break my install and rebuild it. 🤘
