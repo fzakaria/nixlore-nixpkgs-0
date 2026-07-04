@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: 6.25.0 -> 6.26.0, make parametrizable
-Date: Fri, 03 Jul 2026 19:34:26 +0000
-Message-ID: <520348.merged.1783107266@nixpkgs.nixlore.dev>
-In-Reply-To: <520348@nixpkgs.nixlore.dev>
-References: <520348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: disable module updates with OpenASAR
+Date: Sat, 04 Jul 2026 12:35:23 +0000
+Message-ID: <520078.c4882013027@nixpkgs.nixlore.dev>
+In-Reply-To: <520078@nixpkgs.nixlore.dev>
+References: <520078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520348
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520078#issuecomment-4882013027
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5432274309baffd9045260e034d3368b8f51cf1.
+> That PR is still a draft and I haven't decided on it yet. I'll have to revisit it once I have more time on my hands. If anyone wants to take this on, feel free; otherwise, I'll tackle it at my own pace
+
+yeah that's fine, thanks for your help nonetheless. currently just using your packaged equicord in nixcord, works fine and is pretty up to date :)
+
+https://github.com/user-attachments/assets/78f3a359-7e51-4349-8117-9a038c075e76
