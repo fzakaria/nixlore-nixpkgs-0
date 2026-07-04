@@ -1,56 +1,67 @@
 From: "DannyDannyDanny" <dth@taiga.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] plane: services.valkey option doesn't exist, use services.redis instead
-Date: Sat, 04 Jul 2026 13:21:22 +0000
-Message-ID: <538373.patch.374f95930a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] plane: add DannyDannyDanny as maintainer
+Date: Sat, 04 Jul 2026 13:21:23 +0000
+Message-ID: <538373.patch.f0c785a37016@nixpkgs.nixlore.dev>
 In-Reply-To: <538373@nixpkgs.nixlore.dev>
 References: <538373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538373/commits/374f95930a548edc7e953bedd29547ee8ba31879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538373/commits/f0c785a37016e11c70c561c86c2812a42e56691b
 X-GitHub-Login: DannyDannyDanny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs has no standalone services.valkey module; Valkey is selected as
-a drop-in Redis by pointing services.redis.package at it. The module
-referenced config.services.valkey.port, which failed eval outright
-("The option `services.valkey' does not exist"), breaking every Eval
-and manual/docs build across all platforms.
-
-Fixed by setting services.redis.package = pkgs.valkey and running it as
-a named services.redis.servers.plane instance. Named instances default
-to a Unix socket only (port 0), so the port is set explicitly to keep
-REDIS_URL/CELERY_BROKER_URL working as TCP URLs. Verified by evaluating
-the module directly with redis.createLocally enabled.
+Lists a maintainer for both the package and the NixOS module, matching
+the usual expectation for a new stateful service. Adds the
+maintainer-list.nix entry (no prior entry existed for this GitHub
+account).
 ---
- nixos/modules/services/web-apps/plane.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix           | 6 ++++++
+ nixos/modules/services/web-apps/plane.nix | 2 ++
+ pkgs/by-name/pl/plane/package.nix         | 2 +-
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 64b1e118221e..884c26d9bcb7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6587,6 +6587,12 @@
+     name = "Dan Nixon";
+     matrix = "@dannixon:matrix.org";
+   };
++  DannyDannyDanny = {
++    email = "dth@taiga.ai";
++    github = "DannyDannyDanny";
++    githubId = 16453674;
++    name = "Daniel Thoren";
++  };
+   dansbandit = {
+     github = "dansbandit";
+     githubId = 4530687;
 diff --git a/nixos/modules/services/web-apps/plane.nix b/nixos/modules/services/web-apps/plane.nix
-index f5c3a69c9caa..66448c568378 100644
+index 66448c568378..1b0395ba4341 100644
 --- a/nixos/modules/services/web-apps/plane.nix
 +++ b/nixos/modules/services/web-apps/plane.nix
-@@ -171,8 +171,10 @@ in
-       ];
-     };
+@@ -21,6 +21,8 @@ let
+   envToString = env: lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "${k}=${v}") env);
+ in
+ {
++  meta.maintainers = with lib.maintainers; [ DannyDannyDanny ];
++
+   options.services.plane = {
+     enable = lib.mkEnableOption "Plane project management server";
  
--    services.valkey = lib.mkIf cfg.redis.createLocally {
-+    services.redis.package = lib.mkIf cfg.redis.createLocally pkgs.valkey;
-+    services.redis.servers.plane = lib.mkIf cfg.redis.createLocally {
-       enable = true;
-+      port = 6379;
-     };
- 
-     systemd.tmpfiles.rules = [
-@@ -195,8 +197,8 @@ in
-         DATABASE_URL = "postgres:///${cfg.database.name}?host=/run/postgresql";
-       }
-       // lib.optionalAttrs cfg.redis.createLocally {
--        REDIS_URL = "redis://localhost:${toString config.services.valkey.port}/0";
--        CELERY_BROKER_URL = "redis://localhost:${toString config.services.valkey.port}/1";
-+        REDIS_URL = "redis://localhost:${toString config.services.redis.servers.plane.port}/0";
-+        CELERY_BROKER_URL = "redis://localhost:${toString config.services.redis.servers.plane.port}/1";
-       }
-     );
- 
+diff --git a/pkgs/by-name/pl/plane/package.nix b/pkgs/by-name/pl/plane/package.nix
+index 2e4a76767abe..c3c4a714631b 100644
+--- a/pkgs/by-name/pl/plane/package.nix
++++ b/pkgs/by-name/pl/plane/package.nix
+@@ -240,7 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://plane.so";
+     changelog = "https://github.com/makeplane/plane/releases/tag/v${version}";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ DannyDannyDanny ];
+     platforms = lib.platforms.linux;
+     mainProgram = "plane-api";
+   };
