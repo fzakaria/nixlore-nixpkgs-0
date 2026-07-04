@@ -1,35 +1,78 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "biscotty666" <biscotty666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 7.0.14 -> 7.1.3
-Date: Sat, 04 Jul 2026 21:34:57 +0000
-Message-ID: <538497.patch.f806e3ca4f91@nixpkgs.nixlore.dev>
-In-Reply-To: <538497@nixpkgs.nixlore.dev>
-References: <538497@nixpkgs.nixlore.dev>
+Subject: plasma-login-manager: can't change background of login screen with 6.7.x
+Date: Sat, 04 Jul 2026 21:36:42 +0000
+Message-ID: <538498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538497/commits/f806e3ca4f91480c90fd6734db54750ac18a8616
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538498
+X-GitHub-Login: biscotty666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://dl.xanmod.org/changelog/7.1/ChangeLog-7.1.3-xanmod1.gz
-- Diff: https://gitlab.com/xanmod/linux/-/compare/7.0.14-xanmod1..7.1.3-xanmod1?from_project_id=51590166
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 5b7d95e663e3..1267c15608e5 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -21,8 +21,8 @@ let
-     };
-     # ./update-xanmod.sh main
-     main = {
--      version = "7.0.14";
--      hash = "sha256-9vb4ORzAppq5S/ukEhDHohNQBW+jWwGnjhv21HztWdk=";
-+      version = "7.1.3";
-+      hash = "sha256-EvxKUWDp0KAKhYO4rZKKx22RCGOimzPm5epchME/pJ8=";
-     };
-   };
- 
+- Unstable (26.11)
+
+### Describe the bug
+
+When I try to change the background via KDE's System Settings, upon clicking "Apply" I get a pop-up asking me to enter my password. I do. I receive no error, but the change does not get applied. Another user on [Nixos discorse](https://discourse.nixos.org/t/cant-change-login-screen-background-plasma-7-x/78748) sets it with `plasmalogin.conf`, and it does not work either since 6.7.x.
+
+### Steps to reproduce
+
+Try to change the login screen background in KDE's System Settings
+
+### Expected behaviour
+
+The background changes.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.37, NixOS, 26.11 (Zokor), 26.11.20260702.6517942`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/wlk9a5827bc2pdqisypjkgcv5j72xia8-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/538498
