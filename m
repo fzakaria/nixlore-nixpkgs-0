@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_home-assistant-custom-components.versatile?= =?utf-8?q?=5Fthermostat_9.3.3_=E2=86=92_10.0.2?=
-Date: Sat, 04 Jul 2026 22:29:55 +0000
-Message-ID: <538517.closed.1783204195@nixpkgs.nixlore.dev>
-In-Reply-To: <538517@nixpkgs.nixlore.dev>
-References: <538517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-vet: 0.3.3 -> 0.3.4
+Date: Sat, 04 Jul 2026 22:30:09 +0000
+Message-ID: <538443.merged.1783204209@nixpkgs.nixlore.dev>
+In-Reply-To: <538443@nixpkgs.nixlore.dev>
+References: <538443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538517
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538443
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Merged into master as f201f178ff2866f136eceb1a679aa5e4cd35f636.
