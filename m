@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdwarf: 2.2.0 -> 2.3.1
-Date: Thu, 02 Jul 2026 11:04:01 +0000
-Message-ID: <485476.merged.1782990241@nixpkgs.nixlore.dev>
-In-Reply-To: <485476@nixpkgs.nixlore.dev>
-References: <485476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pelican-{panel,wings}: init
+Date: Sat, 04 Jul 2026 00:10:18 +0000
+Message-ID: <485480.c4879953837@nixpkgs.nixlore.dev>
+In-Reply-To: <485480@nixpkgs.nixlore.dev>
+References: <485480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485476
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485480#issuecomment-4879953837
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e65db33d91c19e4da7ee8670b913ce9c3f1493.
+I'm currently not much interested in the package anymore. There is a newer PR (#524420) which will hopefully continue this work.
