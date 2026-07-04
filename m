@@ -1,17 +1,24 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for `fetchFromGitHub`
-Date: Sat, 04 Jul 2026 17:00:38 +0000
-Message-ID: <538419.c4883148238@nixpkgs.nixlore.dev>
-In-Reply-To: <538419@nixpkgs.nixlore.dev>
-References: <538419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] keycloak: 26.6.3 -> 26.6.4
+Date: Sat, 04 Jul 2026 17:00:40 +0000
+Message-ID: <538436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538419#issuecomment-4883148238
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kybe236 yeah it's simpler to review them, how many pr would be left with batch of 50?
+Bot-based backport to `release-26.05`, triggered by a label in #535875.
 
-there a total of 285 more packages left. so 6 more
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538436
+base-commit: 95005a537e0759b3238e65c93cd1fe2967737f32
