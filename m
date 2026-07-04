@@ -1,44 +1,27 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] temporal-ui-server: add nixosTests.temporal to passthru.tests
-Date: Sat, 04 Jul 2026 10:29:19 +0000
-Message-ID: <538339.patch.9ea57d8b8ee2@nixpkgs.nixlore.dev>
-In-Reply-To: <538339@nixpkgs.nixlore.dev>
-References: <538339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mo-viewer: 1.6.2 -> 1.6.3
+Date: Sat, 04 Jul 2026 10:30:01 +0000
+Message-ID: <538139.c4881619667@nixpkgs.nixlore.dev>
+In-Reply-To: <538139@nixpkgs.nixlore.dev>
+References: <538139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538339/commits/9ea57d8b8ee266329460d27b0a699c9bda7bebc9
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538139#issuecomment-4881619667
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/temporal-ui-server/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/temporal-ui-server/package.nix b/pkgs/by-name/te/temporal-ui-server/package.nix
-index 4f681cba6af2..a2f5f54522e2 100644
---- a/pkgs/by-name/te/temporal-ui-server/package.nix
-+++ b/pkgs/by-name/te/temporal-ui-server/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   buildGoModule,
-   nix-update-script,
-+  nixosTests,
-   versionCheckHook,
- }:
- 
-@@ -27,7 +28,12 @@ buildGoModule (finalAttrs: {
- 
-   doInstallCheck = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      inherit (nixosTests) temporal;
-+    };
-+  };
- 
-   meta = {
-     changelog = "https://github.com/temporalio/ui-server/releases/tag/${finalAttrs.src.tag}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538139`
+Commit: `032cb0477b804c38eab0e3140c0fcd3b4bc823b4`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mo-viewer
