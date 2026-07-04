@@ -1,65 +1,59 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit-dockermanager: init at 1.0.8.2
-Date: Sat, 04 Jul 2026 13:17:20 +0000
-Message-ID: <538370.patch.103e949280de@nixpkgs.nixlore.dev>
-In-Reply-To: <538370@nixpkgs.nixlore.dev>
-References: <538370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich: 2.7.5 -> 3.0.1
+Date: Sat, 04 Jul 2026 13:19:14 +0000
+Message-ID: <538371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538370/commits/103e949280de849d33c6332801b10b4f8e3e4e96
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538371
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../co/cockpit-dockermanager/package.nix      | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/co/cockpit-dockermanager/package.nix
+supersede #537930
 
-diff --git a/pkgs/by-name/co/cockpit-dockermanager/package.nix b/pkgs/by-name/co/cockpit-dockermanager/package.nix
-new file mode 100644
-index 000000000000..3e31a28c3b42
---- /dev/null
-+++ b/pkgs/by-name/co/cockpit-dockermanager/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "cockpit-dockermanager";
-+  version = "1.0.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "chrisjbawden";
-+    repo = "cockpit-dockermanager";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NYRLlS9mk1OOlpX3L8ezl6Cvn2kP9+8YDLzuCb54pso=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/cockpit
-+    cp -r $src/dockermanager $out/share/cockpit
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.cockpitPath = [ ];
-+
-+  meta = {
-+    description = "Cockpit plugin for managing docker containers";
-+    homepage = "https://chrisjbawden.github.io/cockpit-dockermanager/";
-+    changelog = "https://chrisjbawden.github.io/cockpit-dockermanager/";
-+    maintainers = [ lib.maintainers.EpicEric ];
-+    platforms = lib.platforms.linux;
-+    license = [ lib.licenses.mit ];
-+  };
-+})
+release notes:
+- https://github.com/immich-app/immich/releases/tag/v3.0.0
+-  https://github.com/immich-app/immich/releases/tag/v3.0.1
+
+been running this since ~26th during the first rc, seems fine.
+
+closes https://github.com/NixOS/nixpkgs/issues/524881
+closes https://github.com/NixOS/nixpkgs/issues/537902
+closes https://github.com/NixOS/nixpkgs/pull/537930
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538371
+base-commit: 0ea0aae82d571b5e236d8df7e010fe75ed299460
