@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch-assets: 1.22.0-unstable-2026-04-11 -> 1.22.0-unstable-2026-06-27
-Date: Sat, 04 Jul 2026 23:11:12 +0000
-Message-ID: <538529.patch.98c5f7cb28f7@nixpkgs.nixlore.dev>
-In-Reply-To: <538529@nixpkgs.nixlore.dev>
-References: <538529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmstudio: hdiutil -> back to _7zz
+Date: Sat, 04 Jul 2026 23:13:10 +0000
+Message-ID: <538530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538529/commits/98c5f7cb28f7018df1c45278eba62069f9aae559
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538530
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retroarch-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+closes #537765
 
-diff --git a/pkgs/by-name/re/retroarch-assets/package.nix b/pkgs/by-name/re/retroarch-assets/package.nix
-index 13c945338674..5ea32385bb9e 100644
---- a/pkgs/by-name/re/retroarch-assets/package.nix
-+++ b/pkgs/by-name/re/retroarch-assets/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "retroarch-assets";
--  version = "1.22.0-unstable-2026-04-11";
-+  version = "1.22.0-unstable-2026-06-27";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "retroarch-assets";
--    rev = "cd17f64cff4eaff187a0702d17520ccb9a760fe3";
--    hash = "sha256-v+zHGv7hMZ0Esq36hb+CvfnxEUtDjCAWwrRxmtLiiGY=";
-+    rev = "a12a7be0898de32ab3eefb891e6778ff5130e5fb";
-+    hash = "sha256-Mhp9+Mr/M79ZqIt9H6RrciOH+bE1cI5TLTjGzz4zKrw=";
-   };
- 
-   makeFlags = [
+* hdiutil is outside the sandbox
+* it was chosen in an attempt to preserve xattr's
+* when put to the test, it didn't:
+```
+nix-shell -A lmstudio 
+cd $(mktemp -d) 
+unpackPhase # before this commit
+xattr -lr LM\ Studio.app
+
+```
+So, I just brought back _7zz
+with flags to omit warnings.
+Same result of `xattr -lr`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538530
+base-commit: 574f1fb842fb8da39ebd1d71681364527cefd568
