@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_stash_0.29.1_=E2=86=92_0.31.1?=
-Date: Sat, 04 Jul 2026 17:03:02 +0000
-Message-ID: <535153.c4883155254@nixpkgs.nixlore.dev>
-In-Reply-To: <535153@nixpkgs.nixlore.dev>
-References: <535153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
+Date: Sat, 04 Jul 2026 17:34:38 +0000
+Message-ID: <535285.c4883245335@nixpkgs.nixlore.dev>
+In-Reply-To: <535285@nixpkgs.nixlore.dev>
+References: <535285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535153#issuecomment-4883155254
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#issuecomment-4883245335
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being done in #510274
+@mweinelt @picnoir @thanegill as esphome maintainers, do you have any additional thoughts on this PR?
