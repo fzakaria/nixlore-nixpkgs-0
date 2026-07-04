@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-openjdk-updater: ignore new lint failure
-Date: Sat, 04 Jul 2026 18:33:18 +0000
-Message-ID: <538326.r4630086211@nixpkgs.nixlore.dev>
-In-Reply-To: <538326@nixpkgs.nixlore.dev>
-References: <538326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 2.1.0 -> 2.2.0
+Date: Sat, 04 Jul 2026 18:34:24 +0000
+Message-ID: <538433.c4883412106@nixpkgs.nixlore.dev>
+In-Reply-To: <538433@nixpkgs.nixlore.dev>
+References: <538433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538326#pullrequestreview-4630086211
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538433#issuecomment-4883412106
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+thank you mergebot
