@@ -1,115 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.opuslib-next: init at 1.3.0
-Date: Sat, 04 Jul 2026 22:50:20 +0000
-Message-ID: <538525.patch.c3a8d36e3f75@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.voip-utils: 0.3.5 -> 0.4.0
+Date: Sat, 04 Jul 2026 22:50:21 +0000
+Message-ID: <538525.patch.d7a978afee7f@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/c3a8d36e3f759ff88ef619e694c830a91b28147f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/d7a978afee7fbe7e114a35b9076b80bf6a791488
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Native bindings to libopus; new dependency for voip-utils.
+https://github.com/home-assistant-libs/voip-utils/blob/v0.4.0/CHANGELOG.md
 ---
- .../python-modules/opuslib-next/ctypes.patch  | 13 +++++
- .../python-modules/opuslib-next/default.nix   | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/opuslib-next/ctypes.patch
- create mode 100644 pkgs/development/python-modules/opuslib-next/default.nix
+ pkgs/development/python-modules/voip-utils/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opuslib-next/ctypes.patch b/pkgs/development/python-modules/opuslib-next/ctypes.patch
-new file mode 100644
-index 000000000000..6d380643d021
---- /dev/null
-+++ b/pkgs/development/python-modules/opuslib-next/ctypes.patch
-@@ -0,0 +1,13 @@
-+diff --git a/opuslib_next/api/__init__.py b/opuslib_next/api/__init__.py
-+index dc498b2..b2ded08 100644
-+--- a/opuslib_next/api/__init__.py
-++++ b/opuslib_next/api/__init__.py
-+@@ -15,7 +15,7 @@ __copyright__ = "Copyright (c) 2025, Kalicyh"
-+ __license__ = "BSD 3-Clause License"
-+ 
-+ 
-+-lib_location = find_library("opus")
-++lib_location = "@libopus@"
-+ 
-+ if lib_location is None:
-+     # find opus library in macOS
-diff --git a/pkgs/development/python-modules/opuslib-next/default.nix b/pkgs/development/python-modules/opuslib-next/default.nix
-new file mode 100644
-index 000000000000..3d4a30b96c0f
---- /dev/null
-+++ b/pkgs/development/python-modules/opuslib-next/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  libopus,
-+  pytestCheckHook,
-+  replaceVars,
-+  stdenv,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "opuslib-next";
-+  version = "1.3.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kalicyh";
-+    repo = "opuslib-next";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rR1tsijKUBUH3bZZSISsx1JUO35TZevcTcfPtoQow/E=";
-+  };
-+
-+  patches = [
-+    (replaceVars ./ctypes.patch {
-+      libopus = "${lib.getLib libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}";
-+    })
-+  ];
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  buildInputs = [
-+    libopus
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "opuslib_next"
-+  ];
-+
-+  meta = {
-+    description = "Python bindings to the libopus, IETF low-delay audio codec";
-+    homepage = "https://github.com/kalicyh/opuslib-next";
-+    changelog = "https://github.com/kalicyh/opuslib-next/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8abd21d0af1..d09e8b6a49b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12250,6 +12250,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/voip-utils/default.nix b/pkgs/development/python-modules/voip-utils/default.nix
+index 8bc955822ca7..ead77fa7f2a7 100644
+--- a/pkgs/development/python-modules/voip-utils/default.nix
++++ b/pkgs/development/python-modules/voip-utils/default.nix
+@@ -3,20 +3,20 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+-  opuslib,
++  opuslib-next,
+   pytestCheckHook,
+ }:
  
-   opuslib = callPackage ../development/python-modules/opuslib { };
+ buildPythonPackage rec {
+   pname = "voip-utils";
+-  version = "0.3.5";
++  version = "0.4.0";
+   pyproject = true;
  
-+  opuslib-next = callPackage ../development/python-modules/opuslib-next { };
-+
-   opytimark = callPackage ../development/python-modules/opytimark { };
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "voip-utils";
+     tag = "v${version}";
+-    hash = "sha256-/HSbtP9UAGOs4aZmdinijCMe16HtBH7YuhFM7h158lc=";
++    hash = "sha256-kvuNqiBjcDQ53X6LbnOp2WNh8QOu+ExjhfgKWBoSsH0=";
+   };
  
-   oracledb = callPackage ../development/python-modules/oracledb { };
+   postPatch = ''
+@@ -26,9 +26,9 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  pythonRelaxDeps = [ "opuslib" ];
++  pythonRelaxDeps = [ "opuslib-next" ];
+ 
+-  dependencies = [ opuslib ];
++  dependencies = [ opuslib-next ];
+ 
+   pythonImportsCheck = [ "voip_utils" ];
+ 
