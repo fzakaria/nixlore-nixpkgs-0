@@ -1,53 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.apache-beam: 2.73.0 -> 2.74.0
-Date: Sat, 04 Jul 2026 12:06:05 +0000
-Message-ID: <538352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.apache-beam: 2.73.0 -> 2.74.0
+Date: Sat, 04 Jul 2026 12:06:06 +0000
+Message-ID: <538352.patch.72239dd725b9@nixpkgs.nixlore.dev>
+In-Reply-To: <538352@nixpkgs.nixlore.dev>
+References: <538352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538352/commits/72239dd725b97e6dc07b6f5bc8dc3c26dbf6a758
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/apache/beam/compare/v2.73.0...v2.74.0
+
 Changelog: https://github.com/apache/beam/blob/v2.74.0/CHANGES.md
-
-cc @ndl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538352
-base-commit: 1cbee13c85c02630bbc1b861b56934c381869ae3
+ pkgs/development/python-modules/apache-beam/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+index d76083747d1c..121ac7c9d1ef 100644
+--- a/pkgs/development/python-modules/apache-beam/default.nix
++++ b/pkgs/development/python-modules/apache-beam/default.nix
+@@ -66,7 +66,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "apache-beam";
+-  version = "2.73.0";
++  version = "2.74.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -74,7 +74,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "apache";
+     repo = "beam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0xdz4pxyiXYgIe3+Rb+prgVMjWHQnTSFn504mdMD3Xg=";
++    hash = "sha256-30abjaQFYNQ798GhS+MRMDkBbgsJyr6CYb9ymENLrfA=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/sdks/python";
+@@ -193,7 +193,6 @@ buildPythonPackage (finalAttrs: {
+ 
+     # These tests depend on the availability of specific servers backends.
+     "apache_beam/runners/portability/flink_runner_test.py"
+-    "apache_beam/runners/portability/samza_runner_test.py"
+     "apache_beam/runners/portability/spark_runner_test.py"
+ 
+     # Fails starting from dill 0.3.6 because it tries to pickle pytest globals:
