@@ -1,41 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flash-attn-4: 4.0.0.beta19 -> 4.0.0.beta20
-Date: Sat, 04 Jul 2026 09:56:09 +0000
-Message-ID: <538336.patch.75fa86368af2@nixpkgs.nixlore.dev>
-In-Reply-To: <538336@nixpkgs.nixlore.dev>
-References: <538336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] obsidian: drop electron version pin
+Date: Sat, 04 Jul 2026 10:03:23 +0000
+Message-ID: <538232.c4881557224@nixpkgs.nixlore.dev>
+In-Reply-To: <538232@nixpkgs.nixlore.dev>
+References: <538232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538336/commits/75fa86368af2e20a605e399d8a63667b813c53ed
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538232#issuecomment-4881557224
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta20
----
- pkgs/development/python-modules/flash-attn-4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/flash-attn-4/default.nix b/pkgs/development/python-modules/flash-attn-4/default.nix
-index d17f7bd27c80..e374b687f37c 100644
---- a/pkgs/development/python-modules/flash-attn-4/default.nix
-+++ b/pkgs/development/python-modules/flash-attn-4/default.nix
-@@ -21,7 +21,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "flash-attn-4";
--  version = "4.0.0.beta19";
-+  version = "4.0.0.beta20";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Dao-AILab";
-     repo = "flash-attention";
-     tag = "fa4-v${finalAttrs.version}";
--    hash = "sha256-a+VRq4LrD0NJmZCBcQzVdaGACxGxjquLNEIzutrs93M=";
-+    hash = "sha256-Joo6WJHuAlj8icQHFtmd3XxklhGTvOG4Z5r/86KJ9VQ=";
-   };
- 
-   # FA4 is a separate distribution shipped under flash_attn/cute/ with its own pyproject.toml.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538232`
+Commit: `14bf0e2d25b0bfe72743f49c3df0226666cc590d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obsidian
