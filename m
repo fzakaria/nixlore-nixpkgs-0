@@ -1,49 +1,33 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typstPackages: Do not build in Hydra
-Date: Sat, 04 Jul 2026 03:57:34 +0000
-Message-ID: <538299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typstPackages: Do not build in Hydra
+Date: Sat, 04 Jul 2026 03:57:35 +0000
+Message-ID: <538299.patch.a75da8d0dcc8@nixpkgs.nixlore.dev>
+In-Reply-To: <538299@nixpkgs.nixlore.dev>
+References: <538299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538299/commits/a75da8d0dcc8a960c1d352290bdda9962e2c8fea
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Was brought up on Matrix. Since the build is trivial, there's not really a real reason to build in Hydra. Downloading is basically the same as building.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Downloading from the cache is basically the same
+building anyways, no reason to build on Hydra TBH.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538299
-base-commit: 17abb5854fabe4a482225376d817e5043ec2b32b
+ pkgs/by-name/ty/typst/build-universe-package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ty/typst/build-universe-package.nix b/pkgs/by-name/ty/typst/build-universe-package.nix
+index a7628f6412dd..af1e0cf4dbe3 100644
+--- a/pkgs/by-name/ty/typst/build-universe-package.nix
++++ b/pkgs/by-name/ty/typst/build-universe-package.nix
+@@ -45,6 +45,8 @@ lib.extendMkDerivation {
+           RossSmyth
+         ];
+         license = lib.map (lib.flip lib.getAttr lib.licensesSpdx) license;
++        # Sending a bunch of trivial jobs to Hydra is not that great.
++        hydraPlatforms = [ ];
+       }
+       // lib.optionalAttrs (homepage != null) { inherit homepage; };
+     };
