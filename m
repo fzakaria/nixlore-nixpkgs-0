@@ -1,15 +1,15 @@
-From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: 2.8.35 -> 2.8.36
-Date: Sat, 04 Jul 2026 11:50:39 +0000
-Message-ID: <536644.c4881871897@nixpkgs.nixlore.dev>
-In-Reply-To: <536644@nixpkgs.nixlore.dev>
-References: <536644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.5.10 -> 2.5.11
+Date: Sat, 04 Jul 2026 14:24:59 +0000
+Message-ID: <536968.merged.1783175099@nixpkgs.nixlore.dev>
+In-Reply-To: <536968@nixpkgs.nixlore.dev>
+References: <536968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536644#issuecomment-4881871897
-X-GitHub-Login: DomagojAlaber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536968
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+Merged into master as 9a0289a82ae4f84adc7346de133c913d418a79ca.
