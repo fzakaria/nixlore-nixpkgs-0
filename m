@@ -1,21 +1,35 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "kevinholtkamp" <kevinholtkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stremio-linux-shell: 1.0.2 -> 1.1.2; install more files
-Date: Sat, 04 Jul 2026 16:24:44 +0000
-Message-ID: <538322.c4883044471@nixpkgs.nixlore.dev>
-In-Reply-To: <538322@nixpkgs.nixlore.dev>
-References: <538322@nixpkgs.nixlore.dev>
+Subject: Re: nixos/authelia: All secrets are globally readable in nix store
+Date: Sat, 04 Jul 2026 16:27:06 +0000
+Message-ID: <538350.c4883051004@nixpkgs.nixlore.dev>
+In-Reply-To: <538350@nixpkgs.nixlore.dev>
+References: <538350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538322#issuecomment-4883044471
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538350#issuecomment-4883051004
+X-GitHub-Login: kevinholtkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> tested functionality, LGTM. maybe we can get a `commandLineArgs` argument so that we can disable the window decor and stuff?
+I currently manage my secrets manually, so as a workaround, I set the dynamic paths manually:
+```
+secrets.manual = true;
+environmentVariables = {
+  AUTHELIA_STORAGE_POSTGRES_PASSWORD_FILE = "/path/to/file";
+  AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE = "/path/to/file";
+};
+```
 
-Hmm, I'm not sure if nixpkgs is the right place to add this. Upstream recently added a setting that changes the window decoration to resemble that of KDE applications. Maybe they would be willing to also accept a feature that disables window decoration completely?
+But I checked the other services that I use, and they all do it as string which is evaluated at runtime:
+```
+services.vikunja.environmentFiles = [ "/path" ];
+services.paperless.environmentFile = "/path";
+services.immich.secretsFile = "/path";
+services.cloudflare-ddns.credentialsFile = "/path";
+services.traefik.environmentFiles = [ "/path" ];
+services.lidarr.environmentFiles = [ "/path" ];
+services.prowlarr.environmentFiles = [ "/path" ];
+```
 
-> edit: forgot to say, feel free to add me to maintainer list if you'd like. `lib.maintainers.fazzi`
-
-Added. Thanks for the reviews!
+Is there a specific reason why the authelia module does it this way?
