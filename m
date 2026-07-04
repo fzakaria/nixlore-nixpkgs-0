@@ -1,17 +1,26 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etcd_3_6: 3.6.12 -> 3.6.13, etcd_3_4: drop
-Date: Sat, 04 Jul 2026 16:40:37 +0000
-Message-ID: <537615.c4883091724@nixpkgs.nixlore.dev>
-In-Reply-To: <537615@nixpkgs.nixlore.dev>
-References: <537615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: don't clobber clang build with unwrapped compiler
+Date: Sat, 04 Jul 2026 16:46:04 +0000
+Message-ID: <537844.rc3523529434@nixpkgs.nixlore.dev>
+In-Reply-To: <537844.patch.154f4693b955@nixpkgs.nixlore.dev>
+References: <537844@nixpkgs.nixlore.dev> <537844.patch.154f4693b955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537615#issuecomment-4883091724
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537844#discussion_r3523529434
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These bumps are important though, since they address multiple CVEs in transitive dependencies, most notably `crypto`. https://github.com/etcd-io/etcd/issues/21896
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -802,6 +802,10 @@ stdenv.mkDerivation (
+>        "--cc=${stdenv.cc.targetPrefix}clang"
+>        "--cxx=${stdenv.cc.targetPrefix}clang++"
+>      ]
+> +    ++ optionals withCudaLLVM [
+> +      # Unwrapped compiler because it will be retargeted and used freestanding with --cuda-device-only.
+> +      "--nvcc=${clang.cc}/bin/clang"
 
-I've also added a release notes entry.
+```suggestion
+      "--nvcc=${lib.getExe buildPackages.clang.cc}"
+```
