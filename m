@@ -1,80 +1,80 @@
-From: "dhupee" <dhupee@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple packages are pinned to a vulnerable version of pnpm
-Date: Sat, 04 Jul 2026 07:18:23 +0000
-Message-ID: <536623.c4881112870@nixpkgs.nixlore.dev>
-In-Reply-To: <536623@nixpkgs.nixlore.dev>
-References: <536623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minikube: modernize a bit
+Date: Sat, 04 Jul 2026 08:12:48 +0000
+Message-ID: <536566.c4881253096@nixpkgs.nixlore.dev>
+In-Reply-To: <536566@nixpkgs.nixlore.dev>
+References: <536566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623#issuecomment-4881112870
-X-GitHub-Login: dhupee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536566#issuecomment-4881253096
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh
-error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+## :white_check_mark: `nixpkgs-review` result
 
-       … while evaluating derivation 'home-manager-generation'
-         whose name attribute is located at «github:NixOS/nixpkgs/95ca1e203c0750115fd4a6f17d5a245dfe6b1edd?narHash=sha256-JC9PjqKYG9ve5U8aDOLQipp3%2BKLANBHUvGdLZlxzdKI%3D»/pkgs/stdenv/generic/make-derivation.nix:647:11
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
-         at «github:NixOS/nixpkgs/95ca1e203c0750115fd4a6f17d5a245dfe6b1edd?narHash=sha256-JC9PjqKYG9ve5U8aDOLQipp3%2BKLANBHUvGdLZlxzdKI%3D»/pkgs/build-support/trivial-builders/default.nix:81:17:
-           80|         enableParallelBuilding = true;
-           81|         inherit buildCommand name;
-             |                 ^
-           82|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+Command: `nixpkgs-review pr 536566`
+Commit: [`7885989077cab5900acbe114fc5722da845e2da2`](https://github.com/NixOS/nixpkgs/commit/7885989077cab5900acbe114fc5722da845e2da2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7885989077cab5900acbe114fc5722da845e2da2..pull/536566/head))
+Merge: [`09bccd333946000ead6982c1e7e8b808c575cd77`](https://github.com/NixOS/nixpkgs/commit/09bccd333946000ead6982c1e7e8b808c575cd77)
 
-       … while evaluating the option `home.activation.installPackages.data':
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/28699992912/attempts/1
 
-       … while evaluating definitions from `/nix/store/y4pzgz1i3483mhdayphhand2qsx8m6di-source/modules/home-environment.nix':
+Download packages from cache:
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: Refusing to evaluate package 'pnpm-10.34.0' in /nix/store/wlk9a5827bc2pdqisypjkgcv5j72xia8-source/pkgs/development/tools/pnpm/generic.nix:164 because it is marked as insecure
-
-       Known issues:
-        - CVE-2026-55487
-        - CVE-2026-55698
-        - CVE-2026-55180
-        - CVE-2026-55697
-
-       You can install it anyway by allowing this package, using the
-       following methods:
-
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
-
-            $ export NIXPKGS_ALLOW_INSECURE=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) for `nixos-rebuild` you can add ‘pnpm-10.34.0’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
-
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "pnpm-10.34.0"
-              ];
-            }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘pnpm-10.34.0’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "pnpm-10.34.0"
-              ];
-            }
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/gl27wfjfpdwbx2q9cggddnz5a6ds942y-minikube-1.38.1
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/r3kcfahx3m14wyfmx5ld32g7klf8ndfa-minikube-1.38.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/vpyy4xapjax62fsk81gr92npng1x1zy6-minikube-1.38.1
+```
+---
+### `x86_64-linux`
 
-goes as far as `pnpm-10.34` too, not only from `10.29.2`
+  :white_check_mark: 1 package built:
+
+- minikube
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minikube
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- minikube
