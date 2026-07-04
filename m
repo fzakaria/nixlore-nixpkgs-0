@@ -1,65 +1,91 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.fido2: 2.1.1 -> 2.2.1
-Date: Sat, 04 Jul 2026 22:49:56 +0000
-Message-ID: <538525.patch.9ddc67a89eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.tinyhtml: init 1.3.0
+Date: Sat, 04 Jul 2026 22:49:57 +0000
+Message-ID: <538525.patch.00ab60e03a73@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/9ddc67a89ebac61626e6f8dcc1e911c9b1343ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/00ab60e03a7329a951bbabd1ca943dd2f4b8c307
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Yubico/python-fido2/releases/tag/2.2.1
+New dependency for pyicloud.
 ---
- .../python-modules/fido2/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ .../python-modules/tinyhtml/default.nix       | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinyhtml/default.nix
 
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index f279e558460d..6329cfb442ef 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -8,14 +8,14 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/tinyhtml/default.nix b/pkgs/development/python-modules/tinyhtml/default.nix
+new file mode 100644
+index 000000000000..1b41c1802129
+--- /dev/null
++++ b/pkgs/development/python-modules/tinyhtml/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  jinja2,
++  pandas,
++  setuptools,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "fido2";
--  version = "2.1.1";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8TefhFhwzH/GTH8HMjw85B6MlsNwVOeeCs1WMLP+xaw=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-hXh0KKlMP46vcvD/MK+6mDtVmhsbeVyTMYyBtK1AYsQ=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -28,7 +28,10 @@ buildPythonPackage rec {
-     pcsc = [ pyscard ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
++  pname = "tinyhtml";
++  version = "1.3.0";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "niklasf";
++    repo = "python-tinyhtml";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1DPQFszrNsGNEpEl4c1SNdnNfwi3bcHzCrOWdu+dTGA=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
 +  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pytestFlags = [
-     "-v"
-@@ -40,8 +43,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Provides library functionality for FIDO 2.0, including communication with a device over USB";
-     homepage = "https://github.com/Yubico/python-fido2";
--    changelog = "https://github.com/Yubico/python-fido2/releases/tag/${version}";
-+    changelog = "https://github.com/Yubico/python-fido2/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ prusnak ];
-   };
--}
++    pandas
++    jinja2
++  ];
++
++  # https://github.com/niklasf/python-tinyhtml/blob/master/tox.ini
++  checkPhase = ''
++    runHook preCheck
++    python -m doctest README.rst
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [
++    "tinyhtml"
++  ];
++
++  meta = {
++    description = "Tiny library to safely render compact HTML5 from Python expressions";
++    homepage = "https://github.com/niklasf/python-tinyhtml";
++    changelog = "https://github.com/niklasf/python-tinyhtml/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 54ed7f7ed900..f8abd21d0af1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20029,6 +20029,8 @@ self: super: with self; {
+ 
+   tinygrad = callPackage ../development/python-modules/tinygrad { };
+ 
++  tinyhtml = callPackage ../development/python-modules/tinyhtml { };
++
+   tinyhtml5 = callPackage ../development/python-modules/tinyhtml5 { };
+ 
+   tinyio = callPackage ../development/python-modules/tinyio { };
