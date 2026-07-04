@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.msmart-ng: 2026.4.1 -> 2026.7.0
-Date: Sat, 04 Jul 2026 22:50:47 +0000
-Message-ID: <538525.patch.7e1a19b3e449@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] home-assistant-custom-components.midea_ac: 2026.4.0 -> 2026.7.0
+Date: Sat, 04 Jul 2026 22:50:48 +0000
+Message-ID: <538525.patch.3088f4f8452b@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/7e1a19b3e449247339044b708696b9ae093add5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/3088f4f8452b3972bfe68835b9b68cd68063bc02
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mill1000/midea-msmart/releases/tag/2026.7.0
+https://github.com/mill1000/midea-ac-py/releases/tag/2026.7.0
 ---
- pkgs/development/python-modules/msmart-ng/default.nix | 4 ++--
+ .../home-assistant/custom-components/midea_ac/package.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msmart-ng/default.nix b/pkgs/development/python-modules/msmart-ng/default.nix
-index 8f34f1202213..bacb4048217f 100644
---- a/pkgs/development/python-modules/msmart-ng/default.nix
-+++ b/pkgs/development/python-modules/msmart-ng/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "msmart-ng";
--  version = "2026.4.1";
+diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+index 8565ff7b7d1f..e6fc1d55e28d 100644
+--- a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "mill1000";
+   domain = "midea_ac";
+-  version = "2026.4.0";
 +  version = "2026.7.0";
-   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "mill1000";
-     repo = "midea-msmart";
+     repo = "midea-ac-py";
      tag = version;
--    hash = "sha256-kWKdNu5IxBly+4SMIFYF1V3s5stpTbYvvcXpVtG51vM=";
-+    hash = "sha256-OW5++yd+o2KqaFWTo/RiLjK1HO2l9WSDxkiX3lYtaUs=";
+-    hash = "sha256-XYajDvp7K1pBlVhT553Rqa8Hi/mA8AWwchTUN4PZ+iw=";
++    hash = "sha256-lZfhZRvKdeisjQAHjYxPsyS2YL486wLtuf4ERw57vZ4=";
    };
  
-   build-system = [
+   dependencies = [ msmart-ng ];
