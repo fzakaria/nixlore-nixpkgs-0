@@ -1,31 +1,41 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xclock: add booxter as maintainer
-Date: Sat, 04 Jul 2026 05:05:04 +0000
-Message-ID: <538305.patch.186834db39ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xclock: 1.1.1 -> 1.2.0
+Date: Sat, 04 Jul 2026 05:10:10 +0000
+Message-ID: <538305.c4880766449@nixpkgs.nixlore.dev>
 In-Reply-To: <538305@nixpkgs.nixlore.dev>
 References: <538305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538305/commits/186834db39ea905e5ff7a0bbad96ff2031a34174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538305#issuecomment-4880766449
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xc/xclock/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xc/xclock/package.nix b/pkgs/by-name/xc/xclock/package.nix
-index a6f15830cdb6..965ed0f2d398 100644
---- a/pkgs/by-name/xc/xclock/package.nix
-+++ b/pkgs/by-name/xc/xclock/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-       mit
-     ];
-     mainProgram = "xclock";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ booxter ];
-     platforms = lib.platforms.unix;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538305`
+Commit: `47584421cd9a53030d02cf224b5700177ba60548`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xclock
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xclock
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xclock
