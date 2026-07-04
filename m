@@ -1,44 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensplat: cleanup, fix rocm build
-Date: Sat, 04 Jul 2026 09:11:42 +0000
-Message-ID: <538248.c4881420776@nixpkgs.nixlore.dev>
-In-Reply-To: <538248@nixpkgs.nixlore.dev>
-References: <538248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vrcx: Use electron 41
+Date: Sat, 04 Jul 2026 09:13:05 +0000
+Message-ID: <538235.merged.1783156385@nixpkgs.nixlore.dev>
+In-Reply-To: <538235@nixpkgs.nixlore.dev>
+References: <538235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538248#issuecomment-4881420776
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538235
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538248`
-Commit: `69320a1261f224228dd297ed2b4cc1686418cf7c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- opensplat
-- opensplatWithCuda
-- opensplatWithRocm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opensplat
-- opensplatWithCuda
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opensplat
+Merged into release-26.05 as 230911bdb9e26d476542ac961352f7c20b0724bb.
