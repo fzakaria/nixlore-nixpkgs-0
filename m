@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.31.0 -> 0.39.3
-Date: Sat, 04 Jul 2026 11:23:06 +0000
-Message-ID: <537843.c4881789552@nixpkgs.nixlore.dev>
-In-Reply-To: <537843@nixpkgs.nixlore.dev>
-References: <537843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.3.13 -> 11.4.0
+Date: Sat, 04 Jul 2026 11:34:28 +0000
+Message-ID: <537764.merged.1783164868@nixpkgs.nixlore.dev>
+In-Reply-To: <537764@nixpkgs.nixlore.dev>
+References: <537764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537843#issuecomment-4881789552
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537764
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #538345
+Merged into master as 05ef2bae93662c84a02ff808e4ffd7cf4056ebf3.
