@@ -1,31 +1,31 @@
 From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] awscli2: use standard-format CA bundle for awscrt
-Date: Sat, 04 Jul 2026 17:27:18 +0000
-Message-ID: <538442.patch.5ee94d0c8f07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.botocore: use standard-format CA bundle for awscrt
+Date: Sat, 04 Jul 2026 17:27:19 +0000
+Message-ID: <538442.patch.33a24068654d@nixpkgs.nixlore.dev>
 In-Reply-To: <538442@nixpkgs.nixlore.dev>
 References: <538442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538442/commits/5ee94d0c8f074cb1effde3997ddc2cccbbddc331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538442/commits/33a24068654d0ad1ed412cedc352d524a2ce2294
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awscli2/package.nix | 2 +-
+ pkgs/development/python-modules/botocore/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index c7056f3d61c2..c30ddabf05f2 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -86,7 +86,7 @@ py.pkgs.buildPythonApplication rec {
-     # through PYTHONPATH
-     sed -i '/pip>=/d' requirements/bootstrap.txt
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 810b95dfb660..706731f2dcf4 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   };
  
--    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt awscli/botocore/cacert.pem
-+    ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt awscli/botocore/cacert.pem
+   postPatch = ''
+-    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt botocore/cacert.pem
++    ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt botocore/cacert.pem
    '';
  
-   nativeBuildInputs = [
+   build-system = [
