@@ -1,24 +1,65 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_18: 18.9.1 -> 18.9.2
-Date: Sat, 04 Jul 2026 10:45:47 +0000
-Message-ID: <538338.r4629349272@nixpkgs.nixlore.dev>
-In-Reply-To: <538338@nixpkgs.nixlore.dev>
-References: <538338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: improve overriding
+Date: Sat, 04 Jul 2026 10:51:02 +0000
+Message-ID: <538272.c4881678095@nixpkgs.nixlore.dev>
+In-Reply-To: <538272@nixpkgs.nixlore.dev>
+References: <538272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538338#pullrequestreview-4629349272
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272#issuecomment-4881678095
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thank you for providing the version update! If you use teleport for yourself and want to help out providing the updates, think about [becoming a maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for teleport.
+## :x: `nixpkgs-review` result
 
-I was working on the same update some days ago and was not happy with the upstream change regarding wasm-bindgen-cli.
-It seems, they stated a version in their Makefile but now fetch this information from the `Cargo.lock` and just pull the latest version at the time of updating their lockfile. So it seems, we may have to update wasm-bindgen-cli more often.
-I experimented with a way to keep the version, they originally stated in the Makefile, but did not come up with a solution.
-Do you have more experience in this and did try something?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-Otherwise, I think we just have to accept this and ride along with the update.
+Command: `nixpkgs-review pr 538272`
+Commit: [`9144c6c4fb4491ca7192c88c355ca0f604fc4114`](https://github.com/NixOS/nixpkgs/commit/9144c6c4fb4491ca7192c88c355ca0f604fc4114) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9144c6c4fb4491ca7192c88c355ca0f604fc4114..pull/538272/head))
+Merge: [`2bf570fff4c484a7605ff9a449b9924b770916a9`](https://github.com/NixOS/nixpkgs/commit/2bf570fff4c484a7605ff9a449b9924b770916a9)
 
-On another note, the new wasm-bindgen-cli version is already packaged in #525751, so we might just as well use that PR.
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/28703757323/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
+- tests.testers.runCommand.bork
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
+- tests.testers.runCommand.bork
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v3
+
+  :white_check_mark: 4 packages built:
+
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm_11_v4
+- tests.testers.runCommand.bork
