@@ -1,35 +1,51 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.warnOnInstantiate: only warn when instantiating
-Date: Sat, 04 Jul 2026 10:58:27 +0000
-Message-ID: <538143.c4881698634@nixpkgs.nixlore.dev>
-In-Reply-To: <538143@nixpkgs.nixlore.dev>
-References: <538143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wivrn: Don't run service for system users
+Date: Sat, 04 Jul 2026 11:00:41 +0000
+Message-ID: <538341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#issuecomment-4881698634
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538341
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea, I am less experienced than anyone else in this thread and very very tired.
+When using sddm, the service gets started as the sddm user when the login screen appears, then is started again as your user after login while the other is potentially still running. This causes the server to exit with an 'Address already in use' error in the log.
 
-This PR does appear to reduce the number of warnings produced by `nix search`, from 19 to 13, which is probably good. But I don't know if configs which should emit the warnings still do. From a brief look, they appear likely to?
+cc @PassiveLemon
 
-```
-nix-repl> pkgs.f3d_egl
-warning: 'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead.
-«derivation /nix/store/k7bwncjc1jiiys6pw035lqmbai2cjw38-f3d-3.5.0.drv»
+## Things done
 
-nix-repl> pkgs.python3Packages.sipsimple
-warning: 'sipsimple' has been renamed to 'python3-sipsimple' to fit upstream naming
-«derivation /nix/store/0xb9llx475ydkj52am241zbq5p7rr1jc-python3.13-python3-sipsimple-5.3.3.2.drv»
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-nix-repl> pkgs.python3Packages.typer-slim
-warning: typer-slim was an alias package of typer that only depended on it and has been removed.
-«derivation /nix/store/la37621s6wshwml8cg376c3by6lwcd2a-python3.13-typer-0.24.0.drv»
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> I'd suggest that if the current behaviour is actually intended in (some) cases, then we ought to move the current implementation to an appropriately named function, with accurate docs.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-If you can come up with a good name, please do. I will confirm that my intent was "I am sick and tired of `nix search` hiding the search results in the middle of a page of errors".
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538341
+base-commit: bccb647600c1d0b8c270e851f75cf6e76af66fbb
