@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.ouman-eh-800-api: 0.5.0 -> 1.0.0
-Date: Sat, 04 Jul 2026 22:49:50 +0000
-Message-ID: <538525.patch.d0ffe1dad99a@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.pajgps-api: 0.3.1 -> 0.4.0
+Date: Sat, 04 Jul 2026 22:49:51 +0000
+Message-ID: <538525.patch.b50c0d300614@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/d0ffe1dad99ab670910687479f85f0881bd55dad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/b50c0d30061437d0dc2171dbb4d824fb3fe7dd41
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Markus98/ouman-eh-800-api/releases/tag/v1.0.0
+https://github.com/skipperro/pajgps-api/releases/tag/0.4.0
 ---
- pkgs/development/python-modules/ouman-eh-800-api/default.nix | 4 ++--
+ pkgs/development/python-modules/pajgps-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ouman-eh-800-api/default.nix b/pkgs/development/python-modules/ouman-eh-800-api/default.nix
-index e84d768dce1a..05e87357b57c 100644
---- a/pkgs/development/python-modules/ouman-eh-800-api/default.nix
-+++ b/pkgs/development/python-modules/ouman-eh-800-api/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pajgps-api/default.nix b/pkgs/development/python-modules/pajgps-api/default.nix
+index 88acca389028..a3b2b2423fd7 100644
+--- a/pkgs/development/python-modules/pajgps-api/default.nix
++++ b/pkgs/development/python-modules/pajgps-api/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "ouman-eh-800-api";
--  version = "0.5.0";
-+  version = "1.0.0";
+   pname = "pajgps-api";
+-  version = "0.3.1";
++  version = "0.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Markus98";
-     repo = "ouman-eh-800-api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1CEn44Uw+OH4DXcATt6qvsi3Ce4ghorWyS7lBhO2lH4=";
-+    hash = "sha256-lY6aC2d31M4I5O1J9vIBH83MMiJ941cMixTsGP5I0OM=";
+   src = fetchFromGitHub {
+     owner = "skipperro";
+     repo = "pajgps-api";
+     tag = finalAttrs.version;
+-    hash = "sha256-OJbWF5KcqyRud0Sfx7rME+mXIjiZQD9UxD3vpeV6RWY=";
++    hash = "sha256-7NVr75ss9vUjyn0Yz+bpZVdN4gDx4gvpdDV1bWLKOIQ=";
    };
  
-   postPatch = ''
+   build-system = [ hatchling ];
