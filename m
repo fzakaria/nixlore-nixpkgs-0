@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.pyprojectVersionPatchHook: init
-Date: Sat, 04 Jul 2026 17:25:23 +0000
-Message-ID: <537886.rc3523589368@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 17:35:53 +0000
+Message-ID: <537886.rc3523601848@nixpkgs.nixlore.dev>
 In-Reply-To: <537886.rc3523579953@nixpkgs.nixlore.dev>
 References: <537886@nixpkgs.nixlore.dev> <537886.rc3523579953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537886#discussion_r3523589368
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537886#discussion_r3523601848
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      substitutions = {
 > +        pythonWithPackagingAndTomlkit =
 
-We don't technically need it but `pythonInterpreter` is already used in the file to refer to the one without `withPackages`.
+~~Yeah, but scoped per hook. And the hook can define whatever it needs as the interpreter, or we'd have a global variable instead.~~
+
+Nvm, I misremembered that.
