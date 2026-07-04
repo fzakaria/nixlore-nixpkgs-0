@@ -1,45 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] [Backport release-26.05] tmux: 3.7 -> 3.7b
-Date: Sat, 04 Jul 2026 22:21:24 +0000
-Message-ID: <538510.patch.bcfdb4773970@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python314Packages.libtmux: remove test that works with 0.61.0, ignore failing test on darwin
+Date: Sat, 04 Jul 2026 22:21:25 +0000
+Message-ID: <538510.patch.423191b5d068@nixpkgs.nixlore.dev>
 In-Reply-To: <538510@nixpkgs.nixlore.dev>
 References: <538510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538510/commits/bcfdb4773970764ec631a2e067279365d1256414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538510/commits/423191b5d068947a8d6e141a4f41c822d05ba62b
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tmux/tmux/compare/3.7...3.7b
-
-Changelog: https://github.com/tmux/tmux/raw/3.7a/CHANGES
-Changelog: https://github.com/tmux/tmux/raw/3.7b/CHANGES
-(cherry picked from commit 40b0a76c94309deaee333e84d0aa00e22776ab0c)
+(cherry picked from commit 0cd698e2bd5fb0eab376a27dd78505e40f38f91e)
 ---
- pkgs/by-name/tm/tmux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/libtmux/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/tm/tmux/package.nix b/pkgs/by-name/tm/tmux/package.nix
-index 9f479fa366aa..babc774b187c 100644
---- a/pkgs/by-name/tm/tmux/package.nix
-+++ b/pkgs/by-name/tm/tmux/package.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
+index 159c63b7430c..f870f7ae1d77 100644
+--- a/pkgs/development/python-modules/libtmux/default.nix
++++ b/pkgs/development/python-modules/libtmux/default.nix
+@@ -45,12 +45,9 @@ buildPythonPackage (finalAttrs: {
+   enabledTestPaths = [ "tests" ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tmux";
--  version = "3.7";
-+  version = "3.7b";
- 
-   outputs = [
-     "out"
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "tmux";
-     repo = "tmux";
-     tag = finalAttrs.version;
--    hash = "sha256-dgqI1jZjnluN/F/AjngzcaMy3TgudmkvDT336YlhGZM=";
-+    hash = "sha256-CTq06XP997M0ODxQihTq34dI9H6jSRLUXLYuTWOwDpc=";
-   };
- 
-   nativeBuildInputs = [
+   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test/test_retry.py" ];
+-  disabledTests = [
+-    # test is broken for tmux 3.7a and later
+-    # https://github.com/tmux-python/libtmux/issues/697
+-    "test_new_window_name_invalid_on_3_7"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # basename for sleep is coreutils, not sleep
++    "test_break_pane_no_name_uses_natural_name"
+     # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
+     "test_new_session_width_height"
+     # AssertionError: assert '' == '$'
