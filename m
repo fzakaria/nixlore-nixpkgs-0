@@ -1,52 +1,34 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.34.1 -> 0.35.1
-Date: Sat, 04 Jul 2026 07:40:11 +0000
-Message-ID: <538316.r4629109403@nixpkgs.nixlore.dev>
-In-Reply-To: <538316@nixpkgs.nixlore.dev>
-References: <538316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: add `aarch64-linux` to `meta.platforms`
+Date: Sat, 04 Jul 2026 07:40:39 +0000
+Message-ID: <538277.c4881169198@nixpkgs.nixlore.dev>
+In-Reply-To: <538277@nixpkgs.nixlore.dev>
+References: <538277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538316#pullrequestreview-4629109403
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538277#issuecomment-4881169198
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result for [#538277](https://github.com/NixOS/nixpkgs/pull/538277)
 
-## :white_check_mark: `nixpkgs-review` result for [#538316](https://github.com/NixOS/nixpkgs/pull/538316)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`699d705`](https://github.com/Defelo/nixpkgs-review-gha/commit/699d70530eff9948f00b4b7528f38a365bd0a32f))
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+Command: `nixpkgs-review pr 538277`
+Commit: [`7e5a2ce7ad845c7e802ddc4291b407b79e9655c3`](https://github.com/NixOS/nixpkgs/commit/7e5a2ce7ad845c7e802ddc4291b407b79e9655c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e5a2ce7ad845c7e802ddc4291b407b79e9655c3..pull/538277/head))
+Merge: [`4768d5d503cca0a1cf7be472635acce62d80d1d8`](https://github.com/NixOS/nixpkgs/commit/4768d5d503cca0a1cf7be472635acce62d80d1d8)
 
-Command: `nixpkgs-review pr 538316`
-Commit: [`dec91bb2f68c100be7e9cccfb1a9fed5c042ea2f`](https://github.com/NixOS/nixpkgs/commit/dec91bb2f68c100be7e9cccfb1a9fed5c042ea2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dec91bb2f68c100be7e9cccfb1a9fed5c042ea2f..pull/538316/head))
-Merge: [`45f7de951f0212088b20be8d45967371be49f115`](https://github.com/NixOS/nixpkgs/commit/45f7de951f0212088b20be8d45967371be49f115)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28699043352/attempts/1
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/28699213388/attempts/1
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vcluster
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- vcluster
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vcluster
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+- cemu
