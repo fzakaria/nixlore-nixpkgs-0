@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {lomiri,lomiri-qt6}.lomiri-download-manager: 0.3.1 -> 0.3.2
-Date: Fri, 03 Jul 2026 17:56:05 +0000
-Message-ID: <534046.merged.1783101365@nixpkgs.nixlore.dev>
-In-Reply-To: <534046@nixpkgs.nixlore.dev>
-References: <534046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qui: configure via environment variables
+Date: Sat, 04 Jul 2026 15:17:25 +0000
+Message-ID: <533995.rc3523405292@nixpkgs.nixlore.dev>
+In-Reply-To: <533995.rc3454069708@nixpkgs.nixlore.dev>
+References: <533995@nixpkgs.nixlore.dev> <533995.rc3454069708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534046
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533995#discussion_r3523405292
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40dd21dd923e2b89c911e108504d57a959c7c298.
+> diff --git a/nixos/modules/services/torrent/qui.nix b/nixos/modules/services/torrent/qui.nix
+> @@ -103,89 +164,93 @@ in
+> [...]
+> -    };
+> +          StateDirectory = mkIf (cfg.settings.dataDir == "/var/lib/qui") "%N";
+> +          StateDirectoryMode = "0700";
+>  
+> -    networking.firewall = mkIf cfg.openFirewall {
+> -      allowedTCPPorts = [ cfg.settings.port ];
+> -    };
+> +          ExecStartPre = "${getExe cfg.package} generate-config --config-dir ${cfg.settings.dataDir}";
+
+Thanks for the digging. Enough reason to keep it as is. I only tested it locally without `--config-dir`, so didn't notice all these details.
