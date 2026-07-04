@@ -1,27 +1,17 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
-Date: Sat, 04 Jul 2026 13:28:29 +0000
-Message-ID: <525187.c4882173714@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 13:31:44 +0000
+Message-ID: <525187.c4882189683@nixpkgs.nixlore.dev>
 In-Reply-To: <525187@nixpkgs.nixlore.dev>
 References: <525187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4882173714
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4882189683
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 525187`
-Commit: `997395f8f1816c1b32a6267faf9ff777b6710613`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- early
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7182
