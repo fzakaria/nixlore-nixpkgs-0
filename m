@@ -1,28 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] explo: init at 1.1.2
+Subject: Re: [PATCH 0/1] python3Packages.torchaudio: remove broken fairseq from dependencies
 Date: Sat, 04 Jul 2026 12:11:45 +0000
-Message-ID: <538104.rc3523177076@nixpkgs.nixlore.dev>
-In-Reply-To: <538104.rc3522957875@nixpkgs.nixlore.dev>
-References: <538104@nixpkgs.nixlore.dev> <538104.rc3522957875@nixpkgs.nixlore.dev>
+Message-ID: <538349.merged.1783167105@nixpkgs.nixlore.dev>
+In-Reply-To: <538349@nixpkgs.nixlore.dev>
+References: <538349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538104#discussion_r3523177076
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538349
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/explo/package.nix b/pkgs/by-name/ex/explo/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +      "webui"
-> +    ];
-> +  };
-> +
-> +  meta = {
-> +    description = "Spotify's \"Discover Weekly\" for self-hosted music systems";
-> +    homepage = "https://github.com/LumePart/Explo/";
-> +    changelog = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}/releases/tag/${finalAttrs.src.tag}";
-
-Ah sorry, thats still left from my template.
-Is fixed now.
+Merged into master as 437d419a8031319ae680c7931f5239572580bf8a.
