@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: fix forceSSL sending text/html Content-Type on redirect
-Date: Fri, 03 Jul 2026 16:25:47 +0000
-Message-ID: <508411.c4878008541@nixpkgs.nixlore.dev>
-In-Reply-To: <508411@nixpkgs.nixlore.dev>
-References: <508411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.1 fix sheetmetal workbench addon
+Date: Sat, 04 Jul 2026 03:00:57 +0000
+Message-ID: <508506.c4880425422@nixpkgs.nixlore.dev>
+In-Reply-To: <508506@nixpkgs.nixlore.dev>
+References: <508506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508411#issuecomment-4878008541
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508506#issuecomment-4880425422
+X-GitHub-Login: yodaldevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh dang you're right, forrest and trees or something. Yeah I don't think we should do that then.
+Another workaround for this is to use the `customize` function of the `freecad` package.
+
+```nix
+freecad-customized = freecad.customize {
+  pythons = [
+    (ppkgs: [
+      ppkgs.networkx
+    ])
+  ];
+};
+```
+
+The `sheetmetal` addon can also be added this way, though FreeCAD partially acts like it isn't installed.
