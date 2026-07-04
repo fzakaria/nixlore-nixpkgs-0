@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tally: 1.0.74 -> 1.0.75
-Date: Sat, 04 Jul 2026 18:02:35 +0000
-Message-ID: <538289.r4630044368@nixpkgs.nixlore.dev>
-In-Reply-To: <538289@nixpkgs.nixlore.dev>
-References: <538289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.dreo: 1.9.20 -> 1.9.23
+Date: Sat, 04 Jul 2026 18:03:03 +0000
+Message-ID: <538447.merged.1783188183@nixpkgs.nixlore.dev>
+In-Reply-To: <538447@nixpkgs.nixlore.dev>
+References: <538447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538289#pullrequestreview-4630044368
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538447
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 19a8a1e6d8b7315b6fd84e5a51977ce6f69d5a5b.
