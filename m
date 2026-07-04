@@ -1,12 +1,12 @@
 From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/moonlight-qt: add module
-Date: Sat, 04 Jul 2026 07:27:50 +0000
-Message-ID: <537882.rc3522775422@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 07:33:02 +0000
+Message-ID: <537882.rc3522780868@nixpkgs.nixlore.dev>
 In-Reply-To: <537882.rc3522679644@nixpkgs.nixlore.dev>
 References: <537882@nixpkgs.nixlore.dev> <537882.rc3522679644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537882#discussion_r3522775422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537882#discussion_r3522780868
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # initiate pairing from moonlight
 > +      moonlight.execute("${moonlightWrapper} pair sunshine --pin 1234 >&2 & disown")
 
-Updated it to resolve the moonlight command. Is this fine?
+or should I hardcode `/run/wrappers/bin/moonlight` directly?
