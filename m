@@ -1,93 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.atenpdu: drop
-Date: Sat, 04 Jul 2026 22:50:37 +0000
-Message-ID: <538525.patch.4f9d1c7a0a42@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.python-clementine-remote: drop
+Date: Sat, 04 Jul 2026 22:50:38 +0000
+Message-ID: <538525.patch.182c0a75bf7f@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/4f9d1c7a0a42b3939be3ef9938b67572b2b24d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/182c0a75bf7f4b18ae1852af29a585588dd52fb5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atenpdu/default.nix        | 41 -------------------
+ .../python-clementine-remote/default.nix      | 41 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
  3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/atenpdu/default.nix
+ delete mode 100644 pkgs/development/python-modules/python-clementine-remote/default.nix
 
-diff --git a/pkgs/development/python-modules/atenpdu/default.nix b/pkgs/development/python-modules/atenpdu/default.nix
+diff --git a/pkgs/development/python-modules/python-clementine-remote/default.nix b/pkgs/development/python-modules/python-clementine-remote/default.nix
 deleted file mode 100644
-index 2cfd06220afe..000000000000
---- a/pkgs/development/python-modules/atenpdu/default.nix
+index 00abc62b2075..000000000000
+--- a/pkgs/development/python-modules/python-clementine-remote/default.nix
 +++ /dev/null
 @@ -1,41 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
--  async-timeout,
--  pysnmp,
--  poetry-core,
+-  fetchFromGitHub,
+-  setuptools,
+-  protobuf,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "atenpdu";
--  version = "0.7.2";
+-  pname = "python-clementine-remote";
+-  version = "1.0.3";
 -  pyproject = true;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-+UQVCizqpyVe7nuQUYwSBOtiTwW+0LVH1HaaucnIg9k=";
+-  src = fetchFromGitHub {
+-    owner = "jjmontesl";
+-    repo = "python-clementine-remote";
+-    tag = version;
+-    hash = "sha256-tPaxRBvt+tW4yV5Ap3YxMQxK3o7BJF3nP/wzBJeDgic=";
 -  };
 -
--  build-system = [ poetry-core ];
+-  build-system = [ setuptools ];
 -
--  dependencies = [
--    async-timeout
--    pysnmp
--  ];
+-  dependencies = [ protobuf ];
 -
--  # Module has no test
+-  # Project has no tests
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "atenpdu" ];
+-  env = {
+-    # https://github.com/jjmontesl/python-clementine-remote/pull/7
+-    PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
+-  };
+-
+-  pythonImportsCheck = [ "clementineremote" ];
 -
 -  meta = {
--    description = "Python interface to control ATEN PE PDUs";
--    homepage = "https://github.com/mtdcr/pductl";
--    changelog = "https://github.com/mtdcr/pductl/releases/tag/${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
--    mainProgram = "pductl";
--    broken = lib.versionAtLeast pysnmp.version "7";
+-    description = "Python library and CLI for the Clementine Music Player remote protocol";
+-    homepage = "https://github.com/jjmontesl/python-clementine-remote";
+-    license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.jamiemagee ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2b36eb2686bf..31d5669dacc0 100644
+index 31d5669dacc0..505da33ae12a 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -101,6 +101,7 @@ mapAliases {
-   async_stagger = throw "'async_stagger' has been renamed to/replaced by 'async-stagger'"; # Converted to throw 2025-10-29
-   asyncio-nats-client = throw "'asyncio-nats-client' has been renamed to/replaced by 'nats-py'"; # Converted to throw 2025-10-29
-   asyncstdlib-fw = throw "'asyncstdlib-fw' has been removed as it is not longer required by fireworks-ai"; # Added 2026-06-09
-+  atenpdu = throw "'atenpdu' has been removed, since it had was broken and unmaintained in home-assistant"; # Added 2026-06-04
-   atsim_potentials = throw "'atsim_potentials' has been renamed to/replaced by 'atsim-potentials'"; # Converted to throw 2025-10-29
-   aubio = throw "'aubio' only direct user LedFX switched to a fork named 'aubio-ledfx', hence the aubio package has been replaced."; # Added 2026-04-20
-   audio-metadata = throw "'audio-metadata' has been removed as it's unmaintained since 2020"; # Added 2026-03-12
+@@ -512,6 +512,7 @@ mapAliases {
+   pytestquickcheck = throw "'pytestquickcheck' has been renamed to/replaced by 'pytest-quickcheck'"; # Converted to throw 2025-10-29
+   pytestrunner = throw "'pytestrunner' has been renamed to/replaced by 'pytest-runner'"; # Converted to throw 2025-10-29
+   python-bring-api = throw "python-bring-api was removed because Home Assistant switched to bring-api"; # added 2025-10-03
++  python-clementine-remote = throw "'python-clementine-remote' was removed because Home Assistant droppped the integration"; # Added 2026-06-04
+   python-ethtool = throw "'python-ethtool' has been renamed to/replaced by 'ethtool'"; # Converted to throw 2025-10-29
+   python-igraph = throw "'python-igraph' has been renamed to/replaced by 'igraph'"; # Converted to throw 2025-10-29
+   python-jsonrpc-server = throw "python-jsonrpc-server has been removed because it was no longer used by anything"; # added 2025-11-11
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b034b231911..5be6c8531a35 100644
+index 5be6c8531a35..302a451ea574 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1260,8 +1260,6 @@ self: super: with self; {
+@@ -16093,8 +16093,6 @@ self: super: with self; {
  
-   atc-ble = callPackage ../development/python-modules/atc-ble { };
+   python-citybikes = callPackage ../development/python-modules/python-citybikes { };
  
--  atenpdu = callPackage ../development/python-modules/atenpdu { };
+-  python-clementine-remote = callPackage ../development/python-modules/python-clementine-remote { };
 -
-   atlassian-python-api = callPackage ../development/python-modules/atlassian-python-api { };
+   python-code-minimap = callPackage ../development/python-modules/python-code-minimap { };
  
-   atom = callPackage ../development/python-modules/atom { };
+   python-codon-tables = callPackage ../development/python-modules/python-codon-tables { };
