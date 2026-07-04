@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.hassil: 3.7.0 -> 3.8.0
-Date: Sat, 04 Jul 2026 22:49:43 +0000
-Message-ID: <538525.patch.775a8eb8c7cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.hole: 0.9.1 -> 0.9.2
+Date: Sat, 04 Jul 2026 22:49:44 +0000
+Message-ID: <538525.patch.edcf0ce1ae3e@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/775a8eb8c7cca1de2fa23709069abec6b8a12a38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/edcf0ce1ae3e69d497c54ef02506fee7d6ffce81
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/hassil/blob/v3.8.0/CHANGELOG.md
+https://github.com/home-assistant-ecosystem/python-hole/releases/tag/0.9.2
 ---
- pkgs/development/python-modules/hassil/default.nix | 4 ++--
+ pkgs/development/python-modules/hole/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index 0d90983c8a07..f9f31cf9ed68 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/hole/default.nix b/pkgs/development/python-modules/hole/default.nix
+index da6316841658..fd3bb35cd59c 100644
+--- a/pkgs/development/python-modules/hole/default.nix
++++ b/pkgs/development/python-modules/hole/default.nix
+@@ -10,14 +10,14 @@
  
- let
-   pname = "hassil";
--  version = "3.7.0";
-+  version = "3.8.0";
- in
- buildPythonPackage rec {
-   inherit pname version;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "home-assistant";
-     repo = "hassil";
-     tag = "v${version}";
--    hash = "sha256-C3nx8w0y4RsHq9txwdSfgS9BMcY4TyZiBOq4QIq5w+0=";
-+    hash = "sha256-b+ykT6P9yG8jZZN92K76uBaKTJpV6lkcqP3AAYbj3dU=";
+ buildPythonPackage (finalAttrs: {
+   pname = "hole";
+-  version = "0.9.1";
++  version = "0.9.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-ecosystem";
+     repo = "python-hole";
+     tag = finalAttrs.version;
+-    hash = "sha256-rIKb6GeULi2ooNtWD2a23JQxO9HkXiUYy0AroYeVeKU=";
++    hash = "sha256-j9fwetfxc0HG+Ly+MpRYL3jDHAwtt+Ls3tUcizHuUrg=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ hatchling ];
