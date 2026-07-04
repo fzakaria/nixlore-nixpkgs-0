@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debcraft: init at 0.9.2
-Date: Sat, 04 Jul 2026 09:58:33 +0000
-Message-ID: <534968.rc3522961563@nixpkgs.nixlore.dev>
-In-Reply-To: <534968.patch.8b56d4c4c263@nixpkgs.nixlore.dev>
-References: <534968@nixpkgs.nixlore.dev> <534968.patch.8b56d4c4c263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.20.1 -> 1.21.0
+Date: Sat, 04 Jul 2026 11:00:28 +0000
+Message-ID: <535034.merged.1783162828@nixpkgs.nixlore.dev>
+In-Reply-To: <535034@nixpkgs.nixlore.dev>
+References: <535034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534968#discussion_r3522961563
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535034
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/debcraft/package.nix b/pkgs/by-name/de/debcraft/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    # their Makefile installs in DESTDIR/usr for some reason
-> +    mv $out/usr/* $out/
-> +    rm -r $out/usr
-> +  '';
-> +
-> +  postFixup = ''
-
-This should be done earlier in postPatch for the source files
+Merged into master as bccb647600c1d0b8c270e851f75cf6e76af66fbb.
