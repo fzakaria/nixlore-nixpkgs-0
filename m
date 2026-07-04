@@ -1,13 +1,13 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "CommentatorForAll" <CommentatorForAll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lix: init buildMachines
-Date: Sat, 04 Jul 2026 11:58:36 +0000
-Message-ID: <537162.rc3523162984@nixpkgs.nixlore.dev>
-In-Reply-To: <537162.patch.2619c3a59a40@nixpkgs.nixlore.dev>
-References: <537162@nixpkgs.nixlore.dev> <537162.patch.2619c3a59a40@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 12:02:02 +0000
+Message-ID: <537162.rc3523166800@nixpkgs.nixlore.dev>
+In-Reply-To: <537162.rc3523162984@nixpkgs.nixlore.dev>
+References: <537162@nixpkgs.nixlore.dev> <537162.rc3523162984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#discussion_r3523162984
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#discussion_r3523166800
+X-GitHub-Login: CommentatorForAll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  speed-factor = mkOption {
 > +                    type = types.int;
 
-For the preexisting nix-remote-build, https://github.com/NixOS/nixpkgs/pull/532764 wants to change this type to `types.numbers.positive`. Does lix support decimal numbers here?
+yes, we do. thanks for pointing that out
