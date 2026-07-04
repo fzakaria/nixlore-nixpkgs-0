@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vrcx: Use electron 41
-Date: Sat, 04 Jul 2026 09:13:05 +0000
-Message-ID: <538235.merged.1783156385@nixpkgs.nixlore.dev>
-In-Reply-To: <538235@nixpkgs.nixlore.dev>
-References: <538235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensplat: cleanup, fix rocm build
+Date: Sat, 04 Jul 2026 09:16:52 +0000
+Message-ID: <538248.merged.1783156612@nixpkgs.nixlore.dev>
+In-Reply-To: <538248@nixpkgs.nixlore.dev>
+References: <538248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538235
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538248
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 230911bdb9e26d476542ac961352f7c20b0724bb.
+Merged into master as 241d0b3b4e814de5fe4ea062a76a06d76b5fc97c.
