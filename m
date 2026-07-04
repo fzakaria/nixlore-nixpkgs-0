@@ -1,100 +1,53 @@
-From: "Moraxyc" <i@qaq.li>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.unbound: support doq
-Date: Sat, 04 Jul 2026 05:04:04 +0000
-Message-ID: <538304.patch.ed374affd116@nixpkgs.nixlore.dev>
-In-Reply-To: <538304@nixpkgs.nixlore.dev>
-References: <538304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xclock: 1.1.1 -> 1.2.0
+Date: Sat, 04 Jul 2026 05:05:01 +0000
+Message-ID: <538305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538304/commits/ed374affd1167188e97835e643b5a18fe37ea5fe
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538305
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/unbound.nix | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+Diff: https://gitlab.freedesktop.org/xorg/app/xclock/-/compare/xclock-1.1.1...xclock-1.2.0
 
-diff --git a/nixos/tests/unbound.nix b/nixos/tests/unbound.nix
-index 1e656fc5fcf2..795f4c11c74f 100644
---- a/nixos/tests/unbound.nix
-+++ b/nixos/tests/unbound.nix
-@@ -7,6 +7,7 @@
-     * running a recursive DNS resolver on the local machine, forwarding to a local DNS server via TCP/853 (DoT)
-     * running a recursive DNS resolver on a machine in the network awaiting input from clients over TCP/53 & UDP/53
-     * running a recursive DNS resolver on a machine in the network awaiting input from clients over TCP/853 (DoT)
-+    * running a recursive DNS resolver on a machine in the network awaiting input from clients over UDP/853 (DoQ)
- 
-   In the below test setup we are trying to implement all of those use cases.
- 
-@@ -100,7 +101,7 @@ in
-       };
- 
-     # The resolver that knows that forwards (only) to the authoritative server
--    # and listens on UDP/53, TCP/53 & TCP/853.
-+    # and listens on UDP/53, TCP/53, TCP/853 & UDP/853.
-     resolver =
-       { lib, nodes, ... }:
-       {
-@@ -122,7 +123,10 @@ in
-           853 # DNS over TLS
-           443 # DNS over HTTPS
-         ];
--        networking.firewall.allowedUDPPorts = [ 53 ];
-+        networking.firewall.allowedUDPPorts = [
-+          53 # regular DNS
-+          853 # DNS over QUIC
-+        ];
- 
-         services.unbound = {
-           enable = true;
-@@ -150,6 +154,8 @@ in
-               ];
-               tls-service-pem = "${cert}/cert.pem";
-               tls-service-key = "${cert}/key.pem";
-+              quic-port = 853;
-+              quic-size = "8m";
-             };
-             forward-zone = [
-               {
-@@ -306,7 +312,7 @@ in
-               assert expected == out, f"Expected `{expected}` but got `{out}`"
- 
- 
--      def test(machine, remotes, /, doh=False, zone=zone, records=records, args=[]):
-+      def test(machine, remotes, /, doh=False, doq=False, zone=zone, records=records, args=[]):
-           """
-           Run queries for the given remotes on the given machine.
-           """
-@@ -331,6 +337,15 @@ in
-                           expected,
-                           ["+https"] + args,
-                       )
-+                  if doq:
-+                      query(
-+                          machine,
-+                          remote,
-+                          query_type,
-+                          zone,
-+                          expected,
-+                          ["+quic"] + args,
-+                      )
- 
- 
-       client.start()
-@@ -348,12 +363,12 @@ in
- 
-       # verify that the resolver is able to resolve on all the local protocols
-       with subtest("test that the resolver resolves on all protocols and transports"):
--          test(resolver, ["::1", "127.0.0.1"], doh=True)
-+          test(resolver, ["::1", "127.0.0.1"], doh=True, doq=True)
- 
-       resolver.wait_for_unit("multi-user.target")
- 
-       with subtest("client should be able to query the resolver"):
--          test(client, ["${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True)
-+          test(client, ["${(lib.head nodes.resolver.networking.interfaces.eth1.ipv6.addresses).address}", "${(lib.head nodes.resolver.networking.interfaces.eth1.ipv4.addresses).address}"], doh=True, doq=True)
- 
-       # discard the client we do not need anymore
-       client.shutdown()
+Among other changes, it fixes darwin with this patch:
+
+https://gitlab.freedesktop.org/xorg/app/xclock/-/commit/fd4b44ea3b122cb15181242c4aa9ffc6b2674ca7
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538305
+base-commit: d194c57994767660a122f2bc701ef2b85ca1ede8
