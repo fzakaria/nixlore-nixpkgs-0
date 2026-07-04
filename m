@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] decker: 1.67 -> 1.68
-Date: Sat, 04 Jul 2026 00:52:47 +0000
-Message-ID: <538284.patch.e2a018f431fb@nixpkgs.nixlore.dev>
-In-Reply-To: <538284@nixpkgs.nixlore.dev>
-References: <538284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samrewritten: 1.4.3 -> 1.4.4
+Date: Sat, 04 Jul 2026 00:59:02 +0000
+Message-ID: <538238.c4880083044@nixpkgs.nixlore.dev>
+In-Reply-To: <538238@nixpkgs.nixlore.dev>
+References: <538238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538284/commits/e2a018f431fbb4d7de801e8af5bbb23608f30bdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538238#issuecomment-4880083044
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/decker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@LudovicoPiero wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/decker/package.nix b/pkgs/by-name/de/decker/package.nix
-index e625a37afee9..446680104eb9 100644
---- a/pkgs/by-name/de/decker/package.nix
-+++ b/pkgs/by-name/de/decker/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "decker";
--  version = "1.67";
-+  version = "1.68";
- 
-   src = fetchFromGitHub {
-     owner = "JohnEarnest";
-     repo = "Decker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-g9gAMWp00rGWEWBdOfpCJWKCAQyy8eoWTvtwQnVUT7s=";
-+    hash = "sha256-fCC/VRWhPdNdq9z+2DFE2XT5mbcwWaEkslZS5N2hHrE=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: LudovicoPiero is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: LudovicoPiero is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
