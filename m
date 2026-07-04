@@ -1,49 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.pyomie: 1.1.1 -> 1.1.3
-Date: Sat, 04 Jul 2026 22:50:26 +0000
-Message-ID: <538525.patch.62df2853f9f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.python-pooldose: 0.9.1 -> 0.9.6
+Date: Sat, 04 Jul 2026 22:50:27 +0000
+Message-ID: <538525.patch.8a923ecfff3e@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/62df2853f9f279916310509c85e1231d0c770bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/8a923ecfff3ee3c771656b26cc621330502f856f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luuuis/pyomie/releases/tag/v1.1.3
+https://github.com/lmaertin/python-pooldose/blob/0.9.6/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyomie/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-pooldose/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyomie/default.nix b/pkgs/development/python-modules/pyomie/default.nix
-index 3709034e38d2..5c4e69d73407 100644
---- a/pkgs/development/python-modules/pyomie/default.nix
-+++ b/pkgs/development/python-modules/pyomie/default.nix
-@@ -15,19 +15,22 @@
+diff --git a/pkgs/development/python-modules/python-pooldose/default.nix b/pkgs/development/python-modules/python-pooldose/default.nix
+index 033965d23f33..98514cb947d5 100644
+--- a/pkgs/development/python-modules/python-pooldose/default.nix
++++ b/pkgs/development/python-modules/python-pooldose/default.nix
+@@ -8,18 +8,19 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
++  websockets,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyomie";
--  version = "1.1.1";
-+  version = "1.1.3";
+ buildPythonPackage rec {
+   pname = "python-pooldose";
+-  version = "0.9.1";
++  version = "0.9.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "luuuis";
-     repo = "pyomie";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BOaOClTXeoRxWb2aJKN6+lQRCLAShvHPXsUZBbH0mno=";
-+    hash = "sha256-gsCPqKBzQ0nA47WT30PesGuJ4/jicYsFXl04KQ8H/KQ=";
+     owner = "lmaertin";
+     repo = "python-pooldose";
+     tag = version;
+-    hash = "sha256-1WHNiVPquL/D5lpN27iXSA2cWU+VjCPIcW9Th65axVA=";
++    hash = "sha256-eSFe3PRKhVMuwJ7XUHRec8nPilSxGUQ1T2k2loLubUg=";
    };
  
-   build-system = [ poetry-core ];
- 
--  pythonRelaxDeps = [ "typer" ];
-+  pythonRelaxDeps = [
-+    "click"
-+    "typer"
-+  ];
- 
-   dependencies = [
+   build-system = [ setuptools ];
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+     aiofiles
      aiohttp
+     getmac
++    websockets
+   ];
+ 
+   pythonImportsCheck = [ "pooldose" ];
