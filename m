@@ -1,27 +1,23 @@
-From: "kevinholtkamp" <kevinholtkamp@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/authelia: All secrets are globally readable in nix store
-Date: Sat, 04 Jul 2026 17:08:36 +0000
-Message-ID: <538350.c4883171792@nixpkgs.nixlore.dev>
-In-Reply-To: <538350@nixpkgs.nixlore.dev>
-References: <538350@nixpkgs.nixlore.dev>
+Subject: limine now allows fractional timeouts - nixpkgs timeout option can only be an int
+Date: Sat, 04 Jul 2026 17:09:41 +0000
+Message-ID: <538438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538350#issuecomment-4883171792
-X-GitHub-Login: kevinholtkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538438
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it does, sorry if I was not specific enough.
+fractional timeouts have now been allowed by limine since 12.3.0: https://github.com/Limine-Bootloader/Limine/blob/86571eda1a5f1df0a3225f6a6232c8b90dd66970/ChangeLog#L94
 
-The other services take strings which then get used by the application during runtime. Immich for example:
+our nixpkgs option for the timeout only allows integer values. this means that setting the timeout to a value less than 1 is not currently possible without disabling the below module, and re-creating it with a different type
 
-https://github.com/user-attachments/assets/66beeaba-6b63-4f04-bae0-842e6d6d3ebf
+https://github.com/NixOS/nixpkgs/blob/282544020eaab5f3d221325486504bfaeca5821e/nixos/modules/system/boot/loader/loader.nix#L14
 
-Which then gets used as an EnvironmentFile for the underlying systemd-service.
+my current workaround is below: 
+https://gitlab.com/fazzi/nixohess/-/blob/24a2f9939dc8d825963285bbfb8c740bb80d3ff5/modules/core/limine.nix#L9
 
-To maybe clarify my question:
-Is there a reason why the authelia module takes path literals, copies them to the nix store, and sets the environment variable of the underlying systemd-service (`AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE` for example) to the nix store path, instead of just taking strings and mapping them to the respective environment variables
-
-I was confused why the authelia module wants paths instead of strings, but didn't think much of it until I realized that it copies them to the store.
-I would assume that many other less experienced people are unknowingly doing the same and thus storing secrets in their nix store
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/538438
