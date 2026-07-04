@@ -1,67 +1,82 @@
 From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cider-2: remove deps on widevine and asar
-Date: Sat, 04 Jul 2026 10:05:33 +0000
-Message-ID: <538337.patch.1dfba633c54e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] cider-2: allow reading gsettings
+Date: Sat, 04 Jul 2026 10:05:34 +0000
+Message-ID: <538337.patch.0d7b51ad6994@nixpkgs.nixlore.dev>
 In-Reply-To: <538337@nixpkgs.nixlore.dev>
 References: <538337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538337/commits/1dfba633c54e2713022a878e8f49eb6a118541f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538337/commits/0d7b51ad6994d57302ad431aede88d9b40a38c19
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cider 4 is a Widevine capable build; it does not need WidevineCdm to be
-symlinked. Cider fetches it from Google's CDN either way, and playback
-works out of the box.
+Cider 4 throws a warning on startup:
 
-The asar extract/repack is a left over from commit 4d94729 which was
-mistakenly left behind in commit 99eafc4; it is now a no-op.
+  (cider-2:915399): GLib-GIO-CRITICAL **:
+  g_settings_schema_source_lookup: assertion 'source != NULL' failed
+
+wrapGAppsHook3[1] solves the problem transparently by prepending
+- prepending gtk3 + gsettings-desktop-schemas to XDG_DATA_DIRS
+- prepending dconf libs to GIO_EXTRA_MODULES
+- setting the path to GTK's pixbuf loader cache as GDK_PIXBUF_MODULE_FILE
+
+We emulate its behavior manually here to avoid a double-wrapping of the
+cider-2 executable. (strace reveals that all these paths are effectively
+opened on startup.)
+
+[1]: https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks
 ---
- pkgs/by-name/ci/cider-2/package.nix | 13 -------------
- 1 file changed, 13 deletions(-)
+ pkgs/by-name/ci/cider-2/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-index ed47a5ee9d1a..d12bfd4ca490 100644
+index d12bfd4ca490..6ded6b4a5738 100644
 --- a/pkgs/by-name/ci/cider-2/package.nix
 +++ b/pkgs/by-name/ci/cider-2/package.nix
-@@ -8,13 +8,11 @@
+@@ -5,6 +5,8 @@
+   dpkg,
+   autoPatchelfHook,
+   makeWrapper,
++  gsettings-desktop-schemas,
++  dconf,
  
    # Required dependencies for autoPatchelfHook
    alsa-lib,
--  asar,
-   gtk3,
-   libgbm,
-   libGL,
-   nspr,
-   nss,
--  widevine-cdm,
- }:
- stdenv.mkDerivation rec {
-   pname = "cider-2";
-@@ -26,7 +24,6 @@ stdenv.mkDerivation rec {
-   };
+@@ -53,15 +55,21 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [
--    asar
-     dpkg
-     autoPatchelfHook
-     makeWrapper
-@@ -59,16 +56,6 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
+     chmod +x $out/lib/cider/Cider
  
--  postInstall = ''
--    ${lib.getExe asar} extract $out/lib/cider/resources/app.asar ./cider-build
--
--    ${lib.getExe asar} pack ./cider-build $out/lib/cider/resources/app.asar
--    rm -rf ./cider-build
--
--    # Install Widevine CDM for DRM support
--    ln -sf ${widevine-cdm}/share/google/chrome/WidevineCdm $out/lib/cider/
+-    runHook postInstall
 -  '';
 -
-   postFixup = ''
+-  postFixup = ''
++    # The prefixes that follow LD_LIBRARY_PATH are typically injected via wrapGAppsHook3.
++    # We append them manually instead to avoid a double-wrapping.
      makeWrapper $out/lib/cider/Cider $out/bin/${pname} \
        --add-flags "\$\{NIXOS_OZONE_WL:+\$\{WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true\}\}" \
+       --add-flags "--no-sandbox --disable-gpu-sandbox" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}"
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
++      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
++      --prefix GIO_EXTRA_MODULES : "${dconf.lib}/lib/gio/modules" \
++      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+ 
++    runHook postInstall
++  '';
++
++  postFixup = ''
+     mv $out/share/applications/cider.desktop $out/share/applications/${pname}.desktop
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace-warn 'Exec=cider' 'Exec=${pname}' \
+@@ -70,7 +78,7 @@ stdenv.mkDerivation rec {
+     install -Dm444 $out/share/pixmaps/cider.png \
+       $out/share/icons/hicolor/256x256/apps/cider.png
+ 
+-    rm -r $out/share/pixmaps
++    rm -r $out/share/{pixmaps,lintian}
+   '';
+ 
+   passthru.updateScript = ./updater.sh;
