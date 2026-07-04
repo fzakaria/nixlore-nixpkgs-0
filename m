@@ -1,93 +1,92 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.pymsteams: drop
-Date: Sat, 04 Jul 2026 22:50:43 +0000
-Message-ID: <538525.patch.d830c6fa4582@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.scsgate: drop
+Date: Sat, 04 Jul 2026 22:50:44 +0000
+Message-ID: <538525.patch.c51f749570fe@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/d830c6fa45822ad4581d16caa235a8be6ba883be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/c51f749570fe1a7c442c3aa2ca72375e54ee0d5e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymsteams/default.nix      | 41 -------------------
+ .../python-modules/scsgate/default.nix        | 40 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pymsteams/default.nix
+ 3 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/scsgate/default.nix
 
-diff --git a/pkgs/development/python-modules/pymsteams/default.nix b/pkgs/development/python-modules/pymsteams/default.nix
+diff --git a/pkgs/development/python-modules/scsgate/default.nix b/pkgs/development/python-modules/scsgate/default.nix
 deleted file mode 100644
-index a9032180e048..000000000000
---- a/pkgs/development/python-modules/pymsteams/default.nix
+index f61d14a5d418..000000000000
+--- a/pkgs/development/python-modules/scsgate/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  requests,
+-  pyserial,
+-  pyyaml,
 -  setuptools,
--  setuptools-scm,
+-  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pymsteams";
--  version = "0.2.5";
+-  pname = "scsgate";
+-  version = "0.1.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "rveachkc";
--    repo = "pymsteams";
+-    owner = "flavio";
+-    repo = "scsgate";
 -    tag = version;
--    hash = "sha256-Ze25mcXCRaon6qzWzcltD8kwJTfrG2w5jMswXymmKo4=";
+-    hash = "sha256-wVzXKOKljENAKppod+guqm+0XMPenLgOsZzMQVTBo+k=";
 -  };
 -
--  build-system = [
--    setuptools
--    setuptools-scm
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    pyserial
+-    pyyaml
 -  ];
 -
--  dependencies = [ requests ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  # Tests require network access
--  doCheck = false;
--
--  pythonImportsCheck = [ "pymsteams" ];
+-  pythonImportsCheck = [ "scsgate" ];
 -
 -  meta = {
--    description = "Python module to interact with Microsoft Teams";
--    homepage = "https://github.com/rveachkc/pymsteams";
--    changelog = "https://github.com/rveachkc/pymsteams/releases/tag/${version}";
--    license = with lib.licenses; [ asl20 ];
--    maintainers = with lib.maintainers; [ fab ];
+-    description = "Python module to interact with SCSGate";
+-    homepage = "https://github.com/flavio/scsgate";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.jamiemagee ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 2b9c33ab593d..73395bcf1e1c 100644
+index 73395bcf1e1c..855687174fb6 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -467,6 +467,7 @@ mapAliases {
-   pylit = throw "'pylit' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-29
-   pymc3 = throw "'pymc3' has been renamed to/replaced by 'pymc'"; # Converted to throw 2025-10-29
-   pymelcloud = throw "'pymelcloud' has been renamed to/replaced by 'python-melcloud'"; # Converted to throw 2025-10-29
-+  pymsteams = throw "'pymsteams' was removed because API used was discontinued"; # Added 2026-06-04
-   PyMVGLive = throw "'PyMVGLive' has been renamed to/replaced by 'pymvglive'"; # Converted to throw 2025-10-29
-   pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
-   pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
+@@ -587,6 +587,7 @@ mapAliases {
+   scikitimage = throw "'scikitimage' has been renamed to/replaced by 'scikit-image'"; # Converted to throw 2025-10-29
+   scikitlearn = throw "'scikitlearn' has been renamed to/replaced by 'scikit-learn'"; # Converted to throw 2025-10-29
+   scrapy-fake-useragent = throw "scrapy-fake-useragent has been removed because it is incompatible with scrapy >= 2.14"; # Added 2026-01-14
++  scsgate = throw "'scsgate' has been removed because Home Assistant dropped the integration"; # Added 2026-06-04
+   seaserv = throw "seaserv has been removed as it is unmaintained"; # Added 2025-08-21
+   sentry-sdk_2 = throw "'sentry-sdk_2' has been renamed to/replaced by 'sentry-sdk'"; # Converted to throw 2025-10-29
+   setuptools_dso = throw "'setuptools_dso' has been renamed to/replaced by 'setuptools-dso'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49843885a9af..b190442f28d4 100644
+index b190442f28d4..dbe56081de0a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14824,8 +14824,6 @@ self: super: with self; {
+@@ -17954,8 +17954,6 @@ self: super: with self; {
  
-   pymssql = callPackage ../development/python-modules/pymssql { krb5-c = pkgs.krb5; };
+   scs = callPackage ../development/python-modules/scs { };
  
--  pymsteams = callPackage ../development/python-modules/pymsteams { };
+-  scsgate = callPackage ../development/python-modules/scsgate { };
 -
-   pymumble = callPackage ../development/python-modules/pymumble { };
+   scspell = callPackage ../development/python-modules/scspell { };
  
-   pymunk = callPackage ../development/python-modules/pymunk { };
+   scverse-misc = callPackage ../development/python-modules/scverse-misc { };
