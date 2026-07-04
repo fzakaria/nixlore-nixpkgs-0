@@ -1,92 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.tikteck: drop
-Date: Sat, 04 Jul 2026 22:50:45 +0000
-Message-ID: <538525.patch.5d783f96acee@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.unifiled: drop
+Date: Sat, 04 Jul 2026 22:50:46 +0000
+Message-ID: <538525.patch.8734999bb67a@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/5d783f96acee7495f8d8ff4f2a22092cde03cc87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/8734999bb67a0153995f9f16223bcae481905d27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tikteck/default.nix        | 40 -------------------
+ .../python-modules/unifiled/default.nix       | 36 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/development/python-modules/tikteck/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/unifiled/default.nix
 
-diff --git a/pkgs/development/python-modules/tikteck/default.nix b/pkgs/development/python-modules/tikteck/default.nix
+diff --git a/pkgs/development/python-modules/unifiled/default.nix b/pkgs/development/python-modules/unifiled/default.nix
 deleted file mode 100644
-index fdc1aeadd4fe..000000000000
---- a/pkgs/development/python-modules/tikteck/default.nix
+index c05ebcab4c7d..000000000000
+--- a/pkgs/development/python-modules/unifiled/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,36 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchPypi,
--  setuptools,
--  bluepy,
--  pycryptodome,
+-  fetchFromGitHub,
+-  requests,
+-  urllib3,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "tikteck";
--  version = "0.4";
--  pyproject = true;
+-  pname = "unifiled";
+-  version = "1.1";
+-  format = "setuptools";
 -
--  # github doesn't have any tags unfortunately
--  src = fetchPypi {
--    pname = "tikteck";
--    inherit version;
--    hash = "sha256-KEbGT2RXLFMQ49gltOYcbE+ebJ1kiXzhT0DIeVXsSJM=";
+-  src = fetchFromGitHub {
+-    owner = "florisvdk";
+-    repo = "unifiled";
+-    rev = "v${version}";
+-    sha256 = "1nmqxxhwa0isxdb889nhbp7w4axj1mcrwd3pr9d8nhpw4yj9h3vq";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    bluepy
--    pycryptodome
+-  propagatedBuildInputs = [
+-    requests
+-    urllib3
 -  ];
 -
--  pythonImportsCheck = [ "tikteck" ];
--
--  # no upstream tests exist
+-  # Project doesn't have any tests
 -  doCheck = false;
+-  pythonImportsCheck = [ "unifiled" ];
 -
 -  meta = {
--    description = "Control Tikteck Bluetooth LED bulbs";
--    homepage = "https://github.com/mjg59/python-tikteck";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ethancedwards8 ];
+-    description = "Python module for Ubiquiti Unifi LED controller";
+-    homepage = "https://github.com/florisvdk/unifiled";
+-    license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 855687174fb6..cddbcf297f5a 100644
+index cddbcf297f5a..74df22eebf25 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -645,6 +645,7 @@ mapAliases {
-   TheanoWithCuda = throw "'TheanoWithCuda' has been renamed to/replaced by 'theanoWithCuda'"; # Converted to throw 2025-10-29
-   TheanoWithoutCuda = throw "'TheanoWithoutCuda' has been renamed to/replaced by 'theanoWithoutCuda'"; # Converted to throw 2025-10-29
-   threadpool = throw "'threadpool' has been removed, since it is obsolete"; # Added 2026-01-09
-+  tikteck = throw "'tikteck' has been removed because Home Assistant dropped its integration"; # Added 2026-06-04
-   tikzplotlib = throw "tikzplotlib was removed because it is incompatible with recent versions of matplotlib and webcolors"; # added 2025-11-11
-   torchtnt-nightly = throw "'torchtnt-nightly' was only needed as a test dependency for 'torcheval', but these tests are no longer run"; # added 2025-11-12
-   torchtrune = throw "'torchtune' weas removed because it is unmaintained"; # added 2026-07-02
+@@ -666,6 +666,7 @@ mapAliases {
+   ufoLib2 = throw "'ufoLib2' has been renamed to/replaced by 'ufolib2'"; # Converted to throw 2025-10-29
+   unicode-slugify = throw "'unicode-slugify' has been removed becaues it was broken and unmaintained. Consider using 'python-slugify' instead."; # added 2025-10-05
+   unifi = throw "'unifi' has been removed as upstream was archived in 2017"; # Added 2025-08-25
++  unifiled = throw "'unifiled' has been removed because Home Assistant dropped the integration"; # Added 2026-06-04
+   unittest-data-provider = throw "'unittest-data-provider' has been removed as it was unused, unmaintained, and upstream suggests 'pytest parameterize' instead."; # Added 2026-05-22
+   update_checker = throw "'update_checker' has been renamed to/replaced by 'update-checker'"; # Converted to throw 2025-10-29
+   uranium = throw "'uranium' has been removed, as it was unmaintained in nixpkgs"; # Added 2026-05-22
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbe56081de0a..354ca785e8fc 100644
+index 354ca785e8fc..1a0513a04e7e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19951,8 +19951,6 @@ self: super: with self; {
+@@ -21195,8 +21195,6 @@ self: super: with self; {
  
-   tika-client = callPackage ../development/python-modules/tika-client { };
+   unifi-discovery = callPackage ../development/python-modules/unifi-discovery { };
  
--  tikteck = callPackage ../development/python-modules/tikteck { };
+-  unifiled = callPackage ../development/python-modules/unifiled { };
 -
-   tiktoken = callPackage ../development/python-modules/tiktoken { };
+   unify = callPackage ../development/python-modules/unify { };
  
-   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
+   unique-log-filter = callPackage ../development/python-modules/unique-log-filter { };
