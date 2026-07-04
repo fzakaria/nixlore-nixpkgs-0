@@ -1,17 +1,15 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freqle: init at 0.1.0
-Date: Sat, 04 Jul 2026 04:04:47 +0000
-Message-ID: <538294.r4628850904@nixpkgs.nixlore.dev>
-In-Reply-To: <538294@nixpkgs.nixlore.dev>
-References: <538294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildTypstPackage: enable strictDeps, __structuredAttrs
+Date: Sat, 04 Jul 2026 04:08:21 +0000
+Message-ID: <538288.c4880584377@nixpkgs.nixlore.dev>
+In-Reply-To: <538288@nixpkgs.nixlore.dev>
+References: <538288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538294#pullrequestreview-4628850904
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538288#issuecomment-4880584377
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aln730 <aln730@users.noreply.github.com>
+should probably wait on https://github.com/NixOS/nixpkgs/pull/538299
