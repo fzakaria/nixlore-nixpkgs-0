@@ -1,55 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.zha-quirks: 1.2.0 -> 2.1.0
-Date: Sat, 04 Jul 2026 22:50:25 +0000
-Message-ID: <538525.patch.02a3689d45d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.pyomie: 1.1.1 -> 1.1.3
+Date: Sat, 04 Jul 2026 22:50:26 +0000
+Message-ID: <538525.patch.62df2853f9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/02a3689d45d87a81563df787d2ab94e7090133f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/62df2853f9f279916310509c85e1231d0c770bf1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha-device-handlers/releases/tag/2.1.0
+https://github.com/luuuis/pyomie/releases/tag/v1.1.3
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyomie/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 90a188eec7ce..33f0197e5b8b 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -8,12 +8,13 @@
-   pythonOlder,
-   setuptools,
-   time-machine,
-+  zha,
-   zigpy,
- }:
+diff --git a/pkgs/development/python-modules/pyomie/default.nix b/pkgs/development/python-modules/pyomie/default.nix
+index 3709034e38d2..5c4e69d73407 100644
+--- a/pkgs/development/python-modules/pyomie/default.nix
++++ b/pkgs/development/python-modules/pyomie/default.nix
+@@ -15,19 +15,22 @@
  
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "1.2.0";
-+  version = "2.1.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyomie";
+-  version = "1.1.1";
++  version = "1.1.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     tag = version;
--    hash = "sha256-mDcvVwqzSmszaJDahzkRNteiO4C/eU+BqTdBpWj5yGw=";
-+    hash = "sha256-VSMGUeLx8oQ8kfGj48hcceNQTEAP98svz1MCvw5KiVc=";
+   src = fetchFromGitHub {
+     owner = "luuuis";
+     repo = "pyomie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BOaOClTXeoRxWb2aJKN6+lQRCLAShvHPXsUZBbH0mno=";
++    hash = "sha256-gsCPqKBzQ0nA47WT30PesGuJ4/jicYsFXl04KQ8H/KQ=";
    };
  
-   postPatch = ''
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
+ 
+-  pythonRelaxDeps = [ "typer" ];
++  pythonRelaxDeps = [
++    "click"
++    "typer"
++  ];
  
    dependencies = [
      aiohttp
-+    zha
-     zigpy
-   ];
- 
