@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krunkit: 1.2.2 -> 1.3.2
-Date: Sat, 04 Jul 2026 03:51:36 +0000
-Message-ID: <537958.c4880545793@nixpkgs.nixlore.dev>
-In-Reply-To: <537958@nixpkgs.nixlore.dev>
-References: <537958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-unwrapped: drop legacy aliases
+Date: Sat, 04 Jul 2026 04:05:29 +0000
+Message-ID: <538012.r4628851533@nixpkgs.nixlore.dev>
+In-Reply-To: <538012@nixpkgs.nixlore.dev>
+References: <538012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537958#issuecomment-4880545793
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538012#pullrequestreview-4628851533
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked that the passthru boot test passes and that I can start a podman machine with libkrun type and then run a ramalama chat session against it.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
