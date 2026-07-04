@@ -1,33 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/62] linux_5_10: 5.10.259 -> 5.10.260
-Date: Sat, 04 Jul 2026 22:22:58 +0000
-Message-ID: <538512.patch.f95ba6fbb8dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/62] Merge master into staging-nixos
+Date: Sat, 04 Jul 2026 22:22:59 +0000
+Message-ID: <538512.patch.7aba08e308da@nixpkgs.nixlore.dev>
 In-Reply-To: <538512@nixpkgs.nixlore.dev>
 References: <538512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538512/commits/f95ba6fbb8ddf0ccc5483b9205e8e29c07d4b5c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538512/commits/7aba08e308da2c62e51d1bd368a8a092b3d97be8
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 35d6d8ad4e5a..5da7c32252b6 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.259",
--        "hash": "sha256:02dn8rf9p0afkl8kbdv28ijq974zfnv8zdsqcqbmapjm19c8wpma",
-+        "version": "5.10.260",
-+        "hash": "sha256:113bka32apz5pfqjfnv97k9hf9arkn5asfcd6cw7snsh65qjka27",
-         "lts": true
-     },
-     "6.6": {
+[nixlore: commit 7aba08e308da2c62e51d1bd368a8a092b3d97be8 is a merge and has no patch of its own.]
