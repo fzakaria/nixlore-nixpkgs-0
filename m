@@ -1,115 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.zha: 1.4.1 -> 2.0.0
-Date: Sat, 04 Jul 2026 22:50:24 +0000
-Message-ID: <538525.patch.6a3b74f6fd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.zha-quirks: 1.2.0 -> 2.1.0
+Date: Sat, 04 Jul 2026 22:50:25 +0000
+Message-ID: <538525.patch.02a3689d45d8@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/6a3b74f6fd8d63b974cc929224633adf25aefbcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/02a3689d45d87a81563df787d2ab94e7090133f6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha/releases/tag/2.0.0
-
-Moves tests into passthru.tests to escape infinite recursion with
-zha-quirks.
+https://github.com/zigpy/zha-device-handlers/releases/tag/2.1.0
 ---
- .../python-modules/zha/default.nix            | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/zha-quirks/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index 2b08a84c8f94..3e0278b6749f 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -1,30 +1,32 @@
- {
-   lib,
-+  attrs,
-   bellows,
-   buildPythonPackage,
-   fetchFromGitHub,
-   freezegun,
-+  frozendict,
-   looptime,
-   pyprojectVersionPatchHook,
--  pyserial,
--  pyserial-asyncio-fast,
-   pytest-asyncio_0,
-   pytest-timeout,
-   pytest-xdist,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 90a188eec7ce..33f0197e5b8b 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -8,12 +8,13 @@
    pythonOlder,
    setuptools,
--  zha-quirks,
-   zigpy,
-   zigpy-deconz,
-   zigpy-xbee,
-   zigpy-zigate,
-+  zigpy-ziggurat,
-   zigpy-znp,
+   time-machine,
 +  zha,
-+  zha-quirks,
+   zigpy,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "zha";
--  version = "1.4.1";
-+  version = "2.0.0";
+ buildPythonPackage rec {
+   pname = "zha-quirks";
+-  version = "1.2.0";
++  version = "2.1.0";
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -33,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+@@ -22,7 +23,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zha";
-     tag = finalAttrs.version;
--    hash = "sha256-Jf8k/4z7eERiV2jwDzhV990sLBebasEKe5/0WbX1hYc=";
-+    hash = "sha256-cLE30i+3dqmtasHZKgW16zThMwWbZ8wh/GFtrgWmpfE=";
+     repo = "zha-device-handlers";
+     tag = version;
+-    hash = "sha256-mDcvVwqzSmszaJDahzkRNteiO4C/eU+BqTdBpWj5yGw=";
++    hash = "sha256-VSMGUeLx8oQ8kfGj48hcceNQTEAP98svz1MCvw5KiVc=";
    };
  
    postPatch = ''
-@@ -50,14 +52,14 @@ buildPythonPackage (finalAttrs: {
-   ];
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
  
    dependencies = [
-+    attrs
-     bellows
--    pyserial
--    pyserial-asyncio-fast
--    zha-quirks
-+    frozendict
+     aiohttp
++    zha
      zigpy
-     zigpy-deconz
-     zigpy-xbee
-     zigpy-zigate
-+    zigpy-ziggurat
-     zigpy-znp
    ];
  
-@@ -68,10 +70,13 @@ buildPythonPackage (finalAttrs: {
-     pytest-timeout
-     pytest-xdist
-     pytestCheckHook
-+    zha-quirks
-   ];
- 
-   pythonImportsCheck = [ "zha" ];
- 
-+  doCheck = false; # infinite recursion with zhaquirks
-+
-   disabledTests = [
-     # Tests are long-running and often keep hanging
-     "test_check_available_no_basic_cluster_handler"
-@@ -100,6 +105,10 @@ buildPythonPackage (finalAttrs: {
-     "test_gateway_startup_failure" # Failed first attempt, passed second, flaky
-   ];
- 
-+  passthru.tests = {
-+    pytest = zha.overridePythonAttrs { doCheck = true; };
-+  };
-+
-   meta = {
-     description = "Zigbee Home Automation";
-     homepage = "https://github.com/zigpy/zha";
