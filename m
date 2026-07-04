@@ -1,26 +1,30 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level: Remove __allowFileset option
-Date: Sat, 04 Jul 2026 10:06:04 +0000
-Message-ID: <538311.rc3522968482@nixpkgs.nixlore.dev>
-In-Reply-To: <538311.rc3522919449@nixpkgs.nixlore.dev>
-References: <538311@nixpkgs.nixlore.dev> <538311.rc3522919449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider-2: suppress substituteInPlace replace warning
+Date: Sat, 04 Jul 2026 10:07:31 +0000
+Message-ID: <538334.c4881567333@nixpkgs.nixlore.dev>
+In-Reply-To: <538334@nixpkgs.nixlore.dev>
+References: <538334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538311#discussion_r3522968482
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538334#issuecomment-4881567333
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-> @@ -68,31 +64,16 @@ in
->    ...
->  }@args:
->  
-> +assert lib.assertMsg (
-> +  !args ? __allowFileset
-> +) "__allowFileset option was removed as it's no longer neeed, please remove it.";
+## :white_check_mark: `nixpkgs-review` result
 
-Feels hacky to me. It's very not obvious that it works, I had to work out both cases `args ? __allowFileset == true` and `args ? __allowFileset == false` in my head to make sure that this indeed works. I also had to check in repl that `->` is indeed conditionally lazy in it's right argument.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-~~Btw, it would also work the same with `with` instead of `assert`. Apparently nix accepts primitve values in `with` expression.~~ nvm, it doesn't work, `with` expression is being lazily evaluated only when nix cannot resolve name of the variable in the inner scope
+Command: `nixpkgs-review pr 538334`
+Commit: [`5939f3e40abb5d9b59c71540c4facd31e8c93eb7`](https://github.com/NixOS/nixpkgs/commit/5939f3e40abb5d9b59c71540c4facd31e8c93eb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5939f3e40abb5d9b59c71540c4facd31e8c93eb7..pull/538334/head))
+Merge: [`e1a013018c82a0a032e4672e92310c992f879df2`](https://github.com/NixOS/nixpkgs/commit/e1a013018c82a0a032e4672e92310c992f879df2)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/28702799787/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cider-2
