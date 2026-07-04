@@ -1,15 +1,15 @@
-From: "eana" <eana@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context-mode: init at 1.0.143
-Date: Fri, 03 Jul 2026 17:34:43 +0000
-Message-ID: <524065.c4878362265@nixpkgs.nixlore.dev>
-In-Reply-To: <524065@nixpkgs.nixlore.dev>
-References: <524065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Sat, 04 Jul 2026 00:11:27 +0000
+Message-ID: <524420.c4879956895@nixpkgs.nixlore.dev>
+In-Reply-To: <524420@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524065#issuecomment-4878362265
-X-GitHub-Login: eana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-4879956895
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Apologies for the direct mention, is there anything else needed to be done get this moved forward?
+The `pelican-panel` package has a lot of logic that seems redundant. Consider taking inspiration from #485480.
