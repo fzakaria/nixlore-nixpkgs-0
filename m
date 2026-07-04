@@ -1,54 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencv: work around `ld64` hardening issue
-Date: Sat, 04 Jul 2026 14:29:31 +0000
-Message-ID: <538397.patch.8f2f727a6786@nixpkgs.nixlore.dev>
-In-Reply-To: <538397@nixpkgs.nixlore.dev>
-References: <538397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: disable failing test
+Date: Sat, 04 Jul 2026 14:29:50 +0000
+Message-ID: <538342.merged.1783175390@nixpkgs.nixlore.dev>
+In-Reply-To: <538342@nixpkgs.nixlore.dev>
+References: <538342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538397/commits/8f2f727a6786bede3b45b2ae637dc0b88299306d
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538342
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencv/4.x.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index d5ce326d29b6..28f66d07bef3 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -89,6 +89,9 @@
- 
-   bzip2,
-   callPackage,
-+
-+  # TODO: Clean up on `staging`.
-+  llvmPackages,
- }@inputs:
- 
- let
-@@ -470,6 +473,10 @@ effectiveStdenv.mkDerivation {
-   )
-   ++ optionals enableCuda [
-     cudaPackages.cuda_nvcc
-+  ]
-+  # TODO: Clean up on `staging`.
-+  ++ optionals effectiveStdenv.hostPlatform.isDarwin [
-+    llvmPackages.lld
-   ];
- 
-   env = {
-@@ -559,6 +566,10 @@ effectiveStdenv.mkDerivation {
-   ]
-   ++ optionals (enabledModules != [ ]) [
-     (cmakeFeature "BUILD_LIST" (concatStringsSep "," enabledModules))
-+  ]
-+  # TODO: Clean up on `staging`.
-+  ++ optionals effectiveStdenv.hostPlatform.isDarwin [
-+    (cmakeFeature "CMAKE_LINKER_TYPE" "LLD")
-   ];
- 
-   postBuild = optionalString enableDocs ''
+Merged into staging-next as da71817641bd339203daf2f930474bd820938851.
