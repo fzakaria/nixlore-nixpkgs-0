@@ -1,17 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stremio-linux-shell: 1.0.2 -> 1.1.2; install more files
-Date: Sat, 04 Jul 2026 16:59:50 +0000
-Message-ID: <538322.c4883145734@nixpkgs.nixlore.dev>
-In-Reply-To: <538322@nixpkgs.nixlore.dev>
-References: <538322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for `fetchFromGitHub`
+Date: Sat, 04 Jul 2026 17:00:38 +0000
+Message-ID: <538419.c4883148238@nixpkgs.nixlore.dev>
+In-Reply-To: <538419@nixpkgs.nixlore.dev>
+References: <538419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538322#issuecomment-4883145734
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538419#issuecomment-4883148238
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> stremio-linux-shell officially has a flag for disabling the window decor, that's why i asked. no problem though :)
+> @kybe236 yeah it's simpler to review them, how many pr would be left with batch of 50?
 
-Oh, right, I completely forgot about that. So you're thinking of adding this flag to the wrapper? I don't know. Imo the cleaner solution would definitely be to ask upstream to turn it into a setting, just like `kde-theme`. If that doesn't work, I guess we could add an input that allows adding the flag to the wrapper.
+there a total of 285 more packages left. so 6 more
