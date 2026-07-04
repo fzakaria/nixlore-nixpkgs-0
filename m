@@ -1,19 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildTypstPackage: enable strictDeps, __structuredAttrs
-Date: Sat, 04 Jul 2026 04:13:24 +0000
-Message-ID: <538288.r4628858571@nixpkgs.nixlore.dev>
-In-Reply-To: <538288@nixpkgs.nixlore.dev>
-References: <538288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple-pictures: 1.4.1 -> 1.5.0
+Date: Sat, 04 Jul 2026 04:14:50 +0000
+Message-ID: <538193.merged.1783138490@nixpkgs.nixlore.dev>
+In-Reply-To: <538193@nixpkgs.nixlore.dev>
+References: <538193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538288#pullrequestreview-4628858571
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538193
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good change. Neither of these options should ever do anything for a Typst package.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Merged into master as 910e46331ae8ed3710368313e49a92d97e898d60.
