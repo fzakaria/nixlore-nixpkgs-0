@@ -1,62 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.ruby-mine: 2026.1.3 -> 2026.1.4
-Date: Sat, 04 Jul 2026 20:46:41 +0000
-Message-ID: <538486.patch.8ff45729fc34@nixpkgs.nixlore.dev>
-In-Reply-To: <538486@nixpkgs.nixlore.dev>
-References: <538486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easyspeak: init at 0.8.0
+Date: Sat, 04 Jul 2026 20:47:21 +0000
+Message-ID: <538487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538486/commits/8ff45729fc349986a8791b388be0ab8dbfedf6d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538487
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/ides/ruby-mine.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+This adds easyspeak package which is a CLI application, this also adds the lang-en package which installs the English model:
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-index 807fe17c4e06..b4ab8c0b34c4 100644
---- a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-@@ -12,20 +12,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3.tar.gz";
--      hash = "sha256-0KF/IEVRT8kgHpULEmqMy9gOf06IIDA4vEV3RujjQoE=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.4.tar.gz";
-+      hash = "sha256-0EhtU4XKWI9i7ij+m5uvxHSYnbQaYJy8Sa6S1OW4CFU=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3-aarch64.tar.gz";
--      hash = "sha256-kiuRp9JhdS0aUFPX1brI1T9ik/iWhglIckHvv4bdPWk=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.4-aarch64.tar.gz";
-+      hash = "sha256-oSu19pkGVWt31vWBdAffSZsu4QzsUznVbUSwDy98nug=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3.dmg";
--      hash = "sha256-UjpwMCXhI+bMOvyyEbRBoNW3GGCDpi7aF6hUxffW/h0=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.4.dmg";
-+      hash = "sha256-BLo2weIJK8gQAcMtAiETM7FMdhw9aoFIGh5Yqjv3k7s=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.3-aarch64.dmg";
--      hash = "sha256-lqa3L+rBiEH/hPmFcevWBumvvyBBzoUR3ttvA8s0uT0=";
-+      url = "https://download.jetbrains.com/ruby/RubyMine-2026.1.4-aarch64.dmg";
-+      hash = "sha256-4wEnwcPRtwp0wxePUMiLow6sMxirwndRMdmJL8LBh9k=";
-     };
-   };
-   # update-script-end: urls
-@@ -39,8 +39,8 @@ mkJetBrainsProduct {
-   product = "RubyMine";
- 
-   # update-script-start: version
--  version = "2026.1.3";
--  buildNumber = "261.25134.97";
-+  version = "2026.1.4";
-+  buildNumber = "261.26222.67";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+easyspeak-lang-en: init at 1.0.0
+
+Builds with `nix build .#easyspeak` and works as expected:
+
+https://github.com/user-attachments/assets/0526073a-dd0d-4040-a443-251650deb277
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538487
+base-commit: c4eefa28d9cd78f6c19616e7ac9cbfa9861f4cab
