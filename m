@@ -1,17 +1,17 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lmstudio: fails to build on aarch64-darwin
-Date: Sat, 04 Jul 2026 09:11:02 +0000
-Message-ID: <537765.c4881419038@nixpkgs.nixlore.dev>
-In-Reply-To: <537765@nixpkgs.nixlore.dev>
-References: <537765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 152.0.2-1 -> 152.0.4-1
+Date: Sat, 04 Jul 2026 09:25:43 +0000
+Message-ID: <538046.c4881457065@nixpkgs.nixlore.dev>
+In-Reply-To: <538046@nixpkgs.nixlore.dev>
+References: <538046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537765#issuecomment-4881419038
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538046#issuecomment-4881457065
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-researched a little bit and found a potentially better alternative: I saw that 7-Zip can, in fact, unpack .dmg, so no reason to relax sandboxing in that case
+LGTM on x64_64:
 
-Hope to test it and make a PR this weekend
+https://github.com/user-attachments/assets/1db2707f-2eec-4b44-899f-14203e46e8f3
