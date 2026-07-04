@@ -1,43 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.16 -> 2.1.19
-Date: Sat, 04 Jul 2026 22:51:06 +0000
-Message-ID: <538525.patch.cf5bd1ee7e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] home-assistant-custom-lovelace-modules.multiple-entity-row: 4.5.1 -> 4.6.1
+Date: Sat, 04 Jul 2026 22:51:07 +0000
+Message-ID: <538525.patch.1348a2529535@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/cf5bd1ee7e0ff757c35cfbe89e5bfec7f72441e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/1348a2529535cfaf9431570414ae856572da1e5a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nerwyn/material-you-utilities/releases/tag/2.1.19
+https://github.com/benct/lovelace-multiple-entity-row/blob/v4.6.1/CHANGELOG.md
 ---
- .../material-you-utilities/package.nix                      | 6 +++---
+ .../custom-lovelace-modules/multiple-entity-row/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-index af26077a697e..605580201fd5 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
+index 3ff0c62aa1e1..d328337101ae 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
+@@ -10,18 +10,18 @@
  
- buildNpmPackage rec {
-   pname = "material-you-utilities";
--  version = "2.1.16";
-+  version = "2.1.19";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "multiple-entity-row";
+-  version = "4.5.1";
++  version = "4.6.1";
  
    src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "material-you-utilities";
-     tag = version;
--    hash = "sha256-s8VVV2KmiJ3auQPRwVRWHonYlVWkExC3quRANfW295U=";
-+    hash = "sha256-9eOn5E4lYzhfZSl7dmb3UNEkgU+hv7UFfmh6r6IX13M=";
+     owner = "benct";
+     repo = "lovelace-multiple-entity-row";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CXRgXyH1NUg7ssQhenqP0tXr1m2qOkHna3Rf30K3SjI=";
++    hash = "sha256-zRFBeYicjBxKeEneKg2/JRDlF6BlblKQ03z5aqfBtfc=";
    };
  
--  npmDepsHash = "sha256-D18gwO8zO7lKbaRhj+QaeGzkE7zqXc3KGvz9am4rrFY=";
-+  npmDepsHash = "sha256-6WGpuiMDzlx0Pm6C9mPtCVXHDDp4JWk3jMu6XNetiYE=";
+   offlineCache = fetchYarnDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-8YIcQhbYf0e2xO620zVHEk/0sssBmzF/jCq+2za+D6E=";
++    hash = "sha256-F3ghw+TXg66FSf5SLb7umantSRky9ABpZu7ftqWT+7M=";
+   };
  
-   installPhase = ''
-     runHook preInstall
+   nativeBuildInputs = [
