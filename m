@@ -1,87 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.python-roborock: 5.14.0 -> 5.25.0
-Date: Sat, 04 Jul 2026 22:50:13 +0000
-Message-ID: <538525.patch.339dd1809678@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.teltasync: 0.3.1 -> 0.4.0
+Date: Sat, 04 Jul 2026 22:50:14 +0000
+Message-ID: <538525.patch.2374f9f46ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/339dd180967884ee4166eb7d69afbbdd2948e616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/2374f9f46ba28ff1e108dfe1ea23e0ff9acb4335
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Python-roborock/python-roborock/blob/v5.25.0/CHANGELOG.md
+https://codeberg.org/dmho/teltasync/releases/tag/v0.4.0
 ---
- .../python-roborock/default.nix               | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/teltasync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index cf262e14980a..b6a949eb1c7f 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -15,23 +15,26 @@
-   pycryptodome,
-   pycryptodomex,
-   pyrate-limiter,
-+  pyshark,
-   pytest-asyncio,
-   pytestCheckHook,
-+  pyyaml,
-   vacuum-map-parser-roborock,
-   click-shell,
-   syrupy,
-+  writableTmpDirAsHomeHook,
- }:
+diff --git a/pkgs/development/python-modules/teltasync/default.nix b/pkgs/development/python-modules/teltasync/default.nix
+index 08cb9bf63f5a..e5c8bae9dc26 100644
+--- a/pkgs/development/python-modules/teltasync/default.nix
++++ b/pkgs/development/python-modules/teltasync/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-roborock";
--  version = "5.14.0";
-+  version = "5.25.0";
+   pname = "teltasync";
+-  version = "0.3.1";
++  version = "0.4.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Python-roborock";
-     repo = "python-roborock";
+   src = fetchFromCodeberg {
+     owner = "dmho";
+     repo = "teltasync";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-SqFU7hhcykP/VSSiPLQPi62iAkgcSw6vwmXq+FpIt9w=";
-+    hash = "sha256-Uj7rr9vAdZBseeePQU1/3bILwsI0P2CDy1bGu6R90Cg=";
+-    hash = "sha256-TXVdOT0EAwza/rgLPjMnBUCuq+2PwLoRAXvYTz2CT+0=";
++    hash = "sha256-xR4Rh2TnnsXAqicRDBQyhwpUh5zl5cWS6BuyxY/RFsE=";
    };
  
-   pythonRelaxDeps = [
-@@ -44,24 +47,31 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     aiohttp
-     aiomqtt
--    click
-     construct
-     paho-mqtt
-     protobuf
-     pycryptodome
-     pyrate-limiter
-     vacuum-map-parser-roborock
--    click-shell
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ pycryptodomex ];
- 
-+  optional-dependencies.cli = [
-+    click
-+    click-shell
-+    pyyaml
-+    pyshark
-+  ];
-+
-   nativeCheckInputs = [
-     aioresponses
-     freezegun
-     pytest-asyncio
-     pytestCheckHook
-     syrupy
--  ];
-+    writableTmpDirAsHomeHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   __darwinAllowLocalNetworking = true;
- 
+   postPatch = ''
