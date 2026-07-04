@@ -1,52 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.python-openevse-http: 0.3.4 -> 1.0.1
-Date: Sat, 04 Jul 2026 22:50:08 +0000
-Message-ID: <538525.patch.1654579d3479@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.pylitterbot: 2025.4.0 -> 2025.6.0
+Date: Sat, 04 Jul 2026 22:50:09 +0000
+Message-ID: <538525.patch.48e3e7383755@nixpkgs.nixlore.dev>
 In-Reply-To: <538525@nixpkgs.nixlore.dev>
 References: <538525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/1654579d3479a09df4b7cfb9ca39725fc3999751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525/commits/48e3e73837552dd56b5d7b32f70a6a2d18ce11b0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/firstof9/python-openevse-http/releases/tag/1.0.1
+https://github.com/natekspencer/pylitterbot/releases/tag/2025.6.0
 ---
- .../python-modules/python-openevse-http/default.nix    | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pylitterbot/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-openevse-http/default.nix b/pkgs/development/python-modules/python-openevse-http/default.nix
-index f33bdd102a93..962cb637c979 100644
---- a/pkgs/development/python-modules/python-openevse-http/default.nix
-+++ b/pkgs/development/python-modules/python-openevse-http/default.nix
-@@ -9,21 +9,25 @@
-   pytestCheckHook,
-   pytest-asyncio,
-   setuptools,
-+  setuptools-scm,
- }:
+diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
+index 2a6a0b952371..69dc994c5b91 100644
+--- a/pkgs/development/python-modules/pylitterbot/default.nix
++++ b/pkgs/development/python-modules/pylitterbot/default.nix
+@@ -1,9 +1,11 @@
+ {
+   lib,
+   aiohttp,
++  aiointercept,
+   aioresponses,
+   buildPythonPackage,
+   deepdiff,
++  fastmcp,
+   fetchFromGitHub,
+   hatchling,
+   pycognito,
+@@ -18,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-openevse-http";
--  version = "0.3.4";
-+  version = "1.0.1";
+   pname = "pylitterbot";
+-  version = "2025.4.0";
++  version = "2025.6.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "firstof9";
-     repo = "python-openevse-http";
+     owner = "natekspencer";
+     repo = "pylitterbot";
      tag = finalAttrs.version;
--    hash = "sha256-H5kRn8TmTpaX1qf94N2l1qOm03upFzHFistZDLFu/Zs=";
-+    hash = "sha256-X87nS/h+Lh//rf8pNrlX22HOpT3Bz/6QgWBfQEaDQP8=";
+-    hash = "sha256-k10QYIdV8EFGR/366IZ6OaXbK+kEcaz3Awdwu116zHA=";
++    hash = "sha256-shn218uasWtZidnmhAVU0bG9BVfrN/0Gy1iy01LGfrc=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
+   build-system = [
+@@ -34,8 +36,10 @@ buildPythonPackage (finalAttrs: {
+   ];
  
    dependencies = [
++    aiointercept
      aiohttp
+     deepdiff
++    fastmcp
+     pycognito
+     pyjwt
+   ];
