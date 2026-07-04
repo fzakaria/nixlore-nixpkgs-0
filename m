@@ -1,84 +1,47 @@
 From: "Gautier DI FOLCO" <foss@difolco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.oauth-cli-kit: init at 0.1.6
-Date: Sat, 04 Jul 2026 22:47:26 +0000
-Message-ID: <538524.patch.66c801d03e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nanobot: init at 0.4.2
+Date: Sat, 04 Jul 2026 22:47:27 +0000
+Message-ID: <538524.patch.d4c8e8d9cbd8@nixpkgs.nixlore.dev>
 In-Reply-To: <538524@nixpkgs.nixlore.dev>
 References: <538524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538524/commits/66c801d03e55ed6931382d4097a9aa8d227d9332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538524/commits/d4c8e8d9cbd87e4eb530e0cbbb64c1be8216f712
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency of nanobot (HKUDS/nanobot): OAuth 2.0 + PKCE helpers for
-CLI logins.
+Personal AI agent from HKUDS: WebUI, chat-channel integrations, tools,
+memory, MCP, and SQLite-backed session history.
+
+The WebUI is built as a separate npm derivation and staged into the
+Python wheel; upstream's package-lock.json lacks most `resolved` URLs,
+so a regenerated copy is vendored next to the expression. Optional
+dependencies are limited to extras whose packages exist in nixpkgs.
+
+https://github.com/HKUDS/nanobot
 
 Assisted-by: omp (zai/glm-5.3-flash)
 ---
- .../python-modules/oauth-cli-kit/default.nix  | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/oauth-cli-kit/default.nix
+ .../manual/release-notes/rl-2611.section.md   |     2 +
+ nixos/modules/module-list.nix                 |     1 +
+ nixos/tests/all-tests.nix                     |     1 +
+ pkgs/by-name/na/nanobot/package.nix           |   147 +
+ pkgs/by-name/na/nanobot/update.sh             |    26 +
+ .../na/nanobot/webui-package-lock.json        | 10917 ++++++++++++++++
+ 6 files changed, 11094 insertions(+)
+ create mode 100644 pkgs/by-name/na/nanobot/package.nix
+ create mode 100755 pkgs/by-name/na/nanobot/update.sh
+ create mode 100644 pkgs/by-name/na/nanobot/webui-package-lock.json
 
-diff --git a/pkgs/development/python-modules/oauth-cli-kit/default.nix b/pkgs/development/python-modules/oauth-cli-kit/default.nix
-new file mode 100644
-index 000000000000..74d1e9db9fac
---- /dev/null
-+++ b/pkgs/development/python-modules/oauth-cli-kit/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  httpx,
-+  lib,
-+  platformdirs,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "oauth-cli-kit";
-+  version = "0.1.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pinhua33";
-+    repo = "oauth-cli-kit";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Q/42oWwhc/GX2VRVGV+8dLQ6LgjBIKmh45ZHiW0KL5A=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    httpx
-+    platformdirs
-+  ];
-+
-+  pythonImportsCheck = [ "oauth_cli_kit" ];
-+
-+  meta = {
-+    description = "Reusable OAuth 2.0 + PKCE helpers for CLI applications";
-+    homepage = "https://github.com/pinhua33/oauth-cli-kit";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gdifolco ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7121237a7df..e3ded4f5c492 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12596,6 +12596,8 @@ self: super: with self; {
- 
-   oathtool = callPackage ../development/python-modules/oathtool { };
- 
-+  oauth-cli-kit = callPackage ../development/python-modules/oauth-cli-kit { };
-+
-   oauth2-client = callPackage ../development/python-modules/oauth2-client { };
- 
-   oauth2client = callPackage ../development/python-modules/oauth2client { };
+[nixlore: this patch is 416587 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+diff --git a/pkgs/by-name/na/nanobot/package.nix b/pkgs/by-name/na/nanobot/package.nix
+diff --git a/pkgs/by-name/na/nanobot/update.sh b/pkgs/by-name/na/nanobot/update.sh
+diff --git a/pkgs/by-name/na/nanobot/webui-package-lock.json b/pkgs/by-name/na/nanobot/webui-package-lock.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d4c8e8d9cbd87e4eb530e0cbbb64c1be8216f712.patch
