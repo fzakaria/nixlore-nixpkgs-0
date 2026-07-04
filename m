@@ -1,39 +1,37 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python{313,314}Packages.pikepdf: fix build with Clang
-Date: Sat, 04 Jul 2026 14:29:56 +0000
-Message-ID: <538398.patch.ff8cd76c6ff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] poppler: fix build with Clang
+Date: Sat, 04 Jul 2026 14:29:57 +0000
+Message-ID: <538398.patch.c79bfd86cb0a@nixpkgs.nixlore.dev>
 In-Reply-To: <538398@nixpkgs.nixlore.dev>
 References: <538398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538398/commits/ff8cd76c6ff85fb88ff7952e5c3ab53d1cf75daf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538398/commits/c79bfd86cb0a2914c78f6767678e6d06adbe29f6
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/libraries/poppler/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index ef7b972ce3e8..3dc5a8698748 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  stdenv,
-   attrs,
-   buildPythonPackage,
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index a993e864d200..19b690099e07 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   fetchFromGitLab,
+   cairo,
 +  clang-tools,
    cmake,
-   fetchFromGitHub,
-   hypothesis,
-@@ -63,6 +65,13 @@ buildPythonPackage rec {
-     nanobind
-     ninja
-     scikit-build-core
+   boost,
+   curl,
+@@ -81,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!minimal) [
+     glib # for glib-mkenums
 +  ]
 +  ++ lib.optionals stdenv.cc.isClang [
 +    # Pick up the `clang-scan-deps` wrapper for CMake; see:
@@ -43,4 +41,4 @@ index ef7b972ce3e8..3dc5a8698748 100644
 +    clang-tools
    ];
  
-   dontUseCmakeConfigure = true;
+   buildInputs = [
