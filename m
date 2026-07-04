@@ -1,66 +1,26 @@
-From: "Antoine Cotten" <hello@acotten.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] cider-2: remove superfluous use of pname
-Date: Sat, 04 Jul 2026 10:05:36 +0000
-Message-ID: <538337.patch.5d35a9225ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <538337@nixpkgs.nixlore.dev>
-References: <538337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level: Remove __allowFileset option
+Date: Sat, 04 Jul 2026 10:06:04 +0000
+Message-ID: <538311.rc3522968482@nixpkgs.nixlore.dev>
+In-Reply-To: <538311.rc3522919449@nixpkgs.nixlore.dev>
+References: <538311@nixpkgs.nixlore.dev> <538311.rc3522919449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538337/commits/5d35a9225ddb45b2cf42506214cf810a2aac80b0
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538311#discussion_r3522968482
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS/nixpkgs#277994
----
- pkgs/by-name/ci/cider-2/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+> @@ -68,31 +64,16 @@ in
+>    ...
+>  }@args:
+>  
+> +assert lib.assertMsg (
+> +  !args ? __allowFileset
+> +) "__allowFileset option was removed as it's no longer neeed, please remove it.";
 
-diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-index 22a038fa3a53..501fd5abebf6 100644
---- a/pkgs/by-name/ci/cider-2/package.nix
-+++ b/pkgs/by-name/ci/cider-2/package.nix
-@@ -16,12 +16,12 @@
-   nspr,
-   nss,
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cider-2";
-   version = "4.0.9.1";
- 
-   src = fetchurl {
--    url = "https://repo.cider.sh/apt/pool/main/cider-v${version}-linux-x64.deb";
-+    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
-     hash = "sha256-MsA6lK3PsyOEx938FgJFx8l9oqwoM3FzIK5goF73lTs=";
-   };
- 
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
- 
-     # The prefixes that follow LD_LIBRARY_PATH are typically injected via wrapGAppsHook3.
-     # We append them manually instead to avoid a double-wrapping.
--    makeWrapper $out/lib/cider/Cider $out/bin/${pname} \
-+    makeWrapper $out/lib/cider/Cider $out/bin/cider-2 \
-       --add-flags "\$\{NIXOS_OZONE_WL:+\$\{WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true\}\}" \
-       --add-flags "--no-sandbox --disable-gpu-sandbox" \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
-@@ -70,9 +70,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postFixup = ''
--    mv $out/share/applications/cider.desktop $out/share/applications/${pname}.desktop
--    substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace-fail Exec=cider Exec=${pname}
-+    mv $out/share/applications/cider.desktop $out/share/applications/cider-2.desktop
-+    substituteInPlace $out/share/applications/cider-2.desktop \
-+      --replace-fail Exec=cider Exec=cider-2
- 
-     install -Dm444 $out/share/pixmaps/cider.png \
-       $out/share/icons/hicolor/256x256/apps/cider.png
-@@ -94,4 +94,4 @@ stdenv.mkDerivation rec {
-     ];
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})
+Feels hacky to me. It's very not obvious that it works, I had to work out both cases `args ? __allowFileset == true` and `args ? __allowFileset == false` in my head to make sure that this indeed works. I also had to check in repl that `->` is indeed conditionally lazy in it's right argument.
+
+~~Btw, it would also work the same with `with` instead of `assert`. Apparently nix accepts primitve values in `with` expression.~~ nvm, it doesn't work, `with` expression is being lazily evaluated only when nix cannot resolve name of the variable in the inner scope
