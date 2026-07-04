@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
-Date: Sat, 04 Jul 2026 08:42:48 +0000
-Message-ID: <534694.c4881336244@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 08:48:10 +0000
+Message-ID: <534694.c4881351411@nixpkgs.nixlore.dev>
 In-Reply-To: <534694@nixpkgs.nixlore.dev>
 References: <534694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#issuecomment-4881336244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#issuecomment-4881351411
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 534694 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-noxwayland`
+Command: `nixpkgs-review pr 534694 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin`
 Commit: `3b3e8621b2bd2a11bc525dcc976b7c180a1704ce`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :fast_forward: 2 packages blacklisted:
 
