@@ -1,103 +1,44 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moyu: init at 0.15.1
-Date: Sat, 04 Jul 2026 08:16:54 +0000
-Message-ID: <538321.patch.8a6c4aa62fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <538321@nixpkgs.nixlore.dev>
-References: <538321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 4.2 -> 4.2.1
+Date: Sat, 04 Jul 2026 08:17:49 +0000
+Message-ID: <538281.c4881266288@nixpkgs.nixlore.dev>
+In-Reply-To: <538281@nixpkgs.nixlore.dev>
+References: <538281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538321/commits/8a6c4aa62fc83913f3cca1db336a98d48a8850f1
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538281#issuecomment-4881266288
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moyu/package.nix | 78 ++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/mo/moyu/package.nix
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moyu/package.nix b/pkgs/by-name/mo/moyu/package.nix
-new file mode 100644
-index 000000000000..3b9e96ed2c4e
---- /dev/null
-+++ b/pkgs/by-name/mo/moyu/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  clang,
-+  lld,
-+  makeBinaryWrapper,
-+  libopus,
-+  alsa-lib,
-+  udev,
-+  wayland,
-+  libxkbcommon,
-+  libGL,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "moyu";
-+  version = "0.15.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Icemic";
-+    repo = "moyu";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GoCcFhUbWB5NBVKgqjejBGlyElbmeD4ry/dcbegb/1Y=";
-+  };
-+
-+  cargoHash = "sha256-Jef2CjSuJISGHyrVpXkuG8PzP+C+xNDE3SlL8ldsiAo=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    clang # libquickjs-ng-sys
-+    lld
-+    rustPlatform.bindgenHook
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    libopus # audiopus_sys
-+    alsa-lib
-+    udev
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath (
-+          finalAttrs.buildInputs
-+          ++ [
-+            wayland
-+            libxkbcommon
-+            libGL
-+            libx11
-+            libxcursor
-+            libxi
-+          ]
-+        )
-+      }
-+  '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+
-+  meta = {
-+    description = "Cross-platform visual novel engine";
-+    homepage = "https://momoyu.ink/";
-+    downloadPage = "https://github.com/Icemic/moyu/releases";
-+    license = lib.licenses.mpl20;
-+    mainProgram = "moyu";
-+    maintainers = with lib.maintainers; [ chillcicada ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538281`
+Commit: [`680beacb5216656c90222af587979611a72924d2`](https://github.com/NixOS/nixpkgs/commit/680beacb5216656c90222af587979611a72924d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/680beacb5216656c90222af587979611a72924d2..pull/538281/head))
+Merge: [`0c4e30a9e8e46a370be20c9f50e4130bb7aeacb5`](https://github.com/NixOS/nixpkgs/commit/0c4e30a9e8e46a370be20c9f50e4130bb7aeacb5)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28700164370/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- tellico
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tellico
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
