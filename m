@@ -1,13 +1,13 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.81.4 -> 0.82.1
-Date: Sat, 04 Jul 2026 10:31:11 +0000
-Message-ID: <538278.c4881623430@nixpkgs.nixlore.dev>
-In-Reply-To: <538278@nixpkgs.nixlore.dev>
-References: <538278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mo-viewer: 1.6.2 -> 1.6.3
+Date: Sat, 04 Jul 2026 10:31:17 +0000
+Message-ID: <538139.c4881623695@nixpkgs.nixlore.dev>
+In-Reply-To: <538139@nixpkgs.nixlore.dev>
+References: <538139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538278#issuecomment-4881623430
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538139#issuecomment-4881623695
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
