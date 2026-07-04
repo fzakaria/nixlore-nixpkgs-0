@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] [Backport release-26.05] python3Packages.libtmux: 0.60.0 -> 0.61.0
-Date: Sat, 04 Jul 2026 22:21:18 +0000
-Message-ID: <538510.patch.fc04b2311f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] [Backport release-26.05] tmuxp: 1.67.0 -> 1.70.0
+Date: Sat, 04 Jul 2026 22:21:19 +0000
+Message-ID: <538510.patch.00b0a2525f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <538510@nixpkgs.nixlore.dev>
 References: <538510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538510/commits/fc04b2311f51dae14e0f032771ba9022b3ce72af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538510/commits/00b0a2525f9a36d7459e99c88000d7da5e4efe0d
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0670c0263ea58b265f878254d46c11c8a3eefc3f)
+Changelog: https://github.com/tmux-python/tmuxp/raw/v1.70.0/CHANGES
+(cherry picked from commit 2aee8a8fb0274a4c939a2a76543a04032d5db859)
 ---
- pkgs/development/python-modules/libtmux/default.nix | 4 ++--
+ pkgs/by-name/tm/tmuxp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index f9fbb25f1f5c..159c63b7430c 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/tm/tmuxp/package.nix b/pkgs/by-name/tm/tmuxp/package.nix
+index 83713ad161a9..1eca86be3018 100644
+--- a/pkgs/by-name/tm/tmuxp/package.nix
++++ b/pkgs/by-name/tm/tmuxp/package.nix
+@@ -7,12 +7,12 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "libtmux";
--  version = "0.60.0";
-+  version = "0.61.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "tmuxp";
+-  version = "1.67.0";
++  version = "1.70.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tmux-python";
-     repo = "libtmux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1h+qkQDYRwP2peMOvKC1kk4DFcG4cwuBApsF8MmkWbo=";
-+    hash = "sha256-ZhVwe6JQTDQDozHHOpwkzWsfSxiP43W4asRngokC7gU=";
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-mQcg2fpab0dYeQrswgHS0prwrZrYxHtYrCCssOipTxI=";
++    hash = "sha256-XanIOOlZjN5K4hTyd/n0mFotB7GAreQhp6UimdQp+Vw=";
    };
  
-   patches = [ ./0001-fix-test_control_mode_stdout_preserves_non_ascii_out.patch ];
+   build-system = with python3Packages; [
