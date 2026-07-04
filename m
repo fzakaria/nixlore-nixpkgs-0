@@ -1,17 +1,28 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.1.5 -> 1.1.7
-Date: Sat, 04 Jul 2026 22:56:41 +0000
-Message-ID: <538526.r4630366548@nixpkgs.nixlore.dev>
-In-Reply-To: <538526@nixpkgs.nixlore.dev>
-References: <538526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.7.5 -> 3.0.1
+Date: Sat, 04 Jul 2026 22:57:30 +0000
+Message-ID: <538371.rc3523970202@nixpkgs.nixlore.dev>
+In-Reply-To: <538371.patch.f76955e38608@nixpkgs.nixlore.dev>
+References: <538371@nixpkgs.nixlore.dev> <538371.patch.f76955e38608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538526#pullrequestreview-4630366548
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538371#discussion_r3523970202
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/im/immich-cli/package.nix b/pkgs/by-name/im/immich-cli/package.nix
+> @@ -29,8 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildPhase = ''
+>      runHook preBuild
+>  
+> -    pnpm --filter @immich/sdk build
+> -    pnpm --filter @immich/cli build
+> +    pnpm --filter @immich/sdk --filter @immich/cli build
 
-Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
+Using the `...` syntax allows us to skip declaring dependencies explicitly here. See https://pnpm.io/filtering#--filter-package_name-1
+
+```suggestion
+    pnpm --filter @immich/cli... build
+```
