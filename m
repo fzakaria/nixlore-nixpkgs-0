@@ -1,15 +1,25 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bet4it" <bet4it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] lib.sources.sourceByGlobs: init function
-Date: Sat, 04 Jul 2026 06:55:39 +0000
-Message-ID: <538314.c4881055330@nixpkgs.nixlore.dev>
-In-Reply-To: <538314@nixpkgs.nixlore.dev>
-References: <538314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xfstests: 2023.05.14 -> 2026.05.17
+Date: Sat, 04 Jul 2026 06:57:27 +0000
+Message-ID: <538315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538314#issuecomment-4881055330
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538315
+X-GitHub-Login: bet4it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would appreciate if this could be merged :) we're trying to use https://github.com/adisbladis/gobuild.nix/pull/5 internally at exa.ai and are using the stable branch. (we're also willing to help/invest time in developing+maintaining it as well btw [and hiring nix people! please reach out]).
+Backport of #530783 to `release-26.05`.
+
+The package currently fails to build on `release-26.05` with the current toolchain. This cherry-picks the update from `master`, which fixes the build failure.
+
+### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] `nix build --no-link .#xfstests` succeeds on `release-26.05` after this backport.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538315
+base-commit: af072d56841be6b40cb11464ce24da6be5215f91
