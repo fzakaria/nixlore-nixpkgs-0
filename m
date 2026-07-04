@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.yandex-cloud_yandex: 0.209.0 -> 0.213.0
-Date: Sat, 04 Jul 2026 20:41:41 +0000
-Message-ID: <538484.patch.e80c403287da@nixpkgs.nixlore.dev>
-In-Reply-To: <538484@nixpkgs.nixlore.dev>
-References: <538484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.199 -> 2.1.201
+Date: Sat, 04 Jul 2026 20:42:26 +0000
+Message-ID: <538449.c4883748838@nixpkgs.nixlore.dev>
+In-Reply-To: <538449@nixpkgs.nixlore.dev>
+References: <538449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538484/commits/e80c403287da10bd26aa7e816c0472c548c3bc36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538449#issuecomment-4883748838
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 067b3ac11152..0bf5648339ea 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1508,12 +1508,12 @@
-     "vendorHash": "sha256-8p6dJwGyTK+qtgplSLtIRKxnNAQAgHfs4z/EsBcg/iY="
-   },
-   "yandex-cloud_yandex": {
--    "hash": "sha256-/t4HHlZ/E4QM4vvJAUzn+uJIox3Duqxl0/3Hu4AGGak=",
-+    "hash": "sha256-7IyFMqzkdZ2wd5KUo5eNXUr847f3VhyYKDxwMKYZ+j0=",
-     "homepage": "https://registry.terraform.io/providers/yandex-cloud/yandex",
-     "owner": "yandex-cloud",
-     "repo": "terraform-provider-yandex",
--    "rev": "v0.209.0",
-+    "rev": "v0.213.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-UKWLZp64nvohXqYHMhRB+nWfUKSYyGJBMpo1nk792XY="
-+    "vendorHash": "sha256-JoOuqaiQFWWjnH/HjLxvznnyqQauxSef1KRQTMrhoGQ="
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538449`
+Commit: [`7b10c4fb196cef88d7cfc24bcdd7c06739dc2e28`](https://github.com/NixOS/nixpkgs/commit/7b10c4fb196cef88d7cfc24bcdd7c06739dc2e28) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b10c4fb196cef88d7cfc24bcdd7c06739dc2e28..pull/538449/head))
+Merge: [`0c9445385a476fcbfde026b90ea3880d8f7ff4a2`](https://github.com/NixOS/nixpkgs/commit/0c9445385a476fcbfde026b90ea3880d8f7ff4a2)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28718971486/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
