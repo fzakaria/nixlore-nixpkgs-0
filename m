@@ -1,39 +1,64 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level: Remove __allowFileset option
-Date: Sat, 04 Jul 2026 10:33:25 +0000
-Message-ID: <538311.rc3522996652@nixpkgs.nixlore.dev>
-In-Reply-To: <538311.rc3522919449@nixpkgs.nixlore.dev>
-References: <538311@nixpkgs.nixlore.dev> <538311.rc3522919449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pikpaktui: init at 0.0.56
+Date: Sat, 04 Jul 2026 10:35:50 +0000
+Message-ID: <538325.c4881635026@nixpkgs.nixlore.dev>
+In-Reply-To: <538325@nixpkgs.nixlore.dev>
+References: <538325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538311#discussion_r3522996652
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538325#issuecomment-4881635026
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-> @@ -68,31 +64,16 @@ in
->    ...
->  }@args:
->  
-> +assert lib.assertMsg (
-> +  !args ? __allowFileset
-> +) "__allowFileset option was removed as it's no longer neeed, please remove it.";
+## :x: `nixpkgs-review` result
 
-> Feels hacky to me. It's very not obvious that it works, I had to work out both cases `args ? __allowFileset == true` and `args ? __allowFileset == false` in my head to make sure that this indeed works. I also had to check in repl that `->` is indeed conditionally lazy in it's right argument.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-This reads more as unfamiliarity with the `->` (logical implication) operator and Nix expression laziness. I don't follow how it implies any "hackiness".
+Command: `nixpkgs-review pr 538325`
+Commit: [`9e63aebf0747ba9e4e20beb0235e4e0bb2c2e7a9`](https://github.com/NixOS/nixpkgs/commit/9e63aebf0747ba9e4e20beb0235e4e0bb2c2e7a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e63aebf0747ba9e4e20beb0235e4e0bb2c2e7a9..pull/538325/head))
+Merge: [`3ec701c1e2ac6e45b83dfb5622769543ea929dba`](https://github.com/NixOS/nixpkgs/commit/3ec701c1e2ac6e45b83dfb5622769543ea929dba)
 
-Remember, `a -> b` is the same as `!a || b`, and `assertMsg` itself is simply:
-```nix
-assertMsg = pred: msg: pred || throw msg;
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/28703274419/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/ky3y24hbg3d8ha41dy8j1hqx8wmai9b5-pikpaktui-0.0.56
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/mhykch8dxp0h4dnv9vj4i0qszcyy55k6-pikpaktui-0.0.56
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-`lib.throwIf x` is probably the _most_ obvious & readable way to express this, but that requires restructuring the assertion to wrap something, which isn't worth it here.
-
-`x -> throw` read in English is "x implies throw", which seems perfectly understandable to me and has the side-benefit of not relying on any function calls. It's also a common pattern you'll run into elsewhere in Nix code.
+- pikpaktui
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-For extra context on `assertMsg` use in core parts of Nixpkgs, see https://github.com/NixOS/nixpkgs/issues/523851. In this case it's not blocking, as this only gets evaluated once per instantiation, so isn't performance critical.
+- pikpaktui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pikpaktui
