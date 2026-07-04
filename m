@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusthound-ce: 2.4.9 -> 2.4.91
-Date: Sat, 04 Jul 2026 07:43:47 +0000
-Message-ID: <538230.c4881176392@nixpkgs.nixlore.dev>
-In-Reply-To: <538230@nixpkgs.nixlore.dev>
-References: <538230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
+Date: Sat, 04 Jul 2026 07:44:44 +0000
+Message-ID: <538223.rc3522794609@nixpkgs.nixlore.dev>
+In-Reply-To: <538223.rc3522685584@nixpkgs.nixlore.dev>
+References: <538223@nixpkgs.nixlore.dev> <538223.rc3522685584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538230#issuecomment-4881176392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#discussion_r3522794609
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@42LoCo42 wants to merge this PR.
+> diff --git a/pkgs/by-name/na/nanoboyadvance/package.nix b/pkgs/by-name/na/nanoboyadvance/package.nix
+> @@ -1,15 +1,18 @@
+>  {
+>    lib,
+>    stdenv,
+> +  fetchFromCodeberg,
+>    fetchFromGitHub,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: 42LoCo42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: 42LoCo42 is a maintainer of all touched packages on the master branch.
+https://github.com/user-attachments/assets/b9569337-8667-435f-a57d-70a2bc834a1e
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+fetchFromGithub is used !
