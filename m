@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extism-js-core: mark as broken on darwin
-Date: Fri, 03 Jul 2026 22:24:13 +0000
-Message-ID: <529484.merged.1783117453@nixpkgs.nixlore.dev>
-In-Reply-To: <529484@nixpkgs.nixlore.dev>
-References: <529484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lizard: 1.22.2 -> 1.23.0
+Date: Sat, 04 Jul 2026 14:58:25 +0000
+Message-ID: <529486.r4629794244@nixpkgs.nixlore.dev>
+In-Reply-To: <529486@nixpkgs.nixlore.dev>
+References: <529486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529484
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529486#pullrequestreview-4629794244
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8011aadf0efe4b4b127194e4e3de917a8ae7619e.
+Approved.
+
+Reviewed-by: jpetrucciani <jpetrucciani@users.noreply.github.com>
