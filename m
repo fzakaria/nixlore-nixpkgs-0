@@ -1,17 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xaos: fix desktop file install
-Date: Sat, 04 Jul 2026 01:22:08 +0000
-Message-ID: <538273.r4628607005@nixpkgs.nixlore.dev>
-In-Reply-To: <538273@nixpkgs.nixlore.dev>
-References: <538273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildTypstPackage: enable strictDeps, __structuredAttrs
+Date: Sat, 04 Jul 2026 01:23:38 +0000
+Message-ID: <538288.r4628609719@nixpkgs.nixlore.dev>
+In-Reply-To: <538288@nixpkgs.nixlore.dev>
+References: <538288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538273#pullrequestreview-4628607005
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538288#pullrequestreview-4628609719
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 5167 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
