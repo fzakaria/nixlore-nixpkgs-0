@@ -1,41 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlobject: remove paste from dependencies
-Date: Sat, 04 Jul 2026 18:05:35 +0000
-Message-ID: <538451.patch.3baf5a75f47b@nixpkgs.nixlore.dev>
-In-Reply-To: <538451@nixpkgs.nixlore.dev>
-References: <538451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.7.5 -> 3.0.1
+Date: Sat, 04 Jul 2026 18:08:10 +0000
+Message-ID: <538371.c4883341975@nixpkgs.nixlore.dev>
+In-Reply-To: <538371@nixpkgs.nixlore.dev>
+References: <538371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538451/commits/3baf5a75f47bbf66a50a7b83c7fae2d91ca2ec48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538371#issuecomment-4883341975
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not listed in install_requires.
----
- pkgs/development/python-modules/sqlobject/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sqlobject/default.nix b/pkgs/development/python-modules/sqlobject/default.nix
-index f789b97a0eb2..a30641837290 100644
---- a/pkgs/development/python-modules/sqlobject/default.nix
-+++ b/pkgs/development/python-modules/sqlobject/default.nix
-@@ -5,8 +5,6 @@
-   pytestCheckHook,
-   setuptools,
-   formencode,
--  pastedeploy,
--  paste,
-   pydispatcher,
- }:
- 
-@@ -26,8 +24,6 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     formencode
--    paste
--    pastedeploy
-     pydispatcher
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538371 --additional-package immich.tests`
+Commit: `95d5f3106884fe743b38613b0d75b098a75c1266`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
