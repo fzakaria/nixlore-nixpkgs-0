@@ -1,47 +1,46 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {python{313,314}Packages.pikepdf,poppler}: fix build with Clang
-Date: Sat, 04 Jul 2026 14:29:55 +0000
-Message-ID: <538398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python{313,314}Packages.pikepdf: fix build with Clang
+Date: Sat, 04 Jul 2026 14:29:56 +0000
+Message-ID: <538398.patch.ff8cd76c6ff8@nixpkgs.nixlore.dev>
+In-Reply-To: <538398@nixpkgs.nixlore.dev>
+References: <538398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538398/commits/ff8cd76c6ff85fb88ff7952e5c3ab53d1cf75daf
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538398
-base-commit: 2ec73a9c5870023fbebaca59baf972ffcc1343fd
+ pkgs/development/python-modules/pikepdf/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index ef7b972ce3e8..3dc5a8698748 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  stdenv,
+   attrs,
+   buildPythonPackage,
++  clang-tools,
+   cmake,
+   fetchFromGitHub,
+   hypothesis,
+@@ -63,6 +65,13 @@ buildPythonPackage rec {
+     nanobind
+     ninja
+     scikit-build-core
++  ]
++  ++ lib.optionals stdenv.cc.isClang [
++    # Pick up the `clang-scan-deps` wrapper for CMake; see:
++    #
++    # * <https://github.com/NixOS/nixpkgs/issues/452260>
++    # * <https://github.com/NixOS/nixpkgs/pull/514323>
++    clang-tools
+   ];
+ 
+   dontUseCmakeConfigure = true;
