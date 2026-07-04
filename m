@@ -1,15 +1,15 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/phosh: `GTK_IM_MODULE=ibus` was Injected via `gnome.core-os-services` breaks on-screen keyboard auto-activation in GTK apps
-Date: Sat, 04 Jul 2026 16:29:10 +0000
-Message-ID: <538381.c4883056714@nixpkgs.nixlore.dev>
-In-Reply-To: <538381@nixpkgs.nixlore.dev>
-References: <538381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nibabel: 5.3.3 -> 5.4.2
+Date: Sat, 04 Jul 2026 16:29:54 +0000
+Message-ID: <538403.merged.1783182594@nixpkgs.nixlore.dev>
+In-Reply-To: <538403@nixpkgs.nixlore.dev>
+References: <538403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538381#issuecomment-4883056714
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538403
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reporting this. I have been trying to understand what has been happening to my new venture into nixos on mobile and this issue has been a pain. I will try your workarounds. Thanks.
+Merged into staging-next as 5d1c479b8d620efc82016d4129802fccc462f12d.
