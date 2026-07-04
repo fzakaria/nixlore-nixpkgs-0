@@ -1,47 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hacksguard: adjust license
-Date: Sat, 04 Jul 2026 09:00:02 +0000
-Message-ID: <538323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hacksguard: adjust license
+Date: Sat, 04 Jul 2026 09:00:03 +0000
+Message-ID: <538323.patch.3d4512e239b6@nixpkgs.nixlore.dev>
+In-Reply-To: <538323@nixpkgs.nixlore.dev>
+References: <538323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538323/commits/3d4512e239b6c514785b7d98643c7e08ca1345d4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538323
-base-commit: c46dc20afad2a19cfc43552bc9447eddcb7b99af
+ pkgs/by-name/ha/hacksguard/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hacksguard/package.nix b/pkgs/by-name/ha/hacksguard/package.nix
+index faaf681f587a..72f93cb69085 100644
+--- a/pkgs/by-name/ha/hacksguard/package.nix
++++ b/pkgs/by-name/ha/hacksguard/package.nix
+@@ -34,8 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Multi-threaded TUI malware analysis tool";
+     homepage = "https://github.com/Rhacknarok/hacksguard";
+     changelog = "https://github.com/Rhacknarok/hacksguard/releases/tag/${finalAttrs.src.tag}";
+-    # https://github.com/Rhacknarok/hacksguard/issues/1
+-    license = lib.licenses.unfree;
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "hacksguard";
+   };
