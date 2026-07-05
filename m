@@ -1,47 +1,45 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "Jhony Angulo" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-cdk-cli: 2.1128.1 -> 2.1129.0
-Date: Sun, 05 Jul 2026 19:04:38 +0000
-Message-ID: <538753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-cdk-cli: 2.1128.1 -> 2.1129.0
+Date: Sun, 05 Jul 2026 19:04:39 +0000
+Message-ID: <538753.patch.88dfd8f2f22d@nixpkgs.nixlore.dev>
+In-Reply-To: <538753@nixpkgs.nixlore.dev>
+References: <538753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538753/commits/88dfd8f2f22d87c54d38cca16cc52b3d54e49fd8
 X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538753
-base-commit: eaf066ffc52fb96d433d75bac80f675bc0672928
+ pkgs/by-name/aw/aws-cdk-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-cdk-cli/package.nix b/pkgs/by-name/aw/aws-cdk-cli/package.nix
+index 72977f74fe57..8cc53b5a19ad 100644
+--- a/pkgs/by-name/aw/aws-cdk-cli/package.nix
++++ b/pkgs/by-name/aw/aws-cdk-cli/package.nix
+@@ -18,19 +18,19 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-cdk-cli";
+-  version = "2.1128.1";
++  version = "2.1129.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-cdk-cli";
+     tag = "cdk@v${finalAttrs.version}";
+-    hash = "sha256-F5dlS2xIwVxpgc6v+bP+vI0lP+nttvKamzWz4UEphzc=";
++    hash = "sha256-KXbNrzylyY+RSp4Da9rMSEn7UdPTHU9iDID/qXGL+io=";
+   };
+ 
+   missingHashes = ./missing-hashes.json;
+   offlineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-ykFox4QTo0f0urzh1e/65Jh0H3x0wOngmEzWFekCma8=";
++    hash = "sha256-jh/EW+scTCJ698jKr1eRYeckRhgE+SmOjfUUgJ7GbFU=";
+   };
+ 
+   nativeBuildInputs = [
