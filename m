@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clippy-copy: init at 1.6.1
-Date: Sun, 31 May 2026 15:37:20 +0000
-Message-ID: <456824.closed.1780241840@nixpkgs.nixlore.dev>
-In-Reply-To: <456824@nixpkgs.nixlore.dev>
-References: <456824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stardust-xr-*: <many> -> 0.51.1 & various improvements
+Date: Sun, 05 Jul 2026 03:47:12 +0000
+Message-ID: <457027.c4884741338@nixpkgs.nixlore.dev>
+In-Reply-To: <457027@nixpkgs.nixlore.dev>
+References: <457027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457027#issuecomment-4884741338
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Pinging @Scrumplex to review specifically the monado test changes
