@@ -1,54 +1,41 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport staging-26.05] acl: 2.3.2 -> 2.4.0
-Date: Sun, 05 Jul 2026 22:38:54 +0000
-Message-ID: <538808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] acl: 2.3.2 -> 2.4.0
+Date: Sun, 05 Jul 2026 22:38:55 +0000
+Message-ID: <538808.patch.ea63e76ad0e7@nixpkgs.nixlore.dev>
+In-Reply-To: <538808@nixpkgs.nixlore.dev>
+References: <538808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538808/commits/ea63e76ad0e71f06f77dc6a053eba657bce2bcd3
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manual backport of #536757.
-
 changelog: https://cgit.git.savannah.nongnu.org/cgit/acl.git/tree/doc/CHANGES?h=v2.4.0
 advisory: https://lists.nongnu.org/archive/html/acl-devel/2026-06/msg00000.html
 
-Fixes: https://github.com/advisories/GHSA-53ch-pxc8-6g72, https://github.com/advisories/GHSA-r45p-762r-6pqj
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-54369, CVE-2026-54370
+(cherry picked from commit 3e9573a974855d064f8ec0d7a96e7bf800da67f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538808
-base-commit: a247d8ec2bc37e72da5d7bd2ae14b6b8faac5861
+ pkgs/development/libraries/acl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
+index 9bba05fd90bf..99b12db67122 100644
+--- a/pkgs/development/libraries/acl/default.nix
++++ b/pkgs/development/libraries/acl/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "acl";
+-  version = "2.3.2";
++  version = "2.4.0";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/acl/acl-${version}.tar.gz";
+-    hash = "sha256-XyvbrWKXB6p9hcYj+ZSqih0t7FWnPeUgW6wL9gWKL3w=";
++    hash = "sha256-c8hTw9ROH2k+WpaphvG9GdPQ2sLH1FPnlhd3dLxOX2o=";
+   };
+ 
+   outputs = [
