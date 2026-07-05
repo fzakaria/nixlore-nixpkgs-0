@@ -1,23 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] orioledb: init at 17.20
-Date: Fri, 03 Jul 2026 21:24:13 +0000
-Message-ID: <513940.r4628077687@nixpkgs.nixlore.dev>
-In-Reply-To: <513940@nixpkgs.nixlore.dev>
-References: <513940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Sun, 05 Jul 2026 02:14:22 +0000
+Message-ID: <513841.rc3524175099@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.rc3231073633@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.rc3231073633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513940#pullrequestreview-4628077687
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3524175099
+X-GitHub-Login: JohnMolotov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fa/fastflowlm/package.nix b/pkgs/by-name/fa/fastflowlm/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    # Create symlink for xclbins that flm expects in bin/
+> +    ln -sf ../share/flm/xclbins $out/bin/xclbins
+> +  '';
+> +
+> +  meta = {
+> +    description = "High-performance LLM inference engine for AMD Ryzen AI NPUs";
+> +    homepage = "https://github.com/FastFlowLM/FastFlowLM";
+> +    license = lib.licenses.mit;
 
-One question, rest looks solid and is good to go IMHO.
-
-Needs a rebase, I kinda had a deja-vu looking at some patches ;-) 
-
-Removing my "request-changes", feel free to merge at your own discretion after that.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@Aleksanaa I mean, I don't see much difference between a NPU and a SOC FPGA outside of marketing, but I'll assume you know what you're talking about. I've aligned my meta with your own.
