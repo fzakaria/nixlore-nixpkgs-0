@@ -1,17 +1,22 @@
-From: "nikableh" <nikableh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtme-ng: init at 1.41
-Date: Sun, 05 Jul 2026 17:23:39 +0000
-Message-ID: <538709.c4886927779@nixpkgs.nixlore.dev>
-In-Reply-To: <538709@nixpkgs.nixlore.dev>
-References: <538709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rux: init at 0.3.0
+Date: Sun, 05 Jul 2026 17:23:52 +0000
+Message-ID: <538690.rc3525304488@nixpkgs.nixlore.dev>
+In-Reply-To: <538690@nixpkgs.nixlore.dev>
+References: <538690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538709#issuecomment-4886927779
-X-GitHub-Login: nikableh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3525304488
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> my only question would be if maybe would be better just to point to the latest commit and use `1.41-unstable-YYYY-MM-DD` as version instead of including the patch
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2843,6 +2841,8 @@ with pkgs;
+>  
+>    quota = if stdenv.hostPlatform.isLinux then linuxquota else unixtools.quota;
+>  
+> +  rux = callPackage ../development/compilers/rux { };
 
-I don't want to risk it pulling some unfinished changes or features. The patch is pretty self-contained
+Remove this change. It is not needed with pkgs/by-name :)
