@@ -1,47 +1,38 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Various peakrdl cleanups
-Date: Sun, 05 Jul 2026 21:22:59 +0000
-Message-ID: <538786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.peakrdl-cheader: remove unnused dependency
+Date: Sun, 05 Jul 2026 21:23:00 +0000
+Message-ID: <538786.patch.27bd73bfe6ac@nixpkgs.nixlore.dev>
+In-Reply-To: <538786@nixpkgs.nixlore.dev>
+References: <538786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538786/commits/27bd73bfe6ac60bc6919091f242a15f2af485c03
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538786
-base-commit: d1d549eb66a4c7d4c8d27b100fd53ad8d56a221d
+ pkgs/development/python-modules/peakrdl-cheader/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/peakrdl-cheader/default.nix b/pkgs/development/python-modules/peakrdl-cheader/default.nix
+index 1bef65a58fee..c7e605089f63 100644
+--- a/pkgs/development/python-modules/peakrdl-cheader/default.nix
++++ b/pkgs/development/python-modules/peakrdl-cheader/default.nix
+@@ -4,7 +4,6 @@
+   gitUpdater,
+   jinja2,
+   lib,
+-  peakrdl,
+   setuptools,
+   setuptools-scm,
+   systemrdl-compiler,
+@@ -30,7 +29,6 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     jinja2
+-    peakrdl
+     systemrdl-compiler
+   ];
+ 
