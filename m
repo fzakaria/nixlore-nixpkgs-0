@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlobject: remove paste from dependencies
-Date: Sun, 05 Jul 2026 10:09:20 +0000
-Message-ID: <538451.rc3524673189@nixpkgs.nixlore.dev>
-In-Reply-To: <538451.rc3524039594@nixpkgs.nixlore.dev>
-References: <538451@nixpkgs.nixlore.dev> <538451.rc3524039594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emcee: 0.7.0 -> 0.8.0
+Date: Sun, 05 Jul 2026 10:30:52 +0000
+Message-ID: <538545.c4885688272@nixpkgs.nixlore.dev>
+In-Reply-To: <538545@nixpkgs.nixlore.dev>
+References: <538545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538451#discussion_r3524673189
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538545#issuecomment-4885688272
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
-> @@ -45,6 +45,7 @@ buildPythonPackage rec {
->    pythonNamespaces = [ "paste" ];
->  
->    meta = {
-> +    broken = lib.versionAtLeast setuptools.version "82"; # https://github.com/pasteorg/paste/pull/105
-
-cause that can't be propagated
+@NixOS/nixpkgs-merge-bot merge
