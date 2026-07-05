@@ -1,45 +1,44 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] git-autofixup: move alias to aliases.nix
-Date: Sun, 05 Jul 2026 19:16:07 +0000
-Message-ID: <538754.patch.4220fac4cbb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] ammonite: move alias to aliases.nix
+Date: Sun, 05 Jul 2026 19:16:08 +0000
+Message-ID: <538754.patch.8e65aac0b7bd@nixpkgs.nixlore.dev>
 In-Reply-To: <538754@nixpkgs.nixlore.dev>
 References: <538754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538754/commits/4220fac4cbb7de1188d5767bfeb01e0b2bfe35f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538754/commits/8e65aac0b7bdef89f0f43270a5c1a564e7ac79d7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
+Assisted-by: Gemini 3.1 Pro
 ---
  pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e4514b9ad77b..3174ba4fcb0d 100644
+index 3174ba4fcb0d..8c3ccb3bee91 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -928,6 +928,7 @@ mapAliases {
-   gimp3 = gimp; # Added 2025-10-03
-   gimp3-with-plugins = gimp-with-plugins; # Added 2025-10-03
-   gimp3Plugins = gimpPlugins; # Added 2025-10-03
-+  git-autofixup = perlPackages.GitAutofixup; # Added 2026-07-05
-   gitAndTools = throw "gitAndTools has been removed, as the packages are now available at the top level"; # Converted to throw 2025-10-26
-   gitfs = throw "'gitfs' has been removed, as it is broken and unmaintained upstream"; # Added 2026-05-22
-   github-cli = gh; # Added 2026-07-05
+@@ -288,6 +288,7 @@ mapAliases {
+   amazon-qldb-shell = throw "'amazon-qldb-shell' has been removed due to being unmaintained upstream"; # Added 2025-07-30
+   AMB-plugins = amb-plugins; # Added 2026-02-08
+   amdvlk = throw "'amdvlk' has been removed since it was deprecated by AMD. Its replacement, RADV, is enabled by default."; # Added 2025-09-20
++  ammonite = ammonite_3_3; # Added 2026-07-05
+   ams-lv2 = throw "'ams-lv2' has been removed due to being archived upstream."; # Added 2025-10-26
+   android-udev-rules = throw "'android-udev-rules' has been removed due to being superseded by built-in systemd uaccess rules."; # Added 2025-10-21
+   androidndkPkgs_21 = throw "androidndkPkgs_21 has been removed, as it is EOL"; # Added 2025-08-09
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c89d10caf742..0eabedd0b782 100644
+index 0eabedd0b782..9d3194d2b5cb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1073,8 +1073,6 @@ with pkgs;
+@@ -1219,7 +1219,6 @@ with pkgs;
+     ammonite_2_13
+     ammonite_3_3
+     ;
+-  ammonite = ammonite_3_3;
  
-   inherit (haskellPackages) git-brunch;
+   android-tools = lowPrio (callPackage ../tools/misc/android-tools { });
  
--  git-autofixup = perlPackages.GitAutofixup;
--
-   ghrepo-stats = with python3Packages; toPythonApplication ghrepo-stats;
- 
-   git-filter-repo = with python3Packages; toPythonApplication git-filter-repo;
