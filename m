@@ -1,41 +1,15 @@
-From: "Coca" <me@coca.codes>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] space-station-14-launcher: 0.39.0 -> 0.39.1
-Date: Sun, 05 Jul 2026 11:36:10 +0000
-Message-ID: <538652.patch.6f8d1c82b951@nixpkgs.nixlore.dev>
-In-Reply-To: <538652@nixpkgs.nixlore.dev>
-References: <538652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-bin-unwrapped: 152.0.2-1 -> 152.0.4-1
+Date: Sun, 05 Jul 2026 11:38:11 +0000
+Message-ID: <538651.merged.1783251491@nixpkgs.nixlore.dev>
+In-Reply-To: <538651@nixpkgs.nixlore.dev>
+References: <538651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538652/commits/6f8d1c82b9515cfd8b14485eb68506918c118506
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538651
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog (practically just one change): https://github.com/space-wizards/SS14.Launcher/compare/v0.39.0...v0.39.1
----
- pkgs/by-name/sp/space-station-14-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-index 437fbdf2b704..93efed21473b 100644
---- a/pkgs/by-name/sp/space-station-14-launcher/package.nix
-+++ b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-@@ -40,7 +40,7 @@
- }:
- let
-   pname = "space-station-14-launcher";
--  version = "0.39.0";
-+  version = "0.39.1";
- in
- buildDotnetModule rec {
-   inherit pname;
-@@ -53,7 +53,7 @@ buildDotnetModule rec {
-     owner = "space-wizards";
-     repo = "SS14.Launcher";
-     tag = "v${version}";
--    hash = "sha256-i5jcaB1wa+Toj6orpEQ9sK3EX1CLWadnhTEQDOU7QU4=";
-+    hash = "sha256-u3tsPWAFMckWSHhiPqL50i9BMxR+VrLnpUSWGRRu9AA=";
-     fetchSubmodules = true;
-   };
- 
+Merged into release-26.05 as a25d8281a6481d84cddf213a9e03fc0f9d61ad53.
