@@ -1,55 +1,24 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdp-tools: strip debug info from test binaries
-Date: Sun, 05 Jul 2026 07:43:37 +0000
-Message-ID: <538590.c4885277874@nixpkgs.nixlore.dev>
-In-Reply-To: <538590@nixpkgs.nixlore.dev>
-References: <538590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nh-unwrapped: 4.3.2 -> 4.4.0
+Date: Sun, 05 Jul 2026 07:44:46 +0000
+Message-ID: <538596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538590#issuecomment-4885277874
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538596
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #538324.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 538590`
-Commit: [`488a71f5f799d3784743e9d7f03c086bbbe2fa43`](https://github.com/NixOS/nixpkgs/commit/488a71f5f799d3784743e9d7f03c086bbbe2fa43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/488a71f5f799d3784743e9d7f03c086bbbe2fa43..pull/538590/head))
-Merge: [`b5ce704e7319cb65626ae89950067caf909f30bf`](https://github.com/NixOS/nixpkgs/commit/b5ce704e7319cb65626ae89950067caf909f30bf)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/28732111797/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 11 packages built:
-
-- dnsdist
-- knot-dns
-- knot-resolver-manager_6
-- knot-resolver_5
-- knot-resolver_6
-- ovn
-- prometheus-knot-exporter
-- python313Packages.libknot
-- python314Packages.libknot
-- vpp
-- xdp-tools
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-:white_check_mark: 11 packages built:
-
-- dnsdist
-- knot-dns
-- knot-resolver-manager_6
-- knot-resolver_5
-- knot-resolver_6
-- ovn
-- prometheus-knot-exporter
-- python313Packages.libknot
-- python314Packages.libknot
-- vpp
-- xdp-tools
+GitHub: https://github.com/NixOS/nixpkgs/pull/538596
+base-commit: 19e56cb98cd390c95e7253d2544efeee73027c30
