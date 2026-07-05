@@ -1,42 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telemt: 3.4.19 -> 3.4.22
-Date: Sun, 05 Jul 2026 12:03:27 +0000
-Message-ID: <538656.patch.c7d9c052fb8b@nixpkgs.nixlore.dev>
-In-Reply-To: <538656@nixpkgs.nixlore.dev>
-References: <538656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 7.1.0 -> 7.1.0-unstable-2026-01-25
+Date: Sun, 05 Jul 2026 12:06:50 +0000
+Message-ID: <538585.c4885974928@nixpkgs.nixlore.dev>
+In-Reply-To: <538585@nixpkgs.nixlore.dev>
+References: <538585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538656/commits/c7d9c052fb8b113d69575a8721e4d908ffd599c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538585#issuecomment-4885974928
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telemt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#538585](https://github.com/NixOS/nixpkgs/pull/538585)
 
-diff --git a/pkgs/by-name/te/telemt/package.nix b/pkgs/by-name/te/telemt/package.nix
-index 4f0a6495e014..25ef48a3b92d 100644
---- a/pkgs/by-name/te/telemt/package.nix
-+++ b/pkgs/by-name/te/telemt/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "telemt";
--  version = "3.4.19";
-+  version = "3.4.22";
- 
-   src = fetchFromGitHub {
-     owner = "telemt";
-     repo = "telemt";
-     tag = version;
--    hash = "sha256-3Vpz61/mEQ43zOEUtUBQw16D/LBvWymreJp4q1uDydM=";
-+    hash = "sha256-LTWdeYLOZpq6bde5LhK9pCcGN+n1MenP8rmpuoHNOM8=";
-   };
- 
--  cargoHash = "sha256-uQVL4k+/6L2vUTWbpTC9RvWQHC84P5fuCSrBLtoDdz8=";
-+  cargoHash = "sha256-QnL0GqFppIS2Q51o7IS/RKho4Fja/fyLX2S4yIn4zaA=";
- 
-   checkFlags = [
-     # flaky: races between MiddleClientWriterCancelled and TrafficBudgetWaitCancelled observation paths
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538585`
+Commit: [`47d76dfbc8a07b932d501112daa5613090bdbb55`](https://github.com/NixOS/nixpkgs/commit/47d76dfbc8a07b932d501112daa5613090bdbb55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47d76dfbc8a07b932d501112daa5613090bdbb55..pull/538585/head))
+Merge: [`2813ee6356c23580a22839ed9d8deae6e0fe8d9f`](https://github.com/NixOS/nixpkgs/commit/2813ee6356c23580a22839ed9d8deae6e0fe8d9f)
+
+Logs: https://github.com/SamLukeYes/nixpkgs-review-gha/actions/runs/28730766548/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://samlukeyes123.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    samlukeyes123.cachix.org-1:AsNJmUZGo73EYpBhz2w/XuysdNXxvf6WcZO7qWVh2TQ=
+  ' \
+  /nix/store/zhs4a0iznxm50glw6vxj3l4mdq6fm82h-paru-2.1.0-unstable-2026-01-09 \
+  /nix/store/1rfzqyh75qp74h7q4wzym0qyy039v59k-yay-12.5.7 \
+  /nix/store/7370cxlxgxplaqm9qlas76m5p6m65dx1-pacman-7.1.0+10 \
+  /nix/store/kvf7753dv84220di1kmczg76y9d8s3m1-arch-install-scripts-31
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://samlukeyes123.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    samlukeyes123.cachix.org-1:AsNJmUZGo73EYpBhz2w/XuysdNXxvf6WcZO7qWVh2TQ=
+  ' \
+  /nix/store/qh9x2vbizwvjvqblfs7wabvdxfr9d5ci-pacman-7.1.0+10 \
+  /nix/store/zr8ka8glpfi8m86ys2gw5k0b4br53arg-yay-12.5.7 \
+  /nix/store/yagisqac3ijnaxfbfy009lbnin3prmvh-paru-2.1.0-unstable-2026-01-09 \
+  /nix/store/k3qll9ggbnm6wb67ld83j22fgyx19s9d-arch-install-scripts-31
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- arch-install-scripts
+- pacman
+- paru
+- yay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- arch-install-scripts
+- pacman
+- paru
+- yay
