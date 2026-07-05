@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gid-commit" <gid-commit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whale: init at 0.1.62
-Date: Sun, 05 Jul 2026 09:15:48 +0000
-Message-ID: <538611.c4885509547@nixpkgs.nixlore.dev>
-In-Reply-To: <538611@nixpkgs.nixlore.dev>
-References: <538611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-policy-agent: add gid-commit as maintainer
+Date: Sun, 05 Jul 2026 09:17:09 +0000
+Message-ID: <538618.c4885512900@nixpkgs.nixlore.dev>
+In-Reply-To: <538618@nixpkgs.nixlore.dev>
+References: <538618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538611#issuecomment-4885509547
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618#issuecomment-4885512900
+X-GitHub-Login: gid-commit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@06kellyjac @nlewo
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538611`
-Commit: `fdbbfb693a0b4c3f17fb41d51b5802894c9c6928`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- whale
+Hi there! I am looking to help maintain the `opa` package - the build broke [on hydra](https://hydra.nixos.org/job/nixpkgs/unstable/open-policy-agent.aarch64-darwin/all?page=2) since `v1.9.0` (September last year) and the mergebot was unable to bump it. [This PR](https://github.com/NixOS/nixpkgs/pull/525667/changes) includes a fix (thanks @kevinastone!), which I tested locally and would like to merge to `master` to unblock the bot. The current `nixpkgs` version is stuck on `v1.6.2` (from May 2026).
