@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.skim: 0.28.0 -> 0.29.0
-Date: Sun, 05 Jul 2026 20:39:28 +0000
-Message-ID: <538763.merged.1783283968@nixpkgs.nixlore.dev>
-In-Reply-To: <538763@nixpkgs.nixlore.dev>
-References: <538763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] syncthing: 2.1.0 -> 2.1.1
+Date: Sun, 05 Jul 2026 20:40:11 +0000
+Message-ID: <538779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538779
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd8bfe1cc2d1c2d0419ca3329b38612fbf61b033.
+Bot-based backport to `release-26.05`, triggered by a label in #538375.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538779
+base-commit: c387489856353b6a83488a2b6a7b8db2dc61202b
