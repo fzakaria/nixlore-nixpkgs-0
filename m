@@ -1,18 +1,24 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rux: init at 0.3.0
-Date: Sun, 05 Jul 2026 17:56:51 +0000
-Message-ID: <538690.c4887050662@nixpkgs.nixlore.dev>
-In-Reply-To: <538690@nixpkgs.nixlore.dev>
-References: <538690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] seafile-shared: 9.0.15 -> 9.0.20
+Date: Sun, 05 Jul 2026 17:57:25 +0000
+Message-ID: <538740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#issuecomment-4887050662
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is everything okay?
-> 
+Bot-based backport to `release-26.05`, triggered by a label in #477730.
 
-No you must merge the 2 commits to just keep rux: init at ...
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538740
+base-commit: 271e306f5924381cecc9b6e384c92fa58f9d6b5c
