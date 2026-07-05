@@ -1,35 +1,44 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extism-js-core: mark as broken on darwin
-Date: Sun, 05 Jul 2026 17:16:02 +0000
-Message-ID: <538730.patch.f29510d7306a@nixpkgs.nixlore.dev>
-In-Reply-To: <538730@nixpkgs.nixlore.dev>
-References: <538730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.1.7 -> 1.2.0
+Date: Sun, 05 Jul 2026 17:17:01 +0000
+Message-ID: <538727.c4886873036@nixpkgs.nixlore.dev>
+In-Reply-To: <538727@nixpkgs.nixlore.dev>
+References: <538727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538730/commits/f29510d7306acace793d46cc4632bd81c2f70e40
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538727#issuecomment-4886873036
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails due to a linking error: "ld: library not found for -liconv".
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit 9524d71bd77c4022ed7d1329344e6870f1155851)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538727`
+Commit: [`6475b2022912d313283b43817142a6f08bf617d8`](https://github.com/NixOS/nixpkgs/commit/6475b2022912d313283b43817142a6f08bf617d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6475b2022912d313283b43817142a6f08bf617d8..pull/538727/head))
+Merge: [`f94e7827fedbaa1bc2212369df144a1012aa1a38`](https://github.com/NixOS/nixpkgs/commit/f94e7827fedbaa1bc2212369df144a1012aa1a38)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/28748403652/attempts/1
+
 ---
- pkgs/by-name/ex/extism-js-core/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ex/extism-js-core/package.nix b/pkgs/by-name/ex/extism-js-core/package.nix
-index f3942d3a1e6d..6b6963677b9e 100644
---- a/pkgs/by-name/ex/extism-js-core/package.nix
-+++ b/pkgs/by-name/ex/extism-js-core/package.nix
-@@ -79,6 +79,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   meta = {
-+    # Fails to build on darwin due to libiconv linking failure (ld: library not found for -liconv)
-+    # See https://github.com/NixOS/nixpkgs/pull/523442 for a (failed) attempt at fixing the issue
-+    broken = stdenv.buildPlatform.isDarwin;
-     changelog = "https://github.com/extism/js-pdk/releases/tag/${finalAttrs.src.tag}";
-     description = "Write Extism plugins in JavaScript & TypeScript (WASM core)";
-     homepage = "https://github.com/extism/js-pdk";
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tombi
