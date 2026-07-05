@@ -1,33 +1,102 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lib/tests/release: stop testing nix_2_28
-Date: Sun, 05 Jul 2026 15:16:24 +0000
-Message-ID: <538699.patch.eddcb5f22850@nixpkgs.nixlore.dev>
-In-Reply-To: <538699@nixpkgs.nixlore.dev>
-References: <538699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.54.0 -> 0.55.1
+Date: Sun, 05 Jul 2026 15:16:57 +0000
+Message-ID: <538692.r4631528578@nixpkgs.nixlore.dev>
+In-Reply-To: <538692@nixpkgs.nixlore.dev>
+References: <538692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538699/commits/eddcb5f228506f46a0572f9802b4b1ad8d13f9be
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538692#pullrequestreview-4631528578
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See 7d940ca0826ccc5df254671d38ba41bf7b64f5c2 and #538699.
+Approved.
 
-Not-cherry-picked-because: already done on master
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538692`
+Commit: `4f13bde50c0b3b4d5e010593684f400830ebe795`
+
 ---
- lib/tests/release.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index 54d62f87b3d5..280c88cee66b 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -9,7 +9,6 @@
-   pkgsBB ? pkgs.pkgsBuildBuild,
-   nix ? pkgs-nixVersions.stable,
-   nixVersions ? [
--    pkgs-nixVersions.nix_2_28
-     nix
-     pkgs-nixVersions.latest
-   ],
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-mago
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-oxc
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+
+NOTE:
+
+I do not want to backport this version to the stable channel.
+
+Because version 0.55.0 introduced breaking changes, as the release note says.
+
+>⚠️ Plugin associations are now additive (behaviour change)
+>⚠️ Globs are now case-sensitive (behaviour change)
+
+First, dprint is still in version 0.x, so it can have breaking changes anytime.
+I understand the idea that we can always backport the latest version for this reason.
+So, I do not want to strongly block backporting by other maintainers.
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
