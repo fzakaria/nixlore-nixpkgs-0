@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.paste: clean up dependencies, add patch to replace pkg_resources; python314Packages.pyld: 1.0.5 -> 2.0.4; mediagoblin: migrate to pyproject = true, fix dependencies
-Date: Sun, 05 Jul 2026 15:51:52 +0000
-Message-ID: <538703.reopened.1783266712@nixpkgs.nixlore.dev>
-In-Reply-To: <538703@nixpkgs.nixlore.dev>
-References: <538703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtme-ng: init at 1.41
+Date: Sun, 05 Jul 2026 15:52:05 +0000
+Message-ID: <538709.c4886631635@nixpkgs.nixlore.dev>
+In-Reply-To: <538709@nixpkgs.nixlore.dev>
+References: <538709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538703
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538709#issuecomment-4886631635
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+>12.first-time contribution
+
+[No, not really](https://github.com/NixOS/nixpkgs/issues?q=is%3Apr%20author%3A%40nikableh)
