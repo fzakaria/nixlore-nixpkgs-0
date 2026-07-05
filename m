@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python3Packages.mill-local: pin setuptools 80
-Date: Sun, 05 Jul 2026 11:17:35 +0000
-Message-ID: <538648.patch.51e9ae967e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python3Packages.roombapy: remove amqtt test dependency
+Date: Sun, 05 Jul 2026 11:17:36 +0000
+Message-ID: <538648.patch.64d17fbb7da9@nixpkgs.nixlore.dev>
 In-Reply-To: <538648@nixpkgs.nixlore.dev>
 References: <538648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538648/commits/51e9ae967e6499fa162541a7d6d9f693fd375f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538648/commits/64d17fbb7da9bfa0dd7e515766c59d717fafbc84
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This seems to have been removed and now it causes issues, because amqtt
+fails to build.
 ---
- pkgs/development/python-modules/mill-local/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/roombapy/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mill-local/default.nix b/pkgs/development/python-modules/mill-local/default.nix
-index c171dbf4a157..7006bb79bc9d 100644
---- a/pkgs/development/python-modules/mill-local/default.nix
-+++ b/pkgs/development/python-modules/mill-local/default.nix
-@@ -4,7 +4,7 @@
-   async-timeout,
+diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
+index 6f34f8375feb..5f3117a1d155 100644
+--- a/pkgs/development/python-modules/roombapy/default.nix
++++ b/pkgs/development/python-modules/roombapy/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  amqtt,
    buildPythonPackage,
+   click,
    fetchFromGitHub,
--  setuptools,
-+  setuptools_80,
- }:
+@@ -43,7 +42,6 @@ buildPythonPackage rec {
+   ];
  
- buildPythonPackage rec {
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     hash = "sha256-t6nZ6KXX5GFIcdNIXyFxYtSjOuuUJmCekaBITNgcIkU=";
-   };
- 
--  buildInputs = [ setuptools ];
-+  buildInputs = [ setuptools_80 ];
- 
-   dependencies = [
-     aiohttp
+   nativeCheckInputs = [
+-    amqtt
+     pytest-asyncio
+     pytestCheckHook
+   ];
