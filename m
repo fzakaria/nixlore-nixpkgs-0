@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mysql84: 8.4.9 -> 8.4.10
-Date: Sun, 05 Jul 2026 17:31:39 +0000
-Message-ID: <538733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql84: 8.4.9 -> 8.4.10
+Date: Sun, 05 Jul 2026 17:31:40 +0000
+Message-ID: <538733.patch.f8819929758f@nixpkgs.nixlore.dev>
+In-Reply-To: <538733@nixpkgs.nixlore.dev>
+References: <538733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538733/commits/f8819929758fd5db02a1f3d96ef2378bdb5dcabc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533954.
+https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-10.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes CVE-2026-46863.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d528156e993c28b0c24d5079628e2d0ea2d9b5ed)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538733
-base-commit: d9a25d9dd9fb11c2abc8e00e24f2cb5cbcd6b055
+ pkgs/by-name/my/mysql84/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
+index 7f5b682121a5..9d5b78c1e168 100644
+--- a/pkgs/by-name/my/mysql84/package.nix
++++ b/pkgs/by-name/my/mysql84/package.nix
+@@ -28,11 +28,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql";
+-  version = "8.4.9";
++  version = "8.4.10";
+ 
+   src = fetchurl {
+     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-5KqLOeQtH+B48zu9c2lfrCtU28e7E38L2+Y/e+GgLWs=";
++    hash = "sha256-1XpnMLrvFK4Rj39KbgKEW1tQkzdY32H7BuEE8nzMj5Y=";
+   };
+ 
+   nativeBuildInputs = [
