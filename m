@@ -1,33 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.cweijan.vscode-database-client2: 9.0.1 -> 9.0.2
-Date: Sun, 05 Jul 2026 22:48:08 +0000
-Message-ID: <538810.patch.b34d66895e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <538810@nixpkgs.nixlore.dev>
-References: <538810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: fix src hash
+Date: Sun, 05 Jul 2026 22:49:24 +0000
+Message-ID: <538805.c4887861869@nixpkgs.nixlore.dev>
+In-Reply-To: <538805@nixpkgs.nixlore.dev>
+References: <538805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538810/commits/b34d66895e1ca18a48cf0daa036449c06b0dced8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538805#issuecomment-4887861869
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 62b1442404c2..20f596b3dffe 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1145,8 +1145,8 @@ let
-         mktplcRef = {
-           name = "vscode-database-client2";
-           publisher = "cweijan";
--          version = "9.0.1";
--          hash = "sha256-P2GoE92SwGMb45On5ziTZ9dBjPb0VnFSo+4TEwrcWuM=";
-+          version = "9.0.2";
-+          hash = "sha256-RCjtYpGDEjFkKvTspvgopccNVvMt1imeAGHZYRsle/Q=";
-         };
-         meta = {
-           description = "Database Client For Visual Studio Code";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538805`
+Commit: `a4c0db72241f730cc6def9fb0a6b51a6eb7359f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- adscan
+- alpaca
+- convertx
+- ctranslate2
+- hns
+- lacus
+- libretranslate (python313Packages.libretranslate)
+- markitdown-mcp
+- newelle
+- open-webui
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.ctranslate2
+- python313Packages.faster-whisper
+- python313Packages.lacuscore
+- python313Packages.markitdown
+- python313Packages.pypasser
+- python313Packages.speechrecognition
+- python313Packages.tami4edgeapi
+- python313Packages.translatehtml
+- whisperx (python313Packages.whisperx)
+- python314Packages.ctranslate2
+- python314Packages.faster-whisper
+- python314Packages.lacuscore
+- python314Packages.markitdown
+- python314Packages.pypasser
+- python314Packages.speechrecognition
+- python314Packages.tami4edgeapi
+- python314Packages.whisperx
+- tests.home-assistant-components.tami4
+- whisper-ctranslate2
+- wyoming-faster-whisper
