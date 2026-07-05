@@ -1,27 +1,27 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xeus-cpp: init at 0.10.0
-Date: Sun, 05 Jul 2026 10:13:26 +0000
-Message-ID: <537184.rc3524678099@nixpkgs.nixlore.dev>
-In-Reply-To: <537184.rc3520851270@nixpkgs.nixlore.dev>
-References: <537184@nixpkgs.nixlore.dev> <537184.rc3520851270@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 10:13:38 +0000
+Message-ID: <537184.rc3524678333@nixpkgs.nixlore.dev>
+In-Reply-To: <537184.rc3520863817@nixpkgs.nixlore.dev>
+References: <537184@nixpkgs.nixlore.dev> <537184.rc3520863817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537184#discussion_r3524678099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537184#discussion_r3524678333
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
-> @@ -0,0 +1,182 @@
+> diff --git a/pkgs/by-name/cp/cpp-interop/package.nix b/pkgs/by-name/cp/cpp-interop/package.nix
+> @@ -0,0 +1,136 @@
 > [...]
-> +    zeromq
-> +    openssl
-> +    libuuid
-> +    curl
-> +  ];
 > +
 > +  cmakeFlags = [
-> +    (lib.cmakeBool "XEUS_CPP_BUILD_TESTS" false)
+> +    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+> +    (lib.cmakeBool "CPPINTEROP_USE_CLING" useCling)
+> +    (lib.cmakeBool "CPPINTEROP_USE_REPL" (!useCling))
+> +    # The unit tests pull in GoogleTest and lit from the LLVM build tree, which
+> +    # is not exposed by the nixpkgs LLVM packaging. Keep them off for now.
+> +    (lib.cmakeBool "CPPINTEROP_ENABLE_TESTING" false)
 
-Just enabled the tests!
+Fixed
