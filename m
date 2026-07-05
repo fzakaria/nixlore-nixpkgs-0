@@ -1,23 +1,43 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Sun, 05 Jul 2026 16:23:48 +0000
-Message-ID: <534657.c4886723421@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.20.1 -> 1.21.0
+Date: Sun, 05 Jul 2026 17:45:48 +0000
+Message-ID: <535034.c4887020134@nixpkgs.nixlore.dev>
+In-Reply-To: <535034@nixpkgs.nixlore.dev>
+References: <535034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4886723421
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535034#issuecomment-4887020134
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The risk here is "detecting" LLMs is becoming a way to launder toxicity via policy. And adding gotchas to "catch" people and be mean to them seems toxic as well, when this is how it's being used. ... but new contributors that aren't aware of that unwittingly sign themselves up for toxic behavior, that we someohow are pretending is okay. - @cafkafk 
+This broke compilation for me for some reason, I am not sure why exactly, maybe because I set cudaCapabilities
 
-Submitting a PR without bothering to go over it or look at contributing guidelines is more toxic than adding some gotcha file. Someone, a human, has to take their (unpaid) time to review that PR. So on one side, you have a low-effort, minimal or no time investment PR where the author didn't bother to proof-read it or read the contributing docs, and on the other side, a human who has to set aside their time to go over it. This is fundamentally inbalanced. Frankly, submitting PRs like that is not nice or considerate behavior, and calling it out isn't "mean".
+```
+ucx>   LN       .libs/libuct_ib_mlx5.so.0.0.0
+ucx> make[5]: Leaving directory '/build/source/src/uct/ib/mlx5'
+ucx> Making all in gdaki
+ucx> make[5]: Entering directory '/build/source/src/uct/ib/mlx5/gdaki'
+ucx> make[5]: *** No rule to make target 'gpunetio/common/doca_gpunetio_verbs_def.h', needed by 'all-am'.  Stop.
+ucx> make[5]: *** Waiting for unfinished jobs....
+ucx>   CC       libuct_ib_mlx5_gda_la-gdaki.lo
+ucx> gdaki.c:26:10: fatal error: gpunetio/common/doca_gpunetio_verbs_def.h: No such file or directory
+ucx>    26 | #include "gpunetio/common/doca_gpunetio_verbs_def.h"
+ucx>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ucx> compilation terminated.
+ucx> make[5]: *** [Makefile:716: libuct_ib_mlx5_gda_la-gdaki.lo] Error 1
+ucx> make[5]: Leaving directory '/build/source/src/uct/ib/mlx5/gdaki'
+ucx> make[4]: *** [Makefile:1013: all-recursive] Error 1
+ucx> make[4]: Leaving directory '/build/source/src/uct/ib/mlx5'
+ucx> make[3]: *** [Makefile:992: all-recursive] Error 1
+ucx> make[3]: Leaving directory '/build/source/src/uct/ib'
+ucx> make[2]: *** [Makefile:1226: all-recursive] Error 1
+ucx> make[2]: Leaving directory '/build/source/src/uct'
+ucx> make[1]: *** [Makefile:811: all-recursive] Error 1
+ucx> make[1]: Leaving directory '/build/source'
+ucx> make: *** [Makefile:675: all] Error 2
+error: Cannot build '/nix/store/ki8s2kr5zrz1v288krvr63w9q71jmv3c-ucx-1.21.0.drv'.
+```
 
-Is the expectation here that nixpkgs wants to prioritize "new contributors" who can't do the bare minimum of reading the contributing guidelines, over the maintainers who have to deal with them?
-
-> Seems that as long as you're closeted enough about your usage of LLMs, and good enough at hiding the tracks, it's in effect fine,
-
-In other words, it forces potential contributors to invest their time and meet the (minimal) standards for a PR, to be considerate for other folks' unpaid time and labor. Seems fine with me.
+#538738
