@@ -1,18 +1,23 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.12.3 -> 0.12.4
-Date: Sun, 05 Jul 2026 16:53:10 +0000
-Message-ID: <538724.r4631646785@nixpkgs.nixlore.dev>
-In-Reply-To: <538724@nixpkgs.nixlore.dev>
-References: <538724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.39.0-unstable-2026-06-26 -> 0.41.0-unstable-2026-07-05
+Date: Sun, 05 Jul 2026 16:53:26 +0000
+Message-ID: <538633.rc3525259799@nixpkgs.nixlore.dev>
+In-Reply-To: <538633.rc3524998053@nixpkgs.nixlore.dev>
+References: <538633@nixpkgs.nixlore.dev> <538633.rc3524998053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538724#pullrequestreview-4631646785
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538633#discussion_r3525259799
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 501 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -77,7 +64,7 @@ melpaBuild {
+>    '';
+>  
+>    preBuild = ''
+> -    install ${module}/lib/libghostel-module${libExt} ghostel-module${libExt}
+> +    install ${module}/ghostel-module${libExt} ghostel-module${libExt}
+
+Yeah, `installArtifact` was removed. IMO, it is fine because this package isn't a generic library, but only for emacs packages. Therefore, a custom install file hierarchy looks good.
