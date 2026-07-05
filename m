@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tw: init at 0-unstable-2026-06-23
-Date: Sun, 05 Jul 2026 13:43:57 +0000
-Message-ID: <537035.rc3524998197@nixpkgs.nixlore.dev>
-In-Reply-To: <537035.patch.8ea5e3ec1c2a@nixpkgs.nixlore.dev>
-References: <537035@nixpkgs.nixlore.dev> <537035.patch.8ea5e3ec1c2a@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 13:44:52 +0000
+Message-ID: <537035.rc3524999597@nixpkgs.nixlore.dev>
+In-Reply-To: <537035.rc3524998197@nixpkgs.nixlore.dev>
+References: <537035@nixpkgs.nixlore.dev> <537035.rc3524998197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#discussion_r3524998197
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#discussion_r3524999597
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-```suggestion
-  meta = {
-    mainProgram = "tw";
-```
+~~And `versionCheckHook` if possible.~~
 
-otherwise lgtm
+EDIT: nevermind it's an unstable version.
