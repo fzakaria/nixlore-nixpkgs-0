@@ -1,13 +1,13 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "mslxl" <mslxl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-25.11] open-webui: 0.8.12 -> 0.9.5
-Date: Wed, 01 Jul 2026 11:25:06 +0000
-Message-ID: <520908.closed.1782905106@nixpkgs.nixlore.dev>
-In-Reply-To: <520908@nixpkgs.nixlore.dev>
-References: <520908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subminer: init at 0.15.0
+Date: Sun, 05 Jul 2026 15:51:39 +0000
+Message-ID: <521005.closed.1783266699@nixpkgs.nixlore.dev>
+In-Reply-To: <521005@nixpkgs.nixlore.dev>
+References: <521005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520908
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521005
+X-GitHub-Login: mslxl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
