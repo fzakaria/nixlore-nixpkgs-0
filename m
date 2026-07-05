@@ -1,40 +1,41 @@
 From: "Coca" <me@coca.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] space-station-14-launcher: add nix-update-script
-Date: Sun, 05 Jul 2026 11:36:09 +0000
-Message-ID: <538652.patch.d55366fd3768@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] space-station-14-launcher: 0.39.0 -> 0.39.1
+Date: Sun, 05 Jul 2026 11:36:10 +0000
+Message-ID: <538652.patch.6f8d1c82b951@nixpkgs.nixlore.dev>
 In-Reply-To: <538652@nixpkgs.nixlore.dev>
 References: <538652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538652/commits/d55366fd3768b601dc1b91537019b0e41dc9c3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538652/commits/6f8d1c82b9515cfd8b14485eb68506918c118506
 X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-update-script` is needed for releases which change `nugetDeps` to get automatically updated.
+Changelog (practically just one change): https://github.com/space-wizards/SS14.Launcher/compare/v0.39.0...v0.39.1
 ---
- pkgs/by-name/sp/space-station-14-launcher/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/sp/space-station-14-launcher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-index 09262aa781c7..437fbdf2b704 100644
+index 437fbdf2b704..93efed21473b 100644
 --- a/pkgs/by-name/sp/space-station-14-launcher/package.nix
 +++ b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   config,
-+  nix-update-script,
-   buildDotnetModule,
-   dotnetCorePackages,
-   fetchFromGitHub,
-@@ -133,6 +134,8 @@ buildDotnetModule rec {
-     icoFileToHiColorTheme SS14.Launcher/Assets/icon.ico ${pname} $out
-   '';
+@@ -40,7 +40,7 @@
+ }:
+ let
+   pname = "space-station-14-launcher";
+-  version = "0.39.0";
++  version = "0.39.1";
+ in
+ buildDotnetModule rec {
+   inherit pname;
+@@ -53,7 +53,7 @@ buildDotnetModule rec {
+     owner = "space-wizards";
+     repo = "SS14.Launcher";
+     tag = "v${version}";
+-    hash = "sha256-i5jcaB1wa+Toj6orpEQ9sK3EX1CLWadnhTEQDOU7QU4=";
++    hash = "sha256-u3tsPWAFMckWSHhiPqL50i9BMxR+VrLnpUSWGRRu9AA=";
+     fetchSubmodules = true;
+   };
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Launcher for Space Station 14, a multiplayer game about paranoia and disaster";
-     homepage = "https://spacestation14.io";
