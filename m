@@ -1,18 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix reproducibility of pnpm v11 store index
-Date: Sun, 05 Jul 2026 22:46:15 +0000
-Message-ID: <522703.c4887853926@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 22:48:14 +0000
+Message-ID: <522703.c4887859015@nixpkgs.nixlore.dev>
 In-Reply-To: <522703@nixpkgs.nixlore.dev>
 References: <522703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4887853926
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522703#issuecomment-4887859015
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This has now broken FOD hashes because of a SQLite update, as predicted.
+@gepbird There is currently a discussion on Matrix `#staging:nixos.org`.
 
-Can you expand on this? I've tried rebuilding a random pnpm 11 package's (`your_spotify`'s) `pnpmDeps` attribute that is using `fetcherVersion = 4` and it passed, so it correctly gave the same hash.
-With `fetcherVersion = 3` we stored the SQLite DB in the FOD that caused hash mismatches, that's why we're only storing a DB dump in `fetcherVersion = 4`.
+It's broken on staging-next following an update of SQLite from 3.51.2 to 3.53.1.
+
+EDIT:
+Uploading diff from Matrix so it's easier:
+https://github.com/user-attachments/assets/ecf3e32b-f031-47fd-bee1-ab1f403a7c30
+
+Credits to `@K900` for the screenshot
