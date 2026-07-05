@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interval-tree: 3.1.1 -> 3.1.2
-Date: Sun, 05 Jul 2026 15:52:57 +0000
-Message-ID: <537574.merged.1783266777@nixpkgs.nixlore.dev>
-In-Reply-To: <537574@nixpkgs.nixlore.dev>
-References: <537574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etcd_3_6: 3.6.12 -> 3.6.13, etcd_3_4: drop
+Date: Sun, 05 Jul 2026 15:57:39 +0000
+Message-ID: <537615.r4631577738@nixpkgs.nixlore.dev>
+In-Reply-To: <537615@nixpkgs.nixlore.dev>
+References: <537615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537615#pullrequestreview-4631577738
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e4160e9b67e388be69794b0075a48c0b0f44e58.
+Approved.
+
+Reviewed-by: DESPsyched <DESPsyched@users.noreply.github.com>
