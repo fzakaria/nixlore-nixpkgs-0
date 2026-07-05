@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] extism-js-core: mark as broken on darwin
-Date: Sun, 05 Jul 2026 17:16:01 +0000
-Message-ID: <538730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] extism-js-core: mark as broken on darwin
+Date: Sun, 05 Jul 2026 17:16:02 +0000
+Message-ID: <538730.patch.f29510d7306a@nixpkgs.nixlore.dev>
+In-Reply-To: <538730@nixpkgs.nixlore.dev>
+References: <538730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538730/commits/f29510d7306acace793d46cc4632bd81c2f70e40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529484.
+Build fails due to a linking error: "ld: library not found for -liconv".
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9524d71bd77c4022ed7d1329344e6870f1155851)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538730
-base-commit: 7368c19c88f9dd3cebed5077db06ddd874b232f3
+ pkgs/by-name/ex/extism-js-core/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ex/extism-js-core/package.nix b/pkgs/by-name/ex/extism-js-core/package.nix
+index f3942d3a1e6d..6b6963677b9e 100644
+--- a/pkgs/by-name/ex/extism-js-core/package.nix
++++ b/pkgs/by-name/ex/extism-js-core/package.nix
+@@ -79,6 +79,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   meta = {
++    # Fails to build on darwin due to libiconv linking failure (ld: library not found for -liconv)
++    # See https://github.com/NixOS/nixpkgs/pull/523442 for a (failed) attempt at fixing the issue
++    broken = stdenv.buildPlatform.isDarwin;
+     changelog = "https://github.com/extism/js-pdk/releases/tag/${finalAttrs.src.tag}";
+     description = "Write Extism plugins in JavaScript & TypeScript (WASM core)";
+     homepage = "https://github.com/extism/js-pdk";
