@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endless-sky: 0.11.1 -> 0.11.2
-Date: Sun, 05 Jul 2026 14:38:48 +0000
-Message-ID: <538685.patch.4cc3678229e1@nixpkgs.nixlore.dev>
-In-Reply-To: <538685@nixpkgs.nixlore.dev>
-References: <538685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.513.0 -> 1.517.0
+Date: Sun, 05 Jul 2026 14:44:11 +0000
+Message-ID: <538671.c4886428100@nixpkgs.nixlore.dev>
+In-Reply-To: <538671@nixpkgs.nixlore.dev>
+References: <538671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538685/commits/4cc3678229e16beb215aa4bc36b52373af5bcaef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538671#issuecomment-4886428100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/endless-sky/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/pkgs/by-name/en/endless-sky/package.nix b/pkgs/by-name/en/endless-sky/package.nix
-index 621bd36211b1..62fd93897ba6 100644
---- a/pkgs/by-name/en/endless-sky/package.nix
-+++ b/pkgs/by-name/en/endless-sky/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "endless-sky";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "endless-sky";
-     repo = "endless-sky";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QXLIHAAdpK6lvKv0471KsiB+B06RKUfYoUNYKi8NAlg=";
-+    hash = "sha256-v+0RrZqIkF849D8rmOhYS1kqeeCPRcBED+3VPSuhGF0=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isLinux [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
