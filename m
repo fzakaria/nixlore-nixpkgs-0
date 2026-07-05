@@ -1,41 +1,49 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsdist: reduce closure size
-Date: Sun, 05 Jul 2026 08:28:26 +0000
-Message-ID: <538599.c4885388620@nixpkgs.nixlore.dev>
-In-Reply-To: <538599@nixpkgs.nixlore.dev>
-References: <538599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rmapi: add wamserma to maintainers
+Date: Sun, 05 Jul 2026 08:30:54 +0000
+Message-ID: <538605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538599#issuecomment-4885388620
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538605
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+(cherry picked from commit fb6701387038bae58d90d02cfb3238413f66f758)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+## Things done
 
-Command: `nixpkgs-review pr 538599 --additional-package dnsdist.tests`
-Commit: [`10aa234f739501122b13f52feba0046d50cc8081`](https://github.com/NixOS/nixpkgs/commit/10aa234f739501122b13f52feba0046d50cc8081) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10aa234f739501122b13f52feba0046d50cc8081..pull/538599/head))
-Merge: [`7ca79905b326b961af66fb8f726d59fcd86ff237`](https://github.com/NixOS/nixpkgs/commit/7ca79905b326b961af66fb8f726d59fcd86ff237)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/28734455107/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- dnsdist
-- dnsdist.tests.base
-- dnsdist.tests.dnscrypt
-
----
-### `aarch64-linux`
-:x: 2 packages still failing to build (also failed on master):
-
-- dnsdist.tests.base
-- dnsdist.tests.dnscrypt
-:white_check_mark: 1 package built:
-
-- dnsdist
+GitHub: https://github.com/NixOS/nixpkgs/pull/538605
+base-commit: 0107eba9c6d808a876e09854ed21705913dd6549
