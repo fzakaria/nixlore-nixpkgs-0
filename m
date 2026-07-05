@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etcd_3_5: 3.5.31 -> 3.5.32
-Date: Sun, 05 Jul 2026 10:41:17 +0000
-Message-ID: <538640.patch.156c77537126@nixpkgs.nixlore.dev>
-In-Reply-To: <538640@nixpkgs.nixlore.dev>
-References: <538640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
+Date: Sun, 05 Jul 2026 10:41:47 +0000
+Message-ID: <538641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538640/commits/156c77537126c2a97e57374922b458b2a34170e8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88ce6ae2b57e54110e0f1f3adf23305c105f101d)
----
- pkgs/by-name/et/etcd_3_5/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Backport the upstream fix from SDL PR [#15938](https://github.com/libsdl-org/SDL/pull/15938).
 
-diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
-index 376ebcf8a0c3..98b60520ffb7 100644
---- a/pkgs/by-name/et/etcd_3_5/package.nix
-+++ b/pkgs/by-name/et/etcd_3_5/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- let
--  version = "3.5.31";
--  etcdSrcHash = "sha256-X3b1TBimNYo03fW0c5NeiD4uALMqtOQbJwPot11FCk8=";
--  etcdServerVendorHash = "sha256-1/XJGpyYuTsb+1hReksX5VyD+6xbKaiLA8520cDKc/4=";
--  etcdUtlVendorHash = "sha256-dUXAoIcOSlEbiSmy1M+oPaHt089gOttQwrB9ZhYc7v0=";
--  etcdCtlVendorHash = "sha256-l1j00Mzv1z021rfBbFZrIce2pifQyRkST0bkZhVoST0=";
-+  version = "3.5.32";
-+  etcdSrcHash = "sha256-pqCMgY5veIF5kQDjqTg9B7aSL+V6bdMZpc464wjTLMo=";
-+  etcdServerVendorHash = "sha256-FDzAF2J9wbRmQETvrdJK3gL4cfAhiiihb5EOrimE11M=";
-+  etcdUtlVendorHash = "sha256-0xfq7f7Xr3SWxiU8C1bWQPxdFvEaoIrlK+gX3hkd4ho=";
-+  etcdCtlVendorHash = "sha256-59e/TORi/XX+GXRjMO/45SMumYgrFbOHEXqV7sM72H8=";
- 
-   src = fetchFromGitHub {
-     owner = "etcd-io";
+The `testprocess` test assumes `SDL_CreateProcess` reports a missing executable synchronously.  On aarch64 QEMU-user under the Nix sandbox the function can instead spawn the process and report the failure through `SDL_WaitProcess` with a non-zero exit code.  The patch handles both paths so the test passes everywhere.
+
+Co-authored by AI: DeepSeek v4 Flash
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+### Reproduction
+
+Cross-compile SDL3 for aarch64 and run its full test suite:
+```bash
+nix build 'nixpkgs#pkgsCross.aarch64-multiplatform.sdl3' --no-link
+```
+Before the patch the `testprocess` test fails with `SDL_CreateProcess() should have failed`.  After the patch it passes:
+```
+      Start 23: testprocess
+16/25 Test #23: testprocess .............. Passed    1.74 sec
+100% tests passed, 0 tests failed out of 25
+```
+No test exclusions or `-E` ctest filters are needed — all 25 tests run and pass.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538641
+base-commit: fee9080b630409b7cc790206e5412e243c4287b3
