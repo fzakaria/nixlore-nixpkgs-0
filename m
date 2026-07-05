@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ai-edge-litert: unbreak
-Date: Sun, 05 Jul 2026 21:13:13 +0000
-Message-ID: <538661.c4887611475@nixpkgs.nixlore.dev>
-In-Reply-To: <538661@nixpkgs.nixlore.dev>
-References: <538661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "throttled: 0.11 -> 0.12"
+Date: Sun, 05 Jul 2026 21:13:58 +0000
+Message-ID: <538768.merged.1783286038@nixpkgs.nixlore.dev>
+In-Reply-To: <538768@nixpkgs.nixlore.dev>
+References: <538768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538661#issuecomment-4887611475
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you make sure to check the PR template checkboxes? Contributing and LLM policy are super relevant.
+Merged into master as 8de1e8ef53cb7d194c91c97db5c583b188391417.
