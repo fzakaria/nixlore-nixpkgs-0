@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libtmux: 0.60.0 -> 0.61.0
-Date: Sun, 05 Jul 2026 20:38:43 +0000
-Message-ID: <538777.patch.0670c0263ea5@nixpkgs.nixlore.dev>
-In-Reply-To: <538777@nixpkgs.nixlore.dev>
-References: <538777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.selectolax: 0.4.7 -> 0.4.10
+Date: Sun, 05 Jul 2026 20:38:45 +0000
+Message-ID: <538778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538777/commits/0670c0263ea58b265f878254d46c11c8a3eefc3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libtmux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #538770.
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index f9fbb25f1f5c..159c63b7430c 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "libtmux";
--  version = "0.60.0";
-+  version = "0.61.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tmux-python";
-     repo = "libtmux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1h+qkQDYRwP2peMOvKC1kk4DFcG4cwuBApsF8MmkWbo=";
-+    hash = "sha256-ZhVwe6JQTDQDozHHOpwkzWsfSxiP43W4asRngokC7gU=";
-   };
- 
-   patches = [ ./0001-fix-test_control_mode_stdout_preserves_non_ascii_out.patch ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538778
+base-commit: c387489856353b6a83488a2b6a7b8db2dc61202b
