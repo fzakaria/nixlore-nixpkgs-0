@@ -1,162 +1,30 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: move derivation attributes out of passthru
-Date: Sun, 05 Jul 2026 18:18:55 +0000
-Message-ID: <538743.patch.5c4622e44965@nixpkgs.nixlore.dev>
-In-Reply-To: <538743@nixpkgs.nixlore.dev>
-References: <538743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.19.0 -> 29.20.0
+Date: Sun, 05 Jul 2026 18:19:15 +0000
+Message-ID: <538602.c4887114100@nixpkgs.nixlore.dev>
+In-Reply-To: <538602@nixpkgs.nixlore.dev>
+References: <538602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538743/commits/5c4622e44965c4dfbb0b0e2c6648ddbc83c7a578
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538602#issuecomment-4887114100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Referncing attrisbutes in passthru defeats the purpose of passthru. Move
-those attributes to the derivation to simplify.
+@olillin wants to merge this PR.
 
-Note that this does change the derivation hash, as previously these
-attributes were not part of the derivation itself.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: olillin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: olillin is a maintainer of all touched packages on the master branch.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/im/immich/package.nix | 102 ++++++++++++++---------------
- 1 file changed, 51 insertions(+), 51 deletions(-)
-
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index b39e88a2eab5..60098416dcfb 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -197,8 +197,8 @@ stdenv.mkDerivation (finalAttrs: {
-     \) -exec rm -r {} +
- 
-     mkdir -p "$packageOut/build/plugins"
--    ln -s '${finalAttrs.passthru.plugin-core}' "$packageOut/build/plugins/immich-plugin-core"
--    ln -s '${finalAttrs.passthru.web}' "$packageOut/build/www"
-+    ln -s '${finalAttrs.plugin-core}' "$packageOut/build/plugins/immich-plugin-core"
-+    ln -s '${finalAttrs.web}' "$packageOut/build/www"
-     ln -s '${geodata}' "$packageOut/build/geodata"
- 
-     echo '${builtins.toJSON buildLock}' > "$packageOut/build/build-lock.json"
-@@ -222,72 +222,72 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru = {
--    tests = {
--      inherit (nixosTests) immich immich-vectorchord-reindex;
--    };
-+  plugin-core = stdenv.mkDerivation {
-+    pname = "immich-plugin-core";
-+    inherit (finalAttrs) version src pnpmDeps;
- 
--    machine-learning = immich-machine-learning.override {
--      immich = finalAttrs.finalPackage;
--    };
-+    nativeBuildInputs = [
-+      binaryen
-+      extism-js
-+      nodejs
-+      pnpmConfigHook
-+      pnpm
-+    ];
- 
--    plugin-core = stdenv.mkDerivation {
--      pname = "immich-plugin-core";
--      inherit (finalAttrs) version src pnpmDeps;
-+    buildPhase = ''
-+      runHook preBuild
- 
--      nativeBuildInputs = [
--        binaryen
--        extism-js
--        nodejs
--        pnpmConfigHook
--        pnpm
--      ];
-+      pnpm --filter @immich/plugin-core... build
- 
--      buildPhase = ''
--        runHook preBuild
-+      runHook postBuild
-+    '';
- 
--        pnpm --filter @immich/plugin-core... build
-+    installPhase = ''
-+      runHook preInstall
- 
--        runHook postBuild
--      '';
-+      cd packages/plugin-core
-+      mkdir $out
-+      cp -r dist manifest.json $out
- 
--      installPhase = ''
--        runHook preInstall
-+      runHook postInstall
-+    '';
-+  };
- 
--        cd packages/plugin-core
--        mkdir $out
--        cp -r dist manifest.json $out
-+  web = stdenv.mkDerivation {
-+    pname = "immich-web";
-+    inherit (finalAttrs) version src pnpmDeps;
- 
--        runHook postInstall
--      '';
--    };
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpmConfigHook
-+      pnpm
-+    ];
- 
--    web = stdenv.mkDerivation {
--      pname = "immich-web";
--      inherit (finalAttrs) version src pnpmDeps;
-+    buildPhase = ''
-+      runHook preBuild
- 
--      nativeBuildInputs = [
--        nodejs
--        pnpmConfigHook
--        pnpm
--      ];
-+      pnpm --filter immich-web... build
- 
--      buildPhase = ''
--        runHook preBuild
-+      runHook postBuild
-+    '';
- 
--        pnpm --filter immich-web... build
-+    installPhase = ''
-+      runHook preInstall
- 
--        runHook postBuild
--      '';
-+      cd web
-+      cp -r build $out
- 
--      installPhase = ''
--        runHook preInstall
-+      runHook postInstall
-+    '';
-+  };
- 
--        cd web
--        cp -r build $out
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) immich immich-vectorchord-reindex;
-+    };
- 
--        runHook postInstall
--      '';
-+    machine-learning = immich-machine-learning.override {
-+      immich = finalAttrs.finalPackage;
-     };
- 
-     inherit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
