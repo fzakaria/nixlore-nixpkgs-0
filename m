@@ -1,37 +1,30 @@
-From: "bloominstrong" <github@mail.bloominstrong.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvpn: 2.6.19 -> 2.6.21
-Date: Sun, 05 Jul 2026 15:47:51 +0000
-Message-ID: <538714.patch.670dd202a7aa@nixpkgs.nixlore.dev>
-In-Reply-To: <538714@nixpkgs.nixlore.dev>
-References: <538714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.54.0 -> 0.55.1
+Date: Sun, 05 Jul 2026 15:48:25 +0000
+Message-ID: <538692.c4886620299@nixpkgs.nixlore.dev>
+In-Reply-To: <538692@nixpkgs.nixlore.dev>
+References: <538692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538714/commits/670dd202a7aa6c1c5644c5b2c890defe6661adc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538692#issuecomment-4886620299
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f4085e39b364e312210826d302da58d30f48b15b)
----
- pkgs/tools/networking/openvpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index bee9e1744aba..a61d981d53f0 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -23,11 +23,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvpn";
--  version = "2.6.19";
-+  version = "2.6.21";
- 
-   src = fetchurl {
-     url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
--    hash = "sha256-E3AlJvaHwYslQMGj8uGJGHuqplIR7c9/9ncvpp8FNs8=";
-+    hash = "sha256-JMthheVEpHMj1nmLA9OfI2fZbyJ77pzRVD6O1Sgxmxc=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
