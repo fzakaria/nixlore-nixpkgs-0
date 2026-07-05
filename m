@@ -1,15 +1,28 @@
-From: "panasenco" <panasenco@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picasim: init at 1.4.0
-Date: Sun, 05 Jul 2026 04:22:21 +0000
-Message-ID: <538531.c4884814808@nixpkgs.nixlore.dev>
-In-Reply-To: <538531@nixpkgs.nixlore.dev>
-References: <538531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.{rocshmem,hipsparselt}: init at 7.2.3
+Date: Sun, 05 Jul 2026 04:23:10 +0000
+Message-ID: <538426.c4884816528@nixpkgs.nixlore.dev>
+In-Reply-To: <538426@nixpkgs.nixlore.dev>
+References: <538426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538531#issuecomment-4884814808
-X-GitHub-Login: panasenco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538426#issuecomment-4884816528
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand what happened, I force pushed a description change and it now says I closed the PR? :/
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538426`
+Commit: `b04589a1a95b547de84e3f269ea8cef4e719ed4c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rocmPackages.hipsparselt
+- rocmPackages.rocshmem
