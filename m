@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] syncthing: 2.0.15 -> 2.1.0
-Date: Sun, 05 Jul 2026 19:06:07 +0000
-Message-ID: <538396.merged.1783278367@nixpkgs.nixlore.dev>
-In-Reply-To: <538396@nixpkgs.nixlore.dev>
-References: <538396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-26.05] tmux: 3.7 -> 3.7b, tmuxp: 1.71.0 -> 1.73.0, python3Packages.libtmux: 0.59.0 -> 0.60.0
+Date: Sun, 05 Jul 2026 19:06:46 +0000
+Message-ID: <538510.c4887258049@nixpkgs.nixlore.dev>
+In-Reply-To: <538510@nixpkgs.nixlore.dev>
+References: <538510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538396
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538510#issuecomment-4887258049
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 00b5091540489f69978a9f3a16d819a34fc5780a.
+> The version update info in the commit messages does not match the actual changes, should these be corrected, @otavio?
+
+I prefer this to be just cherry-picking, so we are really doing the backports.
