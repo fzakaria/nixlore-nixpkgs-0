@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 3.129.0 -> 3.130.0
-Date: Sun, 05 Jul 2026 04:02:41 +0000
-Message-ID: <538569.patch.46c1fd7cb8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <538569@nixpkgs.nixlore.dev>
-References: <538569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.05] yt-dlp: 2026.06.09 -> 2026.07.04
+Date: Sun, 05 Jul 2026 04:05:02 +0000
+Message-ID: <538570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538569/commits/46c1fd7cb8a2439e8ba0053ecca64ae3a32fbeaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkite-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #538528.
 
-diff --git a/pkgs/by-name/bu/buildkite-agent/package.nix b/pkgs/by-name/bu/buildkite-agent/package.nix
-index 1ff9748cd993..c4032258dfe3 100644
---- a/pkgs/by-name/bu/buildkite-agent/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent/package.nix
-@@ -14,13 +14,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "buildkite-agent";
--  version = "3.129.0";
-+  version = "3.130.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k1q/7KRaIv5SE7CYFAzV8JB+czmX/bvwBp8JY9t77tI=";
-+    hash = "sha256-KSq+1IcasUQEaexQ2D9Vay7V+FBIcMk/fePqMXEGt9M=";
-   };
- 
-   vendorHash = "sha256-lRh5cAbg2yr+nvIaSRg3tG0tLvl7aDjyIoIjS1BvXNM=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538570
+base-commit: 156edf08c576a23c816013aa23bb83ed3de6650a
