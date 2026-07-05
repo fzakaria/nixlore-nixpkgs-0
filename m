@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD RDNA3 fails to load driver, falls back to software renderer (swrast)
-Date: Sun, 05 Jul 2026 16:14:53 +0000
-Message-ID: <538006.c4886697933@nixpkgs.nixlore.dev>
-In-Reply-To: <538006@nixpkgs.nixlore.dev>
-References: <538006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] electron_43: init at 43.1.0, electron-{bin,chromedriver}: drop x86_64-darwin support
+Date: Sun, 05 Jul 2026 16:36:05 +0000
+Message-ID: <537831.c4886758269@nixpkgs.nixlore.dev>
+In-Reply-To: <537831@nixpkgs.nixlore.dev>
+References: <537831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538006#issuecomment-4886697933
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537831#issuecomment-4886758269
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither of the "issues" you're describing are actual issues.
+> Thanks to emilylange for the host_cpu fix.
+
+Co-Authored-By?
