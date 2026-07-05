@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] seafile-client: 9.0.15 -> 9.0.20
-Date: Sun, 05 Jul 2026 17:33:26 +0000
-Message-ID: <538721.merged.1783272806@nixpkgs.nixlore.dev>
-In-Reply-To: <538721@nixpkgs.nixlore.dev>
-References: <538721@nixpkgs.nixlore.dev>
+Subject: Feature Request/Suggestion/RFC: `meta.antiFeatures`
+Date: Sun, 05 Jul 2026 17:34:01 +0000
+Message-ID: <538734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538734
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 271e306f5924381cecc9b6e384c92fa58f9d6b5c.
+There are a number of... qualities... a program might posses that some users might not want. For example, while most nixpkgs packages disable telemetry where possible, some derivations that depend on upstream builds for various reasons (e.g. `firefox`, `vscode`) do not have telemetry disabled by default.
+
+F-Droid is a good example, and also has a list of other anti-features that might be worth including: https://f-droid.org/docs/Anti-Features/, although the unfree &lt;insert thing here&gt;, no source since, and known vulnerability can be handled in nixpkgs using existing mechanisms. But the "Tethered Network Services", "Ads", and "Tracking" (although I would prefer "Telemetry") anti-features are probably worth bringing in.
+
+Finally, in the context of NUR, I'd like to avoid limiting what people can package. One category of things that I guess it's possible someone might want to package that I would otherwise have to disallow is malware. I'd like a way for people to mark derivations as containing malware; this seems like a good mechanism to do that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/538734
