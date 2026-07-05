@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogh: 365 -> 366
-Date: Sun, 05 Jul 2026 16:32:01 +0000
-Message-ID: <538722.patch.fe64951affa1@nixpkgs.nixlore.dev>
-In-Reply-To: <538722@nixpkgs.nixlore.dev>
-References: <538722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtme-ng: init at 1.41
+Date: Sun, 05 Jul 2026 16:43:50 +0000
+Message-ID: <538709.c4886780405@nixpkgs.nixlore.dev>
+In-Reply-To: <538709@nixpkgs.nixlore.dev>
+References: <538709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538722/commits/fe64951affa1c4f228611cb6b9d670311a8f0725
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538709#issuecomment-4886780405
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-index 695ac6dd2bd8..2a14bb73c7da 100644
---- a/pkgs/by-name/go/gogh/package.nix
-+++ b/pkgs/by-name/go/gogh/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gogh";
--  version = "365";
-+  version = "366";
- 
-   src = fetchFromGitHub {
-     owner = "Gogh-Co";
-     repo = "Gogh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qK3E7ceeVqBgJ8rSotfH3K9WpxE5dS/h4a7Ml5qwlS0=";
-+    hash = "sha256-YJLWscXslIK1NKM4hhrKT/kKQJof0Vn6uCtkcuZ3vUw=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 538709`
+Commit: [`af50e095861c179d5ce15cc70451333510afccb5`](https://github.com/NixOS/nixpkgs/commit/af50e095861c179d5ce15cc70451333510afccb5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af50e095861c179d5ce15cc70451333510afccb5..pull/538709/head))
+Merge: [`18bfd99ed8b6243898420f0e2b47e91ca7a6043d`](https://github.com/NixOS/nixpkgs/commit/18bfd99ed8b6243898420f0e2b47e91ca7a6043d)
+
+Triggered by @alexandru0-dev (45104896)
+Logs: https://github.com/alexandru0-dev/nixpkgs-review-gha/actions/runs/28747698593/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- virtme-ng
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- virtme-ng
