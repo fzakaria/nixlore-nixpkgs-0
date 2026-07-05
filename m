@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snip: 0.15.0 -> 0.20.0
-Date: Sat, 04 Jul 2026 19:50:37 +0000
-Message-ID: <534383.merged.1783194637@nixpkgs.nixlore.dev>
-In-Reply-To: <534383@nixpkgs.nixlore.dev>
-References: <534383@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: realvnc-vnc-viewer
+Date: Sun, 05 Jul 2026 07:40:53 +0000
+Message-ID: <534133.c4885271242@nixpkgs.nixlore.dev>
+In-Reply-To: <534133@nixpkgs.nixlore.dev>
+References: <534133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534383
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534133#issuecomment-4885271242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a748f3d84cc02a2f59b3a35e44d66a2c8668aae.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-auto-upgrade-failing-on-two-systems-26-05/78759/4
