@@ -1,27 +1,65 @@
-From: "benjajaja" <benjajaja@users.noreply.github.com>
+From: =?utf-8?q?Benjamin_Gro=C3=9Fe?= <ste3ls@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mdfried: 0.15.0 -> 0.22.4 [backport to 26.05]
-Date: Sun, 05 Jul 2026 10:07:05 +0000
-Message-ID: <538634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mdfried: 0.15.0 -> 0.22.0
+Date: Sun, 05 Jul 2026 10:07:06 +0000
+Message-ID: <538634.patch.aa43d4f0f7b4@nixpkgs.nixlore.dev>
+In-Reply-To: <538634@nixpkgs.nixlore.dev>
+References: <538634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538634/commits/aa43d4f0f7b46cdac9367cad52ea3ef4bda36186
 X-GitHub-Login: benjajaja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of master commits to release-26.05, cherry-picked with `-x`:
-
-- `25fa18a45834` — mdfried: 0.15.0 -> 0.22.0
-- `1c95683621db` — mdfried: 0.22.0 -> 0.22.2
-- `9b73ac2bfce5` — mdfried: add pdf support
-- `32f67766fba3` — mdfried: 0.22.2 -> 0.22.4
-- `4af074100f49` — mdfried: move env variables into env for structuredAttrs
-
-No breaking changes; adds new features (syntax highlighting, image rendering improvements, PDF rendering via mupdf).
-
-Resolves #538621
-
+(cherry picked from commit 25fa18a4583468182996aff915abd7e0a335e758)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538634
-base-commit: 25bcde80dd605c73bf4d4b8b0c220af9d92fd8d5
+ pkgs/by-name/md/mdfried/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
+index 28e7059e2cac..2291edeeeba0 100644
+--- a/pkgs/by-name/md/mdfried/package.nix
++++ b/pkgs/by-name/md/mdfried/package.nix
+@@ -2,23 +2,38 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  chafa,
++  glib,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdfried";
+-  version = "0.15.0";
++  version = "0.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "benjajaja";
+     repo = "mdfried";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V++xkJBnTlqzcsw6BDkrqScIV+phzxyDqQXcV34L4ps=";
++    hash = "sha256-zJSh5g1FkR/nqk2qj22Xo8qIOjwyF346PM4KOUOCBBo=";
+   };
+ 
+-  cargoHash = "sha256-qnsJkwAmBcakYcoqGdYRqfN6e46PG5IH6SAXLvy3mM8=";
++  cargoHash = "sha256-2wwaEKknnxX6QuE+6udHL2GTOuPpS1oqRI+b3aP0e1I=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    chafa
++    glib
++  ];
+ 
+   doCheck = true;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Markdown viewer TUI for the terminal, with big text and image rendering";
+     homepage = "https://github.com/benjajaja/mdfried";
