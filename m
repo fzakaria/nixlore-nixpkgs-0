@@ -1,27 +1,45 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] silicate: init at 1.1
-Date: Sun, 05 Jul 2026 07:11:54 +0000
-Message-ID: <538593.rc3524461697@nixpkgs.nixlore.dev>
-In-Reply-To: <538593.patch.ef69af4b16c5@nixpkgs.nixlore.dev>
-References: <538593@nixpkgs.nixlore.dev> <538593.patch.ef69af4b16c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.142.3 -> 0.142.5
+Date: Sun, 05 Jul 2026 07:13:10 +0000
+Message-ID: <538566.c4885202765@nixpkgs.nixlore.dev>
+In-Reply-To: <538566@nixpkgs.nixlore.dev>
+References: <538566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538593#discussion_r3524461697
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538566#issuecomment-4885202765
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/silicate/default.nix b/pkgs/tools/security/silicate/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  buildInputs = [ openssl ];
-> +
-> +  meta = with lib; {
-> +    description = "Simple password manager built for speed";
-> +    homepage = "https://silicate.maariz.org";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ pure-sagacity ];
+## :white_check_mark: `nixpkgs-review` result
 
-The maintainer attribute `pure-sagacity` does not exist in `maintainers/maintainer-list.nix`, so this will fail evaluation. Either add yourself to `maintainers/maintainer-list.nix` (preferred) or remove/change this to an existing maintainer entry.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 538566`
+Commit: [`38bc3d8f2cac3d221b0a8918432fd2f22872783d`](https://github.com/NixOS/nixpkgs/commit/38bc3d8f2cac3d221b0a8918432fd2f22872783d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38bc3d8f2cac3d221b0a8918432fd2f22872783d..pull/538566/head))
+Merge: [`9b130961e7d1c970f6ea3b74fdd9801483db2fef`](https://github.com/NixOS/nixpkgs/commit/9b130961e7d1c970f6ea3b74fdd9801483db2fef)
+
+Triggered by @jeafleohj (26931381)
+Logs: https://github.com/jeafleohj/nixpkgs-review-gha/actions/runs/28731259322/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
