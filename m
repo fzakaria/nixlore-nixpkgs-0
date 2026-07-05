@@ -1,68 +1,45 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] various: move aliases to aliases.nix #1
-Date: Sun, 05 Jul 2026 19:16:00 +0000
-Message-ID: <538754@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] octodns-providers: move alias to aliases.nix
+Date: Sun, 05 Jul 2026 19:16:01 +0000
+Message-ID: <538754.patch.b7cf65ac4a5d@nixpkgs.nixlore.dev>
+In-Reply-To: <538754@nixpkgs.nixlore.dev>
+References: <538754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538754/commits/b7cf65ac4a5d737e85632206d6b5ba3c4999944c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the package aliasing in `pkgs/top-level/aliases.nix` by moving several package aliases from `all-packages.nix` to `aliases.nix`. This centralizes alias management and improves maintainability. The changes affect a range of developer tools and system utilities, especially within the .NET ecosystem and Elastic Beats stack, as well as a few other commonly used packages.
-
-**Key changes:**
-
-**.NET ecosystem aliases:**
-* Added aliases for various .NET SDK, runtime, and ASP.NET Core versions (e.g., `dotnet-sdk_6`, `dotnet-runtime_8`, `dotnet-aspnetcore_11`, etc.) in `aliases.nix`, all pointing to their respective `dotnetCorePackages` entries. This removes their definitions from `all-packages.nix` and consolidates them in the alias map. (`[[1]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R673-R693)`, `[[2]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L395-L419)`)
-
-**Elastic Beats stack aliases:**
-* Added aliases for `auditbeat`, `filebeat`, `heartbeat`, `metricbeat`, and `packetbeat`, each redirected to their version 7 counterparts (e.g., `auditbeat7`) in `aliases.nix`. These were also removed from `all-packages.nix`. (`[[1]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R346)`, `[[2]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R792)`, `[[3]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R1040)`, `[[4]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R1534)`, `[[5]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R1780)`, `[[6]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1428-L1433)`)
-
-**Developer tool aliases:**
-* Moved aliases for tools like `ammonite`, `androidsdk`, `git-autofixup`, `github-cli`, `gitRepo`, and `winbox` from `all-packages.nix` to `aliases.nix`, ensuring all such mappings are now handled consistently. (`[[1]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R291)`, `[[2]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R300)`, `[[3]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R935-R939)`, `[[4]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R2407)`, `[[5]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1259)`, `[[6]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1403-L1404)`, `[[7]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1111-L1112)`, `[[8]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1087-L1088)`, `[[9]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1101-L1102)`, `[[10]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1040-L1041)`)
-
-**Other package alias updates:**
-* Added or updated aliases for `mysql-shell` and `octodns-providers`, moving them from `all-packages.nix` to `aliases.nix`. (`[[1]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R1602)`, `[[2]](diffhunk://#diff-29ed0f5fda84c91253503c1664d60a194a324e29518d472adf846f30b8db52e3R1722)`, `[[3]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L484-L485)`, `[[4]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L370-L371)`)
-
-**Cleanup and consistency:**
-* Removed the now-redundant alias definitions from `all-packages.nix` to prevent duplication and ensure all aliases are managed in one place. (`[[1]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L395-L419)`, `[[2]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L484-L485)`, `[[3]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1040-L1041)`, `[[4]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1087-L1088)`, `[[5]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1101-L1102)`, `[[6]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1111-L1112)`, `[[7]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1259)`, `[[8]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1403-L1404)`, `[[9]](diffhunk://#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22L1428-L1433)`)
-
-This refactor improves the maintainability of the package set by ensuring all aliases are defined in a single location.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Gemini 3.1 Pro
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538754
-base-commit: 4a18a3f445f488881474c5ad7865cbc8595416c3
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 05a043d8e174..dc787313796c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1688,6 +1688,7 @@ mapAliases {
+   obexfs = throw "'obexfs'  has been removed as it was unmaintained upstream"; # Added 2026-05-31
+   obliv-c = throw "obliv-c has been removed from Nixpkgs, as it has been unmaintained upstream for 4 years and does not build with supported GCC versions"; # Added 2025-08-18
+   oclgrind = throw "oclgrind has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
++  octodns-providers = octodns.providers; # Added 2026-07-05
+   oguri = throw "'oguri' has been removed from nixpkgs because the upstream repository was archived. Please see https://github.com/vilhalmer/oguri#notice-unmaintained for upstream's suggested replacements."; # Added 2026-05-04
+   oil = throw "'oil' has been renamed to/replaced by 'oils-for-unix'"; # Converted to throw 2025-10-27
+   olaris-server = throw "'olaris-server' has been removed as it failed to build since 2024"; # Added 2026-01-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 287d06540253..b79c366b144e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -367,8 +367,6 @@ with pkgs;
+ 
+   deviceTree = callPackage ../os-specific/linux/device-tree { };
+ 
+-  octodns-providers = octodns.providers;
+-
+   oletools = with python3.pkgs; toPythonApplication oletools;
+ 
+   ollama-cpu = callPackage ../by-name/ol/ollama/package.nix { acceleration = false; };
