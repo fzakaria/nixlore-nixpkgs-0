@@ -1,27 +1,29 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Sun, 05 Jul 2026 23:21:19 +0000
-Message-ID: <501943.rc3525806428@nixpkgs.nixlore.dev>
-In-Reply-To: <501943.rc3525204658@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev> <501943.rc3525204658@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 23:23:57 +0000
+Message-ID: <501943.rc3525814498@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.rc3525197946@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.rc3525197946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3525806428
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3525814498
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
-> @@ -250,16 +303,27 @@ in
+> @@ -13,7 +13,21 @@ let
 > [...]
->        environment.RUST_LOG = cfg.logLevel;
->        serviceConfig = {
-> -        User = defaultUser;
-> -        Group = defaultUser;
-> -        ExecStart = "${cfg.package}/bin/syncserver --config ${configFile}";
-> +        User = cfg.database.user;
-> +        Group = cfg.database.user;
-> +        ExecStart = "${syncserver}/bin/syncserver --config ${configFile}";
+> +  dbIsMySQL = cfg.database.type == "mysql";
+> +  dbIsPostgreSQL = cfg.database.type == "postgresql";
+> +
+> +  dbURL =
+> +    if dbIsMySQL then
+> +      "mysql://${cfg.database.user}@${cfg.database.host}/${cfg.database.name}${lib.optionalString dbIsLocal "?socket=/run/mysqld/mysqld.sock"}"
+> +    else
+> +      "postgres://${cfg.database.user}@${cfg.database.host}/${cfg.database.name}${lib.optionalString dbIsLocal "?host=/run/postgresql"}";
 
-Done
+But then we have no user/group. Sigh.
+
+I think we should look for prior art in other modules.
