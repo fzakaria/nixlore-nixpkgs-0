@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "l0r3v" <l0r3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
-Date: Sun, 05 Jul 2026 18:07:49 +0000
-Message-ID: <538223.c4887081948@nixpkgs.nixlore.dev>
-In-Reply-To: <538223@nixpkgs.nixlore.dev>
-References: <538223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cider-2: minor fixes and cleanup
+Date: Sun, 05 Jul 2026 18:16:41 +0000
+Message-ID: <538337.r4631756503@nixpkgs.nixlore.dev>
+In-Reply-To: <538337@nixpkgs.nixlore.dev>
+References: <538337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#issuecomment-4887081948
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538337#pullrequestreview-4631756503
+X-GitHub-Login: l0r3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t care if this one succeed the one I proposed. I was just excited to see them leave Microsoft-owned GitHub. I think there might be value in adding specifically the SDL3 packages just from a UX standpoint, but maybe a new release isn’t cut yet since it’s being dogfooded.
+Approved.
+
+Reviewed-by: l0r3v <l0r3v@users.noreply.github.com>
