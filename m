@@ -1,20 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tw: init at 0-unstable-2026-06-23
-Date: Sun, 05 Jul 2026 12:57:16 +0000
-Message-ID: <537035.r4631350415@nixpkgs.nixlore.dev>
-In-Reply-To: <537035@nixpkgs.nixlore.dev>
-References: <537035@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 13:43:57 +0000
+Message-ID: <537035.rc3524998197@nixpkgs.nixlore.dev>
+In-Reply-To: <537035.patch.8ea5e3ec1c2a@nixpkgs.nixlore.dev>
+References: <537035@nixpkgs.nixlore.dev> <537035.patch.8ea5e3ec1c2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#pullrequestreview-4631350415
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#discussion_r3524998197
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/tw/default.nix b/pkgs/development/ocaml-modules/tw/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    dune install --prefix=$bin --libdir=$lib/lib/ocaml/${ocaml.version}/site-lib
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
 
-LGTM!
-Can you have a quick look @stepbrobd pls?
+```suggestion
+  meta = {
+    mainProgram = "tw";
+```
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+otherwise lgtm
