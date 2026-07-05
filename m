@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11: legacy_580 fails to build with linux 7.1.2 due to missing linux/of_gpio.h
-Date: Sun, 05 Jul 2026 16:30:17 +0000
-Message-ID: <538659.closed.1783269017@nixpkgs.nixlore.dev>
-In-Reply-To: <538659@nixpkgs.nixlore.dev>
-References: <538659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] seafile-client: 9.0.15 -> 9.0.20
+Date: Sun, 05 Jul 2026 16:31:26 +0000
+Message-ID: <538721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538659
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538721
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.05`, triggered by a label in #538242.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538721
+base-commit: 7368c19c88f9dd3cebed5077db06ddd874b232f3
