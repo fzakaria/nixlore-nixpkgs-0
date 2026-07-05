@@ -1,49 +1,36 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ci: update pinned
-Date: Sun, 05 Jul 2026 13:43:30 +0000
-Message-ID: <538674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ci/update-pinned.sh: import Nixpkgs relative to script
+Date: Sun, 05 Jul 2026 13:43:31 +0000
+Message-ID: <538674.patch.37aac0fb06e2@nixpkgs.nixlore.dev>
+In-Reply-To: <538674@nixpkgs.nixlore.dev>
+References: <538674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538674/commits/37aac0fb06e2ca890d463b35af6d45bad44a9f91
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **ci/update-pinned.sh: import Nixpkgs relative to script**
+Paths within a --expr expression are relative to the script file,
+while relative paths in NIX_PATH are relative to the caller's CWD.
 
-Follow up to #529691, which switched from using whatever `nixpkgs` is on the impure system `NIX_PATH` to a local import, this commit improves that by making the import work regardless of CWD when executing `update-pinned.sh`. Previously, running `./ci/update-pinned.sh` from outside the `ci` directory would fail.
+We want the Nixpkgs import to be relative to update-pinned.sh itself,
+so that it does not matter where it's executed from.
 
-- **ci: nix_2_28 → stable**
-
-Extract the ci changes that were dropped from https://github.com/NixOS/nixpkgs/pull/536372, which are needed for the bump.
-
-- **ci: update pinned**
-
-Update pinned Nixpkgs to latest `nixpkgs-unstable` (6edbf1a6a03e75886a6609c088801a0856449e88), which includes https://github.com/NixOS/nixpkgs/pull/538443 and https://github.com/NixOS/nixpkgs/pull/533944.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of `ci/update-pinned.sh`
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See https://github.com/NixOS/nixpkgs/issues/425551
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538674
-base-commit: 55fe44650a3f28ae74a6e9edb694224ca94430cd
+ ci/update-pinned.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/update-pinned.sh b/ci/update-pinned.sh
+index 69ba7df9131d..51c99b0da98d 100755
+--- a/ci/update-pinned.sh
++++ b/ci/update-pinned.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p npins -I nixpkgs=../
++#!nix-shell -i bash -E 'with import ../. {}; mkShell { packages = [ npins ]; }'
+ 
+ set -euo pipefail
+ 
