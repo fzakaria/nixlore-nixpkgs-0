@@ -1,49 +1,24 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hardware/facter: enable tlp for laptops if power-profiles-daemon is disabled
-Date: Sun, 05 Jul 2026 15:29:07 +0000
-Message-ID: <538704.patch.850ee509e2dd@nixpkgs.nixlore.dev>
-In-Reply-To: <538704@nixpkgs.nixlore.dev>
-References: <538704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers: fix wrong githubId and github for aaravrav
+Date: Sun, 05 Jul 2026 15:30:45 +0000
+Message-ID: <538705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538704/commits/850ee509e2dd67029e9cc939b6a24823d7a392fd
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/facter/default.nix |  1 +
- nixos/modules/hardware/facter/laptop.nix  | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 nixos/modules/hardware/facter/laptop.nix
+Bot-based backport to `release-26.05`, triggered by a label in #538697.
 
-diff --git a/nixos/modules/hardware/facter/default.nix b/nixos/modules/hardware/facter/default.nix
-index 0321c0316d06..5cff19783480 100644
---- a/nixos/modules/hardware/facter/default.nix
-+++ b/nixos/modules/hardware/facter/default.nix
-@@ -16,6 +16,7 @@
-     ./firmware.nix
-     ./graphics
-     ./keyboard.nix
-+    ./laptop.nix
-     ./networking
-     ./system.nix
-     ./virtualisation.nix
-diff --git a/nixos/modules/hardware/facter/laptop.nix b/nixos/modules/hardware/facter/laptop.nix
-new file mode 100644
-index 000000000000..1c78016bdd67
---- /dev/null
-+++ b/nixos/modules/hardware/facter/laptop.nix
-@@ -0,0 +1,11 @@
-+{ config, lib, ... }:
-+let
-+  inherit (config.hardware.facter) report;
-+in
-+{
-+  config =
-+    lib.mkIf (config.hardware.facter.enable && report.hardware.system.form_factor == "laptop")
-+      {
-+        services.tlp.enable = lib.mkDefault (!config.services.power-profiles-daemon.enable);
-+      };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538705
+base-commit: 377dde1486a48582398d1e1f0f65ba47bd2d5c0e
