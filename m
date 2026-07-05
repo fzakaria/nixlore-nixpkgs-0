@@ -1,15 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 149.0.7827.201 -> 150.0.7871.47 (Darwin only)
-Date: Sun, 05 Jul 2026 16:05:58 +0000
-Message-ID: <538710.merged.1783267558@nixpkgs.nixlore.dev>
-In-Reply-To: <538710@nixpkgs.nixlore.dev>
-References: <538710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] ci: update pinned
+Date: Sun, 05 Jul 2026 16:06:06 +0000
+Message-ID: <538699.rc3525194931@nixpkgs.nixlore.dev>
+In-Reply-To: <538699.patch.eddcb5f22850@nixpkgs.nixlore.dev>
+References: <538699@nixpkgs.nixlore.dev> <538699.patch.eddcb5f22850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538710
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538699#discussion_r3525194931
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7368c19c88f9dd3cebed5077db06ddd874b232f3.
+> diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+> @@ -9,7 +9,6 @@
+>    pkgsBB ? pkgs.pkgsBuildBuild,
+>    nix ? pkgs-nixVersions.stable,
+>    nixVersions ? [
+> -    pkgs-nixVersions.nix_2_28
+
+For `parse` we did:
+```diff
+- pkgs-nixVersions.nix_2_28
++ pkgs-nixVersions.stable
+```
+
+Here, that may not be relevant because we already have `nix ? pkgs-nixVersions.stable` on L10, but I'm not sure whether we'd still want to test `stable` when `nix` is defined as something else?
