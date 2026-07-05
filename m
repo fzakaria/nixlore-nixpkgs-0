@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] home-assistant: 2026.6.4 -> 2026.7.1
-Date: Sun, 05 Jul 2026 09:38:23 +0000
-Message-ID: <538525.c4885562947@nixpkgs.nixlore.dev>
-In-Reply-To: <538525@nixpkgs.nixlore.dev>
-References: <538525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.8.4 -> 0.8.23
+Date: Sun, 05 Jul 2026 09:51:26 +0000
+Message-ID: <538430.c4885593872@nixpkgs.nixlore.dev>
+In-Reply-To: <538430@nixpkgs.nixlore.dev>
+References: <538430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525#issuecomment-4885562947
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538430#issuecomment-4885593872
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That merge was somewhat premature with the number of broken packages and the required fixups we still need to do.
+Duplicate of #532924.
