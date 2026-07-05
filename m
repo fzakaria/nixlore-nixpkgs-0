@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] seafile-shared: 9.0.15 -> 9.0.20
-Date: Sun, 05 Jul 2026 17:57:25 +0000
-Message-ID: <538740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seafile-shared: 9.0.15 -> 9.0.20
+Date: Sun, 05 Jul 2026 17:57:26 +0000
+Message-ID: <538740.patch.79a3e61dce0b@nixpkgs.nixlore.dev>
+In-Reply-To: <538740@nixpkgs.nixlore.dev>
+References: <538740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538740/commits/79a3e61dce0b94985670325ec574d13ea84f3aee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #477730.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1254819b0d54f53394e98c4bfaf58b3039e561ac)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538740
-base-commit: 271e306f5924381cecc9b6e384c92fa58f9d6b5c
+ pkgs/by-name/se/seafile-shared/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/se/seafile-shared/package.nix b/pkgs/by-name/se/seafile-shared/package.nix
+index 64b3ccfe34f4..d6cc528cab50 100644
+--- a/pkgs/by-name/se/seafile-shared/package.nix
++++ b/pkgs/by-name/se/seafile-shared/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "seafile-shared";
+-  version = "9.0.15";
++  version = "9.0.20";
+ 
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mWIOk8O3vlg7Sm/5ZQUB5nOgi8/pEczCGQ94p0km/GI=";
++    hash = "sha256-PBoZDhY7GN8UuYUSXBCPZyBHBtlNcYK+0yS/rl66v9I=";
+   };
+ 
+   postPatch = ''
