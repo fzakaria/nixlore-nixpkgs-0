@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] source-highlight: rename from sourceHighlight, enable structuredAttrs
-Date: Sun, 05 Jul 2026 12:37:53 +0000
-Message-ID: <489656.closed.1783255073@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 12:37:54 +0000
+Message-ID: <489656.reopened.1783255074@nixpkgs.nixlore.dev>
 In-Reply-To: <489656@nixpkgs.nixlore.dev>
 References: <489656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
