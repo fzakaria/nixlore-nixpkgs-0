@@ -1,22 +1,44 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhttp: rename from rHttp, enable strictDeps and structuredAttrs
-Date: Sun, 05 Jul 2026 11:49:44 +0000
-Message-ID: <489661.rc3524843809@nixpkgs.nixlore.dev>
-In-Reply-To: <489661.rc3524778376@nixpkgs.nixlore.dev>
-References: <489661@nixpkgs.nixlore.dev> <489661.rc3524778376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 12.8.1 -> 12.10.0
+Date: Sun, 05 Jul 2026 18:59:25 +0000
+Message-ID: <489972.c4887234357@nixpkgs.nixlore.dev>
+In-Reply-To: <489972@nixpkgs.nixlore.dev>
+References: <489972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489661#discussion_r3524843809
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489972#issuecomment-4887234357
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1966,6 +1966,7 @@ mapAliases {
->    retroarchFull = throw "'retroarchFull' has been renamed to/replaced by 'retroarch-full'"; # Converted to throw 2025-10-27
->    retroshare06 = throw "'retroshare06' has been renamed to/replaced by 'retroshare'"; # Converted to throw 2025-10-27
->    rewind-ai = throw "'rewind-ai' has been removed due to lack of of maintenance upstream"; # Added 2025-08-03
-> +  rHttp = rhttp; # Added 2026-07-05
+## `nixpkgs-review` result
 
-- @luftmensch-luftmensch since you seem to be back as a nixos maintainer can you take a look at #526153 or #509953
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489972 --additional-package flyway.passthru.tests`
+Commit: `1be9130089a7248a31e7fc27817a01b7c7f05fe1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flyway
+- flyway.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flyway
+- flyway.passthru.tests.version
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- flyway
+- flyway.passthru.tests.version
