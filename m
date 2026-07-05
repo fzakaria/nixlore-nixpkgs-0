@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patchelfUnstable: 0.18.0-unstable-2025-08-13 -> 0.19.2-unstable-2026-10-20
-Date: Sat, 27 Jun 2026 05:50:35 +0000
-Message-ID: <460897.c4815454946@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 08:17:53 +0000
+Message-ID: <460897.c4885363006@nixpkgs.nixlore.dev>
 In-Reply-To: <460897@nixpkgs.nixlore.dev>
 References: <460897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460897#issuecomment-4815454946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460897#issuecomment-4885363006
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for patchelfUnstable is: https://github.com/NixOS/patchelf
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/NixOS/patchelf/compare/b49de1b3384e7928bf0df9a889fe5a4e7b3fbddf...1e279e99b952c765824fa0401abb8dc0d944e4ea)
+- [Compare changes on GitHub](https://github.com/NixOS/patchelf/compare/b49de1b3384e7928bf0df9a889fe5a4e7b3fbddf...bd64dc797410234cd70eb19ed7cd914e7f2b0afb)
 
 ###### Impact
 
@@ -33,15 +33,15 @@ meta.homepage for patchelfUnstable is: https://github.com/NixOS/patchelf
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.19.0-unstable-2026-06-26 in filename of file in /nix/store/72mnzy3hj48mx8k96y06prlvkssjbk7i-patchelf-0.19.0-unstable-2026-06-26
+- found 0.19.0-unstable-2026-07-02 in filename of file in /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-129 total rebuild path(s)
+131 total rebuild path(s)
 
-127 package rebuild(s)
+129 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -100,7 +100,7 @@ netboxPlugins.netbox-topology-views
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/72mnzy3hj48mx8k96y06prlvkssjbk7i-patchelf-0.19.0-unstable-2026-06-26 \
+nix-store -r /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -112,16 +112,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A patchelfUnstable https://github.com/r-ryantm/nixpkgs/archive/6e878d2dd17e314c07a19af150793d7ade118ad4.tar.gz
+nix-build -A patchelfUnstable https://github.com/r-ryantm/nixpkgs/archive/e78a7f6c917069ebe2eafddab34fa5a4c603b9ff.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/6e878d2dd17e314c07a19af150793d7ade118ad4#patchelfUnstable
+nix build github:r-ryantm/nixpkgs/e78a7f6c917069ebe2eafddab34fa5a4c603b9ff#patchelfUnstable
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/72mnzy3hj48mx8k96y06prlvkssjbk7i-patchelf-0.19.0-unstable-2026-06-26
-ls -la /nix/store/72mnzy3hj48mx8k96y06prlvkssjbk7i-patchelf-0.19.0-unstable-2026-06-26/bin
+ls -la /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02
+ls -la /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02/bin
 ```
 ---
 
@@ -139,34 +139,34 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `6e878d2dd17e314c07a19af150793d7ade118ad4`
+Commit: `e78a7f6c917069ebe2eafddab34fa5a4c603b9ff`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 1 package failed to build:
 
-- authentik
 - inventree
 
-  :white_check_mark: 100 packages built:
+  :white_check_mark: 103 packages built:
 
 - aider-chat-with-playwright
+- authentik
 - aider-chat-full
-- bottles-unwrapped
+- bottles
 - caja-dropbox
 - d2
+- bottles-unwrapped
 - dell-command-configure
-- dropbox
 - dropbox-cli
 - firefox-bin
 - firefox-bin-unwrapped
 - floorp-bin
 - floorp-bin-unwrapped
-- bottles
-- froide
-- gamescope
+- dropbox
 - froide-govplan
+- gamescope
+- froide
 - hp-unified-linux-driver
 - hyper-cmd-utils
 - hypershell
@@ -179,8 +179,8 @@ Commit: `6e878d2dd17e314c07a19af150793d7ade118ad4`
 - librewolf-bin
 - librewolf-bin-unwrapped
 - linkwarden
-- lasuite-drive
 - mullvad-browser
+- lasuite-drive
 - nero-umu
 - netbox
 - netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
@@ -218,6 +218,7 @@ Commit: `6e878d2dd17e314c07a19af150793d7ade118ad4`
 - python313Packages.drf-spectacular
 - python313Packages.drf-standardized-errors
 - python313Packages.great-tables
+- python313Packages.hebi-py
 - python313Packages.pytest-playwright
 - python313Packages.shiny
 - python313Packages.strawberry-django
@@ -230,6 +231,7 @@ Commit: `6e878d2dd17e314c07a19af150793d7ade118ad4`
 - python314Packages.drf-spectacular
 - python314Packages.drf-standardized-errors
 - python314Packages.django-filingcabinet
+- python314Packages.hebi-py
 - python314Packages.netbox-bgp
 - python314Packages.netbox-documents
 - python314Packages.netbox-interface-synchronization
@@ -239,8 +241,8 @@ Commit: `6e878d2dd17e314c07a19af150793d7ade118ad4`
 - python314Packages.netbox-routing
 - python314Packages.pytest-playwright
 - python314Packages.great-tables
-- python314Packages.streamlit-folium
 - python314Packages.shiny
+- python314Packages.streamlit-folium
 - radicle-desktop
 - python314Packages.viser
 - thunderbird-bin
