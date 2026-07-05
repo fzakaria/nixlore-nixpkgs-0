@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-render-docs: extend admonition support
-Date: Sun, 05 Jul 2026 23:22:54 +0000
-Message-ID: <538502.r4632166782@nixpkgs.nixlore.dev>
-In-Reply-To: <538502@nixpkgs.nixlore.dev>
-References: <538502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildTypstPackage: enable strictDeps, __structuredAttrs
+Date: Sun, 05 Jul 2026 23:43:07 +0000
+Message-ID: <538288.r4632193364@nixpkgs.nixlore.dev>
+In-Reply-To: <538288@nixpkgs.nixlore.dev>
+References: <538288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538502#pullrequestreview-4632166782
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538288#pullrequestreview-4632193364
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM thanks for increasing test coverage
+Yay
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
