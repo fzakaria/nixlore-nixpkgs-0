@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydriller: 2.9 -> 2.10
-Date: Sun, 05 Jul 2026 22:11:44 +0000
-Message-ID: <537688.merged.1783289504@nixpkgs.nixlore.dev>
-In-Reply-To: <537688@nixpkgs.nixlore.dev>
-References: <537688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: don't clobber clang build with unwrapped compiler
+Date: Sun, 05 Jul 2026 22:13:12 +0000
+Message-ID: <537844.c4887765973@nixpkgs.nixlore.dev>
+In-Reply-To: <537844@nixpkgs.nixlore.dev>
+References: <537844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537688
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537844#issuecomment-4887765973
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb3ae24dcab3019fb79100e66964e1882387b6f.
+> addressed the nit
+
+That's not just a nit. Without buildPackages cross compilation doesn't work.
