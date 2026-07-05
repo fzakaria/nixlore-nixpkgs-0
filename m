@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tuya-device-sharing-sdk: 0.2.10 -> 0.2.13
-Date: Sun, 05 Jul 2026 03:18:23 +0000
-Message-ID: <538564.patch.6959872e60af@nixpkgs.nixlore.dev>
-In-Reply-To: <538564@nixpkgs.nixlore.dev>
-References: <538564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.12.2 -> 0.13.0
+Date: Sun, 05 Jul 2026 03:18:57 +0000
+Message-ID: <538557.c4884682468@nixpkgs.nixlore.dev>
+In-Reply-To: <538557@nixpkgs.nixlore.dev>
+References: <538557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538564/commits/6959872e60afc5d058e65fee98bf94075cceb81b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538557#issuecomment-4884682468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tuya-device-sharing-sdk/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@domenkozar wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-index 17e3a854f91a..b06eb8ba7dd5 100644
---- a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tuya-device-sharing-sdk";
--  version = "0.2.10";
-+  version = "0.2.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tuya";
-     repo = "tuya-device-sharing-sdk";
-     tag = finalAttrs.version;
--    hash = "sha256-FaybnhXYxxc3OwLPsi16U4UOLvKYqG5eaO+IM9ZASDc=";
-+    hash = "sha256-eeAm223Qt9/TYE0BSLJKFdeZY9egq23kIiiYb0F1Rh0=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: domenkozar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: domenkozar is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
