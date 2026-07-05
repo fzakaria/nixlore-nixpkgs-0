@@ -1,15 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nanobot: init at 0.4.2
-Date: Sun, 05 Jul 2026 01:33:13 +0000
-Message-ID: <538524.c4884413192@nixpkgs.nixlore.dev>
-In-Reply-To: <538524@nixpkgs.nixlore.dev>
-References: <538524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 1.5.6 -> 1.6.0
+Date: Sun, 05 Jul 2026 01:36:34 +0000
+Message-ID: <538399.r4630545724@nixpkgs.nixlore.dev>
+In-Reply-To: <538399@nixpkgs.nixlore.dev>
+References: <538399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538524#issuecomment-4884413192
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538399#pullrequestreview-4630545724
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, not the area that I am interested in reviewing.  I'll remove my review request and give a link about how to get PR merged: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#practical-contributing-advice
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538399 --additional-package bazarr.tests`
+Commit: `f72d6ad3cd44386e0e66f32797eef3173513122c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bazarr
+- bazarr.tests.smoke-test
