@@ -1,27 +1,25 @@
 From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Sun, 05 Jul 2026 23:01:45 +0000
-Message-ID: <501943.rc3525780312@nixpkgs.nixlore.dev>
-In-Reply-To: <501943.rc3525202510@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev> <501943.rc3525202510@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 23:20:45 +0000
+Message-ID: <501943.rc3525804562@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.rc3525208161@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.rc3525208161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3525780312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3525804562
 X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
-> @@ -88,25 +133,26 @@ in
-> [...]
->        package = lib.mkPackageOption pkgs "syncstorage-rs" { };
+> diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
+> @@ -70,7 +72,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        "py_verifier"
+>      ];
 >  
-> +      database.type = lib.mkOption {
-> +        type = lib.types.enum [
-> +          "mysql"
-> +          "postgresql"
-> +        ];
-> +        default = "mysql";
+> -  SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi}";
+> +  env = {
+> +    SWAGGER_UI_DOWNLOAD_URL = "file://${swaggerUi}";
+> +  };
 
-I'll write a note about that then. What would the language be around postgresql? What specifically makes it more "sensible"? Just so I know what to write for the note.
+Done
