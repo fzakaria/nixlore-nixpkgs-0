@@ -1,22 +1,27 @@
 From: "fstracke" <fstracke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hamlib: update hamlib to version 4.7.1
-Date: Sun, 05 Jul 2026 14:44:51 +0000
-Message-ID: <528494.rc3525083349@nixpkgs.nixlore.dev>
-In-Reply-To: <528494.rc3523942559@nixpkgs.nixlore.dev>
-References: <528494@nixpkgs.nixlore.dev> <528494.rc3523942559@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 14:44:58 +0000
+Message-ID: <528494.rc3525083528@nixpkgs.nixlore.dev>
+In-Reply-To: <528494.rc3523939610@nixpkgs.nixlore.dev>
+References: <528494@nixpkgs.nixlore.dev> <528494.rc3523939610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494#discussion_r3525083349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494#discussion_r3525083528
 X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ha/hamlib_4/package.nix b/pkgs/by-name/ha/hamlib_4/package.nix
-> @@ -53,6 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
->    ]
->    ++ lib.optionals tclBindings [ tcl ];
+> @@ -23,11 +25,13 @@ let
+> [...]
 >  
-> +  preConfigure = ''
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/hamlib/hamlib-${finalAttrs.version}.tar.gz";
+> -    hash = "sha256-sqxz9E3RFh6V/e5slSdhRHV2R7+S1/2zae4v5B7Ueug=";
+> +  src = fetchFromGitHub {
+> +    owner = "Hamlib";
+> +    repo = "Hamlib";
+> +    tag = "${finalAttrs.version}";
 
 done
