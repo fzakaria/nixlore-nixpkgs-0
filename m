@@ -1,17 +1,24 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtme-ng: init at 1.41
-Date: Sun, 05 Jul 2026 17:31:13 +0000
-Message-ID: <538709.r4631704974@nixpkgs.nixlore.dev>
-In-Reply-To: <538709@nixpkgs.nixlore.dev>
-References: <538709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mysql84: 8.4.9 -> 8.4.10
+Date: Sun, 05 Jul 2026 17:31:39 +0000
+Message-ID: <538733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538709#pullrequestreview-4631704974
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538733
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #533954.
 
-Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538733
+base-commit: d9a25d9dd9fb11c2abc8e00e24f2cb5cbcd6b055
