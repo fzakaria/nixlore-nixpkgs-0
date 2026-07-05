@@ -1,39 +1,33 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ci: update pinned
-Date: Sun, 05 Jul 2026 15:16:23 +0000
-Message-ID: <538699.patch.b40b6d6776c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] lib/tests/release: stop testing nix_2_28
+Date: Sun, 05 Jul 2026 15:16:24 +0000
+Message-ID: <538699.patch.eddcb5f22850@nixpkgs.nixlore.dev>
 In-Reply-To: <538699@nixpkgs.nixlore.dev>
 References: <538699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538699/commits/b40b6d6776c61e97101fd63944992a7b9201e16d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538699/commits/eddcb5f228506f46a0572f9802b4b1ad8d13f9be
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps nixpkgs-vet 0.3.2 → 0.3.4
+See 7d940ca0826ccc5df254671d38ba41bf7b64f5c2 and #538699.
 
-https://github.com/NixOS/nixpkgs-vet/blob/main/CHANGELOG.md#034-2026-07-01
-(cherry picked from commit a6eeac86f7099fbb4a3d41106e385c367009f4b5)
+Not-cherry-picked-because: already done on master
 ---
- ci/pinned.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/tests/release.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/ci/pinned.json b/ci/pinned.json
-index fc034a85bccf..0b3d817d1b06 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "8c91a71d13451abc40eb9dae8910f972f979852f",
--      "url": "https://github.com/NixOS/nixpkgs/archive/8c91a71d13451abc40eb9dae8910f972f979852f.tar.gz",
--      "hash": "sha256-fnzKKPvS+oieI/pTzotA5tkoM47EB1NpaBcgk4R97hE="
-+      "revision": "6edbf1a6a03e75886a6609c088801a0856449e88",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/6edbf1a6a03e75886a6609c088801a0856449e88.tar.gz",
-+      "hash": "sha256-0lkauQbtrljJqwtzTCILPAiHAJyMvn6XDo264moDv30="
-     }
-   },
-   "version": 8
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index 54d62f87b3d5..280c88cee66b 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -9,7 +9,6 @@
+   pkgsBB ? pkgs.pkgsBuildBuild,
+   nix ? pkgs-nixVersions.stable,
+   nixVersions ? [
+-    pkgs-nixVersions.nix_2_28
+     nix
+     pkgs-nixVersions.latest
+   ],
