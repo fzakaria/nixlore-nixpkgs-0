@@ -1,31 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ghapi: 1.0.14 -> 1.0.15
-Date: Sun, 05 Jul 2026 14:50:49 +0000
-Message-ID: <538645.c4886450463@nixpkgs.nixlore.dev>
-In-Reply-To: <538645@nixpkgs.nixlore.dev>
-References: <538645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.39.0-unstable-2026-06-26 -> 0.41.0-unstable-2026-07-05
+Date: Sun, 05 Jul 2026 14:52:15 +0000
+Message-ID: <538633.c4886454565@nixpkgs.nixlore.dev>
+In-Reply-To: <538633@nixpkgs.nixlore.dev>
+References: <538633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538645#issuecomment-4886450463
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538633#issuecomment-4886454565
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I have already fixed this package on darwin: #534207 two weeks ago.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538645`
-Commit: `91cb1fb477c683caf71267199780cb6bd36b7262`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ghdorker
-- python313Packages.ghapi
-- python313Packages.nbdev
-- python314Packages.ghapi
-- python314Packages.nbdev
+Be advised :arrow_up:  , @isker @amusingimpala75 @rohan-datar.
+@jian-lin paid in blood for that one…
