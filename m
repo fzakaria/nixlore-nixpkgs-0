@@ -1,63 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gid-commit" <gid-commit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.pycharm: 2026.1.2 -> 2026.1.4
-Date: Sun, 05 Jul 2026 09:05:59 +0000
-Message-ID: <538617.patch.9ec5d0ecef90@nixpkgs.nixlore.dev>
-In-Reply-To: <538617@nixpkgs.nixlore.dev>
-References: <538617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] open-policy-agent: add gid-commit as maintainer
+Date: Sun, 05 Jul 2026 09:07:04 +0000
+Message-ID: <538618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538617/commits/9ec5d0ecef90a308aca1d4dd5c9cd01627fb4483
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618
+X-GitHub-Login: gid-commit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 57a3c807905515da56a9079fa66a039f3f804585)
----
- .../editors/jetbrains/ides/pycharm.nix        | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm.nix b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-index e972abdd1633..4f418ef23a3b 100644
---- a/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-@@ -13,20 +13,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.1.2.tar.gz";
--      hash = "sha256-kcd1vhb7CFn5sY69RW2I4THK3zN7DOn52O0YeIZWGWY=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.1.4.tar.gz";
-+      hash = "sha256-RIufgZhg/n+D1uEdcDyYRjTDfh8Jicyz4h0B1kTbVXs=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.1.2-aarch64.tar.gz";
--      hash = "sha256-5rTyUmevreBL5nZPa7FuodFhWcrjSQ+7T1jMFo7P/uM=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.1.4-aarch64.tar.gz";
-+      hash = "sha256-71FbYpN0seJ5k/yZA7aoXgU4W/N1BhjtKl7W7Hic9UE=";
-     };
-     x86_64-darwin = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.1.2.dmg";
--      hash = "sha256-Fej8KylKSFKVxCMrBAcUIDwb0v5B5r1RysMAvcBVgh8=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.1.4.dmg";
-+      hash = "sha256-Q5hTcYoNUzmAxwcsXJNS4medQjFKWc/Sgkybt4PQPfg=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.1.2-aarch64.dmg";
--      hash = "sha256-oau/wa9spYnn7XE07NGsINyqof3Mu9t9WQLuPAQ4TDc=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.1.4-aarch64.dmg";
-+      hash = "sha256-qxSgp8r4S0KXjCCTIoAiEZFCn3uBE/0pWLLA6td0Fq0=";
-     };
-   };
-   # update-script-end: urls
-@@ -40,8 +40,8 @@ in
-   product = "PyCharm";
- 
-   # update-script-start: version
--  version = "2026.1.2";
--  buildNumber = "261.24374.152";
-+  version = "2026.1.4";
-+  buildNumber = "261.26222.68";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+Adds myself (`gid-commit`) to the maintainer list and as a maintainer of `open-policy-agent`.
+
+I intend to help keep `open-policy-agent` up to date (e.g. the pending update in #525348) and to handle its automated version bumps going forward.
+
+## Things done
+
+- Added entry to `maintainers/maintainer-list.nix` (validated with `nix-build lib/tests/maintainers.nix`).
+- Added `gid-commit` to `meta.maintainers` of `open-policy-agent`.
+
+- Built on platform(s)
+  - [x] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538618
+base-commit: 353241cc4f32d148024a3bfa08e8b8291c2feaad
