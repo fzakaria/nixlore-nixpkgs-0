@@ -1,35 +1,39 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_ci:_nix=5F2=5F28_=E2=86=92_stable?=
-Date: Sun, 05 Jul 2026 15:16:22 +0000
-Message-ID: <538699.patch.e0d7f9abebb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ci: update pinned
+Date: Sun, 05 Jul 2026 15:16:23 +0000
+Message-ID: <538699.patch.b40b6d6776c6@nixpkgs.nixlore.dev>
 In-Reply-To: <538699@nixpkgs.nixlore.dev>
 References: <538699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538699/commits/e0d7f9abebb885f4e967b688caa7e91c0d0105a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538699/commits/b40b6d6776c61e97101fd63944992a7b9201e16d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally part of commit 07457776ad0ec171d6c728237b7cbe76685b6165
-but dropped to avoid backporting #536372
+Bumps nixpkgs-vet 0.3.2 → 0.3.4
 
-(cherry picked from commit 0ffdd818b55156d6916c8004e04e298db18204c6)
+https://github.com/NixOS/nixpkgs-vet/blob/main/CHANGELOG.md#034-2026-07-01
+(cherry picked from commit a6eeac86f7099fbb4a3d41106e385c367009f4b5)
 ---
- ci/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ci/pinned.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 6aa80f977901..06fa75bbc38f 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -70,7 +70,7 @@ rec {
-   };
-   parse = pkgs.lib.recurseIntoAttrs {
-     nix_latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
--    nix_2_28 = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.nix_2_28; };
-+    stable = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.stable; };
-     lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
-     lix_latest = pkgs.callPackage ./parse.nix { nix = pkgs.lixPackageSets.latest.lix; };
-   };
+diff --git a/ci/pinned.json b/ci/pinned.json
+index fc034a85bccf..0b3d817d1b06 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "8c91a71d13451abc40eb9dae8910f972f979852f",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/8c91a71d13451abc40eb9dae8910f972f979852f.tar.gz",
+-      "hash": "sha256-fnzKKPvS+oieI/pTzotA5tkoM47EB1NpaBcgk4R97hE="
++      "revision": "6edbf1a6a03e75886a6609c088801a0856449e88",
++      "url": "https://github.com/NixOS/nixpkgs/archive/6edbf1a6a03e75886a6609c088801a0856449e88.tar.gz",
++      "hash": "sha256-0lkauQbtrljJqwtzTCILPAiHAJyMvn6XDo264moDv30="
+     }
+   },
+   "version": 8
