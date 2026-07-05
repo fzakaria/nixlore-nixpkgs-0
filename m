@@ -1,29 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nvramtool: 26.03 -> 26.06
-Date: Sat, 04 Jul 2026 21:37:28 +0000
-Message-ID: <536593.c4883881583@nixpkgs.nixlore.dev>
-In-Reply-To: <536593@nixpkgs.nixlore.dev>
-References: <536593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix riscv64-linux build
+Date: Sun, 05 Jul 2026 07:09:53 +0000
+Message-ID: <536619.c4885194822@nixpkgs.nixlore.dev>
+In-Reply-To: <536619@nixpkgs.nixlore.dev>
+References: <536619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536593#issuecomment-4883881583
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536619#issuecomment-4885194822
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+I think it's a QEMU emulation artifact, not a real riscv64 failure.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+On native hardware it passes:
+```
+t0213-trace2-ancestry.sh ... ok
+Result: PASS
+```
+The test checks git's trace2 `cmd_ancestry` event, which git builds by walking the process tree and reading each process's `comm` from `/proc/<pid>/stat`. Tests 2-5 truncate the ancestry at the literal string `test-tool` and compare against `test-tool`/`git test-tool`.
