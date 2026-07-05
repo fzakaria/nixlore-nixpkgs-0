@@ -1,51 +1,107 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfxstream: work around `ld64` hardening issue
-Date: Sun, 05 Jul 2026 05:42:10 +0000
-Message-ID: <538588.patch.ba224f14b0e3@nixpkgs.nixlore.dev>
-In-Reply-To: <538588@nixpkgs.nixlore.dev>
-References: <538588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inxi: 3.3.40-1 -> 3.3.41-1
+Date: Sun, 05 Jul 2026 05:50:01 +0000
+Message-ID: <538586.c4885009476@nixpkgs.nixlore.dev>
+In-Reply-To: <538586@nixpkgs.nixlore.dev>
+References: <538586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538588/commits/ba224f14b0e34098f24c5e9fa2a3576d5632d1a3
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538586#issuecomment-4885009476
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gfxstream/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gf/gfxstream/package.nix b/pkgs/by-name/gf/gfxstream/package.nix
-index 5ec352798319..42f9ba41d58f 100644
---- a/pkgs/by-name/gf/gfxstream/package.nix
-+++ b/pkgs/by-name/gf/gfxstream/package.nix
-@@ -13,6 +13,8 @@
-   vulkan-headers,
-   vulkan-loader,
-   libx11,
-+  # TODO: Clean up on `staging`.
-+  llvmPackages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -41,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     python3
-+  ]
-+  # TODO: Clean up on `staging`.
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    llvmPackages.lld
-   ];
-   buildInputs = [
-     aemu
-@@ -60,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-       "-framework QuartzCore"
-       "-needed-lvulkan"
-     ];
-+    # TODO: Clean up on `staging`.
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-   };
- 
-   # dlopens libvulkan.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 538586`
+Commit: [`8e2bae4b5f341842f9af01befe1abe9429e72cd9`](https://github.com/NixOS/nixpkgs/commit/8e2bae4b5f341842f9af01befe1abe9429e72cd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e2bae4b5f341842f9af01befe1abe9429e72cd9..pull/538586/head))
+Merge: [`1eadf3c9eda06f5ca9710134cf3890debf4b0f7b`](https://github.com/NixOS/nixpkgs/commit/1eadf3c9eda06f5ca9710134cf3890debf4b0f7b)
+
+Logs: https://github.com/nick-linux8/nixpkgs-review-gha/actions/runs/28730941479/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- hw-probe
+- hypnotix
+- inxi
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- pix
+- python313Packages.python-xapp
+- python314Packages.python-xapp
+- sticky
+- themechanger
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- warpinator
+- xapp
+- xapp-thumbnailers
+- xdg-desktop-portal-xapp
+- xed-editor
+- xfce4-settings
+- xreader
+- xviewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- hw-probe
+- hypnotix
+- inxi
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- pix
+- python313Packages.python-xapp
+- python314Packages.python-xapp
+- sticky
+- themechanger
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- warpinator
+- xapp
+- xapp-thumbnailers
+- xdg-desktop-portal-xapp
+- xed-editor
+- xfce4-settings
+- xreader
+- xviewer
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- inxi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- inxi
