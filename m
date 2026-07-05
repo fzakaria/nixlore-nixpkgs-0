@@ -1,37 +1,24 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: fix CVE-2026-11979
-Date: Sun, 05 Jul 2026 08:26:45 +0000
-Message-ID: <538603.patch.7085d9dcffc1@nixpkgs.nixlore.dev>
-In-Reply-To: <538603@nixpkgs.nixlore.dev>
-References: <538603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] attr: 2.5.2 -> 2.6.0
+Date: Sun, 05 Jul 2026 08:26:46 +0000
+Message-ID: <538604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538603/commits/7085d9dcffc10856ceacf7d230e28213044e248e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538604
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2555c86506cb9b298c8ad6e41cc9125d09612abc)
----
- pkgs/development/libraries/libxml2/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Bot-based backport to `staging-26.05`, triggered by a label in #536755.
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index af86f01f877d..b19728125580 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -61,6 +61,13 @@ let
-         tag = "v${packages.libxml2.version}";
-         hash = "sha256-fDntZDyITs223by8n7ueOXiO7yyzshtANoWbY0+yeqo=";
-       };
-+      extraPatches = [
-+        (fetchpatch {
-+          name = "CVE-2026-11979.patch";
-+          url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e.patch";
-+          hash = "sha256-s7hnAW7r4fbb95WnFHhUMZbMJzTynV7umKIqc7Kdp/Q=";
-+        })
-+      ];
-       extraMeta = {
-         maintainers = with lib.maintainers; [
-           jtojnar
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538604
+base-commit: fbe73a1431e89a62f79854b8f242d1d5a559df2c
