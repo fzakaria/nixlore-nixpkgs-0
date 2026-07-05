@@ -1,58 +1,23 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zigpy: disable flaky race-driven mock test
-Date: Sun, 05 Jul 2026 20:04:25 +0000
-Message-ID: <533992.c4887423664@nixpkgs.nixlore.dev>
-In-Reply-To: <533992@nixpkgs.nixlore.dev>
-References: <533992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
+Date: Sun, 05 Jul 2026 20:57:31 +0000
+Message-ID: <533961.rc3525622112@nixpkgs.nixlore.dev>
+In-Reply-To: <533961.patch.8e1cec30c70b@nixpkgs.nixlore.dev>
+References: <533961@nixpkgs.nixlore.dev> <533961.patch.8e1cec30c70b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533992#issuecomment-4887423664
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#discussion_r3525622112
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/qe/qelectrotech/package.nix b/pkgs/by-name/qe/qelectrotech/package.nix
+> @@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # stripped down version of https://codeberg.org/gentoo/gentoo/src/branch/master/sci-electronics/qelectrotech/files/qelectrotech-0.90_pre20250820-cmake.patch
+>      ./system-pugixml.patch
+> +    # Qt-only replacements for upstream's KF5 color widgets.
+> +    ./qt-color-widgets.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533992 --checkout commit`
-Commit: `2e1ebb9a0c01263f56d3348131c14b58e33cdef3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- home-assistant-custom-components.xiaomi_gateway3
-- python313Packages.bellows
-- python313Packages.universal-silabs-flasher
-- python313Packages.zha
-- python313Packages.zha-quirks
-- python313Packages.zigpy
-- python313Packages.zigpy-cc
-- python313Packages.zigpy-deconz
-- python313Packages.zigpy-xbee
-- python313Packages.zigpy-zboss
-- python313Packages.zigpy-zigate
-- python313Packages.zigpy-znp
-- python314Packages.bellows
-- python314Packages.universal-silabs-flasher
-- python314Packages.zha
-- python314Packages.zha-quirks
-- python314Packages.zigpy
-- python314Packages.zigpy-cc
-- python314Packages.zigpy-deconz
-- python314Packages.zigpy-xbee
-- python314Packages.zigpy-zboss
-- python314Packages.zigpy-zigate
-- python314Packages.zigpy-znp
-- tests.home-assistant-components.hassio
-- tests.home-assistant-components.homeassistant_connect_zbt2
-- tests.home-assistant-components.homeassistant_green
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.homeassistant_sky_connect
-- tests.home-assistant-components.homeassistant_yellow
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.zha
-- zigpy-cli
+So in such cases, if there's an upstream PR that fixes this, it is common & good practice to use `fetchpatch` for it, with a link to the upstream PR or commit - this way it is easy to fully verify whether upstream has included it in the next release etc. It also saves space in Nixpkgs' source (which is already pretty big!).
