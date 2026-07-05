@@ -1,48 +1,49 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.snuggs: use finalAttrs
-Date: Sun, 05 Jul 2026 22:04:50 +0000
-Message-ID: <538797.patch.b466af555da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.snuggs: remove click & uneeded patch
+Date: Sun, 05 Jul 2026 22:04:51 +0000
+Message-ID: <538797.patch.862c515c13e6@nixpkgs.nixlore.dev>
 In-Reply-To: <538797@nixpkgs.nixlore.dev>
 References: <538797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538797/commits/b466af555da6da3c956038a206d557a7d9c90551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538797/commits/862c515c13e6ef249c9368c48bebf56ee5f3f2c1
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/snuggs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/snuggs/default.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/snuggs/default.nix b/pkgs/development/python-modules/snuggs/default.nix
-index 86f350694bdb..dd7b45d8864b 100644
+index dd7b45d8864b..8ef0ffa6614a 100644
 --- a/pkgs/development/python-modules/snuggs/default.nix
 +++ b/pkgs/development/python-modules/snuggs/default.nix
-@@ -11,7 +11,7 @@
-   hypothesis,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "snuggs";
-   version = "1.4.7";
-   pyproject = true;
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mapbox";
-     repo = "snuggs";
--    rev = version;
--    sha256 = "1p3lh9s2ylsnrzbs931y2vn7mp2y2xskgqmh767c9l1a33shfgwf";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jj8H9Rgq0MSOObDiN3UXXtx67BY+jKTXz1ZTL3SCdNw=";
-   };
+@@ -2,8 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+-  click,
+   numpy,
+   setuptools,
+   pyparsing,
+@@ -26,17 +24,7 @@ buildPythonPackage (finalAttrs: {
  
    build-system = [ setuptools ];
-@@ -52,4 +52,4 @@ buildPythonPackage rec {
-     homepage = "https://github.com/mapbox/snuggs";
-     maintainers = [ ];
-   };
--}
-+})
+ 
+-  patches = [
+-    # Use non-strict xfail for failing tests
+-    # https://github.com/mapbox/snuggs/pull/28
+-    (fetchpatch {
+-      url = "https://github.com/sebastic/snuggs/commit/3b8e04a35ed33a7dd89f0194542b22c7bde867f4.patch";
+-      hash = "sha256-SfW4l4BH94rPdskRVHEsZM0twmlV9IPftRU/BBZsjBU=";
+-    })
+-  ];
+-
+   dependencies = [
+-    click
+     numpy
+     pyparsing
+   ];
