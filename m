@@ -1,15 +1,15 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sable-unwrapped: init at 1.19.4
-Date: Sat, 04 Jul 2026 19:17:52 +0000
-Message-ID: <510892.c4883532995@nixpkgs.nixlore.dev>
-In-Reply-To: <510892@nixpkgs.nixlore.dev>
-References: <510892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmark3: 4.21128 -> 4.21611
+Date: Sun, 05 Jul 2026 17:05:14 +0000
+Message-ID: <510946.closed.1783271114@nixpkgs.nixlore.dev>
+In-Reply-To: <510946@nixpkgs.nixlore.dev>
+References: <510946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510892#issuecomment-4883532995
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510946
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-im not sure sable supports macOS like cinny does. If you are sure it's not supported you can mark darwin as broken for now `broken = stdenv.hostPlatform.isDarwin;`
+Closed without merging.
