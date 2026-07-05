@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnice: fix build for musl
-Date: Sun, 05 Jul 2026 07:08:51 +0000
-Message-ID: <532624.c4885192432@nixpkgs.nixlore.dev>
-In-Reply-To: <532624@nixpkgs.nixlore.dev>
-References: <532624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.clion: 2026.1.2 -> 2026.1.4
+Date: Sun, 05 Jul 2026 08:56:34 +0000
+Message-ID: <532820.r4631031089@nixpkgs.nixlore.dev>
+In-Reply-To: <532820@nixpkgs.nixlore.dev>
+References: <532820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532624#issuecomment-4885192432
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532820#pullrequestreview-4631031089
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR broke aarch64-darwin build.
-https://hydra.nixos.org/build/334133110/nixlog/4/tail
-(I did check that the update itself does work, i.e. just this reverted atop staging-next.)
-So perhaps make it conditional for now, though preferably avoiding linux rebuilds on staging-next?
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
