@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nh-unwrapped: 4.3.2 -> 4.4.0
-Date: Sun, 05 Jul 2026 10:27:00 +0000
-Message-ID: <538596.c4885679272@nixpkgs.nixlore.dev>
-In-Reply-To: <538596@nixpkgs.nixlore.dev>
-References: <538596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: 2.5.0 -> 2.5.1
+Date: Sun, 05 Jul 2026 10:29:24 +0000
+Message-ID: <538638.c4885684707@nixpkgs.nixlore.dev>
+In-Reply-To: <538638@nixpkgs.nixlore.dev>
+References: <538638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538596#issuecomment-4885679272
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538638#issuecomment-4885684707
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/announcing-nh-4-4-0/78763/1
+Tested against current `staging-next` - see https://github.com/NixOS/nixpkgs/pull/535855 .
