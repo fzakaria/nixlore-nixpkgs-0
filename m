@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.54.0 -> 0.55.1
-Date: Sun, 05 Jul 2026 15:15:38 +0000
-Message-ID: <538692.c4886524026@nixpkgs.nixlore.dev>
-In-Reply-To: <538692@nixpkgs.nixlore.dev>
-References: <538692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: update pinned
+Date: Sun, 05 Jul 2026 15:15:44 +0000
+Message-ID: <538674.merged.1783264544@nixpkgs.nixlore.dev>
+In-Reply-To: <538674@nixpkgs.nixlore.dev>
+References: <538674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538692#issuecomment-4886524026
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538674
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28745234371
+Merged into master as 28d4faad49f8095ec21ebf0454aa8e9c7d7d0af9.
