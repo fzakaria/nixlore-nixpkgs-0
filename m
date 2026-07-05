@@ -1,17 +1,15 @@
-From: "wvffle" <wvffle@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermaid-rs-renderer: init at 0.3.1
-Date: Sun, 05 Jul 2026 16:44:54 +0000
-Message-ID: <489092.c4886783409@nixpkgs.nixlore.dev>
-In-Reply-To: <489092@nixpkgs.nixlore.dev>
-References: <489092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-menu: 0.4.5 -> 0.5.3
+Date: Sun, 05 Jul 2026 18:30:46 +0000
+Message-ID: <489555.c4887146594@nixpkgs.nixlore.dev>
+In-Reply-To: <489555@nixpkgs.nixlore.dev>
+References: <489555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489092#issuecomment-4886783409
-X-GitHub-Login: wvffle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489555#issuecomment-4887146594
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And v0.3.0 has been released just 3 days ago.
-
-Are there any blockers for that PR?
+Closing due to conflicts, will be regenerated if needed.
