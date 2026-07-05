@@ -1,23 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: largely remove danth from maintainers
-Date: Sun, 05 Jul 2026 13:28:52 +0000
-Message-ID: <538448.rc3524975591@nixpkgs.nixlore.dev>
-In-Reply-To: <538448.patch.3bc78b00e83b@nixpkgs.nixlore.dev>
-References: <538448@nixpkgs.nixlore.dev> <538448.patch.3bc78b00e83b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.notebook: quier lerna progress bar
+Date: Sun, 05 Jul 2026 13:29:07 +0000
+Message-ID: <538269.merged.1783258147@nixpkgs.nixlore.dev>
+In-Reply-To: <538269@nixpkgs.nixlore.dev>
+References: <538269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538448#discussion_r3524975591
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538269
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/ascii-image-converter/package.nix b/pkgs/by-name/as/ascii-image-converter/package.nix
-> @@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
->      description = "Convert images into ASCII art on the console";
->      homepage = "https://github.com/TheZoraiz/ascii-image-converter#readme";
->      license = lib.licenses.asl20;
-> -    maintainers = with lib.maintainers; [ danth ];
-> +    maintainers = [ ];
-
-Never used this software but I may consider adopting it since development seems paused and it's just a simple go package. If you don't know anyone else more suited feel free to add me.
+Merged into master as 55fe44650a3f28ae74a6e9edb694224ca94430cd.
