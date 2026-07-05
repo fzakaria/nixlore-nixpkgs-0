@@ -1,49 +1,78 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firezone-gui-client: 1.5.1 -> 1.5.2
-Date: Sun, 05 Jul 2026 11:43:22 +0000
-Message-ID: <538653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firezone-gui-client: 1.5.1 -> 1.5.2
+Date: Sun, 05 Jul 2026 11:43:23 +0000
+Message-ID: <538653.patch.de714bfc9904@nixpkgs.nixlore.dev>
+In-Reply-To: <538653@nixpkgs.nixlore.dev>
+References: <538653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538653/commits/de714bfc99046d99b99b7b70455ca3cabd298cdf
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #529285
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538653
-base-commit: 9b7189404e920999765c1dbd58f30a8a48ca689b
+ pkgs/by-name/fi/firezone-gui-client/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firezone-gui-client/package.nix b/pkgs/by-name/fi/firezone-gui-client/package.nix
+index 4a5530b6878a..bbc69b367a77 100644
+--- a/pkgs/by-name/fi/firezone-gui-client/package.nix
++++ b/pkgs/by-name/fi/firezone-gui-client/package.nix
+@@ -19,7 +19,7 @@
+   libayatana-appindicator,
+   webkitgtk_4_1,
+   wrapGAppsHook3,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   nodejs,
+@@ -27,12 +27,12 @@
+   copyDesktopItems,
+ }:
+ let
+-  version = "1.5.1";
++  version = "1.5.2";
+   src = fetchFromGitHub {
+     owner = "firezone";
+     repo = "firezone";
+     tag = "gui-client-${version}";
+-    hash = "sha256-KozSy44Opx6cukA0QTXeMpI3fP49iyabFzPLIJckOZ4=";
++    hash = "sha256-Ew6oLVL7u9RtidHNsz29lzH9WPxKNneEoVACuLdP7yo=";
+   };
+ 
+   frontend = stdenvNoCC.mkDerivation rec {
+@@ -41,10 +41,10 @@ let
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit pname version;
+-      pnpm = pnpm_9;
++      pnpm = pnpm_10;
+       src = "${src}/rust/gui-client";
+-      fetcherVersion = 3;
+-      hash = "sha256-akanXiWehhQRx6WHN75PjYvFxFiSsJ5dJaguJBTM9J0=";
++      fetcherVersion = 4;
++      hash = "sha256-770+06rpf/P9hOFLgEWc0/BKjIxHyCWB2E3tqdEskAA=";
+     };
+     pnpmRoot = "rust/gui-client";
+ 
+@@ -52,7 +52,7 @@ let
+ 
+     nativeBuildInputs = [
+       pnpmConfigHook
+-      pnpm_9
++      pnpm_10
+       nodejs
+     ];
+ 
+@@ -79,7 +79,7 @@ rustPlatform.buildRustPackage rec {
+   pname = "firezone-gui-client";
+   inherit version src;
+ 
+-  cargoHash = "sha256-TDP1Z4MeQaSER8MGnCEQfIhRsakaSCeJ7boUMBYkkI0=";
++  cargoHash = "sha256-LHHaklGIMuDuZwikXiQzLPbmkUbPyYR04UBQTBxq2ps=";
+   sourceRoot = "${src.name}/rust";
+   buildAndTestSubdir = "gui-client";
+   env.RUSTFLAGS = "--cfg system_certs";
