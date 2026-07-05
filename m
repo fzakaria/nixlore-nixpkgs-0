@@ -1,49 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.socialscan: migrate to pyproject
-Date: Sun, 05 Jul 2026 21:58:57 +0000
-Message-ID: <538796.patch.e60b6bce9756@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.socialscan: use finalAttrs
+Date: Sun, 05 Jul 2026 21:58:58 +0000
+Message-ID: <538796.patch.97db29e2a837@nixpkgs.nixlore.dev>
 In-Reply-To: <538796@nixpkgs.nixlore.dev>
 References: <538796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538796/commits/e60b6bce975671546981630c11dfe908bc6fdfec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538796/commits/97db29e2a837c4fccfab3e10f24bf0bfcc7aa34f
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/socialscan/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/socialscan/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/socialscan/default.nix b/pkgs/development/python-modules/socialscan/default.nix
-index c97677dba1bc..332f648317c4 100644
+index 332f648317c4..073553c1e196 100644
 --- a/pkgs/development/python-modules/socialscan/default.nix
 +++ b/pkgs/development/python-modules/socialscan/default.nix
-@@ -4,13 +4,14 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   colorama,
-+  setuptools,
+@@ -8,7 +8,7 @@
    tqdm,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "socialscan";
    version = "2.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "iojw";
-@@ -19,7 +20,9 @@ buildPythonPackage rec {
+     repo = "socialscan";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-4JJVhB6x1NGagtfzE03Jae2GOr25hh+4l7gQ23zc7Ck=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     aiohttp
-     colorama
-     tqdm
+@@ -37,8 +37,8 @@ buildPythonPackage rec {
+     description = "Python library and CLI for accurately querying username and email usage on online platforms";
+     mainProgram = "socialscan";
+     homepage = "https://github.com/iojw/socialscan";
+-    changelog = "https://github.com/iojw/socialscan/releases/tag/v${version}";
++    changelog = "https://github.com/iojw/socialscan/releases/tag/v${finalAttrs.version}";
+     license = with lib.licenses; [ mpl20 ];
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
