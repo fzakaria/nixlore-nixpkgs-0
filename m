@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nivayu" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] syncthing: 2.1.0 -> 2.1.1
-Date: Sun, 05 Jul 2026 20:40:11 +0000
-Message-ID: <538779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 2.1.0 -> 2.1.1
+Date: Sun, 05 Jul 2026 20:40:12 +0000
+Message-ID: <538779.patch.5e0149938f97@nixpkgs.nixlore.dev>
+In-Reply-To: <538779@nixpkgs.nixlore.dev>
+References: <538779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538779/commits/5e0149938f976825fb36b8f02384f3770d7027c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538375.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f2d0b08c73f0fa5d7d46eb87d628bcb97159be98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538779
-base-commit: c387489856353b6a83488a2b6a7b8db2dc61202b
+ pkgs/by-name/sy/syncthing/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
+index 7b963e50ca41..d6f857ab86c8 100644
+--- a/pkgs/by-name/sy/syncthing/package.nix
++++ b/pkgs/by-name/sy/syncthing/package.nix
+@@ -22,16 +22,16 @@ assert builtins.elem target [
+ 
+ buildGoModule (finalAttrs: {
+   pname = "syncthing";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "syncthing";
+     repo = "syncthing";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sTtFmZBPJIHMksaFFLmA3Abt9EhAC8Nz/ibdzg2LMd4=";
++    hash = "sha256-OwR1OiwtlJSRnFXFEyyHcL3q6NdDUQd4JEy0YSQ18fg=";
+   };
+ 
+-  vendorHash = "sha256-rOsdg98WVAKqjV7AxH+m4oSf8Z4FPru4NSbgGFtUMVE=";
++  vendorHash = "sha256-gfGuXBvGdQr+o8zV4MM1FYnOy2fpytIIEdQ9waGNSW4=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     # Recent versions of macOS seem to require binaries to be signed when
