@@ -1,28 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acl: 2.3.2 -> 2.4.0
-Date: Sun, 05 Jul 2026 14:29:04 +0000
-Message-ID: <536757.rc3525060676@nixpkgs.nixlore.dev>
-In-Reply-To: <536757.rc3524583984@nixpkgs.nixlore.dev>
-References: <536757@nixpkgs.nixlore.dev> <536757.rc3524583984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tw: init at 0-unstable-2026-06-23
+Date: Sun, 05 Jul 2026 14:34:05 +0000
+Message-ID: <537035.c4886398022@nixpkgs.nixlore.dev>
+In-Reply-To: <537035@nixpkgs.nixlore.dev>
+References: <537035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536757#discussion_r3525060676
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#issuecomment-4886398022
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
-> @@ -13,11 +13,11 @@
-> [...]
->    pname = "acl";
-> -  version = "2.3.2";
-> +  version = "2.4.0";
->  
->    src = fetchurl {
->      url = "mirror://savannah/acl/acl-${finalAttrs.version}.tar.gz";
-> -    hash = "sha256-XyvbrWKXB6p9hcYj+ZSqih0t7FWnPeUgW6wL9gWKL3w=";
-> +    hash = "sha256-c8hTw9ROH2k+WpaphvG9GdPQ2sLH1FPnlhd3dLxOX2o=";
+> ```shell
+> backport-537035-to-release-26.05
+> ```
 
-Maybe it fails like that on darwin only?
-https://hydra.nixos.org/build/334249877#tabs-buildsteps
+I just created the backport PR manually:
+
+* https://github.com/NixOS/nixpkgs/pull/538682
