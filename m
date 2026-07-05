@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tldfinder: init at 0.0.2
-Date: Sun, 05 Jul 2026 01:29:16 +0000
-Message-ID: <538360.rc3524117849@nixpkgs.nixlore.dev>
-In-Reply-To: <538360.rc3524009594@nixpkgs.nixlore.dev>
-References: <538360@nixpkgs.nixlore.dev> <538360.rc3524009594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nanobot: init at 0.4.2
+Date: Sun, 05 Jul 2026 01:33:13 +0000
+Message-ID: <538524.c4884413192@nixpkgs.nixlore.dev>
+In-Reply-To: <538524@nixpkgs.nixlore.dev>
+References: <538524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538360#discussion_r3524117849
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538524#issuecomment-4884413192
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tldfinder/package.nix b/pkgs/by-name/tl/tldfinder/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-lY9AouIIj2OFBRLeaE/8KdF2siiBTuD8ieWdPZVNI9I=";
-> +
-> +  ldflags = [ "-s" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-
-No, same issue as with most other tools from Project Discovery. The tool wants to read the `config.yaml` file which doesn't exist during the build process and this makes the `versionCheckHook` fail.
-
-`xyz -version` works for the PD tools because with the first start `~/.config/xyz` and the configuration files are created.
-
-Perhaps `testers` could work but I haven't checked that.
+Sorry, not the area that I am interested in reviewing.  I'll remove my review request and give a link about how to get PR merged: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#practical-contributing-advice
