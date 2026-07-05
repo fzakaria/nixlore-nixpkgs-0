@@ -1,38 +1,32 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_temporal:_1.31.1_=E2=86=92_1.32.2?=
-Date: Sun, 05 Jul 2026 11:10:11 +0000
-Message-ID: <538644.patch.a9b24e2e041a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/temporal: Add release note with link to upstream docs on upgrading
+Date: Sun, 05 Jul 2026 11:10:12 +0000
+Message-ID: <538644.patch.f0c33ef3a650@nixpkgs.nixlore.dev>
 In-Reply-To: <538644@nixpkgs.nixlore.dev>
 References: <538644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538644/commits/a9b24e2e041a1cb63d72855ddf873754897db646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538644/commits/f0c33ef3a6505211e7a6b9f167797010f3f35ae3
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/temporal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/te/temporal/package.nix b/pkgs/by-name/te/temporal/package.nix
-index 59ef588c3c82..6d0080663122 100644
---- a/pkgs/by-name/te/temporal/package.nix
-+++ b/pkgs/by-name/te/temporal/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index b53a82215604..ba4015401212 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -99,6 +99,9 @@
  
- buildGoModule (finalAttrs: {
-   pname = "temporal";
--  version = "1.31.1";
-+  version = "1.31.2";
+ - `komodo` has been updated to the v2 release line (2.x). See the [upstream v1 → v2 upgrade guide](https://github.com/moghtech/komodo/releases/tag/v2.0.0).
  
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "temporal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NOmIEVBWA91oU7+yp1ySF7dyGlnQHgor1gKvvGg80BE=";
-+    hash = "sha256-NuvgeG1a7octJ2HD0EGQIdU8CtZsNRf4KX/F17S/uOQ=";
-   };
++- `temporal` has been updated to the 1.31 release line. Always consult the [upstream upgrade
++  notes](https://docs.temporal.io/self-hosted-guide/upgrade-server) before upgrading between versions.
++
+ - The `shell_interact()` function on interactive runs of NixOS VM tests has been deprecated. Use the SSH backdoor instead.
  
-   vendorHash = "sha256-KZKlARki/AXGhfsQsOixHjx+t1H9htd9oBx3wsiebY0=";
+ - [services.netbox](#opt-services.netbox.enable) has received a number of updates:
