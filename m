@@ -1,30 +1,24 @@
-From: "Gid van der Ven" <ggv@veo.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] open-policy-agent: add gid-commit as maintainer
-Date: Sun, 05 Jul 2026 09:07:06 +0000
-Message-ID: <538618.patch.9f7faa473c78@nixpkgs.nixlore.dev>
-In-Reply-To: <538618@nixpkgs.nixlore.dev>
-References: <538618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jetbrains.rider: 2026.1.2 -> 2026.1.4
+Date: Sun, 05 Jul 2026 09:07:11 +0000
+Message-ID: <538619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618/commits/9f7faa473c784a17af167c2ad6935ad8c4ea56b2
-X-GitHub-Login: gid-commit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538619
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-policy-agent/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #532891.
 
-diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
-index 13e3b8758f3b..afb6f43d3854 100644
---- a/pkgs/by-name/op/open-policy-agent/package.nix
-+++ b/pkgs/by-name/op/open-policy-agent/package.nix
-@@ -131,6 +131,7 @@ buildGoModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       lewo
-       jk
-+      gid-commit
-     ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538619
+base-commit: 205c55d0166b18e6b3ed555d57e2d3f68e4d9ba3
