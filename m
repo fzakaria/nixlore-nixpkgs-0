@@ -1,89 +1,51 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mistralai: 2.4.4 -> 2.5.2
-Date: Sun, 05 Jul 2026 13:43:43 +0000
-Message-ID: <538675.patch.c593e4de5465@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mistral-vibe: 2.18.0 -> 2.19.0
+Date: Sun, 05 Jul 2026 13:43:44 +0000
+Message-ID: <538675.patch.77fb8db704cb@nixpkgs.nixlore.dev>
 In-Reply-To: <538675@nixpkgs.nixlore.dev>
 References: <538675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538675/commits/c593e4de546554a9805e120d2022cb7dc6342dad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538675/commits/77fb8db704cbb054fb2969a95783f7a8de96a4a3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mistralai/client-python/compare/v2.4.4...v2.5.2
+Diff: https://github.com/mistralai/mistral-vibe/compare/v2.18.0...v2.19.0
 
-Changelog:
-https://github.com/mistralai/client-python/blob/v2.5.2/RELEASES.md
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.19.0/CHANGELOG.md
 ---
- .../python-modules/mistralai/default.nix      | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ pkgs/by-name/mi/mistral-vibe/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
-index 7fc33720d0a2..35b41c8926a4 100644
---- a/pkgs/development/python-modules/mistralai/default.nix
-+++ b/pkgs/development/python-modules/mistralai/default.nix
-@@ -22,6 +22,8 @@
-   mcp,
-   google-auth,
-   requests,
-+  websockets,
-+  opentelemetry-exporter-otlp-proto-http,
- 
-   # tests
-   opentelemetry-sdk,
-@@ -30,7 +32,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mistralai";
--  version = "2.4.4";
-+  version = "2.5.2";
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 7923d622bb88..d9fd0e0212cf 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -40,7 +40,7 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "2.18.0";
++  version = "2.19.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -38,7 +40,7 @@ buildPythonPackage (finalAttrs: {
+@@ -48,7 +48,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "mistralai";
-     repo = "client-python";
+     repo = "mistral-vibe";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-e2G/bqU45hCfcPEhj4zf5X7EKjs/zWhxCkn9J0u4F7U=";
-+    hash = "sha256-skcg4fa9WUNqQs3rqfwVovpQ65hCXqhDDyeJa7kAwNA=";
+-    hash = "sha256-2eDu2Fqd6K/ZxWSl/pXSN284z7UquNb+zwkHYe9ZWBw=";
++    hash = "sha256-PODG/SQsZsixBz/j+k8ALBhXS1fPg3v/o6TXkTyzSIQ=";
    };
  
-   preBuild = ''
-@@ -73,20 +75,30 @@ buildPythonPackage (finalAttrs: {
-       google-auth
+   build-system = with python3Packages; [
+@@ -130,6 +130,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
        requests
-     ];
-+    realtime = [
-+      websockets
-+    ];
-+    telemetry = [
-+      opentelemetry-sdk
-+      opentelemetry-exporter-otlp-proto-http
-+    ];
-   };
- 
-   pythonImportsCheck = [ "mistralai" ];
- 
-   nativeCheckInputs = [
--    opentelemetry-sdk
-     pytestCheckHook
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.agents
--  ++ finalAttrs.passthru.optional-dependencies.gcp;
-+  ++ finalAttrs.passthru.optional-dependencies.gcp
-+  ++ finalAttrs.passthru.optional-dependencies.realtime
-+  ++ finalAttrs.passthru.optional-dependencies.telemetry;
- 
--  disabledTests = [
--    # AssertionError: <Response [200 OK]> is not an instance of <class 'mistralai.extra.observability.otel.TracedResponse'>
--    "TestOtelTracing"
-+  disabledTestPaths = [
-+    # ModuleNotFoundError: No module named 'opentelemetry.instrumentation'
-+    "src/mistralai/extra/tests/test_otel_tracing.py"
-+    # ModuleNotFoundError: No module named 'msgpack'
-+    "src/mistralai/extra/tests/test_workflow_encoding.py"
-   ];
- 
-   meta = {
+       rich
+       rpds-py
++      sentry-sdk
+       six
+       smmap
+       sounddevice
