@@ -1,15 +1,15 @@
-From: "agowa" <agowa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luksroot: preLVM = false not implemented for systemd-boot
-Date: Tue, 23 Jun 2026 23:03:21 +0000
-Message-ID: <459869.c4784217960@nixpkgs.nixlore.dev>
-In-Reply-To: <459869@nixpkgs.nixlore.dev>
-References: <459869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.16.6 -> 1.17.7
+Date: Sun, 05 Jul 2026 17:29:52 +0000
+Message-ID: <459732.c4886973184@nixpkgs.nixlore.dev>
+In-Reply-To: <459732@nixpkgs.nixlore.dev>
+References: <459732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459869#issuecomment-4784217960
-X-GitHub-Login: agowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459732#issuecomment-4886973184
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that at least in the current version of NixOS this appears to be no longer an issue. Back in November I had issues with getting the system to boot properly though. Not sure what exactly the issue was I also changed the configuration a bit (loading additional kernel modules forcefully in stage 1 and such).
+Already done.
