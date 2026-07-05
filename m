@@ -1,41 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_prometheus:_3.12.0_=E2=86=92_3.13.0?=
-Date: Sun, 05 Jul 2026 20:48:02 +0000
-Message-ID: <538626.r4631975992@nixpkgs.nixlore.dev>
-In-Reply-To: <538626@nixpkgs.nixlore.dev>
-References: <538626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] syncthing: 2.1.0 -> 2.1.1
+Date: Sun, 05 Jul 2026 20:50:19 +0000
+Message-ID: <538779.merged.1783284619@nixpkgs.nixlore.dev>
+In-Reply-To: <538779@nixpkgs.nixlore.dev>
+References: <538779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538626#pullrequestreview-4631975992
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538779
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538626 --additional-package prometheus.tests`
-Commit: `8e748c7ca37698818ca82a91ccd64c914dfadfb5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- prometheus
-- prometheus.tests.prometheus.alertmanager
-- prometheus.tests.prometheus.alertmanager-ntfy
-- prometheus.tests.prometheus.config-reload
-- prometheus.tests.prometheus.federation
-- prometheus.tests.prometheus.prometheus-pair
-- prometheus.tests.prometheus.pushgateway
-- prometheus.tests.prometheus.remote-write
-- prometheus.tests.prometheus.ui
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into release-26.05 as 846e84d25c3d00c71a4ff8ffedbf08572eb7aebb.
