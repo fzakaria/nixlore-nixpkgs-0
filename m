@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wadllib: 2.0.0 -> 2.1.0
-Date: Sun, 05 Jul 2026 18:36:35 +0000
-Message-ID: <538584.merged.1783276595@nixpkgs.nixlore.dev>
-In-Reply-To: <538584@nixpkgs.nixlore.dev>
-References: <538584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] seafile-shared: 9.0.15 -> 9.0.20
+Date: Sun, 05 Jul 2026 18:37:53 +0000
+Message-ID: <538740.r4631780450@nixpkgs.nixlore.dev>
+In-Reply-To: <538740@nixpkgs.nixlore.dev>
+References: <538740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538740#pullrequestreview-4631780450
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17a1d57f71f80a8901517fe8ce1c0867d87deea5.
+Approved.
+
+Built and tested successfully on linux-x86_64
+
+Reviewed-by: schmittlauch <schmittlauch@users.noreply.github.com>
