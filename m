@@ -1,17 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped-2_2: 2.2.4 -> 2.2.10
-Date: Sun, 05 Jul 2026 00:52:43 +0000
-Message-ID: <538469.c4884323189@nixpkgs.nixlore.dev>
-In-Reply-To: <538469@nixpkgs.nixlore.dev>
-References: <538469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-ice: 2026.06.03 -> 2026.06.30
+Date: Sun, 05 Jul 2026 00:53:15 +0000
+Message-ID: <538307.r4630483337@nixpkgs.nixlore.dev>
+In-Reply-To: <538307@nixpkgs.nixlore.dev>
+References: <538307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538469#issuecomment-4884323189
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538307#pullrequestreview-4630483337
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not necessarily, but the other is ready to go just needs some attention from committers to get it merged, hopefully soon.
+Approved.
 
-I have contacted @SuperSandro2000 on matrix to see if he could, I have also added the pr into pr's in distress discourse post to hopefully get a committers attention.
+Reviewed-by: luochen1990 <luochen1990@users.noreply.github.com>
