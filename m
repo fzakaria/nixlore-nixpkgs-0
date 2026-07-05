@@ -1,45 +1,15 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-cdk-cli: 2.1128.1 -> 2.1129.0
-Date: Sun, 05 Jul 2026 19:04:39 +0000
-Message-ID: <538753.patch.88dfd8f2f22d@nixpkgs.nixlore.dev>
-In-Reply-To: <538753@nixpkgs.nixlore.dev>
-References: <538753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ci: update pinned"
+Date: Sun, 05 Jul 2026 19:06:58 +0000
+Message-ID: <538708.closed.1783278418@nixpkgs.nixlore.dev>
+In-Reply-To: <538708@nixpkgs.nixlore.dev>
+References: <538708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538753/commits/88dfd8f2f22d87c54d38cca16cc52b3d54e49fd8
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538708
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-cdk-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/aw/aws-cdk-cli/package.nix b/pkgs/by-name/aw/aws-cdk-cli/package.nix
-index 72977f74fe57..8cc53b5a19ad 100644
---- a/pkgs/by-name/aw/aws-cdk-cli/package.nix
-+++ b/pkgs/by-name/aw/aws-cdk-cli/package.nix
-@@ -18,19 +18,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-cdk-cli";
--  version = "2.1128.1";
-+  version = "2.1129.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cdk-cli";
-     tag = "cdk@v${finalAttrs.version}";
--    hash = "sha256-F5dlS2xIwVxpgc6v+bP+vI0lP+nttvKamzWz4UEphzc=";
-+    hash = "sha256-KXbNrzylyY+RSp4Da9rMSEn7UdPTHU9iDID/qXGL+io=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-ykFox4QTo0f0urzh1e/65Jh0H3x0wOngmEzWFekCma8=";
-+    hash = "sha256-jh/EW+scTCJ698jKr1eRYeckRhgE+SmOjfUUgJ7GbFU=";
-   };
- 
-   nativeBuildInputs = [
+Closed without merging.
