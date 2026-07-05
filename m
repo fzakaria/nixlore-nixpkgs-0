@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/journald: migrate to rfc42-style config
-Date: Mon, 29 Jun 2026 20:32:40 +0000
-Message-ID: <455499.closed.1782765160@nixpkgs.nixlore.dev>
-In-Reply-To: <455499@nixpkgs.nixlore.dev>
-References: <455499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verifast: 25.08 -> 26.01
+Date: Sun, 05 Jul 2026 17:29:11 +0000
+Message-ID: <455169.c4886971128@nixpkgs.nixlore.dev>
+In-Reply-To: <455169@nixpkgs.nixlore.dev>
+References: <455169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455499
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455169#issuecomment-4886971128
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already done.
