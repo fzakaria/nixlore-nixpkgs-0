@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrsync: unstable-2025-01-27 -> 0.5.0-unstable-2026-05-31, modernize
-Date: Sat, 04 Jul 2026 20:56:55 +0000
-Message-ID: <530801.merged.1783198615@nixpkgs.nixlore.dev>
-In-Reply-To: <530801@nixpkgs.nixlore.dev>
-References: <530801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imagecodecs: 2026.3.6 -> 2026.6.26
+Date: Sun, 05 Jul 2026 05:14:56 +0000
+Message-ID: <530617.c4884933591@nixpkgs.nixlore.dev>
+In-Reply-To: <530617@nixpkgs.nixlore.dev>
+References: <530617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530801
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530617#issuecomment-4884933591
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5663bc213c50d37265040991df97f7c533d9ea0.
+I’ve released a new version of swcgeom to fix the issue. Let’s merge this one first:
+
+@NixOS/nixpkgs-merge-bot merge
