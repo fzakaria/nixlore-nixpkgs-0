@@ -1,15 +1,15 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix vsce-sign integrity check
-Date: Sun, 05 Jul 2026 10:38:03 +0000
-Message-ID: <537736.c4885705463@nixpkgs.nixlore.dev>
-In-Reply-To: <537736@nixpkgs.nixlore.dev>
-References: <537736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: 0.0.125 -> 0.0.130
+Date: Sun, 05 Jul 2026 10:40:36 +0000
+Message-ID: <537869.merged.1783248036@nixpkgs.nixlore.dev>
+In-Reply-To: <537869@nixpkgs.nixlore.dev>
+References: <537869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537736#issuecomment-4885705463
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 That's typical in NixOS nowadays; most maintainers are gone from my experience.
+Merged into master as 2c5c8c34d3eea0f93466c1d58f6fe759db3cb0e0.
