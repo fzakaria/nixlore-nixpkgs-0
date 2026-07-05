@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pontos: 26.5.0 -> 26.6.0
-Date: Sun, 05 Jul 2026 10:00:00 +0000
-Message-ID: <538632.patch.07a5504e195f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pontos: migrate to finalAttrs
+Date: Sun, 05 Jul 2026 10:00:01 +0000
+Message-ID: <538632.patch.e788bf2c748a@nixpkgs.nixlore.dev>
 In-Reply-To: <538632@nixpkgs.nixlore.dev>
 References: <538632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538632/commits/07a5504e195f5ff4742d6beb44cdbbaaddbd0571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538632/commits/e788bf2c748a1debb5eddabdc9fb376142f172f4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pontos/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 7c56eb41bc0f..300c5a1a9405 100644
+index 300c5a1a9405..0f500c2091ab 100644
 --- a/pkgs/development/python-modules/pontos/default.nix
 +++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -18,14 +18,14 @@
+@@ -16,7 +16,7 @@
+   tomlkit,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pontos";
--  version = "26.5.0";
-+  version = "26.6.0";
+   version = "26.6.0";
    pyproject = true;
- 
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "greenbone";
      repo = "pontos";
-     tag = "v${version}";
--    hash = "sha256-P18RqOSY2g6R5m79nJbfoP9w1RhYiQ2HPWZrhwIHknI=";
-+    hash = "sha256-NKe5kM4YPxsGge1UG7DjE3SDXlfZIVazOVmF5RBCbSo=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-NKe5kM4YPxsGge1UG7DjE3SDXlfZIVazOVmF5RBCbSo=";
    };
  
-   build-system = [ poetry-core ];
+@@ -75,8 +75,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Collection of Python utilities, tools, classes and functions";
+     homepage = "https://github.com/greenbone/pontos";
+-    changelog = "https://github.com/greenbone/pontos/releases/tag/${src.tag}";
++    changelog = "https://github.com/greenbone/pontos/releases/tag/${finalAttrs.src.tag}";
+     license = with lib.licenses; [ gpl3Plus ];
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
