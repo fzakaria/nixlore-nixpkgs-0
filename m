@@ -1,39 +1,53 @@
-From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nimlsp:_0.4.6_=E2=86=92_0.4.7?=
-Date: Sun, 05 Jul 2026 08:44:04 +0000
-Message-ID: <538607.patch.db8c62b59c35@nixpkgs.nixlore.dev>
-In-Reply-To: <538607@nixpkgs.nixlore.dev>
-References: <538607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freescout: 1.8.226 -> 1.8.229
+Date: Sun, 05 Jul 2026 08:47:51 +0000
+Message-ID: <538608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538607/commits/db8c62b59c35b91fb79555110fc60c38ce255301
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538608
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0bf1a1df6780eb9b893014ff49c92298a06250a9)
----
- pkgs/by-name/ni/nimlsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Primarily patches for security vulnerabilities and subsequent bugfixes.
 
-diff --git a/pkgs/by-name/ni/nimlsp/package.nix b/pkgs/by-name/ni/nimlsp/package.nix
-index 1e01f33bb859..a24a0ab7f15f 100644
---- a/pkgs/by-name/ni/nimlsp/package.nix
-+++ b/pkgs/by-name/ni/nimlsp/package.nix
-@@ -15,13 +15,13 @@ let
- in
- buildNimPackage' (finalAttrs: {
-   pname = "nimlsp";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "PMunch";
-     repo = "nimlsp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MCtpCx8jMQp0VXuMowh69d1DQreU5cDftBf0lww7PUM=";
-+    hash = "sha256-jUNW+tukZXv41HTWP2F2BdEn7nesFXVg2TffKPWfSss=";
-   };
- 
-   lockFile = ./lock.json;
+- https://github.com/freescout-help-desk/freescout/releases/tag/1.8.227
+- https://github.com/freescout-help-desk/freescout/releases/tag/1.8.228
+- https://github.com/freescout-help-desk/freescout/releases/tag/1.8.229
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538608
+base-commit: 8a64d605a7f10e1246c4597d93c431f6c6779c90
