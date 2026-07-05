@@ -1,24 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.paste: clean up dependencies, add patch to replace pkg_resources; python314Packages.pyld: 1.0.5 -> 2.0.4; mediagoblin: migrate to pyproject = true, fix dependencies
-Date: Sun, 05 Jul 2026 17:14:30 +0000
-Message-ID: <538703.c4886866254@nixpkgs.nixlore.dev>
-In-Reply-To: <538703@nixpkgs.nixlore.dev>
-References: <538703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] extism-js-core: mark as broken on darwin
+Date: Sun, 05 Jul 2026 17:16:01 +0000
+Message-ID: <538730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538703#issuecomment-4886866254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we really want to keep it alive here?
+Bot-based backport to `release-26.05`, triggered by a label in #529484.
 
-I maintain mediagoblin and the C3D2 is actively using that. I know that you don't want to, but I want to.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-see https://todo.sr.ht/~mediagoblin/mediagoblin/61 and https://todo.sr.ht/~mediagoblin/mediagoblin/73
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-> I definitely won't approve this PR until the patch is based on an upstream PR. 
-
-https://github.com/pasteorg/paste/pull/108
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538730
+base-commit: 7368c19c88f9dd3cebed5077db06ddd874b232f3
