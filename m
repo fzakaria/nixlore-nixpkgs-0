@@ -1,83 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] tests.home-assistant-components: use lib.genAttrs to construct tests
-Date: Sun, 05 Jul 2026 11:17:40 +0000
-Message-ID: <538648.patch.8765851bab58@nixpkgs.nixlore.dev>
-In-Reply-To: <538648@nixpkgs.nixlore.dev>
-References: <538648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: 0.0.54 -> 0.2.3
+Date: Sun, 05 Jul 2026 11:18:48 +0000
+Message-ID: <538637.c4885817502@nixpkgs.nixlore.dev>
+In-Reply-To: <538637@nixpkgs.nixlore.dev>
+References: <538637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538648/commits/8765851bab58e8a4c2ebd76343b37a9eca510007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538637#issuecomment-4885817502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/tests.nix | 50 +++++++++++++--------------
- 1 file changed, 24 insertions(+), 26 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index a78551cb3eaa..bb7452f8bdd5 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -182,36 +182,34 @@ let
-     ];
-   };
- in
--lib.listToAttrs (
--  map (
--    component:
--    lib.nameValuePair component (
--      home-assistant.overridePythonAttrs (old: {
--        pname = "homeassistant-test-${component}";
--        pyproject = false;
-+lib.genAttrs home-assistant.supportedComponentsWithTests (
-+  component:
-+  home-assistant.overridePythonAttrs (old: {
-+    pname = "homeassistant-test-${component}";
-+    pyproject = false;
- 
--        dontBuild = true;
--        dontInstall = true;
-+    dontBuild = true;
-+    dontInstall = true;
- 
--        nativeCheckInputs =
--          old.requirementsTest
--          ++ home-assistant.getPackages component home-assistant.python3Packages
--          ++ extraCheckInputs.${component} or [ ];
-+    nativeCheckInputs =
-+      old.requirementsTest
-+      ++ home-assistant.getPackages component home-assistant.python3Packages
-+      ++ extraCheckInputs.${component} or [ ];
- 
--        disabledTests = extraDisabledTests.${component} or [ ];
--        disabledTestPaths = extraDisabledTestPaths.${component} or [ ];
-+    disabledTests = extraDisabledTests.${component} or [ ];
-+    disabledTestPaths = extraDisabledTestPaths.${component} or [ ];
- 
--        # components are more often racy than the core
--        dontUsePytestXdist = true;
-+    # components are more often racy than the core
-+    dontUsePytestXdist = true;
- 
--        enabledTestPaths = [ "tests/components/${component}" ];
-+    enabledTestPaths = [ "tests/components/${component}" ];
- 
--        meta = old.meta // {
--          broken = lib.elem component [ ];
--          # upstream only tests on Linux, so do we.
--          platforms = lib.platforms.linux;
--        };
--      })
--    )
--  ) home-assistant.supportedComponentsWithTests
-+    pytestFlags = [ "-vvv" ];
-+
-+    meta = old.meta // {
-+      broken = lib.elem component [ ];
-+      # upstream only tests on Linux, so do we.
-+      platforms = lib.platforms.linux;
-+    };
-+  })
- )
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
