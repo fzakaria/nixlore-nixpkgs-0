@@ -1,60 +1,70 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fickling MLAllowlist analysis pass rendered inoperative by shared mutable state in AnalysisContext.shorten_code()
-Date: Sun, 05 Jul 2026 15:46:57 +0000
-Message-ID: <538712@nixpkgs.nixlore.dev>
+Subject: Open5GS AMF nnrf-handler.c amf_nnrf_handle_nf_discover denial of service
+Date: Sun, 05 Jul 2026 15:47:00 +0000
+Message-ID: <538713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538713
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2069)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2070)
 
-## [CVE-2026-14535](https://nvd.nist.gov/vuln/detail/CVE-2026-14535)
+## [CVE-2026-14618](https://nvd.nist.gov/vuln/detail/CVE-2026-14618)
 
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
-**Fickling MLAllowlist analysis pass rendered inoperative by shared mutable state in AnalysisContext.shorten_code()**
-In Trail of Bits fickling versions up to and including 0.1.11, the UnsafeImportsML analysis pass unconditionally calls AnalysisContext.shorten_code(node) on every import node it inspects, regardless of whether the import is flagged as unsafe. This call registers the shortened code representation in the shared AnalysisContext.reported_shortened_code set. When the MLAllowlist analysis pass subsequently runs, it calls the same shorten_code() method, receives already_reported=True for every import, and executes a continue statement that skips its allowlist check entirely. This renders MLAllowlist dead code for all imports — it never evaluates whether an import is in the ML allowlist or not. The MLAllowlist pass was designed to catch imports of modules outside the known-safe ML ecosystem (torch, numpy, transformers, etc.) that slip past the UnsafeImports denylist. With MLAllowlist inoperative, any standard library module not in the UNSAFE_IMPORTS denylist can be invoked via pickle deserialization while fickling's check_safety() returns LIKELY_SAFE. The fickling.load() API chains check_safety() into pickle.loads() as an explicit security gate, meaning a LIKELY_SAFE verdict causes the payload to be deserialized and executed. The root cause is shared mutable state between independently-correct analysis passes — UnsafeImportsML works as designed in isolation, MLAllowlist works as designed in isolation, but the shared reported_shortened_code set causes UnsafeImportsML to poison MLAllowlist's deduplication logic.
+**Open5GS AMF nnrf-handler.c amf_nnrf_handle_nf_discover denial of service**
+A vulnerability was detected in Open5GS up to 2.7.7. Affected by this vulnerability is the function amf_nnrf_handle_nf_discover of the file src/amf/nnrf-handler.c of the component AMF. The manipulation results in denial of service. The attack may be launched remotely. The exploit is now public and may be used. The patch is identified as fb5f67703de0213fb9c6e6ef3b48b6c1707e9503. It is best practice to apply a patch to resolve this issue.
 
 ### References
 
-- [GitHub Security Advisory GHSA-cffv-grgg-g429](https://github.com/trailofbits/fickling/security/advisories/GHSA-cffv-grgg-g429)
-- [Fix PR #278 — Split shorten_code() formatting from dedup tracking, make MLAllowlist opt-in](https://github.com/trailofbits/fickling/pull/278)
-- [Fix commit 41ce7cb (squash merge of PR #278)](https://github.com/trailofbits/fickling/commit/41ce7cb01edd97072994039574a2301ebb3f463d)
-- [Fickling v0.1.12 release](https://github.com/trailofbits/fickling/releases/tag/v0.1.12)
+- [VDB-376135 | Open5GS AMF nnrf-handler.c amf_nnrf_handle_nf_discover denial of service](https://vuldb.com/vuln/376135) (`vdb-entry`, `technical-description`)
+- https://github.com/open5gs/open5gs/issues/4517 (`issue-tracking`, `exploit`)
+- https://github.com/open5gs/open5gs/issues/4517#issuecomment-4589606265 (`issue-tracking`)
+- https://github.com/ferrancanellas/open5gs/commit/fb5f67703de0213fb9c6e6ef3b48b6c1707e9503 (`patch`)
 
 ### Affected packages
 
-- `python313Packages.fickling` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.fickling+in%3Atitle+-%3E+in%3Atitle))
-  - 0.1.11@nixos-26.05
-  - 0.1.11@nixos-unstable
-- `python314Packages.fickling` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.fickling+in%3Atitle+-%3E+in%3Atitle))
-  - 0.1.11@nixos-26.05
-  - 0.1.11@nixos-unstable
-- `pkgsRocm.python3Packages.fickling` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.fickling+in%3Atitle+-%3E+in%3Atitle))
-  - 0.1.11@nixos-26.05
-  - 0.1.11@nixos-unstable
-Affected package maintainers: cc @sarahec
+- `open5gs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open5gs+in%3Atitle+-%3E+in%3Atitle))
+  - 2.7.7@nixos-26.05
+  - 2.7.7@nixos-unstable
+Affected package maintainers: cc @xddxdd, @Bot-wxt1221
 
 # Next steps
 
@@ -62,4 +72,4 @@ Affected package maintainers: cc @sarahec
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/538712
+GitHub: https://github.com/NixOS/nixpkgs/issues/538713
