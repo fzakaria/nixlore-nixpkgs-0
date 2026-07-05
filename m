@@ -1,49 +1,35 @@
-From: "rohan-datar" <rohan-datar@users.noreply.github.com>
+From: "Rohan Datar" <me@rohandatar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacs.pkgs.ghostel: add maintainer
-Date: Sun, 05 Jul 2026 18:45:18 +0000
-Message-ID: <538747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rohan-datar
+Date: Sun, 05 Jul 2026 18:45:19 +0000
+Message-ID: <538747.patch.62882e509b66@nixpkgs.nixlore.dev>
+In-Reply-To: <538747@nixpkgs.nixlore.dev>
+References: <538747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538747/commits/62882e509b668dc071be4c7dd0086fbe16ee9e50
 X-GitHub-Login: rohan-datar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added myself as a maintainer for `emacsPackages.ghostel` as discussed in https://github.com/NixOS/nixpkgs/pull/538633#issuecomment-4886611440
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538747
-base-commit: 312b387ed6f9ca6f2b24bfeb82185cda3beab4af
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6632e685f469..61adf6b89de4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24093,6 +24093,12 @@
+     githubId = 64620440;
+     name = "RoGreat";
+   };
++  rohan-datar = {
++    email = "me@rohandatar.com";
++    github = "rohan-datar";
++    githubId = 37545071;
++    name = "Rohan Datar";
++  };
+   rohanssrao = {
+     email = "rohanssrao@gmail.com";
+     github = "rohanssrao";
