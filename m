@@ -1,32 +1,19 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] unbound: add DNS-over-QUIC support
-Date: Sun, 05 Jul 2026 00:59:13 +0000
-Message-ID: <538548.c4884338545@nixpkgs.nixlore.dev>
-In-Reply-To: <538548@nixpkgs.nixlore.dev>
-References: <538548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kernel updates for 2026-07-05
+Date: Sun, 05 Jul 2026 00:59:32 +0000
+Message-ID: <538511.c4884339360@nixpkgs.nixlore.dev>
+In-Reply-To: <538511@nixpkgs.nixlore.dev>
+References: <538511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538548#issuecomment-4884338545
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538511#issuecomment-4884339360
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@zowoq Hi there, I wasn't under the impression this was the case, as I thought having someone respond to a kernel bump if another maintainer is not available, and doing these chores might be nice, but if its not appreciated then I'll of course let you do your thing in the future.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+It is not entirely true that I am only just submitting these patches and doing nothing else, as I always build the latest stable kernel and test it against my personal infra. I want to keep things secure there for my users, but also for $work, especially with the storm of LPEs that happened/is happening. I do not however build and test *every* kernel, as I do not know enough about the kernel in order to provide any meaningful review of for example older releases.
 
-Command: `nixpkgs-review pr 538548 --additional-package unbound-full.tests`
-Commit: [`ef3e8592f0ab9063013f4e30be1b6c253652ae90`](https://github.com/NixOS/nixpkgs/commit/ef3e8592f0ab9063013f4e30be1b6c253652ae90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef3e8592f0ab9063013f4e30be1b6c253652ae90..pull/538548/head))
-Merge: [`3afd3446bdb20dce52486d6dd01eaaa9b50c701f`](https://github.com/NixOS/nixpkgs/commit/3afd3446bdb20dce52486d6dd01eaaa9b50c701f)
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/28724864343/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- unbound-full
-- unbound-full.tests.gnutls
-- unbound-full.tests.nixos-test
-- unbound-full.tests.nixos-test-exporter
+I appreciate you being honest about this, so let me know if I can be of any further use here, or if you think I should direct my focus elsewhere in nixpkgs. I'm trying to get more involved in the process, as I have been using NixOS for ~2 years now, and like contributing to nixpkgs, and yes, that even includes doing chores such as trivial bumps. As I said, I thought it was the other way around, that these things are appreciated (in general in nixpkgs), especially given the fact that the kernel team itself is not that large, but no offence if not.
