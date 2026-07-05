@@ -1,27 +1,15 @@
-From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.1 fix sheetmetal workbench addon
-Date: Sat, 04 Jul 2026 03:00:57 +0000
-Message-ID: <508506.c4880425422@nixpkgs.nixlore.dev>
-In-Reply-To: <508506@nixpkgs.nixlore.dev>
-References: <508506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsurface: 6.0.5504 -> 6.0.5576
+Date: Sun, 05 Jul 2026 17:23:27 +0000
+Message-ID: <508481.c4886925994@nixpkgs.nixlore.dev>
+In-Reply-To: <508481@nixpkgs.nixlore.dev>
+References: <508481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508506#issuecomment-4880425422
-X-GitHub-Login: yodaldevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508481#issuecomment-4886925994
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another workaround for this is to use the `customize` function of the `freecad` package.
-
-```nix
-freecad-customized = freecad.customize {
-  pythons = [
-    (ppkgs: [
-      ppkgs.networkx
-    ])
-  ];
-};
-```
-
-The `sheetmetal` addon can also be added this way, though FreeCAD partially acts like it isn't installed.
+Closing so the bot can regenerate in by-name if needed.
