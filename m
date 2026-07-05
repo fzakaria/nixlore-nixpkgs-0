@@ -1,65 +1,43 @@
-From: =?utf-8?q?Benjamin_Gro=C3=9Fe?= <ste3ls@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mdfried: 0.15.0 -> 0.22.0
-Date: Sun, 05 Jul 2026 10:07:06 +0000
-Message-ID: <538634.patch.aa43d4f0f7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mdfried: 0.22.0 -> 0.22.2
+Date: Sun, 05 Jul 2026 10:07:07 +0000
+Message-ID: <538634.patch.aa6ced49e152@nixpkgs.nixlore.dev>
 In-Reply-To: <538634@nixpkgs.nixlore.dev>
 References: <538634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538634/commits/aa43d4f0f7b46cdac9367cad52ea3ef4bda36186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538634/commits/aa6ced49e152c3d517eebe17622954ade48fb293
 X-GitHub-Login: benjajaja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25fa18a4583468182996aff915abd7e0a335e758)
+(cherry picked from commit 1c95683621db04e25b8ed59439bcde32c3ff3100)
 ---
- pkgs/by-name/md/mdfried/package.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ pkgs/by-name/md/mdfried/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
-index 28e7059e2cac..2291edeeeba0 100644
+index 2291edeeeba0..276656a43e77 100644
 --- a/pkgs/by-name/md/mdfried/package.nix
 +++ b/pkgs/by-name/md/mdfried/package.nix
-@@ -2,23 +2,38 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  chafa,
-+  glib,
-+  nix-update-script,
- }:
+@@ -10,16 +10,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "mdfried";
--  version = "0.15.0";
-+  version = "0.22.0";
+-  version = "0.22.0";
++  version = "0.22.2";
  
    src = fetchFromGitHub {
      owner = "benjajaja";
      repo = "mdfried";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-V++xkJBnTlqzcsw6BDkrqScIV+phzxyDqQXcV34L4ps=";
-+    hash = "sha256-zJSh5g1FkR/nqk2qj22Xo8qIOjwyF346PM4KOUOCBBo=";
+-    hash = "sha256-zJSh5g1FkR/nqk2qj22Xo8qIOjwyF346PM4KOUOCBBo=";
++    hash = "sha256-HRtuqnD6erRC1Xx+3NSbaFgqRHzurj1xbOJNGykGIpU=";
    };
  
--  cargoHash = "sha256-qnsJkwAmBcakYcoqGdYRqfN6e46PG5IH6SAXLvy3mM8=";
-+  cargoHash = "sha256-2wwaEKknnxX6QuE+6udHL2GTOuPpS1oqRI+b3aP0e1I=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    chafa
-+    glib
-+  ];
+-  cargoHash = "sha256-2wwaEKknnxX6QuE+6udHL2GTOuPpS1oqRI+b3aP0e1I=";
++  cargoHash = "sha256-jnByeBBL13DavExG2pVN7vNRr+UXGkxRY0a4MkwzRe0=";
  
-   doCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Markdown viewer TUI for the terminal, with big text and image rendering";
-     homepage = "https://github.com/benjajaja/mdfried";
+   nativeBuildInputs = [
+     pkg-config
