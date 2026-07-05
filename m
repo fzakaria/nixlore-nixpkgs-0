@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: 0.8.4 -> 0.8.23
-Date: Sun, 05 Jul 2026 09:51:26 +0000
-Message-ID: <538430.closed.1783245086@nixpkgs.nixlore.dev>
-In-Reply-To: <538430@nixpkgs.nixlore.dev>
-References: <538430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.5.13 -> 1.5.14
+Date: Sun, 05 Jul 2026 10:00:16 +0000
+Message-ID: <538257.c4885614379@nixpkgs.nixlore.dev>
+In-Reply-To: <538257@nixpkgs.nixlore.dev>
+References: <538257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538430
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538257#issuecomment-4885614379
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
