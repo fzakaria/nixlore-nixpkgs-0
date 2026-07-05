@@ -1,41 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.fastmcp: increase very close pytest timeout
-Date: Sun, 05 Jul 2026 17:11:15 +0000
-Message-ID: <538729.patch.4169e33f0356@nixpkgs.nixlore.dev>
-In-Reply-To: <538729@nixpkgs.nixlore.dev>
-References: <538729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.paste: clean up dependencies, add patch to replace pkg_resources; python314Packages.pyld: 1.0.5 -> 2.0.4; mediagoblin: migrate to pyproject = true, fix dependencies
+Date: Sun, 05 Jul 2026 17:14:30 +0000
+Message-ID: <538703.c4886866254@nixpkgs.nixlore.dev>
+In-Reply-To: <538703@nixpkgs.nixlore.dev>
+References: <538703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538729/commits/4169e33f03561bbef00bc6625155433181c95dfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538703#issuecomment-4886866254
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FAILED tests/server/providers/openapi/test_openapi_performance.py::TestOpenAPIPerformance::test_medium_schema_performance - AssertionError: Medium schema parsing took 2.317s, expected <1s
-FAILED tests/server/auth/test_oauth_proxy_storage.py::TestOAuthProxyStorage::test_client_persists_across_proxy_instances - Failed: Timeout (>5.0s) from pytest-timeout.
-FAILED tests/tools/test_standalone_decorator.py::test_component_import_works_in_fresh_interpreter[from fastmcp.tools import tool] - Failed: Timeout (>5.0s) from pytest-timeout.
-FAILED tests/server/auth/providers/test_workos.py::TestWorkOSProvider::test_authkit_domain_https_prefix_handling - Failed: Timeout (>5.0s) from pytest-timeout.
-FAILED tests/server/auth/test_oauth_proxy_storage.py::TestOAuthProxyStorage::test_in_memory_storage_option - Failed: Timeout (>5.0s) from pytest-timeout.
-FAILED tests/server/auth/test_oauth_proxy_redirect_validation.py::TestOAuthProxyCIMDClient::test_proxy_get_client_returns_cimd_client - Failed: Timeout (>5.0s) from pytest-timeout.
-FAILED tests/tools/test_standalone_decorator.py::test_component_import_works_in_fresh_interpreter[from fastmcp.server.auth.authorization import AuthCheck] - Failed: Timeout (>5.0s) from pytest-timeout.
----
- pkgs/development/python-modules/fastmcp/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> Do we really want to keep it alive here?
 
-diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
-index 3879e40bb830..74d4985d26aa 100644
---- a/pkgs/development/python-modules/fastmcp/default.nix
-+++ b/pkgs/development/python-modules/fastmcp/default.nix
-@@ -40,6 +40,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-1W5NbWIULxFXGSozZEeITcPt1EbY6IsJLQdyevcn9BI=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "timeout = 5" "timeout = 50"
-+  '';
-+
-   build-system = [
-     hatchling
-     uv-dynamic-versioning
+I maintain mediagoblin and the C3D2 is actively using that. I know that you don't want to, but I want to.
+
+
+see https://todo.sr.ht/~mediagoblin/mediagoblin/61 and https://todo.sr.ht/~mediagoblin/mediagoblin/73
+
+> I definitely won't approve this PR until the patch is based on an upstream PR. 
+
+https://github.com/pasteorg/paste/pull/108
