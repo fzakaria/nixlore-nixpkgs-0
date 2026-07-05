@@ -1,26 +1,17 @@
-From: "LazyStability" <LazyStability@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
-Date: Sun, 05 Jul 2026 10:05:33 +0000
-Message-ID: <524417.c4885627344@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 13:01:00 +0000
+Message-ID: <524417.c4886128759@nixpkgs.nixlore.dev>
 In-Reply-To: <524417@nixpkgs.nixlore.dev>
 References: <524417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-4885627344
-X-GitHub-Login: LazyStability
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-4886128759
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I did the extension passthru as asked and confirmed both pass and passage worked with the otp plugin.
+I'd argue that if user cares about which particular implementation of an encryption tool he is using, he probably knows what he is doing.
 
-
-> You already can trivially achieve ability to use different age implementations that might differ in naming such as rage.
-> 
-> passage.override {
->   age = writeShellScriptBin "my-age-shim" ''
->   '';
-> }
-
-I have thought about this again and from my point of view this is bad ux. To arrive at this fix, a user would first overwrite the package with `passage.override{ age = rage;}` try to build it, which would work and only notice when he tries to execute the package at which point he creates the shim.
-It seems like needless friction to me, especially since the fix is one line.
+In my opinion (and I've done a lot of weird things with overrides), if you can achieve what you want by reading the source and writing `.override/.overrideDerivation`, that is good UX. If stuff you want is hidden in let-binding and the only way is to copy-paste whole expression from nixpkgs, that is bad UX.
