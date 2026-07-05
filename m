@@ -1,88 +1,78 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: 4.7.2 -> 4.8.0
-Date: Sun, 05 Jul 2026 22:37:25 +0000
-Message-ID: <538806.patch.8d9393aac33c@nixpkgs.nixlore.dev>
-In-Reply-To: <538806@nixpkgs.nixlore.dev>
-References: <538806@nixpkgs.nixlore.dev>
+Subject: readest: Images in PDF do not properly render due to outdated dependencies
+Date: Sun, 05 Jul 2026 22:38:06 +0000
+Message-ID: <538807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538806/commits/8d9393aac33c9e4f8b013f325fd0d3a08e3d54e4
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538807
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/spesmilo/electrum/blob/4.8.0/RELEASE-NOTES
-Diff: https://github.com/spesmilo/electrum/compare/4.7.2...4.8.0
----
- pkgs/applications/misc/electrum/default.nix | 21 +++++++--------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 64f2b04b613c..ae0950b70b13 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  protobuf,
-   wrapQtAppsHook,
-   python3,
-   zbar,
-@@ -21,14 +20,14 @@ let
-     else
-       "libzbar${stdenv.hostPlatform.extensions.sharedLibrary}";
- in
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "electrum";
--  version = "4.7.2";
-+  version = "4.8.0";
-   pyproject = true;
- 
-   src = fetchurl {
--    url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    hash = "sha256-qzA/HLw+QPTdE6qsg8TNqr0DuOgfMrs8UcEnfp1uBpc=";
-+    url = "https://download.electrum.org/${finalAttrs.version}/Electrum-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-z14bzs81eJNTMSWSBLTyCmsljDNztG54SVkoTcSqvsM=";
-   };
- 
-   build-system = with python3.pkgs; [
-@@ -36,7 +35,6 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   nativeBuildInputs = [
--    protobuf
-     python3.pkgs.pythonRelaxDepsHook
-   ]
-   ++ lib.optionals enableQt [
-@@ -101,11 +99,7 @@ python3.pkgs.buildPythonApplication rec {
-     "tests/test_qml_types.py"
-   ];
- 
--  postPatch = ''
--    # Upstream tarball omits regenerated protobuf bindings in some releases.
--    protoc --python_out=. electrum/paymentrequest.proto
--  ''
--  + (
-+  postPatch =
-     if enableQt then
-       ''
-         substituteInPlace ./electrum/qrscanner.py \
-@@ -114,8 +108,7 @@ python3.pkgs.buildPythonApplication rec {
-     else
-       ''
-         sed -i '/qdarkstyle/d' contrib/requirements/requirements.txt
--      ''
--  );
-+      '';
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace $out/share/applications/electrum.desktop \
-@@ -175,4 +168,4 @@ python3.pkgs.buildPythonApplication rec {
-     ];
-     mainProgram = "electrum";
-   };
--}
-+})
+- Unstable (26.11)
+
+### Describe the bug
+
+This is the issue I filed upstream: <https://github.com/readest/readest/issues/4930>
+
+The reason given seems a bit off, considering I am on the unstable branch and pulling the latest version of webkitgtk, but it's not an issue upstream so it's likely an issue in nixpkgs.
+
+### Steps to reproduce
+
+1. Download the PDF linked to in <https://github.com/readest/readest/issues/4930>
+2. Open the PDF in readest
+3. Go to page 857 to hopefully see this output:
+
+https://github.com/user-attachments/assets/eca052a1-a8e6-497d-8b19-5ee488358de1
+
+### Expected behaviour
+
+On other platforms, images render just fine (see upstream issue for more).
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.94, NixOS, 26.11 (Zokor), 26.11.20260705.d407951`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/wlk9a5827bc2pdqisypjkgcv5j72xia8-source`
+
+### Notify maintainers
+
+@eljamm @Kasifrasi
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/538807
