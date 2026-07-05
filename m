@@ -1,17 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 580.142 -> 580.173.02 (backport to release-26.05)
-Date: Sun, 05 Jul 2026 13:04:23 +0000
-Message-ID: <538400.r4631358433@nixpkgs.nixlore.dev>
-In-Reply-To: <538400@nixpkgs.nixlore.dev>
-References: <538400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlobject: remove paste from dependencies
+Date: Sun, 05 Jul 2026 13:06:37 +0000
+Message-ID: <538451.rc3524945083@nixpkgs.nixlore.dev>
+In-Reply-To: <538451.rc3524039594@nixpkgs.nixlore.dev>
+References: <538451@nixpkgs.nixlore.dev> <538451.rc3524039594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538400#pullrequestreview-4631358433
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538451#discussion_r3524945083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
+> @@ -45,6 +45,7 @@ buildPythonPackage rec {
+>    pythonNamespaces = [ "paste" ];
+>  
+>    meta = {
+> +    broken = lib.versionAtLeast setuptools.version "82"; # https://github.com/pasteorg/paste/pull/105
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I don't think we need that even 
+
+```
+ ➜ rg setuptools
+tox.ini
+7:    setuptools
+
+setup.py
+12:from setuptools import setup, find_packages
+58:        'setuptools',  # pkg_resources
+
+docs/developer-features.txt
+54:  serve using the Setuptools ``pkg_resources`` resource API.
+
+docs/news.txt
+99:* Update setup.py to work with setuptools 50.1.0+
+```
