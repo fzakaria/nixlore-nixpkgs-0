@@ -1,48 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] stripe-cli: 1.37.2 -> 1.41.2
-Date: Sun, 05 Jul 2026 17:10:23 +0000
-Message-ID: <530608.c4886854781@nixpkgs.nixlore.dev>
-In-Reply-To: <530608@nixpkgs.nixlore.dev>
-References: <530608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] semble: init at 0.3.3
+Date: Sun, 05 Jul 2026 17:18:23 +0000
+Message-ID: <530834.rc3525291451@nixpkgs.nixlore.dev>
+In-Reply-To: <530834.patch.4c90fb4fd16f@nixpkgs.nixlore.dev>
+References: <530834@nixpkgs.nixlore.dev> <530834.patch.4c90fb4fd16f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530608#issuecomment-4886854781
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530834#discussion_r3525291451
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/bm25s/default.nix b/pkgs/development/python-modules/bm25s/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  version = "0.3.9";
+> +  pyproject = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xhluca";
+> +    repo = "bm25s";
+> +    tag = "${finalAttrs.version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530608`
-Commit: `c3a6b97a8964201cddac2e84f282bad55b9dfeb0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- stripe-cli
+```suggestion
+    tag = finalAttrs.version;
+```
