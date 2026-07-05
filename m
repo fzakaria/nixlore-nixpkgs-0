@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdrive: init at 4.0.4
-Date: Sun, 05 Jul 2026 16:34:19 +0000
-Message-ID: <536261.c4886753298@nixpkgs.nixlore.dev>
-In-Reply-To: <536261@nixpkgs.nixlore.dev>
-References: <536261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.combine: add deprecation warning
+Date: Sun, 05 Jul 2026 17:50:46 +0000
+Message-ID: <536382.c4887033957@nixpkgs.nixlore.dev>
+In-Reply-To: <536382@nixpkgs.nixlore.dev>
+References: <536382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536261#issuecomment-4886753298
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536382#issuecomment-4887033957
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7187
+I don't know either what the process for this is, but since previous release notes seem to mention at least some bigger deprecations ([for example here](https://github.com/NixOS/nixpkgs/blob/2396e9d74e199f6e033dcdab7eb0a74f9c1c7b34/doc/release-notes/rl-2605.section.md?plain=1#L125)), I wonder if this should come with an entry in the 26.11 release notes?
