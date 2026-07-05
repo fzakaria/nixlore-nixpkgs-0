@@ -1,17 +1,15 @@
-From: "alden" <alden@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-lsp: 20.0.0 -> 21.0.1
-Date: Sun, 05 Jul 2026 16:53:56 +0000
-Message-ID: <522262.r4631647781@nixpkgs.nixlore.dev>
-In-Reply-To: <522262@nixpkgs.nixlore.dev>
-References: <522262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 10.4.1 -> 10.5.0
+Date: Sun, 05 Jul 2026 17:14:04 +0000
+Message-ID: <522501.c4886865071@nixpkgs.nixlore.dev>
+In-Reply-To: <522501@nixpkgs.nixlore.dev>
+References: <522501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522262#pullrequestreview-4631647781
-X-GitHub-Login: alden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522501#issuecomment-4886865071
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alden <alden@users.noreply.github.com>
+Already done
