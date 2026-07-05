@@ -1,35 +1,30 @@
 From: "Gid van der Ven" <ggv@veo.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add gid-commit
-Date: Sun, 05 Jul 2026 09:07:05 +0000
-Message-ID: <538618.patch.704e5bff175b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-policy-agent: add gid-commit as maintainer
+Date: Sun, 05 Jul 2026 09:07:06 +0000
+Message-ID: <538618.patch.9f7faa473c78@nixpkgs.nixlore.dev>
 In-Reply-To: <538618@nixpkgs.nixlore.dev>
 References: <538618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618/commits/704e5bff175b100c6510fc6547bcfa31d238c90c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618/commits/9f7faa473c784a17af167c2ad6935ad8c4ea56b2
 X-GitHub-Login: gid-commit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/op/open-policy-agent/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 46b81388b25a..bc8104db1be6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9919,6 +9919,12 @@
-     githubId = 67570424;
-     name = "gibbert";
+diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
+index 13e3b8758f3b..afb6f43d3854 100644
+--- a/pkgs/by-name/op/open-policy-agent/package.nix
++++ b/pkgs/by-name/op/open-policy-agent/package.nix
+@@ -131,6 +131,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       lewo
+       jk
++      gid-commit
+     ];
    };
-+  gid-commit = {
-+    name = "Gid van der Ven";
-+    email = "ggv@veo.co";
-+    github = "gid-commit";
-+    githubId = 152498859;
-+  };
-   gigahawk = {
-     email = "Jasper Chan";
-     name = "jasperchan515@gmail.com";
+ })
