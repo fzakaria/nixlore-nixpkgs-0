@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jtdx: add meta.{license,platforms}
-Date: Sun, 05 Jul 2026 22:18:38 +0000
-Message-ID: <538792.c4887782185@nixpkgs.nixlore.dev>
-In-Reply-To: <538792@nixpkgs.nixlore.dev>
-References: <538792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ai-edge-litert: unbreak
+Date: Sun, 05 Jul 2026 22:20:22 +0000
+Message-ID: <538661.c4887788296@nixpkgs.nixlore.dev>
+In-Reply-To: <538661@nixpkgs.nixlore.dev>
+References: <538661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538792#issuecomment-4887782185
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538661#issuecomment-4887788296
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I'm not using this software; my only interest here is in fixing the metadata so that this package doesn't show up as a Darwin failure when nixpkgs-review is run on one of its dependencies. Upstream hasn't written a commit in four years. A better idea might be to drop this package altogether.
+I don't think I can check anything more. ofborg fails to run tests because ctranslate dependency doesn't build. And I can't run the tests locally either.
