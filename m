@@ -1,13 +1,13 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
-Date: Sun, 05 Jul 2026 07:59:13 +0000
-Message-ID: <538223.rc3524511952@nixpkgs.nixlore.dev>
-In-Reply-To: <538223.patch.334f97463d98@nixpkgs.nixlore.dev>
-References: <538223@nixpkgs.nixlore.dev> <538223.patch.334f97463d98@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 08:07:10 +0000
+Message-ID: <538223.rc3524525031@nixpkgs.nixlore.dev>
+In-Reply-To: <538223.rc3524511952@nixpkgs.nixlore.dev>
+References: <538223@nixpkgs.nixlore.dev> <538223.rc3524511952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#discussion_r3524511952
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#discussion_r3524525031
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    homepage = "https://github.com/nba-emu/NanoBoyAdvance";
 > +    homepage = "https://codeberg.org/nba-emu/NanoBoyAdvance";
 
-the homepage is https://nanoboyadvance.eu/
+Thank's you !
