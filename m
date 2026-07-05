@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] etcd_3_5: 3.5.31 -> 3.5.32
-Date: Sun, 05 Jul 2026 10:57:04 +0000
-Message-ID: <538640.c4885750584@nixpkgs.nixlore.dev>
-In-Reply-To: <538640@nixpkgs.nixlore.dev>
-References: <538640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
+Date: Sun, 05 Jul 2026 11:01:38 +0000
+Message-ID: <538641.r4631170132@nixpkgs.nixlore.dev>
+In-Reply-To: <538641@nixpkgs.nixlore.dev>
+References: <538641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538640#issuecomment-4885750584
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#pullrequestreview-4631170132
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 3653 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
