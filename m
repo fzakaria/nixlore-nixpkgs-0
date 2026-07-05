@@ -1,49 +1,49 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hardware/facter: laptop common settings
-Date: Sun, 05 Jul 2026 15:29:05 +0000
-Message-ID: <538704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hardware/facter: blacklist `ath3k` module if redistributable firmware is disabled
+Date: Sun, 05 Jul 2026 15:29:06 +0000
+Message-ID: <538704.patch.4464485ec5db@nixpkgs.nixlore.dev>
+In-Reply-To: <538704@nixpkgs.nixlore.dev>
+References: <538704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538704/commits/4464485ec5dbd93b284ffff582494d6a63e940bb
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically upstreaming common laptop settings from nixos-hardware
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538704
-base-commit: 148ae81bd6442f5dd53eea1f70d7e6b6a471fead
+ nixos/modules/hardware/facter/bare-metal.nix | 11 +++++++++++
+ nixos/modules/hardware/facter/default.nix    |  1 +
+ 2 files changed, 12 insertions(+)
+ create mode 100644 nixos/modules/hardware/facter/bare-metal.nix
+
+diff --git a/nixos/modules/hardware/facter/bare-metal.nix b/nixos/modules/hardware/facter/bare-metal.nix
+new file mode 100644
+index 000000000000..0070f78fec33
+--- /dev/null
++++ b/nixos/modules/hardware/facter/bare-metal.nix
+@@ -0,0 +1,11 @@
++{ config, lib, ... }:
++let
++  isBaremetal = config.hardware.facter.detected.virtualisation.none.enable;
++in
++{
++  config = lib.mkIf (config.hardware.facter.enable && isBaremetal) {
++    boot.blacklistedKernelModules = lib.optionals (!config.hardware.enableRedistributableFirmware) [
++      "ath3k"
++    ];
++  };
++}
+diff --git a/nixos/modules/hardware/facter/default.nix b/nixos/modules/hardware/facter/default.nix
+index 7174f4afe160..0321c0316d06 100644
+--- a/nixos/modules/hardware/facter/default.nix
++++ b/nixos/modules/hardware/facter/default.nix
+@@ -6,6 +6,7 @@
+ {
+   imports = [
+     ./amd-cpu.nix
++    ./bare-metal.nix
+     ./boot.nix
+     ./bluetooth.nix
+     ./camera
