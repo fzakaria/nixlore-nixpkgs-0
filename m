@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tk-safe: 26.1.1 -> 26.2.4
-Date: Sun, 05 Jul 2026 21:32:01 +0000
-Message-ID: <538789.patch.0d43bcf83ff4@nixpkgs.nixlore.dev>
-In-Reply-To: <538789@nixpkgs.nixlore.dev>
-References: <538789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ao3downloader: 2026.6.1 -> 2026.7.0
+Date: Sun, 05 Jul 2026 21:32:06 +0000
+Message-ID: <538761.c4887661675@nixpkgs.nixlore.dev>
+In-Reply-To: <538761@nixpkgs.nixlore.dev>
+References: <538761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538789/commits/0d43bcf83ff43c56367f7dfd84fc08719db70819
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538761#issuecomment-4887661675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tk/tk-safe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Samasaur1 wants to merge this PR.
 
-diff --git a/pkgs/by-name/tk/tk-safe/package.nix b/pkgs/by-name/tk/tk-safe/package.nix
-index 913a2fa42ea0..58ffdea9a73e 100644
---- a/pkgs/by-name/tk/tk-safe/package.nix
-+++ b/pkgs/by-name/tk/tk-safe/package.nix
-@@ -21,12 +21,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tk-safe";
--  version = "26.1.1";
--  revision = "27";
-+  version = "26.2.4";
-+  revision = "28";
- 
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/rLNeIGEaag0TKFQLO0TxF3ARXg3rcTNx_${revision}.snap";
--    hash = "sha512-idCFUt0nzg5rM2HXvuMzPPzukmvHSMxCEX+PIM/23A8j8IT3IhUQCvZLaXLnUs6eb1hWNvsNEr+XlaM8cSTdWA==";
-+    hash = "sha512-5C0J4WFrlBUCGnNhHfi4TrZmDnu/ws/+ATSP2LmoPRhmjoJkW0WFmkwMzaEkbsrunpyK2g5c3gGFvuVlHJwTFQ==";
-   };
- 
-   desktopItems = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Samasaur1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Samasaur1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
