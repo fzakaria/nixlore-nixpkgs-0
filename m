@@ -1,28 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] home-assistant: 2026.6.4 -> 2026.7.1
-Date: Sun, 05 Jul 2026 05:13:29 +0000
-Message-ID: <538525.rc3524349438@nixpkgs.nixlore.dev>
-In-Reply-To: <538525.patch.4da5c8f6d4b2@nixpkgs.nixlore.dev>
-References: <538525@nixpkgs.nixlore.dev> <538525.patch.4da5c8f6d4b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 1.5.6 -> 1.6.0
+Date: Sun, 05 Jul 2026 05:18:09 +0000
+Message-ID: <538399.r4630799029@nixpkgs.nixlore.dev>
+In-Reply-To: <538399@nixpkgs.nixlore.dev>
+References: <538399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538525#discussion_r3524349438
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538399#pullrequestreview-4630799029
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-> @@ -19,37 +19,20 @@
-> [...]
-> -  version = "2026.6.1";
-> +  version = "2026.6.24";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "OHF-Voice";
->      repo = "intents-package";
->      # https://github.com/OHF-Voice/intents-package/issues/14
+Approved.
 
-```suggestion
-```
+LGTM, runs and builds on my system.
+
+And, no promises, but I'll try to take a look at how viable building the package from source would be in the next few days. Unless someone beats me to it first.
+
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
