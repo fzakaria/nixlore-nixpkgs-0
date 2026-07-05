@@ -1,21 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: 1.5.6 -> 1.6.0
-Date: Sun, 05 Jul 2026 05:18:09 +0000
-Message-ID: <538399.r4630799029@nixpkgs.nixlore.dev>
-In-Reply-To: <538399@nixpkgs.nixlore.dev>
-References: <538399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] bcachefs-tools: 1.38.6 -> 1.38.8; linuxPackages.bcachefs: build with rust support, support kernel 7.2
+Date: Sun, 05 Jul 2026 06:11:01 +0000
+Message-ID: <538366.merged.1783231861@nixpkgs.nixlore.dev>
+In-Reply-To: <538366@nixpkgs.nixlore.dev>
+References: <538366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538399#pullrequestreview-4630799029
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538366
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, runs and builds on my system.
-
-And, no promises, but I'll try to take a look at how viable building the package from source would be in the next few days. Unless someone beats me to it first.
-
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+Merged into release-26.05 as 19e56cb98cd390c95e7253d2544efeee73027c30.
