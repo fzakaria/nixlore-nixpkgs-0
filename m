@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-completion: 2.17.0 -> 2.18.0
-Date: Sun, 05 Jul 2026 12:41:43 +0000
-Message-ID: <538662.patch.bd08be1bd2ee@nixpkgs.nixlore.dev>
-In-Reply-To: <538662@nixpkgs.nixlore.dev>
-References: <538662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcp: 0.25.1 -> 0.25.2
+Date: Sun, 05 Jul 2026 12:42:00 +0000
+Message-ID: <538646.c4886075444@nixpkgs.nixlore.dev>
+In-Reply-To: <538646@nixpkgs.nixlore.dev>
+References: <538646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538662/commits/bd08be1bd2eebea287857355095d8f1271f8ceb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538646#issuecomment-4886075444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bash-completion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@schonfinkel wants to merge this PR.
 
-diff --git a/pkgs/by-name/ba/bash-completion/package.nix b/pkgs/by-name/ba/bash-completion/package.nix
-index f7c9b961c948..306014c22dde 100644
---- a/pkgs/by-name/ba/bash-completion/package.nix
-+++ b/pkgs/by-name/ba/bash-completion/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bash-completion";
--  version = "2.17.0";
-+  version = "2.18.0";
- 
-   # Using fetchurl because fetchGithub or fetchzip will have trouble on
-   # e.g. APFS filesystems (macOS) because of non UTF-8 characters in some of the
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # See discussion in https://github.com/NixOS/nixpkgs/issues/107768
-   src = fetchurl {
-     url = "https://github.com/scop/bash-completion/releases/download/${finalAttrs.version}/bash-completion-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3Z2CXklkNfs766Oue+qfd+gh6JRmfQdDHR1MjFcLnlg=";
-+    hash = "sha256-iLz4UST3f3Ty8vi80WrEOC2AeoJ+3nQqZJQMcRauoz8=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: schonfinkel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: schonfinkel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
