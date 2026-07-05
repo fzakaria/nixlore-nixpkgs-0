@@ -1,38 +1,48 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/readeck: copy config file to mutable place
-Date: Sun, 05 Jul 2026 16:04:40 +0000
-Message-ID: <538715.patch.af11c3d0c8cf@nixpkgs.nixlore.dev>
-In-Reply-To: <538715@nixpkgs.nixlore.dev>
-References: <538715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] vcv-rack: Fix missing translations and segfault
+Date: Sun, 05 Jul 2026 16:05:42 +0000
+Message-ID: <538580.c4886671171@nixpkgs.nixlore.dev>
+In-Reply-To: <538580@nixpkgs.nixlore.dev>
+References: <538580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538715/commits/af11c3d0c8cf6feca5003a595792163c60fd4446
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538580#issuecomment-4886671171
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To prevent this failure:
+## `nixpkgs-review` result
 
-```
-ERROR: open /nix/store/...-readeck.toml: read-only file system
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538580`
+Commit: `598968eba5d4ece8053661b06e1e549811e25eb6`
+
 ---
- nixos/modules/services/web-apps/readeck.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/web-apps/readeck.nix b/nixos/modules/services/web-apps/readeck.nix
-index 4c2c921b5a7c..45e1be487a08 100644
---- a/nixos/modules/services/web-apps/readeck.nix
-+++ b/nixos/modules/services/web-apps/readeck.nix
-@@ -66,7 +66,9 @@ in
-         WorkingDirectory = "/var/lib/readeck";
-         EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
-         DynamicUser = true;
--        ExecStart = "${lib.getExe cfg.package} serve -config ${configFile}";
-+        # readeck opens config.toml as writable in case it needs to add a secret key...
-+        ExecStartPre = "${lib.getExe' pkgs.coreutils "cp"} --no-preserve=all ${configFile} config.toml";
-+        ExecStart = "${lib.getExe cfg.package} serve -config config.toml";
-         ProtectSystem = "full";
-         SystemCallArchitectures = "native";
-         MemoryDenyWriteExecute = true;
+  :white_check_mark: 1 package built:
+
+- vcv-rack
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vcv-rack
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vcv-rack
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vcv-rack
