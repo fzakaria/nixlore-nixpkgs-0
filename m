@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.17.12 -> 1.17.13
+Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
 Date: Sun, 05 Jul 2026 10:42:01 +0000
-Message-ID: <538573.merged.1783248121@nixpkgs.nixlore.dev>
-In-Reply-To: <538573@nixpkgs.nixlore.dev>
-References: <538573@nixpkgs.nixlore.dev>
+Message-ID: <538641.r4631150046@nixpkgs.nixlore.dev>
+In-Reply-To: <538641@nixpkgs.nixlore.dev>
+References: <538641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538573
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#pullrequestreview-4631150046
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4013e501c048ae7c4a8940c92837636042bf6c3.
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
