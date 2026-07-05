@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmux: 0.7.0 -> 0.8.0
-Date: Sun, 05 Jul 2026 01:03:44 +0000
-Message-ID: <538478.merged.1783213424@nixpkgs.nixlore.dev>
-In-Reply-To: <538478@nixpkgs.nixlore.dev>
-References: <538478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport staging-nixos-26.05] kernel updates for 2026-07-05
+Date: Sun, 05 Jul 2026 01:04:45 +0000
+Message-ID: <538547.merged.1783213485@nixpkgs.nixlore.dev>
+In-Reply-To: <538547@nixpkgs.nixlore.dev>
+References: <538547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538478
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538547
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c0f6755ca753cb41c9fe378dc5d9b933b802de1.
+Merged into staging-nixos-26.05 as 156edf08c576a23c816013aa23bb83ed3de6650a.
