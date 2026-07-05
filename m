@@ -1,30 +1,35 @@
-From: "gid-commit" <gid-commit@users.noreply.github.com>
+From: "Gid van der Ven" <ggv@veo.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-policy-agent: add gid-commit as maintainer
-Date: Sun, 05 Jul 2026 09:07:04 +0000
-Message-ID: <538618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add gid-commit
+Date: Sun, 05 Jul 2026 09:07:05 +0000
+Message-ID: <538618.patch.704e5bff175b@nixpkgs.nixlore.dev>
+In-Reply-To: <538618@nixpkgs.nixlore.dev>
+References: <538618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538618/commits/704e5bff175b100c6510fc6547bcfa31d238c90c
 X-GitHub-Login: gid-commit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds myself (`gid-commit`) to the maintainer list and as a maintainer of `open-policy-agent`.
-
-I intend to help keep `open-policy-agent` up to date (e.g. the pending update in #525348) and to handle its automated version bumps going forward.
-
-## Things done
-
-- Added entry to `maintainers/maintainer-list.nix` (validated with `nix-build lib/tests/maintainers.nix`).
-- Added `gid-commit` to `meta.maintainers` of `open-policy-agent`.
-
-- Built on platform(s)
-  - [x] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538618
-base-commit: 353241cc4f32d148024a3bfa08e8b8291c2feaad
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 46b81388b25a..bc8104db1be6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9919,6 +9919,12 @@
+     githubId = 67570424;
+     name = "gibbert";
+   };
++  gid-commit = {
++    name = "Gid van der Ven";
++    email = "ggv@veo.co";
++    github = "gid-commit";
++    githubId = 152498859;
++  };
+   gigahawk = {
+     email = "Jasper Chan";
+     name = "jasperchan515@gmail.com";
