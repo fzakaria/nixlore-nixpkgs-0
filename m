@@ -1,44 +1,23 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.serialx: disable test that fails under load
-Date: Sun, 05 Jul 2026 21:22:00 +0000
-Message-ID: <533987.c4887635120@nixpkgs.nixlore.dev>
-In-Reply-To: <533987@nixpkgs.nixlore.dev>
-References: <533987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
+Date: Sun, 05 Jul 2026 21:22:10 +0000
+Message-ID: <533961.rc3525652393@nixpkgs.nixlore.dev>
+In-Reply-To: <533961.rc3525622112@nixpkgs.nixlore.dev>
+References: <533961@nixpkgs.nixlore.dev> <533961.rc3525622112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533987#issuecomment-4887635120
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#discussion_r3525652393
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/qe/qelectrotech/package.nix b/pkgs/by-name/qe/qelectrotech/package.nix
+> @@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # stripped down version of https://codeberg.org/gentoo/gentoo/src/branch/master/sci-electronics/qelectrotech/files/qelectrotech-0.90_pre20250820-cmake.patch
+>      ./system-pugixml.patch
+> +    # Qt-only replacements for upstream's KF5 color widgets.
+> +    ./qt-color-widgets.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533987 --checkout commit`
-Commit: `9668ab668d5a1a7c65c280512597b88d9e88ca7b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 18 packages built:
-
-- python313Packages.aiorussound
-- python313Packages.denon-rs232
-- python313Packages.dsmr-parser
-- python313Packages.lg-rs232-tv
-- python313Packages.pysml
-- python313Packages.serialx
-- python313Packages.ultraheat-api
-- python313Packages.upb-lib
-- python313Packages.velbus-aio
-- python314Packages.aiorussound
-- python314Packages.denon-rs232
-- python314Packages.dsmr-parser
-- python314Packages.lg-rs232-tv
-- python314Packages.pysml
-- python314Packages.serialx
-- python314Packages.ultraheat-api
-- python314Packages.upb-lib
-- python314Packages.velbus-aio
+I see. Still mentioning at least in a comment that this is a manual backport patch for upstream PR X would be nice.
