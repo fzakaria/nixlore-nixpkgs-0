@@ -1,19 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etcd_3_6: 3.6.12 -> 3.6.13, etcd_3_4: drop
-Date: Sun, 05 Jul 2026 21:04:06 +0000
-Message-ID: <537615.r4631996869@nixpkgs.nixlore.dev>
-In-Reply-To: <537615@nixpkgs.nixlore.dev>
-References: <537615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sharedmem: migrate to pyproject
+Date: Sun, 05 Jul 2026 21:19:57 +0000
+Message-ID: <537709.rc3525649745@nixpkgs.nixlore.dev>
+In-Reply-To: <537709.patch.b5dfc33f8168@nixpkgs.nixlore.dev>
+References: <537709@nixpkgs.nixlore.dev> <537709.patch.b5dfc33f8168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537615#pullrequestreview-4631996869
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537709#discussion_r3525649745
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sharedmem/default.nix b/pkgs/development/python-modules/sharedmem/default.nix
+> @@ -1,27 +1,35 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "sharedmem" ];
+>  
+>    meta = {
+>      homepage = "http://rainwoodman.github.io/sharedmem/";
+>      description = "Easier parallel programming on shared memory computers";
+>      maintainers = with lib.maintainers; [ edwtjo ];
+>      license = lib.licenses.gpl3;
 
-@dtomvan Thanks for maintaining etcd. :-)
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+The license need to be clarified
