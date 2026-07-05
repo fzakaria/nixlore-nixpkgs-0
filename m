@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix-tlspol: 1.10.0 -> 1.11.0
-Date: Sun, 05 Jul 2026 21:15:51 +0000
-Message-ID: <538782.merged.1783286151@nixpkgs.nixlore.dev>
-In-Reply-To: <538782@nixpkgs.nixlore.dev>
-References: <538782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for `fetchFromGitHub`
+Date: Sun, 05 Jul 2026 21:18:14 +0000
+Message-ID: <538598.merged.1783286294@nixpkgs.nixlore.dev>
+In-Reply-To: <538598@nixpkgs.nixlore.dev>
+References: <538598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538782
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538598
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567b1e61aebee91ad08c92a511488dd6e05ec663.
+Merged into master as 869d710a6096af98279b9a77a63a13e7dfc4b3f0.
