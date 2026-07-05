@@ -1,17 +1,27 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Sun, 05 Jul 2026 15:19:55 +0000
-Message-ID: <501943.rc3525132340@nixpkgs.nixlore.dev>
-In-Reply-To: <501943.rc3051360302@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev> <501943.rc3051360302@nixpkgs.nixlore.dev>
+Date: Sun, 05 Jul 2026 16:08:27 +0000
+Message-ID: <501943.rc3525197946@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.patch.25fe70567511@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.patch.25fe70567511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3525132340
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3525197946
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
+> @@ -13,7 +13,21 @@ let
+> [...]
+> +  dbIsMySQL = cfg.database.type == "mysql";
+> +  dbIsPostgreSQL = cfg.database.type == "postgresql";
+> +
+> +  dbURL =
+> +    if dbIsMySQL then
+> +      "mysql://${cfg.database.user}@${cfg.database.host}/${cfg.database.name}${lib.optionalString dbIsLocal "?socket=/run/mysqld/mysqld.sock"}"
+> +    else
+> +      "postgres://${cfg.database.user}@${cfg.database.host}/${cfg.database.name}${lib.optionalString dbIsLocal "?host=/run/postgresql"}";
 
-Shouldn't this go in the 26.11 rl now?
+This should support and use SO_PEERCRED over UDS by default.
