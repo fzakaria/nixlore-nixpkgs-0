@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscar: 1.7.1 -> 2.0.1
-Date: Sun, 05 Jul 2026 17:54:41 +0000
-Message-ID: <535743.c4887044605@nixpkgs.nixlore.dev>
-In-Reply-To: <535743@nixpkgs.nixlore.dev>
-References: <535743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_playwright_1.60.0_=E2=86=92_v1.61.1?=
+Date: Sun, 05 Jul 2026 20:20:31 +0000
+Message-ID: <535844.closed.1783282831@nixpkgs.nixlore.dev>
+In-Reply-To: <535844@nixpkgs.nixlore.dev>
+References: <535844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535743#issuecomment-4887044605
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535844
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dstremur can you update meta.mainProgram to fix #538600?
+Closed.
