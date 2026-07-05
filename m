@@ -1,17 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nezha: 2.2.6 -> 2.2.9
-Date: Sun, 05 Jul 2026 04:30:06 +0000
-Message-ID: <538309.c4884831839@nixpkgs.nixlore.dev>
-In-Reply-To: <538309@nixpkgs.nixlore.dev>
-References: <538309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.{rocshmem,hipsparselt}: init at 7.2.3
+Date: Sun, 05 Jul 2026 04:32:39 +0000
+Message-ID: <538426.rc3524315811@nixpkgs.nixlore.dev>
+In-Reply-To: <538426.rc3523542336@nixpkgs.nixlore.dev>
+References: <538426@nixpkgs.nixlore.dev> <538426.rc3523542336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538309#issuecomment-4884831839
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538426#discussion_r3524315811
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like [v2.2.8](https://github.com/nezhahq/nezha/commits/v2.2.8/) and [v2.2.9](https://github.com/nezhahq/nezha/commits/v2.2.9/) have different commits. Wasn't able to find an explanation upstream
+> diff --git a/pkgs/development/rocm-modules/rocshmem/default.nix b/pkgs/development/rocm-modules/rocshmem/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
+> +  ];
+> +
+> +  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+> +
+> +  meta = {
+> +    description = "The ROCm OpenSHMEM (rocSHMEM) runtime";
+> +    homepage = "https://github.com/ROCm/rocSHMEM";
 
-They just updated the frontend versions, which we package separately in nixpkgs.
+It is published, just not on nixpkgs rocm version, you can see it here on therock-7.12+ tag
