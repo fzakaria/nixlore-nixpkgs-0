@@ -1,49 +1,70 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "James Ward" <james@jamesward.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kiro-cli: fix wayland clipboard access
-Date: Sun, 05 Jul 2026 19:16:17 +0000
-Message-ID: <538755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kiro-cli: fix wayland clipboard access
+Date: Sun, 05 Jul 2026 19:16:18 +0000
+Message-ID: <538755.patch.f6a8fdbda25d@nixpkgs.nixlore.dev>
+In-Reply-To: <538755@nixpkgs.nixlore.dev>
+References: <538755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538755/commits/f6a8fdbda25d37c304b7b9765e9b71e9532a19ef
 X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kiro-cli requires wl-clipboard to write to the clipboard for things like copying a MCP auth URL
+On Wayland, kiro-cli shells out to wl-clipboard (wl-copy/wl-paste) for
+clipboard access. Wrap the binaries with makeBinaryWrapper to put
+wl-clipboard on the runtime PATH so clipboard support works out of the
+box under Wayland sessions.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Horu <73709188+HigherOrderLogic@users.noreply.github.com>
+Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538755
-base-commit: 0029782d4d6929be3bfa491c862fa8a9740c211d
+ pkgs/by-name/ki/kiro-cli/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/ki/kiro-cli/package.nix b/pkgs/by-name/ki/kiro-cli/package.nix
+index 3e41ce545e9c..b2a468be6fea 100644
+--- a/pkgs/by-name/ki/kiro-cli/package.nix
++++ b/pkgs/by-name/ki/kiro-cli/package.nix
+@@ -3,10 +3,17 @@
+   stdenv,
+   fetchurl,
+   autoPatchelfHook,
++  makeBinaryWrapper,
+   undmg,
+   versionCheckHook,
+   xz,
+   bzip2,
++  wl-clipboard,
++  # On Wayland, kiro-cli shells out to wl-clipboard (wl-copy/wl-paste) for
++  # clipboard access. Enabling this puts wl-clipboard on the runtime PATH so
++  # clipboard support works out of the box under Wayland sessions. Has no
++  # effect on Darwin.
++  waylandSupport ? stdenv.hostPlatform.isLinux,
+ }:
+ 
+ let
+@@ -41,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
+     lib.optionals stdenv.hostPlatform.isLinux [
+       autoPatchelfHook
+     ]
++    ++ lib.optionals (stdenv.hostPlatform.isLinux && waylandSupport) [
++      makeBinaryWrapper
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       undmg
+     ];
+@@ -65,6 +75,12 @@ stdenv.mkDerivation (finalAttrs: {
+     install -Dm755 bin/kiro-cli-chat $out/bin/kiro-cli-chat
+     install -Dm755 bin/kiro-cli-term $out/bin/kiro-cli-term
+   ''
++  + lib.optionalString (stdenv.hostPlatform.isLinux && waylandSupport) ''
++    for bin in kiro-cli kiro-cli-chat kiro-cli-term; do
++      wrapProgram $out/bin/$bin \
++        --suffix PATH : ${lib.makeBinPath [ wl-clipboard ]}
++    done
++  ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir -p $out/bin $out/Applications
+     cp -r "../Kiro CLI.app" "$out/Applications/"
