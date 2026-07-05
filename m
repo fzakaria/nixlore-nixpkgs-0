@@ -1,26 +1,35 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/testing: don't require kvm if only containers are specified
-Date: Sun, 05 Jul 2026 18:35:30 +0000
-Message-ID: <538271.rc3525406857@nixpkgs.nixlore.dev>
-In-Reply-To: <538271.rc3525326998@nixpkgs.nixlore.dev>
-References: <538271@nixpkgs.nixlore.dev> <538271.rc3525326998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] syncthing: 2.0.15 -> 2.1.0
+Date: Sun, 05 Jul 2026 18:49:28 +0000
+Message-ID: <538396.c4887206367@nixpkgs.nixlore.dev>
+In-Reply-To: <538396@nixpkgs.nixlore.dev>
+References: <538396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271#discussion_r3525406857
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538396#issuecomment-4887206367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-> @@ -58,8 +58,8 @@ let
->        };
->        kvm = mkOption {
->          type = types.bool;
-> -        default = isLinux;
-> -        defaultText = lib.literalMD "`true` if built to run on Linux.";
-> +        default = isLinux && builtins.length (lib.attrNames containers) == 0;
+@ZainKergaye wants to merge this PR.
 
-Oops yeah that’s very right. Sorry!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ZainKergaye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: ZainKergaye is a maintainer of all touched packages on the release-26.05 branch.
 
-Regarding the spelling: I copied from surrounding lines doing the length check — should we fix those while we’re at it, for consistency?
+> [!TIP]
+> Maintainers eligible to merge are:
+> - peterhoeg
+> - jokogr
+
+:x: Pull Request could not be merged (#305350)
