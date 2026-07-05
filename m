@@ -1,17 +1,15 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] syncthing: 2.0.15 -> 2.1.0
-Date: Sun, 05 Jul 2026 18:25:07 +0000
-Message-ID: <538396.r4631766197@nixpkgs.nixlore.dev>
-In-Reply-To: <538396@nixpkgs.nixlore.dev>
-References: <538396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sabnzbd: add secretValues option
+Date: Sun, 05 Jul 2026 18:28:55 +0000
+Message-ID: <538189.c4887141345@nixpkgs.nixlore.dev>
+In-Reply-To: <538189@nixpkgs.nixlore.dev>
+References: <538189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538396#pullrequestreview-4631766197
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538189#issuecomment-4887141345
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZainKergaye <ZainKergaye@users.noreply.github.com>
+Yeah, the move in that case would be to first render the secrets into an ini file and then merge it with the same merge semantics as secretFiles, without relying on replace-secrets. The same key in different sections wouldn't be a problem, since the option tree below `secrets` can mirror the one below `settings`. Lists would be tricky, but the sabnzbd config doesn't contain any (structured) lists at the moment in any case
