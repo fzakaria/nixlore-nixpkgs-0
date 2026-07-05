@@ -1,37 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wadllib: 2.0.0 -> 2.1.0
-Date: Sun, 05 Jul 2026 05:16:27 +0000
-Message-ID: <538584.patch.f8f5999bf123@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wadllib: migrate to finalAttrs
+Date: Sun, 05 Jul 2026 05:16:28 +0000
+Message-ID: <538584.patch.4b04798fd057@nixpkgs.nixlore.dev>
 In-Reply-To: <538584@nixpkgs.nixlore.dev>
 References: <538584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538584/commits/f8f5999bf123dd97d68e9c3f900487d3e8406568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538584/commits/4b04798fd057ef7a7ab914a1ac9d44558c7d247b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wadllib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wadllib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wadllib/default.nix b/pkgs/development/python-modules/wadllib/default.nix
-index 5012671e5d56..0edcfbe1ea8e 100644
+index 0edcfbe1ea8e..6d09207714b7 100644
 --- a/pkgs/development/python-modules/wadllib/default.nix
 +++ b/pkgs/development/python-modules/wadllib/default.nix
-@@ -8,12 +8,12 @@
+@@ -6,13 +6,13 @@
+   lazr-uri,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "wadllib";
--  version = "2.0.0";
-+  version = "2.1.0";
+   version = "2.1.0";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HtuvI+T6NP6nDJs4C6oqE5sQhq5InrzMxLO2X8lzdCc=";
-+    hash = "sha256-acYKGIycYpoOlH36/Yms3It9jUBKa16wrSWP7yk2JQE=";
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-acYKGIycYpoOlH36/Yms3It9jUBKa16wrSWP7yk2JQE=";
    };
  
-   build-system = [ setuptools ];
+@@ -33,4 +33,4 @@ buildPythonPackage rec {
+     license = lib.licenses.lgpl3Only;
+     maintainers = [ ];
+   };
+-}
++})
