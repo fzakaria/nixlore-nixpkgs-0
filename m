@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: use stable releases instead of unstable commits from main
-Date: Sun, 05 Jul 2026 15:56:59 +0000
-Message-ID: <538383.c4886645975@nixpkgs.nixlore.dev>
-In-Reply-To: <538383@nixpkgs.nixlore.dev>
-References: <538383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] snouty: fix darwin build in sandbox
+Date: Sun, 05 Jul 2026 15:57:08 +0000
+Message-ID: <538308.merged.1783267028@nixpkgs.nixlore.dev>
+In-Reply-To: <538308@nixpkgs.nixlore.dev>
+References: <538308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538383#issuecomment-4886645975
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538308
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have mentioned that I have been maintaining avante recently so should an issue arise feel free to close and I can to the bump myself.
+Merged into release-26.05 as 4e08658f03f01c0cdaeb3904a56d56aa32d61fe0.
