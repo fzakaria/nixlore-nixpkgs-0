@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangowc: 0.12.8 -> 0.14.2
-Date: Sun, 05 Jul 2026 16:57:52 +0000
-Message-ID: <531471.closed.1783270672@nixpkgs.nixlore.dev>
-In-Reply-To: <531471@nixpkgs.nixlore.dev>
-References: <531471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/netbox: uplift
+Date: Sun, 05 Jul 2026 19:26:03 +0000
+Message-ID: <531455.c4887312163@nixpkgs.nixlore.dev>
+In-Reply-To: <531455@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531471
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#issuecomment-4887312163
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased.
+
+Can I expect another review, or is this acceptable as is?
