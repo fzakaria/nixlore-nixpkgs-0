@@ -1,27 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
-Date: Sun, 05 Jul 2026 08:07:10 +0000
-Message-ID: <538223.rc3524525031@nixpkgs.nixlore.dev>
-In-Reply-To: <538223.rc3524511952@nixpkgs.nixlore.dev>
-References: <538223@nixpkgs.nixlore.dev> <538223.rc3524511952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2026.1.13757 -> 2026.2.17012
+Date: Sun, 05 Jul 2026 08:15:53 +0000
+Message-ID: <538437.merged.1783239353@nixpkgs.nixlore.dev>
+In-Reply-To: <538437@nixpkgs.nixlore.dev>
+References: <538437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#discussion_r3524525031
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538437
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nanoboyadvance/package.nix b/pkgs/by-name/na/nanoboyadvance/package.nix
-> @@ -63,17 +77,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      mkdir "$out/bin"
->      ln -s "$out/Applications/NanoBoyAdvance.app/Contents/MacOS/NanoBoyAdvance" "$out/bin/NanoBoyAdvance"
->    '';
->  
->    meta = {
->      description = "Cycle-accurate Nintendo Game Boy Advance emulator";
-> -    homepage = "https://github.com/nba-emu/NanoBoyAdvance";
-> +    homepage = "https://codeberg.org/nba-emu/NanoBoyAdvance";
-
-Thank's you !
+Merged into master as db052260ff9e48694f33a8bddce0be2c4c8d0742.
