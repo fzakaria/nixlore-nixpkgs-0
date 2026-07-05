@@ -1,22 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlobject: remove paste from dependencies
-Date: Sun, 05 Jul 2026 00:13:43 +0000
-Message-ID: <538451.rc3524039594@nixpkgs.nixlore.dev>
-In-Reply-To: <538451@nixpkgs.nixlore.dev>
-References: <538451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stable-baselines3: add missing dependency tensorboard
+Date: Sun, 05 Jul 2026 00:14:27 +0000
+Message-ID: <538536.c4884230923@nixpkgs.nixlore.dev>
+In-Reply-To: <538536@nixpkgs.nixlore.dev>
+References: <538536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538451#discussion_r3524039594
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538536#issuecomment-4884230923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
-> @@ -45,6 +45,7 @@ buildPythonPackage rec {
->    pythonNamespaces = [ "paste" ];
->  
->    meta = {
-> +    broken = lib.versionAtLeast setuptools.version "82"; # https://github.com/pasteorg/paste/pull/105
+## `nixpkgs-review` result
 
-Why not use setuptools_80 instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538536`
+Commit: `3b57fd6dd33007447ebaebb1375065cb255b50d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.stable-baselines3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.stable-baselines3
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.stable-baselines3
+- python314Packages.stable-baselines3
