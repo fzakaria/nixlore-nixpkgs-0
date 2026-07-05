@@ -1,32 +1,24 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xclock: add booxter as maintainer
-Date: Sun, 05 Jul 2026 04:12:06 +0000
-Message-ID: <538571.patch.f53374a9d83e@nixpkgs.nixlore.dev>
-In-Reply-To: <538571@nixpkgs.nixlore.dev>
-References: <538571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] vcv-rack: fix missing text, fix empty version
+Date: Sun, 05 Jul 2026 04:21:13 +0000
+Message-ID: <538572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538571/commits/f53374a9d83e900938a50d70315553c756155e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538572
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 186834db39ea905e5ff7a0bbad96ff2031a34174)
----
- pkgs/by-name/xc/xclock/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #522317.
 
-diff --git a/pkgs/by-name/xc/xclock/package.nix b/pkgs/by-name/xc/xclock/package.nix
-index a6f15830cdb6..965ed0f2d398 100644
---- a/pkgs/by-name/xc/xclock/package.nix
-+++ b/pkgs/by-name/xc/xclock/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-       mit
-     ];
-     mainProgram = "xclock";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ booxter ];
-     platforms = lib.platforms.unix;
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538572
+base-commit: 77ee10bb88512d20ab3dec8cc10b5b2531b7cc2c
