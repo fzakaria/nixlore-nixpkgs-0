@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nicegui-highcharts: 3.2.1 -> 3.3.0
-Date: Sun, 05 Jul 2026 00:59:40 +0000
-Message-ID: <538452.r4630498996@nixpkgs.nixlore.dev>
-In-Reply-To: <538452@nixpkgs.nixlore.dev>
-References: <538452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.9.8 -> 3.9.16
+Date: Sun, 05 Jul 2026 01:02:06 +0000
+Message-ID: <538549.merged.1783213326@nixpkgs.nixlore.dev>
+In-Reply-To: <538549@nixpkgs.nixlore.dev>
+References: <538549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538452#pullrequestreview-4630498996
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as b7e393e2fb95237bb1ec803d7e7b8170da724d85.
