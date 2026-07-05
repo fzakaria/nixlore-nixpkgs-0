@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] doc/javascript.section: recommend fetcherVersion 4
-Date: Sun, 05 Jul 2026 22:30:54 +0000
-Message-ID: <538803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/javascript.section: recommend fetcherVersion 4
+Date: Sun, 05 Jul 2026 22:30:55 +0000
+Message-ID: <538803.patch.19411a968b56@nixpkgs.nixlore.dev>
+In-Reply-To: <538803@nixpkgs.nixlore.dev>
+References: <538803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538803/commits/19411a968b5688d957181c04824486516ea8aa9c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531246.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a742a240a73e990caf58c5c3b768c9e53807d6be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538803
-base-commit: 846e84d25c3d00c71a4ff8ffedbf08572eb7aebb
+ doc/languages-frameworks/javascript.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 0ecb59dd3bb6..24061021d125 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -493,7 +493,7 @@ In this example, `prePnpmInstall` will be run by both `pnpmConfigHook` and by th
+ 
+ #### pnpm `fetcherVersion` {#javascript-pnpm-fetcherVersion}
+ 
+-This is the version of the output of `fetchPnpmDeps`. New packages should use `3`:
++This is the version of the output of `fetchPnpmDeps`. New packages should use `4`:
+ 
+ ```nix
+ {
