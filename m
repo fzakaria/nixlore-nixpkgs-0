@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2026.1.3 -> 2026.1.4
-Date: Sun, 05 Jul 2026 09:02:33 +0000
-Message-ID: <538489.c4885472503@nixpkgs.nixlore.dev>
-In-Reply-To: <538489@nixpkgs.nixlore.dev>
-References: <538489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2026.1.2 -> 2026.1.4
+Date: Sun, 05 Jul 2026 09:05:19 +0000
+Message-ID: <538490.merged.1783242319@nixpkgs.nixlore.dev>
+In-Reply-To: <538490@nixpkgs.nixlore.dev>
+References: <538490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538489#issuecomment-4885472503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538490
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #538614
+Merged into master as 27e296e10be9f4f07537e9e8dbbe5afdce030ffa.
