@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ariang: Pin nodejs to version 22
-Date: Sun, 05 Jul 2026 15:04:15 +0000
-Message-ID: <538669.merged.1783263855@nixpkgs.nixlore.dev>
-In-Reply-To: <538669@nixpkgs.nixlore.dev>
-References: <538669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-vdagent: add patch for gcc 16
+Date: Sun, 05 Jul 2026 15:09:53 +0000
+Message-ID: <538568.c4886506956@nixpkgs.nixlore.dev>
+In-Reply-To: <538568@nixpkgs.nixlore.dev>
+References: <538568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538669
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538568#issuecomment-4886506956
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 377dde1486a48582398d1e1f0f65ba47bd2d5c0e.
+nevermind, MR was already accepted. switched to `fetchpatch`ing, since it seems there's less risk of an unused `-Wno-error` flag just sitting in Nixpkgs in perpetuity that way.
