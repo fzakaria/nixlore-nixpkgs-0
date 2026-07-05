@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beetcamp: 0.24.2 -> 0.24.3
-Date: Fri, 03 Jul 2026 21:47:10 +0000
-Message-ID: <498603.merged.1783115230@nixpkgs.nixlore.dev>
-In-Reply-To: <498603@nixpkgs.nixlore.dev>
-References: <498603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] surfshark: init
+Date: Sun, 05 Jul 2026 09:11:15 +0000
+Message-ID: <498676.c4885497785@nixpkgs.nixlore.dev>
+In-Reply-To: <498676@nixpkgs.nixlore.dev>
+References: <498676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498603
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676#issuecomment-4885497785
+X-GitHub-Login: SUBHAM-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cfd7d8583843e1ceeedddaef4f39c4a6b2fad41.
+I would love to use this package. Just wondering if anything is blocking the PR. 
+Seems its been 4 months since last review.
