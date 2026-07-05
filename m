@@ -1,61 +1,51 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "nikableh" <nikableh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "ci: update pinned"
-Date: Sun, 05 Jul 2026 15:43:02 +0000
-Message-ID: <538708.patch.92309725dc41@nixpkgs.nixlore.dev>
-In-Reply-To: <538708@nixpkgs.nixlore.dev>
-References: <538708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] virtme-ng: init at 1.41
+Date: Sun, 05 Jul 2026 15:43:39 +0000
+Message-ID: <538709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538708/commits/92309725dc4198f4fd94a86a214d4d1e56b3d649
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538709
+X-GitHub-Login: nikableh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/default.nix      | 2 +-
- ci/pinned.json      | 6 +++---
- ci/update-pinned.sh | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+[virtme-ng](https://github.com/arighi/virtme-ng) is a tool that allows to easily and quickly recompile and test a Linux kernel, starting from the source code.
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 06fa75bbc38f..6aa80f977901 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -70,7 +70,7 @@ rec {
-   };
-   parse = pkgs.lib.recurseIntoAttrs {
-     nix_latest = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.latest; };
--    stable = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.stable; };
-+    nix_2_28 = pkgs.callPackage ./parse.nix { nix = pkgs.nixVersions.nix_2_28; };
-     lix = pkgs.callPackage ./parse.nix { nix = pkgs.lix; };
-     lix_latest = pkgs.callPackage ./parse.nix { nix = pkgs.lixPackageSets.latest.lix; };
-   };
-diff --git a/ci/pinned.json b/ci/pinned.json
-index 0b3d817d1b06..fc034a85bccf 100644
---- a/ci/pinned.json
-+++ b/ci/pinned.json
-@@ -9,9 +9,9 @@
-       },
-       "branch": "nixpkgs-unstable",
-       "submodules": false,
--      "revision": "6edbf1a6a03e75886a6609c088801a0856449e88",
--      "url": "https://github.com/NixOS/nixpkgs/archive/6edbf1a6a03e75886a6609c088801a0856449e88.tar.gz",
--      "hash": "sha256-0lkauQbtrljJqwtzTCILPAiHAJyMvn6XDo264moDv30="
-+      "revision": "8c91a71d13451abc40eb9dae8910f972f979852f",
-+      "url": "https://github.com/NixOS/nixpkgs/archive/8c91a71d13451abc40eb9dae8910f972f979852f.tar.gz",
-+      "hash": "sha256-fnzKKPvS+oieI/pTzotA5tkoM47EB1NpaBcgk4R97hE="
-     }
-   },
-   "version": 8
-diff --git a/ci/update-pinned.sh b/ci/update-pinned.sh
-index 51c99b0da98d..69ba7df9131d 100755
---- a/ci/update-pinned.sh
-+++ b/ci/update-pinned.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -E 'with import ../. {}; mkShell { packages = [ npins ]; }'
-+#!nix-shell -i bash -p npins -I nixpkgs=../
- 
- set -euo pipefail
- 
+## Things done
+
+Tested manually on mainline kernel. `vng --build && vng` ran successfully.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538709
+base-commit: 148ae81bd6442f5dd53eea1f70d7e6b6a471fead
