@@ -1,15 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ao3downloader: 2026.6.1 -> 2026.7.0
-Date: Sun, 05 Jul 2026 21:01:06 +0000
-Message-ID: <538761.c4887576427@nixpkgs.nixlore.dev>
-In-Reply-To: <538761@nixpkgs.nixlore.dev>
-References: <538761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] r2ghidra: init at 6.1.8
+Date: Sun, 05 Jul 2026 21:01:21 +0000
+Message-ID: <538556.closed.1783285281@nixpkgs.nixlore.dev>
+In-Reply-To: <538556@nixpkgs.nixlore.dev>
+References: <538556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538761#issuecomment-4887576427
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538556
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
