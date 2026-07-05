@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algia: 0.0.125 -> 0.0.130
-Date: Sun, 05 Jul 2026 10:40:36 +0000
-Message-ID: <537869.merged.1783248036@nixpkgs.nixlore.dev>
-In-Reply-To: <537869@nixpkgs.nixlore.dev>
-References: <537869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 152.0.2-1 -> 152.0.4-1
+Date: Sun, 05 Jul 2026 11:28:24 +0000
+Message-ID: <538046.c4885853309@nixpkgs.nixlore.dev>
+In-Reply-To: <538046@nixpkgs.nixlore.dev>
+References: <538046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538046#issuecomment-4885853309
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5c8c34d3eea0f93466c1d58f6fe759db3cb0e0.
+Successfully created backport PR for `release-26.05`:
+- #538651
