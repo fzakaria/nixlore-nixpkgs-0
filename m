@@ -1,31 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellyfin: 2.0.0 -> 2.1.0
-Date: Mon, 06 Jul 2026 20:32:07 +0000
-Message-ID: <538837.r4639550521@nixpkgs.nixlore.dev>
-In-Reply-To: <538837@nixpkgs.nixlore.dev>
-References: <538837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] extism-js-core: mark as broken on darwin
+Date: Mon, 06 Jul 2026 20:33:34 +0000
+Message-ID: <538730.merged.1783370014@nixpkgs.nixlore.dev>
+In-Reply-To: <538730@nixpkgs.nixlore.dev>
+References: <538730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538837#pullrequestreview-4639550521
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538837`
-Commit: `312a307fa0f465fc1756482c265db04363f2b2c6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kodiPackages.jellyfin
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Merged into release-26.05 as e726a4822878e4dedbfc2e00f1d06c18ca50539f.
