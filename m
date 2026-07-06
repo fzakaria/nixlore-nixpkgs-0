@@ -1,28 +1,28 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ggmorse: init at 0.1.0-unstable-2024-05-31
-Date: Mon, 06 Jul 2026 16:31:20 +0000
-Message-ID: <539009.patch.9e5da930fd1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] inmarsatc: init at 0-unstable-2023-07-10
+Date: Mon, 06 Jul 2026 16:31:21 +0000
+Message-ID: <539009.patch.dded64263565@nixpkgs.nixlore.dev>
 In-Reply-To: <539009@nixpkgs.nixlore.dev>
 References: <539009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539009/commits/9e5da930fd1d65ada7bf1f645355d74be1814bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539009/commits/dded642635658d66aef7c0e9ba6064625de1875d
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gg/ggmorse/package.nix | 45 +++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/gg/ggmorse/package.nix
+ pkgs/by-name/in/inmarsatc/package.nix | 35 +++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/in/inmarsatc/package.nix
 
-diff --git a/pkgs/by-name/gg/ggmorse/package.nix b/pkgs/by-name/gg/ggmorse/package.nix
+diff --git a/pkgs/by-name/in/inmarsatc/package.nix b/pkgs/by-name/in/inmarsatc/package.nix
 new file mode 100644
-index 000000000000..51a4ce819e28
+index 000000000000..c1ff54c4e6b3
 --- /dev/null
-+++ b/pkgs/by-name/gg/ggmorse/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/in/inmarsatc/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  stdenv,
@@ -31,40 +31,30 @@ index 000000000000..51a4ce819e28
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation {
-+  pname = "ggmorse";
-+  version = "0.1.0-unstable-2024-05-31";
++  pname = "inmarsatc";
++  version = "0-unstable-2023-07-10";
 +
 +  src = fetchFromGitHub {
-+    owner = "ggerganov";
-+    repo = "ggmorse";
-+    rev = "8fb433d6cd6a71940f51b5724663ec0c75bf0b62";
-+    hash = "sha256-6GhyPhzNNAx1DSomfIfejbnLTckKa7/+VUZhSaGvGtI=";
++    owner = "cropinghigh";
++    repo = "inmarsatc";
++    rev = "cda1242e79981d71cd8608e971c8dbc691942b10";
++    hash = "sha256-UCmdHR9bSr1x4G0OP7n+o6pdS1thTl9hzH7YMykSiGw=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace ./CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required (VERSION 3.0)" \
-+                     "cmake_minimum_required (VERSION 3.5)"
-+  '';
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "GGMORSE_BUILD_EXAMPLES" false)
-+  ];
-+
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
 +  meta = {
-+    description = "Morse code decoding library";
-+    homepage = "https://github.com/ggerganov/ggmorse";
-+    license = lib.licenses.mit;
++    description = "C++ library with functions to receive Inmarsat-C signals";
++    homepage = "https://github.com/cropinghigh/inmarsatc";
++    license = lib.licenses.gpl3Only;
 +    maintainers = [ lib.maintainers.nekowinston ];
-+    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
 +  };
 +}
