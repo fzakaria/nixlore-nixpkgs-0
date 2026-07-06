@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nova-password: 0.5.10 -> 0.5.11
-Date: Mon, 06 Jul 2026 18:27:04 +0000
-Message-ID: <529651.merged.1783362424@nixpkgs.nixlore.dev>
-In-Reply-To: <529651@nixpkgs.nixlore.dev>
-References: <529651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-05-30 -> 0.0.1-unstable-2026-07-03
+Date: Mon, 06 Jul 2026 21:55:21 +0000
+Message-ID: <529830.merged.1783374921@nixpkgs.nixlore.dev>
+In-Reply-To: <529830@nixpkgs.nixlore.dev>
+References: <529830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529651
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529830
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe6f816e2e453a2034025aae1a5e8f28797184b8.
+Merged into master as 5af76ad8907b261a9147ea18081544ba386df322.
