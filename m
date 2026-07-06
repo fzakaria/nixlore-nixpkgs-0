@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ale-py: add missing nvcc to fix CUDA build
-Date: Mon, 06 Jul 2026 16:14:50 +0000
-Message-ID: <538995.rc3530383129@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 16:15:42 +0000
+Message-ID: <538995.rc3530388736@nixpkgs.nixlore.dev>
 In-Reply-To: <538995.rc3530312610@nixpkgs.nixlore.dev>
 References: <538995@nixpkgs.nixlore.dev> <538995.rc3530312610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538995#discussion_r3530383129
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538995#discussion_r3530388736
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        'set(CMAKE_INTERPROCEDURAL_OPTIMIZATION FALSE)'
 > +  '';
 
-yes please.
+Already done :)
