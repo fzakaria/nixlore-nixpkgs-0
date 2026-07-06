@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] claude-code-router: 1.0.64 -> 1.0.73
-Date: Wed, 01 Jul 2026 11:28:55 +0000
-Message-ID: <476530.closed.1782905335@nixpkgs.nixlore.dev>
-In-Reply-To: <476530@nixpkgs.nixlore.dev>
-References: <476530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exegol: 5.1.2 -> 5.1.8
+Date: Mon, 06 Jul 2026 00:59:57 +0000
+Message-ID: <476131.c4888271336@nixpkgs.nixlore.dev>
+In-Reply-To: <476131@nixpkgs.nixlore.dev>
+References: <476131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476530
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476131#issuecomment-4888271336
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+b6e923fd065aa1beedf80063219f175a51dfc408
