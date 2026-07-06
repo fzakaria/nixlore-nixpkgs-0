@@ -1,40 +1,42 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-desktop: fix video playback
-Date: Mon, 06 Jul 2026 17:10:58 +0000
-Message-ID: <539014.patch.31b9387dfd18@nixpkgs.nixlore.dev>
-In-Reply-To: <539014@nixpkgs.nixlore.dev>
-References: <539014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: reference output in passthru with `finalAttrs.finalPackage`
+Date: Mon, 06 Jul 2026 17:11:39 +0000
+Message-ID: <539013.c4895602910@nixpkgs.nixlore.dev>
+In-Reply-To: <539013@nixpkgs.nixlore.dev>
+References: <539013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539014/commits/31b9387dfd18e51be83fc681a6f47152906f2547
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539013#issuecomment-4895602910
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set QTWEBENGINE_FORCE_USE_GBM to 0 to fix/work around a severe video
-playback bug.
+## :white_check_mark: `nixpkgs-review` result
 
-The fix is copied from
-https://github.com/NixOS/nixpkgs/issues/519073#issuecomment-4434887630
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-Fixes https://github.com/nixos/nixpkgs/issues/519073 ("jellyfin-desktop: video no longer plays")
+Command: `nixpkgs-review pr 539013`
+Commit: [`710f10911503c4aae8f3c170d24b2b5744f12c6d`](https://github.com/NixOS/nixpkgs/commit/710f10911503c4aae8f3c170d24b2b5744f12c6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/710f10911503c4aae8f3c170d24b2b5744f12c6d..pull/539013/head))
+Merge: [`c82a0f320df5c8007eefea789dab3fcdd3fa6b65`](https://github.com/NixOS/nixpkgs/commit/c82a0f320df5c8007eefea789dab3fcdd3fa6b65)
 
-(cherry picked from commit 52d502602a07a4d5fe3201733dbf99ef35396cef)
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/28809197503/attempts/1
+
+
+
 ---
- pkgs/by-name/je/jellyfin-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
-index 0c62dc24ed2d..4a2c0f1251aa 100644
---- a/pkgs/by-name/je/jellyfin-desktop/package.nix
-+++ b/pkgs/by-name/je/jellyfin-desktop/package.nix
-@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
-   qtWrapperArgs = [
-     "--set QT_STYLE_OVERRIDE Fusion"
-     "--set NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
-+    # Disable hardware acceleration to fix severe flickering in video playback.
-+    "--set-default QTWEBENGINE_FORCE_USE_GBM 0"
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
