@@ -1,27 +1,21 @@
-From: "AristarkhKenebas" <AristarkhKenebas@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rux: init at 0.3.0
-Date: Mon, 06 Jul 2026 11:44:44 +0000
-Message-ID: <538690.rc3528557878@nixpkgs.nixlore.dev>
-In-Reply-To: <538690.rc3528508712@nixpkgs.nixlore.dev>
-References: <538690@nixpkgs.nixlore.dev> <538690.rc3528508712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.prometheus-fastapi-instrumentator: 7.1.0 -> 8.0.2
+Date: Mon, 06 Jul 2026 11:45:18 +0000
+Message-ID: <538898.rc3528560872@nixpkgs.nixlore.dev>
+In-Reply-To: <538898.rc3527307823@nixpkgs.nixlore.dev>
+References: <538898@nixpkgs.nixlore.dev> <538898.rc3527307823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3528557878
-X-GitHub-Login: AristarkhKenebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538898#discussion_r3528560872
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rux/package.nix b/pkgs/by-name/ru/rux/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A fast, compiled, strongly typed, multi-paradigm programming language";
-> +    homepage = "https://rux-lang.dev";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [
-> +      KirCK
+> diff --git a/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix b/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
+> @@ -7,22 +7,24 @@
+>    devtools,
+>    fastapi,
+>    httpx,
 
-Damn it's hard
+Indeed. Nuked it.
