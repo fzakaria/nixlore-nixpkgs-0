@@ -1,15 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "frankitox" <frankitox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbomnix: use the latest Nix version in `$PATH` again
-Date: Mon, 06 Jul 2026 15:31:58 +0000
-Message-ID: <538534.merged.1783351918@nixpkgs.nixlore.dev>
-In-Reply-To: <538534@nixpkgs.nixlore.dev>
-References: <538534@nixpkgs.nixlore.dev>
+Subject: Re: playwright-mcp: tries to write to nix store
+Date: Mon, 06 Jul 2026 15:53:36 +0000
+Message-ID: <538295.c4894845369@nixpkgs.nixlore.dev>
+In-Reply-To: <538295@nixpkgs.nixlore.dev>
+References: <538295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538534
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538295#issuecomment-4894845369
+X-GitHub-Login: frankitox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7248a9aebf7a94648f4bcc6921bb98a15cf56277.
+I opened a pull request https://github.com/NixOS/nixpkgs/pull/538297 which I just closed in favor of whatever this other PR does https://github.com/NixOS/nixpkgs/pull/525695. For now I can just fix this setting explicitly the `--user-data-dir`
+
+```
+claude mcp remove playwright-mcp
+claude mcp add --scope user --transport stdio playwright-mcp -- playwright-mcp --headless --user-data-dir $(echo $HOME/.cache/playwright-mcp-profiles)
+```
+
+I won't close the issue as I consider the MCP should work out of the box
