@@ -1,51 +1,40 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rlottie: 0.2-unstable-2025-10-01 -> 0.2-unstable-2026-07-03
-Date: Mon, 06 Jul 2026 09:52:24 +0000
-Message-ID: <538927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rlottie: 0.2-unstable-2025-10-01 -> 0.2-unstable-2026-07-03
+Date: Mon, 06 Jul 2026 09:52:25 +0000
+Message-ID: <538927.patch.d4f1ca8da395@nixpkgs.nixlore.dev>
+In-Reply-To: <538927@nixpkgs.nixlore.dev>
+References: <538927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538927/commits/d4f1ca8da3958ded89d748fff18b2125f18b7029
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Address #528263 on master
-
-Changes (only security fixes): https://github.com/Samsung/rlottie/commits/master/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538927
-base-commit: 4ba1f8b393e2f36d223cc3fc1d74846afd6c2f4c
+ pkgs/by-name/rl/rlottie/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rl/rlottie/package.nix b/pkgs/by-name/rl/rlottie/package.nix
+index af12470f0f6f..f1c415592b5c 100644
+--- a/pkgs/by-name/rl/rlottie/package.nix
++++ b/pkgs/by-name/rl/rlottie/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rlottie";
+-  version = "0.2-unstable-2025-10-01";
++  version = "0.2-unstable-2026-07-03";
+ 
+   src = fetchFromGitHub {
+     owner = "Samsung";
+     repo = "rlottie";
+-    rev = "671c561130ead1c6e44805a7ec1263573a3440fd";
+-    hash = "sha256-od3zatv4ZxUIoLkwy0TT8lAsDcjoPS4plci+ZDyz34Y=";
++    rev = "f487eff2f8086b84ae1c7faa0418abec909e874b";
++    hash = "sha256-/Sv5qX1V6VltJN0+bkKU2utaj8Yw1owb0KjJFWv41Js=";
+   };
+ 
+   nativeBuildInputs = [
