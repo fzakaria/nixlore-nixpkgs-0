@@ -1,52 +1,44 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "Lu Wang" <rebmit@rebmit.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cinny-unwrapped: 4.12.2 -> 4.12.3, cinny-desktop: 4.12.2 -> 4.12.5
-Date: Mon, 06 Jul 2026 23:44:10 +0000
-Message-ID: <539103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cinny-unwrapped: 4.12.2 -> 4.12.3
+Date: Mon, 06 Jul 2026 23:44:11 +0000
+Message-ID: <539103.patch.b73bb1ff3ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <539103@nixpkgs.nixlore.dev>
+References: <539103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539103/commits/b73bb1ff3ca32cf7aa5a850fd2b663669886f439
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened this PR due to https://github.com/NixOS/nixpkgs/pull/534269 being stale.
-
-- Removed the version assertion between `cinny` and `cinny-desktop` from https://github.com/NixOS/nixpkgs/pull/263790, as upstream doesn't always guarantee their versions in sync.
-- Disabled the Tauri updater per https://github.com/NixOS/nixpkgs/pull/534269#issuecomment-4787867679.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/cinnyapp/cinny/compare/v4.12.2...v4.12.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539103
-base-commit: d7da1be8ae55739145d3c92eacfaa9e801b4461a
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index add2f7191cc7..f8b00f00cf07 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -7,17 +7,17 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "cinny-unwrapped";
+   # Remember to update cinny-desktop when bumping this version.
+-  version = "4.12.2";
++  version = "4.12.3";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UF5MwV02G0oYIXtvyzHn+DifYM8PFlyb9DZ4w1fuyDE=";
++    hash = "sha256-RjPdq9xNvUbJESV7CqxmgfqAx+MoKZbhUtJNTcH9aUk=";
+   };
+ 
+-  npmDepsHash = "sha256-8SyUFv1wgnqfSyBlykmeGI8RAmFt5Q5uS6OFLi+qPPY=";
++  npmDepsHash = "sha256-CU8AVRuMFOGI0/LbN0LGysBk+qc2XQYxQGfrrH72stc=";
+ 
+   # Skip rebuilding native modules since they're not needed for the web app
+   npmRebuildFlags = [
