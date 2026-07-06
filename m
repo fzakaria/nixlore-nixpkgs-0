@@ -1,48 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libidn: 1.43 -> 1.44
-Date: Mon, 06 Jul 2026 11:54:47 +0000
-Message-ID: <538950.patch.047f3ce2575d@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] cargo-auditable: 0.7.2 -> 0.7.5
+Date: Mon, 06 Jul 2026 11:54:48 +0000
+Message-ID: <538950.patch.87a1f6a2bd51@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/047f3ce2575dcad5214b2c1e5db3dd51d48be02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/87a1f6a2bd51cc804fe48815ba2e5b6e8984e502
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/libidn/libidn/src/tag/v1.44/NEWS
-
-Fixes: CVE-2026-57053
-(cherry picked from commit 2f05530db272b87de4091030b556e383ffc95ded)
+(cherry picked from commit f3fc4042f5058ab5766b7fb65046bebe26f13b76)
 ---
- pkgs/by-name/li/libidn/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-auditable/builder.nix | 2 ++
+ pkgs/by-name/ca/cargo-auditable/package.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libidn/package.nix b/pkgs/by-name/li/libidn/package.nix
-index d36eedac8fe9..071b7f08f15d 100644
---- a/pkgs/by-name/li/libidn/package.nix
-+++ b/pkgs/by-name/li/libidn/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
+index 348ff29ef61a..0fa045556116 100644
+--- a/pkgs/by-name/ca/cargo-auditable/builder.nix
++++ b/pkgs/by-name/ca/cargo-auditable/builder.nix
+@@ -21,6 +21,8 @@ lib.extendMkDerivation {
+     {
+       inherit auditable pname;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libidn";
--  version = "1.43";
-+  version = "1.44";
- 
-   src = fetchurl {
-     url = "mirror://gnu/libidn/libidn-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-vcZiwS0EGyU50OY486bnQRMM2zOmRO80lpY6RDSC0WQ=";
-+    sha256 = "sha256-SZYIurOmVlCg6lKIjBOo3uvj9xQI4xms2exS4C6xOVk=";
++      __structuredAttrs = true;
++
+       src = fetchFromGitHub {
+         owner = "rust-secure-code";
+         repo = "cargo-auditable";
+diff --git a/pkgs/by-name/ca/cargo-auditable/package.nix b/pkgs/by-name/ca/cargo-auditable/package.nix
+index b74e0abbd515..371169459144 100644
+--- a/pkgs/by-name/ca/cargo-auditable/package.nix
++++ b/pkgs/by-name/ca/cargo-auditable/package.nix
+@@ -18,9 +18,9 @@ let
+     auditable-bootstrap = bootstrap;
    };
  
-   outputs = [
-@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-  version = "0.7.2";
+-  hash = "sha256-hR6PjTOps8JSM7UbfGlCoZmmwtWExVqYwh4lxDiFWdc=";
+-  cargoHash = "sha256-JEfnUJ9J6Xak3AOCwQCnu+v+3Wl3QbXX20qVFWB6040=";
++  version = "0.7.5";
++  hash = "sha256-0VONJCv/msLcGenItWMLJ7DH79RTD6vsU9gX/nphh1g=";
++  cargoHash = "sha256-/iAYib+xDQSJ8B559/V7b994ErSUGsPSDx64jFF5B6I=";
  
-   meta = {
-+    changelog = "https://codeberg.org/libidn/libidn/src/tag/v${finalAttrs.version}/NEWS";
-     homepage = "https://www.gnu.org/software/libidn/";
-     description = "Library for internationalized domain names";
- 
+   # cargo-auditable cannot be built with cargo-auditable until cargo-auditable is built
+   bootstrap = auditableBuilder {
