@@ -1,21 +1,44 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: 0.12.3 -> 0.12.4
-Date: Mon, 06 Jul 2026 19:51:04 +0000
-Message-ID: <539017.c4897001134@nixpkgs.nixlore.dev>
-In-Reply-To: <539017@nixpkgs.nixlore.dev>
-References: <539017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-pathfinder: 1.5.5 -> 1.5.6
+Date: Mon, 06 Jul 2026 20:01:39 +0000
+Message-ID: <538917.c4897095335@nixpkgs.nixlore.dev>
+In-Reply-To: <538917@nixpkgs.nixlore.dev>
+References: <538917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539017#issuecomment-4897001134
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538917#issuecomment-4897095335
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ nix why-depends /nix/store/9p13p7r7mj2d781xhmaivwbm15kjp71b-vimacs-182.drv /nix/store/l3m9xkq5p546gqlw451q5y7dmqc84w78-neovim-unwrapped-0.12.4.drv
-/nix/store/9p13p7r7mj2d781xhmaivwbm15kjp71b-vimacs-182.drv
-└───/nix/store/9v78bsr1h04yamz4y4kiz34gxl2k778y-vimplugin-vimacs-0.96-unstable-2016-03-24.drv
-    └───/nix/store/22hv1h6lw75zpsl6gjvv4q64apy6wpk9-vim-command-check-hook.drv
-        └───/nix/store/l3m9xkq5p546gqlw451q5y7dmqc84w78-neovim-unwrapped-0.12.4.drv
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538917`
+Commit: `24b52cc8087ee274f87945fcb9da6166f2423d12`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.cuda-pathfinder
+- python313Packages.cupy
+- python313Packages.nvidia-cutlass
+- python314Packages.cuda-pathfinder
+- python314Packages.cupy
+- python314Packages.nvidia-cutlass
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.cuda-pathfinder
+- python313Packages.cupy
+- python313Packages.nvidia-cutlass
+- python314Packages.cuda-pathfinder
+- python314Packages.cupy
+- python314Packages.nvidia-cutlass
