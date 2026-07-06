@@ -1,39 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: 4.9.2 -> 4.9.3
-Date: Mon, 06 Jul 2026 13:29:32 +0000
-Message-ID: <538960.patch.8a8927192677@nixpkgs.nixlore.dev>
-In-Reply-To: <538960@nixpkgs.nixlore.dev>
-References: <538960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
+Date: Mon, 06 Jul 2026 13:31:18 +0000
+Message-ID: <538919.rc3529258723@nixpkgs.nixlore.dev>
+In-Reply-To: <538919.rc3529071687@nixpkgs.nixlore.dev>
+References: <538919@nixpkgs.nixlore.dev> <538919.rc3529071687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538960/commits/8a8927192677d2d4f32b75d3db0bc99144131d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#discussion_r3529258723
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/weechat/weechat/releases/tag/v4.9.3
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -167,6 +167,13 @@ in
+> [...]
+>                  sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
+>                  rm "$storePath/v11/index.db"
+> +                ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
+> +                  # SQLite 3.53.0 refactored code around the dump generation, that changed
+> +                  # BLOB data type representations from `X'...'` to `x'...'`, breaking existing hashes.
+> +                  # This change was made in http://github.com/sqlite/sqlite/commit/d2424338b05f2766034f91c03009c8f0d78bc937
+> +                  # and the following command reverts the dump to the old format:
+> +                  sed -i "s/,x'/,X'/g" "$storePath/v11/index.db.sql"
 
-Fixes: GHSA-wmpc-m6g9-fwj8
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index c9e8fc153c49..43667f130449 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
- 
- stdenv.mkDerivation rec {
-   pname = "weechat";
--  version = "4.9.2";
-+  version = "4.9.3";
- 
-   src = fetchurl {
-     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--    hash = "sha256-0TianlIb2gxOv6EI4qv4he5sUVDDhSmfXcoBgaQ6CRQ=";
-+    hash = "sha256-XH2VOfqGyZ6nalUaiJqSusIeq3uyeQ29NGRS0AsQw3w=";
-   };
- 
-   # Why is this needed? https://github.com/weechat/weechat/issues/2031
+I mean, if this fixes the regressed fods I'm not opposed to taking it as is. This was just to satisfy my curiosity, because I don't understand enough of the sqlite dumping code apparently.
