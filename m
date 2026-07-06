@@ -1,15 +1,21 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rux: init at 0.3.0
-Date: Mon, 06 Jul 2026 11:21:46 +0000
-Message-ID: <538690.c4892193560@nixpkgs.nixlore.dev>
-In-Reply-To: <538690@nixpkgs.nixlore.dev>
-References: <538690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyline: init at 1.11.0
+Date: Mon, 06 Jul 2026 11:25:41 +0000
+Message-ID: <538842.r4635362124@nixpkgs.nixlore.dev>
+In-Reply-To: <538842@nixpkgs.nixlore.dev>
+References: <538842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#issuecomment-4892193560
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538842#pullrequestreview-4635362124
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add `lukas-sgx` as maintainer with you I will help you to maintain the package & run `nix fmt` & then all is good
+Approved.
+
+it works well on my system
+
+set  homemanager config programs.bash.initExtra to `enable -f ${pkgs.flyline}/lib/libflyline.so flyline`
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
