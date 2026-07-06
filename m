@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.226.0 -> 0.229.0
-Date: Mon, 06 Jul 2026 11:19:34 +0000
-Message-ID: <537977.merged.1783336774@nixpkgs.nixlore.dev>
-In-Reply-To: <537977@nixpkgs.nixlore.dev>
-References: <537977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-forecast-card: init at 1.0.0
+Date: Mon, 06 Jul 2026 11:25:49 +0000
+Message-ID: <537845.merged.1783337149@nixpkgs.nixlore.dev>
+In-Reply-To: <537845@nixpkgs.nixlore.dev>
+References: <537845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537977
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537845
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eed02003cc429336f7f7ef55341a78de1ffb2e8.
+Merged into master as 09510cf6a10c72b5fd4f0d45a1f23eb0c05bdf5a.
