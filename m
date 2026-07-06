@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-desktop: fix video playback
-Date: Mon, 06 Jul 2026 17:10:59 +0000
-Message-ID: <536760.c4895597290@nixpkgs.nixlore.dev>
-In-Reply-To: <536760@nixpkgs.nixlore.dev>
-References: <536760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
+Date: Mon, 06 Jul 2026 17:24:54 +0000
+Message-ID: <537028.c4895719926@nixpkgs.nixlore.dev>
+In-Reply-To: <537028@nixpkgs.nixlore.dev>
+References: <537028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536760#issuecomment-4895597290
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#issuecomment-4895719926
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539014
+@lzcunt yeah, if you know a way to remove the hack it would be nice. This does work but the only difference I noted is that you had used `meson` instead of `buildPackage.meson`—tho you mentioned these should be resolving to the same thing.
