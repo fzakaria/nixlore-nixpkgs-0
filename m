@@ -1,15 +1,22 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxicloud: 0.6.0 -> 0.8.1
-Date: Mon, 06 Jul 2026 08:08:03 +0000
-Message-ID: <534863.c4890504413@nixpkgs.nixlore.dev>
-In-Reply-To: <534863@nixpkgs.nixlore.dev>
-References: <534863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
+Date: Mon, 06 Jul 2026 08:54:45 +0000
+Message-ID: <534657.rc3527561904@nixpkgs.nixlore.dev>
+In-Reply-To: <534657.rc3494540897@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev> <534657.rc3494540897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534863#issuecomment-4890504413
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3527561904
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.8.1 and tested all basic functionalities :)
+> diff --git a/CLAUDE.md b/CLAUDE.md
+> @@ -0,0 +1 @@
+> +AGENTS.md
+
+> "every proprietary agent" -- are we putting Anthropic in the same bucket as "every"?
+I think it's okay to special case certain vendors when they have a sizeable market share
+
+Yes we are putting anthropic into the same bucket as every other LLM vendor. Just because they have a "better" product, doesn't mean tbey deserve special treatment. A pseudo-standard has formed around `AGENTS.md`, if Anthropic doesnt want to follow it then thats their problem and their users problem, not ours.
