@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.ai-edge-litert
-Date: Sun, 05 Jul 2026 23:29:32 +0000
-Message-ID: <535894.closed.1783294172@nixpkgs.nixlore.dev>
-In-Reply-To: <535894@nixpkgs.nixlore.dev>
-References: <535894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemdgenie: 0.99.0-unstable-2026-06-04 -> 0.99.0-unstable-2026-07-03
+Date: Mon, 06 Jul 2026 11:16:38 +0000
+Message-ID: <535976.c4892154841@nixpkgs.nixlore.dev>
+In-Reply-To: <535976@nixpkgs.nixlore.dev>
+References: <535976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535976#issuecomment-4892154841
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
