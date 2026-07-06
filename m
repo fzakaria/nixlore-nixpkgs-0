@@ -1,63 +1,47 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "dvcorreia" <dvcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: thunderbird-unwrapped (aarch64-linux)
-Date: Mon, 06 Jul 2026 12:25:25 +0000
-Message-ID: <538938.c4892749657@nixpkgs.nixlore.dev>
-In-Reply-To: <538938@nixpkgs.nixlore.dev>
-References: <538938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-mcp: init at 2.3.3
+Date: Mon, 06 Jul 2026 12:26:01 +0000
+Message-ID: <538954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538938#issuecomment-4892749657
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538954
+X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's mainly an infra problem, though I'm part of that team, too.
+## Things done
 
-I read that as that you suggest this is only a problem because of the build infra. But Thunderbird fails to build on my T14s too (FWIW):
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]: these 10 derivations will be built:
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/v2j4z7lpflbi5a501z4p9gl9l79d99p3-thunderbird-unwrapped-152.0.1.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/j7skyvf4kim26ikzxaxvyl3p9v90mw2c-thunderbird-152.0.1.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/2j8wrc88cr1wdjdlx39rch75k4dnlbk1-home-manager-path.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/6djir08zzq51dzlp9bma0jzi5x5144zv-hm_hmfontconfigfonts.xml.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/by3r1dmxzw3if4mzr042bbqq4s142xk7-xdg-autostart-entries.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/fha2qj1bmjj6r74jhl9zzpqxqhi0x1sg-mozilla-native-messaging-hosts.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/hxmga2rj56am0bqg114pv720qk4zr2gn-search.json.mozlz4.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/npjhm813359r19xkjpirfyn9wf6g27cm-home-manager-files.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/wm1r80w0c24xsyjrgzr5qv2c9nvwxnbi-activation-script.drv
-Jul 06 12:32:14 draakje home-manager-switch-start[2067]:   /nix/store/c8r63izy764yr182aynwv8i38cb3l7p9-home-manager-generation.drv
-Jul 06 12:32:16 draakje home-manager-switch-start[2067]: building '/nix/store/v2j4z7lpflbi5a501z4p9gl9l79d99p3-thunderbird-unwrapped-152.0.1.drv'...
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]: error: Cannot build '/nix/store/v2j4z7lpflbi5a501z4p9gl9l79d99p3-thunderbird-unwrapped-152.0.1.drv'.
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        Reason: builder failed with exit code 2.
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        Output paths:
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:          /nix/store/dfih40r5rs07mq2ap3pg4dwq0s7c25zh-thunderbird-unwrapped-152.0.1-debug
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:          /nix/store/x13nfmrg97ynjppfv7x09zcgpnabwkm1-thunderbird-unwrapped-152.0.1
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        Last 25 log lines:
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > /nix/store/fiifzpdhz1gsrpq6l4c8wnx20jvn0cv0-clang-wrapper-21.1.8/bin/clang++ -std=gnu++20 -o Unified_cpp_gfx_thebes2.o -c -flto -I/build/thunderbird-152.0.1/objdir/dist/stl_wrappers -I/build/thunderbird-152.0.1/objdir/dist/system_wrappers -include /build/thunderbird-152.0.1/config/gcc_hidden.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -DNDEBUG=1 -DTRIMMED=1 -DMOZ_ENABLE_FREETYPE -DGRAPHITE2_STATIC -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -DMOZ_SUPPORT_LEAKCHECKING -DSTATIC_EXPORTABLE_JS_API -I/build/thunderbird-152.0.1/gfx/thebes -I/build/thunderbird-152.0.1/objdir/gfx/thebes -I/build/thunderbird-152.0.1/objdir/ipc/ipdl/_ipdlheaders -I/build/thunderbird-152.0.1/ipc/chromium/src -I/build/thunderbird-152.0.1/toolkit/components/telemetry -I/build/thunderbird-152.0.1/xpcom/base -I/build/thunderbird-152.0.1/objdir/security/rlbox -I/build/thunderbird-152.0.1/dom/base -I/build/thunderbird-152.0.1/dom/media/platforms/apple -I/build/thunderbird-152.0.1/dom/xml -I/build/thunderbird-152.0.1/gfx/cairo/cairo/src -I/build/thunderbird-152.0.1/image/encoders/jpeg -I/build/thunderbird-152.0.1/third_party/xsimd/include -I/build/thunderbird-152.0.1/widget/gtk -I/build/thunderbird-152.0.1/gfx/skia -I/build/thunderbird-152.0.1/gfx/skia/skia -I/build/thunderbird-152.0.1/objdir/dist/include -I/nix/store/g1d2h4w5g5gyvk25iiycnsri1msv4y9x-nspr-4.39-dev/include -I/nix/store/g1d2h4w5g5gyvk25iiycnsri1msv4y9x-nspr-4.39-dev/include -I/nix/store/2cljmqi2riirfdcvn02ganbpc7qd8ddh-nss-3.125-dev/include/nss -I/build/thunderbird-152.0.1/objdir/dist/include/nss -I/nix/store/r2ak9rl9nlxvn650wsk2425fic1fl9cp-libpng-apng-1.6.58-dev/include/libpng16 -I/nix/store/jqsz5xhpkn55w6q2pxa5a8s598ic122p-zlib-1.3.2-dev/include -I/nix/store/vnxv0czb3h0nvy71imnjw2wc1k3x4p8n-pixman-0.46.4/include/pixman-1 -DMOZILLA_CLIENT -include /build/thunderbird-152.0.1/objdir/mozilla-config.h -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fdiagnostics-absolute-paths -fPIC -gdwarf-4 -gsimple-template-names --start-no-unused-arguments -mllvm=-dwarf-linkage-names=Abstract --end-no-unused-arguments -O2 -fomit-frame-pointer -funwind-tables -Wall -Wbitfield-enum-conversion -Wempty-body -Wformat-type-confusion -Wignored-qualifiers -Wpointer-arith -Wshadow-field-in-constructor-modified -Wsign-compare -Wtautological-constant-in-range-compare -Wtype-limits -Wno-error=tautological-type-limit-compare -Wunreachable-code -Wunreachable-code-return -Wunused-but-set-parameter -Wno-invalid-offsetof -Wclass-varargs -Wempty-init-stmt -Wfloat-overflow-conversion -Wfloat-zero-conversion -Wloop-analysis -Wno-range-loop-analysis -Wno-deprecated-anon-enum-enum-conversion -Wno-deprecated-enum-enum-conversion -Wdeprecated-literal-operator -Winvalid-utf8 -Wcomma -Wimplicit-fallthrough -Wstring-conversion -Wno-inline-new-delete -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wno-error=atomic-alignment -Wno-error=deprecated-builtins -Wformat -Wformat-security -Wno-psabi -Wthread-safety -Wno-error=builtin-macro-redefined -Wno-vla-cxx-extension -Wno-unknown-warning-option -Wno-character-conversion -Werror=switch -I/nix/store/dl36iks28xfqyy9ks5w4fp0nsc59y6rx-gtk+3-3.24.52-dev/include/gtk-3.0/unix-print -I/nix/store/dl36iks28xfqyy9ks5w4fp0nsc59y6rx-gtk+3-3.24.52-dev/include/gtk-3.0 -I/nix/store/4klkb3hjmgfy87knj4j9k35hsgqv5nfd-at-spi2-core-2.60.4-dev/include/atk-1.0 -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include/gio-unix-2.0 -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include/glib-2.0 -I/nix/store/simgk4242jr1jjcrxc5wxj6jlsrinm7p-glib-2.88.1/lib/glib-2.0/include -I/nix/store/jqsz5xhpkn55w6q2pxa5a8s598ic122p-zlib-1.3.2-dev/include -I/nix/store/2vpirrskznp53xkii2yyvgsn4kk3789b-cairo-1.18.4-dev/include/cairo -I/nix/store/gb5kjdsh2sqym5jd3w3x23528idq9j8v-freetype-2.14.3-dev/include/freetype2 -I/nix/store/gb5kjdsh2sqym5jd3w3x23528idq9j8v-freetype-2.14.3-dev/include -I/nix/store/6fp97fwfbrqf8nhmva62lxz5f1j29wz6-gdk-pixbuf-2.44.6-dev/include/gdk-pixbuf-2.0 -I/nix/store/f7pxi8853657qgcr6kmxbww1h0f49i8s-pango-1.57.1-dev/include/pango-1.0 -I/nix/store/2jbrqqcb3g29jlabrl4qphv6pzf4gx6s-harfbuzz-13.2.1-dev/include/harfbuzz -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include/glib-2.0 -I/nix/store/simgk4242jr1jjcrxc5wxj6jlsrinm7p-glib-2.88.1/lib/glib-2.0/include -I/nix/store/f7pxi8853657qgcr6kmxbww1h0f49i8s-pango-1.57.1-dev/include/pango-1.0 -I/nix/store/2jbrqqcb3g29jlabrl4qphv6pzf4gx6s-harfbuzz-13.2.1-dev/include/harfbuzz -I/nix/store/dl36iks28xfqyy9ks5w4fp0nsc59y6rx-gtk+3-3.24.52-dev/include/gtk-3.0 -I/nix/store/4klkb3hjmgfy87knj4j9k35hsgqv5nfd-at-spi2-core-2.60.4-dev/include/atk-1.0 -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include -I/nix/store/64kidzjqrxl74y8x5b01rabcq70a6bj6-glib-2.88.1-dev/include/glib-2.0 -I/nix/store/simgk4242jr1jjcrxc5wxj6jlsrinm7p-glib-2.88.1/lib/glib-2.0/include -I/nix/store/jqsz5xhpkn55w6q2pxa5a8s598ic122p-zlib-1.3.2-dev/include -I/nix/store/2vpirrskznp53xkii2yyvgsn4kk3789b-cairo-1.18.4-dev/include/cairo -I/nix/store/gb5kjdsh2sqym5jd3w3x23528idq9j8v-freetype-2.14.3-dev/include/freetype2 -I/nix/store/gb5kjdsh2sqym5jd3w3x23528idq9j8v-freetype-2.14.3-dev/include -I/nix/store/6fp97fwfbrqf8nhmva62lxz5f1j29wz6-gdk-pixbuf-2.44.6-dev/include/gdk-pixbuf-2.0 -I/nix/store/f7pxi8853657qgcr6kmxbww1h0f49i8s-pango-1.57.1-dev/include/pango-1.0 -I/nix/store/2jbrqqcb3g29jlabrl4qphv6pzf4gx6s-harfbuzz-13.2.1-dev/include/harfbuzz -I/nix/store/0fwivsa38kwg1k32j21g8q4rmv95xyzw-libxkbcommon-1.13.1-dev/include -fno-strict-aliasing -ffp-contract=off  -MD -MP -MF .deps/Unified_cpp_gfx_thebes2.o.pp   Unified_cpp_gfx_thebes2.cpp
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: Entering directory '/build/thunderbird-152.0.1/objdir/media/ffvpx/libavcodec'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > media/ffvpx/libavcodec/libmozavcodec.so
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > rm -f ../../../dist/bin/libmozavcodec.so
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > /nix/store/fiifzpdhz1gsrpq6l4c8wnx20jvn0cv0-clang-wrapper-21.1.8/bin/clang++ -std=gnu++20 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fdiagnostics-absolute-paths -fPIC -gdwarf-4 -gsimple-template-names --start-no-unused-arguments -mllvm=-dwarf-linkage-names=Abstract --end-no-unused-arguments -O2 -fomit-frame-pointer -funwind-tables -shared -Wl,-z,defs -Wl,--gc-sections -Wl,-h,libmozavcodec.so -o ../../../dist/bin/libmozavcodec.so -Wl,@/build/thunderbird-152.0.1/objdir/media/ffvpx/libavcodec/libmozavcodec_so.list  -B /build/thunderbird-152.0.1/objdir/build/unix/elfhack -Wl,--real-linker,/nix/store/m9scl2qw87xm15lv79c6jx6sz6kdwbzw-llvm-binutils-wrapper-21.1.8/bin/ld.lld -flto -Wl,-plugin-opt=-import-instr-limit=10 -Wl,-plugin-opt=-import-hot-multiplier=30 -Wl,--icf=safe -Wl,--build-id=sha1 -Wl,-z,noexecstack -Wl,-z,text -Wl,-z,relro -Wl,-z,now -Wl,-z,nocopyreloc -fuse-ld=lld -fstack-protector-strong -fstack-clash-protection -Wl,-rpath-link,/build/thunderbird-152.0.1/objdir/dist/bin  ../../../build/pure_virtual/libpure_virtual.a ../../../dist/bin/libgkcodecs.so ../../../dist/bin/libmozavutil.so -Wl,--version-script,libmozavcodec.so.symbols  -L/nix/store/w5pcr9lgb50d8g93inlhf0amwblqyqwx-libvpx-1.16.0/lib -lvpx -lm
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > clang++: warning: argument unused during compilation: '-Wa,--compress-debug-sections' [-Wunused-command-line-argument]
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > /build/mozbuild/srcdirs/thunderbird-152.0.1-deda270cc7c9/_virtualenvs/build/bin/python -m mozbuild.action.check_binary ../../../dist/bin/libmozavcodec.so
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > chmod +x ../../../dist/bin/libmozavcodec.so
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: Leaving directory '/build/thunderbird-152.0.1/objdir/media/ffvpx/libavcodec'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: Leaving directory '/build/thunderbird-152.0.1/objdir/security/rlbox'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: Leaving directory '/build/thunderbird-152.0.1/objdir/gfx/thebes'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: Entering directory '/build/thunderbird-152.0.1/objdir/toolkit/library/build'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > toolkit/library/build/libxul.so
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > rm -f ../../../dist/bin/libxul.so
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > /nix/store/fiifzpdhz1gsrpq6l4c8wnx20jvn0cv0-clang-wrapper-21.1.8/bin/clang++ -std=gnu++20 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fstack-clash-protection -fstrict-flex-arrays=1 -fno-rtti -pthread -fno-sized-deallocation -fno-aligned-new -ffunction-sections -fdata-sections -fno-math-errno -fno-exceptions -fdiagnostics-absolute-paths -fPIC -gdwarf-4 -gsimple-template-names --start-no-unused-arguments -mllvm=-dwarf-linkage-names=Abstract --end-no-unused-arguments -O2 -fomit-frame-pointer -funwind-tables -shared -Wl,-z,defs -Wl,--gc-sections -Wl,-h,libxul.so -o ../../../dist/bin/libxul.so -Wl,@/build/thunderbird-152.0.1/objdir/toolkit/library/build/libxul_so.list  -B /build/thunderbird-152.0.1/objdir/build/unix/elfhack -Wl,--real-linker,/nix/store/m9scl2qw87xm15lv79c6jx6sz6kdwbzw-llvm-binutils-wrapper-21.1.8/bin/ld.lld -flto -Wl,-plugin-opt=-import-instr-limit=10 -Wl,-plugin-opt=-import-hot-multiplier=30 -Wl,--icf=safe -Wl,--build-id=sha1 -Wl,-z,noexecstack -Wl,-z,text -Wl,-z,relro -Wl,-z,now -Wl,-z,nocopyreloc -fuse-ld=lld -fstack-protector-strong -fstack-clash-protection -Wl,-rpath-link,/build/thunderbird-152.0.1/objdir/dist/bin  ../../../js/src/build/libjs_static.a ../../../build/pure_virtual/libpure_virtual.a ../../../aarch64-unknown-linux-gnu/release/libgkrust.a ../../../dist/bin/libmozsandbox.so ../../../dist/bin/libgkcodecs.so ../../../dist/bin/liblgpllibs.so ../../../dist/bin/libmozsqlite3.so ../../../dist/bin/libmozgtk.so ../../../dist/bin/libmozwayland.so -Wl,--version-script,libxul.so.symbols  -lresolv -ldl -lasound -lpthread -lc -L/nix/store/4p2z39nwnxyscggi9gphha09b93j60qz-libffi-3.5.2/lib/../lib64 -lffi -L/nix/store/ajp363yilwf98jc3b1z49d348fsvm0n9-nspr-4.39/lib -lplds4 -lplc4 -lnspr4 -L/nix/store/dcv5x6yfz0x2w56nn4lixhc1kdynas5g-zlib-1.3.2-static/lib -L/nix/store/dxiaz7djzlgkqi9bzd95x25lhvixvdph-zlib-1.3.2/lib -lz -lm -L/nix/store/yqy9r6xjzwwn0yzqhwj8xd3v1j13qhqx-nss-3.125/lib64 -lssl3 -lsmime3 -lnss3 -lnssutil3 -L/nix/store/myl8mb52phgy44y86yr9izx83lysqk3r-freetype-2.14.3/lib -lfreetype -L/nix/store/9ykgaazmd1af84ch5nzaf6aqsr0amzza-fontconfig-2.17.1-lib/lib -lfontconfig -L/nix/store/ih1rsqs1m3c499l6vmm7i29pyx6340gp-gtk+3-3.24.52/lib -L/nix/store/lrm07fnslbhby0zd86zlnv7fgd0g1lb4-at-spi2-core-2.60.4/lib -L/nix/store/simgk4242jr1jjcrxc5wxj6jlsrinm7p-glib-2.88.1/lib -L/nix/store/imvlcrasskvv34damw63iwj51pn0gfan-cairo-1.18.4/lib -L/nix/store/5jvv8167p5ww6iwwr5rqlwdf575va37z-gdk-pixbuf-2.44.6/lib -L/nix/store/xgrnq763sp61r1mwvpwwjwwls7lf4ba2-pango-1.57.1/lib -L/nix/store/6pkdmnc8w27vdlaw781xxfyjf3g53dy9-harfbuzz-13.2.1/lib -lgtk-3 -lgdk-3 -lpangocairo-1.0 -lpango-1.0 -lharfbuzz -latk-1.0 -lcairo-gobject -lcairo -lgdk_pixbuf-2.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lrt -ljpeg -L/nix/store/1bca85mlpmz409rb3j3l49zy7ya1zj4m-libpng-apng-1.6.58/lib -lpng16 -L/nix/store/b1p2nr6y8dfflml9qdnrw1kpq2gjald1-libwebp-1.6.0/lib -lwebp -lwebpdemux -L/nix/store/xf0i4y0lgsy33m8x0lh14s481lhpa39v-libevent-2.1.12/lib -levent -L/nix/store/w5pcr9lgb50d8g93inlhf0amwblqyqwx-libvpx-1.16.0/lib -lvpx -L/nix/store/vnxv0czb3h0nvy71imnjw2wc1k3x4p8n-pixman-0.46.4/lib -lpixman-1 -L/nix/store/gxbh3jza0rz2sq1bs6hpmnx88865lr5r-dbus-1.16.2-lib/lib -ldbus-1 -L/nix/store/b8k699jfy54lx4khxrfd5wizxqx6nc77-libxext-1.3.7/lib -L/nix/store/dfn1v63pl70v41w0vb1m2lg3f8fgis1r-libx11-1.8.13/lib -L/nix/store/5r13yi3j1xyjlcymnigc48n5rr774aq0-libxcb-1.17.0/lib -L/nix/store/fxwyyz3jlpdxniykcz9y5v7vikwb0zmb-libxrandr-1.5.5/lib -lxcb-shm -lX11-xcb -lX11 -lxcb -lXext -lXrandr
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > clang++: warning: argument unused during compilation: '-Wa,--compress-debug-sections' [-Wunused-command-line-argument]
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > /nix/store/m9scl2qw87xm15lv79c6jx6sz6kdwbzw-llvm-binutils-wrapper-21.1.8/bin/ld.lld: line 292: 63132 Killed                     /nix/store/hnb1xca7pnk1alfikjbd8ybrpygv9gl6-llvm-binutils-21.1.8/bin/ld.lld ${extraBefore+"${extraBefore[@]}"} ${params+"${params[@]}"} ${extraAfter+"${extraAfter[@]}"}
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > clang++: error: linker command failed with exit code 137 (use -v to see invocation)
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: *** [/build/thunderbird-152.0.1/config/rules.mk:531: ../../../dist/bin/libxul.so] Error 1
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[3]: Leaving directory '/build/thunderbird-152.0.1/objdir/toolkit/library/build'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[2]: *** [/build/thunderbird-152.0.1/config/recurse.mk:72: toolkit/library/build/target] Error 2
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[2]: Leaving directory '/build/thunderbird-152.0.1/objdir'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[1]: *** [/build/thunderbird-152.0.1/config/recurse.mk:34: compile] Error 2
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make[1]: Leaving directory '/build/thunderbird-152.0.1/objdir'
-Jul 06 13:32:07 draakje home-manager-switch-start[2067]:        > make: *** [/build/thunderbird-152.0.1/config/rules.mk:357: default] Error 2
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538954
+base-commit: 031366544716c6171f9c2cc351a6aeb1f2e055d2
