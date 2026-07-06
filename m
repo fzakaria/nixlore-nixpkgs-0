@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] windows: update some packages version
-Date: Mon, 06 Jul 2026 06:56:10 +0000
-Message-ID: <536408.merged.1783320970@nixpkgs.nixlore.dev>
-In-Reply-To: <536408@nixpkgs.nixlore.dev>
-References: <536408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpkgconf: 2.5.1 -> 3.0.8
+Date: Mon, 06 Jul 2026 07:05:16 +0000
+Message-ID: <536486.c4890013396@nixpkgs.nixlore.dev>
+In-Reply-To: <536486@nixpkgs.nixlore.dev>
+References: <536486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536408
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536486#issuecomment-4890013396
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe043099eb8578438d7055cc9aa58e8f0aa5041a.
+Right, let me draft it.  Versions like .95 are certainly suspicious by themselves.
