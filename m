@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.serialx: disable test that fails under load
-Date: Mon, 06 Jul 2026 00:31:08 +0000
-Message-ID: <533987.merged.1783297868@nixpkgs.nixlore.dev>
-In-Reply-To: <533987@nixpkgs.nixlore.dev>
-References: <533987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fire-alpaca: init at 2.16.3
+Date: Mon, 06 Jul 2026 01:57:08 +0000
+Message-ID: <533820.rc3526078993@nixpkgs.nixlore.dev>
+In-Reply-To: <533820.rc3517599802@nixpkgs.nixlore.dev>
+References: <533820@nixpkgs.nixlore.dev> <533820.rc3517599802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533987
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533820#discussion_r3526078993
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c9b75e9c745f6ed5d7a0b50465571a79a20606.
+> diff --git a/pkgs/by-name/fi/fire-alpaca/package.nix b/pkgs/by-name/fi/fire-alpaca/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +
+> +      mkdir --parents "$out"/Applications
+> +      cp --recursive FireAlpaca.app "$_"
+> +
+> +      runHook postInstall
+> +    '';
+> +  }
+> +else if stdenvNoCC.hostPlatform.system == "x86_64-linux" then
+
+There's only 64 bit build available.
