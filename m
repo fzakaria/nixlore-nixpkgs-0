@@ -1,42 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] imagemagick: 7.1.2-25 -> 7.1.2-26
-Date: Mon, 06 Jul 2026 11:54:14 +0000
-Message-ID: <538950.patch.1cb48c09c9bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] [Backport staging-26.05] poppler: 25.10.0 -> 26.06.0 (#533956)
+Date: Mon, 06 Jul 2026 11:54:15 +0000
+Message-ID: <538950.patch.04b08b1996eb@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/1cb48c09c9bf1b6625e543706e6d0c7702bba1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/04b08b1996eb46b6a1545a96742bbc6515936d5a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-25...7.1.2-26
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 1ddb57c89f2dfa1ce43ec0f1e0cd98771be2c966)
----
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index d6db5a726e11..4de5ca5bdfa5 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -88,13 +88,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-25";
-+  version = "7.1.2-26";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-7z1oIKXZcumsESLrFRvU6z0M8JVsogG7yDWwF62jPwo=";
-+    hash = "sha256-Nl4C5XLwwQviy+GsLgNfbq+Ed6gWsI/ozB3BzM8bkV8=";
-   };
- 
-   outputs = [
+[nixlore: commit 04b08b1996eb46b6a1545a96742bbc6515936d5a is a merge and has no patch of its own.]
