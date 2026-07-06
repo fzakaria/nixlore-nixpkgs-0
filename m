@@ -1,17 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-credential-helpers: 0.9.7 -> 0.9.8
-Date: Mon, 06 Jul 2026 09:09:34 +0000
-Message-ID: <529670.r4634386537@nixpkgs.nixlore.dev>
-In-Reply-To: <529670@nixpkgs.nixlore.dev>
-References: <529670@nixpkgs.nixlore.dev>
+Subject: Re: Routinator: 0.15.2 security release
+Date: Mon, 06 Jul 2026 09:47:04 +0000
+Message-ID: <529808.c4891373422@nixpkgs.nixlore.dev>
+In-Reply-To: <529808@nixpkgs.nixlore.dev>
+References: <529808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529670#pullrequestreview-4634386537
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529808#issuecomment-4891373422
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+Fixed in #529633 and #529668
