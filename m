@@ -1,52 +1,37 @@
 From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] exiv2: fix Canon lens matching on i686
-Date: Mon, 06 Jul 2026 15:25:09 +0000
-Message-ID: <538986.patch.c95273033063@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] exiv2: enable large-file support on 32-bit
+Date: Mon, 06 Jul 2026 15:25:10 +0000
+Message-ID: <538986.patch.a118f3690b43@nixpkgs.nixlore.dev>
 In-Reply-To: <538986@nixpkgs.nixlore.dev>
 References: <538986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538986/commits/c952730330635c26cecc524092245fae90710984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538986/commits/a118f3690b43660879848f1a8834af7b64e6bf3e
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Round Canon lens focal lengths when comparing metadata with lens table
-entries. On i686, float multiplication for teleconverter factors can
-evaluate just below an integer, and truncating it makes valid lenses
-print as Unknown Lens.
+Exiv2 0.28.9 uses plain stat() and converts failures to SIZE_MAX. On
+32-bit systems, high inode numbers can therefore surface as misleading
+mmap ENOMEM or vector max_size errors.
 
-Fetch the merged upstream commit.
+Build with _FILE_OFFSET_BITS=64 so stat64 handles those inode numbers.
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
 ---
- pkgs/by-name/ex/exiv2/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ex/exiv2/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ex/exiv2/package.nix b/pkgs/by-name/ex/exiv2/package.nix
-index 2baaf9a46804..3a21e9fca89f 100644
+index 3a21e9fca89f..25934c1a9605 100644
 --- a/pkgs/by-name/ex/exiv2/package.nix
 +++ b/pkgs/by-name/ex/exiv2/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   doxygen,
-   gettext,
-@@ -37,6 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ESRiiBBckGIhnhSOMmcF/m1PYi2sLGv1xxE0b22nl5M=";
-   };
+@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
  
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-i686-lens-rounding.patch";
-+      url = "https://github.com/Exiv2/exiv2/commit/7d25da6045556c8b9a81632cffd1bd2e2a9d0977.patch";
-+      hash = "sha256-wA14qgkGIM7hvYRfv4+jPcMIbbr2oE9UvdaanVm4Sy0=";
-+    })
-+  ];
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64";
 +
    nativeBuildInputs = [
      cmake
