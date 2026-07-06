@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-cloudflare-exporter: 0.3.0 -> 0.2.3
-Date: Mon, 06 Jul 2026 01:01:49 +0000
-Message-ID: <471735.closed.1783299709@nixpkgs.nixlore.dev>
-In-Reply-To: <471735@nixpkgs.nixlore.dev>
-References: <471735@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: cmake 4.1.2 -> 4.2.1
+Date: Mon, 06 Jul 2026 14:38:01 +0000
+Message-ID: <471709.c4894048058@nixpkgs.nixlore.dev>
+In-Reply-To: <471709@nixpkgs.nixlore.dev>
+References: <471709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471735
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471709#issuecomment-4894048058
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+done in staging as #529977
