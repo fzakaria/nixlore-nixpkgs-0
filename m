@@ -1,19 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: Enable generation of pkg-config .pc file so dependents can find it
-Date: Mon, 06 Jul 2026 14:12:04 +0000
-Message-ID: <538775.c4893787208@nixpkgs.nixlore.dev>
-In-Reply-To: <538775@nixpkgs.nixlore.dev>
-References: <538775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] electrum: 4.7.2 -> 4.8.0
+Date: Mon, 06 Jul 2026 14:12:56 +0000
+Message-ID: <538972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538775#issuecomment-4893787208
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My `nixpkgs-review` here wasn't very successful, outputting almost all packages as failed with an error that it couldn't fetch logs. That's probably not related to this PR at all.
+Bot-based backport to `release-26.05`, triggered by a label in #538806.
 
-So I built `NIX_PATH=nixpkgs=. nix-build --no-out-link '<nixpkgs>' -A cloudcompare` whose various dependencies depend on `glog` and that built.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-With that, I'll merge here; if there's a trouble with a downstream package being newly confused by the `.pc` file existing again, please ping here.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538972
+base-commit: c8ece7def6620be2e0c20cc09b5e922e36d2d462
