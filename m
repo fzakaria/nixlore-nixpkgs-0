@@ -1,111 +1,61 @@
-From: "Hraban" <hraban@0brg.net>
+From: "foecmke" <foecmke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opus: remove (duplicate of libopus)
+Subject: =?utf-8?q?Update_Request:_geckodriver_0.36.0_=E2=86=92_0.37.0?=
 Date: Mon, 06 Jul 2026 05:49:52 +0000
-Message-ID: <538878.patch.6e54da975a87@nixpkgs.nixlore.dev>
-In-Reply-To: <538878@nixpkgs.nixlore.dev>
-References: <538878@nixpkgs.nixlore.dev>
+Message-ID: <538879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538878/commits/6e54da975a876abac2d2b288d90aae546ac2cf01
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538879
+X-GitHub-Login: foecmke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/concord-tui/package.nix |  4 +--
- pkgs/by-name/op/opus/package.nix        | 40 -------------------------
- pkgs/by-name/se/sendspin-go/package.nix |  4 +--
- 3 files changed, 4 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/by-name/op/opus/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
-index 906a3f885b5e..13c4cfbf6812 100644
---- a/pkgs/by-name/co/concord-tui/package.nix
-+++ b/pkgs/by-name/co/concord-tui/package.nix
-@@ -4,7 +4,7 @@
-   pkg-config,
-   alsa-lib,
-   cmake,
--  opus,
-+  libopus,
-   lib,
-   stdenv,
- }:
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-CDU9ajRleP/Hr/9DA+8rr+uzv8V3xR9Ki1qtBHhYSpc=";
- 
-   buildInputs = [
--    opus
-+    libopus
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     alsa-lib
-diff --git a/pkgs/by-name/op/opus/package.nix b/pkgs/by-name/op/opus/package.nix
-deleted file mode 100644
-index fdfe0cf2640a..000000000000
---- a/pkgs/by-name/op/opus/package.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  stdenv,
--  cmake,
--  fetchFromGitHub,
--  meson,
--  ninja,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "opus";
--  version = "1.5.2";
--
--  src = fetchFromGitHub {
--    owner = "xiph";
--    repo = "opus";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-M1G7ypcfs7nJmXgkyoG96jT/CkgN5BOzy+DGO4LVCvA=";
--  };
--
--  __structuredAttrs = true;
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    cmake
--    meson
--    ninja
--  ];
--
--  meta = {
--    description = "Modern audio compression for the internet";
--    homepage = "https://github.com/xiph/opus";
--    changelog = "https://github.com/xiph/opus/blob/${finalAttrs.src.rev}/NEWS";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ fab ];
--    mainProgram = "opus";
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/by-name/se/sendspin-go/package.nix b/pkgs/by-name/se/sendspin-go/package.nix
-index f3259aed8a85..4fcbeaa97709 100644
---- a/pkgs/by-name/se/sendspin-go/package.nix
-+++ b/pkgs/by-name/se/sendspin-go/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   ffmpeg,
-   libogg,
--  opus,
-+  libopus,
-   opusfile,
-   pkg-config,
- }:
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
-   buildInputs = [
-     alsa-lib
-     libogg
--    opus
-+    libopus
-     opusfile
-     ffmpeg
-   ];
+- Stable (26.05)
+
+### Package name
+
+geckodriver
+
+### Upstream version
+
+0.37.0
+
+### Nixpkgs version
+
+0.36.0
+
+### Changelog
+
+https://github.com/mozilla/geckodriver/compare/v0.36.0...v0.37.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jraygauthier
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/538879
