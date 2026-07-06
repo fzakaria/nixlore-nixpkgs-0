@@ -1,17 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.1.7 -> 1.2.0
-Date: Mon, 06 Jul 2026 08:14:31 +0000
-Message-ID: <538727.r4634013035@nixpkgs.nixlore.dev>
-In-Reply-To: <538727@nixpkgs.nixlore.dev>
-References: <538727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-06-13 -> 0-unstable-2026-06-30
+Date: Mon, 06 Jul 2026 08:15:34 +0000
+Message-ID: <538657.c4890572181@nixpkgs.nixlore.dev>
+In-Reply-To: <538657@nixpkgs.nixlore.dev>
+References: <538657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538727#pullrequestreview-4634013035
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538657#issuecomment-4890572181
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
