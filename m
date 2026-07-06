@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmldiff: 2.6.3 -> 3.0
-Date: Sun, 05 Jul 2026 17:12:36 +0000
-Message-ID: <535146.closed.1783271556@nixpkgs.nixlore.dev>
-In-Reply-To: <535146@nixpkgs.nixlore.dev>
-References: <535146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/swap: trigger device readiness
+Date: Mon, 06 Jul 2026 07:10:18 +0000
+Message-ID: <535450.r4633594696@nixpkgs.nixlore.dev>
+In-Reply-To: <535450@nixpkgs.nixlore.dev>
+References: <535450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535146
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535450#pullrequestreview-4633594696
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
