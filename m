@@ -1,49 +1,44 @@
-From: "miniBill" <miniBill@users.noreply.github.com>
+From: "Leonardo Taglialegne" <leonardo@taglialegne.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elmPackages.elm-test-rs: 3.0.1 -> 3.2.0
-Date: Mon, 06 Jul 2026 20:58:57 +0000
-Message-ID: <539075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elmPackages.elm-test-rs: 3.0.2 -> 3.2.0
+Date: Mon, 06 Jul 2026 20:58:58 +0000
+Message-ID: <539075.patch.783748a79c22@nixpkgs.nixlore.dev>
+In-Reply-To: <539075@nixpkgs.nixlore.dev>
+References: <539075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539075/commits/783748a79c225eb082635fe875142442cf3dd014
 X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mpizenberg/elm-test-rs/releases/tag/v3.1.0
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539075
-base-commit: 88c043901a69146be8431923eca288dee5e05804
+ .../compilers/elm/packages/elm-test-rs/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/elm/packages/elm-test-rs/default.nix b/pkgs/development/compilers/elm/packages/elm-test-rs/default.nix
+index e01e18cd7418..c0b8f07b2838 100644
+--- a/pkgs/development/compilers/elm/packages/elm-test-rs/default.nix
++++ b/pkgs/development/compilers/elm/packages/elm-test-rs/default.nix
+@@ -8,18 +8,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "elm-test-rs";
+-  version = "3.0.2";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mpizenberg";
+     repo = "elm-test-rs";
+     tag = "v${version}";
+-    hash = "sha256-H9InR28T0PQjxqT99ojw8ey29tk79BPeXpkHL3VNnkU=";
++    hash = "sha256-RP0VTYMrQ8I/Szi1TFcYHmWpdDh1F1jAhWDYlYVoqyM=";
+   };
+ 
+   buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ openssl ];
+ 
+-  cargoHash = "sha256-Y3hqSw8SyU9uVE9jBsLV9bL5KzaB9pw96Yqy3Dvh4QA=";
++  cargoHash = "sha256-BrWN4rXTFHXj5aDvdn55ThSAF+NqMbUg7LnQcrapI0U=";
+ 
+   # Tests perform networking and therefore can't work in sandbox
+   doCheck = false;
