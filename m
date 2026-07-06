@@ -1,34 +1,40 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: reference output in passthru with `finalAttrs.finalPackage`
-Date: Mon, 06 Jul 2026 17:06:02 +0000
-Message-ID: <539013.patch.710f10911503@nixpkgs.nixlore.dev>
-In-Reply-To: <539013@nixpkgs.nixlore.dev>
-References: <539013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.vectorchord: disable avx512vnni support
+Date: Mon, 06 Jul 2026 17:07:03 +0000
+Message-ID: <538998.r4638110867@nixpkgs.nixlore.dev>
+In-Reply-To: <538998@nixpkgs.nixlore.dev>
+References: <538998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539013/commits/710f10911503c4aae8f3c170d24b2b5744f12c6d
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538998#pullrequestreview-4638110867
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #537917
----
- pkgs/by-name/op/opencode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index b432d4482ff1..c6d742667796 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -165,8 +165,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     jsonschema = {
--      config = "${placeholder "out"}/share/opencode/config.json";
--      tui = "${placeholder "out"}/share/opencode/tui.json";
-+      config = "${finalAttrs.finalPackage}/share/opencode/config.json";
-+      tui = "${finalAttrs.finalPackage}/share/opencode/tui.json";
-     };
-     updateScript = nix-update-script {
-       extraArgs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538998 --additional-package postgresql14Packages.vectorchord.tests --additional-package postgresql17Packages.vectorchord.tests --additional-package postgresql16Packages.vectorchord.tests --additional-package postgresql19Packages.vectorchord.tests --additional-package postgresql18Packages.vectorchord.tests --additional-package postgresql15Packages.vectorchord.tests`
+Commit: `1ed61918a93f0fdef1f66d72faccf25b61d75cff`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- postgresql19Packages.vectorchord.tests.extension
+
+  :white_check_mark: 10 packages built:
+
+- postgresql14Packages.vectorchord
+- postgresql14Packages.vectorchord.tests.extension
+- postgresql15Packages.vectorchord
+- postgresql15Packages.vectorchord.tests.extension
+- postgresql16Packages.vectorchord
+- postgresql16Packages.vectorchord.tests.extension
+- postgresql17Packages.vectorchord
+- postgresql17Packages.vectorchord.tests.extension
+- postgresqlPackages.vectorchord (postgresql18Packages.vectorchord)
+- postgresql18Packages.vectorchord.tests.extension
