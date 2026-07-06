@@ -1,19 +1,29 @@
-From: "nemeott" <nemeott@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore-evolution: fix darwin build
-Date: Mon, 06 Jul 2026 17:33:05 +0000
-Message-ID: <538827.r4638281640@nixpkgs.nixlore.dev>
-In-Reply-To: <538827@nixpkgs.nixlore.dev>
-References: <538827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.19.1 -> 1.20.0
+Date: Mon, 06 Jul 2026 17:33:07 +0000
+Message-ID: <538942.c4895789676@nixpkgs.nixlore.dev>
+In-Reply-To: <538942@nixpkgs.nixlore.dev>
+References: <538942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538827#pullrequestreview-4638281640
-X-GitHub-Login: nemeott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538942#issuecomment-4895789676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@scraptux wants to merge this PR.
 
-Looks good to me! Could this benefit from an upstream change or is this Nix build specific?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: scraptux is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Reviewed-by: nemeott <nemeott@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
