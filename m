@@ -1,12 +1,12 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lzhl: init at 1.0-unstable-2025-03-16
-Date: Mon, 06 Jul 2026 02:20:39 +0000
-Message-ID: <538845.patch.0e02f924fb18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gamespy-sdk: init at 2.06-unstable-2024-12-22
+Date: Mon, 06 Jul 2026 02:20:40 +0000
+Message-ID: <538845.patch.e754e466904c@nixpkgs.nixlore.dev>
 In-Reply-To: <538845@nixpkgs.nixlore.dev>
 References: <538845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538845/commits/0e02f924fb1852811719303d9895183d8b561e77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538845/commits/e754e466904c5594ec4cf8660daa7c25b79dd6aa
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (gpt-6-luna)
 ---
- pkgs/by-name/lz/lzhl/CMakeLists.txt       | 15 +++++++
- pkgs/by-name/lz/lzhl/lzhl-config.cmake.in |  5 +++
- pkgs/by-name/lz/lzhl/package.nix          | 49 +++++++++++++++++++++++
- 3 files changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/lz/lzhl/CMakeLists.txt
- create mode 100644 pkgs/by-name/lz/lzhl/lzhl-config.cmake.in
- create mode 100644 pkgs/by-name/lz/lzhl/package.nix
+ .../ga/gamespy-sdk/gamespy-config.cmake.in    |  6 ++
+ pkgs/by-name/ga/gamespy-sdk/package.nix       | 62 +++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gamespy-sdk/gamespy-config.cmake.in
+ create mode 100644 pkgs/by-name/ga/gamespy-sdk/package.nix
 
-diff --git a/pkgs/by-name/lz/lzhl/CMakeLists.txt b/pkgs/by-name/lz/lzhl/CMakeLists.txt
+diff --git a/pkgs/by-name/ga/gamespy-sdk/gamespy-config.cmake.in b/pkgs/by-name/ga/gamespy-sdk/gamespy-config.cmake.in
 new file mode 100644
-index 000000000000..cc59c415740c
+index 000000000000..77ddbd0d886c
 --- /dev/null
-+++ b/pkgs/by-name/lz/lzhl/CMakeLists.txt
-@@ -0,0 +1,15 @@
-+cmake_minimum_required(VERSION 3.14)
-+project(lzhl LANGUAGES CXX)
-+add_library(lzhl STATIC
-+  Huff.cpp Lz.cpp Lzhl.cpp
++++ b/pkgs/by-name/ga/gamespy-sdk/gamespy-config.cmake.in
+@@ -0,0 +1,6 @@
++add_library(gamespy::gamespy STATIC IMPORTED)
++set_target_properties(gamespy::gamespy PROPERTIES
++  IMPORTED_LOCATION "@out@/lib/libgamespy.a"
++  INTERFACE_INCLUDE_DIRECTORIES "@out@/include;@out@/include/gamespy"
++  INTERFACE_LINK_LIBRARIES "Threads::Threads"
 +)
-+target_include_directories(lzhl PUBLIC
-+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-+  $<INSTALL_INTERFACE:include/CompLibHeader>
-+)
-+install(TARGETS lzhl
-+  ARCHIVE DESTINATION lib
-+)
-+install(FILES _huff.h _lz.h _lzhl.h lzhl.h
-+  DESTINATION include/CompLibHeader
-+)
-diff --git a/pkgs/by-name/lz/lzhl/lzhl-config.cmake.in b/pkgs/by-name/lz/lzhl/lzhl-config.cmake.in
+diff --git a/pkgs/by-name/ga/gamespy-sdk/package.nix b/pkgs/by-name/ga/gamespy-sdk/package.nix
 new file mode 100644
-index 000000000000..c6a8fa777cc7
+index 000000000000..ae3dbdc48c15
 --- /dev/null
-+++ b/pkgs/by-name/lz/lzhl/lzhl-config.cmake.in
-@@ -0,0 +1,5 @@
-+add_library(liblzhl STATIC IMPORTED)
-+set_target_properties(liblzhl PROPERTIES
-+  IMPORTED_LOCATION "@out@/lib/liblzhl.a"
-+  INTERFACE_INCLUDE_DIRECTORIES "@out@/include/CompLibHeader"
-+)
-diff --git a/pkgs/by-name/lz/lzhl/package.nix b/pkgs/by-name/lz/lzhl/package.nix
-new file mode 100644
-index 000000000000..8b5d90486bba
---- /dev/null
-+++ b/pkgs/by-name/lz/lzhl/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/ga/gamespy-sdk/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  stdenv,
@@ -68,44 +46,57 @@ index 000000000000..8b5d90486bba
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "lzhl";
-+  version = "1.0-unstable-2025-03-16";
++  pname = "gamespy-sdk";
++  version = "2.06-unstable-2024-12-22";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "TheSuperHackers";
-+    repo = "lzhl-1.0";
-+    rev = "dfd96e2ca64adaddb35dd4ebadd6add7d5586783";
-+    hash = "sha256-xGWZ/z19x0hFdE5A34s0TMQlZX0lPwaLflOIQOTB2Yg=";
++    owner = "TheAssemblyArmada";
++    repo = "GamespySDK";
++    rev = "07e3d15c500415abc281efb74322ab6d9c857eb8";
++    hash = "sha256-0mPYVOIVmnEhooU5JW8i0BahPUV8plttd8ccMmXq0gc=";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  preConfigure = ''
-+    cp ${./CMakeLists.txt} CMakeLists.txt
++  cmakeFlags = [
++    (lib.cmakeBool "GS_OPENSSL" false)
++    (lib.cmakeBool "GS_BUILD_TESTS" false)
++    (lib.cmakeBool "GS_INCLUDE_VOICE" false)
++  ];
++
++  dontUseCmakeInstall = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/lib $out/include
++    find . -name libgamespy.a -exec cp {} $out/lib/ \;
++    cp -r $PWD/../include/* $out/include/
++    runHook postInstall
 +  '';
 +
 +  postInstall = ''
-+    mkdir -p $out/lib/cmake/lzhl
-+    cp ${./lzhl-config.cmake.in} $out/lib/cmake/lzhl/lzhl-config.cmake
-+    substituteInPlace $out/lib/cmake/lzhl/lzhl-config.cmake \
++    mkdir -p $out/lib/cmake/gamespy
++    cp ${./gamespy-config.cmake.in} $out/lib/cmake/gamespy/gamespy-config.cmake
++    substituteInPlace $out/lib/cmake/gamespy/gamespy-config.cmake \
 +      --replace-fail '@out@' "$out"
 +  '';
 +
 +  meta = {
-+    description = "LZH-style decompression library";
++    description = "GameSpy SDK for online multiplayer server discovery and matchmaking";
 +    longDescription = ''
-+      Port of the LZH decompression algorithm used by Command & Conquer:
-+      Generals for reading compressed game assets. Extracted from the
-+      original Generals decompression code and packaged as a standalone
-+      library for cross-platform use.
++      Reverse-engineered reimplementation of the GameSpy SDK, providing
++      client-server communication for multiplayer game lobbies, server
++      querying, and NAT negotiation. Used by the Command & Conquer
++      community to enable online play via community-hosted server
++      replacements.
 +    '';
-+    homepage = "https://github.com/TheSuperHackers/lzhl-1.0";
-+    changelog = "https://github.com/TheSuperHackers/lzhl-1.0/commits/main";
-+    license = lib.licenses.gpl3Plus;
++    homepage = "https://github.com/TheAssemblyArmada/GamespySDK";
++    changelog = "https://github.com/TheAssemblyArmada/GamespySDK/commits/main";
++    license = lib.licenses.bsd3;
 +    maintainers = [ ];
-+    platforms = lib.platforms.all;
++    platforms = lib.platforms.unix;
 +  };
 +}
