@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] OVMF-amdsev: init at 202605
-Date: Mon, 06 Jul 2026 09:55:52 +0000
-Message-ID: <538928.patch.39e9d62cea52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] OVMF-inteltdx: init at 202605
+Date: Mon, 06 Jul 2026 09:55:53 +0000
+Message-ID: <538928.patch.aaf848db834a@nixpkgs.nixlore.dev>
 In-Reply-To: <538928@nixpkgs.nixlore.dev>
 References: <538928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538928/commits/39e9d62cea529108e8a55e9c513b1537b3f0cf0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538928/commits/aaf848db834a721e9790aa9900da709d8753105e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../OVMF-amdsev/61-edk2-ovmf-x64-amdsev.json  | 26 +++++++
- pkgs/by-name/ov/OVMF-amdsev/package.nix       | 70 +++++++++++++++++++
- 2 files changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/ov/OVMF-amdsev/61-edk2-ovmf-x64-amdsev.json
- create mode 100644 pkgs/by-name/ov/OVMF-amdsev/package.nix
+ .../61-edk2-ovmf-x64-inteltdx.json            | 24 +++++++
+ pkgs/by-name/ov/OVMF-inteltdx/package.nix     | 62 +++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/ov/OVMF-inteltdx/61-edk2-ovmf-x64-inteltdx.json
+ create mode 100644 pkgs/by-name/ov/OVMF-inteltdx/package.nix
 
-diff --git a/pkgs/by-name/ov/OVMF-amdsev/61-edk2-ovmf-x64-amdsev.json b/pkgs/by-name/ov/OVMF-amdsev/61-edk2-ovmf-x64-amdsev.json
+diff --git a/pkgs/by-name/ov/OVMF-inteltdx/61-edk2-ovmf-x64-inteltdx.json b/pkgs/by-name/ov/OVMF-inteltdx/61-edk2-ovmf-x64-inteltdx.json
 new file mode 100644
-index 000000000000..2086d3688607
+index 000000000000..ddaf263bcd57
 --- /dev/null
-+++ b/pkgs/by-name/ov/OVMF-amdsev/61-edk2-ovmf-x64-amdsev.json
-@@ -0,0 +1,26 @@
++++ b/pkgs/by-name/ov/OVMF-inteltdx/61-edk2-ovmf-x64-inteltdx.json
+@@ -0,0 +1,24 @@
 +{
-+    "description": "OVMF with AMD SEV-* support, direct kernel boot",
++    "description": "OVMF with Intel TDX support",
 +    "interface-types": [
 +        "uefi"
 +    ],
@@ -44,20 +44,18 @@ index 000000000000..2086d3688607
 +        }
 +    ],
 +    "features": [
-+        "amd-sev",
-+        "amd-sev-es",
-+        "amd-sev-snp"
++        "intel-tdx"
 +    ],
 +    "tags": [
 +
 +    ]
 +}
-diff --git a/pkgs/by-name/ov/OVMF-amdsev/package.nix b/pkgs/by-name/ov/OVMF-amdsev/package.nix
+diff --git a/pkgs/by-name/ov/OVMF-inteltdx/package.nix b/pkgs/by-name/ov/OVMF-inteltdx/package.nix
 new file mode 100644
-index 000000000000..218a84e6e538
+index 000000000000..a061aebec071
 --- /dev/null
-+++ b/pkgs/by-name/ov/OVMF-amdsev/package.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/by-name/ov/OVMF-inteltdx/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  edk2,
@@ -67,16 +65,16 @@ index 000000000000..218a84e6e538
 +  debug ? false,
 +}:
 +
-+edk2.mkDerivation "OvmfPkg/AmdSev/AmdSevX64.dsc" (finalAttrs: {
-+  pname = "OVMF-amdsev";
++edk2.mkDerivation "OvmfPkg/IntelTdx/IntelTdxX64.dsc" (finalAttrs: {
++  pname = "OVMF-inteltdx";
 +  version = lib.getVersion edk2;
++
++  __structuredAttrs = true;
 +
 +  outputs = [
 +    "out"
 +    "fd"
 +  ];
-+
-+  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
 +    util-linux
@@ -94,34 +92,26 @@ index 000000000000..218a84e6e538
 +  buildFlags = lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ];
 +  buildConfig = if debug then "DEBUG" else "RELEASE";
 +
-+  # The AmdSev platform embeds a grub image, built by the PREBUILD hook
-+  # (OvmfPkg/AmdSev/Grub/grub.sh). Provide an empty grub.efi instead
-+  # (the hook keeps an existing, newer grub.efi), like Fedora does.
-+  # The resulting firmware supports direct kernel boot only.
-+  postPatch = ''
-+    touch OvmfPkg/AmdSev/Grub/grub.efi
-+  '';
-+
-+  # AmdSevX64 only produces a unified firmware image. There is no
-+  # CODE/VARS split: SEV-SNP attests the initial guest memory, so the
-+  # image is mapped read-only via -bios instead of pflash.
++  # Only ship the unified firmware image: TDX attests the initial guest
++  # memory, so the image is mapped read-only via -bios instead of pflash
++  # and the CODE/VARS split is not useful.
 +  postInstall = ''
 +    mkdir -vp $fd/FV $fd/share/qemu/firmware
-+    mv -v $out/FV/OVMF.fd $fd/FV/OVMF.amdsev.fd
-+    substitute ${./61-edk2-ovmf-x64-amdsev.json} \
-+      $fd/share/qemu/firmware/61-edk2-ovmf-x64-amdsev.json \
-+      --subst-var-by firmware "$fd/FV/OVMF.amdsev.fd"
++    mv -v $out/FV/OVMF.fd $fd/FV/OVMF.inteltdx.fd
++    substitute ${./61-edk2-ovmf-x64-inteltdx.json} \
++      $fd/share/qemu/firmware/61-edk2-ovmf-x64-inteltdx.json \
++      --subst-var-by firmware "$fd/FV/OVMF.inteltdx.fd"
 +  '';
 +
 +  dontPatchELF = true;
 +
 +  passthru = {
-+    firmware = "${finalAttrs.finalPackage.fd}/FV/OVMF.amdsev.fd";
-+    mergedFirmware = "${finalAttrs.finalPackage.fd}/FV/OVMF.amdsev.fd";
++    firmware = "${finalAttrs.finalPackage.fd}/FV/OVMF.inteltdx.fd";
++    mergedFirmware = "${finalAttrs.finalPackage.fd}/FV/OVMF.inteltdx.fd";
 +  };
 +
 +  meta = {
-+    description = "UEFI firmware with AMD SEV, SEV-ES and SEV-SNP support, direct kernel boot only";
++    description = "UEFI firmware with Intel TDX support";
 +    homepage = "https://github.com/tianocore/tianocore.github.io/wiki/OVMF";
 +    license = lib.licenses.bsd2;
 +    platforms = builtins.filter (lib.hasPrefix "x86_64-") edk2.meta.platforms;
