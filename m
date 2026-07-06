@@ -1,98 +1,50 @@
-From: "Catmaniscatlord" <Catmaniscatlord@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jupyterlab: Broke due to application dir error
-Date: Mon, 06 Jul 2026 17:47:04 +0000
-Message-ID: <539027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sdrangel: 7.22.9 -> 7.27.1, satisfy more optional dependencies
+Date: Mon, 06 Jul 2026 17:48:56 +0000
+Message-ID: <539009.c4895929897@nixpkgs.nixlore.dev>
+In-Reply-To: <539009@nixpkgs.nixlore.dev>
+References: <539009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539027
-X-GitHub-Login: Catmaniscatlord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539009#issuecomment-4895929897
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :x: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-### Describe the bug
+Command: `nixpkgs-review pr 539009`
+Commit: [`bc91f4e2fca20088b35d9efb4bd6bad636d9a688`](https://github.com/NixOS/nixpkgs/commit/bc91f4e2fca20088b35d9efb4bd6bad636d9a688) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc91f4e2fca20088b35d9efb4bd6bad636d9a688..pull/539009/head))
+Merge: [`66059b60d3ea769a083a2f096cec43f2b12e3f39`](https://github.com/NixOS/nixpkgs/commit/66059b60d3ea769a083a2f096cec43f2b12e3f39)
 
-Jupyter lab has a path setting that breaks, the expected behavior of the command
-`jupyter lab path` is
-```                                                                                    
-Application directory:   /nix/store/lw05q9kjyb7w7hv5bmvbv7m36yv42adn-python3.13-jupyterlab-4.5.7/share/jupyter/lab
-```
-However, currently in unstable the output is
-
-```                                                                                    
-Application directory:  /home/david/jupyter/$out/share/jupyter/lab
-```
-
-
-
-### Steps to reproduce
-
-create a directory called jupyter and put in the following flake, using the most recent version of nispkgs unstable
-Try to run jupyter lab and it will fail
-
-This is my notebook config file:
-[jupyter_notebook_config.py](https://github.com/user-attachments/files/29713161/jupyter_notebook_config.py)
-
-This is the flake
-[flake.nix.txt](https://github.com/user-attachments/files/29713248/flake.nix.txt)
-
-### Expected behaviour
-
-The expeccted behvior is provided above with the bug report
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-The commit that this bug begins to appear in is 
-[python3Packages.jupyterlab: 4.5.7 -> 4.5.8](https://github.com/NixOS/nixpkgs/commit/a2236790a8d20d4ae88c996f353a339ed12d8308)
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.37, NixOS, 26.05 (Yarara), 26.05.20260703.3d3618a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/3b2nk1mqf8fw2pvai279vzxnrxiaabb9-source`
-
-### Notify maintainers
-
-
-@GaetanLepage 
-@natsukium 
-@thomasjm 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Triggered by @nekowinston (79978224)
+Logs: https://github.com/nekowinston/nixpkgs-review-gha/actions/runs/28807437878/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/539027
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- ggmorse
+- inmarsatc
+- sdrangel
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- ggmorse
+- inmarsatc
+- sdrangel
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- inmarsatc
+- sdrangel
+:white_check_mark: 1 package built:
+
+- ggmorse
