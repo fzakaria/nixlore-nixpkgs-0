@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spi-tools: 1.0.2 -> 1.1.0
-Date: Mon, 06 Jul 2026 00:44:27 +0000
-Message-ID: <538826.patch.41a6a2f0ce45@nixpkgs.nixlore.dev>
-In-Reply-To: <538826@nixpkgs.nixlore.dev>
-References: <538826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Various peakrdl cleanups
+Date: Mon, 06 Jul 2026 00:49:28 +0000
+Message-ID: <538786.c4888235549@nixpkgs.nixlore.dev>
+In-Reply-To: <538786@nixpkgs.nixlore.dev>
+References: <538786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538826/commits/41a6a2f0ce4556c809ad908b380e8d62a3be5286
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538786#issuecomment-4888235549
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spi-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> You might want to package peakrdl which depends on peakrdl-cli: https://github.com/SystemRDL/PeakRDL/blob/9b6e39a7a8f9b98cd5aad2684ca22df257db0cf3/peakrdl/pyproject.toml#L10
 
-diff --git a/pkgs/by-name/sp/spi-tools/package.nix b/pkgs/by-name/sp/spi-tools/package.nix
-index 269d933f3f61..5c5ac3f55536 100644
---- a/pkgs/by-name/sp/spi-tools/package.nix
-+++ b/pkgs/by-name/sp/spi-tools/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spi-tools";
--  version = "1.0.2";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "cpb-";
-     repo = "spi-tools";
-     tag = finalAttrs.version;
--    hash = "sha256-lrdoO4ZsZCf0pt1SSL5w4rXVuYzlkJZQpditYt61nUw=";
-+    hash = "sha256-mlOpgzJ8YFX+2y8+V3A2WjsnOzzj+fF8lJHqzoEP30s=";
-   };
- 
-   nativeBuildInputs = [
+I have not seen anything depend on it, and there doesn't appear to be any functionality other than printing out the version of the tool.
