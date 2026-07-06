@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.226.0 -> 0.229.0
-Date: Mon, 06 Jul 2026 10:42:02 +0000
-Message-ID: <537977.c4891856889@nixpkgs.nixlore.dev>
-In-Reply-To: <537977@nixpkgs.nixlore.dev>
-References: <537977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: don't clobber clang build with unwrapped compiler
+Date: Mon, 06 Jul 2026 10:54:12 +0000
+Message-ID: <537844.c4891962530@nixpkgs.nixlore.dev>
+In-Reply-To: <537844@nixpkgs.nixlore.dev>
+References: <537844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537977#issuecomment-4891856889
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537844#issuecomment-4891962530
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Built `pkgsCross.aarch64-multiplatform.ffmpeg-headless` and `ffmpeg-headless` on `x86_64-linux`. Thanks for catching @dotlambda
