@@ -1,17 +1,15 @@
-From: "willswats" <willswats@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshade: 4.0.1 -> 5.0.0
-Date: Mon, 06 Jul 2026 12:15:46 +0000
-Message-ID: <538829.r4635711318@nixpkgs.nixlore.dev>
-In-Reply-To: <538829@nixpkgs.nixlore.dev>
-References: <538829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frigate: 0.17.1 -> 0.17.2
+Date: Mon, 06 Jul 2026 12:22:06 +0000
+Message-ID: <538943.merged.1783340526@nixpkgs.nixlore.dev>
+In-Reply-To: <538943@nixpkgs.nixlore.dev>
+References: <538943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538829#pullrequestreview-4635711318
-X-GitHub-Login: willswats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538943
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: willswats <willswats@users.noreply.github.com>
+Merged into master as 9fe04c4011f4f6831bfb508492103639ca853387.
