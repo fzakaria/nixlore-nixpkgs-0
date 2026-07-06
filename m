@@ -1,27 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
-Date: Mon, 06 Jul 2026 13:31:18 +0000
-Message-ID: <538919.rc3529258723@nixpkgs.nixlore.dev>
-In-Reply-To: <538919.rc3529071687@nixpkgs.nixlore.dev>
-References: <538919@nixpkgs.nixlore.dev> <538919.rc3529071687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 14.9 -> 14.10
+Date: Mon, 06 Jul 2026 13:32:01 +0000
+Message-ID: <538944.c4893388355@nixpkgs.nixlore.dev>
+In-Reply-To: <538944@nixpkgs.nixlore.dev>
+References: <538944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#discussion_r3529258723
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538944#issuecomment-4893388355
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -167,6 +167,13 @@ in
-> [...]
->                  sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
->                  rm "$storePath/v11/index.db"
-> +                ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
-> +                  # SQLite 3.53.0 refactored code around the dump generation, that changed
-> +                  # BLOB data type representations from `X'...'` to `x'...'`, breaking existing hashes.
-> +                  # This change was made in http://github.com/sqlite/sqlite/commit/d2424338b05f2766034f91c03009c8f0d78bc937
-> +                  # and the following command reverts the dump to the old format:
-> +                  sed -i "s/,x'/,X'/g" "$storePath/v11/index.db.sql"
+## :white_check_mark: `nixpkgs-review` result
 
-I mean, if this fixes the regressed fods I'm not opposed to taking it as is. This was just to satisfy my curiosity, because I don't understand enough of the sqlite dumping code apparently.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538944`
+Commit: [`75d9aaa50bd87be51bec64c05e1746777cdd1a55`](https://github.com/NixOS/nixpkgs/commit/75d9aaa50bd87be51bec64c05e1746777cdd1a55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75d9aaa50bd87be51bec64c05e1746777cdd1a55..pull/538944/head))
+Merge: [`f8b18926082a374521441565289db65fcd616562`](https://github.com/NixOS/nixpkgs/commit/f8b18926082a374521441565289db65fcd616562)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/28794995788/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freefilesync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freefilesync
