@@ -1,31 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fastapi: 0.136.3 -> 0.139.0
-Date: Mon, 06 Jul 2026 13:12:30 +0000
-Message-ID: <538958.rc3529141894@nixpkgs.nixlore.dev>
-In-Reply-To: <538958.patch.22ab7ac180af@nixpkgs.nixlore.dev>
-References: <538958@nixpkgs.nixlore.dev> <538958.patch.22ab7ac180af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
+Date: Mon, 06 Jul 2026 13:13:48 +0000
+Message-ID: <538919.rc3529150395@nixpkgs.nixlore.dev>
+In-Reply-To: <538919.rc3529071687@nixpkgs.nixlore.dev>
+References: <538919@nixpkgs.nixlore.dev> <538919.rc3529071687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538958#discussion_r3529141894
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#discussion_r3529150395
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-> @@ -38,16 +38,16 @@
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+> @@ -167,6 +167,13 @@ in
 > [...]
->  }:
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "fastapi";
-> -  version = "0.136.3";
-> +  version = "0.139.0";
->    pyproject = true;
+>                  sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
+>                  rm "$storePath/v11/index.db"
+> +                ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
+> +                  # SQLite 3.53.0 refactored code around the dump generation, that changed
+> +                  # BLOB data type representations from `X'...'` to `x'...'`, breaking existing hashes.
+> +                  # This change was made in http://github.com/sqlite/sqlite/commit/d2424338b05f2766034f91c03009c8f0d78bc937
+> +                  # and the following command reverts the dump to the old format:
+> +                  sed -i "s/,x'/,X'/g" "$storePath/v11/index.db.sql"
 
-```suggestion
-  pyproject = true;
-  __structuredAttrs = true;
+When searching for case insensitive `x'` I've stumbled upon this false positive:
+
+```console
+INSERT INTO sqlite_stat1 VALUES('package_index','package_index','652 1');
 ```
-If you don't mind.
+
+But for capital `X'` there are no false matches, probably fine to drop the comma.
+And by dropping the comma we can also match first entries, but no BLOBs seem to be the first (by grepping for `(X'`.
