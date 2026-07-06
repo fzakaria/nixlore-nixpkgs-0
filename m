@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.22.0 -> 0.22.3
-Date: Mon, 06 Jul 2026 15:22:28 +0000
-Message-ID: <538742.c4894516870@nixpkgs.nixlore.dev>
-In-Reply-To: <538742@nixpkgs.nixlore.dev>
-References: <538742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: remove obsolete workaround
+Date: Mon, 06 Jul 2026 15:22:43 +0000
+Message-ID: <538891.r4637280844@nixpkgs.nixlore.dev>
+In-Reply-To: <538891@nixpkgs.nixlore.dev>
+References: <538891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538742#issuecomment-4894516870
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538891#pullrequestreview-4637280844
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #538985
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
