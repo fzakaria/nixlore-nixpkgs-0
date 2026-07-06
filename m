@@ -1,17 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-clickhouse-datasource: 4.16.0 -> 4.22.1
-Date: Mon, 06 Jul 2026 10:33:47 +0000
-Message-ID: <518224.r4634990249@nixpkgs.nixlore.dev>
-In-Reply-To: <518224@nixpkgs.nixlore.dev>
-References: <518224@nixpkgs.nixlore.dev>
+Subject: Re: rpcs3: error loading libwolfssl
+Date: Mon, 06 Jul 2026 22:25:22 +0000
+Message-ID: <518208.c4898168406@nixpkgs.nixlore.dev>
+In-Reply-To: <518208@nixpkgs.nixlore.dev>
+References: <518208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518224#pullrequestreview-4634990249
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518208#issuecomment-4898168406
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It seems the release moved ahead two days ago, and should now contain the fix https://nixpk.gs/pr-tracker.html?pr=536831
 
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+Can you test again?
