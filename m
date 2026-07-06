@@ -1,20 +1,30 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-render-docs: extend admonition support
-Date: Mon, 06 Jul 2026 09:05:34 +0000
-Message-ID: <538502.c4890985843@nixpkgs.nixlore.dev>
-In-Reply-To: <538502@nixpkgs.nixlore.dev>
-References: <538502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.35.5 -> 0.36.0
+Date: Mon, 06 Jul 2026 09:30:25 +0000
+Message-ID: <538197.c4891225195@nixpkgs.nixlore.dev>
+In-Reply-To: <538197@nixpkgs.nixlore.dev>
+References: <538197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538502#issuecomment-4890985843
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538197#issuecomment-4891225195
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. Can we guard the `--gfm-admonitions` behind an argpase flag?
-I don't want the gfm syntax to make its ways into .md source files in nixpkgs yet, until there is a decision about the syntax direction. If we decide against it, that would become an unnecessary migration.
+@JarvisCraft wants to merge this PR.
 
-We have the next documentation team meeting on Wednesday, I'll add it to the agenda.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
 
-Otherwise this looks fine to me.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
