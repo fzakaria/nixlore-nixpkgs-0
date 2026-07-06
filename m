@@ -1,42 +1,51 @@
-From: "Hraban" <hraban@0brg.net>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecl: add SBCL as passthru test
-Date: Mon, 06 Jul 2026 05:43:50 +0000
-Message-ID: <538877.patch.577de1655a88@nixpkgs.nixlore.dev>
-In-Reply-To: <538877@nixpkgs.nixlore.dev>
-References: <538877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opus: remove (duplicate of libopus)
+Date: Mon, 06 Jul 2026 05:49:51 +0000
+Message-ID: <538878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538877/commits/577de1655a882cb4984e5b3103e1057a08407ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538878
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ECL is used as the bootstrap compiler for SBCL, which makes it a comprehensive
-test for ECL.
----
- pkgs/development/compilers/ecl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+#509429 erroneously introduced `opus`, as a duplicate of existing `libopus`.
 
-diff --git a/pkgs/development/compilers/ecl/default.nix b/pkgs/development/compilers/ecl/default.nix
-index e1abbcf34c4c..14cc4f5b2466 100644
---- a/pkgs/development/compilers/ecl/default.nix
-+++ b/pkgs/development/compilers/ecl/default.nix
-@@ -17,6 +17,7 @@
-   threadSupport ? true,
-   useBoehmgc ? false,
-   boehmgc,
-+  sbcl,
- }:
- 
- let
-@@ -80,6 +81,9 @@ stdenv.mkDerivation rec {
-     }"
-   '';
- 
-+  # ECL is used as a bootstrap compiler for SBCL.
-+  passthru.tests.sbcl = sbcl;
-+
-   meta = {
-     description = "Lisp implementation aiming to be small, fast and easy to embed";
-     homepage = "https://common-lisp.net/project/ecl/";
+@fabaff @getchoo @jopejoe1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538878
+base-commit: 2e03b1e9abb48b3f34a3a07791c28511656a2dd4
