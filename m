@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: 2026.02.23.00 -> 2026.04.27.00
-Date: Sun, 05 Jul 2026 17:10:46 +0000
-Message-ID: <497930.closed.1783271446@nixpkgs.nixlore.dev>
-In-Reply-To: <497930@nixpkgs.nixlore.dev>
-References: <497930@nixpkgs.nixlore.dev>
+Subject: Re: docker-buildx: docker cannot locate docker-buildx binary
+Date: Mon, 06 Jul 2026 00:36:40 +0000
+Message-ID: <497647.c4888185328@nixpkgs.nixlore.dev>
+In-Reply-To: <497647@nixpkgs.nixlore.dev>
+References: <497647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497930
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/497647#issuecomment-4888185328
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@zarybnicky No luck. I just pulled apart my docker directory and uninstalled ddev, removed the symlink, and did a fresh install and had no success.
+
+Adding a symlink like so fixed the issue again
+
+`ln -s /etc/profiles/per-user/$USER/bin/docker-buildx  $HOME/.docker/cli-plugins/docker-buildx`
+
+It still seems like there is some sort of missing step where the binary isn't being made available at the right time.
