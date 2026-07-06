@@ -1,58 +1,45 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] luaPackages.lua-resty-openidc: 1.8.0-1 -> 1.9.0-1
-Date: Mon, 06 Jul 2026 18:41:03 +0000
-Message-ID: <539037.patch.cd59a5217070@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] luaPackages.teal-language-server: 0.1.4-1 -> 0.2.0-1
+Date: Mon, 06 Jul 2026 18:41:04 +0000
+Message-ID: <539037.patch.cd05c2025641@nixpkgs.nixlore.dev>
 In-Reply-To: <539037@nixpkgs.nixlore.dev>
 References: <539037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539037/commits/cd59a5217070130225ec457e6b5c31bd5b47f0cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539037/commits/cd05c2025641ede5aa4c9c1de5593b611714b357
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index ebc63ff482a3..633dc4e59fce 100644
+index 633dc4e59fce..e9dfe1dfe9f2 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2443,28 +2443,30 @@ final: prev: {
-       fetchurl,
-       lua-resty-http,
-       lua-resty-jwt,
-+      lua-resty-openssl,
-       lua-resty-session,
-       luaOlder,
+@@ -5980,17 +5980,17 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "lua-resty-openidc";
--      version = "1.8.0-1";
-+      version = "1.9.0-1";
+       pname = "teal-language-server";
+-      version = "0.1.4-1";
++      version = "0.2.0-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/lua-resty-openidc-1.8.0-1.rockspec";
--          sha256 = "0jgajhn45nybhi7z15bg957kznzqcjzxc8nrzmgyignkwp4yi1qk";
-+          url = "mirror://luarocks/lua-resty-openidc-1.9.0-1.rockspec";
-+          sha256 = "0s4717scx37crqbnvq752j4n2f773hp0ndd8z0x2iyiwdnw8jjwf";
+-          url = "mirror://luarocks/teal-language-server-0.1.4-1.rockspec";
+-          sha256 = "0hgjlpyc90r3m4n4y6k8vjf5cdkv1q5b1mrfc31pssrhfwplq5hq";
++          url = "mirror://luarocks/teal-language-server-0.2.0-1.rockspec";
++          sha256 = "16345jk69raavia6gnx6qcnllwlhmjqbnaffbr67if20iglgwyy6";
          }).outPath;
        src = fetchFromGitHub {
-         owner = "zmartzone";
-         repo = "lua-resty-openidc";
--        tag = "v1.8.0";
--        hash = "sha256-LSkNWebMF1L1a66QszugAxcHsW5o9uxQZHWituFFgJs=";
-+        tag = "v1.9.0";
-+        hash = "sha256-3dkHUN3Twe1g+oRXD7asMG28GxKzRAEF1SfZ4iuWhwA=";
+         owner = "teal-language";
+         repo = "teal-language-server";
+-        tag = "0.1.4";
+-        hash = "sha256-5SdKjE690zxLAl2Kwcy2Bk49KUrpkYBPviK+mrQnMec=";
++        tag = "0.2.0";
++        hash = "sha256-ZjvGvdyd+NLQU1lSYvHQYtt9ShbszMKqhNtOoWpzO1g=";
        };
  
-       disabled = luaOlder "5.1";
        propagatedBuildInputs = [
-         lua-resty-http
-         lua-resty-jwt
-+        lua-resty-openssl
-         lua-resty-session
-       ];
- 
