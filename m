@@ -1,23 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.19.0 -> 0.19.1
-Date: Mon, 06 Jul 2026 00:49:37 +0000
-Message-ID: <538664.r4632329870@nixpkgs.nixlore.dev>
-In-Reply-To: <538664@nixpkgs.nixlore.dev>
-References: <538664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Various peakrdl cleanups
+Date: Mon, 06 Jul 2026 00:50:26 +0000
+Message-ID: <538786.rc3525959800@nixpkgs.nixlore.dev>
+In-Reply-To: <538786.rc3525930223@nixpkgs.nixlore.dev>
+References: <538786@nixpkgs.nixlore.dev> <538786.rc3525930223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538664#pullrequestreview-4632329870
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538786#discussion_r3525959800
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12935,7 +12935,7 @@ self: super: with self; {
+>  
+>    peacasso = callPackage ../development/python-modules/peacasso { };
+>  
+> -  peakrdl = callPackage ../development/python-modules/peakrdl { };
+> +  peakrdl-cli = callPackage ../development/python-modules/peakrdl-cli { };
 
-> ❌ 1 package failed to build:
-> 
-> * resticprofile
-
-also fails on master
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+moved!
