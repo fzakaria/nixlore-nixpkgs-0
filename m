@@ -1,19 +1,17 @@
-From: "Diogo Correia" <dv_correia@hotmail.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-mcp: init at 2.1.30
-Date: Mon, 06 Jul 2026 11:42:29 +0000
-Message-ID: <538949.patch.6f056dbd45bd@nixpkgs.nixlore.dev>
-In-Reply-To: <538949@nixpkgs.nixlore.dev>
-References: <538949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jetbrains.pycharm: 2026.1.2 -> 2026.1.4
+Date: Mon, 06 Jul 2026 11:42:33 +0000
+Message-ID: <538617.r4635473301@nixpkgs.nixlore.dev>
+In-Reply-To: <538617@nixpkgs.nixlore.dev>
+References: <538617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538949/commits/6f056dbd45bd60c7e961796d7dba9f405ba4dabb
-X-GitHub-Login: dvcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538617#pullrequestreview-4635473301
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 52717 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6f056dbd45bd60c7e961796d7dba9f405ba4dabb.patch
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
