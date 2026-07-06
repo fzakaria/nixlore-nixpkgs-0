@@ -1,51 +1,90 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: support scoped grammar aliases
-Date: Mon, 06 Jul 2026 14:32:47 +0000
-Message-ID: <538976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: support scoped grammar aliases
+Date: Mon, 06 Jul 2026 14:32:48 +0000
+Message-ID: <538976.patch.d5c41034b14d@nixpkgs.nixlore.dev>
+In-Reply-To: <538976@nixpkgs.nixlore.dev>
+References: <538976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538976/commits/d5c41034b14db2ea05113103cf563fd25d6c25c1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add allowAliases-gated alias plumbing to the tree-sitter grammar scope so renamed grammars can preserve compatibility.
-
-Related https://github.com/NixOS/nixpkgs/pull/530059#discussion_r3454573684
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Gate a grammar-alias overlay behind config.allowAliases, matching the
+pattern used by beam-packages/java-packages, so renamed or removed
+grammars can keep resolving under their old attribute names without a
+top-level alias.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538976
-base-commit: 6dc89500a78de4fd16b5f463a3e93c2be69f1d3a
+ pkgs/by-name/tr/tree-sitter/grammars/README.md   |  3 +++
+ pkgs/by-name/tr/tree-sitter/grammars/aliases.nix | 16 ++++++++++++++++
+ pkgs/by-name/tr/tree-sitter/package.nix          |  4 ++++
+ 3 files changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/tr/tree-sitter/grammars/aliases.nix
+
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/README.md b/pkgs/by-name/tr/tree-sitter/grammars/README.md
+index 7357fd18fcad..623c581c63ec 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/README.md
++++ b/pkgs/by-name/tr/tree-sitter/grammars/README.md
+@@ -149,6 +149,9 @@ grammars.withPlugins (p: [
+ 
+ The scoped `withPlugins` helper receives derivations from the same overridden scope, so added or replaced grammars are visible.
+ 
++Deprecated or renamed grammar aliases live in [aliases.nix](aliases.nix) and are exposed only when `config.allowAliases = true`.
++An alias resolves to the same derivation as its canonical name, so `derivations`, `allGrammars`, and `withPlugins` all see it once enabled.
++
+ The set also carries package-set helpers (`callPackage`, `newScope`, `overrideScope`, …) alongside the grammars, so do not iterate it directly.
+ Use one of its grammar-only views instead; each reflects any `overrideScope`:
+ 
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/aliases.nix b/pkgs/by-name/tr/tree-sitter/grammars/aliases.nix
+new file mode 100644
+index 000000000000..d0719f3a63f1
+--- /dev/null
++++ b/pkgs/by-name/tr/tree-sitter/grammars/aliases.nix
+@@ -0,0 +1,16 @@
++{ lib }:
++_final: prev:
++let
++  checkInGrammars =
++    name: alias:
++    if builtins.hasAttr name prev then
++      throw "Alias ${name} is still in tree-sitter-grammars"
++    else
++      alias;
++
++  mapAliases = lib.mapAttrs checkInGrammars;
++in
++mapAliases {
++  # keep-sorted start block=yes
++  # keep-sorted end
++}
+diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+index 93bdd88927ae..1968cf15d603 100644
+--- a/pkgs/by-name/tr/tree-sitter/package.nix
++++ b/pkgs/by-name/tr/tree-sitter/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  config,
+   newScope,
+   fetchFromGitHub,
+   fetchFromGitLab,
+@@ -76,6 +77,8 @@ let
+   builtGrammars = lib.mapAttrs (_: lib.makeOverridable buildGrammar) grammars;
+ 
+   hasTreeSitterPrefix = lib.hasPrefix "tree-sitter-";
++  grammarAliases = import ./grammars/aliases.nix { inherit lib; };
++
+   grammarDerivationsFrom = lib.filterAttrs (
+     name: value: hasTreeSitterPrefix name && lib.isDerivation value
+   );
+@@ -117,6 +120,7 @@ let
+   grammarsScope = lib.makeScope newScope (
+     self:
+     builtGrammars
++    // lib.optionalAttrs config.allowAliases (grammarAliases self builtGrammars)
+     // {
+       derivations = grammarDerivationsFrom self;
+       allGrammars = lib.filter (p: !(p.meta.broken or false)) (
