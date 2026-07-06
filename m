@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lwb-2021" <lwb-2021@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbt: 3.11 -> 3.12
-Date: Mon, 06 Jul 2026 09:48:54 +0000
-Message-ID: <538926.patch.50a9793ef6a5@nixpkgs.nixlore.dev>
-In-Reply-To: <538926@nixpkgs.nixlore.dev>
-References: <538926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyline: init at 1.11.0
+Date: Mon, 06 Jul 2026 09:51:43 +0000
+Message-ID: <538842.c4891414114@nixpkgs.nixlore.dev>
+In-Reply-To: <538842@nixpkgs.nixlore.dev>
+References: <538842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538926/commits/50a9793ef6a5467efbbc6e2f1074148961c9a4d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538842#issuecomment-4891414114
+X-GitHub-Login: lwb-2021
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mb/mbt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mb/mbt/package.nix b/pkgs/by-name/mb/mbt/package.nix
-index 9d27befd7e69..608bad06e32b 100644
---- a/pkgs/by-name/mb/mbt/package.nix
-+++ b/pkgs/by-name/mb/mbt/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mbt";
--  version = "3.11";
-+  version = "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "LanguageMachines";
-     repo = "mbt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7PpUa/WoPMjdADi1ongQkvqSDWPeb1dNsWee2hjGArk=";
-+    hash = "sha256-GBjLkQV+y3x+b+Jw0/Ni3q6zM03Ilk4IgGMteKq+cM0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538842`
+Commit: `69e511e0b1a77ae6eaf2d9c03c3fe8ebdaa98627`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flyline
