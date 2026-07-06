@@ -1,17 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.interactive: fix build
-Date: Mon, 06 Jul 2026 10:01:51 +0000
-Message-ID: <538884.r4634775355@nixpkgs.nixlore.dev>
-In-Reply-To: <538884@nixpkgs.nixlore.dev>
-References: <538884@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request/Suggestion/RFC: `meta.antiFeatures`
+Date: Mon, 06 Jul 2026 10:03:18 +0000
+Message-ID: <538734.c4891512919@nixpkgs.nixlore.dev>
+In-Reply-To: <538734@nixpkgs.nixlore.dev>
+References: <538734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538884#pullrequestreview-4634775355
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538734#issuecomment-4891512919
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> One category of things that I guess it's possible someone might want to package that I would otherwise have to disallow is malware. I'd like a way for people to mark derivations as containing malware; this seems like a good mechanism to do that.
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+With perhaps the exception of automated package sets, (i.e. `haskellPackages.Fortnite-Hack-Cheats-Free-V-Bucks-Generator`) we shouldn't have anything even remotely resembling malware in-tree. No sane committer would merge something known to be harmful, and we have been known to remove packages with questionable upstreams in the past. (i.e. `multimc`)
