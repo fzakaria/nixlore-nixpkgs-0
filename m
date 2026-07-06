@@ -1,15 +1,15 @@
-From: "eiis1000" <eiis1000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goverlay: 1.8.2 -> 1.8.11; pascube: remove
-Date: Mon, 06 Jul 2026 05:56:32 +0000
-Message-ID: <532126.c4889529266@nixpkgs.nixlore.dev>
-In-Reply-To: <532126@nixpkgs.nixlore.dev>
-References: <532126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libxi: 1.8.2 -> 1.8.3
+Date: Mon, 06 Jul 2026 07:14:15 +0000
+Message-ID: <532113.merged.1783322055@nixpkgs.nixlore.dev>
+In-Reply-To: <532113@nixpkgs.nixlore.dev>
+References: <532113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532126#issuecomment-4889529266
-X-GitHub-Login: eiis1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532113
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note 1.8.5 exists now with some important fixes
+Merged into staging-26.05 as 1b6f07bce16d2517b0c9921f74facc5966dd8d32.
