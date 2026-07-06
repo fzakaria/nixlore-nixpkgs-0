@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rassumfrassum: 0.3.3 -> 0.3.4
-Date: Mon, 06 Jul 2026 11:14:59 +0000
-Message-ID: <538922.c4892140660@nixpkgs.nixlore.dev>
-In-Reply-To: <538922@nixpkgs.nixlore.dev>
-References: <538922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.44.3 -> 0.44.6
+Date: Mon, 06 Jul 2026 11:17:49 +0000
+Message-ID: <538892.c4892164153@nixpkgs.nixlore.dev>
+In-Reply-To: <538892@nixpkgs.nixlore.dev>
+References: <538892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538922#issuecomment-4892140660
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538892#issuecomment-4892164153
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cmm wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: cmm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cmm is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a12c5e4`](https://github.com/Defelo/nixpkgs-review-gha/commit/a12c5e4dc0c2bbc67ca63895b56e484ef5ee6447))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 538892`
+Commit: [`fad68472bccd000e434e7c7e91a41215f163f78a`](https://github.com/NixOS/nixpkgs/commit/fad68472bccd000e434e7c7e91a41215f163f78a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fad68472bccd000e434e7c7e91a41215f163f78a..pull/538892/head))
+Merge: [`73dfd9345fb5f98084f676f29285846f6e988993`](https://github.com/NixOS/nixpkgs/commit/73dfd9345fb5f98084f676f29285846f6e988993)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/28787196506/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
