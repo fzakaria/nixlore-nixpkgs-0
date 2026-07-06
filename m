@@ -1,47 +1,31 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsx: update homepage
-Date: Mon, 06 Jul 2026 06:13:24 +0000
-Message-ID: <538881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsx: update homepage
+Date: Mon, 06 Jul 2026 06:13:25 +0000
+Message-ID: <538881.patch.06081dce2708@nixpkgs.nixlore.dev>
+In-Reply-To: <538881@nixpkgs.nixlore.dev>
+References: <538881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538881/commits/06081dce2708fe91c8a69081e4b9da5b811f6899
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538881
-base-commit: 220ea10b4b6dcbcda0ba8a5e83f58dde560b7b0a
+ pkgs/by-name/ts/tsx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
+index fe2f2b9c289a..aea6ac539008 100644
+--- a/pkgs/by-name/ts/tsx/package.nix
++++ b/pkgs/by-name/ts/tsx/package.nix
+@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "TypeScript Execute (tsx): The easiest way to run TypeScript in Node.js";
+-    homepage = "https://tsx.is";
++    homepage = "https://tsx.hirok.io/";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       sdedovic
