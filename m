@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subcat: 1.4.0-unstable-2025-05-13 -> 1.6.0-unstable-2026-06-28
-Date: Mon, 06 Jul 2026 07:13:33 +0000
-Message-ID: <538610.merged.1783322013@nixpkgs.nixlore.dev>
-In-Reply-To: <538610@nixpkgs.nixlore.dev>
-References: <538610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.13.0 -> 0.14.0
+Date: Mon, 06 Jul 2026 07:15:33 +0000
+Message-ID: <538859.merged.1783322133@nixpkgs.nixlore.dev>
+In-Reply-To: <538859@nixpkgs.nixlore.dev>
+References: <538859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538859
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 561ac490296cc9b6edfa2ca17efef0a7179c101e.
+Merged into master as 1d4ad31b2fafd20b9a34e2f95ba519d6b0232abe.
