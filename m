@@ -1,15 +1,15 @@
-From: "katajakasa" <katajakasa@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openomf: 0.8.5 -> 0.8.6, modernize
-Date: Mon, 06 Jul 2026 10:05:22 +0000
-Message-ID: <538819.c4891532683@nixpkgs.nixlore.dev>
-In-Reply-To: <538819@nixpkgs.nixlore.dev>
-References: <538819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.interactive: fix build
+Date: Mon, 06 Jul 2026 10:07:29 +0000
+Message-ID: <538884.merged.1783332449@nixpkgs.nixlore.dev>
+In-Reply-To: <538884@nixpkgs.nixlore.dev>
+References: <538884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538819#issuecomment-4891532683
-X-GitHub-Login: katajakasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538884
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya. I noticed your issue with unstable modpack release. Here's a stable one: https://github.com/omf2097/openomf-music-mod/releases/tag/1.0
+Merged into master as 37ab87d7fe494997e4bfa951536a6715c81c5dc4.
