@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: enable __structuredAttrs
-Date: Mon, 06 Jul 2026 16:04:38 +0000
-Message-ID: <538991.reopened.1783353878@nixpkgs.nixlore.dev>
-In-Reply-To: <538991@nixpkgs.nixlore.dev>
-References: <538991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.vectorchord: disable avx512vnni support
+Date: Mon, 06 Jul 2026 16:04:44 +0000
+Message-ID: <538998.rc3530317186@nixpkgs.nixlore.dev>
+In-Reply-To: <538998.patch.1ed61918a93f@nixpkgs.nixlore.dev>
+References: <538998@nixpkgs.nixlore.dev> <538998.patch.1ed61918a93f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538991
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538998#discussion_r3530317186
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
+> @@ -23,6 +24,17 @@ buildPgrxExtension (finalAttrs: {
+>  
+>    cargoHash = "sha256-IXOCzKJArNOcb/2TcJbLz1XdCquUpyF/cLHYU5vmlko=";
+>  
+> +  patches = lib.optional (stdenv.isLinux && stdenv.isx86_64) [
+
+What's Linux-specific about this?
