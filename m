@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tweepy: 4.16.0 -> 4.17.0
-Date: Mon, 06 Jul 2026 18:50:34 +0000
-Message-ID: <538494.r4638854115@nixpkgs.nixlore.dev>
-In-Reply-To: <538494@nixpkgs.nixlore.dev>
-References: <538494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydo: 0.37.0 -> 0.38.0
+Date: Mon, 06 Jul 2026 18:51:26 +0000
+Message-ID: <538499.r4638859747@nixpkgs.nixlore.dev>
+In-Reply-To: <538499@nixpkgs.nixlore.dev>
+References: <538499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538494#pullrequestreview-4638854115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538499#pullrequestreview-4638859747
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
