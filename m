@@ -1,17 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpnc-scripts: unstable-2023-01-03 -> unstable-2026-06-29
-Date: Mon, 06 Jul 2026 00:33:01 +0000
-Message-ID: <537286.c4888171736@nixpkgs.nixlore.dev>
-In-Reply-To: <537286@nixpkgs.nixlore.dev>
-References: <537286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] esptool: move to python-modules
+Date: Mon, 06 Jul 2026 01:01:09 +0000
+Message-ID: <537354.c4888275594@nixpkgs.nixlore.dev>
+In-Reply-To: <537354@nixpkgs.nixlore.dev>
+References: <537354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537286#issuecomment-4888171736
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537354#issuecomment-4888275594
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome, thanks for the contribution!
-
-Unfortunately I don't know of any magic bullets to get PRs merged.  https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged is the best I can offer.
+Does esphome actually `import esptool`? Otherwise there's no reason to do this.
