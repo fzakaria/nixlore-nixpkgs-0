@@ -1,17 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jetbrains.pycharm: 2026.1.2 -> 2026.1.4
-Date: Mon, 06 Jul 2026 11:42:33 +0000
-Message-ID: <538617.r4635473301@nixpkgs.nixlore.dev>
-In-Reply-To: <538617@nixpkgs.nixlore.dev>
-References: <538617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rux: init at 0.3.0
+Date: Mon, 06 Jul 2026 11:42:46 +0000
+Message-ID: <538690.rc3528547042@nixpkgs.nixlore.dev>
+In-Reply-To: <538690.rc3528508712@nixpkgs.nixlore.dev>
+References: <538690@nixpkgs.nixlore.dev> <538690.rc3528508712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538617#pullrequestreview-4635473301
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3528547042
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ru/rux/package.nix b/pkgs/by-name/ru/rux/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A fast, compiled, strongly typed, multi-paradigm programming language";
+> +    homepage = "https://rux-lang.dev";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [
+> +      KirCK
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
