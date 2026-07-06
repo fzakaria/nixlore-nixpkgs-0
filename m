@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.pi-hole-v6: 1.17.0 -> 1.18.0
-Date: Mon, 06 Jul 2026 21:59:43 +0000
-Message-ID: <539003.merged.1783375183@nixpkgs.nixlore.dev>
-In-Reply-To: <539003@nixpkgs.nixlore.dev>
-References: <539003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: enable __structuredAttrs
+Date: Mon, 06 Jul 2026 22:02:13 +0000
+Message-ID: <538991.r4640043833@nixpkgs.nixlore.dev>
+In-Reply-To: <538991@nixpkgs.nixlore.dev>
+References: <538991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539003
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538991#pullrequestreview-4640043833
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ed19576c7449c04c13ba136a2470a8e1afe9c0d.
+Approved.
+
+Reviewed-by: azahi <azahi@users.noreply.github.com>
