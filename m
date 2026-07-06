@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nvibrant: 1.1.0 -> 1.2.0-unstable-595.58.03, 1.2.0-unstable-595.58.03 -> 1.2.1-unstable-610.43.02
-Date: Sun, 05 Jul 2026 16:55:57 +0000
-Message-ID: <531579.c4886814210@nixpkgs.nixlore.dev>
-In-Reply-To: <531579@nixpkgs.nixlore.dev>
-References: <531579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-sqlite: 3.0.3 -> 3.1.0a1
+Date: Mon, 06 Jul 2026 00:29:23 +0000
+Message-ID: <531727.c4888158432@nixpkgs.nixlore.dev>
+In-Reply-To: <531727@nixpkgs.nixlore.dev>
+References: <531727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531579#issuecomment-4886814210
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531727#issuecomment-4888158432
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3145
+Already done.
