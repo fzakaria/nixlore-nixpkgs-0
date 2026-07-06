@@ -1,36 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 06 Jul 2026 20:22:20 +0000
-Message-ID: <539066.patch.14df7f48dcd7@nixpkgs.nixlore.dev>
-In-Reply-To: <539066@nixpkgs.nixlore.dev>
-References: <539066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] copyparty: 1.20.16 -> 1.20.17
+Date: Mon, 06 Jul 2026 20:28:39 +0000
+Message-ID: <539067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539066/commits/14df7f48dcd786e573d5dd246fbafc326325cc91
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539067
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/9001/copyparty/compare/v1.20.16...v1.20.17
+Changelog: https://github.com/9001/copyparty/releases/tag/v1.20.17
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 8668d1a02ecd..40779e666e48 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -178,11 +178,12 @@
-     "members": {
-       "0xMRTT": 105598867,
-       "21CSM": 81891917,
-+      "4evy": 57304299,
-       "Aleksanaa": 42209822,
-+      "Br1ght0ne": 12615679,
-       "CorbanR": 1918683,
-       "Emin017": 99674037,
-       "Et7f3": 29592775,
--      "FlameFlag": 57304299,
-       "Guanran928": 68757440,
-       "LnL7": 689294,
-       "Mastermindaxe": 33257997,
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539067
+base-commit: 6d8dcc7f5a4c7e4dbd2cb28609751c2241729e25
