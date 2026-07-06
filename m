@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: 7.8.3 -> 7.8.4
-Date: Mon, 06 Jul 2026 18:46:58 +0000
-Message-ID: <539039.patch.055711ae96ef@nixpkgs.nixlore.dev>
-In-Reply-To: <539039@nixpkgs.nixlore.dev>
-References: <539039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-device-sharing-sdk: 0.2.10 -> 0.2.13
+Date: Mon, 06 Jul 2026 18:48:16 +0000
+Message-ID: <538564.r4638838585@nixpkgs.nixlore.dev>
+In-Reply-To: <538564@nixpkgs.nixlore.dev>
+References: <538564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539039/commits/055711ae96ef7182f3e9c391238fe29584763c1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538564#pullrequestreview-4638838585
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index 0ac368b97160..28c216a5d45d 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glaze";
--  version = "7.8.3";
-+  version = "7.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WqtaZ3AVDs1oIfAVQuU63eg+0753LoYfv/pRyG9OMnM=";
-+    hash = "sha256-AyDdyj3uN+IZWGItO87NLMIXRU8Irq8gBI3Q3zqKKzU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
