@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-toml: 0.5.1-unstable-2024-12-03 -> 0.7.0-unstable-2024-12-03
-Date: Mon, 06 Jul 2026 18:25:15 +0000
-Message-ID: <538025.merged.1783362315@nixpkgs.nixlore.dev>
-In-Reply-To: <538025@nixpkgs.nixlore.dev>
-References: <538025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.36.3 -> 3.37.1
+Date: Mon, 06 Jul 2026 18:29:54 +0000
+Message-ID: <537961.merged.1783362594@nixpkgs.nixlore.dev>
+In-Reply-To: <537961@nixpkgs.nixlore.dev>
+References: <537961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538025
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537961
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46487bdf9ecb32c8c2a637b38b23ed0c22496065.
+Merged into master as fe0b6136ec443a4e8ceac66f73c9bbb5b497e42f.
