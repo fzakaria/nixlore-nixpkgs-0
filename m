@@ -1,44 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-pathfinder: 1.5.5 -> 1.5.6
-Date: Mon, 06 Jul 2026 20:01:39 +0000
-Message-ID: <538917.c4897095335@nixpkgs.nixlore.dev>
-In-Reply-To: <538917@nixpkgs.nixlore.dev>
-References: <538917@nixpkgs.nixlore.dev>
+Subject: Re: nvidia driver: unable to resume from suspend
+Date: Mon, 06 Jul 2026 20:21:30 +0000
+Message-ID: <539036.c4897272107@nixpkgs.nixlore.dev>
+In-Reply-To: <539036@nixpkgs.nixlore.dev>
+References: <539036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538917#issuecomment-4897095335
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539036#issuecomment-4897272107
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Kiskae the issue is not reproducible with those versions.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works:
 
-Command: `nixpkgs-review pr 538917`
-Commit: `24b52cc8087ee274f87945fcb9da6166f2423d12`
+- 580.142
+- 595.84
 
----
-### `x86_64-linux`
+Don't work:
 
-  :white_check_mark: 6 packages built:
-
-- python313Packages.cuda-pathfinder
-- python313Packages.cupy
-- python313Packages.nvidia-cutlass
-- python314Packages.cuda-pathfinder
-- python314Packages.cupy
-- python314Packages.nvidia-cutlass
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.cuda-pathfinder
-- python313Packages.cupy
-- python313Packages.nvidia-cutlass
-- python314Packages.cuda-pathfinder
-- python314Packages.cupy
-- python314Packages.nvidia-cutlass
+- 595.71.05
+- 595.45.04
