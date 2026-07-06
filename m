@@ -1,179 +1,51 @@
-From: "Tyce Herrman" <Tyce.Herrman@pm.me>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] devsy-desktop: init at 1.16.2
-Date: Mon, 06 Jul 2026 23:20:21 +0000
-Message-ID: <539095.patch.f01a14b283ec@nixpkgs.nixlore.dev>
-In-Reply-To: <539095@nixpkgs.nixlore.dev>
-References: <539095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lockbook-desktop: fix missing runtime libxkbcommon; build lockbook-desktop
+Date: Mon, 06 Jul 2026 23:20:46 +0000
+Message-ID: <539096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539095/commits/f01a14b283ecda5ca754d9a0ab50540ef2acefcb
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539096
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- pkgs/by-name/de/devsy-desktop/package.nix | 153 ++++++++++++++++++++++
- 1 file changed, 153 insertions(+)
- create mode 100644 pkgs/by-name/de/devsy-desktop/package.nix
+- addresses a relatively critical problem with this package that would cause it to panic on startup
+- up stream we have also deprecated the separate `lockbook-linux` package and now it proxies to `lockbook-desktop`, this PR also builds the correct crate. `lockbook-linux` is going to be removed upstream shortly.
+- I am the maintainer of this package as well as a maintainer of the upstream codebase
 
-diff --git a/pkgs/by-name/de/devsy-desktop/package.nix b/pkgs/by-name/de/devsy-desktop/package.nix
-new file mode 100644
-index 000000000000..c04005e523b7
---- /dev/null
-+++ b/pkgs/by-name/de/devsy-desktop/package.nix
-@@ -0,0 +1,153 @@
-+{
-+  lib,
-+  stdenv,
-+  buildNpmPackage,
-+  copyDesktopItems,
-+  devsy,
-+  electron_43,
-+  fetchFromGitHub,
-+  makeDesktopItem,
-+  makeWrapper,
-+  nix-update-script,
-+  nodejs_24,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "devsy-desktop";
-+  version = "1.16.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "devsy-org";
-+    repo = "devsy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tp79X1TXDaPL2+pAK90WllRWXmHGl5ySzT/X7KSyGGg=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/desktop";
-+
-+  nodejs = nodejs_24;
-+
-+  npmDepsHash = "sha256-G5YhU4irLH0+xcSri4/nay9PC3UPBfSvj3VoedjCkXk=";
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = 1;
-+    npm_config_build_from_source = "true";
-+    npm_config_disturl = "https://electronjs.org/headers";
-+    npm_config_nodedir = "${electron_43.headers}";
-+    npm_config_runtime = "electron";
-+    npm_config_target = electron_43.version;
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    copyDesktopItems
-+  ];
-+
-+  makeCacheWritable = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    install -Dm755 ${lib.getExe devsy} resources/bin/devsy
-+
-+    npm run electron:build
-+
-+    cp -r ${electron_43.dist} electron-dist
-+    chmod -R u+w electron-dist
-+
-+    npm exec electron-builder -- \
-+      --dir \
-+      --config electron-builder.yml \
-+      -c.electronDist=electron-dist \
-+      -c.electronVersion=${electron_43.version} \
-+      -c.npmRebuild=false \
-+      -c.mac.identity=null \
-+      -c.mac.notarize=false \
-+      -c.mac.gatekeeperAssess=false
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p "$out/Applications" "$out/bin"
-+    cp -R release/mac*/Devsy.app "$out/Applications/"
-+
-+    makeWrapper "$out/Applications/Devsy.app/Contents/MacOS/Devsy" "$out/bin/devsy-desktop" \
-+      --set-default ELECTRON_IS_DEV 0 \
-+      --set DEVSY_CLI_PATH "$out/Applications/Devsy.app/Contents/Resources/bin/devsy"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    mkdir -p "$out/share/devsy-desktop" "$out/bin"
-+    cp -r release/linux*-unpacked/{locales,resources{,.pak}} "$out/share/devsy-desktop/"
-+
-+    makeWrapper ${lib.getExe electron_43} "$out/bin/devsy-desktop" \
-+      --add-flags "$out/share/devsy-desktop/resources/app.asar" \
-+      --add-flags "''${NIXOS_OZONE_WL:+''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+      --set-default ELECTRON_IS_DEV 0 \
-+      --set DEVSY_CLI_PATH "$out/share/devsy-desktop/resources/bin/devsy" \
-+      --inherit-argv0
-+
-+    install -Dm644 resources/icons/32x32.png "$out/share/icons/hicolor/32x32/apps/devsy.png"
-+    install -Dm644 resources/icons/128x128.png "$out/share/icons/hicolor/128x128/apps/devsy.png"
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-+    (makeDesktopItem {
-+      name = "devsy-desktop";
-+      exec = "devsy-desktop %U";
-+      icon = "devsy";
-+      desktopName = "Devsy";
-+      comment = "Deploy devcontainers onto any cloud provider, Kubernetes cluster, and docker";
-+      categories = [ "Development" ];
-+      startupWMClass = "Devsy";
-+      mimeTypes = [ "x-scheme-handler/devsy" ];
-+    })
-+  ];
-+
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    test -x "$out/bin/devsy-desktop"
-+
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    test -d "$out/Applications/Devsy.app"
-+    bundledCli="$out/Applications/Devsy.app/Contents/Resources/bin/devsy"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    test -f "$out/share/applications/devsy-desktop.desktop"
-+    test -f "$out/share/icons/hicolor/128x128/apps/devsy.png"
-+    bundledCli="$out/share/devsy-desktop/resources/bin/devsy"
-+  ''
-+  + ''
-+    test -x "$bundledCli"
-+    "$bundledCli" --version | grep -F "v${finalAttrs.version}"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Desktop app for deploying devcontainers onto cloud providers, Kubernetes, and Docker";
-+    homepage = "https://devsy.sh";
-+    changelog = "https://github.com/devsy-org/devsy/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ tyceherrman ];
-+    mainProgram = "devsy-desktop";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539096
+base-commit: 5fe2ac19df2063bb5e5355bd600d006d50f427a5
