@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mypyllant: 0.9.15 -> 0.9.16
-Date: Mon, 06 Jul 2026 10:58:55 +0000
-Message-ID: <538934.merged.1783335535@nixpkgs.nixlore.dev>
-In-Reply-To: <538934@nixpkgs.nixlore.dev>
-References: <538934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rux: init at 0.3.0
+Date: Mon, 06 Jul 2026 11:01:49 +0000
+Message-ID: <538690.rc3528321768@nixpkgs.nixlore.dev>
+In-Reply-To: <538690@nixpkgs.nixlore.dev>
+References: <538690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538934
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3528321768
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfbb57933b5c20eb3669798f8102d1d2bd32d5e5.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2843,6 +2841,8 @@ with pkgs;
+>  
+>    quota = if stdenv.hostPlatform.isLinux then linuxquota else unixtools.quota;
+>  
+> +  rux = callPackage ../development/compilers/rux { };
+> +
+
+```suggestion
+```
