@@ -1,31 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
-Date: Mon, 06 Jul 2026 13:01:11 +0000
-Message-ID: <538919.rc3529071687@nixpkgs.nixlore.dev>
-In-Reply-To: <538919.patch.de25c842e5e6@nixpkgs.nixlore.dev>
-References: <538919@nixpkgs.nixlore.dev> <538919.patch.de25c842e5e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: 3.14.0 -> 3.15.0
+Date: Mon, 06 Jul 2026 13:03:13 +0000
+Message-ID: <538955.r4636089060@nixpkgs.nixlore.dev>
+In-Reply-To: <538955@nixpkgs.nixlore.dev>
+References: <538955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#discussion_r3529071687
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538955#pullrequestreview-4636089060
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -167,6 +167,13 @@ in
-> [...]
->                  sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
->                  rm "$storePath/v11/index.db"
-> +                ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
-> +                  # SQLite 3.53.0 refactored code around the dump generation, that changed
-> +                  # BLOB data type representations from `X'...'` to `x'...'`, breaking existing hashes.
-> +                  # This change was made in http://github.com/sqlite/sqlite/commit/d2424338b05f2766034f91c03009c8f0d78bc937
-> +                  # and the following command reverts the dump to the old format:
-> +                  sed -i "s/,x'/,X'/g" "$storePath/v11/index.db.sql"
+Approved.
 
-```suggestion
-                  sed -i "s/x'/X'/g" "$storePath/v11/index.db.sql"
-```
+Mostly a hardening release of `zinit`. 
 
-Why do you think we should require a leading comma? 🤔
+- New: ice argument validation, and `zstyle`-configurable settings (`HOME_DIR/BIN_DIR`).
+- Fixes: correct `gh-r` version detection via the GitHub API, .`zi-check-for-git-changes` now runs git fetch first, fixed private-repo SSH URL format, prevented double extraction with `extract'!'`, and trusts archive permissions instead of `file(1)` heuristics in `ziextract`.
+- Several quiet-mode (`-q`) dispatch fixes.
+
+--
+
+Tested locally on darwin and linux64.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
