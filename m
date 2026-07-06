@@ -1,49 +1,43 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] nodejs_24: fix fs tracking warnings on Darwin
-Date: Mon, 06 Jul 2026 11:55:01 +0000
-Message-ID: <538950.patch.e4ef061e5aab@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] nodejs: call configure.py directly
+Date: Mon, 06 Jul 2026 11:55:02 +0000
+Message-ID: <538950.patch.75bf6c70e756@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/e4ef061e5aab67c347d3784fdc6e4241516dffd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/75bf6c70e756a0e2e529cfb824797e6f026a50d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 504f6c930735259be2440a797e4318352840f6a4)
+nodejs.nix currently creates configureScript with writeScript. This produces an
+executable text file without a shebang, which configurePhase then runs as
+$configureScript.
+
+The wrapper only invokes configure.py through Python, so call configure.py
+through python.interpreter directly instead. This avoids the shebang-less
+wrapper path and stops relying on python.executable being resolved through
+PATH.
+
+(cherry picked from commit b545bebf4294e5bf9b92b0419aa274b4a1ee71f4)
 ---
- pkgs/development/web/nodejs/nodejs.nix | 6 ------
- pkgs/development/web/nodejs/v24.nix    | 1 +
- 2 files changed, 1 insertion(+), 6 deletions(-)
+ pkgs/development/web/nodejs/nodejs.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 13fc2416641a..eca6a7368e45 100644
+index 13fc2416641a..d3fb30c505fa 100644
 --- a/pkgs/development/web/nodejs/nodejs.nix
 +++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -519,12 +519,6 @@ let
-               "test-tick-processor-arguments"
-               "test-set-raw-mode-reset-signal"
-             ]
--            # Apple SDK update broke something related to those tests, so skipping them for now
--            ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isDarwin) [
--              "test-worker-track-unmanaged-fds"
--              "test-esm-import-meta-main-eval"
--              "test-worker-debug"
--            ]
-             # These network/fetch/inspector tests fail on riscv64
-             ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isRiscV64) [
-               "test-fetch"
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 359e20891269..ca6a16ddf1ba 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -12,6 +12,7 @@ let
-   buildNodejs = callPackage ./nodejs.nix {
-     inherit openssl;
-     python = python3;
-+    stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
-   };
+@@ -348,9 +348,7 @@ let
  
-   gypPatches =
+       dontDisableStatic = true;
+ 
+-      configureScript = writeScript "nodejs-configure" ''
+-        exec ${python.executable} configure.py "$@"
+-      '';
++      configureScript = "${python.interpreter} configure.py";
+ 
+       # In order to support unsupported cross configurations, we copy some intermediate executables
+       # from a native build and replace all the build-system tools with a script which simply touches
