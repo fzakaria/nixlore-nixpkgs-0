@@ -1,29 +1,29 @@
-From: "DOCtorActoAntohich" <DOCtorActoAntohich@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puddletag: `aarch64-darwin` support
-Date: Sun, 05 Jul 2026 19:25:42 +0000
-Message-ID: <509690.rc3525500160@nixpkgs.nixlore.dev>
-In-Reply-To: <509690.rc3076058372@nixpkgs.nixlore.dev>
-References: <509690@nixpkgs.nixlore.dev> <509690.rc3076058372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-pkcs11: 0.9.3 -> 0.9.4
+Date: Mon, 06 Jul 2026 01:08:40 +0000
+Message-ID: <509720.rc3525989895@nixpkgs.nixlore.dev>
+In-Reply-To: <509720.patch.4b5231a6ba83@nixpkgs.nixlore.dev>
+References: <509720@nixpkgs.nixlore.dev> <509720.patch.4b5231a6ba83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509690#discussion_r3525500160
-X-GitHub-Login: DOCtorActoAntohich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509720#discussion_r3525989895
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/puddletag/package.nix b/pkgs/by-name/pu/puddletag/package.nix
-> @@ -33,10 +33,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/python-pkcs11/default.nix b/pkgs/development/python-modules/python-pkcs11/default.nix
+> @@ -9,14 +9,14 @@
 > [...]
-> -  ];
-> +  buildInputs =
-> +    with qt;
-> +    [
-> +      qtbase
-> +    ]
-> +    ++ lib.optionals stdenv.isLinux [
-> +      qtwayland
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "danni";
+>      repo = "python-pkcs11";
+>      tag = "v${version}";
+> -    sha256 = "sha256-ursQHwyTUz4kCg66+Rnvo8bI3fzA3k9FsmbnUvpq/aY=";
+> +    sha256 = "sha256-9RVUtUe+Af5nTDaMeipdijLK4Un/SGRAQIztVKQZZzQ=";
 
-since puddletag is still on qt5, i added a note about qt6 and wayland
-
-squashed all the commits in one though, see [51f0e5b](https://github.com/NixOS/nixpkgs/pull/509690/commits/51f0e5b86cc27114c8b29a3ac03b07a1b2cfc27e)
+```suggestion
+    hash = "sha256-9RVUtUe+Af5nTDaMeipdijLK4Un/SGRAQIztVKQZZzQ=";
+```
