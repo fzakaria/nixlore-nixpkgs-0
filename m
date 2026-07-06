@@ -1,35 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.12 -> 0.4.13
-Date: Mon, 06 Jul 2026 14:32:00 +0000
-Message-ID: <538966.c4893988010@nixpkgs.nixlore.dev>
-In-Reply-To: <538966@nixpkgs.nixlore.dev>
-References: <538966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: allow overriding default ssh opts via environment
+Date: Mon, 06 Jul 2026 14:32:14 +0000
+Message-ID: <538973.c4893990558@nixpkgs.nixlore.dev>
+In-Reply-To: <538973@nixpkgs.nixlore.dev>
+References: <538973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538966#issuecomment-4893988010
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538973#issuecomment-4893990558
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Users who configure their own
+> > connection sharing (to reuse an interactive master and the port
+> > forwards attached to it, e.g. an agent socket forwarded with
+> > RemoteForward) get a second connection per deploy.
+> 
+> I can't see this being a real problem and I would really like to avoid adding more complexity here.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538966`
-Commit: `7e34f7b5050a12088ee6303b4a42467686137abd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- lacus
-- python313Packages.lacuscore
-- python313Packages.playwrightcapture
-- python313Packages.pyfaup-rs
-- python313Packages.pymisp
-- python314Packages.lacuscore
-- python314Packages.playwrightcapture
-- python314Packages.pyfaup-rs
-- python314Packages.pymisp
+It is for me, I rely on https://codeberg.org/r-vdp/polkit-stdin-agent and it's super annoying that nixos-rebuild kills the socket forward every time.
