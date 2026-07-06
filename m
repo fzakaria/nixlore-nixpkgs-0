@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.60.0 -> 0.61.0
-Date: Mon, 06 Jul 2026 18:59:08 +0000
-Message-ID: <538777.c4896586440@nixpkgs.nixlore.dev>
-In-Reply-To: <538777@nixpkgs.nixlore.dev>
-References: <538777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.cweijan.vscode-database-client2: 9.0.1 -> 9.0.2
+Date: Mon, 06 Jul 2026 19:01:17 +0000
+Message-ID: <538810.r4638926049@nixpkgs.nixlore.dev>
+In-Reply-To: <538810@nixpkgs.nixlore.dev>
+References: <538810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538777#issuecomment-4896586440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538810#pullrequestreview-4638926049
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests where fixed in this release and we no longer need ot ignore them. #539041
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
