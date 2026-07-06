@@ -1,19 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctranslate2: fix src hash
-Date: Mon, 06 Jul 2026 00:24:07 +0000
-Message-ID: <538805.c4888140117@nixpkgs.nixlore.dev>
-In-Reply-To: <538805@nixpkgs.nixlore.dev>
-References: <538805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: add `withImageSupport` guard to allow closure size reduction
+Date: Mon, 06 Jul 2026 00:26:29 +0000
+Message-ID: <538666.rc3525914573@nixpkgs.nixlore.dev>
+In-Reply-To: <538666.rc3525824320@nixpkgs.nixlore.dev>
+References: <538666@nixpkgs.nixlore.dev> <538666.rc3525824320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538805#issuecomment-4888140117
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538666#discussion_r3525914573
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which for some reason had a different hash for the src fod.
+> diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
+> @@ -39,7 +40,8 @@ buildGoModule (finalAttrs: {
+>      makeWrapper
+>    ];
+>  
+> -  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform libdrm) [
+> +  # playwright-drivers.browsers pulls down ~2GB+ for Webkit, Chrome, Firefox etc
+> +  buildInputs = lib.optionals (withImageSupport && lib.meta.availableOn stdenv.hostPlatform libdrm) [
 
-Probably https://github.com/OpenNMT/CTranslate2/activity?ref=refs/tags/v4.8.1
-
-Unfortunately GitHub already GC'ed https://github.com/OpenNMT/CTranslate2/commit/cb6facb84efc6b6b05bc6af538c3cf596e2062a8 :(
+The middle I'm favorable of is having an assertion guard against libdrm being pulled on an unsupported platform when `withImageSupport` is true which would open up the door for your other comment to be a 0 cost implementation
