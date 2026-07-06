@@ -1,19 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlottie: 0.2-unstable-2025-10-01 -> 0.2-unstable-2026-07-03
-Date: Mon, 06 Jul 2026 19:20:43 +0000
-Message-ID: <538927.r4639047292@nixpkgs.nixlore.dev>
-In-Reply-To: <538927@nixpkgs.nixlore.dev>
-References: <538927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airos: 0.6.9 -> 0.6.11
+Date: Mon, 06 Jul 2026 19:21:10 +0000
+Message-ID: <538861.merged.1783365670@nixpkgs.nixlore.dev>
+In-Reply-To: <538861@nixpkgs.nixlore.dev>
+References: <538861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538927#pullrequestreview-4639047292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538861
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/Samsung/rlottie/compare/671c561130ead1c6e44805a7ec1263573a3440fd...f487eff2f8086b84ae1c7faa0418abec909e874b
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 77b7303bbecf5295eac15f4dac31bbf5a7ca16e5.
