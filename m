@@ -1,17 +1,16 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
-Date: Mon, 06 Jul 2026 11:29:50 +0000
-Message-ID: <534694.c4892261478@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 11:31:11 +0000
+Message-ID: <534694.c4892272625@nixpkgs.nixlore.dev>
 In-Reply-To: <534694@nixpkgs.nixlore.dev>
 References: <534694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#issuecomment-4892261478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#issuecomment-4892272625
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
 
 ## `nixpkgs-review` result
 
@@ -21,7 +20,7 @@ Command: `nixpkgs-review pr 534694 --extra-nixpkgs-config '{ allowBroken = true;
 Commit: `7492a9f55e8600d691d35b3c91aed9a545a32b97`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :fast_forward: 2 packages blacklisted:
 
