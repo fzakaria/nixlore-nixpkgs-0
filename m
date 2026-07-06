@@ -1,13 +1,13 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "AristarkhKenebas" <AristarkhKenebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rux: init at 0.3.0
-Date: Mon, 06 Jul 2026 11:42:46 +0000
-Message-ID: <538690.rc3528547042@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 11:44:44 +0000
+Message-ID: <538690.rc3528557878@nixpkgs.nixlore.dev>
 In-Reply-To: <538690.rc3528508712@nixpkgs.nixlore.dev>
 References: <538690@nixpkgs.nixlore.dev> <538690.rc3528508712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3528547042
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3528557878
+X-GitHub-Login: AristarkhKenebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [
 > +      KirCK
 
-https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+Damn it's hard
