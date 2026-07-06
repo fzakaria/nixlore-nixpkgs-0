@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Poppler: integer overflow in poppler splashoutputdev::tilingpatternfill leads to heap buffer overflow via unchecked dimension multiplication
-Date: Mon, 06 Jul 2026 09:56:16 +0000
-Message-ID: <527015.c4891454213@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 09:56:17 +0000
+Message-ID: <527015.closed.1783331777@nixpkgs.nixlore.dev>
 In-Reply-To: <527015@nixpkgs.nixlore.dev>
 References: <527015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527015#issuecomment-4891454213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527015
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #521663 / #533956
+Closed.
