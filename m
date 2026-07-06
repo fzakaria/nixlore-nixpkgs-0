@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Thu, 02 Jul 2026 11:25:29 +0000
-Message-ID: <521260.c4865163775@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: nixos/steam: steam just won't launch sometimes
+Date: Mon, 06 Jul 2026 13:31:35 +0000
+Message-ID: <521087.c4893383950@nixpkgs.nixlore.dev>
+In-Reply-To: <521087@nixpkgs.nixlore.dev>
+References: <521087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-4865163775
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521087#issuecomment-4893383950
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, boy. I just took a look at my packages in the list and they already all have a check mark. :grimacing: Thx, so much. I released a new version of taskwarrior.
+Eek i forgot that i said i would close this
+
+the workaround mentioned [here](https://github.com/NixOS/nixpkgs/issues/324875#issuecomment-2308355036) works for my case, so I'm marking this issue as duplicate :3 godspeed to all gamers
