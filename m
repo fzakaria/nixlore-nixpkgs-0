@@ -1,34 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
-Date: Mon, 06 Jul 2026 13:16:58 +0000
-Message-ID: <538919.rc3529169968@nixpkgs.nixlore.dev>
-In-Reply-To: <538919.rc3529071687@nixpkgs.nixlore.dev>
-References: <538919@nixpkgs.nixlore.dev> <538919.rc3529071687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fastapi: 0.136.3 -> 0.139.0
+Date: Mon, 06 Jul 2026 13:17:42 +0000
+Message-ID: <538958.r4636204142@nixpkgs.nixlore.dev>
+In-Reply-To: <538958@nixpkgs.nixlore.dev>
+References: <538958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#discussion_r3529169968
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538958#pullrequestreview-4636204142
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -167,6 +167,13 @@ in
-> [...]
->                  sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
->                  rm "$storePath/v11/index.db"
-> +                ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
-> +                  # SQLite 3.53.0 refactored code around the dump generation, that changed
-> +                  # BLOB data type representations from `X'...'` to `x'...'`, breaking existing hashes.
-> +                  # This change was made in http://github.com/sqlite/sqlite/commit/d2424338b05f2766034f91c03009c8f0d78bc937
-> +                  # and the following command reverts the dump to the old format:
-> +                  sed -i "s/,x'/,X'/g" "$storePath/v11/index.db.sql"
+Approved.
 
-With this change I get a hash mismatch again, I'll debug it later, hopefully (in 4 hours) or worst case tomorrow.
+LGTM, let's wait for nixpkgs-review
 
-```console
-error: hash mismatch in fixed-output derivation '/nix/store/2df3g4kqavg0fypxm74vmmnyzxyfpn5p-your_spotify_server-pnpm-deps.drv':
-           likely URL: (unknown)
-            specified: sha256-eUAzQ+LV+RZs/QEb5r7l9cisBjjWU8eGMm2r9ZNXmX8=
-                  got: sha256-FW8HV48OY3AdOvK9pZySCyxHnwq/le+kWw1BfWT0g50=
-```
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
