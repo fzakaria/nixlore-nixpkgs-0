@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-newt: 1.13.0 -> 1.14.0
-Date: Mon, 06 Jul 2026 04:38:21 +0000
-Message-ID: <538864.patch.328944ae2387@nixpkgs.nixlore.dev>
-In-Reply-To: <538864@nixpkgs.nixlore.dev>
-References: <538864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filtr: 1.1.0 -> 1.2.0
+Date: Mon, 06 Jul 2026 04:38:46 +0000
+Message-ID: <538783.c4889134497@nixpkgs.nixlore.dev>
+In-Reply-To: <538783@nixpkgs.nixlore.dev>
+References: <538783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538864/commits/328944ae2387a9b6e9db82ff25b0ae3bfc923b54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538783#issuecomment-4889134497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-newt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@mrtnvgr wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
-index 6107ca3dcf86..7cf12b016c3a 100644
---- a/pkgs/by-name/fo/fosrl-newt/package.nix
-+++ b/pkgs/by-name/fo/fosrl-newt/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "newt";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "newt";
-     tag = finalAttrs.version;
--    hash = "sha256-Kt7YCxHQEv1DeASPJtjAwzmAiWBrkf+XNs7aJEZvb+M=";
-+    hash = "sha256-WjjXtx2csUAzQ1h3Ey2axaYdsn8pTeyxYByiTfBURos=";
-   };
- 
--  vendorHash = "sha256-QJ70q53k4EvLpiMY+Nm70QqaZk14V0Q1CrwWVSowdUU=";
-+  vendorHash = "sha256-JhNBJhj5YX3Wurv7r/JDu6YtHizOMLk+NCob7ISx+3c=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mrtnvgr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrtnvgr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
