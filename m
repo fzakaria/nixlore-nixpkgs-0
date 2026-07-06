@@ -1,15 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.12.3 -> 0.12.4
-Date: Mon, 06 Jul 2026 17:25:32 +0000
-Message-ID: <538724.merged.1783358732@nixpkgs.nixlore.dev>
-In-Reply-To: <538724@nixpkgs.nixlore.dev>
-References: <538724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: 0.12.3 -> 0.12.4
+Date: Mon, 06 Jul 2026 17:26:16 +0000
+Message-ID: <539017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538724
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab156a73978a67a1ee97b69dc4ab5f98bf1ae7a.
+Bot-based backport to `release-26.05`, triggered by a label in #538724.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539017
+base-commit: b8e319966cbb832309c34e7e0101f7989d932a6f
