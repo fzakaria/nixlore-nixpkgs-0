@@ -1,70 +1,48 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] linux-pam: 1.7.1 -> 1.7.2
-Date: Mon, 06 Jul 2026 11:54:46 +0000
-Message-ID: <538950.patch.22726f2a3c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] libidn: 1.43 -> 1.44
+Date: Mon, 06 Jul 2026 11:54:47 +0000
+Message-ID: <538950.patch.047f3ce2575d@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/22726f2a3c56ad3ab518ca22d4821b3359c7f54e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/047f3ce2575dcad5214b2c1e5db3dd51d48be02d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linux-pam/linux-pam/releases/tag/v1.7.2
-Diff: https://github.com/linux-pam/linux-pam/compare/v1.7.1...v1.7.2
-(cherry picked from commit 1ed75d980adb9547b81e0e2d651eb2b2f1736ef8)
----
- pkgs/by-name/li/linux-pam/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+https://codeberg.org/libidn/libidn/src/tag/v1.44/NEWS
 
-diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-index 5e1fdfd4a7ce..0da213b857c0 100644
---- a/pkgs/by-name/li/linux-pam/package.nix
-+++ b/pkgs/by-name/li/linux-pam/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPackages,
-   fetchFromGitHub,
-+  fetchpatch,
-   flex,
-   db4,
-   gettext,
-@@ -33,18 +34,25 @@
+Fixes: CVE-2026-57053
+(cherry picked from commit 2f05530db272b87de4091030b556e383ffc95ded)
+---
+ pkgs/by-name/li/libidn/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libidn/package.nix b/pkgs/by-name/li/libidn/package.nix
+index d36eedac8fe9..071b7f08f15d 100644
+--- a/pkgs/by-name/li/libidn/package.nix
++++ b/pkgs/by-name/li/libidn/package.nix
+@@ -8,11 +8,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "linux-pam";
--  version = "1.7.1";
-+  version = "1.7.2";
+   pname = "libidn";
+-  version = "1.43";
++  version = "1.44";
  
-   src = fetchFromGitHub {
-     owner = "linux-pam";
-     repo = "linux-pam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kANcwxifQz2tYPSrSBSFiYNTm51Gr10L/zroCqm8ZHQ=";
--
-+    hash = "sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=";
+   src = fetchurl {
+     url = "mirror://gnu/libidn/libidn-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-vcZiwS0EGyU50OY486bnQRMM2zOmRO80lpY6RDSC0WQ=";
++    sha256 = "sha256-SZYIurOmVlCg6lKIjBOo3uvj9xQI4xms2exS4C6xOVk=";
    };
  
-   __structuredAttrs = true;
+   outputs = [
+@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
  
-+  patches = [
-+    (fetchpatch {
-+      name = "secure-opendir-fix-error-handling.patch";
-+      url = "https://github.com/linux-pam/linux-pam/commit/dd62bac17221911106de165607c6925ea54b18d1.patch?full_index=1";
-+      hash = "sha256-ddgDYdVfdXfTaMFV1hO3RJX9w1NHmE7yi3PxsHOdpvY=";
-+    })
-+  ];
-+
-   # patching unix_chkpwd is required as the nix store entry does not have the necessary bits
-   postPatch = ''
-     substituteInPlace modules/module-meson.build \
-@@ -104,6 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonEnable "nis" false)
-     (lib.mesonBool "xtests" false)
-     (lib.mesonBool "examples" false)
-+    (lib.mesonOption "vendordir" "${placeholder "out"}/etc")
-   ]
-   # warning: slower execution due to debug makes VM tests fail!
-   ++ lib.optional debugMode (lib.mesonBool "pam-debug" true);
+   meta = {
++    changelog = "https://codeberg.org/libidn/libidn/src/tag/v${finalAttrs.version}/NEWS";
+     homepage = "https://www.gnu.org/software/libidn/";
+     description = "Library for internationalized domain names";
+ 
