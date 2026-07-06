@@ -1,49 +1,41 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Emilia Bopp" <contact@ebopp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.schwifty: 2026.01.0 -> 2026.07.0
-Date: Mon, 06 Jul 2026 08:37:37 +0000
-Message-ID: <538909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.schwifty: 2026.01.0 -> 2026.07.0
+Date: Mon, 06 Jul 2026 08:37:38 +0000
+Message-ID: <538909.patch.6c89d20cf338@nixpkgs.nixlore.dev>
+In-Reply-To: <538909@nixpkgs.nixlore.dev>
+References: <538909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538909/commits/6c89d20cf3384a6e6c80b21cd337ba0ed360e453
 X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual version upgrade in favor of #497457.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538909
-base-commit: 0f92e354a5569fb67296cf9907313247d2601b9a
+ pkgs/development/python-modules/schwifty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/schwifty/default.nix b/pkgs/development/python-modules/schwifty/default.nix
+index e33dddaca7d3..5c5c30a5e89a 100644
+--- a/pkgs/development/python-modules/schwifty/default.nix
++++ b/pkgs/development/python-modules/schwifty/default.nix
+@@ -23,15 +23,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "schwifty";
+-  version = "2026.01.0";
++  version = "2026.07.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname;
+     # The version is different missing leading zeros in the CalVer month.
+     # This is due to PyPI's normalization of integers
+-    version = "2026.1.0";
+-    hash = "sha256-VhZBQDAewy23iyMfli9Xsf1zIAKO6Q38OWNEOW9pdJg=";
++    version = "2026.7.0";
++    hash = "sha256-ej/mSjACWqM1nm8zGhgSeOxCFHarll3wCXUA2d2+V8Y=";
+   };
+ 
+   build-system = [
