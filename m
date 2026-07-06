@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Poptracker_0.35.1=E2=86=92_0.35.3?=
-Date: Mon, 06 Jul 2026 01:42:50 +0000
-Message-ID: <537274.closed.1783302170@nixpkgs.nixlore.dev>
-In-Reply-To: <537274@nixpkgs.nixlore.dev>
-References: <537274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fvs2: 0.1.5 -> 0.2.0
+Date: Mon, 06 Jul 2026 07:33:31 +0000
+Message-ID: <537183.c4890229162@nixpkgs.nixlore.dev>
+In-Reply-To: <537183@nixpkgs.nixlore.dev>
+References: <537183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537274
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537183#issuecomment-4890229162
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
