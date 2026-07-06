@@ -1,51 +1,83 @@
-From: "BiggestGoos" <BiggestGoos@users.noreply.github.com>
+From: "BiggestGoos" <gustav@fagerlind.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/pam: add globalRules option
-Date: Mon, 06 Jul 2026 16:44:45 +0000
-Message-ID: <539011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/pam: add globalRules option
+Date: Mon, 06 Jul 2026 16:44:46 +0000
+Message-ID: <539011.patch.2ec02912a3de@nixpkgs.nixlore.dev>
+In-Reply-To: <539011@nixpkgs.nixlore.dev>
+References: <539011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539011/commits/2ec02912a3def4f08991f611ccd8a4052fd45c43
 X-GitHub-Login: BiggestGoos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `globalRules` option to `security.pam`. This allows setting rules for all `security.pam.services`.
-
-This is useful for making PAM modules affect all services. E.g. to stop all authentication under certain conditions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add `globalRules` option to `security.pam`. This allows setting rules
+for all `security.pam.services`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539011
-base-commit: c0584ec4f2ba5b04896204e03aa3108474b7d728
+ nixos/modules/security/pam.nix | 45 ++++++++++++++++++++++++++++------
+ 1 file changed, 38 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index d9ac409599f6..ef2a247d66be 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -911,13 +911,19 @@ let
+                     } # ${rule.name} (order ${toString rule.order})"
+                   )
+                   (
+-                    sort (
+-                      a: b:
+-                      if a.order != b.order then
+-                        a.order < b.order
+-                      else
+-                        throw "security.pam.services.${name}.rules.${type}: rules '${a.name}' and '${b.name}' cannot have the same order value (${toString a.order})"
+-                    ) (filter (rule: rule.enable) (attrValues cfg.rules.${type}))
++                    sort
++                      (
++                        a: b:
++                        if a.order != b.order then
++                          a.order < b.order
++                        else
++                          throw "security.pam.services.${name}.rules.${type}: rules '${a.name}' and '${b.name}' cannot have the same order value (${toString a.order})"
++                      )
++                      (
++                        filter (rule: rule.enable) (
++                          attrValues (config.security.pam.globalRules.${type} // cfg.rules.${type}) # Global rules can be overriden by defining rule with same name
++                        )
++                      )
+                   )
+               );
+           in
+@@ -1911,6 +1917,31 @@ in
+       '';
+     };
+ 
++    security.pam.globalRules = lib.mkOption {
++      # This option is experimental and subject to breaking changes without notice.
++      visible = false;
++
++      description = ''
++        PAM rules for all services.
++
++        These rules will be used by all services. If a service defines a rule with the same name,
++        the global rule will be overriden.
++
++        ::: {.warning}
++        This option and its suboptions are experimental and subject to breaking changes without notice.
++
++        If you use this option in your system configuration, you will need to manually monitor this module for any changes. Otherwise, failure to adjust your configuration properly could lead to you being locked out of your system, or worse, your system could be left wide open to attackers.
++
++        If you share configuration examples that use this option, you MUST include this warning so that users are informed.
++
++        You may freely use this option within `nixpkgs`, and future changes will account for those use sites.
++        :::
++      '';
++      type = lib.types.submodule {
++        options = lib.genAttrs [ "account" "auth" "password" "session" ] mkRulesTypeOption;
++      };
++    };
++
+     security.pam.services = lib.mkOption {
+       default = { };
+       type = with lib.types; attrsOf (submodule pamOpts);
