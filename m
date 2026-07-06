@@ -1,77 +1,49 @@
-From: "Lu Wang" <rebmit@rebmit.moe>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinny-desktop: 4.12.2 -> 4.12.5
-Date: Mon, 06 Jul 2026 23:44:12 +0000
-Message-ID: <539103.patch.74508fe291cf@nixpkgs.nixlore.dev>
-In-Reply-To: <539103@nixpkgs.nixlore.dev>
-References: <539103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.05] nixVersions.nix_2_34: 2.34.7 -> 2.34.8
+Date: Mon, 06 Jul 2026 23:47:12 +0000
+Message-ID: <539104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539103/commits/74508fe291cf0fe3dd41f7fa9f588a34155432cf
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539104
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cinnyapp/cinny-desktop/compare/v4.12.2...v4.12.5
----
- pkgs/by-name/ci/cinny-desktop/package.nix | 24 +++++++++++------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+Manual backport of #539074 to `staging-nixos-26.05`. The automated backport failed because `pkgs/tools/package-management/nix/default.nix` has different context on this branch (in particular, no `removeFunctionalTests commonDisabledTests` wrapper around `src`), so the cherry-pick hunk for the version/hash bump didn't apply without staring at it more menacingly.
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index c37b2a3b6025..4654b89dc523 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -20,35 +20,30 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cinny-desktop";
--  # We have to be using the same version as cinny-web or this isn't going to work.
--  version = "4.12.2";
-+  version = "4.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gaTgNTn0/HHzULHRL03+t73MEUOGdqcEyqaIt8CWA0k=";
-+    hash = "sha256-/A/O42jwwK2iDV1IdRjOO8fE/AZ0h7UWAZZLozOqUWs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src-tauri";
- 
--  cargoHash = "sha256-x7rpnhTz454Ftolu4x50NSGKdg8NfenUwdhPY4a+lbA=";
-+  cargoHash = "sha256-EF8gpfeZasazq0NKrjItt4bkgautQjYjEegf1OlWLOw=";
- 
-   postPatch =
-     let
--      cinny' =
--        assert lib.assertMsg (
--          cinny.version == finalAttrs.version
--        ) "cinny.version (${cinny.version}) != cinny-desktop.version (${finalAttrs.version})";
--        cinny.override {
--          conf = {
--            hashRouter.enabled = true;
--          };
-+      cinny' = cinny.override {
-+        conf = {
-+          hashRouter.enabled = true;
-         };
-+      };
-     in
-     ''
-       ${lib.getExe jq} \
--        'del(.plugins.tauri.updater) | .build.frontendDist = "${cinny'}" | del(.build.beforeBuildCommand) | .bundle.createUpdaterArtifacts = false' tauri.conf.json \
-+        '.build.frontendDist = "${cinny'}" | del(.build.beforeBuildCommand) | .bundle.createUpdaterArtifacts = false' tauri.conf.json \
-         | ${lib.getExe' moreutils "sponge"} tauri.conf.json
-     '';
- 
-@@ -82,6 +77,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ "custom-protocol" ];
-+
-   passthru = {
-     updateScript = _experimental-update-script-combinators.sequence [
-       (nix-update-script { attrPath = "cinny-unwrapped"; })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539104
+base-commit: dd36ea45501a14a25a517f68ece2303c4c2fb134
