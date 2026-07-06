@@ -1,17 +1,31 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: 1.3.4 -> 1.3.5
-Date: Mon, 06 Jul 2026 13:11:20 +0000
-Message-ID: <538957.r4636154036@nixpkgs.nixlore.dev>
-In-Reply-To: <538957@nixpkgs.nixlore.dev>
-References: <538957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fastapi: 0.136.3 -> 0.139.0
+Date: Mon, 06 Jul 2026 13:12:30 +0000
+Message-ID: <538958.rc3529141894@nixpkgs.nixlore.dev>
+In-Reply-To: <538958.patch.22ab7ac180af@nixpkgs.nixlore.dev>
+References: <538958@nixpkgs.nixlore.dev> <538958.patch.22ab7ac180af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538957#pullrequestreview-4636154036
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538958#discussion_r3529141894
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+> @@ -38,16 +38,16 @@
+> [...]
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "fastapi";
+> -  version = "0.136.3";
+> +  version = "0.139.0";
+>    pyproject = true;
 
-wxWidgets support has been increased to 3.3 minimum according to release notes
+```suggestion
+  pyproject = true;
+  __structuredAttrs = true;
+```
+If you don't mind.
