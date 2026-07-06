@@ -1,17 +1,18 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] session-desktop: remove unused args
-Date: Mon, 06 Jul 2026 18:17:37 +0000
-Message-ID: <539023.r4638604500@nixpkgs.nixlore.dev>
-In-Reply-To: <539023@nixpkgs.nixlore.dev>
-References: <539023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: 1.3.4 -> 1.3.5
+Date: Mon, 06 Jul 2026 18:17:42 +0000
+Message-ID: <538957.c4896188918@nixpkgs.nixlore.dev>
+In-Reply-To: <538957@nixpkgs.nixlore.dev>
+References: <538957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539023#pullrequestreview-4638604500
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538957#issuecomment-4896188918
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+However, I tried building with and without the patch and also using xwWidgets 3.3 and building succeeded but the program failed on launch with:
+```
+Unhandled standard exception of type "St9bad_alloc" with message "std::bad_alloc"; terminating the application.
+```
