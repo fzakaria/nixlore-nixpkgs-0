@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] frigate: 0.17.1 -> 0.17.2
-Date: Mon, 06 Jul 2026 12:22:38 +0000
-Message-ID: <538953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frigate: 0.17.1 -> 0.17.2
+Date: Mon, 06 Jul 2026 12:22:39 +0000
+Message-ID: <538953.patch.d1db9a2e8122@nixpkgs.nixlore.dev>
+In-Reply-To: <538953@nixpkgs.nixlore.dev>
+References: <538953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538953/commits/d1db9a2e8122a0bb07094515178be7e1189f729b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538943.
+https://github.com/blakeblackshear/frigate/releases/tag/v0.17.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes:
+GHSA-hh3j-7g2f-43j2, GHSA-pqfr-m69j-4mq2, GHSA-r57j-5jm9-hpcc,
+GHSA-4vfc-hxpj-f7x7, GHSA-wwww-5h25-jf98, GHSA-r5fm-h944-8chq
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ae73d97b91579900db9a512eff811410b0037cc2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538953
-base-commit: 2e1caecfa93c09e1099e8cc9f5cbae3c3e264d36
+ pkgs/by-name/fr/frigate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index 8cb605a69061..40b4a261b9eb 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ 
+ let
+-  version = "0.17.1";
++  version = "0.17.2";
+ 
+   src = fetchFromGitHub {
+     name = "frigate-${version}-source";
+     owner = "blakeblackshear";
+     repo = "frigate";
+     tag = "v${version}";
+-    hash = "sha256-jQQ54By77dOVSIu08YhJn+EUV0D03j1bcMQRk9404RE=";
++    hash = "sha256-8ujG5rVGqIJxM+IiQKvudrA0xqfz+3Uisl/zXwARPpY=";
+   };
+ 
+   frigate-web = callPackage ./web.nix {
