@@ -1,19 +1,17 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rassumfrassum: 0.3.3 -> 0.3.4
-Date: Mon, 06 Jul 2026 11:12:57 +0000
-Message-ID: <538922.r4635281833@nixpkgs.nixlore.dev>
-In-Reply-To: <538922@nixpkgs.nixlore.dev>
-References: <538922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.8 -> 1.5.9
+Date: Mon, 06 Jul 2026 11:13:51 +0000
+Message-ID: <538935.r4635287042@nixpkgs.nixlore.dev>
+In-Reply-To: <538935@nixpkgs.nixlore.dev>
+References: <538935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538922#pullrequestreview-4635281833
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538935#pullrequestreview-4635287042
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: cmm <cmm@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
