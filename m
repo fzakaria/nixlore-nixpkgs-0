@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: update quick phrase format
+Subject: Re: [PATCH 0/1] python3Packages.quantiphy: 2.21 -> 2.22
 Date: Mon, 06 Jul 2026 19:18:42 +0000
-Message-ID: <538851.merged.1783365522@nixpkgs.nixlore.dev>
-In-Reply-To: <538851@nixpkgs.nixlore.dev>
-References: <538851@nixpkgs.nixlore.dev>
+Message-ID: <538860.merged.1783365522@nixpkgs.nixlore.dev>
+In-Reply-To: <538860@nixpkgs.nixlore.dev>
+References: <538860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538860
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4331e5996f8019d2da3d360bb44fdd8b55ecac2.
+Merged into master as 2ead0c4af8fafcc606d78577c5e70f3c233607ad.
