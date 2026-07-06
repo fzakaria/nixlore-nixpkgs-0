@@ -1,8 +1,8 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/eval: add opt-in instruction counting using perf
-Date: Mon, 06 Jul 2026 20:39:37 +0000
-Message-ID: <538429.closed.1783370377@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 20:39:42 +0000
+Message-ID: <538429.reopened.1783370382@nixpkgs.nixlore.dev>
 In-Reply-To: <538429@nixpkgs.nixlore.dev>
 References: <538429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
