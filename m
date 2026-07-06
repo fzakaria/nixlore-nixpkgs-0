@@ -1,43 +1,61 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.asgiref: 3.11.0 -> 3.11.1
-Date: Mon, 06 Jul 2026 11:54:42 +0000
-Message-ID: <538950.patch.d16100069e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.tornado: 6.5.4 -> 6.5.7
+Date: Mon, 06 Jul 2026 11:54:43 +0000
+Message-ID: <538950.patch.16c392238ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/d16100069e1a94b557f28d38cde80c4fda6e68e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/16c392238ba0cf4216929d86a25a02571bda47f4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/django/asgiref/releases/tag/3.11.1
-Diff: https://github.com/django/asgiref/compare/3.11.0...3.11.1
-(cherry picked from commit e1696ec3f65797711183e94344b9dc273a8ab929)
----
- pkgs/development/python-modules/asgiref/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://www.tornadoweb.org/en/stable/releases/v6.5.5.html
+https://www.tornadoweb.org/en/stable/releases/v6.5.6.html
+https://www.tornadoweb.org/en/stable/releases/v6.5.7.html
 
-diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
-index c0740de29df9..516fb48f8b5f 100644
---- a/pkgs/development/python-modules/asgiref/default.nix
-+++ b/pkgs/development/python-modules/asgiref/default.nix
-@@ -10,7 +10,7 @@
+Fixes: CVE-2026-49853, CVE-2026-49855, CVE-2026-49854
+(cherry picked from commit 75e6236ca1e8dcfc2d03299f3b2f3f3629b1163c)
+---
+ pkgs/development/python-modules/tornado/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
+index 4327db46ac9e..2cd462786b20 100644
+--- a/pkgs/development/python-modules/tornado/default.nix
++++ b/pkgs/development/python-modules/tornado/default.nix
+@@ -18,16 +18,16 @@
+   urllib3,
  }:
  
- buildPythonPackage (finalAttrs: {
--  version = "3.11.0";
-+  version = "3.11.1";
-   pname = "asgiref";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "tornado";
+-  version = "6.5.4";
++  version = "6.5.7";
    pyproject = true;
  
-@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "django";
-     repo = "asgiref";
-     tag = finalAttrs.version;
--    hash = "sha256-2ZaUIWGF5cQVNj95b7WiKGsn2wYsoJmJ/CfPhIEZdjc=";
-+    hash = "sha256-Mhnaowgv5a+O2hN0ZSdtdhCBQx8HoKSwtRC3gHodgKY=";
+   src = fetchFromGitHub {
+     owner = "tornadoweb";
+     repo = "tornado";
+-    tag = "v${version}";
+-    hash = "sha256-d6lKg8yrQqaCeKxdPjQNzv7Nc23U/v8d5x3sE3trRM4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iE0Tf95zmPoZJhw7FDLzTmv8HaWds3ZU5xzZSMvxFH4=";
    };
  
    build-system = [ setuptools ];
+@@ -63,9 +63,10 @@ buildPythonPackage rec {
+   };
+ 
+   meta = {
++    changelog = "https://www.tornadoweb.org/en/stable/releases/${finalAttrs.src.tag}.html";
+     description = "Web framework and asynchronous networking library";
+     homepage = "https://www.tornadoweb.org/";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
