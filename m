@@ -1,39 +1,47 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-contacts: add glycin-loaders to buildInputs
-Date: Mon, 06 Jul 2026 22:09:43 +0000
-Message-ID: <539087.patch.3b2c2a6e60d4@nixpkgs.nixlore.dev>
-In-Reply-To: <539087@nixpkgs.nixlore.dev>
-References: <539087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: use oo7 for Secret portal
+Date: Mon, 06 Jul 2026 22:12:59 +0000
+Message-ID: <539086.c4898076846@nixpkgs.nixlore.dev>
+In-Reply-To: <539086@nixpkgs.nixlore.dev>
+References: <539086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539087/commits/3b2c2a6e60d41d4d99c3a80aa547f084f814976c
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539086#issuecomment-4898076846
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise gnome-concats will fail to display the profile pictures of contacts.
----
- pkgs/by-name/gn/gnome-contacts/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-contacts/package.nix b/pkgs/by-name/gn/gnome-contacts/package.nix
-index 774afd839e5d..db837086577b 100644
---- a/pkgs/by-name/gn/gnome-contacts/package.nix
-+++ b/pkgs/by-name/gn/gnome-contacts/package.nix
-@@ -25,6 +25,7 @@
-   libadwaita,
-   libglycin,
-   libglycin-gtk4,
-+  glycin-loaders,
-   gsettings-desktop-schemas,
-   gst_all_1,
-   pipewire,
-@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     libportal-gtk4
-     evolution-data-server-gtk4
-+    glycin-loaders
-     gsettings-desktop-schemas
-     folks
-     libadwaita
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 539086`
+Commit: [`06c8448645eedab806523d2dbd6a0f184a8d897d`](https://github.com/NixOS/nixpkgs/commit/06c8448645eedab806523d2dbd6a0f184a8d897d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06c8448645eedab806523d2dbd6a0f184a8d897d..pull/539086/head))
+Merge: [`47777458324c38da53c3c81c4d40a135c3f3e47b`](https://github.com/NixOS/nixpkgs/commit/47777458324c38da53c3c81c4d40a135c3f3e47b)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/28826584841
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
