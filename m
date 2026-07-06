@@ -1,19 +1,17 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server{,-library}: add update script
-Date: Sat, 04 Jul 2026 19:38:21 +0000
-Message-ID: <536057.c4883585141@nixpkgs.nixlore.dev>
-In-Reply-To: <536057@nixpkgs.nixlore.dev>
-References: <536057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vicinae: 0.21.7 -> 0.22.0
+Date: Mon, 06 Jul 2026 14:12:18 +0000
+Message-ID: <536075.c4893789713@nixpkgs.nixlore.dev>
+In-Reply-To: <536075@nixpkgs.nixlore.dev>
+References: <536075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536057#issuecomment-4883585141
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536075#issuecomment-4893789713
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
-I applyed your changes.
+built and tested on x86_64-linux, seems fine.
 
-Do you think that maybe merging technitium-dns-server and technitium-dns-server-library (again) would be a good idea?
-As far as i know no other packages uses the lib package. I think its just bloating nixpkgs.
+@NixOS/nixpkgs-merge-bot merge
