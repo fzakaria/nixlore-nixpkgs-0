@@ -1,28 +1,51 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
-Date: Mon, 06 Jul 2026 16:17:12 +0000
-Message-ID: <538919.rc3530399681@nixpkgs.nixlore.dev>
-In-Reply-To: <538919.rc3529071687@nixpkgs.nixlore.dev>
-References: <538919@nixpkgs.nixlore.dev> <538919.rc3529071687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.pi-hole-v6: 1.17.0 -> 1.18.0
+Date: Mon, 06 Jul 2026 16:17:33 +0000
+Message-ID: <539003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#discussion_r3530399681
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-> @@ -167,6 +167,13 @@ in
-> [...]
->                  sqlite3 "$storePath/v11/index.db" .dump > "$storePath/v11/index.db.sql"
->                  rm "$storePath/v11/index.db"
-> +                ${lib.optionalString (lib.versionAtLeast sqlite.version "3.53.0") ''
-> +                  # SQLite 3.53.0 refactored code around the dump generation, that changed
-> +                  # BLOB data type representations from `X'...'` to `x'...'`, breaking existing hashes.
-> +                  # This change was made in http://github.com/sqlite/sqlite/commit/d2424338b05f2766034f91c03009c8f0d78bc937
-> +                  # and the following command reverts the dump to the old format:
-> +                  sed -i "s/,x'/,X'/g" "$storePath/v11/index.db.sql"
+Diff: https://github.com/bastgau/ha-pi-hole-v6/compare/v1.17.0...v1.18.0
 
-Oh yeah we are replacing lowercase to capital, for my response I was thinking the opposite as I was in a hurry :facepalm: 
-Then it's obvious why it fails, and thanks for questioning it.
+Changelog: https://github.com/bastgau/ha-pi-hole-v6/releases/tag/v1.18.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539003
+base-commit: fec2e6d5f31cface71f9091ade22f987c4c684f2
