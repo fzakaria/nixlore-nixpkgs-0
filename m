@@ -1,40 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.wyoming: 1.9.0 -> 1.10.0
-Date: Mon, 06 Jul 2026 22:44:31 +0000
-Message-ID: <539090.patch.2d2fe0f93569@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.webrtc-noise-gain: 1.2.5 -> 1.3.0
+Date: Mon, 06 Jul 2026 22:44:32 +0000
+Message-ID: <539090.patch.573d6a561d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <539090@nixpkgs.nixlore.dev>
 References: <539090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539090/commits/2d2fe0f9356925eb7d8d48d0f8ac6f3a1a5e5a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539090/commits/573d6a561d3dc29382907bfba4ea2747db30d46a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OHF-Voice/wyoming/releases/tag/v1.10.0
+https://github.com/rhasspy/webrtc-noise-gain/blob/v1.3.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/wyoming/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../webrtc-noise-gain/default.nix             | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
-index 494f17036273..9e84af8b67c2 100644
---- a/pkgs/development/python-modules/wyoming/default.nix
-+++ b/pkgs/development/python-modules/wyoming/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/webrtc-noise-gain/default.nix b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+index 1e670751958b..947f43ff1fcb 100644
+--- a/pkgs/development/python-modules/webrtc-noise-gain/default.nix
++++ b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+@@ -15,16 +15,16 @@
+   pytestCheckHook,
+ }:
  
- buildPythonPackage rec {
-   pname = "wyoming";
--  version = "1.9.0";
-+  version = "1.10.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "webrtc-noise-gain";
+-  version = "1.2.5";
++  version = "1.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "OHF-Voice";
-     repo = "wyoming";
-     tag = "v${version}";
--    hash = "sha256-yeLw/dW4NPG0TfoM7zcOK6Y/9F4KETm3W7dfiAqaiJg=";
-+    hash = "sha256-bjte8CNqNYyEW0WeB8QTAsJJoXmZj/VQlt6ZbY2r5pI=";
+     owner = "rhasspy";
+     repo = "webrtc-noise-gain";
+-    tag = "v${version}";
+-    hash = "sha256-GbdG2XM11zgPk2VZ0mu7qMv256jaMyJDHdBCBUnynMY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EfMqmtdW7k7DDPWxpOOsnpH9H4ifGQORnNlO+pnoLRk=";
    };
  
-   build-system = [ setuptools ];
+   patches = [
+@@ -41,10 +41,7 @@ buildPythonPackage rec {
+       'machine = "${lib.toLower processor}"'
+   '';
+ 
+-  nativeBuildInputs = [
+-    pybind11
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   buildInputs = [ abseil-cpp ];
+ 
+@@ -52,11 +49,15 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  preCheck = ''
++    rm -rf webrtc_noise_gain
++  '';
++
+   meta = {
+     description = "Tiny wrapper around webrtc-audio-processing for noise suppression/auto gain only";
+     homepage = "https://github.com/rhasspy/webrtc-noise-gain";
+-    changelog = "https://github.com/rhasspy/webrtc-noise-gain/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/rhasspy/webrtc-noise-gain/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hexa ];
+   };
+-}
++})
