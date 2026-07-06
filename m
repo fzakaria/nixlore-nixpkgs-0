@@ -1,15 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Linschlager" <Linschlager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs: 1.0.1 -> 1.0.2
-Date: Sun, 05 Jul 2026 16:55:21 +0000
-Message-ID: <517003.closed.1783270521@nixpkgs.nixlore.dev>
-In-Reply-To: <517003@nixpkgs.nixlore.dev>
-References: <517003@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation/azure-image: disk images apparently corrupted by additionalSpace
+Date: Mon, 06 Jul 2026 09:32:56 +0000
+Message-ID: <516860.c4891247782@nixpkgs.nixlore.dev>
+In-Reply-To: <516860@nixpkgs.nixlore.dev>
+References: <516860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517003
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516860#issuecomment-4891247782
+X-GitHub-Login: Linschlager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have the same issue. My working theory is that `truncate` does not correctly preserve the "footer" which azure requires to be the last 512B in the vhd file.
+Unfortunately, I'm not sufficiently versed in linux disk tooling to suggest a good solution.
+
+However, I have found a workaround for myself by building the image at a fixed disk size of 32GB (`virtualisation.diskSize = 32000;`) and expanding it in azure after the fact (`--size-gb` when taking a snapshot of the virtual disk)
