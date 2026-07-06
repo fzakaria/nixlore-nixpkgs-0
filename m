@@ -1,18 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: 1.3.4 -> 1.3.5
-Date: Mon, 06 Jul 2026 18:17:42 +0000
-Message-ID: <538957.c4896188918@nixpkgs.nixlore.dev>
-In-Reply-To: <538957@nixpkgs.nixlore.dev>
-References: <538957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warmup-s3-archives: 1.2.1 -> 1.2.2
+Date: Mon, 06 Jul 2026 18:17:44 +0000
+Message-ID: <539031.r4638605281@nixpkgs.nixlore.dev>
+In-Reply-To: <539031@nixpkgs.nixlore.dev>
+References: <539031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538957#issuecomment-4896188918
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539031#pullrequestreview-4638605281
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, I tried building with and without the patch and also using xwWidgets 3.3 and building succeeded but the program failed on launch with:
-```
-Unhandled standard exception of type "St9bad_alloc" with message "std::bad_alloc"; terminating the application.
-```
+Approved.
+
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>
