@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vttlib: 0.12.0 -> 0.12.1
-Date: Mon, 06 Jul 2026 19:08:40 +0000
-Message-ID: <538897.r4638973774@nixpkgs.nixlore.dev>
-In-Reply-To: <538897@nixpkgs.nixlore.dev>
-References: <538897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rux: init at 0.3.0
+Date: Mon, 06 Jul 2026 19:08:52 +0000
+Message-ID: <538690.r4638974979@nixpkgs.nixlore.dev>
+In-Reply-To: <538690@nixpkgs.nixlore.dev>
+References: <538690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538897#pullrequestreview-4638973774
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#pullrequestreview-4638974979
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: lukas-sgx <lukas-sgx@users.noreply.github.com>
