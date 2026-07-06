@@ -1,38 +1,24 @@
-From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.trezor-agent: remove unused pinentry override
-Date: Mon, 06 Jul 2026 07:37:02 +0000
-Message-ID: <538899.patch.294558a56d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <538899@nixpkgs.nixlore.dev>
-References: <538899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] php83: 8.3.31 -> 8.3.32
+Date: Mon, 06 Jul 2026 07:43:01 +0000
+Message-ID: <538900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538899/commits/294558a56d9b07da32712c2fc29a074acc3d3a5e
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pinentry argument was removed from trezor-agent's default.nix
-since pinentry handling belongs to libagent, not trezor-agent.
-Clean up the corresponding callsite override.
+Bot-based backport to `release-26.05`, triggered by a label in #538415.
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/top-level/python-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ef5dea667994..c53a51855e6f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20620,9 +20620,7 @@ self: super: with self; {
- 
-   trezor = callPackage ../development/python-modules/trezor { };
- 
--  trezor-agent = callPackage ../development/python-modules/trezor-agent {
--    pinentry = pkgs.pinentry-curses;
--  };
-+  trezor-agent = callPackage ../development/python-modules/trezor-agent { };
- 
-   trie = callPackage ../development/python-modules/trie { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/538900
+base-commit: a998ebaf0b0185b3f2205d709eceb2a63efc3bd7
