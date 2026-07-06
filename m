@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlobject: 3.13.0 -> 3.13.1b1
-Date: Mon, 06 Jul 2026 01:09:03 +0000
-Message-ID: <464421.closed.1783300143@nixpkgs.nixlore.dev>
-In-Reply-To: <464421@nixpkgs.nixlore.dev>
-References: <464421@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: cmake 4.1.2 -> 4.1.3
+Date: Mon, 06 Jul 2026 14:37:33 +0000
+Message-ID: <464241.c4894042574@nixpkgs.nixlore.dev>
+In-Reply-To: <464241@nixpkgs.nixlore.dev>
+References: <464241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464421
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464241#issuecomment-4894042574
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+done in staging as #529977 and staging-26.05 as #537976
