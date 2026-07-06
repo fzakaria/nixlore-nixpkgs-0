@@ -1,51 +1,24 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: 0.12.3 -> 0.12.4
-Date: Mon, 06 Jul 2026 19:34:07 +0000
-Message-ID: <539017.c4896862140@nixpkgs.nixlore.dev>
-In-Reply-To: <539017@nixpkgs.nixlore.dev>
-References: <539017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rlottie: 0.2-unstable-2025-10-01 -> 0.2-unstable-2026-07-03
+Date: Mon, 06 Jul 2026 19:34:39 +0000
+Message-ID: <539054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539017#issuecomment-4896862140
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #538927.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 539017 --package vimacs`
-Commit: [`78e1f639f603dba6c880bd6d0339e197fae51198`](https://github.com/NixOS/nixpkgs/commit/78e1f639f603dba6c880bd6d0339e197fae51198) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78e1f639f603dba6c880bd6d0339e197fae51198..pull/539017/head))
-Merge: [`87a55f0f757526fcac76b35bb91ff16a545d22c5`](https://github.com/NixOS/nixpkgs/commit/87a55f0f757526fcac76b35bb91ff16a545d22c5)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/28817256363/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimacs
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimacs
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vimacs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vimacs
+GitHub: https://github.com/NixOS/nixpkgs/pull/539054
+base-commit: b8e319966cbb832309c34e7e0101f7989d932a6f
