@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rucio: 40.4.0 -> 40.4.1
-Date: Mon, 06 Jul 2026 19:20:32 +0000
-Message-ID: <539047.patch.ee32bde211a0@nixpkgs.nixlore.dev>
-In-Reply-To: <539047@nixpkgs.nixlore.dev>
-References: <539047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rlottie: 0.2-unstable-2025-10-01 -> 0.2-unstable-2026-07-03
+Date: Mon, 06 Jul 2026 19:20:43 +0000
+Message-ID: <538927.r4639047292@nixpkgs.nixlore.dev>
+In-Reply-To: <538927@nixpkgs.nixlore.dev>
+References: <538927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539047/commits/ee32bde211a0293e077c727f25c95b5bf558576c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538927#pullrequestreview-4639047292
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rucio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
-index 4fefdabb3627..738acb2de7cd 100644
---- a/pkgs/development/python-modules/rucio/default.nix
-+++ b/pkgs/development/python-modules/rucio/default.nix
-@@ -40,13 +40,13 @@
- }:
- 
- let
--  version = "40.4.0";
-+  version = "40.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "rucio";
-     repo = "rucio";
-     tag = version;
--    hash = "sha256-aeLVMcC6ca3ZgWMSZJhhD1vW9oqxUKls0yF6gQFwfqU=";
-+    hash = "sha256-0o4rJbl4GOH0M0sWkNtDqKJgdgrQyCLihao99RVIXqs=";
-   };
- in
- buildPythonPackage {
+https://github.com/Samsung/rlottie/compare/671c561130ead1c6e44805a7ec1263573a3440fd...f487eff2f8086b84ae1c7faa0418abec909e874b
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
