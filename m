@@ -1,46 +1,42 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] kdePackages.calligra: fix build with poppler 26.04.0
-Date: Mon, 06 Jul 2026 11:54:13 +0000
-Message-ID: <538950.patch.86c847009910@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] imagemagick: 7.1.2-25 -> 7.1.2-26
+Date: Mon, 06 Jul 2026 11:54:14 +0000
+Message-ID: <538950.patch.1cb48c09c9bf@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/86c8470099101cd3f4e9f753b4bcb529859bc17c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/1cb48c09c9bf1b6625e543706e6d0c7702bba1e5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 356c27549af413b6a5cf842a9b133d09868ad980)
----
- pkgs/kde/gear/calligra/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-25...7.1.2-26
 
-diff --git a/pkgs/kde/gear/calligra/default.nix b/pkgs/kde/gear/calligra/default.nix
-index 4e816b99551e..cbd17e8fc688 100644
---- a/pkgs/kde/gear/calligra/default.nix
-+++ b/pkgs/kde/gear/calligra/default.nix
-@@ -1,6 +1,7 @@
- {
-   mkKdeDerivation,
-   lib,
-+  fetchpatch,
-   boost,
-   eigen,
-   gsl,
-@@ -26,6 +27,14 @@
- mkKdeDerivation {
-   pname = "calligra";
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+(cherry picked from commit 1ddb57c89f2dfa1ce43ec0f1e0cd98771be2c966)
+---
+ pkgs/by-name/im/imagemagick/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index d6db5a726e11..4de5ca5bdfa5 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -88,13 +88,13 @@ in
  
-+  patches = [
-+    # Fix build with Poppler 26.04
-+    (fetchpatch {
-+      url = "https://invent.kde.org/office/calligra/-/commit/e9aae90db47ca87d639b8f2b17ec75c1b6093e27.patch";
-+      hash = "sha256-V21Bw0xV/E4a9v8Yrt0vZ3AU1LJFHul1k92u+nsp85I=";
-+    })
-+  ];
-+
-   extraBuildInputs = [
-     boost
-     eigen
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-25";
++  version = "7.1.2-26";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-7z1oIKXZcumsESLrFRvU6z0M8JVsogG7yDWwF62jPwo=";
++    hash = "sha256-Nl4C5XLwwQviy+GsLgNfbq+Ed6gWsI/ozB3BzM8bkV8=";
+   };
+ 
+   outputs = [
