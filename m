@@ -1,40 +1,37 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] aws-c-io: 0.22.0 -> 0.27.2
-Date: Mon, 06 Jul 2026 11:54:07 +0000
-Message-ID: <538950.patch.c3ae4fe2be1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] ldns: 1.9.0 -> 1.9.2
+Date: Mon, 06 Jul 2026 11:54:08 +0000
+Message-ID: <538950.patch.7e89366e76c0@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/c3ae4fe2be1b52391f10bb70a10e3830afb3a84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/7e89366e76c07b2ed58fa3a98468becb1fb657f2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-io/compare/v0.22.0...v0.27.2
-(cherry picked from commit 6db252617590ff61fd852e956ca4829081f7d93c)
+(cherry picked from commit 7a49c1337a521afc89d76115826542e230df8dcd)
 ---
- pkgs/by-name/aw/aws-c-io/package.nix | 4 ++--
+ pkgs/by-name/ld/ldns/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-io/package.nix b/pkgs/by-name/aw/aws-c-io/package.nix
-index 590195761664..960d79c9a43d 100644
---- a/pkgs/by-name/aw/aws-c-io/package.nix
-+++ b/pkgs/by-name/aw/aws-c-io/package.nix
-@@ -12,13 +12,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-io";
-   # nixpkgs-update: no auto update
--  version = "0.22.0";
-+  version = "0.27.2";
+diff --git a/pkgs/by-name/ld/ldns/package.nix b/pkgs/by-name/ld/ldns/package.nix
+index 4078cdfd5372..f40ea684be96 100644
+--- a/pkgs/by-name/ld/ldns/package.nix
++++ b/pkgs/by-name/ld/ldns/package.nix
+@@ -11,11 +11,11 @@
  
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-io";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NOEjXk4s/FV4CdmyXOr4Oh2y+pFNrUMP/Sy+X+fVQc4=";
-+    hash = "sha256-0vzuSvJ/4you0YYnizjctKP5AcLm5sJieDOSCHwm1HM=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ldns";
+-  version = "1.9.0";
++  version = "1.9.2";
+ 
+   src = fetchurl {
+     url = "https://www.nlnetlabs.nl/downloads/ldns/ldns-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-q67tKFj76oSk65gz4Z59IzgMwPPZtlSLlivkInb/3LM=";
++    sha256 = "sha256-tST6IZlLboNCAM64wn8bhL2lmC/jVwbwWBlsB525TV0=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   postPatch = ''
