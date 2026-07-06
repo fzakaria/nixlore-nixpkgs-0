@@ -1,17 +1,27 @@
-From: "AristarkhKenebas" <AristarkhKenebas@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rux: init at 0.3.0
-Date: Mon, 06 Jul 2026 11:29:27 +0000
-Message-ID: <538690.c4892258502@nixpkgs.nixlore.dev>
-In-Reply-To: <538690@nixpkgs.nixlore.dev>
-References: <538690@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 11:35:41 +0000
+Message-ID: <538690.rc3528508712@nixpkgs.nixlore.dev>
+In-Reply-To: <538690.patch.f4d03639384e@nixpkgs.nixlore.dev>
+References: <538690@nixpkgs.nixlore.dev> <538690.patch.f4d03639384e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#issuecomment-4892258502
-X-GitHub-Login: AristarkhKenebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538690#discussion_r3528508712
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you add `lukas-sgx` as maintainer with you I will help you to maintain the package & run `nix fmt` & then all is good
+> diff --git a/pkgs/by-name/ru/rux/package.nix b/pkgs/by-name/ru/rux/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A fast, compiled, strongly typed, multi-paradigm programming language";
+> +    homepage = "https://rux-lang.dev";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [
+> +      KirCK
 
-Ready?
+KirCK is in the maintainer list ?
