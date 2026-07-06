@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tar: 3.3.0 -> 3.4.0
-Date: Mon, 06 Jul 2026 00:28:19 +0000
-Message-ID: <522959.closed.1783297699@nixpkgs.nixlore.dev>
-In-Reply-To: <522959@nixpkgs.nixlore.dev>
-References: <522959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] versitygw: 1.3.1 -> 1.6.0
+Date: Mon, 06 Jul 2026 01:34:09 +0000
+Message-ID: <522906.merged.1783301649@nixpkgs.nixlore.dev>
+In-Reply-To: <522906@nixpkgs.nixlore.dev>
+References: <522906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522959
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522906
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6387ea75142b79b0751e007e359c99d1acbc25fc.
