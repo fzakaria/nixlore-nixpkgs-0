@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] libarchive: 3.8.7 -> 3.8.8
-Date: Mon, 06 Jul 2026 11:54:38 +0000
-Message-ID: <538950.patch.681362a7ddd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.asgiref: migrate to pyproject
+Date: Mon, 06 Jul 2026 11:54:39 +0000
+Message-ID: <538950.patch.a5df227633bc@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/681362a7ddd8f277d7b022870edfcea28611e6e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/a5df227633bc20213f57c38a0a93d779a4d27081
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef24f13fc07c44bf13a0cd16f61aabdb166bddcc)
+(cherry picked from commit bb8b3495ed290b4845703046d454edd6ee945b3c)
 ---
- pkgs/by-name/li/libarchive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asgiref/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index 8f9f756a2ee9..fe81d018859c 100644
---- a/pkgs/by-name/li/libarchive/package.nix
-+++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -32,13 +32,13 @@
- assert xarSupport -> libxml2 != null;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libarchive";
--  version = "3.8.7";
-+  version = "3.8.8";
+diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
+index 727587c610cd..630a0f9b0d2a 100644
+--- a/pkgs/development/python-modules/asgiref/default.nix
++++ b/pkgs/development/python-modules/asgiref/default.nix
+@@ -5,13 +5,14 @@
+   fetchFromGitHub,
+   pytest-asyncio,
+   pytestCheckHook,
++  setuptools,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   version = "3.11.0";
+   pname = "asgiref";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "libarchive";
-     repo = "libarchive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LpD+lE+0PZi/3nYDVPXhBQL9A7mvqelOzRLskVtg9Y0=";
-+    hash = "sha256-l8xh+z6lP7VnxMIf9tfoSByerjwN6Z4dE3JNA9zS3LM=";
+     owner = "django";
+@@ -20,7 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-2ZaUIWGF5cQVNj95b7WiKGsn2wYsoJmJ/CfPhIEZdjc=";
    };
  
-   outputs = [
+-  propagatedBuildInputs = [ typing-extensions ];
++  build-system = [ setuptools ];
++
++  dependencies = [ typing-extensions ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
