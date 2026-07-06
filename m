@@ -1,27 +1,24 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: fix missing runtime libxkbcommon; build lockbook-desktop
-Date: Mon, 06 Jul 2026 23:26:24 +0000
-Message-ID: <539096.c4898527119@nixpkgs.nixlore.dev>
-In-Reply-To: <539096@nixpkgs.nixlore.dev>
-References: <539096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_34: 2.34.7 -> 2.34.8
+Date: Mon, 06 Jul 2026 23:32:54 +0000
+Message-ID: <539074.c4898568986@nixpkgs.nixlore.dev>
+In-Reply-To: <539074@nixpkgs.nixlore.dev>
+References: <539074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539096#issuecomment-4898527119
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539074#issuecomment-4898568986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `staging-nixos-26.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539096`
-Commit: `b5f860d8f288ebbc94d1eb8990a6d30cd10b80e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lockbook-desktop
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-nixos-26.05
+git worktree add -d .worktree/backport-539074-to-staging-nixos-26.05 origin/staging-nixos-26.05
+cd .worktree/backport-539074-to-staging-nixos-26.05
+git switch --create backport-539074-to-staging-nixos-26.05
+git cherry-pick -x 88b362d9770356c0170dcc01db2e6d56612be0b7 21fa30f174b4536539340dd72a3630964db12c98
+```
