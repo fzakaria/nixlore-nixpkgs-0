@@ -1,35 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: remove obsolete workaround
-Date: Mon, 06 Jul 2026 07:13:25 +0000
-Message-ID: <538891.c4890073129@nixpkgs.nixlore.dev>
-In-Reply-To: <538891@nixpkgs.nixlore.dev>
-References: <538891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subcat: 1.4.0-unstable-2025-05-13 -> 1.6.0-unstable-2026-06-28
+Date: Mon, 06 Jul 2026 07:13:33 +0000
+Message-ID: <538610.merged.1783322013@nixpkgs.nixlore.dev>
+In-Reply-To: <538610@nixpkgs.nixlore.dev>
+References: <538610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538891#issuecomment-4890073129
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538610
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538891`
-Commit: `6af20830bc1b172db6c8181b76ce00c820102479`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- podman-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- podman-desktop
+Merged into master as 561ac490296cc9b6edfa2ca17efef0a7179c101e.
