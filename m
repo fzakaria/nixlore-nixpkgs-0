@@ -1,19 +1,24 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] various: migrate firefox variants to by-name
-Date: Mon, 06 Jul 2026 06:36:07 +0000
-Message-ID: <538533.r4633381677@nixpkgs.nixlore.dev>
-In-Reply-To: <538533@nixpkgs.nixlore.dev>
-References: <538533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib/testing: don't require kvm if only containers are specified
+Date: Mon, 06 Jul 2026 06:59:41 +0000
+Message-ID: <538271.rc3526946696@nixpkgs.nixlore.dev>
+In-Reply-To: <538271.rc3525326998@nixpkgs.nixlore.dev>
+References: <538271@nixpkgs.nixlore.dev> <538271.rc3525326998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538533#pullrequestreview-4633381677
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271#discussion_r3526946696
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+> @@ -58,8 +58,8 @@ let
+>        };
+>        kvm = mkOption {
+>          type = types.bool;
+> -        default = isLinux;
+> -        defaultText = lib.literalMD "`true` if built to run on Linux.";
+> +        default = isLinux && builtins.length (lib.attrNames containers) == 0;
 
-As a maintainer of devedition, I have zero interest in having a back-and-forth with Gemini 3.1 Pro over these fairly pointless moves, whitespace changes, and extraneous comments. Please exclude devedition from these shenanigans.
-
-Maintainers of other variants, if you welcome this, let it be on your heads.
+You mean the other length-checks in here? Feel free if you're m motivated I'd be happy to accept that, but please do so in a second commit :)
