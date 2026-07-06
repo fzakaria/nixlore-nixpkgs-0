@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitrokey-app2: 2.5.2 -> 2.7.1
-Date: Mon, 06 Jul 2026 17:51:58 +0000
-Message-ID: <539029.patch.fc0702a20a24@nixpkgs.nixlore.dev>
-In-Reply-To: <539029@nixpkgs.nixlore.dev>
-References: <539029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stats: 3.0.3 -> 3.0.6, fix missing app icon, add kinnrai to maintainers
+Date: Mon, 06 Jul 2026 17:57:50 +0000
+Message-ID: <539025.c4896013925@nixpkgs.nixlore.dev>
+In-Reply-To: <539025@nixpkgs.nixlore.dev>
+References: <539025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539029/commits/fc0702a20a24cf881bbfc82452cf9c52ff75c580
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539025#issuecomment-4896013925
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nitrokey-app2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
-index 6dc5284cfe4b..70d9133574fe 100644
---- a/pkgs/by-name/ni/nitrokey-app2/package.nix
-+++ b/pkgs/by-name/ni/nitrokey-app2/package.nix
-@@ -17,14 +17,14 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nitrokey-app2";
--  version = "2.5.2";
-+  version = "2.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Nitrokey";
-     repo = "nitrokey-app2";
-     tag = "v${version}";
--    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
-+    hash = "sha256-Q6OWQ1Sb2qM72MYZy85XqcWEbD32sfvgluAaLyDzAEc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 539025`
+Commit: [`44ce924f439fb8f6c8fce046d5341eced03d0d31`](https://github.com/NixOS/nixpkgs/commit/44ce924f439fb8f6c8fce046d5341eced03d0d31) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44ce924f439fb8f6c8fce046d5341eced03d0d31..pull/539025/head))
+Merge: [`ec99ba9d248a363a9c6587d139a7463e0d858c71`](https://github.com/NixOS/nixpkgs/commit/ec99ba9d248a363a9c6587d139a7463e0d858c71)
+
+Logs: https://github.com/kinnrai/nixpkgs-review-gha/actions/runs/28811849800/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stats
