@@ -1,15 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opus: remove (duplicate of libopus)
-Date: Mon, 06 Jul 2026 06:00:25 +0000
-Message-ID: <538878.c4889548316@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 06:07:47 +0000
+Message-ID: <538878.r4633246136@nixpkgs.nixlore.dev>
 In-Reply-To: <538878@nixpkgs.nixlore.dev>
 References: <538878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538878#issuecomment-4889548316
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538878#pullrequestreview-4633246136
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build concord-tui sendspin-go
+Changes requested.
+
+We need a deprecation alias for this please add one: to: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix
