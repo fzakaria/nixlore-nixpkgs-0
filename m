@@ -1,27 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fire-alpaca: init at 2.16.3
-Date: Mon, 06 Jul 2026 01:57:44 +0000
-Message-ID: <533820.rc3526080252@nixpkgs.nixlore.dev>
-In-Reply-To: <533820.rc3517591785@nixpkgs.nixlore.dev>
-References: <533820@nixpkgs.nixlore.dev> <533820.rc3517591785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] python3Packages.joserfc: 1.6.1 -> 1.6.9
+Date: Mon, 06 Jul 2026 07:15:56 +0000
+Message-ID: <533796.merged.1783322156@nixpkgs.nixlore.dev>
+In-Reply-To: <533796@nixpkgs.nixlore.dev>
+References: <533796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533820#discussion_r3526080252
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533796
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fire-alpaca/package.nix b/pkgs/by-name/fi/fire-alpaca/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      worldwide, supports 10 languages.
-> +    '';
-> +    homepage = "https://firealpaca.com";
-> +    license = lib.licenses.unfree;
-> +    mainProgram = "fire-alpaca";
-> +    maintainers = with lib.maintainers; [ yiyu ];
-> +    platforms = [
-> +      "aarch64-darwin"
-
-`x86_64-darwin` is deprecated in Nixpkgs.
+Merged into staging-26.05 as 922a499b38348c6ff6215d4a3bfbefd18b689a1d.
