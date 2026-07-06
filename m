@@ -1,43 +1,73 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Midar" <Midar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimp: apply patch for CVE-2026-58379
-Date: Mon, 06 Jul 2026 22:46:48 +0000
-Message-ID: <539091.patch.3d3e4aeae809@nixpkgs.nixlore.dev>
-In-Reply-To: <539091@nixpkgs.nixlore.dev>
-References: <539091@nixpkgs.nixlore.dev>
+Subject: objfw: No TLS support
+Date: Mon, 06 Jul 2026 22:48:36 +0000
+Message-ID: <539092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539091/commits/3d3e4aeae8094a82494ab2196d16e154a8a1769f
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539092
+X-GitHub-Login: Midar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gimp/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index 59d035b32d97..cd85edd0b802 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  fetchpatch,
-   replaceVars,
-   meson,
-   ninja,
-@@ -117,6 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
-     (replaceVars ./tests-dbus-conf.patch {
-       session_conf = "${dbus.out}/share/dbus-1/session.conf";
-     })
-+
-+    (fetchpatch {
-+      name = "fix-cve-2026-58379";
-+      url = "https://gitlab.gnome.org/GNOME/gimp/-/commit/b630f167ba7b73b17e7dd6df1fee1623f8324575.patch";
-+      hash = "sha256-0QMLfn9h0FtvzqA+Ui+lg5KMBhss1gbHae90SfPGF4c=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+- Unstable (26.11)
+
+### Describe the bug
+
+objfw does have TLS support disabled. That means e.g. ofhttp cannot download anything from https.
+
+TLS should be enabled, either via OpenSSL or via GnuTLS.
+
+### Steps to reproduce
+
+Install ofhttp, try to download something via https
+
+### Expected behaviour
+
+It works
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+.
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/539092
