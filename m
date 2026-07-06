@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headscale: make headscale module compatible with headplane
-Date: Mon, 06 Jul 2026 16:21:39 +0000
-Message-ID: <533333.closed.1783354899@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 16:21:45 +0000
+Message-ID: <533333.reopened.1783354905@nixpkgs.nixlore.dev>
 In-Reply-To: <533333@nixpkgs.nixlore.dev>
 References: <533333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
