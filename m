@@ -1,61 +1,15 @@
-From: "foecmke" <foecmke@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_geckodriver_0.36.0_=E2=86=92_0.37.0?=
-Date: Mon, 06 Jul 2026 05:49:52 +0000
-Message-ID: <538879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idrisPackages: remove unmaintained packages
+Date: Mon, 06 Jul 2026 05:50:00 +0000
+Message-ID: <538876.c4889497038@nixpkgs.nixlore.dev>
+In-Reply-To: <538876@nixpkgs.nixlore.dev>
+References: <538876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538879
-X-GitHub-Login: foecmke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538876#issuecomment-4889497038
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (26.05)
-
-### Package name
-
-geckodriver
-
-### Upstream version
-
-0.37.0
-
-### Nixpkgs version
-
-0.36.0
-
-### Changelog
-
-https://github.com/mozilla/geckodriver/compare/v0.36.0...v0.37.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@jraygauthier
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/538879
+@infinisil @imuli @mikesperber we should completely remove Idris 1 from nixpkgs. if you agree I will get a PR started.
