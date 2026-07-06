@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tenacity: 1.3.4 -> 1.3.5
-Date: Mon, 06 Jul 2026 12:53:36 +0000
-Message-ID: <538957.patch.8f69f7ffa62d@nixpkgs.nixlore.dev>
-In-Reply-To: <538957@nixpkgs.nixlore.dev>
-References: <538957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: 3.14.0 -> 3.15.0
+Date: Mon, 06 Jul 2026 12:54:13 +0000
+Message-ID: <538955.c4893013763@nixpkgs.nixlore.dev>
+In-Reply-To: <538955@nixpkgs.nixlore.dev>
+References: <538955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538957/commits/8f69f7ffa62d129e7dba444d8fd202633c7a1a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538955#issuecomment-4893013763
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tenacity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/tenacity/package.nix b/pkgs/by-name/te/tenacity/package.nix
-index b871e9db42b9..b0b3282317ec 100644
---- a/pkgs/by-name/te/tenacity/package.nix
-+++ b/pkgs/by-name/te/tenacity/package.nix
-@@ -49,14 +49,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tenacity";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromCodeberg {
-     owner = "tenacityteam";
-     repo = "tenacity";
-     fetchSubmodules = true;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2gndOwgEJK2zDSbjcZigbhEpGv301/ygrf+EQhKp8PI=";
-+    hash = "sha256-szw4BcWoBT9EY1VbPtlKGAbg4kAhZPUE9mghDm2mt4M=";
-   };
- 
-   # https://codeberg.org/tenacityteam/tenacity/pulls/696
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 538955`
+Commit: [`c328df1449582193741b98e76d2b4e88b896acce`](https://github.com/NixOS/nixpkgs/commit/c328df1449582193741b98e76d2b4e88b896acce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c328df1449582193741b98e76d2b4e88b896acce..pull/538955/head))
+Merge: [`aff687fb6b5d37863c8e211c7642356cb4cf2245`](https://github.com/NixOS/nixpkgs/commit/aff687fb6b5d37863c8e211c7642356cb4cf2245)
+
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/28792801071/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zinit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zinit
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zinit
