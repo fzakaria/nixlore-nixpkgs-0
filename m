@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: 0-unstable-2026-03-01 -> 0-unstable-2026-04-14
-Date: Sun, 05 Jul 2026 18:43:11 +0000
-Message-ID: <498563.closed.1783276991@nixpkgs.nixlore.dev>
-In-Reply-To: <498563@nixpkgs.nixlore.dev>
-References: <498563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchtune: 0.6.2-unstable-2026-02-19 -> 0.6.1
+Date: Mon, 06 Jul 2026 00:42:05 +0000
+Message-ID: <498652.closed.1783298525@nixpkgs.nixlore.dev>
+In-Reply-To: <498652@nixpkgs.nixlore.dev>
+References: <498652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498652
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
