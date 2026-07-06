@@ -1,18 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalp: 0-unstable-2024-08-28 -> 0-unstable-2026-06-29
-Date: Mon, 06 Jul 2026 09:33:57 +0000
-Message-ID: <538472.rc3527789185@nixpkgs.nixlore.dev>
-In-Reply-To: <538472.patch.3602c01cc133@nixpkgs.nixlore.dev>
-References: <538472@nixpkgs.nixlore.dev> <538472.patch.3602c01cc133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.35.5 -> 0.36.0
+Date: Mon, 06 Jul 2026 09:35:23 +0000
+Message-ID: <538197.merged.1783330523@nixpkgs.nixlore.dev>
+In-Reply-To: <538197@nixpkgs.nixlore.dev>
+References: <538197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538472#discussion_r3527789185
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalp/package.nix b/pkgs/by-name/sc/scalp/package.nix
-
-```suggestion
-```
+Merged into master as 40456b9630740b346682f21c0cb11a035e046173.
