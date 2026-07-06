@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.10.0 -> 3.11.0
-Date: Mon, 06 Jul 2026 13:37:03 +0000
-Message-ID: <538912.r4636361917@nixpkgs.nixlore.dev>
-In-Reply-To: <538912@nixpkgs.nixlore.dev>
-References: <538912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 14.9 -> 14.10
+Date: Mon, 06 Jul 2026 13:38:58 +0000
+Message-ID: <538944.merged.1783345138@nixpkgs.nixlore.dev>
+In-Reply-To: <538944@nixpkgs.nixlore.dev>
+References: <538944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538912#pullrequestreview-4636361917
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538944
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Merged into master as 5ee04f2d21cb7907546b70ce94c4ae1d5529efab.
