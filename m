@@ -1,46 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papra: 26.5.0 -> 26.6.1
-Date: Mon, 06 Jul 2026 19:34:05 +0000
-Message-ID: <539053.patch.5afd8968d409@nixpkgs.nixlore.dev>
-In-Reply-To: <539053@nixpkgs.nixlore.dev>
-References: <539053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: 0.12.3 -> 0.12.4
+Date: Mon, 06 Jul 2026 19:34:07 +0000
+Message-ID: <539017.c4896862140@nixpkgs.nixlore.dev>
+In-Reply-To: <539017@nixpkgs.nixlore.dev>
+References: <539017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539053/commits/5afd8968d409d0815473aa0cdb1810bc965e1e97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539017#issuecomment-4896862140
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/papra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
-index 0f963947cb9f..ec8af4b4e1da 100644
---- a/pkgs/by-name/pa/papra/package.nix
-+++ b/pkgs/by-name/pa/papra/package.nix
-@@ -22,20 +22,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "papra";
--  version = "26.5.0";
-+  version = "26.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "papra-hq";
-     repo = "papra";
-     tag = "@papra/app@${finalAttrs.version}";
--    hash = "sha256-BOeApLfB1NR07izBM3ChHqzgGx3xf1NkAXqKVeMzqx4=";
-+    hash = "sha256-4Kcfv6bcKM7SXTmKn0cjXjhUXEZSypSFWyr7jIP/4+E=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-J1syB5X+sI40iPlqDVABqeWDiBjKGP3qQRIh5w3GRUU=";
-+    hash = "sha256-1Iv8vvGFQuxBFM8YB8sYulmU4SxE4G9Yyh67BBzEoZo=";
-     pnpmWorkspaces = [
-       "@papra/app-client..."
-       "@papra/app-server..."
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 539017 --package vimacs`
+Commit: [`78e1f639f603dba6c880bd6d0339e197fae51198`](https://github.com/NixOS/nixpkgs/commit/78e1f639f603dba6c880bd6d0339e197fae51198) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78e1f639f603dba6c880bd6d0339e197fae51198..pull/539017/head))
+Merge: [`87a55f0f757526fcac76b35bb91ff16a545d22c5`](https://github.com/NixOS/nixpkgs/commit/87a55f0f757526fcac76b35bb91ff16a545d22c5)
+
+Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/28817256363/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimacs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimacs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vimacs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vimacs
