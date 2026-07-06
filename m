@@ -1,54 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.datafusion: 52.3.0 -> 53.0.0
-Date: Mon, 06 Jul 2026 22:33:43 +0000
-Message-ID: <539089.patch.e24bd9a2d06d@nixpkgs.nixlore.dev>
-In-Reply-To: <539089@nixpkgs.nixlore.dev>
-References: <539089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages: various updates
+Date: Mon, 06 Jul 2026 22:44:25 +0000
+Message-ID: <539090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539089/commits/e24bd9a2d06da5b7b45f6ea1ec3cf68ce808543f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539090
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/apache/datafusion-python/compare/52.3.0...53.0.0
+See the individual commits.
 
-Changelog:
-https://github.com/apache/datafusion-python/blob/53.0.0/CHANGELOG.md
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/datafusion/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index 6118e3d8589f..94777e49b2dc 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -25,8 +25,10 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "datafusion";
--  version = "52.3.0";
-+  # WARNING: Ensure rerun-sdk is compatible with this version of datafusion
-+  version = "53.0.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     name = "datafusion-source";
-@@ -35,12 +37,12 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # Fetch arrow-testing and parquet-testing (tests assets)
-     fetchSubmodules = true;
--    hash = "sha256-kyJoG65XKSF+RElZlsdfVTZp/ufWiUw0YdCpQ8Qcg78=";
-+    hash = "sha256-3plgAJuh2rrnvzkQVy3gUgEoHHT4FSjDp5DZx1keD+g=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-7/YWJORUjhhZSLyyBT6NFD0RzARJ3SKd11gn4kJ7aYw=";
-+    hash = "sha256-kHGlUaPNSs1Nh3HCU+yUVQq/IXp9PUwpDmfAon8eRBk=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+GitHub: https://github.com/NixOS/nixpkgs/pull/539090
+base-commit: 9600ca6f94bd53335ce7c6a9a88446b2beac3dc8
