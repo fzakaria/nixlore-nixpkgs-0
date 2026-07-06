@@ -1,42 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymupdf: 1.27.2.3 -> 1.28.0
-Date: Mon, 06 Jul 2026 17:41:59 +0000
-Message-ID: <539022.patch.91c698d87586@nixpkgs.nixlore.dev>
-In-Reply-To: <539022@nixpkgs.nixlore.dev>
-References: <539022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] session-desktop: remove unused args
+Date: Mon, 06 Jul 2026 17:42:56 +0000
+Message-ID: <539023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539022/commits/91c698d87586a37c917fee035077c59a93fbe995
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539023
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymupdf/PyMuPDF/compare/1.27.2.3...1.28.0
+As title.
 
-Changelog: https://github.com/pymupdf/PyMuPDF/releases/tag/1.28.0
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index a087c6442d91..38802a5ba86f 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -45,14 +45,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "pymupdf";
--  version = "1.27.2.3";
-+  version = "1.28.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pymupdf";
-     repo = "PyMuPDF";
-     tag = finalAttrs.version;
--    hash = "sha256-KeddkzRkJ/tcINftYrx/BY0Z3WUaTU9iBqL5UorvclU=";
-+    hash = "sha256-9225yygNkVNzSpucvxG1T6/0Z4lxhyaGpxJcMBZ9mSc=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/539023
+base-commit: 03b1e08697269d34dd1074ddc429555f77416f46
