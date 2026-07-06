@@ -1,13 +1,13 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mypyllant: 0.9.15 -> 0.9.16
-Date: Mon, 06 Jul 2026 10:26:37 +0000
-Message-ID: <538934.c4891717067@nixpkgs.nixlore.dev>
-In-Reply-To: <538934@nixpkgs.nixlore.dev>
-References: <538934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifly: init at 0.9.2
+Date: Mon, 06 Jul 2026 10:29:44 +0000
+Message-ID: <538936.c4891742444@nixpkgs.nixlore.dev>
+In-Reply-To: <538936@nixpkgs.nixlore.dev>
+References: <538936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538934#issuecomment-4891717067
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538936#issuecomment-4891742444
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 538934`
-Commit: `316c0892de6973ac3e84bd7574ce0db10c1d33a9`
+Command: `nixpkgs-review pr 538936`
+Commit: `50e06434024d5884786418bc1f99fda3004039b2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-custom-components.mypyllant
-- python313Packages.mypyllant
-- python314Packages.mypyllant
+- unifly
