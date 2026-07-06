@@ -1,61 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.filelock: 3.29.0 -> 3.29.5
-Date: Mon, 06 Jul 2026 21:41:17 +0000
-Message-ID: <539081.patch.b7511a628d08@nixpkgs.nixlore.dev>
-In-Reply-To: <539081@nixpkgs.nixlore.dev>
-References: <539081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hypothesis: 6.151.10 -> 6.156.1
+Date: Mon, 06 Jul 2026 21:45:48 +0000
+Message-ID: <539081.rc3532226509@nixpkgs.nixlore.dev>
+In-Reply-To: <539081.patch.26317899f1d6@nixpkgs.nixlore.dev>
+References: <539081@nixpkgs.nixlore.dev> <539081.patch.26317899f1d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539081/commits/b7511a628d08daeec0143a3c23cbbd58bdf96198
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539081#discussion_r3532226509
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/filelock/releases/tag/3.29.1
-https://github.com/tox-dev/filelock/releases/tag/3.29.2
-https://github.com/tox-dev/filelock/releases/tag/3.29.3
-https://github.com/tox-dev/filelock/releases/tag/3.29.4
-https://github.com/tox-dev/filelock/releases/tag/3.29.5
----
- pkgs/development/python-modules/filelock/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+> @@ -82,46 +103,13 @@ buildPythonPackage rec {
+>    setupHook = ./setup-hook.sh;
+>  
+>    disabledTests = [
+> -    # racy, fails to find a file sometimes
+> -    "test_recreate_charmap"
+> -    "test_uses_cached_charmap"
+> -    # fail when using CI profile
+> +    # # fail when using CI profile
 
-diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-index 80810b707766..94ff66aa5620 100644
---- a/pkgs/development/python-modules/filelock/default.nix
-+++ b/pkgs/development/python-modules/filelock/default.nix
-@@ -10,16 +10,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "filelock";
--  version = "3.29.0";
-+  version = "3.29.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "filelock";
--    tag = version;
--    hash = "sha256-efBEyjuCcLkHsfpG61eKN6ALk4QW4UMdNmD56rSgFLc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-rpkRk3SwpUWNdjyLCk6FMwNvEhHMSOKWnn096thkhWE=";
-   };
- 
-   build-system = [
-@@ -44,10 +44,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/tox-dev/py-filelock/releases/tag/${version}";
-+    changelog = "https://github.com/tox-dev/filelock/releases/tag/${finalAttrs.version}";
-     description = "Platform independent file lock for Python";
-     homepage = "https://github.com/benediktschmitt/py-filelock";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+```suggestion
+    # fail when using CI profile
+```
