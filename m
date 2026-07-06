@@ -1,17 +1,20 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: allow overriding default ssh opts via environment
-Date: Mon, 06 Jul 2026 14:20:00 +0000
-Message-ID: <538973.r4636712521@nixpkgs.nixlore.dev>
+Date: Mon, 06 Jul 2026 14:24:15 +0000
+Message-ID: <538973.c4893909501@nixpkgs.nixlore.dev>
 In-Reply-To: <538973@nixpkgs.nixlore.dev>
 References: <538973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538973#pullrequestreview-4636712521
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538973#issuecomment-4893909501
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> Users who configure their own
+connection sharing (to reuse an interactive master and the port
+forwards attached to it, e.g. an agent socket forwarded with
+RemoteForward) get a second connection per deploy.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+I can't see this being a real problem and I would really like to avoid adding more complexity here.
