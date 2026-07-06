@@ -1,42 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] cpython: kill dead code
-Date: Mon, 06 Jul 2026 11:53:41 +0000
-Message-ID: <538950.patch.8bd6a9eba3db@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.buildPythonPackage: Don't copy input list when checking inputs
+Date: Mon, 06 Jul 2026 11:53:42 +0000
+Message-ID: <538950.patch.8de36cf1c8cb@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/8bd6a9eba3dba6384dc8207f2518820a191b8f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/8de36cf1c8cb0b8ec32fd48286763cb79c60efd7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 194e729c3a36c371590d4f3f6f8d610253f75da2)
+(cherry picked from commit 54bea898fa36b27298e9cf80debbd58d67d562e1)
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ .../interpreters/python/mk-python-derivation.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 9993a15ef5b8..dd984d488b00 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -133,7 +133,6 @@ let
-     getLib
-     optionals
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 6dd3651bfa30..bc44a7de7178 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -48,6 +48,8 @@ let
      optionalString
--    replaceStrings
+     removePrefix
+     stringLength
++    all
++    seq
      ;
  
-   withLibxcrypt =
-@@ -428,10 +427,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # backport fix for https://github.com/python/cpython/issues/95855
-     ./platform-triplet-detection.patch
-   ]
--  ++ optionals (version == "3.13.10" || version == "3.14.1") [
--    # https://github.com/python/cpython/issues/142218
--    ./${lib.versions.majorMinor version}/gh-142218.patch
--  ]
-   ++ optionals (stdenv.hostPlatform.isMinGW) (
-     let
-       # https://src.fedoraproject.org/rpms/mingw-python3
+   leftPadName =
+@@ -263,10 +265,10 @@ lib.extendMkDerivation {
+ 
+           checkDrv =
+             attrName: drv:
+-            if (isPythonModule drv) && (isMismatchedPython drv) then throwMismatch attrName drv else drv;
++            if isPythonModule drv && isMismatchedPython drv then throwMismatch attrName drv else true;
+ 
+         in
+-        attrName: map (checkDrv attrName);
++        attrName: inputs: seq (all (checkDrv attrName) inputs) inputs;
+ 
+       isBootstrapInstallPackage = isBootstrapInstallPackage' (finalAttrs.pname or null);
+ 
