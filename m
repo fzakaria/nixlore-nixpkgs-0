@@ -1,36 +1,49 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopher64: fix build on aarch64-linux
-Date: Mon, 06 Jul 2026 16:21:59 +0000
-Message-ID: <539006.patch.27b2adf0e070@nixpkgs.nixlore.dev>
-In-Reply-To: <539006@nixpkgs.nixlore.dev>
-References: <539006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hunspellDictionaries.ru-ru-mozilla: init at 0-unstable-2026-05-30
+Date: Mon, 06 Jul 2026 16:24:04 +0000
+Message-ID: <539007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539006/commits/27b2adf0e070396f8c9d6c4ea8f756250a88a366
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539007
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8730cde5de8da7cbbec6deb7affe750f634a88ee)
----
- pkgs/by-name/go/gopher64/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This one is significantly better than the old LibreOffice version.
 
-diff --git a/pkgs/by-name/go/gopher64/package.nix b/pkgs/by-name/go/gopher64/package.nix
-index 023bdd0b0f95..abb9740accc7 100644
---- a/pkgs/by-name/go/gopher64/package.nix
-+++ b/pkgs/by-name/go/gopher64/package.nix
-@@ -56,6 +56,12 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
- 
-   cargoHash = "sha256-rmt2b8lk/9ts8v33yguuSFcbFvUX00icg1onmhCbDTQ=";
- 
-+  # don't use lld on aarch64-linux
-+  postPatch = ''
-+    substituteInPlace .cargo/config.toml \
-+      --replace-fail 'rustflags = ["-C", "link-arg=-fuse-ld=lld"]' ""
-+  '';
-+
-   env = {
-     # See pkgs/by-name/ne/neovide/package.nix
-     SKIA_SOURCE_DIR =
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539007
+base-commit: 3abcd8ff91002bf0ba99793c9fd47c6f34e3b9c2
