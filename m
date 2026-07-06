@@ -1,48 +1,41 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] nodejs_24: 24.16.0 -> 24.17.0
-Date: Mon, 06 Jul 2026 11:53:55 +0000
-Message-ID: <538950.patch.213d24e7214b@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] cacert: 3.123 -> 3.125
+Date: Mon, 06 Jul 2026 11:53:56 +0000
+Message-ID: <538950.patch.1f6db480efa7@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/213d24e7214bc45ed72bc536598ec4c3f8288aa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/1f6db480efa7f93e154bb0ba069d0cd3cb466cac
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70d5331f424b8ac532d312099c9a9246a63455b9)
+(cherry picked from commit 3e7b87d61c644490bd228becfe8c700e913e3379)
 ---
- pkgs/development/web/nodejs/v24.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/ca/cacert/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 914ab1479370..ae766cfeb5db 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.16.0";
--  sha256 = "2ff84a6de70b6165290111b0fc656ded1ad207a799816fe720cc7c31232df30f";
-+  version = "24.17.0";
-+  sha256 = "a7ab562ed2369a29c68b72fa00e3103bcdfe37063dff799c6acc8e404e275fcd";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
-@@ -56,13 +56,6 @@ buildNodejs {
-       ./use-correct-env-in-tests.patch
-       ./bin-sh-node-run-v22.patch
-       ./use-nix-codesign.patch
--
--      # Patch for nghttp2 1.69 support
--      (fetchpatch2 {
--        url = "https://github.com/nodejs/node/commit/4a32c00fb8dbe55c3bcf9ef43343968c9fe449e6.diff?full_index=1";
--        hash = "sha256-pex8ruwa4b/vWvfGA+nyN3JJP8NOturmwAQe4Rkd6nU=";
--        excludes = [ "tools/nix/*" ];
--      })
-     ]
-     ++ gypPatches
-     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index 8dd727f6ded3..df6b082a92bc 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -20,7 +20,7 @@ let
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+ 
+-  version = "3.123";
++  version = "3.125";
+   meta = {
+     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
+     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
+         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
+       ];
+-    hash = "sha256-dxMO+RITdyhEVh+9OqMdQTslwqx/V2/qO8O7/375NIk=";
++    hash = "sha256-5XkSgI2u97Kw+k3yzPF+R66vJsg5o4+Fx2AD66/YZr0=";
+   };
+ 
+   unpackPhase = ''
