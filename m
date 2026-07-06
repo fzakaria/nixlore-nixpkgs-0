@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lerc: 4.1.0 -> 4.1.1
-Date: Mon, 06 Jul 2026 01:25:27 +0000
-Message-ID: <538834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lerc: 4.1.0 -> 4.1.1
+Date: Mon, 06 Jul 2026 01:25:28 +0000
+Message-ID: <538834.patch.f8219af84838@nixpkgs.nixlore.dev>
+In-Reply-To: <538834@nixpkgs.nixlore.dev>
+References: <538834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538834/commits/f8219af8483808b16116442a0b9338287c68a369
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/esri/lerc/compare/v4.1.0...v4.1.1
 
 Changelog: https://github.com/Esri/lerc/blob/v4.1.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/538834
-base-commit: f5332861db25c755ea3afa007ff3a69ebcba1cbf
+ pkgs/by-name/le/lerc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/le/lerc/package.nix b/pkgs/by-name/le/lerc/package.nix
+index 9cf5725679dd..7765b5e8b9a6 100644
+--- a/pkgs/by-name/le/lerc/package.nix
++++ b/pkgs/by-name/le/lerc/package.nix
+@@ -10,7 +10,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lerc";
+-  version = "4.1.0";
++  version = "4.1.1";
+ 
+   outputs = [
+     "out"
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "esri";
+     repo = "lerc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+X30DQuq2oT/sTe8usUaNK1V+UTNvXJW7IAJVIr8m78=";
++    hash = "sha256-YTNIydQLCBzsuvPWA6qnOkOIPf9JlByJdNHkTevE7Z0=";
+   };
+ 
+   # Required to get the freebsd-ports patch to apply.
