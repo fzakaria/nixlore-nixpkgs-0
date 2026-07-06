@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "prophetofxenu" <prophetofxenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixVersions: drop nix_2_28 and nix_2_30
-Date: Sun, 05 Jul 2026 17:01:16 +0000
-Message-ID: <513339.closed.1783270876@nixpkgs.nixlore.dev>
-In-Reply-To: <513339@nixpkgs.nixlore.dev>
-References: <513339@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: Crashes and No preview
+Date: Mon, 06 Jul 2026 14:33:36 +0000
+Message-ID: <513195.c4894003494@nixpkgs.nixlore.dev>
+In-Reply-To: <513195@nixpkgs.nixlore.dev>
+References: <513195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513339
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513195#issuecomment-4894003494
+X-GitHub-Login: prophetofxenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Also getting `free(): invalid size` with 2.4.1 using the current `nixos-unstable`. I think the mentioned PRs in this thread have already been merged in, but if there's anything else that needs testing, I can build locally. Thanks.
