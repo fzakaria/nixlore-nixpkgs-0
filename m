@@ -1,17 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo5: 0.10.1 -> 0.13.1
-Date: Sun, 05 Jul 2026 16:16:34 +0000
-Message-ID: <528947.r4631601145@nixpkgs.nixlore.dev>
-In-Reply-To: <528947@nixpkgs.nixlore.dev>
-References: <528947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ngn-k: drop patches, add passthru.tests
+Date: Mon, 06 Jul 2026 13:15:04 +0000
+Message-ID: <528907.c4893213282@nixpkgs.nixlore.dev>
+In-Reply-To: <528907@nixpkgs.nixlore.dev>
+References: <528907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528947#pullrequestreview-4631601145
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528907#issuecomment-4893213282
+X-GitHub-Login: MaxCan-Code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-error: Build failed due to failed dependency
+@sternenseemann Any updates on the review?
