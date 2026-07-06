@@ -1,36 +1,48 @@
-From: "sanderhollaar" <sanderhollaar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: thunderbird-unwrapped (aarch64-linux)
-Date: Mon, 06 Jul 2026 13:05:44 +0000
-Message-ID: <538938.c4893118607@nixpkgs.nixlore.dev>
-In-Reply-To: <538938@nixpkgs.nixlore.dev>
-References: <538938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.fastapi: 0.136.3 -> 0.139.0
+Date: Mon, 06 Jul 2026 13:09:15 +0000
+Message-ID: <538958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538938#issuecomment-4893118607
-X-GitHub-Login: sanderhollaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538958
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > error: linker command failed with exit code 137
-> 
-> OOM killer. You need really lots of RAM to perform the build. (and lots of time, too.)
 
-You are right, of course:
+## Things done
 
-```
-$ journalctl -b -g oom
-Mar 17 20:55:52 draakje dbus-daemon[281]: dbus[281]: Unknown username "systemd-oom" in message bus configuration file
-Jul 06 12:31:56 draakje systemd[1]: Listening on Userspace Out-Of-Memory (OOM) Killer Socket.
-Jul 06 12:31:56 draakje systemd[1]: Starting Userspace Out-Of-Memory (OOM) Killer...
-Jul 06 12:31:56 draakje systemd[1]: Started Userspace Out-Of-Memory (OOM) Killer.
-Jul 06 13:31:40 draakje kernel: systemd invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
-Jul 06 13:31:40 draakje systemd[1]: nix-daemon.service: The kernel OOM killer killed some processes in this unit.
-Jul 06 13:31:40 draakje kernel:  oom_kill_process+0x238/0x2c8
-Jul 06 13:31:40 draakje kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
-Jul 06 13:31:40 draakje kernel: [    603]   996   603     4036      258      257        1         0    77824       16          -900 systemd-oomd
-Jul 06 13:31:40 draakje kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/system.slice/nix-daemon.service,task=ld.lld,pid=87711,uid=30001
-Jul 06 13:31:40 draakje kernel: Out of memory: Killed process 87711 (ld.lld) total-vm:34629112kB, anon-rss:27151816kB, file-rss:4kB, shmem-rss:0kB, UID:30001 pgtables:66052kB oom_score_adj:0
-Jul 06 13:31:44 draakje kernel: oom_reaper: reaped process 87711 (ld.lld), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB
-Jul 06 13:42:28 draakje systemd[1]: system.slice: The kernel OOM killer killed some processes in this unit.
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/538958
+base-commit: b699a216081d8dcd9b8bd7d132d4f593074da7cf
