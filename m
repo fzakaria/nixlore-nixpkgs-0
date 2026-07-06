@@ -1,19 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Mon, 06 Jul 2026 04:42:27 +0000
-Message-ID: <534657.rc3526450297@nixpkgs.nixlore.dev>
-In-Reply-To: <534657.rc3494540897@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev> <534657.rc3494540897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgconf-unwrapped: 2.5.1 -> 3.0.4
+Date: Mon, 06 Jul 2026 07:05:45 +0000
+Message-ID: <534925.c4890016602@nixpkgs.nixlore.dev>
+In-Reply-To: <534925@nixpkgs.nixlore.dev>
+References: <534925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3526450297
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534925#issuecomment-4890016602
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CLAUDE.md b/CLAUDE.md
-> @@ -0,0 +1 @@
-> +AGENTS.md
-
-[don't worry i know](https://github.com/NixOS/nixpkgs/pull/505479). but a lot of the time you actually can just `s/CLAUDE.md/AGENTS.md/g` across the whole binary and it does just work -- especially with the strings being the same length like that.
+See https://github.com/NixOS/nixpkgs/pull/536486#issuecomment-4828298092
