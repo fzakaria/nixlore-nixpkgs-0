@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] npins: 0.4.1 -> 0.5.0
-Date: Mon, 06 Jul 2026 21:22:28 +0000
-Message-ID: <538719.c4897729919@nixpkgs.nixlore.dev>
-In-Reply-To: <538719@nixpkgs.nixlore.dev>
-References: <538719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.vectorchord: disable avx512vnni support
+Date: Mon, 06 Jul 2026 21:24:13 +0000
+Message-ID: <538998.merged.1783373053@nixpkgs.nixlore.dev>
+In-Reply-To: <538998@nixpkgs.nixlore.dev>
+References: <538998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538719#issuecomment-4897729919
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538998
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Repos using npins should pin the Nixpkgs of their dev shell with `npins`, and thus have all users on the same npins version
+Merged into staging-next as 6dfef5ed7f7a2b423e461b827d08ef2c0a61306c.
