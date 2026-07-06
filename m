@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-rounded: 4.21.1 -> 4.20.1
-Date: Sun, 05 Jul 2026 17:24:03 +0000
-Message-ID: <518207.closed.1783272243@nixpkgs.nixlore.dev>
-In-Reply-To: <518207@nixpkgs.nixlore.dev>
-References: <518207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-clickhouse-datasource: 4.16.0 -> 4.22.1
+Date: Mon, 06 Jul 2026 10:33:47 +0000
+Message-ID: <518224.r4634990249@nixpkgs.nixlore.dev>
+In-Reply-To: <518224@nixpkgs.nixlore.dev>
+References: <518224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518207
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518224#pullrequestreview-4634990249
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
