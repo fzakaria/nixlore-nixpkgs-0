@@ -1,15 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: add maintainer
-Date: Mon, 06 Jul 2026 17:08:24 +0000
-Message-ID: <538747.merged.1783357704@nixpkgs.nixlore.dev>
-In-Reply-To: <538747@nixpkgs.nixlore.dev>
-References: <538747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jellyfin-desktop: fix video playback
+Date: Mon, 06 Jul 2026 17:10:57 +0000
+Message-ID: <539014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538747
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 375664067662e94b71f18858b2deaea2d983dc64.
+Bot-based backport to `release-26.05`, triggered by a label in #536760.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539014
+base-commit: b8e319966cbb832309c34e7e0101f7989d932a6f
