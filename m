@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kylecarbs" <kylecarbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopher64: fix build on aarch64-linux
-Date: Mon, 06 Jul 2026 16:22:00 +0000
-Message-ID: <536464.c4895115551@nixpkgs.nixlore.dev>
-In-Reply-To: <536464@nixpkgs.nixlore.dev>
-References: <536464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.33.9 -> 2.33.11
+Date: Mon, 06 Jul 2026 19:25:33 +0000
+Message-ID: <536389.r4639082320@nixpkgs.nixlore.dev>
+In-Reply-To: <536389@nixpkgs.nixlore.dev>
+References: <536389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536464#issuecomment-4895115551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536389#pullrequestreview-4639082320
+X-GitHub-Login: kylecarbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539006
+Approved.
+
+Reviewed-by: kylecarbs <kylecarbs@users.noreply.github.com>
