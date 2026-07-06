@@ -1,29 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia driver: unable to resume from suspend
-Date: Mon, 06 Jul 2026 20:28:13 +0000
-Message-ID: <539036.c4897322179@nixpkgs.nixlore.dev>
-In-Reply-To: <539036@nixpkgs.nixlore.dev>
-References: <539036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.jellyfin: 2.0.0 -> 2.1.0
+Date: Mon, 06 Jul 2026 20:32:07 +0000
+Message-ID: <538837.r4639550521@nixpkgs.nixlore.dev>
+In-Reply-To: <538837@nixpkgs.nixlore.dev>
+References: <538837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539036#issuecomment-4897322179
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538837#pullrequestreview-4639550521
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiskae you mean
+Approved.
 
-> Fixed a bug that could cause suspend and resume to fail on systems with runtime D3 (RTD3) power management enabled.
+## `nixpkgs-review` result
 
-?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Does that refer to:
+Command: `nixpkgs-review pr 538837`
+Commit: `312a307fa0f465fc1756482c265db04363f2b2c6`
 
-`powerManagement.enable = false;`
+---
+### `x86_64-linux`
 
-?
+  :white_check_mark: 1 package built:
 
-I had that issue before, so i disabled it: https://github.com/NixOS/nixpkgs/issues/476690#issuecomment-3764453096
+- kodiPackages.jellyfin
 
-I can confirm that it works now with 595.84.
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
