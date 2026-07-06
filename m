@@ -1,36 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchtitan: add missing test dependency expecttest
-Date: Mon, 06 Jul 2026 15:34:37 +0000
-Message-ID: <538987.c4894659126@nixpkgs.nixlore.dev>
-In-Reply-To: <538987@nixpkgs.nixlore.dev>
-References: <538987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.prometheus-fastapi-instrumentator: 7.1.0 -> 8.0.2
+Date: Mon, 06 Jul 2026 15:37:32 +0000
+Message-ID: <538898.merged.1783352252@nixpkgs.nixlore.dev>
+In-Reply-To: <538898@nixpkgs.nixlore.dev>
+References: <538898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538987#issuecomment-4894659126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538898
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538987`
-Commit: `29ed9ad47e2e655f01b3967686766954b8e8d2e3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.torchtitan
-- python314Packages.torchtitan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.torchtitan
-- python314Packages.torchtitan
+Merged into master as 237896cc13f6bad002cad18f755b213740932b97.
