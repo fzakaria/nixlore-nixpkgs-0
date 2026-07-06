@@ -1,48 +1,30 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailspring: no longer includes Mailspring.desktop
-Date: Mon, 06 Jul 2026 11:08:53 +0000
-Message-ID: <538021.c4892089250@nixpkgs.nixlore.dev>
-In-Reply-To: <538021@nixpkgs.nixlore.dev>
-References: <538021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.226.0 -> 0.229.0
+Date: Mon, 06 Jul 2026 11:14:40 +0000
+Message-ID: <537977.c4892137786@nixpkgs.nixlore.dev>
+In-Reply-To: <537977@nixpkgs.nixlore.dev>
+References: <537977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538021#issuecomment-4892089250
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537977#issuecomment-4892137786
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The icons are also not installed, and potentially other files from /share. For reference, the old package installed these files:
-```
-$ fd | grep share | grep -v 'share/mailspring'
-share/
-share/applications/
-share/applications/Mailspring.desktop
-share/doc/
-share/doc/mailspring/
-share/doc/mailspring/copyright
-share/icons/
-share/icons/hicolor/
-share/icons/hicolor/128x128/
-share/icons/hicolor/128x128/apps/
-share/icons/hicolor/128x128/apps/mailspring.png
-share/icons/hicolor/16x16/
-share/icons/hicolor/16x16/apps/
-share/icons/hicolor/16x16/apps/mailspring.png
-share/icons/hicolor/256x256/
-share/icons/hicolor/256x256/apps/
-share/icons/hicolor/256x256/apps/mailspring.png
-share/icons/hicolor/32x32/
-share/icons/hicolor/32x32/apps/
-share/icons/hicolor/32x32/apps/mailspring.png
-share/icons/hicolor/64x64/
-share/icons/hicolor/64x64/apps/
-share/icons/hicolor/64x64/apps/mailspring.png
-share/lintian/
-share/lintian/overrides/
-share/lintian/overrides/mailspring
-share/metainfo/
-share/metainfo/mailspring.appdata.xml
-share/pixmaps/
-share/pixmaps/mailspring.png
-```
+@xrelkd wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xrelkd is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
