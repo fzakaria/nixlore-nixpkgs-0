@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2026-07-06
-Date: Mon, 06 Jul 2026 23:21:30 +0000
-Message-ID: <539079.merged.1783380090@nixpkgs.nixlore.dev>
-In-Reply-To: <539079@nixpkgs.nixlore.dev>
-References: <539079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: fix missing runtime libxkbcommon; build lockbook-desktop
+Date: Mon, 06 Jul 2026 23:23:27 +0000
+Message-ID: <539096.c4898510730@nixpkgs.nixlore.dev>
+In-Reply-To: <539096@nixpkgs.nixlore.dev>
+References: <539096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539079
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539096#issuecomment-4898510730
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1868aee8af6df7cef3376a7573f4e18ce9186e11.
+kicked off nixpkgsreview
