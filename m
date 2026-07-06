@@ -1,17 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_ttf: 2.0.11-unstable-2024-04-23 -> 2.0.11-unstable-2026-07-05
-Date: Mon, 06 Jul 2026 21:31:03 +0000
-Message-ID: <538896.r4639878172@nixpkgs.nixlore.dev>
-In-Reply-To: <538896@nixpkgs.nixlore.dev>
-References: <538896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
+Date: Mon, 06 Jul 2026 21:44:46 +0000
+Message-ID: <538641.rc3532220585@nixpkgs.nixlore.dev>
+In-Reply-To: <538641.patch.2e80916977b0@nixpkgs.nixlore.dev>
+References: <538641@nixpkgs.nixlore.dev> <538641.patch.2e80916977b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538896#pullrequestreview-4639878172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#discussion_r3532220585
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -86,9 +83,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [
+> +    # testprocess: handle asynchronous exec failure for missing executables.
+> +    # On aarch64 QEMU-user under Nix sandbox, SDL_CreateProcess may return a
+> +    # process instead of failing synchronously.  Accept both paths.
+> +    # https://github.com/libsdl-org/SDL/pull/15938
+> +    ./testprocess-async-exec-failure.patch
+> +  ];
+> +
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+it seems the PR is merged, can you `fetchpatch` this?
