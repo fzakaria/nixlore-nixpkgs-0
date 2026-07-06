@@ -1,31 +1,17 @@
-From: "Pradyuman Vig" <me@pmn.co>
+From: "elesiuta" <elesiuta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update email for pradyuman
-Date: Mon, 06 Jul 2026 05:33:47 +0000
-Message-ID: <538873.patch.5445a8e25378@nixpkgs.nixlore.dev>
-In-Reply-To: <538873@nixpkgs.nixlore.dev>
-References: <538873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picosnitch: 2.1.1 -> 2.1.2
+Date: Mon, 06 Jul 2026 05:34:15 +0000
+Message-ID: <538870.r4633102409@nixpkgs.nixlore.dev>
+In-Reply-To: <538870@nixpkgs.nixlore.dev>
+References: <538870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538873/commits/5445a8e25378ffc2accad6808a54df7acbc98459
-X-GitHub-Login: pradyuman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538870#pullrequestreview-4633102409
+X-GitHub-Login: elesiuta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 94da1f4183bf..aecb6f56a428 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22466,7 +22466,7 @@
-     githubId = 38916722;
-   };
-   pradyuman = {
--    email = "me@pradyuman.co";
-+    email = "me@pmn.co";
-     github = "pradyuman";
-     githubId = 9904569;
-     name = "Pradyuman Vig";
+Reviewed-by: elesiuta <elesiuta@users.noreply.github.com>
