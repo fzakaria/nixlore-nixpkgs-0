@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-core: 0.14.12 -> 0.14.14
-Date: Sun, 05 Jul 2026 18:15:57 +0000
-Message-ID: <482900.closed.1783275357@nixpkgs.nixlore.dev>
-In-Reply-To: <482900@nixpkgs.nixlore.dev>
-References: <482900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
+Date: Mon, 06 Jul 2026 13:57:57 +0000
+Message-ID: <482695.c4893647035@nixpkgs.nixlore.dev>
+In-Reply-To: <482695@nixpkgs.nixlore.dev>
+References: <482695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482900
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#issuecomment-4893647035
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@khaneliman all marked issues should be fixed now
