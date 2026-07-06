@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kortschak" <kortschak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-sqlite: 3.0.3 -> 3.1.0a1
-Date: Mon, 06 Jul 2026 00:29:23 +0000
-Message-ID: <531727.closed.1783297763@nixpkgs.nixlore.dev>
-In-Reply-To: <531727@nixpkgs.nixlore.dev>
-References: <531727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] backintime-common: Add dependency on fuse3
+Date: Mon, 06 Jul 2026 01:45:34 +0000
+Message-ID: <531961.c4888435492@nixpkgs.nixlore.dev>
+In-Reply-To: <531961@nixpkgs.nixlore.dev>
+References: <531961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531727
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531961#issuecomment-4888435492
+X-GitHub-Login: kortschak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is thee something that needs to be done to get this merged? https://github.com/NixOS/nixpkgs/pull/531961#pullrequestreview-4497904854 appears to be blocking it.
