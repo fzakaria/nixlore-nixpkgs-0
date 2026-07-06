@@ -1,31 +1,15 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsx: update homepage
-Date: Mon, 06 Jul 2026 06:13:25 +0000
-Message-ID: <538881.patch.06081dce2708@nixpkgs.nixlore.dev>
-In-Reply-To: <538881@nixpkgs.nixlore.dev>
-References: <538881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 1.282.0 -> 1.284.0
+Date: Mon, 06 Jul 2026 06:15:36 +0000
+Message-ID: <538866.merged.1783318536@nixpkgs.nixlore.dev>
+In-Reply-To: <538866@nixpkgs.nixlore.dev>
+References: <538866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538881/commits/06081dce2708fe91c8a69081e4b9da5b811f6899
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538866
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/tsx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ts/tsx/package.nix b/pkgs/by-name/ts/tsx/package.nix
-index fe2f2b9c289a..aea6ac539008 100644
---- a/pkgs/by-name/ts/tsx/package.nix
-+++ b/pkgs/by-name/ts/tsx/package.nix
-@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "TypeScript Execute (tsx): The easiest way to run TypeScript in Node.js";
--    homepage = "https://tsx.is";
-+    homepage = "https://tsx.hirok.io/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       sdedovic
+Merged into master as 9f574b0ef89e70d149a47c1784cee2f72abaeac8.
