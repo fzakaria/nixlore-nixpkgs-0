@@ -1,81 +1,48 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.fuse3: init at 3.10.0
-Date: Mon, 06 Jul 2026 05:57:03 +0000
-Message-ID: <538880.patch.e31461c02c11@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.gapi-ocaml:_0.4.8_=E2=86=92_0.4.9?=
+Date: Mon, 06 Jul 2026 05:57:04 +0000
+Message-ID: <538880.patch.64f4a892cf01@nixpkgs.nixlore.dev>
 In-Reply-To: <538880@nixpkgs.nixlore.dev>
 References: <538880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538880/commits/e31461c02c110bea33623f80802ed2909af54d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538880/commits/64f4a892cf01d1f967c1ddc6e0f09e69a16ac55e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/fuse3/default.nix           | 40 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/fuse3/default.nix
+ pkgs/development/ocaml-modules/gapi-ocaml/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/fuse3/default.nix b/pkgs/development/ocaml-modules/fuse3/default.nix
-new file mode 100644
-index 000000000000..836ccb01cc1b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/fuse3/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildDunePackage,
-+  camlidl,
-+  dune-configurator,
-+  pkg-config,
-+  fuse3,
-+}:
-+
-+buildDunePackage (finalAttrs: {
-+  pname = "fuse3";
-+  version = "3.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "astrada";
-+    repo = "ocamlfuse";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xy3Jf4GTQP3vM6vRxBAeOIASWRuoNdlbt91eCco2zMg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    camlidl
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ dune-configurator ];
-+
-+  propagatedBuildInputs = [
-+    camlidl
-+    fuse3
-+  ];
-+
-+  meta = {
-+    description = "OCaml bindings for libfuse 3";
-+    homepage = "https://github.com/astrada/ocamlfuse/";
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+index a6bec8a069cb..accd07f110af 100644
+--- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
++++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "gapi-ocaml";
+-  version = if lib.versionAtLeast cryptokit.version "1.21" then "0.4.8" else "0.4.7";
++  version = if lib.versionAtLeast cryptokit.version "1.21" then "0.4.9" else "0.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "astrada";
+@@ -21,7 +21,7 @@ buildDunePackage (finalAttrs: {
+     hash =
+       {
+         "0.4.7" = "sha256-uQJfrgF0oafURlamHslt9hX9MP4vFeVqDhuX7T/kjiY=";
+-        "0.4.8" = "sha256-RvHcse3ech8BwnR0Kd1oE5ycAdSBpeQ0IGAp9egFbBY=";
++        "0.4.9" = "sha256-UWoWWpCAKCNEwEFO4UBXrTO49QyxLXrulDHX6dGr0z4=";
+       }
+       ."${finalAttrs.version}";
+   };
+@@ -42,6 +42,7 @@ buildDunePackage (finalAttrs: {
+     description = "OCaml client for google services";
+     homepage = "https://github.com/astrada/gapi-ocaml";
+     license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl2Plus;
-+  };
-+})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 974759c5491b..8b143f80b45c 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -710,6 +710,10 @@ let
- 
-         functory = callPackage ../development/ocaml-modules/functory { };
- 
-+        fuse3 = callPackage ../development/ocaml-modules/fuse3 {
-+          inherit (pkgs) fuse3;
-+        };
-+
-         ### G ###
- 
-         gapi-ocaml = callPackage ../development/ocaml-modules/gapi-ocaml { };
+     maintainers = with lib.maintainers; [ bennofs ];
+   };
+ })
