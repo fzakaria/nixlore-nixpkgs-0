@@ -1,49 +1,38 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] expat: 2.8.1 -> 2.8.2
-Date: Mon, 06 Jul 2026 11:54:36 +0000
-Message-ID: <538950.patch.5b76ceaeab66@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] socat: 1.8.1.1 -> 1.8.1.2
+Date: Mon, 06 Jul 2026 11:54:37 +0000
+Message-ID: <538950.patch.712d9330c972@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/5b76ceaeab664bb245afd6f2ab71034f3064573b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/712d9330c972cf6baac9626aea09536c585e8167
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.hartwork.org/posts/expat-2-8-2-released/
-changelog: https://github.com/libexpat/libexpat/blob/R_2_8_2/expat/Changes
-diff: https://github.com/libexpat/libexpat/compare/R_2_8_1...R_2_8_2
-
-Fixes: CVE-2026-50219, CVE-2026-56131, CVE-2026-56132, CVE-2026-56403,
-       CVE-2026-56404, CVE-2026-56405, CVE-2026-56406, CVE-2026-56407,
-       CVE-2026-56408, CVE-2026-56409, CVE-2026-56410, CVE-2026-56411,
-       CVE-2026-56412
-(cherry picked from commit 64274e3429a380ed40d984556ec33db0534a9db0)
+Changes: http://www.dest-unreach.org/socat/CHANGES
+(cherry picked from commit 2a567867307bdff584db00ba93b9a6d320ad136b)
 ---
- pkgs/by-name/ex/expat/package.nix | 4 ++--
+ pkgs/by-name/so/socat/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 78ff9e9253b0..72459e1c2ac6 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
+diff --git a/pkgs/by-name/so/socat/package.nix b/pkgs/by-name/so/socat/package.nix
+index 40f1308046a3..e4e6a23e58ed 100644
+--- a/pkgs/by-name/so/socat/package.nix
++++ b/pkgs/by-name/so/socat/package.nix
+@@ -11,11 +11,11 @@
  
- let
--  version = "2.8.1";
-+  version = "2.8.2";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-ELGV7ngWCpCDiBgKj+NgPU6aEvR1X79fOBayOp11DaA=";
-+    hash = "sha256-OtibhYjmZEvU5JmBSA1IshKJ7rvNTwoaSvscKfmbarQ=";
+ stdenv.mkDerivation rec {
+   pname = "socat";
+-  version = "1.8.1.1";
++  version = "1.8.1.2";
+ 
+   src = fetchurl {
+     url = "http://www.dest-unreach.org/socat/download/socat-${version}.tar.bz2";
+-    hash = "sha256-Xrxja39CcFP5iAZpZSFlOmFMfgZGSRA1PL9U4jJ63Bs=";
++    hash = "sha256-Dht+rAxuPW+k1Vtjx/zd8D9KLqpZ+pOx8w3Cxz1Cqg0=";
    };
  
-   strictDeps = true;
+   postPatch = ''
