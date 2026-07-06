@@ -1,44 +1,43 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nodejs_24: limit pinning of LLVM to darwin
-Date: Mon, 06 Jul 2026 11:55:07 +0000
-Message-ID: <538950.patch.5d05c97bb673@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] nodejs_24: fix typo in derivation
+Date: Mon, 06 Jul 2026 11:55:08 +0000
+Message-ID: <538950.patch.46592fb1803b@nixpkgs.nixlore.dev>
 In-Reply-To: <538950@nixpkgs.nixlore.dev>
 References: <538950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/5d05c97bb67364c469fd81eda29e6e400aa986d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950/commits/46592fb1803bf353c10bc12a17da70ce50f05b15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22eda77d98d8ce851be280be2310a53405e136f2)
+(cherry picked from commit 38c44143d78644394f0b50c5695904c58e33c213)
 ---
- pkgs/development/web/nodejs/v24.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/web/nodejs/v24.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index ca6a16ddf1ba..823cd488c5b8 100644
+index 823cd488c5b8..3388b484ebe8 100644
 --- a/pkgs/development/web/nodejs/v24.nix
 +++ b/pkgs/development/web/nodejs/v24.nix
-@@ -9,11 +9,15 @@
+@@ -9,15 +9,16 @@
  }:
  
  let
--  buildNodejs = callPackage ./nodejs.nix {
--    inherit openssl;
--    python = python3;
--    stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
--  };
-+  buildNodejs =
-+    callPackage ./nodejs.nix {
-+      inherit openssl;
-+      python = python3;
+-  buildNodejs =
+-    callPackage ./nodejs.nix {
++  buildNodejs = callPackage ./nodejs.nix (
++    {
+       inherit openssl;
+       python = python3;
+     }
+     // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+       # libcxx21 makes FD tracking unreliable on Darwin. Pinning to libcxx20:
+       stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
+-    };
 +    }
-+    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+      # libcxx21 makes FD tracking unreliable on Darwin. Pinning to libcxx20:
-+      stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
-+    };
++  );
  
    gypPatches =
      if stdenv.buildPlatform.isDarwin then
