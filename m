@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jellyfin-desktop: fix video playback
-Date: Mon, 06 Jul 2026 17:10:57 +0000
-Message-ID: <539014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-desktop: fix video playback
+Date: Mon, 06 Jul 2026 17:10:58 +0000
+Message-ID: <539014.patch.31b9387dfd18@nixpkgs.nixlore.dev>
+In-Reply-To: <539014@nixpkgs.nixlore.dev>
+References: <539014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539014/commits/31b9387dfd18e51be83fc681a6f47152906f2547
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536760.
+Set QTWEBENGINE_FORCE_USE_GBM to 0 to fix/work around a severe video
+playback bug.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+The fix is copied from
+https://github.com/NixOS/nixpkgs/issues/519073#issuecomment-4434887630
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Fixes https://github.com/nixos/nixpkgs/issues/519073 ("jellyfin-desktop: video no longer plays")
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 52d502602a07a4d5fe3201733dbf99ef35396cef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539014
-base-commit: b8e319966cbb832309c34e7e0101f7989d932a6f
+ pkgs/by-name/je/jellyfin-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
+index 0c62dc24ed2d..4a2c0f1251aa 100644
+--- a/pkgs/by-name/je/jellyfin-desktop/package.nix
++++ b/pkgs/by-name/je/jellyfin-desktop/package.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
+   qtWrapperArgs = [
+     "--set QT_STYLE_OVERRIDE Fusion"
+     "--set NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
++    # Disable hardware acceleration to fix severe flickering in video playback.
++    "--set-default QTWEBENGINE_FORCE_USE_GBM 0"
+   ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
