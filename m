@@ -1,40 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.vectorchord: disable avx512vnni support
-Date: Mon, 06 Jul 2026 17:07:03 +0000
-Message-ID: <538998.r4638110867@nixpkgs.nixlore.dev>
-In-Reply-To: <538998@nixpkgs.nixlore.dev>
-References: <538998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: add maintainer
+Date: Mon, 06 Jul 2026 17:08:24 +0000
+Message-ID: <538747.merged.1783357704@nixpkgs.nixlore.dev>
+In-Reply-To: <538747@nixpkgs.nixlore.dev>
+References: <538747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538998#pullrequestreview-4638110867
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538747
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538998 --additional-package postgresql14Packages.vectorchord.tests --additional-package postgresql17Packages.vectorchord.tests --additional-package postgresql16Packages.vectorchord.tests --additional-package postgresql19Packages.vectorchord.tests --additional-package postgresql18Packages.vectorchord.tests --additional-package postgresql15Packages.vectorchord.tests`
-Commit: `1ed61918a93f0fdef1f66d72faccf25b61d75cff`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- postgresql19Packages.vectorchord.tests.extension
-
-  :white_check_mark: 10 packages built:
-
-- postgresql14Packages.vectorchord
-- postgresql14Packages.vectorchord.tests.extension
-- postgresql15Packages.vectorchord
-- postgresql15Packages.vectorchord.tests.extension
-- postgresql16Packages.vectorchord
-- postgresql16Packages.vectorchord.tests.extension
-- postgresql17Packages.vectorchord
-- postgresql17Packages.vectorchord.tests.extension
-- postgresqlPackages.vectorchord (postgresql18Packages.vectorchord)
-- postgresql18Packages.vectorchord.tests.extension
+Merged into master as 375664067662e94b71f18858b2deaea2d983dc64.
