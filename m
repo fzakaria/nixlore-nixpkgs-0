@@ -1,30 +1,39 @@
 From: "kinnrai" <me@kinnrai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stats: add kinnrai to maintainer
-Date: Mon, 06 Jul 2026 17:44:15 +0000
-Message-ID: <539025.patch.0fa5cf35d656@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stats: fix missing app icon
+Date: Mon, 06 Jul 2026 17:44:16 +0000
+Message-ID: <539025.patch.8654dc424fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <539025@nixpkgs.nixlore.dev>
 References: <539025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539025/commits/0fa5cf35d656c986047e100085dcd828adec42b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539025/commits/8654dc424fb58b2d109a59442bd2188e4661b9c6
 X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stats/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/st/stats/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 0825a624f088..130053230bab 100644
+index 130053230bab..3cb77f8bf21a 100644
 --- a/pkgs/by-name/st/stats/package.nix
 +++ b/pkgs/by-name/st/stats/package.nix
-@@ -350,6 +350,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       FlameFlag
-       emilytrau
-+      kinnrai
-     ];
-     platforms = lib.platforms.darwin;
-   };
+@@ -46,6 +46,8 @@ let
+     toPlist {
+       CFBundleDevelopmentRegion = "en";
+       CFBundleExecutable = "Stats";
++      CFBundleIconFile = "AppIcon";
++      CFBundleIconName = "AppIcon";
+       CFBundleIdentifier = "eu.exelban.Stats";
+       CFBundleInfoDictionaryVersion = "6.0";
+       CFBundleName = "Stats";
+@@ -317,6 +319,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --platform macosx \
+       --minimum-deployment-target 14.0 \
+       --app-icon AppIcon \
++      --output-partial-info-plist /dev/null \
+       "Stats/Supporting Files/Assets.xcassets"
+ 
+     # Copy localization files
