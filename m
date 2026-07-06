@@ -1,46 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sparkle: 1.26.5 -> 1.26.6
-Date: Mon, 06 Jul 2026 09:03:24 +0000
-Message-ID: <538913.patch.eaf07c74500a@nixpkgs.nixlore.dev>
-In-Reply-To: <538913@nixpkgs.nixlore.dev>
-References: <538913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyline: init at 1.11.0
+Date: Mon, 06 Jul 2026 09:05:45 +0000
+Message-ID: <538842.c4890987792@nixpkgs.nixlore.dev>
+In-Reply-To: <538842@nixpkgs.nixlore.dev>
+References: <538842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538913/commits/eaf07c74500a1da9a11e004c90660ea9bf58fe6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538842#issuecomment-4890987792
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sparkle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
-index 873c7b9b229c..dfc94a9a5245 100644
---- a/pkgs/by-name/sp/sparkle/package.nix
-+++ b/pkgs/by-name/sp/sparkle/package.nix
-@@ -41,20 +41,20 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sparkle";
--  version = "1.26.5";
-+  version = "1.26.6";
- 
-   src = fetchFromGitHub {
-     owner = "xishang0128";
-     repo = "sparkle";
-     tag = finalAttrs.version;
--    hash = "sha256-b4SidOlMDSi+DdbuF3LmOMlQTSBxd2CAf9oshYGXWrQ=";
-+    hash = "sha256-IFK7rhT3i+Qct0FIEYFbgQpJ5cjS7JMKd2tmOq5ZSNg=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-UrMzBinZsTfZigkPMOySJ/Yjskh6Csna1M6XpBpq0vI=";
-+    hash = "sha256-H8RR1QtWLZC2oKPEwB7BR7947kTQmZB/gZBGYMtqSKU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538842`
+Commit: `0c384792461e7237a8df0c44e347b51edb64bf6b`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- flyline
+
+---
+
+flyline
+<pre>Test failed for Bash version: 3.2.57: No such file or directory (os error 2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- test_bash_5_0 stdout ----
+Testing Bash version: 5.0
+
+thread &#x27;test_bash_5_0&#x27; (3966) panicked at tests/docker_integration_tests.rs:11:38:
+Test failed for Bash version: 5.0: No such file or directory (os error 2)
+
+failures:
+    test_bash_3_2_57
+    test_bash_4_4_18
+    test_bash_4_4_rc1
+    test_bash_5_0
+    test_bash_5_3
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test docker_integration_tests`</pre>
