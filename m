@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfrida-core: 17.9.1 -> 17.15.3
-Date: Mon, 06 Jul 2026 21:53:22 +0000
-Message-ID: <516415.merged.1783374802@nixpkgs.nixlore.dev>
-In-Reply-To: <516415@nixpkgs.nixlore.dev>
-References: <516415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django-jsonform: init at 2.23.2
+Date: Tue, 07 Jul 2026 16:43:36 +0000
+Message-ID: <516091.r4647170468@nixpkgs.nixlore.dev>
+In-Reply-To: <516091@nixpkgs.nixlore.dev>
+References: <516091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516415
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516091#pullrequestreview-4647170468
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1757b7c63e7cbc948b887da6eb2ded8741990cb4.
+Changes requested.
+
+> disclaimer i used a coding agent in the creation of this patch.
+
+Thank you for disclosing it in the PR message.
+
+Please disclose your use of coding agent also in the commit message in accordance with the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
