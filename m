@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boschshcpy: 0.3.19 -> 0.4.8
-Date: Tue, 07 Jul 2026 16:05:58 +0000
-Message-ID: <539318.patch.fd28513695eb@nixpkgs.nixlore.dev>
-In-Reply-To: <539318@nixpkgs.nixlore.dev>
-References: <539318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: Use null for IMAGE_VERSION
+Date: Tue, 07 Jul 2026 16:06:03 +0000
+Message-ID: <539257.rc3537950030@nixpkgs.nixlore.dev>
+In-Reply-To: <539257.rc3536606470@nixpkgs.nixlore.dev>
+References: <539257@nixpkgs.nixlore.dev> <539257.rc3536606470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539318/commits/fd28513695eb6b03fdd765ed65cc6f92b6014b37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539257#discussion_r3537950030
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
 
-diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
-index ece66bd6adc4..40e93be1c24d 100644
---- a/pkgs/development/python-modules/boschshcpy/default.nix
-+++ b/pkgs/development/python-modules/boschshcpy/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boschshcpy";
--  version = "0.3.19";
-+  version = "0.4.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tschamm";
-     repo = "boschshcpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VgARhj/RFwEgiP09eQBoCDpEggR6IQTF14klFUNAQ7U=";
-+    hash = "sha256-VYraW9zeTQn2fvc1pdpF8Tx+iFRxoNQ6b98VphGao7k=";
-   };
- 
-   build-system = [ setuptools ];
+I *think* that
+
+```nix
+{
+  ...
+  ${if config.system.image.version != null then "IMAGE_VERSION" else null} = config.system.image.version;
+}
+```
+should be faster, but idk how much it matters
