@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xaltsc" <hey+dev@xaltsc.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] kbd-ergol: init at 0-unstable-2026-07-03
-Date: Tue, 07 Jul 2026 20:50:19 +0000
-Message-ID: <539383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xaltsc
+Date: Tue, 07 Jul 2026 20:50:20 +0000
+Message-ID: <539383.patch.9a045dc874a1@nixpkgs.nixlore.dev>
+In-Reply-To: <539383@nixpkgs.nixlore.dev>
+References: <539383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539383/commits/9a045dc874a12b337227a6fa111aebd7757f65af
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538175.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0e27a2c56c86ad4b887ccc8c3fa33b80e51c5bb1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539383
-base-commit: 48e51cdc7e7d22e4968d585377849349d5eb0181
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bc3cf1caad59..49ec714fc18f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29991,6 +29991,13 @@
+     github = "x807x";
+     githubId = 86676478;
+   };
++  xaltsc = {
++    email = "hey+dev@xaltsc.dev";
++    matrix = "@xaltsc:matrix.org";
++    name = "xaltsc";
++    github = "xaltsc";
++    githubId = 41400742;
++  };
+   xanderio = {
+     name = "Alexander Sieg";
+     email = "alex@xanderio.de";
