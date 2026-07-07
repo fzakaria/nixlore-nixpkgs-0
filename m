@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-avahi-cname: init at 2.6.1
-Date: Tue, 07 Jul 2026 16:28:32 +0000
-Message-ID: <539077.c4906039218@nixpkgs.nixlore.dev>
-In-Reply-To: <539077@nixpkgs.nixlore.dev>
-References: <539077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] apacheKafka: 4.2.1 and 4.3.1 bumps and cleanup
+Date: Tue, 07 Jul 2026 16:29:23 +0000
+Message-ID: <539312.merged.1783441763@nixpkgs.nixlore.dev>
+In-Reply-To: <539312@nixpkgs.nixlore.dev>
+References: <539312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539077#issuecomment-4906039218
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539312
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like a `__darwinAllowLocalNetworking` is needed
-
-Strangely, I wasn't able to repro the failure. I went ahead and added it, let's see if you get any better results.
-
-Did you try this with the sandbox relaxed or off? Hydra disables the sandbox for Darwin builds.
+Merged into master as 6b3ec8cf2aa4aba184f330923cba490d61dd3bbc.
