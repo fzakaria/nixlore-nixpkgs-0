@@ -1,44 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_5: 5.2.15 -> 5.2.16
-Date: Tue, 07 Jul 2026 15:50:18 +0000
-Message-ID: <539311.patch.23ba66b604f6@nixpkgs.nixlore.dev>
-In-Reply-To: <539311@nixpkgs.nixlore.dev>
-References: <539311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] apacheKafka: 4.2.1 and 4.3.1 bumps and cleanup
+Date: Tue, 07 Jul 2026 15:51:56 +0000
+Message-ID: <539312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539311/commits/23ba66b604f6737fa6408c15afa3c21f875f4e85
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539312
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.2/releases/5.2.16/
-https://www.djangoproject.com/weblog/2026/jul/07/security-releases/
+Kafka release bumps and cleanup for no longer supported versions.
 
-Fixes: CVE-2026-48588, CVE-2026-53877, CVE-2026-53878
-(cherry picked from commit 4dea9ea7c2c0d6656c78a256eb1068a869692b62)
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [X] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 273b61da19c9..74dff79704f1 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.2.15";
-+  version = "5.2.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "django";
-     tag = version;
--    hash = "sha256-K9yFHr3IkVNMqoeumESszVlju2fW2r8hS8z6M2OdVpE=";
-+    hash = "sha256-DZa3OkqnrgXp1A/HerKYdUdanvi5jxHndo1DV4RVs0M=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/539312
+base-commit: 6058d18ccd5f9886242fdcce11d6adc739d09fcf
