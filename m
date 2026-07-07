@@ -1,17 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fauxmight" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.12.0 -> 2.12.1
-Date: Tue, 07 Jul 2026 20:30:05 +0000
-Message-ID: <539176.r4648685023@nixpkgs.nixlore.dev>
-In-Reply-To: <539176@nixpkgs.nixlore.dev>
-References: <539176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webull-desktop: correct issue #537123
+Date: Tue, 07 Jul 2026 20:30:20 +0000
+Message-ID: <539378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539176#pullrequestreview-4648685023
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539378
+X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+curl-8.10.0 (dependency built in this derivation) in its original derivation had no patches.  Current patches to curl do not cleanly apply to 8.10.0 and are not applicable to 8.10.0
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+## Things done
+Modify `[patches]` so that ONLY the `curl-gnutls-keep-symbols-compatible.patch` is applied.
+Fixes new failure to build since `nixpkgs` commit 3fcd08a
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539378
+base-commit: 7e8f898f2fdd6f32b15a966e0e232effef5db6fa
