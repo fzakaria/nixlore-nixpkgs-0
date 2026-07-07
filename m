@@ -1,17 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/akkoma: fix mistake in manual
-Date: Tue, 07 Jul 2026 09:02:27 +0000
-Message-ID: <538772.c4902053919@nixpkgs.nixlore.dev>
-In-Reply-To: <538772@nixpkgs.nixlore.dev>
-References: <538772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: fix darwin build
+Date: Tue, 07 Jul 2026 09:09:14 +0000
+Message-ID: <538827.c4902112018@nixpkgs.nixlore.dev>
+In-Reply-To: <538827@nixpkgs.nixlore.dev>
+References: <538827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538772#issuecomment-4902053919
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538827#issuecomment-4902112018
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the correction.
+> Looks good to me! Could this benefit from an upstream change or is this Nix build specific?
 
-I checked my own Akkoma configuration and noticed that I had also been using `mkTuple` wrapped in some functional construction, but I failed to update the module documentation accordingly.
+this is nix build specific. I would like to make build env more like upstream build environment in the long term
