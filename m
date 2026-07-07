@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] azure-cli-extensions.blueprint: 1.0.0b2 -> 1.0.0b3
-Date: Tue, 07 Jul 2026 09:42:49 +0000
-Message-ID: <539213.patch.6d87d2e89121@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] azure-cli-extensions.front-door: 2.2.0 -> 2.3.0
+Date: Tue, 07 Jul 2026 09:42:50 +0000
+Message-ID: <539213.patch.9852fd467b35@nixpkgs.nixlore.dev>
 In-Reply-To: <539213@nixpkgs.nixlore.dev>
 References: <539213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539213/commits/6d87d2e8912144d06c1e1431b7d3891046efd940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539213/commits/9852fd467b35305f47a889aec73191bb421c337d
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 7a7f34fb3065..9ef463df4b7d 100644
+index 9ef463df4b7d..d50c3cf408fa 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -197,9 +197,9 @@
+@@ -540,9 +540,9 @@
    },
-   "blueprint": {
-     "pname": "blueprint",
--    "version": "1.0.0b2",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/blueprint-1.0.0b2-py3-none-any.whl",
--    "hash": "sha256-KVtkhYL1+HnnJnmZt7AtZpfFvve/hcpmFw2EfzSHGLc=",
-+    "version": "1.0.0b3",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/blueprint-1.0.0b3-py3-none-any.whl",
-+    "hash": "sha256-ZCw3lQztIN8b5Yk5DwGLUl4AMzVVyh+ZWnXAZLYAthY=",
-     "description": "Microsoft Azure Command-Line Tools Blueprint Extension"
+   "front-door": {
+     "pname": "front-door",
+-    "version": "2.2.0",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/front_door-2.2.0-py3-none-any.whl",
+-    "hash": "sha256-5vj/OzbfMmv/SI8qS659o+QiMfPofoBCJR/mQV3XZNE=",
++    "version": "2.3.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/front_door-2.3.0-py3-none-any.whl",
++    "hash": "sha256-+Uq7J4afgPBzdZ1mt+ryCt/zeqqxQjS16nbVfjwGleU=",
+     "description": "Manage networking Front Doors"
    },
-   "carbon": {
+   "fzf": {
