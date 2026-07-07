@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python3Packages.azure-mgmt-servicefabricmanagedclusters: 2.0.0 -> 2.1.0b3
-Date: Tue, 07 Jul 2026 09:42:34 +0000
-Message-ID: <539213.patch.2caaa322eda4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] azure-cli: 2.87.0 -> 2.88.0
+Date: Tue, 07 Jul 2026 09:42:35 +0000
+Message-ID: <539213.patch.3c4d30189123@nixpkgs.nixlore.dev>
 In-Reply-To: <539213@nixpkgs.nixlore.dev>
 References: <539213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539213/commits/2caaa322eda4a77f8fffba2721809473160fddd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539213/commits/3c4d30189123963b35bc584af1851a7b208cf727
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../azure-mgmt-servicefabricmanagedclusters/default.nix    | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/az/azure-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
-index 2d5ce361f696..d1d19196d78a 100644
---- a/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
-@@ -10,12 +10,13 @@
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index 17bf6dfa2a85..5a54e47c1eb3 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -26,14 +26,14 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-servicefabricmanagedclusters";
--  version = "2.0.0";
-+  version = "2.1.0b3";
-   pyproject = true;
+ let
+-  version = "2.87.0";
++  version = "2.88.0";
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Bw+pMc0H9Gk8t4vaaOgwSMZ/zqzUJHGZ7keH+ylZnVw=";
-+    pname = "azure_mgmt_servicefabricmanagedclusters";
-+    inherit version;
-+    hash = "sha256-52i8y0V2qy3yDP/mJi7zATE0+qi5H+F8Zcjnoc2qQTU=";
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     tag = "azure-cli-${version}";
+-    hash = "sha256-08GmSGjPt+veulW6d/03bKUeyhedQ0JfsFT9VDkaQ7w=";
++    hash = "sha256-9lDDzUuON1fkZzvV6oAzUOZcf+t7biDzPFufZIYQrAY=";
    };
  
-   build-system = [ setuptools ];
+   # put packages that needs to be overridden in the py package scope
