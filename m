@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlp5: 8.05.01 -> 8.05.02
-Date: Tue, 07 Jul 2026 11:26:57 +0000
-Message-ID: <537248.merged.1783423617@nixpkgs.nixlore.dev>
-In-Reply-To: <537248@nixpkgs.nixlore.dev>
-References: <537248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.sessionist: unstable-2017-12-03 -> unstable-2023-05-02
+Date: Tue, 07 Jul 2026 11:27:44 +0000
+Message-ID: <537529.c4903257434@nixpkgs.nixlore.dev>
+In-Reply-To: <537529@nixpkgs.nixlore.dev>
+References: <537529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537248
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537529#issuecomment-4903257434
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423c179000cd8ad7537183251f7515c5e65c1b59.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7194
