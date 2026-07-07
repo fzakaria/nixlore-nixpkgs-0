@@ -1,15 +1,27 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
-Date: Tue, 07 Jul 2026 16:12:47 +0000
-Message-ID: <539305.c4905897463@nixpkgs.nixlore.dev>
-In-Reply-To: <539305@nixpkgs.nixlore.dev>
-References: <539305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn-webview-qt: 1.2.3 -> 1.3.0
+Date: Tue, 07 Jul 2026 16:12:49 +0000
+Message-ID: <539313.c4905897828@nixpkgs.nixlore.dev>
+In-Reply-To: <539313@nixpkgs.nixlore.dev>
+References: <539313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539305#issuecomment-4905897463
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539313#issuecomment-4905897828
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there some sort of consensus on whether a rename is allowed when an alias is provided?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539313`
+Commit: `64b6f7cbd970428f1a937d6c9556205d797fd8b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openfortivpn-webview-qt
