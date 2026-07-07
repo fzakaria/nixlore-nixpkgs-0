@@ -1,112 +1,57 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sabnzbd: add secretValues option
-Date: Tue, 07 Jul 2026 22:21:44 +0000
-Message-ID: <539396.patch.92c671367c21@nixpkgs.nixlore.dev>
-In-Reply-To: <539396@nixpkgs.nixlore.dev>
-References: <539396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 150.0.7871.46 -> 150.0.7871.100
+Date: Tue, 07 Jul 2026 22:24:44 +0000
+Message-ID: <539395.r4649401266@nixpkgs.nixlore.dev>
+In-Reply-To: <539395@nixpkgs.nixlore.dev>
+References: <539395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539396/commits/92c671367c21c8c0e578fac51dabd9412ea8d522
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539395#pullrequestreview-4649401266
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a more fine grained alternative to secretFiles.
+Approved.
 
-(cherry picked from commit 535f0c892030aac00155c12c834610df7bee9793)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539395 --additional-package nixosTests.chromium`
+Commit: `6b2d10b6303cdf310a4eafdf29a91c125fafc8fe`
+
 ---
- .../services/networking/sabnzbd/default.nix   | 28 +++++++++++++++++++
- nixos/tests/sabnzbd-module.nix                | 23 +++++++++++++++
- 2 files changed, 51 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
-index d4a894faf96f..41a50cc061db 100644
---- a/nixos/modules/services/networking/sabnzbd/default.nix
-+++ b/nixos/modules/services/networking/sabnzbd/default.nix
-@@ -164,6 +164,28 @@ in
-         default = [ ];
-       };
- 
-+      secretValues = mkOption {
-+        type = with types; attrsOf path;
-+        description = ''
-+          Attrset of patterns in the settings that should be replaced at
-+          runtime, just before the service starts, with values read from the
-+          given files. The files must be readable by the service user.
-+
-+          Compared to the secretFiles option, secretValues allows having the
-+          full settings structure in Nix, and only externalizing the secret
-+          values themselves.
-+        '';
-+        default = { };
-+        example = lib.literalExpression ''
-+          {
-+            "@my_server_password@" = "/run/secrets/my_server_password";
-+            "@my_server_username@" = "/run/secrets/my_server_username";
-+            "@sabnzbd_api_key@" = "/run/secrets/sabnzbd_api_key";
-+            "@sabnzbd_nzb_key@" = "/run/secrets/sabnzbd_nzb_key";
-+          }
-+        '';
-+      };
-+
-       allowConfigWrite = mkOption {
-         type = types.bool;
-         description = ''
-@@ -548,6 +570,12 @@ in
-             "''${files[@]}" \
-             > "$tmpfile"
- 
-+          ${lib.concatStringsSep "\n" (
-+            lib.mapAttrsToList (n: v: ''
-+              "${lib.getExe pkgs.replace-secret}" "${n}" "${v}" "$tmpfile"
-+            '') cfg.secretValues
-+          )}
-+
-           install -D \
-             -m ${if cfg.allowConfigWrite then "600" else "400"} \
-             -o '${cfg.user}' -g '${cfg.group}' \
-diff --git a/nixos/tests/sabnzbd-module.nix b/nixos/tests/sabnzbd-module.nix
-index 3eb9bd21e2ff..4398c5401832 100644
---- a/nixos/tests/sabnzbd-module.nix
-+++ b/nixos/tests/sabnzbd-module.nix
-@@ -105,6 +105,26 @@ in
-       };
-     };
- 
-+  nodes.with_secret_values =
-+    { pkgs, ... }:
-+    {
-+      config = {
-+        services.sabnzbd = {
-+          enable = true;
-+          settings = {
-+            misc.api_key = "@api_key@";
-+            misc.nzb_key = "@nzb_key@";
-+          };
-+          secretValues = {
-+            # Just for testing; don't use world readable files from the Nix
-+            # store in production!
-+            "@api_key@" = builtins.toFile "api_key" "dummyapikey";
-+            "@nzb_key@" = builtins.toFile "nzb_key" "dummynzbkey";
-+          };
-+        };
-+      };
-+    };
-+
-   testScript = ''
-     def wait_for_up(m):
-       m.wait_for_unit("sabnzbd.service")
-@@ -113,9 +133,12 @@ in
-     wait_for_up(machine)
-     wait_for_up(with_writeable_config)
-     wait_for_up(with_raw_config_file)
-+    wait_for_up(with_secret_values)
- 
-     machine.succeed("do_test")
-     with_writeable_config.succeed("do_test")
-     with_raw_config_file.succeed("do_test_2")
-+    with_secret_values.succeed("grep dummyapikey /var/lib/sabnzbd/sabnzbd.ini")
-+    with_secret_values.succeed("grep dummynzbkey /var/lib/sabnzbd/sabnzbd.ini")
-   '';
- }
+  :white_check_mark: 1 test built:
+
+- nixosTests.chromium
+
+  :white_check_mark: 23 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- decktape
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- repath-studio
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
