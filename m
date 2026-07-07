@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-pathfinder: 1.5.5 -> 1.5.6
-Date: Tue, 07 Jul 2026 08:56:03 +0000
-Message-ID: <538917.r4643339209@nixpkgs.nixlore.dev>
-In-Reply-To: <538917@nixpkgs.nixlore.dev>
-References: <538917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umu-launcher-unwrapped: 1.4.0 -> 1.4.1
+Date: Tue, 07 Jul 2026 09:01:37 +0000
+Message-ID: <539042.r4643386335@nixpkgs.nixlore.dev>
+In-Reply-To: <539042@nixpkgs.nixlore.dev>
+References: <539042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538917#pullrequestreview-4643339209
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539042#pullrequestreview-4643386335
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Confirmed package builds & was able to run a game with no pre-downloaded runtime or proton.
+
+Reviewed-by: LovingMelody <LovingMelody@users.noreply.github.com>
