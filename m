@@ -1,193 +1,41 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/47] rPackages: fix more builds
-Date: Tue, 07 Jul 2026 15:56:45 +0000
-Message-ID: <539315.patch.99ec020953b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/47] rPackages.npRmpi: fix build
+Date: Tue, 07 Jul 2026 15:56:46 +0000
+Message-ID: <539315.patch.ab1fe49f69d7@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/99ec020953b4d65293160e4328e2e1734d250ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/ab1fe49f69d70146e58acdbdd7df15844d12c8ea
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 58 ++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ pkgs/development/r-modules/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 0299cf27319b..2ebc1fc3929d 100644
+index 2ebc1fc3929d..16c0ecc93f62 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -516,11 +516,19 @@ let
-       pkg-config
-       libxml2 # for xml2-config
-     ];
-+    a5R = with pkgs; [
-+      cargo
-+      rustc
+@@ -777,6 +777,10 @@ let
+     ncdf4 = [ pkgs.netcdf ]; # for nc-config
+     neojags = [ pkgs.pkg-config ];
+     nloptr = [ pkgs.pkg-config ];
++    npRmpi = with pkgs; [
++      pkg-config
++      prrte
 +    ];
-     abn = with pkgs; [
-       gsl # for gsl-config
-       jags
-     ];
-     adimpro = [ pkgs.imagemagick ];
-+    ahocorasick = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     alcyon = with pkgs; [
-       cmake
-       which
-@@ -628,6 +636,10 @@ let
-       cargo
-       rustc
-     ];
-+    eulerr = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     exactextractr = [ pkgs.geos ]; # for geos-config
-     excursions = [ pkgs.gsl ]; # for gsl-config
-     fRLR = [ pkgs.gsl ]; # for gsl-config
-@@ -653,6 +665,10 @@ let
-     flan = [ pkgs.gsl ]; # for gsl-config
-     flint = [ pkgs.pkg-config ];
-     flowPeaks = [ pkgs.gsl ]; # for gsl-config
-+    fozziejoin = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     frailtyMMpen = [ pkgs.gsl ]; # for gsl-config
-     fraq = [ pkgs.pkg-config ];
-     fru = with pkgs; [
-@@ -684,6 +700,10 @@ let
-     gridmicrotex = [ pkgs.pkg-config ];
-     gsl = [ pkgs.gsl ]; # for gsl-config
-     gslnls = [ pkgs.gsl ]; # for gsl-config
-+    gtfsrealtime = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     h3o = with pkgs; [
-       cargo
-       rustc
-@@ -718,10 +738,15 @@ let
-       cmake
-       pkg-config
-     ];
-+    libimath = [ pkgs.cmake ];
-     libipldr = with pkgs; [
-       cargo
-       rustc
-     ];
-+    llmjson = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     lnmixsurv = [ pkgs.gsl ]; # for gsl-config
-     lpsymphony = with pkgs; [
-       pkg-config
-@@ -758,6 +783,10 @@ let
-       cargo
-       rustc
-     ];
-+    osmnxr = with pkgs; [
-+      cargo
-+      rustc
-+    ];
+     odbc = [ pkgs.pkg-config ];
+     opencv = [ pkgs.pkg-config ];
+     orbweaver = with pkgs; [
+@@ -1481,6 +1485,7 @@ let
+     ndjson = [ pkgs.zlib ];
+     neojags = [ pkgs.jags ];
+     nloptr = [ pkgs.nlopt ];
++    npRmpi = [ pkgs.mpi ];
+     odbc = [ pkgs.unixodbc ];
+     oligo = [ pkgs.zlib ];
      otelsdk = with pkgs; [
-       cmake
-       which
-@@ -770,6 +799,10 @@ let
-     pbdPROF = [ pkgs.mpi ];
-     pbdZMQ = [ pkgs.pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.which ];
-     pcaL1 = [ pkgs.pkg-config ];
-+    pdfsigner = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     pdftools = [ pkgs.pkg-config ];
-     pexm = [ pkgs.jags ];
-     phytools = [ pkgs.which ];
-@@ -803,12 +836,14 @@ let
-     rgdal = [ pkgs.gdal ]; # for gdal-config
-     rgeos = [ pkgs.geos ]; # for geos-config
-     ridge = [ pkgs.gsl ]; # for gsl-config
-+    rip_opencv = [ pkgs.pkg-config ];
-     rjags = [ pkgs.pkg-config ];
-     rlas = with pkgs; [
-       pkg-config
-       gdal # for gdal-config
-       geos # for geos-config
-     ];
-+    rlibkriging = [ pkgs.cmake ];
-     rmatio = [ pkgs.pkg-config ];
-     rnetcarto = [ pkgs.gsl ]; # for gsl-config
-     roxigraph = with pkgs; [
-@@ -848,6 +883,10 @@ let
-       rustc
-     ];
-     sbrl = [ pkgs.gsl ]; # for gsl-config
-+    sceua = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     scip = with pkgs; [
-       cmake
-       which
-@@ -866,6 +905,10 @@ let
-       rustc
-       which
-     ];
-+    smoothbp = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     socratadata = with pkgs; [
-       cargo
-       rustc
-@@ -873,6 +916,10 @@ let
-     sodium = [ pkgs.pkg-config ];
-     spate = [ pkgs.pkg-config ];
-     sphereTessellation = [ pkgs.pkg-config ];
-+    spopt = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     stpphawkes = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-     string2path = [ pkgs.cargo ];
-     stringfish = [ pkgs.pkg-config ];
-@@ -913,6 +960,10 @@ let
-       cargo
-       rustc
-     ];
-+    uuidx = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     vapour = with pkgs; [
-       pkg-config
-       gdal # for gdal-config
-@@ -1529,6 +1580,7 @@ let
-       bzip2
-     ];
-     ridge = [ pkgs.gsl ];
-+    rip_opencv = [ pkgs.opencv ];
-     rjags = [ pkgs.jags ];
-     rlas = with pkgs; [
-       proj
-@@ -2698,6 +2750,12 @@ let
-       patches = [ ./patches/rhdf5filters.patch ];
-     });
- 
-+    rlibkriging = old.rlibkriging.overrideAttrs (attrs: {
-+      preConfigure = ''
-+        patchShebangs tools/ src/libK/tools/
-+      '';
-+    });
-+
-     rmarkdown = old.rmarkdown.overrideAttrs (_: {
-       preConfigure = ''
-         substituteInPlace R/pandoc.R \
