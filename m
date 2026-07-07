@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop sprock
-Date: Tue, 07 Jul 2026 18:34:08 +0000
-Message-ID: <539349.c4907212748@nixpkgs.nixlore.dev>
-In-Reply-To: <539349@nixpkgs.nixlore.dev>
-References: <539349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: use oo7 for Secret portal
+Date: Tue, 07 Jul 2026 18:35:05 +0000
+Message-ID: <539086.c4907220341@nixpkgs.nixlore.dev>
+In-Reply-To: <539086@nixpkgs.nixlore.dev>
+References: <539086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539349#issuecomment-4907212748
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539086#issuecomment-4907220341
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sprock - manual review request (not in org)
+This PR should also be built upon #526624 ideally
