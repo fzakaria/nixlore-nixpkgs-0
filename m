@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
-Date: Tue, 07 Jul 2026 11:59:56 +0000
-Message-ID: <538919.c4903533535@nixpkgs.nixlore.dev>
-In-Reply-To: <538919@nixpkgs.nixlore.dev>
-References: <538919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: allow overriding default ssh opts via environment
+Date: Tue, 07 Jul 2026 12:06:30 +0000
+Message-ID: <538973.r4644896153@nixpkgs.nixlore.dev>
+In-Reply-To: <538973@nixpkgs.nixlore.dev>
+References: <538973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#issuecomment-4903533535
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538973#pullrequestreview-4644896153
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After my last rebase, `siyuan` got updated to `pnpm_11` and kept `fetcherVersion = 3`, now that's also fixed.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
