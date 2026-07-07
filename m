@@ -1,42 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tencentcloud-sdk-python: 3.1.128 -> 3.1.129
-Date: Tue, 07 Jul 2026 23:55:19 +0000
-Message-ID: <539415.patch.bbec5a4309c4@nixpkgs.nixlore.dev>
-In-Reply-To: <539415@nixpkgs.nixlore.dev>
-References: <539415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] azure-cli: 2.87.0 -> 2.88.0
+Date: Tue, 07 Jul 2026 23:55:26 +0000
+Message-ID: <539213.c4910096242@nixpkgs.nixlore.dev>
+In-Reply-To: <539213@nixpkgs.nixlore.dev>
+References: <539213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539415/commits/bbec5a4309c4e352bdb8ce0d2cfc5c4c6eb1b35d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539213#issuecomment-4910096242
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.128...3.1.129
+## `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.129/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539213`
+Commit: `4a7a71ad65b96a283c4f57eb05a1b4991e50cd0f`
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index be98244e3d0f..9cbe0765db87 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.128";
-+  version = "3.1.129";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-TYevKf5EzQGU/JYNyWFrKhWaqJy7YXt8M9Mm1Ai1gbA=";
-+    hash = "sha256-XW4vhZuXZZeOBuryAHtjKNR2rjxRU0LSTBKn+1+ox9g=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 20 packages built:
+
+- aks-mcp-server
+- azure-cli
+- azure-cli-extensions.aem
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.blueprint
+- azure-cli-extensions.chaos
+- azure-cli-extensions.cosmosdb-preview
+- azure-cli-extensions.dataprotection
+- azure-cli-extensions.durabletask
+- azure-cli-extensions.front-door
+- azure-cli-extensions.health-models
+- azure-cli-extensions.horizondb
+- azure-cli-extensions.napster
+- azure-cli-extensions.qumulo
+- azure-cli-extensions.staticwebapp
+- azure-cli-extensions.storage-mover
+- azure-cli-extensions.stream-analytics
+- python313Packages.azure-mgmt-servicefabricmanagedclusters
+- python314Packages.azure-mgmt-servicefabricmanagedclusters
+- vscode-extensions.ms-azuretools.vscode-bicep
