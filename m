@@ -1,47 +1,73 @@
-From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
+From: "Kevin Tran" <happy.ice3751@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename 1000teslas to sledgehammervampire
-Date: Tue, 07 Jul 2026 09:50:09 +0000
-Message-ID: <539215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename 1000teslas to sledgehammervampire
+Date: Tue, 07 Jul 2026 09:50:10 +0000
+Message-ID: <539215.patch.16718513b562@nixpkgs.nixlore.dev>
+In-Reply-To: <539215@nixpkgs.nixlore.dev>
+References: <539215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539215/commits/16718513b562591ea31d2587f9071fa837444f7b
 X-GitHub-Login: sledgehammervampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539215
-base-commit: 0ceac3aff19636b8b91914f976d7008036c042ad
+ maintainers/maintainer-list.nix            | 10 +++++-----
+ pkgs/by-name/kd/kddockwidgets/package.nix  |  2 +-
+ pkgs/by-name/ru/rustc-demangle/package.nix |  2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 408d0e11ef17..fea870ae0a55 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -169,11 +169,6 @@
+     githubId = 791309;
+     name = "Jan Hrnko";
+   };
+-  _1000teslas = {
+-    name = "Kevin Tran";
+-    github = "sledgehammervampire";
+-    githubId = 47207223;
+-  };
+   _13621 = {
+     name = "13621";
+     github = "13621";
+@@ -26131,6 +26126,11 @@
+     githubId = 20123683;
+     name = "Shenleban Tongying";
+   };
++  sledgehammervampire = {
++    name = "Kevin Tran";
++    github = "sledgehammervampire";
++    githubId = 47207223;
++  };
+   sleexyz = {
+     email = "freshdried@gmail.com";
+     github = "sleexyz";
+diff --git a/pkgs/by-name/kd/kddockwidgets/package.nix b/pkgs/by-name/kd/kddockwidgets/package.nix
+index 4efc159da341..2e2c69508b58 100644
+--- a/pkgs/by-name/kd/kddockwidgets/package.nix
++++ b/pkgs/by-name/kd/kddockwidgets/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+       gpl3Only
+     ];
+     maintainers = with lib.maintainers; [
+-      _1000teslas
++      sledgehammervampire
+       tmarkus
+     ];
+   };
+diff --git a/pkgs/by-name/ru/rustc-demangle/package.nix b/pkgs/by-name/ru/rustc-demangle/package.nix
+index d1b71ce87baf..35f29e7631d8 100644
+--- a/pkgs/by-name/ru/rustc-demangle/package.nix
++++ b/pkgs/by-name/ru/rustc-demangle/package.nix
+@@ -44,6 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       mit
+     ];
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ _1000teslas ];
++    maintainers = with lib.maintainers; [ sledgehammervampire ];
+   };
+ })
