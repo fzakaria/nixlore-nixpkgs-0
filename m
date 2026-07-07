@@ -1,19 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: throttled: ModuleNotFoundError: No module named 'dbus_next'
-Date: Tue, 07 Jul 2026 20:08:59 +0000
-Message-ID: <539365.c4908206337@nixpkgs.nixlore.dev>
-In-Reply-To: <539365@nixpkgs.nixlore.dev>
-References: <539365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvimpager: use neovim-unwrapped
+Date: Tue, 07 Jul 2026 20:09:37 +0000
+Message-ID: <539337.c4908212186@nixpkgs.nixlore.dev>
+In-Reply-To: <539337@nixpkgs.nixlore.dev>
+References: <539337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539365#issuecomment-4908206337
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539337#issuecomment-4908212186
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see, bad timing I guess. I assume https://github.com/NixOS/nixpkgs/pull/538768 fixes this but I'll leave this open until the next update to nixos-unstable when I can confirm that to be the case.
+## `nixpkgs-review` result
 
-Also, I noticed that `mainProgram` isn't set; it's probably worth fixing that to correctly point at `throttled.py` the next time it's updated.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I was going to suggest adding `throttled.py --help` to `preCheck`, but it turns out that even with the missing dependency that subcommand succeeds, and since it depends on specific hardware I guess there's not really a good way to make a VM test for it.
+Command: `nixpkgs-review pr 539337`
+Commit: `a4c5d5d45f8f69b9ba16b89fa82b982834a0b51a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nvimpager
