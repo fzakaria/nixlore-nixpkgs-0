@@ -1,36 +1,28 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zodb: relax setuptools version requirement
-Date: Tue, 07 Jul 2026 17:41:29 +0000
-Message-ID: <539339.patch.7a89c7c121a4@nixpkgs.nixlore.dev>
-In-Reply-To: <539339@nixpkgs.nixlore.dev>
-References: <539339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
+Date: Tue, 07 Jul 2026 17:42:55 +0000
+Message-ID: <539305.rc3538526162@nixpkgs.nixlore.dev>
+In-Reply-To: <539305.patch.8ca349a45313@nixpkgs.nixlore.dev>
+References: <539305@nixpkgs.nixlore.dev> <539305.patch.8ca349a45313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539339/commits/7a89c7c121a499e4db3946eb15d876b38f31a41b
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539305#discussion_r3538526162
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This unblocks vulnix on staging-next.
-`pythonRelaxDeps` does not seem to work here for
-some reason, so use `substituteInPlace` instead.
-`setuptools` is a pure build dependency, and the build succeeds.
----
- pkgs/development/python-modules/zodb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -20,7 +20,7 @@ let
+>      with pkgs;
+>      [
+>        cosmic-applets
+> -      cosmic-applibrary
 
-diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-index a5057f5b0245..a35d8ed7f009 100644
---- a/pkgs/development/python-modules/zodb/default.nix
-+++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -38,6 +38,9 @@ buildPythonPackage (finalAttrs: {
-   postPatch = ''
-     # remove broken test
-     rm -vf src/ZODB/tests/testdocumentation.py
-+    # remove setuptools version check
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools >= 78.1.1,< 81" "setuptools"
-   ''
-   + lib.optionalString (pythonAtLeast "3.14") ''
-     # remove broken under python 3.14
+If a user has an existing overlay like this
+```
+(final: prev: {
+  cosmic-applibrary = prev.cosmic-applibrary.override { foo = "bar"; };
+})
+```
+it will not apply anymore since the module uses the new attribute instead
