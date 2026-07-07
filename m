@@ -1,20 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "rpqt" <rpqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.6.0 -> 1.4.6.1
-Date: Tue, 07 Jul 2026 12:04:49 +0000
-Message-ID: <537944.r4644880839@nixpkgs.nixlore.dev>
-In-Reply-To: <537944@nixpkgs.nixlore.dev>
-References: <537944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ios: 1.0.207 -> 1.2.0
+Date: Tue, 07 Jul 2026 12:08:15 +0000
+Message-ID: <538053.r4644912542@nixpkgs.nixlore.dev>
+In-Reply-To: <538053@nixpkgs.nixlore.dev>
+References: <538053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537944#pullrequestreview-4644880839
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538053#pullrequestreview-4644912542
+X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and test passes locally.
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Reviewed-by: rpqt <rpqt@users.noreply.github.com>
