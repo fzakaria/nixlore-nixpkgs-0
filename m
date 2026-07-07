@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: 2026.04 -> 2026.07
-Date: Tue, 07 Jul 2026 05:10:22 +0000
-Message-ID: <534348.merged.1783401022@nixpkgs.nixlore.dev>
-In-Reply-To: <534348@nixpkgs.nixlore.dev>
-References: <534348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.osc-lib: fix hash which was forgotten to be updated
+Date: Tue, 07 Jul 2026 10:02:56 +0000
+Message-ID: <534202.c4902562059@nixpkgs.nixlore.dev>
+In-Reply-To: <534202@nixpkgs.nixlore.dev>
+References: <534202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534348
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534202#issuecomment-4902562059
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 828d9dfb1240e3f4343616ae71a363130bc8e0e7.
+@supersandro2000 Please backport this or reopen/merge my revert of the breaking change on 26.05?
