@@ -1,17 +1,15 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgcat: drop
-Date: Tue, 07 Jul 2026 20:56:50 +0000
-Message-ID: <539358.r4648896955@nixpkgs.nixlore.dev>
-In-Reply-To: <539358@nixpkgs.nixlore.dev>
-References: <539358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] kbd-ergol: init at 0-unstable-2026-07-03
+Date: Tue, 07 Jul 2026 20:57:29 +0000
+Message-ID: <539383.c4908766854@nixpkgs.nixlore.dev>
+In-Reply-To: <539383@nixpkgs.nixlore.dev>
+References: <539383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539358#pullrequestreview-4648896955
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539383#issuecomment-4908766854
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FelixLusseau <FelixLusseau@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
