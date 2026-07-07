@@ -1,19 +1,46 @@
-From: "GKHWB" <GKHWB@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: 1.5.0 -> 1.5.1
-Date: Tue, 07 Jul 2026 12:44:50 +0000
-Message-ID: <538737.r4645183003@nixpkgs.nixlore.dev>
-In-Reply-To: <538737@nixpkgs.nixlore.dev>
-References: <538737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
+Date: Tue, 07 Jul 2026 12:51:53 +0000
+Message-ID: <538919.c4903988080@nixpkgs.nixlore.dev>
+In-Reply-To: <538919@nixpkgs.nixlore.dev>
+References: <538919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538737#pullrequestreview-4645183003
-X-GitHub-Login: GKHWB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#issuecomment-4903988080
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm not sure about your `gitbutler` failure, maybe a flaky test?
 
-Tested, approved
+Works for me now on a different machine:
 
-Reviewed-by: GKHWB <GKHWB@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538919`
+Commit: `0bcf0134e14c2907e8aa303506f7c123d558a26a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- ansible-language-server
+- authelia
+- chiri
+- element-desktop
+- element-web (element-web-unwrapped)
+- folo
+- gitbutler
+- home-assistant-custom-lovelace-modules.atomic-calendar-revive
+- murmure
+- siyuan
+- sparkle
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v4
+- woodpecker-server
