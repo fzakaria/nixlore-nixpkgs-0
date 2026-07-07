@@ -1,17 +1,34 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
-Date: Tue, 07 Jul 2026 16:08:53 +0000
-Message-ID: <539305.r4646917299@nixpkgs.nixlore.dev>
-In-Reply-To: <539305@nixpkgs.nixlore.dev>
-References: <539305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anydesk: 8.0.3 -> 8.0.4
+Date: Tue, 07 Jul 2026 16:09:56 +0000
+Message-ID: <539290.c4905873617@nixpkgs.nixlore.dev>
+In-Reply-To: <539290@nixpkgs.nixlore.dev>
+References: <539290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539305#pullrequestreview-4646917299
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539290#issuecomment-4905873617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@FraioVeio wants to merge this PR.
 
-This is a breaking change due to the rename
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: FraioVeio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: FraioVeio is a maintainer of all touched packages on the release-26.05 branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - tuo-username
+
+:x: Pull Request could not be merged (#305350)
