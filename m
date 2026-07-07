@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waffle: 1.8.2 -> 1.8.3
-Date: Tue, 07 Jul 2026 12:20:21 +0000
-Message-ID: <537876.c4903719208@nixpkgs.nixlore.dev>
-In-Reply-To: <537876@nixpkgs.nixlore.dev>
-References: <537876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: 1.4.6.0 -> 1.4.6.1
+Date: Tue, 07 Jul 2026 12:20:23 +0000
+Message-ID: <537944.c4903719454@nixpkgs.nixlore.dev>
+In-Reply-To: <537944@nixpkgs.nixlore.dev>
+References: <537944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537876#issuecomment-4903719208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537944#issuecomment-4903719454
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
