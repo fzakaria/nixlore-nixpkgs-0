@@ -1,15 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filebrowser: add shell completions
-Date: Tue, 07 Jul 2026 19:24:22 +0000
-Message-ID: <539356.c4907786987@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2026 19:25:33 +0000
+Message-ID: <539356.c4907808123@nixpkgs.nixlore.dev>
 In-Reply-To: <539356@nixpkgs.nixlore.dev>
 References: <539356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539356#issuecomment-4907786987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539356#issuecomment-4907808123
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-s/sell/shell
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539356`
+Commit: `28e592af45188fc14b8eb376af88c134333d4062`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filebrowser
