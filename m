@@ -1,15 +1,20 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-audit: 3.3.0 -> 3.9.0
-Date: Tue, 07 Jul 2026 08:13:42 +0000
-Message-ID: <538997.c4901591972@nixpkgs.nixlore.dev>
-In-Reply-To: <538997@nixpkgs.nixlore.dev>
-References: <538997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: 0.12.3 -> 0.12.4
+Date: Tue, 07 Jul 2026 08:16:56 +0000
+Message-ID: <539017.r4643043584@nixpkgs.nixlore.dev>
+In-Reply-To: <539017@nixpkgs.nixlore.dev>
+References: <539017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538997#issuecomment-4901591972
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539017#pullrequestreview-4643043584
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Anyways, I think this is fine to merge.
+Waiting for another approval from a @NixOS/neovim team member.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
