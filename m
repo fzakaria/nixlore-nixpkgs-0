@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lacuscore: 1.25.0 -> 1.25.1
-Date: Tue, 07 Jul 2026 20:10:56 +0000
-Message-ID: <539028.merged.1783455056@nixpkgs.nixlore.dev>
-In-Reply-To: <539028@nixpkgs.nixlore.dev>
-References: <539028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ocamllabs.ocaml-platform: 2.0.1 -> 2.3.0
+Date: Tue, 07 Jul 2026 20:12:16 +0000
+Message-ID: <539032.merged.1783455136@nixpkgs.nixlore.dev>
+In-Reply-To: <539032@nixpkgs.nixlore.dev>
+References: <539032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539032
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbc861de5b31fdb29d72d7d650fce75fe972d4c6.
+Merged into master as 6732caab8038606d54d8b8afa305b67752066fe5.
