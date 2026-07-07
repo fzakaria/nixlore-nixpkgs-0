@@ -1,48 +1,49 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rc: Simplify build system hack to generate "VERSION" macro
-Date: Tue, 07 Jul 2026 12:46:41 +0000
-Message-ID: <539260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rc: Simplify build system hack to generate "VERSION" macro
+Date: Tue, 07 Jul 2026 12:46:42 +0000
+Message-ID: <539260.patch.2d5a96dca783@nixpkgs.nixlore.dev>
+In-Reply-To: <539260@nixpkgs.nixlore.dev>
+References: <539260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539260/commits/2d5a96dca7838acda97c6286c68886f899230622
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream uses complicated rule in Makefile that depends on .git/index to
+generate version.h. Instead of changing the rule, drop version.h from
+the dependency graph and generate it in post-patch phase.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539260
-base-commit: 1350febcfa4d9894e2254f42ab903859b2cad193
+ pkgs/by-name/rc/rc/package.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rc/package.nix b/pkgs/by-name/rc/rc/package.nix
+index 65d4a9e94dcb..1d8b372c4bc0 100644
+--- a/pkgs/by-name/rc/rc/package.nix
++++ b/pkgs/by-name/rc/rc/package.nix
+@@ -45,19 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
+ 
+-  # TODO: think on a less ugly fixup
+   postPatch = ''
+-    ed -v -s Makefile << EOS
+-    # - remove reference to now-inexistent git index file
+-    /version.h:/ s| .git/index||
+-    # - manually insert the git revision string
+-    /v=/ c
+-    ${"\t"}v=${builtins.substring 0 7 finalAttrs.src.rev}
+-    .
+-    /\.git\/index:/ d
+-    w
+-    q
+-    EOS
++    sed -i '/main.o: version.h/ d' Makefile
++    cat << EOF > version.h
++    #define VERSION "1.7.4+${finalAttrs.src.rev}"
++    EOF
+   '';
+ 
+   nativeBuildInputs = [
