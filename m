@@ -1,15 +1,24 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] killport: 2.0.0 -> 2.0.1
-Date: Tue, 07 Jul 2026 05:30:46 +0000
-Message-ID: <539064.c4900489455@nixpkgs.nixlore.dev>
-In-Reply-To: <539064@nixpkgs.nixlore.dev>
-References: <539064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] roundcube: 1.7.1 -> 1.7.2
+Date: Tue, 07 Jul 2026 05:30:52 +0000
+Message-ID: <539156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539064#issuecomment-4900489455
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539156
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #538668.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539156
+base-commit: 0ad6f47ea4fe188f4bc8f0380f93ae8523337c6c
