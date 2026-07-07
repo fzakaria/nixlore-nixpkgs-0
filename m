@@ -1,46 +1,52 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/kea: restore prometheus exporter test
-Date: Tue, 07 Jul 2026 21:44:00 +0000
-Message-ID: <539389.patch.b908e3e050d7@nixpkgs.nixlore.dev>
-In-Reply-To: <539389@nixpkgs.nixlore.dev>
-References: <539389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: fix electron-forge console output via the CI env var
+Date: Tue, 07 Jul 2026 21:44:12 +0000
+Message-ID: <539390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539389/commits/b908e3e050d791a94acd4b472be2ae9bc1e29b4d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539390
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kea.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+`electron-forge` does some unfriendly text formatting if the `DEBUG` or `CI` variables are not set.
+See: https://github.com/electron/forge/blob/fc5fb4d4269cbce909fc59f570b8aa1e1add4090/packages/api/core/src/api/make.ts#L128
 
-diff --git a/nixos/tests/kea.nix b/nixos/tests/kea.nix
-index e339c4cc7000..ec249f0c7150 100644
---- a/nixos/tests/kea.nix
-+++ b/nixos/tests/kea.nix
-@@ -110,6 +110,13 @@
-             };
-           };
-         };
-+
-+        services.prometheus.exporters.kea = {
-+          enable = true;
-+          controlSocketPaths = [
-+            config.services.kea.dhcp4.settings.control-socket.socket-name
-+          ];
-+        };
-       };
- 
-     nameserver =
-@@ -217,5 +224,9 @@
- 
-       with subtest("DDNS"):
-           nameserver.wait_until_succeeds("kdig +short client.lan.nixos.test @10.0.0.2 | grep -q 10.0.0.3")
-+
-+      with subtest("Prometheus Exporter"):
-+        router.log(router.execute("curl 127.0.0.1:9547")[1])
-+        router.succeed("curl --silent 127.0.0.1:9547 | grep -qE '^kea_dhcp4_addresses_assigned_total.*1.0$'")
-     '';
- }
+For `electron-fiddle` I had to add an extra patch, because that package used the `CI` variable for deciding if failing to fetch the contributor list halts the build or continues.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539390
+base-commit: 0979a346e0654ff83759949e15094e5044713e4d
