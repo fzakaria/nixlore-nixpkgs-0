@@ -1,60 +1,91 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] system-config-printer: refactor to by-name, switch to finalAttrs
-Date: Tue, 07 Jul 2026 22:29:31 +0000
-Message-ID: <539397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] system-config-printer: move entry out of toplevel, use finalAttrs, strictDeps, and structuredAttrs
+Date: Tue, 07 Jul 2026 22:29:32 +0000
+Message-ID: <539397.patch.f26edb08cecc@nixpkgs.nixlore.dev>
+In-Reply-To: <539397@nixpkgs.nixlore.dev>
+References: <539397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539397/commits/f26edb08cecc8d20f092261b6ef7fa8b31010ef2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the packaging of `system-config-printer` in Nixpkgs. The package has been moved to the new by-name directory structure, and the packaging has been modernized and cleaned up. The most important changes are:
-
-**Migration and Refactoring:**
-* Renamed and moved the package definition from `pkgs/tools/misc/system-config-printer/default.nix` to `pkgs/by-name/sy/system-config-printer/package.nix`, aligning with the by-name directory structure.
-* Refactored the derivation to use the lambda-style argument (`stdenv.mkDerivation (finalAttrs: { ... })`), enabled `strictDeps`, and added `__structuredAttrs` for improved maintainability. [[1]](diffhunk://#diff-f69e217667d7c7d45c9283947bec07395a7c561b59702f5e3e9a812fe8e46973L33-R50) [[2]](diffhunk://#diff-f69e217667d7c7d45c9283947bec07395a7c561b59702f5e3e9a812fe8e46973L148-R155)
-
-**Dependency and Source Handling:**
-* Changed the dependency from `libxml2` to `libxml2Python` and set `libxml2 = libxml2Python` in the derivation for clarity and correctness. [[1]](diffhunk://#diff-f69e217667d7c7d45c9283947bec07395a7c561b59702f5e3e9a812fe8e46973L12-R12) [[2]](diffhunk://#diff-f69e217667d7c7d45c9283947bec07395a7c561b59702f5e3e9a812fe8e46973L33-R50)
-* Updated the GitHub fetcher to use `tag` and `hash` instead of `rev` and `sha256`, and made minor improvements to patch fetching by using `hash` instead of `sha256`. [[1]](diffhunk://#diff-f69e217667d7c7d45c9283947bec07395a7c561b59702f5e3e9a812fe8e46973L33-R50) [[2]](diffhunk://#diff-f69e217667d7c7d45c9283947bec07395a7c561b59702f5e3e9a812fe8e46973L56-R63)
-
-**Top-level Package Set:**
-* Removed the old `system-config-printer` entry from `pkgs/top-level/all-packages.nix` as it is now handled by the by-name package set.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539397
-base-commit: 1d476e50e0bbc6972149f11896d2343ae0b215b0
+ .../misc/system-config-printer/default.nix    | 21 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
+index ef000562d406..529ee7f68aaf 100644
+--- a/pkgs/tools/misc/system-config-printer/default.nix
++++ b/pkgs/tools/misc/system-config-printer/default.nix
+@@ -9,7 +9,7 @@
+   wrapGAppsHook3,
+   docbook_xml_dtd_412,
+   docbook_xsl,
+-  libxml2,
++  libxml2Python,
+   desktop-file-utils,
+   libusb1,
+   cups,
+@@ -30,17 +30,24 @@
+   fetchpatch,
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  libxml2 = libxml2Python;
++in
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "system-config-printer";
+   version = "1.5.18";
+ 
+   src = fetchFromGitHub {
+     owner = "openPrinting";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-l3HEnYycP56vZWREWkAyHmcFgtu09dy4Ds65u7eqNZk=";
++    repo = "system-config-printer";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-l3HEnYycP56vZWREWkAyHmcFgtu09dy4Ds65u7eqNZk=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   prePatch = ''
+     # for automake
+     touch README ChangeLog
+@@ -53,7 +60,7 @@ stdenv.mkDerivation rec {
+     # fix typeerror, remove on next release
+     (fetchpatch {
+       url = "https://github.com/OpenPrinting/system-config-printer/commit/399b3334d6519639cfe7f1c0457e2475b8ee5230.patch";
+-      sha256 = "sha256-JCdGmZk2vRn3X1BDxOJaY3Aw8dr0ODVzi0oY20ZWfRs=";
++      hash = "sha256-JCdGmZk2vRn3X1BDxOJaY3Aw8dr0ODVzi0oY20ZWfRs=";
+       excludes = [ "NEWS" ];
+     })
+ 
+@@ -145,4 +152,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Plus;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aabb698ddef4..faff473666dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2927,9 +2927,7 @@ with pkgs;
+ 
+   subzerod = with python3Packages; toPythonApplication subzerod;
+ 
+-  system-config-printer = callPackage ../tools/misc/system-config-printer {
+-    libxml2 = libxml2Python;
+-  };
++  system-config-printer = callPackage ../tools/misc/system-config-printer { };
+ 
+   tartube-yt-dlp = tartube.override {
+     youtube-dl = yt-dlp;
