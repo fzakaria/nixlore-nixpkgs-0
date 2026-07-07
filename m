@@ -1,52 +1,38 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "dmkhitaryan" <davtot111@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: use nodejs_latest to fix Darwin build
-Date: Tue, 07 Jul 2026 14:44:31 +0000
-Message-ID: <539291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka: use nodejs_latest to fix Darwin build
+Date: Tue, 07 Jul 2026 14:44:32 +0000
+Message-ID: <539291.patch.97dd352dc415@nixpkgs.nixlore.dev>
+In-Reply-To: <539291@nixpkgs.nixlore.dev>
+References: <539291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539291/commits/97dd352dc415e846fb278b773ff476bb38a80afb
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently Iosevka fails to build on Darwin; as pointed out in #527923, this is due to an upstream issue with Nodejs.
-This PR addresses the issue in a similar fashion by using the latest nodejs version.
-
-Resolves #538358
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539291
-base-commit: fa5b5acb16c644e40d77e4db655c3d16fa255486
+ pkgs/by-name/io/iosevka/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/io/iosevka/package.nix b/pkgs/by-name/io/iosevka/package.nix
+index 1312abf903dc..326dc45ad92a 100644
+--- a/pkgs/by-name/io/iosevka/package.nix
++++ b/pkgs/by-name/io/iosevka/package.nix
+@@ -6,6 +6,7 @@
+   cctools,
+   go-toml,
+   ttfautohint-nox,
++  nodejs_latest,
+   # Custom font set options.
+   # See https://typeof.net/Iosevka/customizer
+   # Can be a raw TOML string, or a Nix attrset.
+@@ -68,6 +69,7 @@ buildNpmPackage rec {
+   };
+ 
+   npmDepsHash = "sha256-tlBxO9K0itXO6Mac4jcygZ6+9kj1gTdmu+rtbL2qdcE=";
++  nodejs = nodejs_latest;
+ 
+   nativeBuildInputs = [
+     go-toml
