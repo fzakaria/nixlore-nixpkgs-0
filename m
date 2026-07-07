@@ -1,15 +1,17 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: manually install icons and .desktop
-Date: Tue, 07 Jul 2026 10:57:20 +0000
-Message-ID: <538956.closed.1783421840@nixpkgs.nixlore.dev>
-In-Reply-To: <538956@nixpkgs.nixlore.dev>
-References: <538956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tuntap: 2.0.1 -> 2.0.2
+Date: Tue, 07 Jul 2026 11:06:58 +0000
+Message-ID: <538941.r4644415812@nixpkgs.nixlore.dev>
+In-Reply-To: <538941@nixpkgs.nixlore.dev>
+References: <538941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538956
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538941#pullrequestreview-4644415812
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
