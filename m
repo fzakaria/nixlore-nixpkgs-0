@@ -1,72 +1,47 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-avahi-cname: init at 2.6.1
+Subject: [PATCH 0/1] dependency-track: 4.14.1 -> 4.14.2; include patch for node 22 support
 Date: Tue, 07 Jul 2026 13:28:33 +0000
-Message-ID: <539077.c4904332189@nixpkgs.nixlore.dev>
-In-Reply-To: <539077@nixpkgs.nixlore.dev>
-References: <539077@nixpkgs.nixlore.dev>
+Message-ID: <539270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539077#issuecomment-4904332189
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539270
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 539077`
-Commit: `71082b71f84e87e852b167828f8fbbb9a0548f30`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- go-avahi-cname
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- go-avahi-cname
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- go-avahi-cname
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- go-avahi-cname
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-go-avahi-cname
-<pre>Building subPackage .
-Building subPackage ./avahi
-Building subPackage ./cmd
-Running phase: checkPhase
-2026/07/07 09:23:04 INFO running subdomain publisher fqdn=lab.local.
-2026/07/07 09:23:04 WARN listener failed, reconnecting error=&quot;socket died&quot; delay=1ms
-2026/07/07 09:23:04 INFO running subdomain publisher fqdn=lab.local.
-2026/07/07 09:23:04 INFO running subdomain publisher fqdn=lab.local.
-2026/07/07 09:23:04 WARN listener failed, reconnecting error=&quot;socket died&quot; delay=1h0m0s
---- FAIL: TestJoinMulticastAllInterfacesNoPanic (0.00s)
-    subdomain_test.go:361: listen UDP: listen udp4 127.0.0.1:0: bind: operation not permitted
---- FAIL: TestReaderReportsUnpackError (0.00s)
-    subdomain_test.go:236: listen UDP: listen udp4 127.0.0.1:0: bind: operation not permitted
---- FAIL: TestReaderClosesChannelOnContextCancel (0.00s)
-    subdomain_test.go:197: listen UDP: listen udp4 127.0.0.1:0: bind: operation not permitted
---- FAIL: TestReaderReceivesMessage (0.00s)
-    subdomain_test.go:136: listen UDP: listen udp4 127.0.0.1:0: bind: operation not permitted
-FAIL
-FAIL    github.com/grishy/go-avahi-cname/cmd    0.210s
-FAIL</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/539270
+base-commit: 220ea10b4b6dcbcda0ba8a5e83f58dde560b7b0a
