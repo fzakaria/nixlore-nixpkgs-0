@@ -1,60 +1,55 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Tyce Herrman" <Tyce.Herrman@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mise: 2026.7.0 -> 2026.7.1
-Date: Tue, 07 Jul 2026 13:38:26 +0000
-Message-ID: <539274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mise: 2026.7.0 -> 2026.7.1
+Date: Tue, 07 Jul 2026 13:38:27 +0000
+Message-ID: <539274.patch.4d5604a029ed@nixpkgs.nixlore.dev>
+In-Reply-To: <539274@nixpkgs.nixlore.dev>
+References: <539274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539274/commits/4d5604a029ed12ceffafdbab44f5148a2fd9c79c
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `mise` to 2026.7.1.
+Remove the OCI metadata test skip now that upstream includes sandbox-portable synthetic coverage for special permission bits.
 
-This also removes the OCI metadata test skip because upstream now has sandbox-portable synthetic coverage for the special permission bits case.
-
-Changelog: https://github.com/jdx/mise/blob/v2026.7.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Validation:
-
-- `nix-build -A mise --no-out-link`
-- `nix-build -A mise.passthru.tests.usageCompat --no-out-link`
-- `nix-build -A mise.passthru.tests.version --no-out-link`
-- `git diff --check`
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539274
-base-commit: 27b88e03a4412fde83a7bbdcd4b88eb8245a15c7
+ pkgs/by-name/mi/mise/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+index f8ef9d7880df..42545e974eaa 100644
+--- a/pkgs/by-name/mi/mise/package.nix
++++ b/pkgs/by-name/mi/mise/package.nix
+@@ -22,16 +22,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mise";
+-  version = "2026.7.0";
++  version = "2026.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jdx";
+     repo = "mise";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-F/hxgkqLk36906uhr56W+4Evwc8WLbYWw8pibGsq3EY=";
++    hash = "sha256-t3IS7oTYa9wS8GhRewYC1fbSnhWu+1/EFLOq6CaRUgE=";
+   };
+ 
+-  cargoHash = "sha256-W88dlxvDEwN6C1j1WMtL/KodWQZ9UnI1VJc3xp1Lnqw=";
++  cargoHash = "sha256-ypEzqK+DkcSm5gxn/STkGcprFansQOARuHITg03PEFk=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -75,9 +75,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   checkFlags = [
+     # last_modified will always be different in nix
+     "--skip=tera::tests::test_last_modified"
+-    # Nix's build sandbox strips setuid bits, so this round-trip assertion
+-    # fails on both Linux and Darwin (cf. apko's TestSpecialModeBits).
+-    "--skip=oci::layer::tests::preserve_metadata_dir_layer_keeps_special_permission_bits"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+     # x86_64-darwin started failing mid-April 2025; aarch64 in Feb 2026
