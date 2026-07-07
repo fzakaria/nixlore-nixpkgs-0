@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ariang: 1.3.13 -> 1.3.14
-Date: Tue, 07 Jul 2026 20:17:17 +0000
-Message-ID: <539319.merged.1783455437@nixpkgs.nixlore.dev>
-In-Reply-To: <539319@nixpkgs.nixlore.dev>
-References: <539319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.modus-themes-exporter: init at 0-unstable-2026-04-24
+Date: Tue, 07 Jul 2026 20:17:56 +0000
+Message-ID: <539106.rc3539390477@nixpkgs.nixlore.dev>
+In-Reply-To: <539106.rc3532965565@nixpkgs.nixlore.dev>
+References: <539106@nixpkgs.nixlore.dev> <539106.rc3532965565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539319
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539106#discussion_r3539390477
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5c4e063625e0cbfcd8c4164b2ddd75b05727212.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/modus-themes-exporter/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/modus-themes-exporter/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "modus-themes-exporter";
+> +  version = "0-unstable-2026-04-24";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "protesilaos";
+> +    repo = "modus-themes-exporter";
+> +    rev = "a19c4b0f22d353afcd441fbbc6c0565858a86c9b";
+> +    hash = "sha256-/PCCArQUV1uhhbOC3fqSuUkgDqc4+QlLubTtjx8/vGc=";
+
+Prot replied that it is not planned
