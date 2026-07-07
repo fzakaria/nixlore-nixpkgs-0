@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvimpager: use neovim-unwrapped
-Date: Tue, 07 Jul 2026 20:26:52 +0000
-Message-ID: <539337.merged.1783456012@nixpkgs.nixlore.dev>
-In-Reply-To: <539337@nixpkgs.nixlore.dev>
-References: <539337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202607061 -> 0.1.202607071
+Date: Tue, 07 Jul 2026 20:27:09 +0000
+Message-ID: <539191.r4648658987@nixpkgs.nixlore.dev>
+In-Reply-To: <539191@nixpkgs.nixlore.dev>
+References: <539191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539337
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539191#pullrequestreview-4648658987
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25be30f8081a25073e08beb185c6f45ea841cd9c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
