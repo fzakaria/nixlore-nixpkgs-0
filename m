@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] npins: 0.4.1 -> 0.5.0
-Date: Tue, 07 Jul 2026 08:37:41 +0000
-Message-ID: <538719.c4901794459@nixpkgs.nixlore.dev>
-In-Reply-To: <538719@nixpkgs.nixlore.dev>
-References: <538719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idrisPackages: remove unmaintained packages
+Date: Tue, 07 Jul 2026 08:38:17 +0000
+Message-ID: <538876.r4643207689@nixpkgs.nixlore.dev>
+In-Reply-To: <538876@nixpkgs.nixlore.dev>
+References: <538876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538719#issuecomment-4901794459
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538876#pullrequestreview-4643207689
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That doesn't make sense to me. Either way, I'll defer the decision to @Coca162
+Do we have an alias system for `idrisPackages`?
