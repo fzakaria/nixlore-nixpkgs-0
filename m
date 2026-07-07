@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xdp-tools: strip debug info from test binaries
-Date: Tue, 07 Jul 2026 05:37:37 +0000
-Message-ID: <539158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdp-tools: strip debug info from test binaries
+Date: Tue, 07 Jul 2026 05:37:38 +0000
+Message-ID: <539158.patch.5ab9cfd6104b@nixpkgs.nixlore.dev>
+In-Reply-To: <539158@nixpkgs.nixlore.dev>
+References: <539158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539158/commits/5ab9cfd6104bd6e6522523cf3af16585b6551a58
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538590.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 905b0253a61db1719f8ad34020ec704e33ad17a8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539158
-base-commit: a75783cd7c751ea5f77c1590c56cf36b7bd2a8ee
+ pkgs/by-name/xd/xdp-tools/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
+index 23e2125719e7..2f5039187884 100644
+--- a/pkgs/by-name/xd/xdp-tools/package.nix
++++ b/pkgs/by-name/xd/xdp-tools/package.nix
+@@ -92,6 +92,12 @@ stdenv.mkDerivation (finalAttrs: {
+     nuke-refs "$lib"/lib/bpf/*.o
+   '';
+ 
++  stripDebugList = [
++    "bin"
++    "lib"
++    "share/xdp-tools"
++  ];
++
+   meta = {
+     homepage = "https://github.com/xdp-project/xdp-tools";
+     description = "Library and utilities for use with XDP";
