@@ -1,17 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/netbox: uplift
-Date: Mon, 06 Jul 2026 20:38:16 +0000
-Message-ID: <531455.c4897400601@nixpkgs.nixlore.dev>
-In-Reply-To: <531455@nixpkgs.nixlore.dev>
-References: <531455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.dask: 2026.3.0 -> 2026.7.0
+Date: Tue, 07 Jul 2026 08:51:22 +0000
+Message-ID: <531490.c4901915219@nixpkgs.nixlore.dev>
+In-Reply-To: <531490@nixpkgs.nixlore.dev>
+References: <531490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#issuecomment-4897400601
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531490#issuecomment-4901915219
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I maintain too many things already.
+## `nixpkgs-review` result
 
-This module needed fixes to be able to remove downstream hacks, see for example https://git.afnix.fr/afnix/infra/src/commit/329a5a41e1bdbaa87af1b9a14920c757feefb93e/services/netbox/default.nix#L25-L78 and that is what I came here to contribute.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531490 --package python3Packages.dask --package python3Packages.distributed --package python314Packages.distributed --package python314Packages.dask`
+Commit: `f59bd240ac20b03c27fe324a1ec9ba756100ecfe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.dask
+- python314Packages.distributed
+- python3Packages.dask
+- python3Packages.distributed
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.dask
+- python314Packages.distributed
+- python3Packages.dask
+- python3Packages.distributed
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.dask
+- python314Packages.distributed
+- python3Packages.dask
+- python3Packages.distributed
