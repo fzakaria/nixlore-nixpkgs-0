@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchCargoVendor: make crates.io URL configurable
-Date: Tue, 07 Jul 2026 11:52:00 +0000
-Message-ID: <537057.c4903463161@nixpkgs.nixlore.dev>
-In-Reply-To: <537057@nixpkgs.nixlore.dev>
-References: <537057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: add xtensa + esp
+Date: Tue, 07 Jul 2026 12:51:37 +0000
+Message-ID: <537158.rc3536551719@nixpkgs.nixlore.dev>
+In-Reply-To: <537158@nixpkgs.nixlore.dev>
+References: <537158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537057#issuecomment-4903463161
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537158#discussion_r3536551719
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the diff of this PR could conflict with PR #538272
+> diff --git a/pkgs/by-name/pi/picolibc/package.nix b/pkgs/by-name/pi/picolibc/package.nix
+> @@ -111,9 +112,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  nativeBuildInputs = [
+> -    meson
+> -    ninja
+> +  depsBuildBuild = [
+> +    buildPackages.stdenv.cc
+> +    buildPackages.meson
+> +    buildPackages.ninja
 
-To resolve the merge conflicts, one should add `"env"` to the `priorityArgs` list defined in PR #538272 (renamed from `removedArgs`), and add `"cratesMirrorUrl"` to `excludeDrvArgNames`.
+This doesn't seem right. buildPackages is pkgsBuildHost.  What's wrong with splicing?
