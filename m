@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.livekit-protocol: 1.1.2 -> 1.1.17
-Date: Sat, 04 Jul 2026 11:14:36 +0000
-Message-ID: <469074.merged.1783163676@nixpkgs.nixlore.dev>
-In-Reply-To: <469074@nixpkgs.nixlore.dev>
-References: <469074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.14 -> 1.39.15
+Date: Tue, 07 Jul 2026 20:59:15 +0000
+Message-ID: <469485.r4648916782@nixpkgs.nixlore.dev>
+In-Reply-To: <469485@nixpkgs.nixlore.dev>
+References: <469485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469074
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469485#pullrequestreview-4648916782
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51fea8db89b6179bbfbc2be4a5881c956e319e05.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
