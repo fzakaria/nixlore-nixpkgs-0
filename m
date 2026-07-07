@@ -1,17 +1,31 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
-Date: Tue, 07 Jul 2026 19:22:27 +0000
-Message-ID: <537028.c4907752529@nixpkgs.nixlore.dev>
-In-Reply-To: <537028@nixpkgs.nixlore.dev>
-References: <537028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minikube: modernize a bit
+Date: Tue, 07 Jul 2026 19:37:44 +0000
+Message-ID: <536566.rc3539175974@nixpkgs.nixlore.dev>
+In-Reply-To: <536566.rc3536261546@nixpkgs.nixlore.dev>
+References: <536566@nixpkgs.nixlore.dev> <536566.rc3536261546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#issuecomment-4907752529
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536566#discussion_r3539175974
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the work in #371092 by @lzcunt (needs reviewers/mergers!), I added the lib/system stuff too since that was the goal: to allow Picolibc to be a libc in Nixpkgs.
+> diff --git a/pkgs/by-name/mi/minikube/package.nix b/pkgs/by-name/mi/minikube/package.nix
+> @@ -49,26 +53,43 @@ buildGoModule (finalAttrs: {
+> [...]
+>  
+>    buildPhase = ''
+> +    runHook preBuild
+> +
+>      make COMMIT=${finalAttrs.src.rev}
+> +
+> +    runHook postBuild
+>    '';
 
-It looks like there is a newer picolibc version, 1.8.11, but that can come later.
+the build actually fails without, even if we use `env` or `makeFlags`:
+
+> main module (k8s.io/minikube) does not contain package k8s.io/minikube/hack/benchmark/cpu_usage/auto_pause
+
+Pretty sure this is because the buildGoModule has its own buildPhase. I think this is probably fine for now?
