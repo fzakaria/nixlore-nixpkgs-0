@@ -1,21 +1,15 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "swy7ch" <swy7ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koffan: 2.11.0 -> 2.12.0
-Date: Tue, 07 Jul 2026 11:38:32 +0000
-Message-ID: <538367.r4644649881@nixpkgs.nixlore.dev>
-In-Reply-To: <538367@nixpkgs.nixlore.dev>
-References: <538367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kbd-ergol: init at 0-unstable-2026-07-03
+Date: Tue, 07 Jul 2026 11:39:35 +0000
+Message-ID: <538175.c4903360459@nixpkgs.nixlore.dev>
+In-Reply-To: <538175@nixpkgs.nixlore.dev>
+References: <538175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538367#pullrequestreview-4644649881
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538175#issuecomment-4903360459
+X-GitHub-Login: swy7ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
+Hi! I just tested it on nixOS @ 26.05, and it works as expected
