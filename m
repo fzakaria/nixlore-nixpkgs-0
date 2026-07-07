@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbd-ergol: init at 0-unstable-2026-07-03
-Date: Tue, 07 Jul 2026 20:50:21 +0000
-Message-ID: <538175.c4908673948@nixpkgs.nixlore.dev>
-In-Reply-To: <538175@nixpkgs.nixlore.dev>
-References: <538175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sabnzbd: add secretValues option
+Date: Tue, 07 Jul 2026 22:21:06 +0000
+Message-ID: <538189.merged.1783462866@nixpkgs.nixlore.dev>
+In-Reply-To: <538189@nixpkgs.nixlore.dev>
+References: <538189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538175#issuecomment-4908673948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538189
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539383
+Merged into master as 6379349aea7256187bada2d2ba5b76ffea050ef4.
