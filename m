@@ -1,48 +1,43 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sparkle: update sparkle-service
-Date: Tue, 07 Jul 2026 04:07:07 +0000
-Message-ID: <539143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sparkle: update sparkle-service
+Date: Tue, 07 Jul 2026 04:07:08 +0000
+Message-ID: <539143.patch.eeb5c796960b@nixpkgs.nixlore.dev>
+In-Reply-To: <539143@nixpkgs.nixlore.dev>
+References: <539143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539143/commits/eeb5c796960b4901e5dbe6835be9f5ad1f06153b
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539143
-base-commit: 50a1dd57142b57851ddf1aac58c2225166439547
+ pkgs/by-name/sp/sparkle/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sp/sparkle/package.nix b/pkgs/by-name/sp/sparkle/package.nix
+index dfc94a9a5245..9418736f56fa 100644
+--- a/pkgs/by-name/sp/sparkle/package.nix
++++ b/pkgs/by-name/sp/sparkle/package.nix
+@@ -24,16 +24,16 @@
+ let
+   sparkle-service = buildGoModule {
+     pname = "sparkle-service";
+-    version = "0-unstable-2025-10-24";
++    version = "0-unstable-2026-07-04";
+ 
+     src = fetchFromGitHub {
+       owner = "xishang0128";
+       repo = "sparkle-service";
+-      rev = "fb7006438d6335c7ee9fbf4530b1821428385cab";
+-      hash = "sha256-V1HwYbdUunLTWFhfW7EHDDkIQyKFq2mbUysndttIlTE=";
++      rev = "5acde12bde599553ffa3a95179897da60aaaf8a5";
++      hash = "sha256-urBrY+znJ9wNnyCWVrIE+IwIRgKUqgJQz+hrQ848lNI=";
+     };
+ 
+-    vendorHash = "sha256-1n4CJT7zh6uxg6fGAVQz/KVKqXelFoTtETFPARcbPb8=";
++    vendorHash = "sha256-gg9hcHyVDVFibVwErwCsJtru3TEFnSCpLbGXSgG6XxU=";
+ 
+     meta.mainProgram = "sparkle-service";
+   };
