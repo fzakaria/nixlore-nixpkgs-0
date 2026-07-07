@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-secdump: 0.5.0 -> 0.7.2
-Date: Tue, 07 Jul 2026 08:05:47 +0000
-Message-ID: <538989.r4642963004@nixpkgs.nixlore.dev>
-In-Reply-To: <538989@nixpkgs.nixlore.dev>
-References: <538989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywizlight: 0.6.3 -> 0.6.4
+Date: Tue, 07 Jul 2026 08:11:27 +0000
+Message-ID: <538965.merged.1783411887@nixpkgs.nixlore.dev>
+In-Reply-To: <538965@nixpkgs.nixlore.dev>
+References: <538965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538989#pullrequestreview-4642963004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538965
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 4dd334b2e33064ed363acd6f49e852f8da7a0d96.
