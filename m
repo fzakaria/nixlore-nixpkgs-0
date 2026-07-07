@@ -1,55 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrct2: 0.5.2 -> 0.5.3
-Date: Tue, 07 Jul 2026 14:56:36 +0000
-Message-ID: <539299.patch.49987db5c420@nixpkgs.nixlore.dev>
-In-Reply-To: <539299@nixpkgs.nixlore.dev>
-References: <539299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 5.3.0 -> 5.3.1
+Date: Tue, 07 Jul 2026 14:57:34 +0000
+Message-ID: <539276.c4905190122@nixpkgs.nixlore.dev>
+In-Reply-To: <539276@nixpkgs.nixlore.dev>
+References: <539276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539299/commits/49987db5c420cfe47812b4bee26ebd9192828733
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539276#issuecomment-4905190122
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openrct2/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
-index 1c3e672e319e..96713155bebd 100644
---- a/pkgs/by-name/op/openrct2/package.nix
-+++ b/pkgs/by-name/op/openrct2/package.nix
-@@ -40,14 +40,14 @@
- }:
- 
- let
--  objects-version = "1.7.9";
-+  objects-version = "1.7.10";
-   openmusic-version = "1.6.1";
-   opensfx-version = "1.0.6";
-   title-sequences-version = "0.4.26";
- 
-   objects = fetchurl {
-     url = "https://github.com/OpenRCT2/objects/releases/download/v${objects-version}/objects.zip";
--    hash = "sha256-VUYe0gxugvFOmiec2ERlSwJkmZu5QDTVj6kS/e4m6tY=";
-+    hash = "sha256-9IO+Jm3CIHe6hRe78y/+OIw1Q7LuWF4K+9QQLbRSgCE=";
-   };
-   openmusic = fetchurl {
-     url = "https://github.com/OpenRCT2/OpenMusic/releases/download/v${openmusic-version}/openmusic.zip";
-@@ -64,13 +64,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openrct2";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "OpenRCT2";
-     repo = "OpenRCT2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sKfNE57ZpTsHJk0uKG0YUQYg63xnOiAEwkgRaG4zgmo=";
-+    hash = "sha256-my7fPBD5N0bO1yPaxwHUFqw6TvayQs10kcAX/NqPpIg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 539276`
+Commit: [`b72648449255a4ca492606242c7823cb3f753dcc`](https://github.com/NixOS/nixpkgs/commit/b72648449255a4ca492606242c7823cb3f753dcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b72648449255a4ca492606242c7823cb3f753dcc..pull/539276/head))
+Merge: [`da5de9fcdfdf110f0f8401880d064d8764b56faf`](https://github.com/NixOS/nixpkgs/commit/da5de9fcdfdf110f0f8401880d064d8764b56faf)
+
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/28871210591/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 23 packages built:
+
+- airlift
+- arion
+- charliecloud
+- clickable
+- copacetic
+- devcontainer
+- docker (docker_29)
+- docker-client
+- docker-compose
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- gefyra
+- langgraph-cli (python313Packages.langgraph-cli)
+- pipework
+- python313Packages.jupyter-repo2docker
+- python314Packages.jupyter-repo2docker
+- python314Packages.langgraph-cli
+- winboat
+- wrkflw
+
+---
+### `aarch64-linux`
+:white_check_mark: 22 packages built:
+
+- airlift
+- arion
+- charliecloud
+- clickable
+- copacetic
+- devcontainer
+- docker (docker_29)
+- docker-client
+- docker-compose
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- gefyra
+- langgraph-cli (python313Packages.langgraph-cli)
+- pipework
+- python313Packages.jupyter-repo2docker
+- python314Packages.jupyter-repo2docker
+- python314Packages.langgraph-cli
+- wrkflw
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 18 packages built:
+
+- airlift
+- arion
+- clickable
+- copacetic
+- devcontainer
+- docker (docker-client, docker_29)
+- docker-compose
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- langgraph-cli (python313Packages.langgraph-cli)
+- python313Packages.jupyter-repo2docker
+- python314Packages.jupyter-repo2docker
+- python314Packages.langgraph-cli
+- wrkflw
