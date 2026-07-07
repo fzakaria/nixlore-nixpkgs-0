@@ -1,27 +1,34 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: allow overriding default ssh opts via environment
-Date: Tue, 07 Jul 2026 11:34:30 +0000
-Message-ID: <538973.rc3536050688@nixpkgs.nixlore.dev>
-In-Reply-To: <538973.rc3535937380@nixpkgs.nixlore.dev>
-References: <538973@nixpkgs.nixlore.dev> <538973.rc3535937380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
+Date: Tue, 07 Jul 2026 11:35:48 +0000
+Message-ID: <538919.c4903329271@nixpkgs.nixlore.dev>
+In-Reply-To: <538919@nixpkgs.nixlore.dev>
+References: <538919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538973#discussion_r3536050688
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#issuecomment-4903329271
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-> @@ -379,6 +379,13 @@ NIX_PATH
-> [...]
->  	Additional options to be passed to ssh on the command line.
->  
-> +NIXOS_REBUILD_SSH_DEFAULT_OPTS
-> +	Replaces the built-in default ssh options (connection sharing via a
-> +	private _ControlMaster_ that is closed on exit). Set it to an empty
-> +	string to fall back to the connection sharing configured in
-> +	_ssh_config_(5), e.g. to reuse an interactive master and the port
-> +	forwards attached to it.
+Now I bumped `fethcerVersion` 3 to 4 for these paths, removed support for 3 and dropped the related test:
 
-reworded
+```console
+nixpkgs ❯ rg 'pnpm_11,|pnpm,' $(rg 'fetcherVersion = 3' -l) -l
+pkgs/development/tools/continuous-integration/woodpecker/webui.nix
+pkgs/by-name/sp/sparkle/package.nix
+pkgs/by-name/fo/folo/package.nix
+pkgs/by-name/au/authelia/web.nix
+pkgs/build-support/node/fetch-pnpm-deps/default.nix
+pkgs/by-name/el/element-desktop/package.nix
+pkgs/by-name/el/element-web-unwrapped/package.nix
+pkgs/servers/home-assistant/custom-lovelace-modules/atomic-calendar-revive/package.nix
+pkgs/by-name/mu/murmure/package.nix
+pkgs/by-name/ir/ironcalc/nodejs.nix
+pkgs/by-name/gi/gitbutler/package.nix
+pkgs/test/pnpm/pnpm_11_v3/default.nix
+doc/languages-frameworks/javascript.section.md
+pkgs/by-name/ch/chiri/package.nix
+pkgs/development/tools/language-servers/ansible-language-server/default.nix
+```
