@@ -1,45 +1,49 @@
-From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 9.10.0 -> 9.11.0
-Date: Tue, 07 Jul 2026 19:29:15 +0000
-Message-ID: <539357.patch.5e4abac4b0b0@nixpkgs.nixlore.dev>
-In-Reply-To: <539357@nixpkgs.nixlore.dev>
-References: <539357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgcat: drop
+Date: Tue, 07 Jul 2026 19:30:16 +0000
+Message-ID: <539358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539357/commits/5e4abac4b0b0d962df865161585f94365138a0d4
-X-GitHub-Login: Ar4m1s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539358
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calibre/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`pgcat` is unmaintained upstreamed, with the maintainer now working on `pgdog` instead: https://github.com/postgresml/pgcat/issues/942#issuecomment-3623045100
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index e02365cf7ef9..2b71eee9f958 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -40,11 +40,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "9.10.0";
-+  version = "9.11.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-U7iid8dm5sP7Xfsm+ikRn0oSm/j5qVS0I1qWPIowwwE=";
-+    hash = "sha256-UNQuOzLsURb2sd8JlTf0vsrza/7ez59YG3Q/Edi2yzY=";
-   };
- 
-   patches =
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (fetchpatch {
-         name = "0007-Hardening-Qt-code-${debian-tag}.patch";
-         url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
--        hash = "sha256-lKp/omNicSBiQUIK+6OOc8ysM6LImn5GxWhpXr4iX+U=";
-+        hash = "sha256-/xXkxFJNRnjH8RmXcotrPI6rZ+I1ENjikl1eLU0NEjQ=";
-       })
-     ]
-     ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539358
+base-commit: 8fc849e2b55b14d0531649c7aaeca7dda7bba0a5
