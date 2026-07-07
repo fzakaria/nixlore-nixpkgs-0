@@ -1,15 +1,23 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_variant_string: 1.0.1 -> 1.1.0
-Date: Tue, 07 Jul 2026 11:13:02 +0000
-Message-ID: <537735.merged.1783422782@nixpkgs.nixlore.dev>
-In-Reply-To: <537735@nixpkgs.nixlore.dev>
-References: <537735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/fixed-point-arguments: add an example of wrapping with transformDrv and miscelaneous fixes
+Date: Tue, 07 Jul 2026 11:13:15 +0000
+Message-ID: <537881.rc3535906426@nixpkgs.nixlore.dev>
+In-Reply-To: <537881.rc3519778797@nixpkgs.nixlore.dev>
+References: <537881@nixpkgs.nixlore.dev> <537881.rc3519778797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537735
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537881#discussion_r3535906426
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14e66282574d06cc953bbeeb4f488da3963cd695.
+> diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
+> @@ -3,6 +3,10 @@
+>  `stdenv.mkDerivation` also accepts a [fixed-point function](#function-library-lib.fixedPoints.fix) instead of a plain attribute set:
+>  
+>  ```nix
+> +{
+> +  stdetv,
+
+Yes.
