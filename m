@@ -1,15 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] lib: remove assertMsg, throwIf, and throwIfNot usage
-Date: Wed, 01 Jul 2026 05:24:30 +0000
-Message-ID: <524523.merged.1782883470@nixpkgs.nixlore.dev>
-In-Reply-To: <524523@nixpkgs.nixlore.dev>
-References: <524523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-psw: 2.27 -> 2.29; nixos/aesmd: update
+Date: Tue, 07 Jul 2026 23:32:01 +0000
+Message-ID: <524479.r4649692715@nixpkgs.nixlore.dev>
+In-Reply-To: <524479@nixpkgs.nixlore.dev>
+References: <524479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524523
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524479#pullrequestreview-4649692715
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c45ab6104c618e422196d1e77a0aff841e358805.
+Approved.
+
+cc @Hayao0819
+
+Got around to testing this; looks like everything is working, enclaves are running, attestation is passing, etc...
+
+Just need to address comments and should be good to land.
+
+Reviewed-by: phlip9 <phlip9@users.noreply.github.com>
