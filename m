@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.huaweicloud_huaweicloud: 1.93.0 -> 1.94.0
-Date: Tue, 07 Jul 2026 14:17:44 +0000
-Message-ID: <539284.patch.53900e0a013b@nixpkgs.nixlore.dev>
-In-Reply-To: <539284@nixpkgs.nixlore.dev>
-References: <539284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: prevent Man from opening in some cases
+Date: Tue, 07 Jul 2026 14:19:14 +0000
+Message-ID: <539282.r4646017396@nixpkgs.nixlore.dev>
+In-Reply-To: <539282@nixpkgs.nixlore.dev>
+References: <539282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539284/commits/53900e0a013b49c115b566eba4578f6c0292330d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539282#pullrequestreview-4646017396
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index cb1e88a9a2e3..5d2224c61b2a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -724,11 +724,11 @@
-     "vendorHash": "sha256-6knIcS3hkzt3R1IC1hA6EKOceJl51/pJXpftEaZjgtY="
-   },
-   "huaweicloud_huaweicloud": {
--    "hash": "sha256-Ao3CkaQBe172Ookcgl+ugeHH5ClbyOsSpLb4+j9DAZQ=",
-+    "hash": "sha256-yuBbgu3DtnwMLwgFZtHpI6yo8p0Pzl6AtlqbW2cWi+c=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.93.0",
-+    "rev": "v1.94.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
