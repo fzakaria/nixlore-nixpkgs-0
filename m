@@ -1,34 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.21.1-Beta -> 0.21.2-Beta
-Date: Tue, 07 Jul 2026 18:49:03 +0000
-Message-ID: <539352.c4907332269@nixpkgs.nixlore.dev>
-In-Reply-To: <539352@nixpkgs.nixlore.dev>
-References: <539352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvimpager: use neovim-unwrapped
+Date: Tue, 07 Jul 2026 18:55:38 +0000
+Message-ID: <539337.c4907389033@nixpkgs.nixlore.dev>
+In-Reply-To: <539337@nixpkgs.nixlore.dev>
+References: <539337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539352#issuecomment-4907332269
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539337#issuecomment-4907389033
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 539352`
-Commit: [`9328e76948379c62d437b5dffbd4d6ffe60ddc94`](https://github.com/NixOS/nixpkgs/commit/9328e76948379c62d437b5dffbd4d6ffe60ddc94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9328e76948379c62d437b5dffbd4d6ffe60ddc94..pull/539352/head))
-Merge: [`1db6a75c7e45a4b5213778c6d8901190a9e4dd79`](https://github.com/NixOS/nixpkgs/commit/1db6a75c7e45a4b5213778c6d8901190a9e4dd79)
-
-Triggered by @alexandru0-dev (45104896)
-Logs: https://github.com/alexandru0-dev/nixpkgs-review-gha/actions/runs/28890208992/attempts/1
+Command: `nixpkgs-review pr 539337`
+Commit: `a4c5d5d45f8f69b9ba16b89fa82b982834a0b51a`
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nvimpager
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-linux`
 
-- aerospace
+  :white_check_mark: 1 package built:
+
+- nvimpager
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nvimpager
+
+---
+
+nvimpager
+<pre>ok 103 - lua functions detect_man_page_helper detects lines with each char overwritten by itself
+ok 104 - lua functions detect_man_page_helper works with leading whitespace
+ok 105 - lua functions detect_man_page_helper works for non capital letters
+ok 106 - lua functions detect_man_page_helper fails if some chars are not overwritten
+ok 107 - lua functions detect_man_page_helper detects lines with underscores overwritten by anything
+ok 108 - lua functions detect_man_page_helper does not accept an empty line
+ok 109 - lua functions detect_man_page_helper does not accept a line with only spaces
+ok 110 - lua functions check_escape_sequences only checks files with filetype &#x27;text&#x27;
+ok 111 - lua functions check_escape_sequences finds ansi escape sequences
+ok 112 - lua functions detect_process parses python3.11 as pydoc
+ok 113 - lua functions detect_process parses ruby as ri
+ok 114 - lua functions detect_process parses man as man
+ok 115 - lua functions detect_process parses pydoc as pydoc
+ok 116 - lua functions detect_process parses perldoc as perldoc
+ok 117 - lua functions detect_process parses git as git
+ok 118 - lua functions detect_process parses python27 as pydoc
+ok 119 - lua functions detect_process parses perl as perldoc
+ok 120 - lua functions detect_process returns nil for unknown parents
+1..120
+make: *** [makefile:38: test] Error 1</pre>
