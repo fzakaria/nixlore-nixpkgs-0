@@ -1,15 +1,24 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zodb: relax setuptools version requirement
-Date: Tue, 07 Jul 2026 17:52:11 +0000
-Message-ID: <539339.c4906894660@nixpkgs.nixlore.dev>
-In-Reply-To: <539339@nixpkgs.nixlore.dev>
-References: <539339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] polkit-stdin-agent: 0.3.0 -> 0.3.1
+Date: Tue, 07 Jul 2026 17:52:15 +0000
+Message-ID: <539341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539339#issuecomment-4906894660
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't you also just replace setuptools with setuptools_80? Do we have a preferred way to go?
+Bot-based backport to `release-26.05`, triggered by a label in #539334.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539341
+base-commit: ab0e663da4eacc09b443b5ceb567786a3480709b
