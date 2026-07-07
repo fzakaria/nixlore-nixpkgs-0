@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit-stdin-agent: 0.3.0 -> 0.3.1
-Date: Tue, 07 Jul 2026 17:51:30 +0000
-Message-ID: <539334.merged.1783446690@nixpkgs.nixlore.dev>
-In-Reply-To: <539334@nixpkgs.nixlore.dev>
-References: <539334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zodb: relax setuptools version requirement
+Date: Tue, 07 Jul 2026 17:51:31 +0000
+Message-ID: <539339.c4906889633@nixpkgs.nixlore.dev>
+In-Reply-To: <539339@nixpkgs.nixlore.dev>
+References: <539339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539334
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539339#issuecomment-4906889633
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c2b6f9ff599fbb29177e477f7d7f97e5a2b2007.
+> Is this normal?
+
+I have no idea, but that looks unrelated. I confirmed vulnix builds and runs, that was all i cared about for now. Someone that knows what the package is supposed to be doing should look at those test things.
