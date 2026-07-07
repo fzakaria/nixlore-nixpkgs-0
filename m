@@ -1,51 +1,48 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop amiddelk
-Date: Tue, 07 Jul 2026 18:25:33 +0000
-Message-ID: <539346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop amiddelk
+Date: Tue, 07 Jul 2026 18:25:34 +0000
+Message-ID: <539346.patch.c58ae3be5fed@nixpkgs.nixlore.dev>
+In-Reply-To: <539346@nixpkgs.nixlore.dev>
+References: <539346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539346/commits/c58ae3be5fedf9350980cc6961281df99abf64e7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No activity since `2012-09-12`
-
-See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539346
-base-commit: 88ee2ba1409ce4a2f8ea8f1af8e07ebd7844b167
+ maintainers/maintainer-list.nix     | 6 ------
+ pkgs/by-name/fr/frama-c/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b4a6908ad12..4c955939f252 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1624,12 +1624,6 @@
+     githubId = 382798;
+     name = "amfl";
+   };
+-  amiddelk = {
+-    email = "amiddelk@gmail.com";
+-    github = "amiddelk";
+-    githubId = 1358320;
+-    name = "Arie Middelkoop";
+-  };
+   aminechikhaoui = {
+     email = "amine.chikhaoui91@gmail.com";
+     github = "AmineChikhaoui";
+diff --git a/pkgs/by-name/fr/frama-c/package.nix b/pkgs/by-name/fr/frama-c/package.nix
+index bb9229a8803a..2cbd53fe7889 100644
+--- a/pkgs/by-name/fr/frama-c/package.nix
++++ b/pkgs/by-name/fr/frama-c/package.nix
+@@ -129,7 +129,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.lgpl21;
+     maintainers = with lib.maintainers; [
+       thoughtpolice
+-      amiddelk
+       luc65r
+     ];
+     platforms = lib.platforms.unix;
