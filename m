@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: `programs.fish.generateCompletions` fix spaces in filenames
-Date: Tue, 07 Jul 2026 17:28:09 +0000
-Message-ID: <538723.c4906591839@nixpkgs.nixlore.dev>
-In-Reply-To: <538723@nixpkgs.nixlore.dev>
-References: <538723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jellyfin-desktop: fix video playback
+Date: Tue, 07 Jul 2026 17:32:12 +0000
+Message-ID: <539014.merged.1783445532@nixpkgs.nixlore.dev>
+In-Reply-To: <539014@nixpkgs.nixlore.dev>
+References: <539014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538723#issuecomment-4906591839
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539014
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, a rebase is usually what we do here.
+Merged into release-26.05 as ab0e663da4eacc09b443b5ceb567786a3480709b.
