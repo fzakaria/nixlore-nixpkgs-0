@@ -1,55 +1,61 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] part-db: 2.4.0 -> 2.13.1
-Date: Tue, 07 Jul 2026 08:13:16 +0000
-Message-ID: <539197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] part-db: 2.4.0 -> 2.13.1
+Date: Tue, 07 Jul 2026 08:13:17 +0000
+Message-ID: <539197.patch.b8171f37b916@nixpkgs.nixlore.dev>
+In-Reply-To: <539197@nixpkgs.nixlore.dev>
+References: <539197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539197/commits/b8171f37b916f9c3d7c7e89ca4f7bd16e0159b2d
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Part-DB to 2.13.1 and adjust the NixOS module for writable attachment storage, APP_SECRET handling, and upstream-recommended nginx hardening for served media files.
-
-Changelog: https://github.com/Part-DB/Part-DB-server/releases/tag/v2.13.1
-
-Resolves #537341
+https://github.com/Part-DB/Part-DB-server/releases/tag/v2.13.1
 
 Assisted-by: pi coding agent / Mika (OpenAI GPT-5.5)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539197
-base-commit: 3bec0b9451290b140d09e9a7e8c2b3c9f6cbdb24
+ pkgs/by-name/pa/part-db/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pa/part-db/package.nix b/pkgs/by-name/pa/part-db/package.nix
+index 0cf1b1cae224..3fcd38e7aaf3 100644
+--- a/pkgs/by-name/pa/part-db/package.nix
++++ b/pkgs/by-name/pa/part-db/package.nix
+@@ -14,7 +14,7 @@
+ }:
+ let
+   pname = "part-db";
+-  version = "2.4.0";
++  version = "2.13.1";
+ 
+   srcWithVendor = php.buildComposerProject2 {
+     inherit pname version;
+@@ -23,7 +23,7 @@ let
+       owner = "Part-DB";
+       repo = "Part-DB-server";
+       tag = "v${version}";
+-      hash = "sha256-z/bvFFzKVMN6lr9RnrBc/hTrZ9a/mjgpkDYslUFHM50=";
++      hash = "sha256-j7Kj03RxbrRoHJ4kFeZo1VmeHT3YucY4Zxog93+5Q38=";
+     };
+ 
+     php = php.buildEnv {
+@@ -36,7 +36,7 @@ let
+       );
+     };
+ 
+-    vendorHash = "sha256-gt5HBi+vV5WhaEXNFFIO8xcbX1Z60SICvxXWGNzsn5o=";
++    vendorHash = "sha256-ZYo0gNsR9liMWWjHZGGf/XFNZJBnBrVVLf7WVhN/pY4=";
+ 
+     # Upstream composer.json file is missing the description field
+     composerStrictValidation = false;
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-F9kZ8nAIghkg+xUkglvRZXOSadv2lbKTP0gNfLD4LYE=";
++    hash = "sha256-xdRMAOmGQFPuej/8A88edH23jL/3K8igx0BB7Z78sjM=";
+   };
+ 
+   nativeBuildInputs = [
