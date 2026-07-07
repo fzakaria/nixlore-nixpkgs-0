@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] aws-c-http: 0.10.4 -> 0.11.0, aws-c-io: 0.22.0 -> 0.27.2
-Date: Tue, 07 Jul 2026 05:05:05 +0000
-Message-ID: <533861.merged.1783400705@nixpkgs.nixlore.dev>
-In-Reply-To: <533861@nixpkgs.nixlore.dev>
-References: <533861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmx: init at 0.6.0
+Date: Tue, 07 Jul 2026 06:15:46 +0000
+Message-ID: <533683.c4900743762@nixpkgs.nixlore.dev>
+In-Reply-To: <533683@nixpkgs.nixlore.dev>
+References: <533683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533861
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533683#issuecomment-4900743762
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-26.05 as faae0a1250b2610a351c778d51d1e500b6aa7d21.
+# TODO
+- [x]  pkgs/by-name/zm/zmx: File package.nix at line 65 contains the path expression "./update.py" which cannot be resolved: No such file or directory (os error 2). (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-124)
