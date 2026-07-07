@@ -1,38 +1,37 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/47] rPackages.stringfish: don't use vendored pcre2
-Date: Tue, 07 Jul 2026 15:56:26 +0000
-Message-ID: <539315.patch.d50bfc3ff7fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/47] rPackages.SingleR: fix build
+Date: Tue, 07 Jul 2026 15:56:27 +0000
+Message-ID: <539315.patch.4a25c9a06fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/d50bfc3ff7fd6cbdf3cb4a3a8a907fa209540d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/4a25c9a06fe71f61b6992bbe8250ebb0174b403c
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/r-modules/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 6954999748ee..ea844d146cca 100644
+index ea844d146cca..348d1fd59f87 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -852,6 +852,7 @@ let
-     sphereTessellation = [ pkgs.pkg-config ];
-     stpphawkes = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-     string2path = [ pkgs.cargo ];
-+    stringfish = [ pkgs.pkg-config ];
-     stringi = [ pkgs.pkg-config ];
-     survSNP = [ pkgs.gsl ]; # for gsl-config
-     surveyvoi = [ pkgs.pkg-config ];
-@@ -1568,6 +1569,7 @@ let
-     spp = with pkgs; [ zlib.dev ];
-     ssh = with pkgs; [ libssh ];
-     strawr = [ pkgs.curl ];
-+    stringfish = [ pkgs.pcre2 ];
-     stringi = [ pkgs.icu74 ];
-     stsm = [ pkgs.gsl ];
-     surveyvoi = with pkgs; [
+@@ -2190,6 +2190,14 @@ let
+       };
+     });
+ 
++    SingleR = old.SingleR.overrideAttrs (attrs: {
++      postPatch = ''
++        substituteInPlace src/find_classic_markers.cpp --replace-fail \
++          "Rcpp::IntegerVector val(de_n);" \
++          "Rcpp::IntegerVector val(static_cast<int>(de_n));"
++      '';
++    });
++
+     SpliceWiz = old.SpliceWiz.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
+     });
