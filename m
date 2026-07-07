@@ -1,29 +1,30 @@
-From: "millerjason" <millerjason@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] neovim-unwrapped: 0.12.3 -> 0.12.4
-Date: Tue, 07 Jul 2026 12:18:05 +0000
-Message-ID: <539017.c4903700368@nixpkgs.nixlore.dev>
-In-Reply-To: <539017@nixpkgs.nixlore.dev>
-References: <539017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2026-06-23 -> 0-unstable-2026-07-02
+Date: Tue, 07 Jul 2026 12:20:28 +0000
+Message-ID: <538679.c4903720178@nixpkgs.nixlore.dev>
+In-Reply-To: <538679@nixpkgs.nixlore.dev>
+References: <538679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539017#issuecomment-4903700368
-X-GitHub-Login: millerjason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538679#issuecomment-4903720178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> :thinking: the last vimacs commit was 10 years ago (designed for Vim 6 [according to the docs](https://github.com/andrep/vimacs/blob/7b8e297722d55089f0f0535fe6422533c98112fb/doc/vimacs.txt#L110)) and [the homepage is dead](https://www.algorithm.com.au/code/vimacs/).
-> 
-> Perhaps it's time to remove it from nixpkgs...
-> 
-> 
-> 
-> Does anyone still use it?
-> 
-> @millerjason as the maintainer, do you still care about this package?
+@Lykos153 wants to merge this PR.
 
-You can remove this.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Lykos153 is a maintainer of all touched packages on the master branch.
 
-For anyone interested, I've migrated it to neovim at [neovimacs](https://github.com/millerjason/neovimacs.nvim).
-
-Best, Jason
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
