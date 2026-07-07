@@ -1,51 +1,44 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtree: 1.14.5 -> 1.14.9
-Date: Tue, 07 Jul 2026 11:11:52 +0000
-Message-ID: <539224.c4903129083@nixpkgs.nixlore.dev>
-In-Reply-To: <539224@nixpkgs.nixlore.dev>
-References: <539224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipline: 4.6.3 -> 4.6.4
+Date: Tue, 07 Jul 2026 11:20:27 +0000
+Message-ID: <539206.c4903195225@nixpkgs.nixlore.dev>
+In-Reply-To: <539206@nixpkgs.nixlore.dev>
+References: <539206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539224#issuecomment-4903129083
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539206#issuecomment-4903195225
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#539224](https://github.com/NixOS/nixpkgs/pull/539224)
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Command: `nixpkgs-review pr 539224`
-Commit: [`f1f61b66fe729d9e49bfe079cc6e4d34b4089cda`](https://github.com/NixOS/nixpkgs/commit/f1f61b66fe729d9e49bfe079cc6e4d34b4089cda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1f61b66fe729d9e49bfe079cc6e4d34b4089cda..pull/539224/head))
-Merge: [`a3bfa7ed726fe661cd9ce61dc9c76d6d5293b4df`](https://github.com/NixOS/nixpkgs/commit/a3bfa7ed726fe661cd9ce61dc9c76d6d5293b4df)
+Command: `nixpkgs-review pr 539206`
+Commit: [`6f9ab1e456ed1972e8a46f23cca1f77c27cdeb55`](https://github.com/NixOS/nixpkgs/commit/6f9ab1e456ed1972e8a46f23cca1f77c27cdeb55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f9ab1e456ed1972e8a46f23cca1f77c27cdeb55..pull/539206/head))
+Merge: [`1f8fe2de245c941afa8cc19a5532d5d74829fa23`](https://github.com/NixOS/nixpkgs/commit/1f8fe2de245c941afa8cc19a5532d5d74829fa23)
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/28860149591/attempts/1
+Triggered by @lukas-sgx (68616614)
+Logs: https://github.com/lukas-sgx/nixpkgs-review-gha/actions/runs/28861977602/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- gtree
+- zipline
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- gtree
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gtree
+- zipline
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
-
-- gtree
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
