@@ -1,17 +1,24 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-06-09 -> 2026-07-07
-Date: Tue, 07 Jul 2026 08:37:55 +0000
-Message-ID: <539192.r4643205317@nixpkgs.nixlore.dev>
-In-Reply-To: <539192@nixpkgs.nixlore.dev>
-References: <539192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] undocker: fix upstream URLs
+Date: Tue, 07 Jul 2026 08:40:31 +0000
+Message-ID: <539202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539192#pullrequestreview-4643205317
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539202
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #536629.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539202
+base-commit: 3a3021e6273e70500fffc4f476404ccdc250b09c
