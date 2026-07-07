@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-public-proxy: 2.5.0 -> 3.0.1
-Date: Tue, 07 Jul 2026 18:34:34 +0000
-Message-ID: <538546.merged.1783449274@nixpkgs.nixlore.dev>
-In-Reply-To: <538546@nixpkgs.nixlore.dev>
-References: <538546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytensor: 3.0.7 -> 3.1.1
+Date: Tue, 07 Jul 2026 19:06:09 +0000
+Message-ID: <538146.r4648139041@nixpkgs.nixlore.dev>
+In-Reply-To: <538146@nixpkgs.nixlore.dev>
+References: <538146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538546
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538146#pullrequestreview-4648139041
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 776e86a16db654b76d14903410b84447cb2b1733.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
