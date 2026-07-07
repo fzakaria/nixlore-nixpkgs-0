@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lance-namespace-urllib3-client: 0.8.6 -> 0.9.0
-Date: Tue, 07 Jul 2026 22:36:50 +0000
-Message-ID: <539398.patch.6b780fadc552@nixpkgs.nixlore.dev>
-In-Reply-To: <539398@nixpkgs.nixlore.dev>
-References: <539398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] wrangler: reduce output size
+Date: Tue, 07 Jul 2026 22:38:00 +0000
+Message-ID: <539370.c4909667793@nixpkgs.nixlore.dev>
+In-Reply-To: <539370@nixpkgs.nixlore.dev>
+References: <539370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539398/commits/6b780fadc5524ce250eda12db93ddc14f09e5829
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539370#issuecomment-4909667793
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lance-namespace-urllib3-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix b/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
-index d059a9441e63..856391e06be0 100644
---- a/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
-+++ b/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lance-namespace-urllib3-client";
--  version = "0.8.6";
-+  version = "0.9.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "lancedb";
-     repo = "lance-namespace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QYzVsarjTg2arNNuCFbVgtA7rfLTm6AJD3liNr3QuSU=";
-+    hash = "sha256-8BfKK7k7NDptFYjaJ312QID/tIr24y3oGTmxHz/b2w0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/python/lance_namespace_urllib3_client";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539370`
+Commit: [`043d8aaef94e039a493c4b5a1f0dd875cedd474a`](https://github.com/NixOS/nixpkgs/commit/043d8aaef94e039a493c4b5a1f0dd875cedd474a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/043d8aaef94e039a493c4b5a1f0dd875cedd474a..pull/539370/head))
+Merge: [`2a5e527c660171c479540a5687d958a0cff9e666`](https://github.com/NixOS/nixpkgs/commit/2a5e527c660171c479540a5687d958a0cff9e666)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/28902888232/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- wrangler
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- wrangler
