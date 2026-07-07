@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.warnOnInstantiate: only warn when instantiating
-Date: Tue, 07 Jul 2026 17:36:41 +0000
-Message-ID: <538143.rc3538493042@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2026 17:44:35 +0000
+Message-ID: <538143.rc3538535296@nixpkgs.nixlore.dev>
 In-Reply-To: <538143.rc3538398002@nixpkgs.nixlore.dev>
 References: <538143@nixpkgs.nixlore.dev> <538143.rc3538398002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#discussion_r3538493042
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538143#discussion_r3538535296
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,31 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        args: warnOnInstantiate msg (drv.overrideAttrs args);
 > +    };
 
-I was on the fence about doing this, but decided to go for the DRY approach as I didn't think performance was particularly relevant here (deprecated leaf-package aliases). Happy to do so regardless, if you think it's worth it.
+Yeah, I think (without measuring anything) that it's going to be in the noise. I actually liked my version on code shortness reasons (the classic golf) rather than performance reasons. I also like the stupid dynamic attr thing a lot even though it's one of the Nix language's oddest little beasties.
 
-I'll certainly apply optimizations to #537799, though, as that may be a warmer codepath (at least in CI).
-
----
-
-If we were micro-optimizing, I believe a single `mapAttrs` over `drv`, with no `//` at all, gets allocations down to 1. Actual attr-value lookups may be _slightly_ more expensive, but that's probably not as relevant:
-```nix
-let
-  paths = [
-    "drvPath"
-    "outPath"
-    "shellPath"
-  ];
-  outputs = drv.outputs or [];
-in
-mapAttrs (
-  name: value:
-  if name == "overrideAttrs" && isFunction value then
-    args: warnOnInstantiate msg (value args);
-  else if elem name paths then
-    warn msg value
-  else if elem name outputs then
-    warnOnInstantiate msg value
-  else
-    value
-) drv;
-```
+What you've got is better than the `mapAttrs` version IMO.
