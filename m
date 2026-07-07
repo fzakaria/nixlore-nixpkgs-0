@@ -1,15 +1,17 @@
-From: "kortschak" <kortschak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] backintime-common: Add dependency on fuse3
-Date: Mon, 06 Jul 2026 23:42:52 +0000
-Message-ID: <531961.c4898623854@nixpkgs.nixlore.dev>
-In-Reply-To: <531961@nixpkgs.nixlore.dev>
-References: <531961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] hinoirisetr: init at 1.6.3
+Date: Tue, 07 Jul 2026 08:21:20 +0000
+Message-ID: <531793.c4901655935@nixpkgs.nixlore.dev>
+In-Reply-To: <531793@nixpkgs.nixlore.dev>
+References: <531793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531961#issuecomment-4898623854
-X-GitHub-Login: kortschak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531793#issuecomment-4901655935
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stephen-huan Is this something that you could pick up?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7192
