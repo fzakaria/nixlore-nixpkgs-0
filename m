@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gradle-completion: 9.5.0 -> 9.6.1
-Date: Tue, 07 Jul 2026 03:26:24 +0000
-Message-ID: <539134.patch.f38bf9b846a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gradle-completion: set meta.changelog
+Date: Tue, 07 Jul 2026 03:26:25 +0000
+Message-ID: <539134.patch.7d39fdb60a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <539134@nixpkgs.nixlore.dev>
 References: <539134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539134/commits/f38bf9b846a8fd4d78143446d3242ed8da4b756d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539134/commits/7d39fdb60a6bc1d33093298ce3899e348197ef4e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/gradle-completion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gr/gradle-completion/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/gr/gradle-completion/package.nix b/pkgs/by-name/gr/gradle-completion/package.nix
-index 35ae2014913d..12e27f229a83 100644
+index 12e27f229a83..0eff9d93ede6 100644
 --- a/pkgs/by-name/gr/gradle-completion/package.nix
 +++ b/pkgs/by-name/gr/gradle-completion/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gradle-completion";
--  version = "9.5.0";
-+  version = "9.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "gradle";
-     repo = "gradle-completion";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8UwIrMfomyyIgw5MCfrpqtX0KHrn5ELU8eG0mWCX28o=";
-+    hash = "sha256-bazehfRFvrcKOd5ZCUeKl/Ru/NtlVVS8LoZio+kI7+8=";
+@@ -46,6 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Gradle tab completion for bash and zsh";
+     homepage = "https://github.com/gradle/gradle-completion";
++    changelog = "https://github.com/gradle/gradle-completion/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     teams = [ lib.teams.java ];
    };
- 
-   nativeBuildInputs = [
