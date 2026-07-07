@@ -1,49 +1,59 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.customisation.callPackageWith: warn on functors
-Date: Tue, 07 Jul 2026 00:42:46 +0000
-Message-ID: <539110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.customisation.callPackageWith: warn on functors
+Date: Tue, 07 Jul 2026 00:42:47 +0000
+Message-ID: <539110.patch.c817c6fef361@nixpkgs.nixlore.dev>
+In-Reply-To: <539110@nixpkgs.nixlore.dev>
+References: <539110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539110/commits/c817c6fef36196f006e1de82746d13609b891663
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying this out in CI to see if there's any internal usages. If we're able to call `builtins.functionArgs` directly, it'll be a minor performance improvement. Whether we _want_ to do this depends on how much functors are used, whether we'd like to support them, and how minor the improvement really is.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539110
-base-commit: 60f3895575454da666c053dd7fa08778269f908d
+ lib/customisation.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 9bb7e01d8f13..a6289ad03498 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -31,6 +31,7 @@ let
+     deepSeq
+     extends
+     id
++    warn
+     ;
+   inherit (lib.strings) levenshtein levenshteinAtMost;
+ 
+@@ -303,11 +304,27 @@ rec {
+           loc' = if loc != null then loc.file + ":" + toString loc.line else "<unknown location>";
+         in
+         "lib.customisation.callPackageWith: Function called without required argument \"${arg}\" at ${loc'}${prettySuggestions (getSuggestions arg)}";
++      inherit (builtins) functionArgs;
++      functionArgsWithWarn =
++        f:
++        if f ? __functor then
++          let
++            pos = builtins.unsafeGetAttrPos "__functor" f;
++          in
++          warn ''
++            `lib.customisation.callPackageWith` was called with a functor in ${
++              if pos != null then "unknown position" else "${pos.file}:${toString pos.line}"
++            }.
++            This is deprecated as of Nixpkgs 26.11, and will be unsupported in a
++            future release.
++          '' (f.__functionArgs or (functionArgs (f.__functor f)))
++        else
++          functionArgs f;
+     in
+     autoArgs: fn: args:
+     let
+       f = if isFunction fn then fn else import fn;
+-      fargs = functionArgs f;
++      fargs = functionArgsWithWarn f;
+ 
+       # All arguments that will be passed to the function
+       # This includes automatic ones and ones passed explicitly
