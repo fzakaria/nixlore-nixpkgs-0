@@ -1,31 +1,28 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] gelly: 1.7.0 -> 1.9.0
-Date: Tue, 07 Jul 2026 16:38:25 +0000
-Message-ID: <539248.r4647131609@nixpkgs.nixlore.dev>
-In-Reply-To: <539248@nixpkgs.nixlore.dev>
-References: <539248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.io: 2.7.1 -> 2.7.2
+Date: Tue, 07 Jul 2026 16:38:42 +0000
+Message-ID: <539322.r4647133411@nixpkgs.nixlore.dev>
+In-Reply-To: <539322@nixpkgs.nixlore.dev>
+References: <539322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539248#pullrequestreview-4647131609
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539322#pullrequestreview-4647133411
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+```
+Summary:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  PASS                              262
+  FAIL                                0
 
-Command: `nixpkgs-review pr 539248`
-Commit: `fd3c140badf96160e91720d4e64c93632e54a6ae`
+See the file fntests.log for additional details.
 
----
-### `x86_64-linux`
+34 (of 38) .m files have no tests.
+```
 
-  :white_check_mark: 1 package built:
-
-- gelly
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
