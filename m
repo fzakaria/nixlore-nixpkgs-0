@@ -1,414 +1,374 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/47] rPackages: fix strictDeps build for several packages (part 4)
-Date: Tue, 07 Jul 2026 15:56:17 +0000
-Message-ID: <539315.patch.8d9e8784dacf@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/47] rPackages: fix strictDeps build for several packages (part 5)
+Date: Tue, 07 Jul 2026 15:56:18 +0000
+Message-ID: <539315.patch.9684a329bf96@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/8d9e8784dacf68581329d230daa6e9a3f92408a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/9684a329bf969ed01bef8f02b347a77e29f76d75
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 204 ++++++++++++-------------
- 1 file changed, 99 insertions(+), 105 deletions(-)
+ pkgs/development/r-modules/default.nix | 146 ++++++++++++-------------
+ 1 file changed, 68 insertions(+), 78 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index cc059b45cb8b..5d59a5ad1cb1 100644
+index 5d59a5ad1cb1..734b01531fef 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -543,7 +543,6 @@ let
-       cargo
-       rustc
+@@ -685,48 +685,33 @@ let
+       geos # for geos-config
      ];
--    audio = [ pkgs.portaudio ];
-     awdb = with pkgs; [
-       cargo
-       rustc
-@@ -558,10 +557,8 @@ let
-       protobuf
+     magick = [ pkgs.pkg-config ];
+-    mcrPioda = [ pkgs.gsl ];
+-    mixlink = [ pkgs.gsl ];
+-    mixture = [ pkgs.gsl ];
+-    mmpca = [ pkgs.gsl ];
+-    monoreg = [ pkgs.gsl ];
++    mcrPioda = [ pkgs.gsl ]; # for gsl-config
++    mixlink = [ pkgs.gsl ]; # for gsl-config
++    mixture = [ pkgs.gsl ]; # for gsl-config
++    mmpca = [ pkgs.gsl ]; # for gsl-config via RcppGSL
++    monoreg = [ pkgs.gsl ]; # for gsl-config
+     multibridge = [ pkgs.pkg-config ];
+-    mvabund = [ pkgs.gsl ];
+-    mvst = [ pkgs.gsl ];
++    mvabund = [ pkgs.gsl ]; # for gsl-config via RcppGSL
++    mvst = [ pkgs.gsl ]; # for gsl-config
+     mwaved = [ pkgs.pkg-config ];
+-    mzR = with pkgs; [
+-      zlib
+-      netcdf
+-    ];
+     n1qn1 = [ pkgs.gfortran ];
+-    nanonext = with pkgs; [
+-      mbedtls
+-      nng
+-    ];
+-    ncdf4 = [ pkgs.netcdf ];
+-    neojags = [ pkgs.jags ];
++    ncdf4 = [ pkgs.netcdf ]; # for nc-config
++    neojags = [ pkgs.pkg-config ];
+     nloptr = [ pkgs.pkg-config ];
+     odbc = [ pkgs.pkg-config ];
+-    oligo = [ pkgs.zlib.dev ];
+     opencv = [ pkgs.pkg-config ];
+     otelsdk = with pkgs; [
+       cmake
        which
-     ];
--    bio3d = [ pkgs.zlib ];
-     bioacoustics = [ pkgs.cmake ];
-     blosc = [ pkgs.pkg-config ];
--    bnpmr = [ pkgs.gsl ];
-     cairoDevice = [ pkgs.pkg-config ];
-     cartogramR = [ pkgs.pkg-config ];
-     caugi = with pkgs; [
-@@ -577,18 +574,11 @@ let
-       cargo
-       rustc
-     ];
--    cit = [ pkgs.gsl ];
-+    cit = [ pkgs.gsl ]; # for gsl-config
-     clarabel = [ pkgs.cargo ];
-     cld3 = [ pkgs.protobuf ];
-     clustermq = [ pkgs.pkg-config ];
--    cpp11bigwig = with pkgs; [
--      zlib.dev
 -      curl.dev
--    ];
--    cpp11qpdf = with pkgs; [
--      zlib.dev
--      libjpeg
--    ];
-+    cpp11bigwig = [ pkgs.curl ]; # for curl-config
-     crc32c = [
-       pkgs.which
-       pkgs.cmake
-@@ -604,16 +594,12 @@ let
-       cargo
-       rustc
      ];
--    devEMF = with pkgs; [ libxft.dev ];
--    diseq = [ pkgs.gsl ];
--    diversitree = with pkgs; [
--      gsl
--      fftw
--    ];
--    dynr = [ pkgs.gsl ];
--    eaf = [ pkgs.gsl ];
--    exactextractr = [ pkgs.geos ];
--    fRLR = [ pkgs.gsl ];
-+    diseq = [ pkgs.gsl ]; # for gsl-config
-+    diversitree = [ pkgs.gsl ]; # for gsl-config
-+    dynr = [ pkgs.gsl ]; # for gsl-config
-+    eaf = [ pkgs.gsl ]; # for gsl-config
-+    exactextractr = [ pkgs.geos ]; # for geos-config
-+    fRLR = [ pkgs.gsl ]; # for gsl-config
-     fangs = with pkgs; [
-       cargo
-       rustc
-@@ -622,26 +608,20 @@ let
-       cargo
-       rustc
-     ];
--    fastpng = [ pkgs.zlib.dev ];
-     fcl = with pkgs; [
-       cargo
-       rustc
-     ];
-     fftw = [ pkgs.pkg-config ];
-     fftwtools = [ pkgs.pkg-config ];
--    fingerPro = [ pkgs.gsl ];
-+    fingerPro = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-     fio = with pkgs; [
-       cargo
-       rustc
-     ];
--    flint = with pkgs; [
--      pkg-config
--      gmp.dev
--      mpfr.dev
--      flint
--    ];
--    flowPeaks = [ pkgs.gsl ];
--    frailtyMMpen = [ pkgs.gsl ];
-+    flint = [ pkgs.pkg-config ];
-+    flowPeaks = [ pkgs.gsl ]; # for gsl-config
-+    frailtyMMpen = [ pkgs.gsl ]; # for gsl-config
-     fru = with pkgs; [
-       cargo
-       rustc
-@@ -650,78 +630,51 @@ let
-       cargo
-       rustc
-     ];
--    gamstransfer = [ pkgs.zlib ];
-     gdalcubes = [ pkgs.pkg-config ];
-     gdalraster = [ pkgs.pkg-config ];
-     gdtools = [ pkgs.pkg-config ];
--    gert = [ pkgs.libgit2 ];
--    ggiraph = [ pkgs.libpng.dev ];
-+    gert = [ pkgs.pkg-config ];
-     gglinedensity = [ pkgs.cargo ];
--    git2r = with pkgs; [
--      zlib.dev
--      openssl.dev
--      libssh2.dev
--      libgit2
--      pkg-config
--    ];
-+    git2r = [ pkgs.pkg-config ];
-     glpkAPI = with pkgs; [
-       gmp
-       glpk
-     ];
--    gmapR = [ pkgs.zlib.dev ];
--    graphscan = [ pkgs.gsl ];
--    gsl = [ pkgs.gsl ];
--    gslnls = [ pkgs.gsl ];
-+    gsl = [ pkgs.gsl ]; # for gsl-config
-+    gslnls = [ pkgs.gsl ]; # for gsl-config
-     h3o = with pkgs; [
-       cargo
-       rustc
-     ];
--    h5vc = with pkgs; [
--      zlib.dev
--      bzip2.dev
--      xz.dev
--    ];
--    hSDM = [ pkgs.gsl ];
-+    hSDM = [ pkgs.gsl ]; # for gsl-config
-     harbinger = [ pkgs.glibcLocales ];
--    haven = with pkgs; [ zlib.dev ];
-     heck = with pkgs; [
-       cargo
-       rustc
-     ];
-     hellorust = [ pkgs.cargo ];
--    hgwrr = [ pkgs.gsl ];
-+    hgwrr = [ pkgs.gsl ]; # for gsl-config
-     highs = [
-       pkgs.which
-       pkgs.cmake
-     ];
--    httpgd = with pkgs; [ cairo.dev ];
--    hypergeo2 = with pkgs; [
--      gmp.dev
--      mpfr.dev
--      pkg-config
--    ];
--    iBMQ = [ pkgs.gsl ];
--    image_CannyEdges = with pkgs; [
--      fftw.dev
--      libpng.dev
--    ];
-+    hypergeo2 = [ pkgs.pkg-config ];
-+    iBMQ = [ pkgs.gsl ]; # for gsl-config
-     image_textlinedetector = [ pkgs.pkg-config ];
--    imager = [ pkgs.libx11.dev ];
--    imbibe = [ pkgs.zlib.dev ];
--    immunoClust = [ pkgs.gsl ];
-+    imager = [ pkgs.pkg-config ];
-+    immunoClust = [ pkgs.gsl ]; # for gsl-config
-     interpolation = [ pkgs.pkg-config ];
-     iscream = with pkgs; [
-       pkg-config
+-    pak = [ pkgs.curl.dev ];
+     pander = with pkgs; [
+       pandoc
        which
      ];
--    jSDM = [ pkgs.gsl ];
-+    jSDM = [ pkgs.gsl ]; # for gsl-config
-     jack = [ pkgs.pkg-config ];
--    jqr = [ pkgs.jq.dev ];
-     kza = [ pkgs.pkg-config ];
--    leidenAlg = [ pkgs.gmp.dev ];
--    libdeflate = [ pkgs.cmake ];
--    libstable4u = [ pkgs.gsl ];
--    littler = [ pkgs.libdeflate ];
-+    libdeflate = with pkgs; [
+-    parseLatex = [ pkgs.icu.dev ];
+     pbdMPI = [ pkgs.mpi ];
+     pbdPROF = [ pkgs.mpi ];
+     pbdZMQ = [ pkgs.pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.which ];
+-    pcaL1 = [
+-      pkgs.pkg-config
+-      pkgs.clp
+-    ];
++    pcaL1 = [ pkgs.pkg-config ];
+     pdftools = [ pkgs.pkg-config ];
+     phytools = [ pkgs.which ];
+     png = [ pkgs.libpng ]; # for libpng-config
+@@ -737,44 +722,31 @@ let
+     ];
+     qqconf = [ pkgs.pkg-config ];
+     qspray = [ pkgs.pkg-config ];
+-    rGEDI = [ pkgs.gsl ];
++    rGEDI = [ pkgs.gsl ]; # for gsl-config
+     rJava = [ pkgs.stripJavaArchivesHook ];
+     ragg = [ pkgs.pkg-config ];
+     rapport = [ pkgs.which ];
+     rapportools = [ pkgs.which ];
+     ratioOfQsprays = [ pkgs.pkg-config ];
+     ravetools = [ pkgs.pkg-config ];
+-    rbedrock = [
+-      pkgs.zlib.dev
+-      pkgs.which
+-      pkgs.cmake
++    rbedrock = with pkgs; [
++      which
 +      cmake
-+      pkg-config
-+    ];
-     lpsymphony = with pkgs; [
+     ];
+     rbm25 = with pkgs; [
+       cargo
+       rustc
+     ];
+-    rcdd = [ pkgs.gmp.dev ];
+     redux = [ pkgs.pkg-config ];
+     reprex = [ pkgs.which ];
+-    resultant = with pkgs; [
+-      gmp.dev
+-      mpfr.dev
+-      pkg-config
+-    ];
+-    rgdal = with pkgs; [
+-      proj.dev
+-      gdal
+-    ];
+-    rgeos = [ pkgs.geos ];
+-    rhdf5 = [ pkgs.zlib ];
+-    ridge = [ pkgs.gsl ];
++    resultant = [ pkgs.pkg-config ];
++    rgdal = [ pkgs.gdal ]; # for gdal-config
++    rgeos = [ pkgs.geos ]; # for geos-config
++    ridge = [ pkgs.gsl ]; # for gsl-config
+     rjags = [ pkgs.pkg-config ];
+     rlas = [ pkgs.pkg-config ];
+-    rmatio = [
+-      pkgs.zlib.dev
+-      pkgs.pkg-config
+-    ];
+-    rnetcarto = [ pkgs.gsl ];
++    rmatio = [ pkgs.pkg-config ];
++    rnetcarto = [ pkgs.gsl ]; # for gsl-config
+     roxigraph = with pkgs; [
+       cargo
+       rustc
+@@ -796,8 +768,7 @@ let
        pkg-config
-       gfortran
-@@ -1222,6 +1175,7 @@ let
-       zlib.dev
+     ];
+     rtracklayer = [ pkgs.pkg-config ];
+-    runjags = [ pkgs.jags ];
+-    rvg = [ pkgs.libpng.dev ];
++    runjags = [ pkgs.pkg-config ];
+     rzmq = [ pkgs.pkg-config ];
+     s2 = [ pkgs.pkg-config ];
+     salso = with pkgs; [
+@@ -805,32 +776,18 @@ let
+       rustc
+     ];
+     scorematchingad = [ pkgs.cmake ];
+-    sdcTable = with pkgs; [
+-      gmp
+-      glpk
+-    ];
+-    seewave = with pkgs; [
+-      fftw.dev
+-      libsndfile.dev
+-    ];
+-    seqminer = with pkgs; [
+-      zlib.dev
+-      bzip2
+-    ];
+     sf = with pkgs; [
+       pkg-config
+       gdal # for gdal-config
+       geos # for geos-config
+     ];
+     showtext = [ pkgs.pkg-config ];
+-    simplexreg = [ pkgs.gsl ];
+-    smam = [ pkgs.gsl ];
++    smam = [ pkgs.gsl ]; # for gsl-config
+     smcryptoR = with pkgs; [
+       cargo
+       rustc
+       which
+     ];
+-    snpStats = [ pkgs.zlib.dev ];
+     socratadata = with pkgs; [
+       cargo
+       rustc
+@@ -838,14 +795,10 @@ let
+     sodium = [ pkgs.pkg-config ];
+     spate = [ pkgs.pkg-config ];
+     sphereTessellation = [ pkgs.pkg-config ];
+-    ssanv = [ pkgs.proj ];
+-    strawr = with pkgs; [ curl.dev ];
+     string2path = [ pkgs.cargo ];
+     stringi = [ pkgs.pkg-config ];
+-    stsm = [ pkgs.gsl ];
+-    survSNP = [ pkgs.gsl ];
++    survSNP = [ pkgs.gsl ]; # for gsl-config
+     surveyvoi = [ pkgs.pkg-config ];
+-    svglite = [ pkgs.libpng.dev ];
+     symbolicQspray = [ pkgs.pkg-config ];
+     sysfonts = [ pkgs.pkg-config ];
+     systemfonts = [ pkgs.pkg-config ];
+@@ -860,15 +813,10 @@ let
+     ];
+     tesseract = [ pkgs.pkg-config ];
+     textshaping = [ pkgs.pkg-config ];
+-    themetagenomics = [ pkgs.zlib.dev ];
+     tinyimg = with pkgs; [
+       cargo
+       rustc
+     ];
+-    tkrplot = with pkgs; [
+-      libx11
+-      tk.dev
+-    ];
+     tok = with pkgs; [
+       cargo
+       rustc
+@@ -877,8 +825,6 @@ let
+       cargo
+       rustc
+     ];
+-    topicmodels = [ pkgs.gsl ];
+-    trackViewer = [ pkgs.zlib.dev ];
+     udunits2 = with pkgs; [
+       udunits
+       expat
+@@ -1394,18 +1340,29 @@ let
+     mixcat = [ pkgs.gsl ];
+     multibridge = [ pkgs.mpfr ];
+     mutscan = [ pkgs.zlib.dev ];
++    mvabund = [ pkgs.gsl ];
+     mwaved = [ pkgs.fftw ];
++    nanonext = with pkgs; [
++      mbedtls
++      nng
++    ];
+     nat = [ pkgs.which ];
+     nat_templatebrains = [ pkgs.which ];
+     ncdfFlow = [ pkgs.zlib.dev ];
+     ndjson = [ pkgs.zlib.dev ];
++    neojags = [ pkgs.jags ];
+     nloptr = [ pkgs.nlopt ];
+     odbc = [ pkgs.unixodbc ];
++    oligo = [ pkgs.zlib ];
+     otelsdk = with pkgs; [
++      curl
+       protobuf
+-      zlib.dev
++      zlib
+     ];
++    pak = [ pkgs.curl ];
++    parseLatex = [ pkgs.icu ];
+     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
++    pcaL1 = [ pkgs.clp ];
+     pdftools = [ pkgs.poppler ];
+     pexm = [ pkgs.jags ];
+     pgenlibr = [ pkgs.zlib.dev ];
+@@ -1422,6 +1379,7 @@ let
+     poisbinom = [ pkgs.fftw.dev ];
+     pqsfinder = [ pkgs.boost ];
+     proj4 = [ pkgs.proj.dev ];
++    protolite = [ pkgs.protobuf ];
+     psbcGroup = [ pkgs.gsl.dev ];
+     qckitfastq = [ pkgs.zlib.dev ];
+     qpdf = with pkgs; [
+@@ -1472,6 +1430,8 @@ let
+     ];
+     ravetools = [ pkgs.fftw ];
+     rawrr = [ pkgs.mono ];
++    rbedrock = [ pkgs.zlib ];
++    rcdd = [ pkgs.gmp ];
+     rcontroll = [ pkgs.gsl.dev ];
+     redux = [ pkgs.hiredis ];
+     registr = with pkgs; [
+@@ -1482,6 +1442,11 @@ let
+       libdeflate
        zstd.dev
      ];
-+    audio = [ pkgs.portaudio ];
-     bamsignals = with pkgs; [
-       zlib.dev
-       xz.dev
-@@ -1232,10 +1186,15 @@ let
-     bbl = with pkgs; [ gsl ];
-     bgx = [ pkgs.boost ];
-     bigmemory = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libuuid.dev ];
-+    bigrquerystorage = with pkgs; [
-+      grpc
-+      protobuf
-+    ];
-     bigsnpr = [ pkgs.zlib.dev ];
--    bio3d = with pkgs; [ zlib.dev ];
-+    bio3d = [ pkgs.zlib ];
-     bioacoustics = [ pkgs.fftw ];
-     blosc = [ pkgs.c-blosc ];
-+    bnpmr = [ pkgs.gsl ];
-     cairoDevice = [ pkgs.gtk2 ];
-     cartogramR = [ pkgs.fftw ];
-     catSurv = [ pkgs.gsl ];
-@@ -1244,8 +1203,15 @@ let
-       fftw
-       gsl
-     ];
-+    cit = [ pkgs.gsl ];
-+    cld3 = [ pkgs.protobuf ];
-     clustermq = [ pkgs.zeromq ];
-     coga = [ pkgs.gsl.dev ];
-+    cpp11bigwig = [ pkgs.zlib ];
-+    cpp11qpdf = with pkgs; [
-+      libjpeg
-+      zlib
-+    ];
-     crandep = [ pkgs.gsl ];
-     csaw = with pkgs; [
-       zlib.dev
-@@ -1260,10 +1226,12 @@ let
-       bzip2.dev
-       zlib.dev
-     ];
-+    devEMF = [ pkgs.zlib ];
-     diffHic = with pkgs; [
-       xz.dev
-       bzip2.dev
-     ];
-+    diversitree = [ pkgs.fftw ];
-     divest = [ pkgs.zlib.dev ];
-     econetwork = [ pkgs.gsl ];
-     eds = [ pkgs.zlib.dev ];
-@@ -1273,11 +1241,20 @@ let
-       zlib.dev
-     ];
-     excursions = [ pkgs.gsl ];
-+    fastpng = [ pkgs.zlib ];
-     fftw = [ pkgs.fftw ];
-     fftwtools = [ pkgs.fftw ];
-+    fingerPro = [ pkgs.gsl ];
-     flan = [ pkgs.gsl ];
-+    flint = with pkgs; [
-+      gmp
-+      mpfr
-+      flint
-+    ];
-     flowWorkspace = [ pkgs.zlib.dev ];
-+    frailtyMMpen = [ pkgs.gsl ];
-     fs = [ pkgs.libuv ];
-+    gamstransfer = [ pkgs.zlib ];
-     gaston = with pkgs; [ zlib.dev ];
-     gdalcubes = with pkgs; [
-       proj.dev
-@@ -1301,14 +1278,29 @@ let
-         expat
-         libxdmcp
-       ];
-+    gert = [ pkgs.libgit2 ];
-     gfilogisreg = [ pkgs.gmp.dev ];
-+    ggiraph = [ pkgs.libpng ];
-+    git2r = [ pkgs.libgit2 ];
-+    gmapR = [ pkgs.zlib ];
-     gmp = [ pkgs.gmp ];
-     gpg = [ pkgs.gpgme ];
-     gpuMagic = [ pkgs.ocl-icd ];
-     gridGraphics = [ pkgs.which ];
-+    h5vc = with pkgs; [
-+      zlib
-+      bzip2
-+      xz
-+    ];
-     hadron = [ pkgs.gsl ];
-+    haven = [ pkgs.zlib ];
-     hipread = [ pkgs.zlib.dev ];
-     httpuv = [ pkgs.zlib ];
-+    hypergeo2 = with pkgs; [
++    resultant = with pkgs; [
 +      gmp
 +      mpfr
 +    ];
-+    iBMQ = [ pkgs.gsl ];
-     igraph = with pkgs; [
-       gmp
-       libxml2.dev
-@@ -1319,7 +1311,18 @@ let
-       libjpeg
++    rgdal = [ pkgs.proj ];
+     rgl = with pkgs; [
+       libGLU
+       libGL
+@@ -1493,6 +1458,7 @@ let
+       zlib.dev
+       bzip2.dev
+     ];
++    ridge = [ pkgs.gsl ];
+     rjags = [ pkgs.jags ];
+     rlas = with pkgs; [
+       boost
+@@ -1501,6 +1467,7 @@ let
+       sqlite
+       geos
+     ];
++    rmatio = [ pkgs.zlib ];
+     rmumps = with pkgs; [ zlib.dev ];
+     rrd = [ pkgs.rrdtool ];
+     rsbml = [ pkgs.libsbml ];
+@@ -1516,6 +1483,8 @@ let
        zlib
+       curl
      ];
-+    image_CannyEdges = with pkgs; [
-+      fftw
-+      libpng
-+    ];
-     image_textlinedetector = [ pkgs.opencv ];
-+    imager = with pkgs; [
-+      fftw
-+      libtiff
-+      libx11
-+    ];
-+    imbibe = [ pkgs.zlib ];
-+    immunoClust = [ pkgs.gsl ];
-     interpolation = with pkgs; [
-       gmp
-       mpfr
-@@ -1340,7 +1343,7 @@ let
-       bzip2.dev
-     ];
-     jpeg = [ pkgs.libjpeg ];
--    jqr = [ pkgs.jq.out ];
-+    jqr = [ pkgs.jq ];
-     knowYourCG = with pkgs; [
++    runjags = [ pkgs.jags ];
++    rvg = [ pkgs.libpng ];
+     rzmq = [ pkgs.zeromq ];
+     s2 = with pkgs; [
+       abseil-cpp
+@@ -1533,6 +1502,10 @@ let
        zlib.dev
-       ncurses.dev
-@@ -1348,7 +1351,17 @@ let
-     kza = [ pkgs.fftw ];
-     landsepi = [ pkgs.gsl ];
-     largeList = [ pkgs.zlib.dev ];
-+    leidenAlg = [ pkgs.gmp ];
-+    libdeflate = [ pkgs.libdeflate ];
-+    libstable4u = [ pkgs.gsl ];
-     libstableR = [ pkgs.gsl ];
-+    littler = with pkgs; [
-+      xz
-+      zlib
-+      bzip2
-+      zstd
-+      icu
+     ];
+     screenCounter = [ pkgs.zlib.dev ];
++    sdcTable = with pkgs; [
++      gmp
++      glpk
 +    ];
-     lnmixsurv = [ pkgs.gsl.dev ];
-     lpsymphony = with pkgs; [
-       symphony
-@@ -2392,13 +2405,6 @@ let
- 
-     dbarts = old.dbarts.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
- 
--    devEMF = old.devEMF.overrideAttrs (attrs: {
--      env = (attrs.env or { }) // {
--        NIX_CFLAGS_LINK = "-L${pkgs.libxft.out}/lib -lXft";
--        NIX_LDFLAGS = "-lX11";
--      };
--    });
--
-     enderecobr = old.enderecobr.overrideAttrs (attrs: {
-       postPatch = "patchShebangs configure";
-       nativeBuildInputs = attrs.nativeBuildInputs ++ [
-@@ -2638,28 +2644,16 @@ let
-       '';
-     });
- 
--    littler = old.littler.overrideAttrs (
--      attrs: with pkgs; {
--        buildInputs = [
--          pcre
--          xz
--          zlib
--          bzip2
--          icu
--          which
--          zstd.dev
--        ]
--        ++ attrs.buildInputs;
--        postInstall = ''
--          install -d $out/bin $out/share/man/man1
--          ln -s ../library/littler/bin/r $out/bin/r
--          ln -s ../library/littler/bin/r $out/bin/lr
--          ln -s ../../../library/littler/man-page/r.1 $out/share/man/man1
--          # these won't run without special provisions, so better remove them
--          rm -r $out/library/littler/script-tests
--        '';
--      }
--    );
-+    littler = old.littler.overrideAttrs (attrs: {
-+      postInstall = ''
-+        install -d $out/bin $out/share/man/man1
-+        ln -s ../library/littler/bin/r $out/bin/r
-+        ln -s ../library/littler/bin/r $out/bin/lr
-+        ln -s ../../../library/littler/man-page/r.1 $out/share/man/man1
-+        # these won't run without special provisions, so better remove them
-+        rm -r $out/library/littler/script-tests
-+      '';
-+    });
- 
-     lpsymphony = old.lpsymphony.overrideAttrs (attrs: {
-       postPatch = ''
+     seqTools = [ pkgs.zlib.dev ];
+     seqbias = with pkgs; [
+       zlib.dev
+@@ -1540,6 +1513,12 @@ let
+       xz.dev
+     ];
+     seqinr = [ pkgs.zlib ];
++    seqminer = with pkgs; [
++      bzip2
++      sqlite
++      zlib
++      zstd
++    ];
+     sf = with pkgs; [
+       proj
+       sqlite
+@@ -1550,6 +1529,8 @@ let
+       freetype
+     ];
+     shrinkTVP = [ pkgs.gsl ];
++    simplexreg = [ pkgs.gsl ];
++    snpStats = [ pkgs.zlib ];
+     sodium = [ pkgs.libsodium ];
+     spFW = [ pkgs.fftw.dev ];
+     spaMM = [ pkgs.gsl ];
+@@ -1563,12 +1544,15 @@ let
+     spp = with pkgs; [ zlib.dev ];
+     ssh = with pkgs; [ libssh ];
+     stpphawkes = [ pkgs.gsl ];
++    strawr = [ pkgs.curl ];
+     stringi = [ pkgs.icu74 ];
++    stsm = [ pkgs.gsl ];
+     surveyvoi = with pkgs; [
+       gmp.dev
+       mpfr.dev
+     ];
+     svKomodo = [ pkgs.which ];
++    svglite = [ pkgs.libpng ];
+     symbolicQspray = with pkgs; [
+       gmp.dev
+       mpfr.dev
+@@ -1606,12 +1590,18 @@ let
+       libpng
+     ];
+     tfevents = [ pkgs.protobuf ];
++    themetagenomics = [ pkgs.zlib ];
+     tidypopgen = [ pkgs.zlib.dev ];
+     tiff = [ pkgs.libtiff ];
+     tikzDevice = with pkgs; [
+       which
+       texliveMedium
+     ];
++    tkrplot = with pkgs; [
++      libx11
++      tk
++    ];
++    topicmodels = [ pkgs.gsl ];
+     transmogR = [ pkgs.zlib.dev ];
+     ulid = [ pkgs.zlib.dev ];
+     unigd =
