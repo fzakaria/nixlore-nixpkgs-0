@@ -1,25 +1,17 @@
-From: "rgoldberg" <rgoldberg@users.noreply.github.com>
+From: "an1nf" <an1nf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mas: 6.0.1 -> 7.0.0
-Date: Mon, 06 Jul 2026 22:41:00 +0000
-Message-ID: <530592.c4898260591@nixpkgs.nixlore.dev>
-In-Reply-To: <530592@nixpkgs.nixlore.dev>
-References: <530592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge{,d}: migrate to by-name, use finalAttrs, fix darwin build
+Date: Tue, 07 Jul 2026 05:09:04 +0000
+Message-ID: <530768.r4641824124@nixpkgs.nixlore.dev>
+In-Reply-To: <530768@nixpkgs.nixlore.dev>
+References: <530768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530592#issuecomment-4898260591
-X-GitHub-Login: rgoldberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530768#pullrequestreview-4641824124
+X-GitHub-Login: an1nf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of nix PRs seem to languish waiting to be merged.
+Approved.
 
-Is there any way to get more reviewers assigned to mas PRs, or is nix just understaffed?
-
-Would nix be willing to grant review privileges to more people?
-
-I don't want review privileges myself because I don't know anything about the nix codebase or even nix usage.
-
-I've just learned about issues with mas in nix from users; I want to ensure they have a good experience.
-
-Thanks.
+Reviewed-by: an1nf <an1nf@users.noreply.github.com>
