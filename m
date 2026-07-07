@@ -1,112 +1,63 @@
-From: "mfortner" <mfortner@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/services.authelia: assertion triggers when authelia instance is disabled
-Date: Tue, 07 Jul 2026 23:32:25 +0000
-Message-ID: <539408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nwchem: migrate to by-name, use strictDeps and structuredAttrs
+Date: Tue, 07 Jul 2026 23:37:41 +0000
+Message-ID: <539409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539408
-X-GitHub-Login: mfortner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539409
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This pull request migrates the `nwchem` package to the new by-name package layout, updates its dependencies to use ILP64 variants of BLAS, LAPACK, and SCALAPACK, and modernizes the package expression for improved maintainability and correctness. The most important changes are listed below.
 
-- Unstable (26.11)
+**Migration and Refactoring:**
 
-### Describe the bug
+* Renamed and moved the `nwchem` package definition from `pkgs/applications/science/chemistry/nwchem/default.nix` to `pkgs/by-name/nw/nwchem/package.nix`, aligning with the by-name package structure.
 
-https://github.com/NixOS/nixpkgs/blob/8c91a71d13451abc40eb9dae8910f972f979852f/nixos/modules/services/security/authelia.nix#L457
+* Refactored the package expression to use the newer `stdenv.mkDerivation (finalAttrs: { ... })` style, added `strictDeps = true`, and enabled structured attributes for better Nix evaluation and maintainability. [[1]](diffhunk://#diff-602bc02680a396a28735b5201a40773f9e07dab03d3dd6f938a5b28047a3c790L51-R65) [[2]](diffhunk://#diff-602bc02680a396a28735b5201a40773f9e07dab03d3dd6f938a5b28047a3c790L239-R245)
 
-Merely referring to an authelia instance that doesn't have secrets setup yet will cause this assertion to trigger during nixos-rebuild, even when services.authelia.instances.<name>.enable is false
+**Dependency Updates:**
 
-### Steps to reproduce
+* Switched all BLAS, LAPACK, and SCALAPACK dependencies and related environment variables to use their ILP64 variants (`blas-ilp64`, `lapack-ilp64`, `scalapack-ilp64`), ensuring 64-bit integer support throughout the build and runtime. Updated all references and assertions accordingly. [[1]](diffhunk://#diff-602bc02680a396a28735b5201a40773f9e07dab03d3dd6f938a5b28047a3c790L13-R27) [[2]](diffhunk://#diff-602bc02680a396a28735b5201a40773f9e07dab03d3dd6f938a5b28047a3c790R79-R87) [[3]](diffhunk://#diff-602bc02680a396a28735b5201a40773f9e07dab03d3dd6f938a5b28047a3c790L137-R148) [[4]](diffhunk://#diff-602bc02680a396a28735b5201a40773f9e07dab03d3dd6f938a5b28047a3c790L169-R175)
 
-any interaction with a specific instance is enough, eg adding the following to my nixosConfiguration:
+**Nixpkgs Integration:**
 
-services.authelia.instances.assert-test.enable = false;
+* Removed the old `nwchem` entry from `pkgs/top-level/all-packages.nix` as part of the migration to the by-name package set.
 
-then
+## Things done
 
-nixos-rebuild build
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-since the assert checks requirements of the authelia service, it should only fire when the service is enabled.  In my experience, other nixos modules act that way.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-error:
-       … while calling the 'head' builtin
-         at «github:nixos/nixpkgs/d407951447dcd00442e97087bf374aad70c04cea?narHash=sha256-8i/87eeoqiGE4yOTjwSA3Eh/ziJRQEmd/unYU%2BK27sk%3D»/lib/attrsets.nix:1719:13:
-         1718|           if length values == 1 || pred here (elemAt values 1) (head values) then
-         1719|             head values
-             |             ^
-         1720|           else
-
-       … while evaluating the attribute 'value'
-         at «github:nixos/nixpkgs/d407951447dcd00442e97087bf374aad70c04cea?narHash=sha256-8i/87eeoqiGE4yOTjwSA3Eh/ziJRQEmd/unYU%2BK27sk%3D»/lib/modules.nix:1149:7:
-         1148|     // {
-         1149|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |       ^
-         1150|       inherit (res.defsFinal') highestPrio;
-
-       … while evaluating the option `system.build.toplevel':
-
-       … while evaluating definitions from `/nix/store/ifpab9hxqmk2biwy594da8ipxzsp3y4s-source/nixos/modules/system/activation/top-level.nix':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error:
-       Failed assertions:
-       - Authelia requires a JWT Secret and a Storage Encryption Key to work.
-       Either set them like so:
-       services.authelia.assert-test.secrets.jwtSecretFile = /my/path/to/jwtsecret;
-       services.authelia.assert-test.secrets.storageEncryptionKeyFile = /my/path/to/encryptionkey;
-       Or set services.authelia.assert-test.secrets.manual = true and provide them yourself via
-       environmentVariables or settingsFiles.
-       Do not include raw secrets in nix settings.
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.36, NixOS, 26.11 (Zokor), 26.11.20260705.d407951`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/ifpab9hxqmk2biwy594da8ipxzsp3y4s-source`
-
-### Notify maintainers
-
-    @06kellyjac
-    @nicomem
-    @connor-grady
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/539408
+GitHub: https://github.com/NixOS/nixpkgs/pull/539409
+base-commit: f2bd622144546828f2327a578765da7d10c7c64f
