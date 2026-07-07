@@ -1,12 +1,12 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] claude-code: 2.1.201 -> 2.1.202
-Date: Tue, 07 Jul 2026 09:44:42 +0000
-Message-ID: <539214.patch.9670fcfadc5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.201 -> 2.1.202
+Date: Tue, 07 Jul 2026 09:44:43 +0000
+Message-ID: <539214.patch.651c04662e25@nixpkgs.nixlore.dev>
 In-Reply-To: <539214@nixpkgs.nixlore.dev>
 References: <539214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539214/commits/9670fcfadc5f8b125ebd2ac2cc71a45a769af819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539214/commits/651c04662e25d47a8ac90e6c8d1d77a09b99db16
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,77 +16,42 @@ https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 ---
- pkgs/by-name/cl/claude-code/manifest.json | 38 +++++++++++------------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+ .../extensions/anthropic.claude-code/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/cl/claude-code/manifest.json b/pkgs/by-name/cl/claude-code/manifest.json
-index 7632d291fb4a..d6970d44c573 100644
---- a/pkgs/by-name/cl/claude-code/manifest.json
-+++ b/pkgs/by-name/cl/claude-code/manifest.json
-@@ -1,47 +1,47 @@
- {
--  "version": "2.1.201",
--  "commit": "5bb45156ece6b12214696c88adec695b2dca1338",
--  "buildDate": "2026-07-03T20:01:44Z",
-+  "version": "2.1.202",
-+  "commit": "23f7f00042c9899630a3a02963fe4bb349512614",
-+  "buildDate": "2026-07-06T20:02:44Z",
-   "platforms": {
-     "darwin-arm64": {
-       "binary": "claude",
--      "checksum": "a0852d76afc47b30f5cb0b7625ec9a7714cb189f2eeef6c28c77e2be954fb7fd",
--      "size": 231708784
-+      "checksum": "7414f707861e2fe5afef33a466f888a8d2170e5028f5e9d2858f1d3ef45ffca5",
-+      "size": 243631376
-     },
-     "darwin-x64": {
-       "binary": "claude",
--      "checksum": "1889287a92d25356ae8bd8d8e67b11456015516ee8ba4277a0c7074786c49bb6",
--      "size": 241100240
-+      "checksum": "0dc578bb294094f5041e99a0444030ac6ae7236b387e56f00d4a5214816763bd",
-+      "size": 251667920
-     },
-     "linux-arm64": {
-       "binary": "claude",
--      "checksum": "86b2eab34d382c7b428fc2e9f4c97f04e46805e950582472a13eb7d48de60516",
--      "size": 248101616
-+      "checksum": "de5e0bb28e2b32409444ed4c1431e2931001c05ed270a3dc96c6706b0693867f",
-+      "size": 258587376
-     },
-     "linux-x64": {
-       "binary": "claude",
--      "checksum": "a34809a6839fdefff21b9347d7fb5b6b58e6a9cc208a5e62853f29c83eb107a3",
--      "size": 251300664
-+      "checksum": "71590202249892db3805ecd5b867f831f04b8129eaabd3f9a5bd4ba16b52c839",
-+      "size": 261786424
-     },
-     "linux-arm64-musl": {
-       "binary": "claude",
--      "checksum": "5b4cde588b0196c8f88654ca9652c4703788f4d9fbab32a17ab3c444830085ae",
--      "size": 241349816
-+      "checksum": "80405fead329dd67d786b2a3d49bb121797a157937c99dedae2e36fcc77b55e6",
-+      "size": 251835576
-     },
-     "linux-x64-musl": {
-       "binary": "claude",
--      "checksum": "a0f81ec99ac65e8c5919e7aae54b8a496488e0f1311884fc9ffd05c7cbf6bd2f",
--      "size": 245985664
-+      "checksum": "bd62d47b677b8867e34f32642ee13f9fb87ad31b8acfdd326307eeffec02ec89",
-+      "size": 256471424
-     },
-     "win32-x64": {
-       "binary": "claude.exe",
--      "checksum": "fb804ee019bfbb8d7e85abf965e528e53b5aa5a4e4ebc0f164139dc10a9e0320",
--      "size": 241591968
-+      "checksum": "7ff0787ebdc19fc509ccea8886ebf6a53ad8213407fa3a2b7c6d1446efc419f6",
-+      "size": 252038816
-     },
-     "win32-arm64": {
-       "binary": "claude.exe",
--      "checksum": "a3ad78a0b593dea94c3ee787b1f5b17a173a7679203a296acf9aae7ef4705d42",
--      "size": 236058784
-+      "checksum": "67a437feb7489620063f57e3bb073b8b7b82252d9373c9edc1d4969e42796be4",
-+      "size": 246505120
+diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+index 57bb91f5d47b..c996c416d0f0 100644
+--- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+@@ -21,26 +21,26 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
+       sources = {
+         "x86_64-linux" = {
+           arch = "linux-x64";
+-          hash = "sha256-/uvQIg773WUzalc9XFtBrocsGye3v5y1rvKyJVpXWS0=";
++          hash = "sha256-m1c/d6ZnIKxuzwh62BVITwOrU+O3iarvvzGy8O0Q2fg=";
+         };
+         "aarch64-linux" = {
+           arch = "linux-arm64";
+-          hash = "sha256-zC0iYoAxmymxdqo2JgDcMOvUOA3pFbkx0s9C4F6E75k=";
++          hash = "sha256-QXufvHESQtNG0MDO3+ELONqSr7Ugzje4ZPX/VYWOmQ4=";
+         };
+         "x86_64-darwin" = {
+           arch = "darwin-x64";
+-          hash = "sha256-mhZBWpV3Gl5TLieIEvrtDmtqQBKeiCcDCwOShQnp++Y=";
++          hash = "sha256-gtHPurMqM93UhE6VfqR8y/XiF0nICkrPxwlV+ca7Bd4=";
+         };
+         "aarch64-darwin" = {
+           arch = "darwin-arm64";
+-          hash = "sha256-I570YO5mvXgzXG52NdoGjgVgHbyshm6fIkCIN0li9+4=";
++          hash = "sha256-9YxeN0pYu7E8J1lz1IAzTFluBes7joCEOAzQpkRi7SM=";
+         };
+       };
+     in
+     {
+       name = "claude-code";
+       publisher = "anthropic";
+-      version = "2.1.201";
++      version = "2.1.202";
      }
-   }
- }
+     // sources.${stdenvNoCC.hostPlatform.system}
+       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
