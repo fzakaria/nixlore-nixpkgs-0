@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] php82: 8.2.31 -> 8.2.32
-Date: Tue, 07 Jul 2026 05:34:11 +0000
-Message-ID: <538901.merged.1783402451@nixpkgs.nixlore.dev>
-In-Reply-To: <538901@nixpkgs.nixlore.dev>
-References: <538901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: strip debug info from test binaries
+Date: Tue, 07 Jul 2026 05:36:43 +0000
+Message-ID: <538590.merged.1783402603@nixpkgs.nixlore.dev>
+In-Reply-To: <538590@nixpkgs.nixlore.dev>
+References: <538590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538901
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538590
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a75783cd7c751ea5f77c1590c56cf36b7bd2a8ee.
+Merged into master as 5f22a66963db1e8bbb14d052941ed62f9866a52a.
