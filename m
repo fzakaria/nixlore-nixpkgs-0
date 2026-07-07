@@ -1,52 +1,36 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cider-2: 4.0.0 -> 4.0.9.1
-Date: Tue, 07 Jul 2026 10:25:22 +0000
-Message-ID: <539223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cider-2: 4.0.0 -> 4.0.9.1
+Date: Tue, 07 Jul 2026 10:25:23 +0000
+Message-ID: <539223.patch.50d1d5755b47@nixpkgs.nixlore.dev>
+In-Reply-To: <539223@nixpkgs.nixlore.dev>
+References: <539223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539223/commits/50d1d5755b47c56452e5bf938cc3d96f702f0864
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual update because the package's current update script misses the hotfix component in the version and would update to `4.0.9` instead.
-
-Please also consider these minor improvements to the same package (deliberately kept separate):
-- https://github.com/NixOS/nixpkgs/pull/538337
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539223
-base-commit: 3fa9ac30a91c382efd7f2bb0315a779aaa36abaf
+ pkgs/by-name/ci/cider-2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
+index c30678890e5a..1d8db2f568f6 100644
+--- a/pkgs/by-name/ci/cider-2/package.nix
++++ b/pkgs/by-name/ci/cider-2/package.nix
+@@ -18,11 +18,11 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "cider-2";
+-  version = "4.0.0";
++  version = "4.0.9.1";
+ 
+   src = fetchurl {
+     url = "https://repo.cider.sh/apt/pool/main/cider-v${version}-linux-x64.deb";
+-    hash = "sha256-Z5B7VQatTEktt4e7aF5EGDTufgwfRHJzCZ1Lia/aIFk=";
++    hash = "sha256-MsA6lK3PsyOEx938FgJFx8l9oqwoM3FzIK5goF73lTs=";
+   };
+ 
+   nativeBuildInputs = [
