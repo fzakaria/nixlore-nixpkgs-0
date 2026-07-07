@@ -1,43 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_5: 5.2.15 -> 5.2.16
-Date: Tue, 07 Jul 2026 15:04:51 +0000
-Message-ID: <539304.patch.4dea9ea7c2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <539304@nixpkgs.nixlore.dev>
-References: <539304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for `fetchFromGitHub`
+Date: Tue, 07 Jul 2026 15:04:53 +0000
+Message-ID: <539298.c4905259589@nixpkgs.nixlore.dev>
+In-Reply-To: <539298@nixpkgs.nixlore.dev>
+References: <539298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539304/commits/4dea9ea7c2c0d6656c78a256eb1068a869692b62
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539298#issuecomment-4905259589
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.2/releases/5.2.16/
-https://www.djangoproject.com/weblog/2026/jul/07/security-releases/
+> @kybe236 Something up with the ci!
 
-Fixes: CVE-2026-48588, CVE-2026-53877, CVE-2026-53878
----
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 273b61da19c9..74dff79704f1 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.2.15";
-+  version = "5.2.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "django";
-     tag = version;
--    hash = "sha256-K9yFHr3IkVNMqoeumESszVlju2fW2r8hS8z6M2OdVpE=";
-+    hash = "sha256-DZa3OkqnrgXp1A/HerKYdUdanvi5jxHndo1DV4RVs0M=";
-   };
- 
-   patches = [
+oh there's one weird diff lemme figure out why
