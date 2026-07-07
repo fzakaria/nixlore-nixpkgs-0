@@ -1,33 +1,38 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/47] rPackages.scip: fix build
-Date: Tue, 07 Jul 2026 15:56:38 +0000
-Message-ID: <539315.patch.2ab6dfb50c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/47] rPackages.sundialr: fix build
+Date: Tue, 07 Jul 2026 15:56:39 +0000
+Message-ID: <539315.patch.3c5a75f40e60@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/2ab6dfb50c28cea80cd9578358e0cd4107f83c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/3c5a75f40e60a8881c37ccf406ab718983009504
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/r-modules/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 18ae721471f0..347d3e7c762d 100644
+index 347d3e7c762d..09b3051844c1 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -832,6 +832,10 @@ let
-       rustc
-     ];
-     sbrl = [ pkgs.gsl ]; # for gsl-config
-+    scip = with pkgs; [
-+      cmake
-+      which
-+    ];
-     scorematchingad = [ pkgs.cmake ];
-     sf = with pkgs; [
-       pkg-config
+@@ -861,6 +861,7 @@ let
+     string2path = [ pkgs.cargo ];
+     stringfish = [ pkgs.pkg-config ];
+     stringi = [ pkgs.pkg-config ];
++    sundialr = [ pkgs.cmake ];
+     survSNP = [ pkgs.gsl ]; # for gsl-config
+     surveyvoi = [ pkgs.pkg-config ];
+     symbolicQspray = [ pkgs.pkg-config ];
+@@ -1584,6 +1585,7 @@ let
+     stringfish = [ pkgs.pcre2 ];
+     stringi = [ pkgs.icu74 ];
+     stsm = [ pkgs.gsl ];
++    sundialr = [ pkgs.sundials ];
+     surveyvoi = with pkgs; [
+       gmp
+       mpfr
