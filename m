@@ -1,41 +1,48 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/47] rPackages.fraq: add missing deps
-Date: Tue, 07 Jul 2026 15:56:32 +0000
-Message-ID: <539315.patch.2867d59a3e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/47] R: move default withRecommendedPackages value into package file
+Date: Tue, 07 Jul 2026 15:56:33 +0000
+Message-ID: <539315.patch.73a89410bfdc@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/2867d59a3e023cd57b6c40b0da15a25d2dbef6d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/73a89410bfdc8323a2e4bc5aa61df53a80541dc5
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/science/math/R/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix              | 5 +----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 123f4824e99e..3c6c1ce9d34e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -643,6 +643,7 @@ let
-     flint = [ pkgs.pkg-config ];
-     flowPeaks = [ pkgs.gsl ]; # for gsl-config
-     frailtyMMpen = [ pkgs.gsl ]; # for gsl-config
-+    fraq = [ pkgs.pkg-config ];
-     fru = with pkgs; [
-       cargo
-       rustc
-@@ -1244,6 +1245,10 @@ let
-     ];
-     flowWorkspace = [ pkgs.zlib.dev ];
-     frailtyMMpen = [ pkgs.gsl ];
-+    fraq = with pkgs; [
-+      zlib
-+      zstd
-+    ];
-     fs = [ pkgs.libuv ];
-     gamstransfer = [ pkgs.zlib ];
-     gaston = with pkgs; [ zlib.dev ];
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 8c26eb76a171..7cafdb44c34f 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -32,7 +32,7 @@
+   lapack,
+   curl,
+   tzdata,
+-  withRecommendedPackages ? true,
++  withRecommendedPackages ? false,
+   enableStrictBarrier ? false,
+   enableMemoryProfiling ? false,
+   # R as of writing does not support outputting both .so and .a files; it outputs:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2df4931b1f0e..fd42c1d6ec1c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7104,10 +7104,7 @@ with pkgs;
+ 
+   ### DEVELOPMENT / R MODULES
+ 
+-  R = callPackage ../applications/science/math/R {
+-    # TODO: split docs into a separate output
+-    withRecommendedPackages = false;
+-  };
++  R = callPackage ../applications/science/math/R { };
+ 
+   rWrapper = callPackage ../development/r-modules/wrapper.nix {
+     recommendedPackages = with rPackages; [
