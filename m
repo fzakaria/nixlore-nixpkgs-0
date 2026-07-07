@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-next-26.05] Django: 5.2.15 -> 5.2.16; 6.0.6 -> 6.0.7
-Date: Tue, 07 Jul 2026 16:06:59 +0000
-Message-ID: <539311.merged.1783440419@nixpkgs.nixlore.dev>
-In-Reply-To: <539311@nixpkgs.nixlore.dev>
-References: <539311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documenso: 1.12.6 -> 2.14.0
+Date: Tue, 07 Jul 2026 16:07:13 +0000
+Message-ID: <539317.c4905839736@nixpkgs.nixlore.dev>
+In-Reply-To: <539317@nixpkgs.nixlore.dev>
+References: <539317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539311
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539317#issuecomment-4905839736
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-26.05 as 7f58734a553ae5c427bffde8bb8271c51ce49a82.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539317`
+Commit: `8d5dd8c60e6a85c60d606fe28d80e82abdb08ef5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- documenso
