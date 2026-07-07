@@ -1,15 +1,17 @@
-From: "lobroc" <lobroc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman: version mismatch with netavark/aardvark-dns in nixpkgs
-Date: Tue, 07 Jul 2026 20:56:29 +0000
-Message-ID: <536732.c4908753385@nixpkgs.nixlore.dev>
-In-Reply-To: <536732@nixpkgs.nixlore.dev>
-References: <536732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pipeweaver: init at 0.1.6
+Date: Tue, 07 Jul 2026 23:18:30 +0000
+Message-ID: <536754.c4909890525@nixpkgs.nixlore.dev>
+In-Reply-To: <536754@nixpkgs.nixlore.dev>
+References: <536754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536732#issuecomment-4908753385
-X-GitHub-Login: lobroc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536754#issuecomment-4909890525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks all podman networks. Please update podman to 6.0!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7198
