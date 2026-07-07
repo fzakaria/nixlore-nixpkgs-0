@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.torchaudio: skip the most time-consuming tests
-Date: Tue, 07 Jul 2026 17:11:43 +0000
-Message-ID: <536703.rc3538347173@nixpkgs.nixlore.dev>
-In-Reply-To: <536703.rc3514469026@nixpkgs.nixlore.dev>
-References: <536703@nixpkgs.nixlore.dev> <536703.rc3514469026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
+Date: Tue, 07 Jul 2026 18:44:12 +0000
+Message-ID: <537028.c4907292786@nixpkgs.nixlore.dev>
+In-Reply-To: <537028@nixpkgs.nixlore.dev>
+References: <537028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536703#discussion_r3538347173
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#issuecomment-4907292786
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -237,6 +238,14 @@ pythonPackages.buildPythonApplication rec {
->      "tests/providers/airplay/test_player.py::test_start_pairing__pin_decision"
->    ];
->  
-> +  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-> +    # RuntimeError: failed to initialize QNNPACK
-
-I tried to set those two variables, rebuild `torchaudio` and `music-assistant` but the same tests still fail.
+Well, no worries, this seems to work.
