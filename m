@@ -1,48 +1,48 @@
 From: "Dietrich Daroch" <Dietrich@Daroch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zenpower: add update script
-Date: Tue, 07 Jul 2026 16:45:55 +0000
-Message-ID: <539330.patch.ada1746c326f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_zenpower:_update_unstable-2025-12-20_=E2=86=92_0.2.?= =?utf-8?q?0?=
+Date: Tue, 07 Jul 2026 16:45:56 +0000
+Message-ID: <539330.patch.296456f1004c@nixpkgs.nixlore.dev>
 In-Reply-To: <539330@nixpkgs.nixlore.dev>
 References: <539330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539330/commits/ada1746c326fe7393197121858bb0d2d5d64b62f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539330/commits/296456f1004cbce123076b97300f321f193d2472
 X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Ran
+
+```fish
+nix-shell maintainers/scripts/update.nix \
+  --argstr commit true \
+  --argstr skip-prompt true \
+  --argstr package linuxPackages.zenpower
+```
+
+It didn't result in a commit bump, but verifies the repo's new tag is being picked-up
 ---
- pkgs/os-specific/linux/zenpower/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/zenpower/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/zenpower/default.nix b/pkgs/os-specific/linux/zenpower/default.nix
-index 04eb7ab6e2db..3f6111fbac06 100644
+index 3f6111fbac06..4b6a4c3e3ad3 100644
 --- a/pkgs/os-specific/linux/zenpower/default.nix
 +++ b/pkgs/os-specific/linux/zenpower/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   kernel,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-@@ -12,7 +13,7 @@ stdenv.mkDerivation rec {
+   pname = "zenpower";
+-  version = "unstable-2025-12-20";
++  version = "0.2.0";
+ 
    src = fetchFromGitHub {
      owner = "AliEmreSenel";
      repo = "zenpower3";
--    rev = "dc4f1e2d2f5e26ad5b314497485419cb240e7134";
-+    tag = "v${version}";
-     hash = "sha256-NvCBog1rAAjbhT9dMOjsmio6lVZ9h36XvOiE7znJdTo=";
+     tag = "v${version}";
+-    hash = "sha256-NvCBog1rAAjbhT9dMOjsmio6lVZ9h36XvOiE7znJdTo=";
++    hash = "sha256-ro40bIMPkM3rLraZaKqzB8a14zgldMIW4jSUr5GbELo=";
    };
  
-@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
-     install -D zenpower.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon/zenpower/"
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     inherit (src.meta) homepage;
-     description = "Linux kernel driver for reading temperature, voltage(SVI2), current(SVI2) and power(SVI2) for AMD Zen family CPUs";
+   hardeningDisable = [ "pic" ];
