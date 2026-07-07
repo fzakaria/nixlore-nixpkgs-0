@@ -1,19 +1,27 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyalog: 20.0.52753 -> 20.0.53963
-Date: Tue, 07 Jul 2026 06:32:32 +0000
-Message-ID: <539005.r4642353813@nixpkgs.nixlore.dev>
-In-Reply-To: <539005@nixpkgs.nixlore.dev>
-References: <539005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
+Date: Tue, 07 Jul 2026 06:42:18 +0000
+Message-ID: <538641.c4900912812@nixpkgs.nixlore.dev>
+In-Reply-To: <538641@nixpkgs.nixlore.dev>
+References: <538641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539005#pullrequestreview-4642353813
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-4900912812
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the review.  I've updated the PR body to use the live template and replaced the canix-specific [Crossbow](https://codeberg.org/caniko/nix-crossbow) command with a standard `pkgsCross.aarch64-multiplatform` cross-build that anyone can reproduce:
 
-LGTM
+```
+nix build 'nixpkgs#pkgsCross.aarch64-multiplatform.sdl3' --no-link
+```
 
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+Before the patch the `testprocess` test fails with `SDL_CreateProcess() should have failed`.  After the patch it passes:
+
+```
+      Start 23: testprocess
+16/25 Test #23: testprocess .............. Passed    1.74 sec
+100% tests passed, 0 tests failed out of 25
+```
