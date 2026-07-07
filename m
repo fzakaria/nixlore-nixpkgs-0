@@ -1,51 +1,54 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badger: 4.9.2 -> 4.9.3
-Date: Tue, 07 Jul 2026 09:44:06 +0000
-Message-ID: <539111.c4902398004@nixpkgs.nixlore.dev>
-In-Reply-To: <539111@nixpkgs.nixlore.dev>
-References: <539111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.201 -> 2.1.202
+Date: Tue, 07 Jul 2026 09:44:41 +0000
+Message-ID: <539214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539111#issuecomment-4902398004
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539214
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#539111](https://github.com/NixOS/nixpkgs/pull/539111)
+Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.202.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-Command: `nixpkgs-review pr 539111`
-Commit: [`c7acbd9456cccc9b78318e8416ee81d23485adf4`](https://github.com/NixOS/nixpkgs/commit/c7acbd9456cccc9b78318e8416ee81d23485adf4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7acbd9456cccc9b78318e8416ee81d23485adf4..pull/539111/head))
-Merge: [`b81f311db34c851c5e9878a9ed970557706f1fd9`](https://github.com/NixOS/nixpkgs/commit/b81f311db34c851c5e9878a9ed970557706f1fd9)
+> [!NOTE]
+> Prepared with the assistance of Claude Code (Claude Opus 4.8). Version and hash bumps were produced by the standard `maintainers/scripts/update.nix` script; the change was built locally and validated across arches via `nixpkgs-review`, and reviewed by a human (@markus1189) before being marked ready.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/28855789155/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- badger
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- badger
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- badger
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- badger
+GitHub: https://github.com/NixOS/nixpkgs/pull/539214
+base-commit: 80059e93d8c99fb2da8d342232822fddd6efd77f
