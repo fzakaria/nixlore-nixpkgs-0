@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman-desktop: remove obsolete workaround
-Date: Tue, 07 Jul 2026 01:42:31 +0000
-Message-ID: <538891.c4899304505@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2026 02:09:30 +0000
+Message-ID: <538891.c4899431720@nixpkgs.nixlore.dev>
 In-Reply-To: <538891@nixpkgs.nixlore.dev>
 References: <538891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538891#issuecomment-4899304505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538891#issuecomment-4899431720
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539124
+Thank you for merging and backporting!
