@@ -1,15 +1,24 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: follow some GitHub redirects for `fetchFromGitHub`
-Date: Tue, 07 Jul 2026 15:11:33 +0000
-Message-ID: <539298.reopened.1783437093@nixpkgs.nixlore.dev>
-In-Reply-To: <539298@nixpkgs.nixlore.dev>
-References: <539298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
+Date: Tue, 07 Jul 2026 15:11:57 +0000
+Message-ID: <539305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539298
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539305
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Bot-based backport to `release-26.05`, triggered by a label in #534694.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539305
+base-commit: 29a6cf78bc810fec5e93db6b1cde8956b0826253
