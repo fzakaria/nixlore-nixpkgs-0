@@ -1,16 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openstack-rs: 0.13.5 -> 0.13.7
-Date: Tue, 07 Jul 2026 11:46:40 +0000
-Message-ID: <530706.c4903421011@nixpkgs.nixlore.dev>
-In-Reply-To: <530706@nixpkgs.nixlore.dev>
-References: <530706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifcopenshell,python3Packages.ifcopenshell: 0.8.3 -> 0.9.0 and split package in 2
+Date: Tue, 07 Jul 2026 13:56:05 +0000
+Message-ID: <531034.c4904595550@nixpkgs.nixlore.dev>
+In-Reply-To: <531034@nixpkgs.nixlore.dev>
+References: <531034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530706#issuecomment-4903421011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531034#issuecomment-4904595550
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539239
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531034`
+Commit: `806bd5e6f58e4bffc544a15162af7103455207e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- freecad
+- ifcopenshell
+- py3dtiles (python313Packages.py3dtiles)
+- python313Packages.ifcopenshell
+- python314Packages.ifcopenshell
+- python314Packages.py3dtiles
