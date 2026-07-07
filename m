@@ -1,19 +1,16 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic: use oo7 for Secret portal
-Date: Tue, 07 Jul 2026 17:27:44 +0000
-Message-ID: <539086.c4906585615@nixpkgs.nixlore.dev>
-In-Reply-To: <539086@nixpkgs.nixlore.dev>
-References: <539086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {vimacs,vimPlugins.vimacs}: drop
+Date: Tue, 07 Jul 2026 17:28:58 +0000
+Message-ID: <539336.c4906603379@nixpkgs.nixlore.dev>
+In-Reply-To: <539336@nixpkgs.nixlore.dev>
+References: <539336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539086#issuecomment-4906585615
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539336#issuecomment-4906603379
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Totally optional but can you think of any tests related to OO7 that we can add to <nixpkgs/nixos/tests/cosmic/>?
-
-We could, but only if there is a testing gap introduced by nixos abstractions. I'd prefer to leave the testing to upstream.
-
-Does gnomeKeyring have any tests?
+Sorting is broken:
+https://github.com/NixOS/nixpkgs/actions/runs/28885589996/job/85684916532?pr=539336
