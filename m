@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lix: init buildMachines
-Date: Tue, 07 Jul 2026 06:46:51 +0000
-Message-ID: <537162.r4642409161@nixpkgs.nixlore.dev>
-In-Reply-To: <537162@nixpkgs.nixlore.dev>
-References: <537162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msgspec: 0.20.0 -> 0.21.1
+Date: Tue, 07 Jul 2026 08:28:17 +0000
+Message-ID: <537392.closed.1783412897@nixpkgs.nixlore.dev>
+In-Reply-To: <537392@nixpkgs.nixlore.dev>
+References: <537392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#pullrequestreview-4642409161
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537392
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks fine to me, but i don't feel entirely confident merging this yet without someone from @NixOS/lix-maintainers taking a look as well and giving an ack.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Closed without merging.
