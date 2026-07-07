@@ -1,65 +1,62 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvimpager: use neovim-unwrapped
-Date: Tue, 07 Jul 2026 18:55:38 +0000
-Message-ID: <539337.c4907389033@nixpkgs.nixlore.dev>
-In-Reply-To: <539337@nixpkgs.nixlore.dev>
-References: <539337@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_subtitleedit_4.0.16_=E2=86=92_5.0.0?=
+Date: Tue, 07 Jul 2026 18:57:11 +0000
+Message-ID: <539353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539337#issuecomment-4907389033
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539353
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 539337`
-Commit: `a4c5d5d45f8f69b9ba16b89fa82b982834a0b51a`
+### Package name
+
+subtitleedit
+
+### Upstream version
+
+5.0.0
+
+### Nixpkgs version
+
+4.0.16
+
+### Changelog
+
+https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.0.0
+
+### Additional context
+
+Maybe it could also be built from source
+https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt#:~:text=self%2Dcontained
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- nvimpager
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-- nvimpager
+### Is this issue important to you?
 
----
-### `aarch64-darwin`
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 1 package built:
-
-- nvimpager
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-nvimpager
-<pre>ok 103 - lua functions detect_man_page_helper detects lines with each char overwritten by itself
-ok 104 - lua functions detect_man_page_helper works with leading whitespace
-ok 105 - lua functions detect_man_page_helper works for non capital letters
-ok 106 - lua functions detect_man_page_helper fails if some chars are not overwritten
-ok 107 - lua functions detect_man_page_helper detects lines with underscores overwritten by anything
-ok 108 - lua functions detect_man_page_helper does not accept an empty line
-ok 109 - lua functions detect_man_page_helper does not accept a line with only spaces
-ok 110 - lua functions check_escape_sequences only checks files with filetype &#x27;text&#x27;
-ok 111 - lua functions check_escape_sequences finds ansi escape sequences
-ok 112 - lua functions detect_process parses python3.11 as pydoc
-ok 113 - lua functions detect_process parses ruby as ri
-ok 114 - lua functions detect_process parses man as man
-ok 115 - lua functions detect_process parses pydoc as pydoc
-ok 116 - lua functions detect_process parses perldoc as perldoc
-ok 117 - lua functions detect_process parses git as git
-ok 118 - lua functions detect_process parses python27 as pydoc
-ok 119 - lua functions detect_process parses perl as perldoc
-ok 120 - lua functions detect_process returns nil for unknown parents
-1..120
-make: *** [makefile:38: test] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/539353
