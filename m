@@ -1,34 +1,87 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nemith" <nemith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] anydesk: 8.0.3 -> 8.0.4
-Date: Tue, 07 Jul 2026 16:09:56 +0000
-Message-ID: <539290.c4905873617@nixpkgs.nixlore.dev>
-In-Reply-To: <539290@nixpkgs.nixlore.dev>
-References: <539290@nixpkgs.nixlore.dev>
+Subject: bazelisk: Started packaging sha256sum
+Date: Tue, 07 Jul 2026 16:10:44 +0000
+Message-ID: <539320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539290#issuecomment-4905873617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539320
+X-GitHub-Login: nemith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FraioVeio wants to merge this PR.
+### Nixpkgs version
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: FraioVeio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: FraioVeio is a maintainer of all touched packages on the release-26.05 branch.
+- Unstable (26.11)
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - tuo-username
+### Describe the bug
 
-:x: Pull Request could not be merged (#305350)
+Bazelisk seemed to added their own implementation of sha256sum in the last version and now it conflicts with coreutils .
+
+https://github.com/bazelbuild/bazelisk/commit/0a82ffe6789339709b28bce46e1932af214d20dd
+
+
+
+
+
+### Steps to reproduce
+
+built coreutils and bazelisk together
+
+### Expected behaviour
+
+I assume we probably need to rename one to remove the conflict?  
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+┃        >   `/nix/store/07v32gik13k0vbj89lv834f0fsazqijn-uutils-coreutils-0.9.0/bin/sha256sum' and
+┃        >   `/nix/store/gqq1rc8ginxdanh7nj04d1ky6smw0h2f-bazelisk-1.29.0/bin/sha256sum'
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/w8w3fia26p35xays42lixahnzigsl8dv-source`
+```
+
+### Notify maintainers
+
+@Hythera 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/539320
