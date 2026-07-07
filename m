@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] nasm: 3.01 -> 3.02
-Date: Tue, 07 Jul 2026 05:27:06 +0000
-Message-ID: <539151.merged.1783402026@nixpkgs.nixlore.dev>
-In-Reply-To: <539151@nixpkgs.nixlore.dev>
-References: <539151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nezha: 2.2.6 -> 2.2.9
+Date: Tue, 07 Jul 2026 05:28:41 +0000
+Message-ID: <539152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539151
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 25b9cc5b43a95b9a59e3b4ccc0dbc34aefef7fd3.
+Bot-based backport to `release-26.05`, triggered by a label in #538309.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539152
+base-commit: 0ad6f47ea4fe188f4bc8f0380f93ae8523337c6c
