@@ -1,59 +1,53 @@
 From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.customisation.callPackageWith: warn on functors
-Date: Tue, 07 Jul 2026 00:42:47 +0000
-Message-ID: <539110.patch.c817c6fef361@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lix: remove instances of double callPackage
+Date: Tue, 07 Jul 2026 00:42:48 +0000
+Message-ID: <539110.patch.80dac2b65b07@nixpkgs.nixlore.dev>
 In-Reply-To: <539110@nixpkgs.nixlore.dev>
 References: <539110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539110/commits/c817c6fef36196f006e1de82746d13609b891663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539110/commits/80dac2b65b07947f1033e4b7912685aa875859d9
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/lix/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 9bb7e01d8f13..a6289ad03498 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -31,6 +31,7 @@ let
-     deepSeq
-     extends
-     id
-+    warn
-     ;
-   inherit (lib.strings) levenshtein levenshteinAtMost;
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index 392320cb4d02..61ae345b44c0 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -91,13 +91,11 @@ let
+           };
  
-@@ -303,11 +304,27 @@ rec {
-           loc' = if loc != null then loc.file + ":" + toString loc.line else "<unknown location>";
-         in
-         "lib.customisation.callPackageWith: Function called without required argument \"${arg}\" at ${loc'}${prettySuggestions (getSuggestions arg)}";
-+      inherit (builtins) functionArgs;
-+      functionArgsWithWarn =
-+        f:
-+        if f ? __functor then
-+          let
-+            pos = builtins.unsafeGetAttrPos "__functor" f;
-+          in
-+          warn ''
-+            `lib.customisation.callPackageWith` was called with a functor in ${
-+              if pos != null then "unknown position" else "${pos.file}:${toString pos.line}"
-+            }.
-+            This is deprecated as of Nixpkgs 26.11, and will be unsupported in a
-+            future release.
-+          '' (f.__functionArgs or (functionArgs (f.__functor f)))
-+        else
-+          functionArgs f;
-     in
-     autoArgs: fn: args:
-     let
-       f = if isFunction fn then fn else import fn;
--      fargs = functionArgs f;
-+      fargs = functionArgsWithWarn f;
+           # NOTE: The `common-*.nix` helpers contain a top-level function which
+-          # takes the Lix source to build and version information. We use the
+-          # outer `callPackage` for that.
+-          #
++          # takes the Lix source to build and version information.
+           # That *returns* another function which takes the actual build
+           # dependencies, and that uses the new scope's `self.callPackage` so
+           # that `nix-eval-jobs` can be built against the correct `lix` version.
+-          lix = self.callPackage (callPackage ./common-lix.nix lix-args) {
++          lix = self.callPackage (import ./common-lix.nix (lix-args // { inherit lib; })) {
+             stdenv = lixStdenv;
+           };
  
-       # All arguments that will be passed to the function
-       # This includes automatic ones and ones passed explicitly
+@@ -129,9 +127,11 @@ let
+             nix = self.lix;
+           };
+ 
+-          nix-eval-jobs = self.callPackage (callPackage ./common-nix-eval-jobs.nix nix-eval-jobs-args) {
+-            stdenv = lixStdenv;
+-          };
++          nix-eval-jobs =
++            self.callPackage (import ./common-nix-eval-jobs.nix (nix-eval-jobs-args // { inherit lib; }))
++              {
++                stdenv = lixStdenv;
++              };
+ 
+           nix-fast-build = nix-fast-build.override {
+             inherit (self) nix-eval-jobs;
