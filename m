@@ -1,44 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.django_6: 6.0.6 -> 6.0.7
-Date: Tue, 07 Jul 2026 15:04:50 +0000
-Message-ID: <539304.patch.d033813d9b8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.django_5: 5.2.15 -> 5.2.16
+Date: Tue, 07 Jul 2026 15:04:51 +0000
+Message-ID: <539304.patch.4dea9ea7c2c0@nixpkgs.nixlore.dev>
 In-Reply-To: <539304@nixpkgs.nixlore.dev>
 References: <539304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539304/commits/d033813d9b8e4652115f5cdafefb043933a8031e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539304/commits/4dea9ea7c2c0d6656c78a256eb1068a869692b62
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/6.0/releases/6.0.7/
+https://docs.djangoproject.com/en/5.2/releases/5.2.16/
 https://www.djangoproject.com/weblog/2026/jul/07/security-releases/
 
 Fixes: CVE-2026-48588, CVE-2026-53877, CVE-2026-53878
 ---
- pkgs/development/python-modules/django/6.nix | 4 ++--
+ pkgs/development/python-modules/django/5.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
-index 4b6e54569b85..b6cb92b964e9 100644
---- a/pkgs/development/python-modules/django/6.nix
-+++ b/pkgs/development/python-modules/django/6.nix
-@@ -42,7 +42,7 @@
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 273b61da19c9..74dff79704f1 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -41,14 +41,14 @@
  
- buildPythonPackage (finalAttrs: {
+ buildPythonPackage rec {
    pname = "django";
--  version = "6.0.6";
-+  version = "6.0.7";
+-  version = "5.2.15";
++  version = "5.2.16";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "django";
      repo = "django";
-     tag = finalAttrs.version;
--    hash = "sha256-hLnTqY64PfaGJ1JJccrxYms41Jp4E4pVq6rmrtFpESE=";
-+    hash = "sha256-B28twwEGLcXV0TlQxgRhNBiKhwJd+5f7sL35SkHAkRY=";
+     tag = version;
+-    hash = "sha256-K9yFHr3IkVNMqoeumESszVlju2fW2r8hS8z6M2OdVpE=";
++    hash = "sha256-DZa3OkqnrgXp1A/HerKYdUdanvi5jxHndo1DV4RVs0M=";
    };
  
    patches = [
