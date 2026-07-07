@@ -1,31 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/oo7-service: init
-Date: Tue, 07 Jul 2026 18:43:17 +0000
-Message-ID: <526624.rc3538855732@nixpkgs.nixlore.dev>
-In-Reply-To: <526624.patch.d59ff0c996a7@nixpkgs.nixlore.dev>
-References: <526624@nixpkgs.nixlore.dev> <526624.patch.d59ff0c996a7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_=5F1password-gui_8.12.21_=E2=86=92_8.12?= =?utf-8?q?.21_(hash_mismatch)?=
+Date: Tue, 07 Jul 2026 18:45:22 +0000
+Message-ID: <526929.c4907302382@nixpkgs.nixlore.dev>
+In-Reply-To: <526929@nixpkgs.nixlore.dev>
+References: <526929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#discussion_r3538855732
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526929#issuecomment-4907302382
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.oo7;
-> +in
-> +{
-> +  options = {
-> +    services.oo7 = {
-
-```suggestion
-  options.services.oo7 = {
-```
-
-nit: this can be flattened
+I believe this has been done in #526936, reopen if not.
