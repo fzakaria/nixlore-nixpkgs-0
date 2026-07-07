@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "cshuaimin" <cshuaimin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textlint: 15.2.1 -> 15.5.4
-Date: Sun, 05 Jul 2026 17:00:17 +0000
-Message-ID: <512790.closed.1783270817@nixpkgs.nixlore.dev>
-In-Reply-To: <512790@nixpkgs.nixlore.dev>
-References: <512790@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel: Non-existing Beszel Hub ExecStartPre command
+Date: Tue, 07 Jul 2026 15:27:02 +0000
+Message-ID: <512567.c4905472948@nixpkgs.nixlore.dev>
+In-Reply-To: <512567@nixpkgs.nixlore.dev>
+References: <512567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512790
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512567#issuecomment-4905472948
+X-GitHub-Login: cshuaimin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There's a `beszel-hub migrate history-sync` command:
+```console
+$ beszel-hub migrate --help
+Supported arguments are:
+- up            - runs all available migrations
+- down [number] - reverts the last [number] applied migrations
+- create name   - creates new blank migration template file
+- collections   - creates new migration file with snapshot of the local collections configuration
+- history-sync  - ensures that the _migrations history table doesn't have references to deleted migration files
+```
