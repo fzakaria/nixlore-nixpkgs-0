@@ -1,16 +1,30 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratty: 0.4.2 -> 0.5.0
-Date: Tue, 07 Jul 2026 08:23:59 +0000
-Message-ID: <538759.c4901678996@nixpkgs.nixlore.dev>
-In-Reply-To: <538759@nixpkgs.nixlore.dev>
-References: <538759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: expose stageModules to allow overriding
+Date: Tue, 07 Jul 2026 08:24:05 +0000
+Message-ID: <538735.c4901679974@nixpkgs.nixlore.dev>
+In-Reply-To: <538735@nixpkgs.nixlore.dev>
+References: <538735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538759#issuecomment-4901678996
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538735#issuecomment-4901679974
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds and runs fine on `aarch64-linux`, can be merged :3
-(also sorry for asking again but I somehow missed the invite the the nixpkgs maintainers team, could I get that once more?)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538735`
+Commit: `52ecd13b26de7e707b3056b8452ee0743fedf624`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
