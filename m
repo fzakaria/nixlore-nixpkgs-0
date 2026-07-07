@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipcl: meta fixes
-Date: Tue, 07 Jul 2026 08:31:43 +0000
-Message-ID: <539026.merged.1783413103@nixpkgs.nixlore.dev>
-In-Reply-To: <539026@nixpkgs.nixlore.dev>
-References: <539026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] npins: 0.4.1 -> 0.5.0
+Date: Tue, 07 Jul 2026 08:37:41 +0000
+Message-ID: <538719.c4901794459@nixpkgs.nixlore.dev>
+In-Reply-To: <538719@nixpkgs.nixlore.dev>
+References: <538719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539026
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538719#issuecomment-4901794459
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c4b45f2a68433a37af0a8f4793d94de64c22c57.
+That doesn't make sense to me. Either way, I'll defer the decision to @Coca162
