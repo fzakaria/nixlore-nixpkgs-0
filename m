@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "lobroc" <lobroc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minikube: modernize a bit
-Date: Tue, 07 Jul 2026 20:15:39 +0000
-Message-ID: <536566.rc3539377748@nixpkgs.nixlore.dev>
-In-Reply-To: <536566.rc3536261546@nixpkgs.nixlore.dev>
-References: <536566@nixpkgs.nixlore.dev> <536566.rc3536261546@nixpkgs.nixlore.dev>
+Subject: Re: podman: version mismatch with netavark/aardvark-dns in nixpkgs
+Date: Tue, 07 Jul 2026 20:56:29 +0000
+Message-ID: <536732.c4908753385@nixpkgs.nixlore.dev>
+In-Reply-To: <536732@nixpkgs.nixlore.dev>
+References: <536732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536566#discussion_r3539377748
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536732#issuecomment-4908753385
+X-GitHub-Login: lobroc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minikube/package.nix b/pkgs/by-name/mi/minikube/package.nix
-> @@ -49,26 +53,43 @@ buildGoModule (finalAttrs: {
-> [...]
->  
->    buildPhase = ''
-> +    runHook preBuild
-> +
->      make COMMIT=${finalAttrs.src.rev}
-> +
-> +    runHook postBuild
->    '';
-
-no worries! i had the same thought myself when i was doing this :)
+This breaks all podman networks. Please update podman to 6.0!
