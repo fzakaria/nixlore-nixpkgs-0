@@ -1,50 +1,52 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "VZstless" <i@vzstless.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clashtui: 0.2.3 -> 0.3.1, adopt
-Date: Tue, 07 Jul 2026 15:03:14 +0000
-Message-ID: <539301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clashtui: 0.2.3 -> 0.3.1, adopt
+Date: Tue, 07 Jul 2026 15:03:15 +0000
+Message-ID: <539301.patch.f2c9feeff7de@nixpkgs.nixlore.dev>
+In-Reply-To: <539301@nixpkgs.nixlore.dev>
+References: <539301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539301/commits/f2c9feeff7debac35365786b588031f3e9d44046
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There remained a breaking change that this project changed its sourceroot.
-Though its README mentioned two services that could be enabled, I cannot find source file to enable them so nothing changed in `nixos/modules/services`, I'll try to add it back whenever I find them.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539301
-base-commit: 515b48610207d25501c5d37fed46064a271def82
+ pkgs/by-name/cl/clashtui/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clashtui/package.nix b/pkgs/by-name/cl/clashtui/package.nix
+index 6b5c9d8d72d3..72f331d38817 100644
+--- a/pkgs/by-name/cl/clashtui/package.nix
++++ b/pkgs/by-name/cl/clashtui/package.nix
+@@ -8,18 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "clashtui";
+-  version = "0.2.3";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "JohanChane";
+     repo = "clashtui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2iQVYZrqo55EO0ZGn6ktP/3Py5v+LiVgrSYTtaxYXyQ=";
++    hash = "sha256-roP252d0lO7eN2KCHiuPPI5o8QqtPWJvmeex8sAmKww=";
+   };
+ 
+-  sourceRoot = "${finalAttrs.src.name}/clashtui";
+-
+-  cargoHash = "sha256-8oDnumyn0Ry1AIWNLO2+1HSPsxkVLRLItgEVEXqSRFI=";
++  cargoHash = "sha256-7y31iZoSJ98XDiC+Akahgfp/lI5haaek6UpFtaCtGW8=";
+ 
+   cargoBuildFlags = [ "--all-features" ];
+ 
+@@ -43,6 +41,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     mainProgram = "clashtui";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ VZstless ];
+   };
+ })
