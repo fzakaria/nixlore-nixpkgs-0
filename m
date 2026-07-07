@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rime-ice: 2026.06.03 -> 2026.06.30
-Date: Tue, 07 Jul 2026 06:17:31 +0000
-Message-ID: <539154.c4900753766@nixpkgs.nixlore.dev>
-In-Reply-To: <539154@nixpkgs.nixlore.dev>
-References: <539154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha-theme-admin: 2.2.4 -> 2.2.5
+Date: Tue, 07 Jul 2026 06:17:32 +0000
+Message-ID: <539155.c4900753882@nixpkgs.nixlore.dev>
+In-Reply-To: <539155@nixpkgs.nixlore.dev>
+References: <539155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539154#issuecomment-4900753766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539155#issuecomment-4900753882
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
