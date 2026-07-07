@@ -1,40 +1,27 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/47] R: 4.6.0 -> 4.6.1
-Date: Tue, 07 Jul 2026 15:56:04 +0000
-Message-ID: <539315.patch.519bc6a880a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/47] rPackages: CRAN and BioC update
+Date: Tue, 07 Jul 2026 15:56:05 +0000
+Message-ID: <539315.patch.e061c6a434fe@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/519bc6a880a6740d78447e0ec97e708dbde25fdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/e061c6a434fe2c55508be4fdf815586f8c9ec863
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/R/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../r-modules/bioc-experiment-packages.json   |    19 +-
+ pkgs/development/r-modules/bioc-packages.json |   239 +-
+ pkgs/development/r-modules/cran-packages.json | 12885 ++++++++++------
+ 3 files changed, 8386 insertions(+), 4757 deletions(-)
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 6376bf4f08e8..8c26eb76a171 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -45,7 +45,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "R";
--  version = "4.6.0";
-+  version = "4.6.1";
- 
-   src =
-     let
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
--      hash = "sha256-uNybRUNmDHtZa4eTjfUyOUNQNgl2Un00QijuDtEuRew=";
-+      hash = "sha256-TabmHSwKrF8UoufkMstfzCae/oPaQpMFC6fwPf9OLPQ=";
-     };
- 
-   outputs = [
+[nixlore: this patch is 1111311 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.json b/pkgs/development/r-modules/bioc-experiment-packages.json
+diff --git a/pkgs/development/r-modules/bioc-packages.json b/pkgs/development/r-modules/bioc-packages.json
+diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e061c6a434fe2c55508be4fdf815586f8c9ec863.patch
