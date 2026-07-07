@@ -1,33 +1,49 @@
-From: "Reese" <r3es3y@gmail.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos-rebuild-ng: run ruff format
-Date: Tue, 07 Jul 2026 14:14:13 +0000
-Message-ID: <539282.patch.172e2f3a36bb@nixpkgs.nixlore.dev>
-In-Reply-To: <539282@nixpkgs.nixlore.dev>
-References: <539282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mkl-gnulibs: a variant of mkl linked against GNU OpenMP
+Date: Tue, 07 Jul 2026 14:14:21 +0000
+Message-ID: <539283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539282/commits/172e2f3a36bbadc02cdabfa52c3637858e06a12f
-X-GitHub-Login: R33S3Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539283
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Provide an MKL build that forces usage of the GNU OpenMP libs (libgomp). This is provided as a workaround for the cases where using `LD_PRELOAD` to prefer libgomp at runtime is not a viable option.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index 4bca0cc03678..230e51c56e44 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -249,7 +249,9 @@ def parse_args(
-             parser.exit()
- 
-     if args.action is None:
--      parser.error(f"No valid subcommands. Type {parser.prog} --help for more information")
-+        parser.error(
-+            f"No valid subcommands. Type {parser.prog} --help for more information"
-+        )
- 
-     def parser_warn(msg: str) -> None:
-         print(f"{parser.prog}: warning: {msg}", file=sys.stderr)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539283
+base-commit: 104240a772428cc2e20d8fd86c9ddbb886bbaff2
