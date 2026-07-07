@@ -1,50 +1,54 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] equibop: 3.2.0 -> 3.2.1
-Date: Tue, 07 Jul 2026 14:53:42 +0000
-Message-ID: <539295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] equibop: 3.2.0 -> 3.2.1
+Date: Tue, 07 Jul 2026 14:53:43 +0000
+Message-ID: <539295.patch.9a8499293ba2@nixpkgs.nixlore.dev>
+In-Reply-To: <539295@nixpkgs.nixlore.dev>
+References: <539295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539295/commits/9a8499293ba26948fdbecb006a18eed7e518d22e
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Equicord/Equibop/releases/tag/v3.2.1
-Closes https://github.com/NixOS/nixpkgs/issues/539150
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. No AI used
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539295
-base-commit: fa5b5acb16c644e40d77e4db655c3d16fa255486
+ pkgs/by-name/eq/equibop/node-modules.nix | 4 ++--
+ pkgs/by-name/eq/equibop/package.nix      | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/eq/equibop/node-modules.nix b/pkgs/by-name/eq/equibop/node-modules.nix
+index df0876ff55f8..b1168f7e2073 100644
+--- a/pkgs/by-name/eq/equibop/node-modules.nix
++++ b/pkgs/by-name/eq/equibop/node-modules.nix
+@@ -50,8 +50,8 @@ stdenvNoCC.mkDerivation {
+ 
+   outputHash =
+     {
+-      x86_64-linux = "sha256-p8jx9HDYG2q2nhBiBK8XDTYm9O0ptTqv8L+PrQ8oiy8=";
+-      aarch64-linux = "sha256-UsccQFaSSjhmv1+oF2FZcRG8xtWBCcPD+tizbdQ7SSI=";
++      x86_64-linux = "sha256-dLATw5Mb9grQnI/JTdlRdNP2JETELeqY8aXqb5dCXOA=";
++      aarch64-linux = "sha256-Zrk0aTHw7nrN6lKFa/ap7Hz1OJwnY4jtCLw2KWWqyJQ=";
+     }
+     .${stdenvNoCC.hostPlatform.system}
+       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
+index cbe086a6b954..74a2ed33ed2d 100644
+--- a/pkgs/by-name/eq/equibop/package.nix
++++ b/pkgs/by-name/eq/equibop/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "equibop";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Equicord";
+     repo = "Equibop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CPRn1F15N4Rjry91Gu+ZXWpKVTOEnHI3TmZn8502QB4=";
++    hash = "sha256-WqfxrVAJvD6Y6ZjkhbvibL6Bps7PL2lx3JBY94Yd6kk=";
+   };
+ 
+   postPatch = ''
