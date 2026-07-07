@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcelog: 210 -> 211
-Date: Tue, 07 Jul 2026 12:40:37 +0000
-Message-ID: <539258.patch.aa221e43cc32@nixpkgs.nixlore.dev>
-In-Reply-To: <539258@nixpkgs.nixlore.dev>
-References: <539258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devsy, devsy-desktop: init at 1.16.2
+Date: Tue, 07 Jul 2026 12:41:55 +0000
+Message-ID: <539095.rc3536486296@nixpkgs.nixlore.dev>
+In-Reply-To: <539095.patch.f01a14b283ec@nixpkgs.nixlore.dev>
+References: <539095@nixpkgs.nixlore.dev> <539095.patch.f01a14b283ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539258/commits/aa221e43cc32da991df9a34db12533dac9c85357
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539095#discussion_r3536486296
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mcelog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/de/devsy-desktop/package.nix b/pkgs/by-name/de/devsy-desktop/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +    repo = "devsy";
+> +    tag = "v${version}";
+> +    hash = "sha256-/2u3CC1RCSeHiEX7iQmrHwry36rGYzcdVcXynhl1G6k=";
+> +  };
+> +in
+> +buildNpmPackage (finalAttrs: {
+> +  pname = "devsy-desktop";
+> +  inherit version src;
 
-diff --git a/pkgs/os-specific/linux/mcelog/default.nix b/pkgs/os-specific/linux/mcelog/default.nix
-index 1af4dce118a6..0153382cd358 100644
---- a/pkgs/os-specific/linux/mcelog/default.nix
-+++ b/pkgs/os-specific/linux/mcelog/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mcelog";
--  version = "210";
-+  version = "211";
- 
-   src = fetchFromGitHub {
-     owner = "andikleen";
-     repo = "mcelog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RcIcEu9Y6ggYHDP46hMA/HBXq447gYbOzCcyEAiBDNM=";
-+    hash = "sha256-u0T6AVy5pxBwU1bkKGP5RG5Bmp0UikwHbV/ij/V3ljE=";
-   };
- 
-   postPatch = ''
+Nit: You can put `src/version` here instead of inside the `let ... in` block.
