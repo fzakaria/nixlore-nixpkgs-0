@@ -1,15 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] esptool: move to python-modules
-Date: Mon, 06 Jul 2026 22:00:28 +0000
-Message-ID: <537354.c4897992639@nixpkgs.nixlore.dev>
-In-Reply-To: <537354@nixpkgs.nixlore.dev>
-References: <537354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.2.0
+Date: Tue, 07 Jul 2026 00:44:18 +0000
+Message-ID: <537256.r4640736023@nixpkgs.nixlore.dev>
+In-Reply-To: <537256@nixpkgs.nixlore.dev>
+References: <537256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537354#issuecomment-4897992639
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256#pullrequestreview-4640736023
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That might be the case, but I personally still don't see any rationale for deviating from upstream packaging and patching stuff in multiple places.
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
