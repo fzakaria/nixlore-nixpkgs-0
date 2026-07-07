@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "R33S3Y" <R33S3Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebrowser: add shell completions
-Date: Tue, 07 Jul 2026 19:25:33 +0000
-Message-ID: <539356.r4648276121@nixpkgs.nixlore.dev>
-In-Reply-To: <539356@nixpkgs.nixlore.dev>
-References: <539356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: prevent Man from opening in some cases
+Date: Tue, 07 Jul 2026 19:28:06 +0000
+Message-ID: <539282.rc3539123490@nixpkgs.nixlore.dev>
+In-Reply-To: <539282.rc3537302020@nixpkgs.nixlore.dev>
+References: <539282@nixpkgs.nixlore.dev> <539282.rc3537302020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539356#pullrequestreview-4648276121
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539282#discussion_r3539123490
+X-GitHub-Login: R33S3Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+> @@ -240,14 +240,20 @@ def parse_args(
+> [...]
+>              parser.exit(r.returncode)
+>          else:
+>              parser.print_help()
+>              parser.exit()
+>  
+> +    if args.action is None and len(sys.argv) > 1:
+> +      parser.error(f"No valid subcommand (Eg: nixos-rebuild switch). Type {parser.prog} --help for more information")
+> +
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Sure, Done In my own commit
