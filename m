@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdsfactory: 9.44.0 -> 9.45.0
-Date: Tue, 07 Jul 2026 07:11:32 +0000
-Message-ID: <539178.patch.56731276c4d4@nixpkgs.nixlore.dev>
-In-Reply-To: <539178@nixpkgs.nixlore.dev>
-References: <539178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lerobot: 0.5.1 -> 0.6.0
+Date: Tue, 07 Jul 2026 07:17:33 +0000
+Message-ID: <539179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539178/commits/56731276c4d4a7034a5f24348ba56ad68ca46cd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gdsfactory/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gdsfactory/default.nix b/pkgs/development/python-modules/gdsfactory/default.nix
-index 3f12120a89ac..3e6331120dcf 100644
---- a/pkgs/development/python-modules/gdsfactory/default.nix
-+++ b/pkgs/development/python-modules/gdsfactory/default.nix
-@@ -48,14 +48,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "gdsfactory";
--  version = "9.44.0";
-+  version = "9.45.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gdsfactory";
-     repo = "gdsfactory";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5iP359Sy93Pr5gmsCEEcTK47d0qbFUy9eEpcFZ6AJp4=";
-+    hash = "sha256-BO/4SoD2qSPfNGwRJTMpkbeZc8Zez7Xy23CgX9CIqC0=";
-   };
- 
-   build-system = [
+## Things done
+
+Diff: https://github.com/huggingface/lerobot/compare/v0.5.1...v0.6.0
+Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.6.0
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539179
+base-commit: 4c4b45f2a68433a37af0a8f4793d94de64c22c57
