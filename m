@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jellyfin-desktop: fix video playback
-Date: Tue, 07 Jul 2026 17:32:12 +0000
-Message-ID: <539014.merged.1783445532@nixpkgs.nixlore.dev>
-In-Reply-To: <539014@nixpkgs.nixlore.dev>
-References: <539014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_ttf: 2.0.11-unstable-2024-04-23 -> 2.0.11-unstable-2026-07-05
+Date: Tue, 07 Jul 2026 18:20:30 +0000
+Message-ID: <538896.c4907107252@nixpkgs.nixlore.dev>
+In-Reply-To: <538896@nixpkgs.nixlore.dev>
+References: <538896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539014
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538896#issuecomment-4907107252
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ab0e663da4eacc09b443b5ceb567786a3480709b.
+@NixOS/nixpkgs-merge-bot merge
