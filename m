@@ -1,62 +1,75 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fltk_1_3: install CMake config to standard location on darwin
-Date: Tue, 07 Jul 2026 13:04:56 +0000
-Message-ID: <539264.patch.68c8896c0ca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tigervnc: unbreak the darwin build
+Date: Tue, 07 Jul 2026 13:04:57 +0000
+Message-ID: <539264.patch.769423c000ef@nixpkgs.nixlore.dev>
 In-Reply-To: <539264@nixpkgs.nixlore.dev>
 References: <539264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539264/commits/68c8896c0ca6869e7626823a2aac413e77a924ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539264/commits/769423c000eff6f5cc292b1b69b522955cc9ce7d
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream hard-codes the CMake package config install path to
-`FLTK.framework/Resources/CMake` on Apple (CMake/setup.cmake), but we build
-FLTK as plain shared dylibs, so no framework target is ever created. That
-path then becomes an empty `FLTK.framework/` directory holding only the
-CMake config files -- no Mach-O binary, no `Headers/`.
+Two darwin packaging bugs prevented the macOS viewer from installing:
 
-Downstream `find_package(FLTK)` (module mode) resolves the main FLTK
-library to that bare directory, and the linker fails with
-`file cannot be mmap()ed, errno=22`, which surfaces in consumers such as
-tigervnc as a misleading "Incompatible version of FLTK".
+1. The postPatch appends `mv "$APPROOT" "$SRCDIR/"` to release/makemacapp.in,
+   but the script ends with `exit`, which fires an EXIT trap that `rm -rf`s
+   the temp dir. The appended move was unreachable dead code after `exit`, so
+   the freshly built `TigerVNC.app` was deleted before it could be staged.
+   Extend the gawk filter to also drop the trailing `exit` so the move runs.
 
-Install the package config to the standard `lib/cmake/FLTK` location
-instead, which also lets config-mode `find_package(FLTK)` work, and drop
-the now-unnecessary move of the (no longer created) framework stub.
+2. postInstall looked for `TigerVNC Viewer ${version}.app`, but upstream's
+   APPROOT is `TigerVNC.app`. Update the move and the wrapper's `open` path.
+
+Now that FLTK installs a usable CMake config on darwin (previous commit),
+these two fixes let tigervnc configure, build, and install the viewer .app
+end-to-end, so drop `broken = stdenv.hostPlatform.isDarwin`.
 
 Assisted-by: Claude-Code:GLM-5.2
-
-f
 ---
- pkgs/by-name/fl/fltk_1_3/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tigervnc/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fltk_1_3/package.nix b/pkgs/by-name/fl/fltk_1_3/package.nix
-index 41762add1ce7..70769d55ea20 100644
---- a/pkgs/by-name/fl/fltk_1_3/package.nix
-+++ b/pkgs/by-name/fl/fltk_1_3/package.nix
-@@ -59,6 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ti/tigervnc/package.nix b/pkgs/by-name/ti/tigervnc/package.nix
+index 8830f9d8ca01..168a4a152477 100644
+--- a/pkgs/by-name/ti/tigervnc/package.nix
++++ b/pkgs/by-name/ti/tigervnc/package.nix
+@@ -70,9 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
+          --replace-fail '"/usr/bin/ssh' '"${openssh}/bin/ssh'
+       source_top="$(pwd)"
+     ''
++    # On Mac, do not build a .dmg, instead move the built .app to the source dir.
++    # Also drop the script's trailing `exit`: it fires an EXIT trap that
++    # `rm -rf`s the temp dir, which would delete the .app before the move we
++    # append below can run (the move would otherwise be unreachable dead code
++    # after `exit`).
+     + ''
+-      # On Mac, do not build a .dmg, instead copy the .app to the source dir
+-      gawk -i inplace 'BEGIN { del=0 } /hdiutil/ { del=2 } del<=0 { print } /$VERSION.dmg/ { del -= 1 }' release/makemacapp.in
++      gawk -i inplace 'BEGIN { del=0 } /hdiutil/ { del=2 } /^exit$/ { next } del<=0 { print } /$VERSION.dmg/ { del -= 1 }' release/makemacapp.in
+       echo "mv \"\$APPROOT\" \"\$SRCDIR/\"" >> release/makemacapp.in
+     '';
  
-   postPatch = ''
-     patchShebangs documentation/make_*
-+  ''
-+  # https://github.com/fltk/fltk/commit/dd819a118cfaa889bec6563b6a8e1e969b91f7ee
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace CMake/setup.cmake \
-+      --replace-fail 'set (FLTK_CONFIG_PATH FLTK.framework/Resources/CMake)' 'set (FLTK_CONFIG_PATH ''${FLTK_DATADIR}/fltk)'
-   '';
- 
-   nativeBuildInputs = [
-@@ -156,9 +161,6 @@ stdenv.mkDerivation (finalAttrs: {
-       mv bin/{test,examples}/* $bin/bin/
+@@ -143,10 +147,10 @@ stdenv.mkDerivation (finalAttrs: {
      ''
      + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      mkdir -p $out/Library/Frameworks
--      mv $out{,/Library/Frameworks}/FLTK.framework
--
-       moveAppBundles() {
-         echo "Moving and symlinking $1"
-         appname="$(basename "$1")"
+       mkdir -p $out/Applications
+-      mv 'TigerVNC Viewer ${finalAttrs.version}.app' $out/Applications/
++      mv 'TigerVNC.app' $out/Applications/
+       rm $out/bin/vncviewer
+       echo "#!/usr/bin/env bash
+-      open $out/Applications/TigerVNC\ Viewer\ ${finalAttrs.version}.app --args \$@" >> $out/bin/vncviewer
++      open $out/Applications/TigerVNC.app --args \$@" >> $out/bin/vncviewer
+       chmod +x $out/bin/vncviewer
+     '';
+ 
+@@ -219,7 +223,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Fork of tightVNC, made in cooperation with VirtualGL";
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin;
+     # Prevent a store collision.
+     priority = 4;
+     mainProgram = "vncviewer";
