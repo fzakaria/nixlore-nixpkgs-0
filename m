@@ -1,27 +1,27 @@
 From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nanobot: init at 0.4.2
-Date: Tue, 07 Jul 2026 13:43:31 +0000
-Message-ID: <538524.rc3536928860@nixpkgs.nixlore.dev>
-In-Reply-To: <538524.rc3535235530@nixpkgs.nixlore.dev>
-References: <538524@nixpkgs.nixlore.dev> <538524.rc3535235530@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2026 13:43:33 +0000
+Message-ID: <538524.rc3536929034@nixpkgs.nixlore.dev>
+In-Reply-To: <538524.rc3535246346@nixpkgs.nixlore.dev>
+References: <538524@nixpkgs.nixlore.dev> <538524.rc3535246346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538524#discussion_r3536928860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538524#discussion_r3536929034
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nanobot/package.nix b/pkgs/by-name/na/nanobot/package.nix
-> @@ -0,0 +1,174 @@
+> diff --git a/nixos/modules/services/misc/nanobot.nix b/nixos/modules/services/misc/nanobot.nix
+> @@ -0,0 +1,148 @@
 > [...]
-> +      typer
-> +      websocket-client
-> +      websockets
-> +    ]
-> +    ++ python-telegram-bot.optional-dependencies.socks
-> +    ++ python-telegram-bot.optional-dependencies.webhooks;
 > +
-> +  optional-dependencies = with python3Packages; {
+> +      environment = {
+> +        HOME = cfg.stateDir;
+> +        XDG_DATA_HOME = "${cfg.stateDir}/.local/share";
+> +        XDG_CONFIG_HOME = "${cfg.stateDir}/.config";
+> +      };
+> +
+> +      serviceConfig = {
 
-Mirrored all feasible extras. `wecom` and `olostep` are omitted because their Python packages (`wecom-aibot-sdk-python`, `olostep`) are not packaged in nixpkgs; noted in a comment.
+Added `wants` and `after = [ "network-online.target" ]`.
