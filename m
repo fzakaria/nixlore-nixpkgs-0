@@ -1,94 +1,79 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.rpkg: init at 1.69
-Date: Tue, 07 Jul 2026 07:59:26 +0000
-Message-ID: <539188.patch.a59a4ec60ed8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fedpkg: init at 1.47
+Date: Tue, 07 Jul 2026 07:59:27 +0000
+Message-ID: <539188.patch.7a6146de0dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <539188@nixpkgs.nixlore.dev>
 References: <539188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539188/commits/a59a4ec60ed8673804815790cb8ad166de927e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539188/commits/7a6146de0dd22aa7ca43ea08ff2964cb2869720a
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/rpkg/default.nix           | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/rpkg/default.nix
+ pkgs/by-name/fe/fedpkg/package.nix | 53 ++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/fe/fedpkg/package.nix
 
-diff --git a/pkgs/development/python-modules/rpkg/default.nix b/pkgs/development/python-modules/rpkg/default.nix
+diff --git a/pkgs/by-name/fe/fedpkg/package.nix b/pkgs/by-name/fe/fedpkg/package.nix
 new file mode 100644
-index 000000000000..ddf010193b52
+index 000000000000..a7a76555395e
 --- /dev/null
-+++ b/pkgs/development/python-modules/rpkg/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/fe/fedpkg/package.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  argcomplete,
-+  cccolutils,
-+  gitpython,
-+  koji,
-+  pycurl,
-+  pyyaml,
-+  requests,
-+  rpm,
-+  six,
++  python3Packages,
++  fetchgit,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "rpkg";
-+  version = "1.69";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "fedpkg";
++  version = "1.47";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-F+EgJJYeIONhz9dn1UsQPzgAmQTo4dqXzPxFFDXNT8s=";
++  src = fetchgit {
++    url = "https://forge.fedoraproject.org/packaging/fedpkg";
++    tag = finalAttrs.version;
++    hash = "sha256-8vWiBm7Bp3pOv1tqhM9TKi0VubSaUMpUe5LUT1FZVRk=";
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    argcomplete
-+    cccolutils
-+    gitpython
-+    koji
-+    pycurl
-+    pyyaml
-+    requests
-+    rpm
-+    six
-+  ];
-+
-+  # bin/rpkg is shipped as a plain script.
-+  postInstall = ''
-+    install -Dm755 bin/rpkg $out/bin/rpkg
++  # fedpkg defaults to reading its config from /etc/rpkg, point it at the
++  # copy installed into the store so the CLI works without extra setup.
++  postPatch = ''
++    substituteInPlace fedpkg/__main__.py \
++      --replace-fail "'/etc/rpkg/%s.conf'" "'$out/etc/rpkg/%s.conf'"
 +  '';
 +
-+  pythonImportsCheck = [ "pyrpkg" ];
++  build-system = [
++    python3Packages.hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    argcomplete
++    bodhi-client
++    distro
++    gitpython
++    openidc-client
++    packaging
++    python-bugzilla
++    requests
++    rpkg
++  ];
++
++  pythonImportsCheck = [
++    "fedpkg"
++  ];
 +
 +  meta = {
-+    description = "Python library and script for managing RPM package sources in a git repository";
-+    homepage = "https://pagure.io/rpkg";
++    description = "Fedora plugin to rpkg to manage package sources in a git repository";
++    homepage = "https://forge.fedoraproject.org/packaging/fedpkg";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ katexochen ];
-+    mainProgram = "rpkg";
++    mainProgram = "fedpkg";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c08fd2d6a8a..a14c5c5f581d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18556,6 +18556,8 @@ self: super: with self; {
- 
-   rpi-lgpio = callPackage ../development/python-modules/rpi-lgpio { };
- 
-+  rpkg = callPackage ../development/python-modules/rpkg { };
-+
-   rplcd = callPackage ../development/python-modules/rplcd { };
- 
-   rply = callPackage ../development/python-modules/rply { };
++})
