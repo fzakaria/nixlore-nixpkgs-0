@@ -1,33 +1,24 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dropbear: adopt package
-Date: Tue, 07 Jul 2026 20:49:18 +0000
-Message-ID: <539382.patch.f3eb3e922bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <539382@nixpkgs.nixlore.dev>
-References: <539382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] kbd-ergol: init at 0-unstable-2026-07-03
+Date: Tue, 07 Jul 2026 20:50:19 +0000
+Message-ID: <539383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539382/commits/f3eb3e922bd37dd2b71bdc9fc6bc9dbf99c34885
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add self as maintainer
----
- pkgs/by-name/dr/dropbear/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #538175.
 
-diff --git a/pkgs/by-name/dr/dropbear/package.nix b/pkgs/by-name/dr/dropbear/package.nix
-index c0bc1d7333a8..6cd5364963f4 100644
---- a/pkgs/by-name/dr/dropbear/package.nix
-+++ b/pkgs/by-name/dr/dropbear/package.nix
-@@ -91,6 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
-     downloadPage = "https://matt.ucc.asn.au/dropbear/releases";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      debtquity
-+    ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539383
+base-commit: 48e51cdc7e7d22e4968d585377849349d5eb0181
