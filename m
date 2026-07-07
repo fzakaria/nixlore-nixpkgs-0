@@ -1,17 +1,15 @@
-From: "KiKoS0" <KiKoS0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inngest: add albertchae to maintainers
-Date: Tue, 07 Jul 2026 20:25:16 +0000
-Message-ID: <539371.r4648647771@nixpkgs.nixlore.dev>
-In-Reply-To: <539371@nixpkgs.nixlore.dev>
-References: <539371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netscanner: 0.6.41 -> 0.6.43
+Date: Tue, 07 Jul 2026 20:26:14 +0000
+Message-ID: <539057.merged.1783455974@nixpkgs.nixlore.dev>
+In-Reply-To: <539057@nixpkgs.nixlore.dev>
+References: <539057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539371#pullrequestreview-4648647771
-X-GitHub-Login: KiKoS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539057
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: KiKoS0 <KiKoS0@users.noreply.github.com>
+Merged into master as 8e97af08ab2319171c2901954cbd1653ec8be9a8.
