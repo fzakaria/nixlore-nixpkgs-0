@@ -1,15 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "renpenguin" <renpenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
-Date: Tue, 07 Jul 2026 17:39:24 +0000
-Message-ID: <539305.c4906766235@nixpkgs.nixlore.dev>
-In-Reply-To: <539305@nixpkgs.nixlore.dev>
-References: <539305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] display3d: 0.2.2 -> 0.2.3
+Date: Tue, 07 Jul 2026 17:40:11 +0000
+Message-ID: <539288.r4647577819@nixpkgs.nixlore.dev>
+In-Reply-To: <539288@nixpkgs.nixlore.dev>
+References: <539288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539305#issuecomment-4906766235
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539288#pullrequestreview-4647577819
+X-GitHub-Login: renpenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't follow... Do aliases have something unique about them that overlays are rendered ineffective? I also don't follow how the module change causes breakage here...
+Approved.
+
+Reviewed-by: renpenguin <renpenguin@users.noreply.github.com>
