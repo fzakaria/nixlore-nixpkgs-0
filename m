@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfs: install userspace utils for the new NTFS (NTFSPLUS) driver
-Date: Tue, 07 Jul 2026 22:12:15 +0000
-Message-ID: <538047.c4909511284@nixpkgs.nixlore.dev>
-In-Reply-To: <538047@nixpkgs.nixlore.dev>
-References: <538047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 6.4.0 -> 6.5.0
+Date: Tue, 07 Jul 2026 22:19:51 +0000
+Message-ID: <537575.merged.1783462791@nixpkgs.nixlore.dev>
+In-Reply-To: <537575@nixpkgs.nixlore.dev>
+References: <537575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538047#issuecomment-4909511284
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537575
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @NixOS/linux-kernel team
+Merged into master as ba8ca59bad82277723e432c6f58646a3d7b2601e.
