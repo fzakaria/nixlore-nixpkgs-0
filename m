@@ -1,30 +1,48 @@
-From: "Tali Auster" <me@tali.network>
+From: "DutchGerman" <DutchGerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemc: add atalii as maintainer
-Date: Tue, 07 Jul 2026 13:11:53 +0000
-Message-ID: <539266.patch.d2e8ba4da8cf@nixpkgs.nixlore.dev>
-In-Reply-To: <539266@nixpkgs.nixlore.dev>
-References: <539266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weasyprint: 68.1-unstable-2026-05-18 -> 69.0
+Date: Tue, 07 Jul 2026 13:12:36 +0000
+Message-ID: <539182.c4904183367@nixpkgs.nixlore.dev>
+In-Reply-To: <539182@nixpkgs.nixlore.dev>
+References: <539182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539266/commits/d2e8ba4da8cff9127ee0c5e5227944c6c0bde726
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539182#issuecomment-4904183367
+X-GitHub-Login: DutchGerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/systemc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/systemc/package.nix b/pkgs/by-name/sy/systemc/package.nix
-index d96306d3256e..6bb45b8d99bb 100644
---- a/pkgs/by-name/sy/systemc/package.nix
-+++ b/pkgs/by-name/sy/systemc/package.nix
-@@ -31,6 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://systemc.org/";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.unix;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ atalii ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539182`
+Commit: `c1a4fa9a02856d5dd7113de0a22d7ef9d4715b1f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- adscan
+- froide
+- froide-govplan
+- inventree
+- md2pdf
+- python313Packages.django-weasyprint
+- python313Packages.dnachisel
+- python313Packages.flametree
+- python313Packages.md2pdf
+- python313Packages.presenterm-export
+- trytond (python313Packages.trytond)
+- python313Packages.weasyprint
+- python314Packages.django-weasyprint
+- python314Packages.dnachisel
+- python314Packages.flametree
+- python314Packages.md2pdf
+- python314Packages.presenterm-export
+- python314Packages.trytond
+- python314Packages.weasyprint
+- render50
+
+_Don't have aarch platforms available to run `nixpkgs-review` on_
