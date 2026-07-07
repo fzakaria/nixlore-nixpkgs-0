@@ -1,25 +1,27 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stremio-linux-shell: 1.0.2 -> 1.1.2; install more files
-Date: Tue, 07 Jul 2026 14:34:44 +0000
-Message-ID: <538322.c4904971658@nixpkgs.nixlore.dev>
-In-Reply-To: <538322@nixpkgs.nixlore.dev>
-References: <538322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpond: init at 0-unstable-2025-11-23
+Date: Tue, 07 Jul 2026 14:35:55 +0000
+Message-ID: <538252.rc3537319948@nixpkgs.nixlore.dev>
+In-Reply-To: <538252.patch.4e722f57f57d@nixpkgs.nixlore.dev>
+References: <538252@nixpkgs.nixlore.dev> <538252.patch.4e722f57f57d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538322#issuecomment-4904971658
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538252#discussion_r3537319948
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my personal deriv I actually just keep a separate option called noDecor, it works but in this instance it would not be cached by the cachix. This could be solved by making an unwrapped stremio package, and then a wrapped one for adding flags, but this seems much more complicated than is really required.
+> diff --git a/pkgs/by-name/cp/cpond/package.nix b/pkgs/by-name/cp/cpond/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    repo = "cpond";
+> +    rev = "b6d2827c73080b144ff07a70ec61757baff6a73b";
+> +    hash = "sha256-feRGJ2CIa82eEiGG65WwFlh6dhhIvhW70FJMObWvi1Q=";
+> +  };
+> +
+> +  buildInputs = [ ncurses ];
+> +
+> +  preBuild = ''
 
-So in this sense I think it's fine to merge as is and maybe open communications with upstream about it.
-
-Thanks for keeping this PR up to date - if you haven't already you can drop the link in the pr review matrix channel and hopefully get it merged.
-
-Using the nixpkgs merge bot is probably preferable here, though it's only allowed for us lowly maintainers if the original PR is opened automatically by the bot.
-
-Once the derivation is more stable we could maybe wait for the auto PR so it's faster for us to merge.
-
-Tldr: lgtm
+This should be done in postPatch or postConfigure if the file is only generated in configurePhase
