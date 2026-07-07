@@ -1,42 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.5.1 -> 0.6.0
-Date: Tue, 07 Jul 2026 08:47:04 +0000
-Message-ID: <539179.c4901868028@nixpkgs.nixlore.dev>
-In-Reply-To: <539179@nixpkgs.nixlore.dev>
-References: <539179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whichllm: 0.5.13 -> 0.5.15
+Date: Tue, 07 Jul 2026 08:51:21 +0000
+Message-ID: <539140.c4901914949@nixpkgs.nixlore.dev>
+In-Reply-To: <539140@nixpkgs.nixlore.dev>
+References: <539140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539179#issuecomment-4901868028
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539140#issuecomment-4901914949
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jaredmontoya wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 539179`
-Commit: `cc8676178b2906c067534513d97bf82b5de1acdf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.lerobot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.lerobot
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.lerobot
-- python314Packages.lerobot
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
