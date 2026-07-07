@@ -1,32 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sneakerweb: init at 1.0.1
-Date: Tue, 07 Jul 2026 17:23:07 +0000
-Message-ID: <539297.rc3538416371@nixpkgs.nixlore.dev>
-In-Reply-To: <539297.patch.b58dc364e97f@nixpkgs.nixlore.dev>
-References: <539297@nixpkgs.nixlore.dev> <539297.patch.b58dc364e97f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.inject: 5.4.0 -> 5.4.1
+Date: Tue, 07 Jul 2026 17:23:51 +0000
+Message-ID: <539325.merged.1783445031@nixpkgs.nixlore.dev>
+In-Reply-To: <539325@nixpkgs.nixlore.dev>
+References: <539325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539297#discussion_r3538416371
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539325
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/sneakerweb/package.nix b/pkgs/by-name/sn/sneakerweb/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "sneakerweb";
-> +  version = "1.0.1";
-> +
-> +  src = fetchFromCodeberg {
-> +    owner = "worm-blossom";
-> +    repo = pname;
-
-Do not use pname. 
-
-
-```suggestion
-    repo = "sneakerweb";
-```
+Merged into master as 8eb2333b95f62c546887a6e21b00adb78ff73c3d.
