@@ -1,20 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Tue, 07 Jul 2026 13:23:43 +0000
-Message-ID: <538641.c4904287281@nixpkgs.nixlore.dev>
-In-Reply-To: <538641@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] npins: 0.4.1 -> 0.5.0
+Date: Tue, 07 Jul 2026 13:32:52 +0000
+Message-ID: <538719.c4904372383@nixpkgs.nixlore.dev>
+In-Reply-To: <538719@nixpkgs.nixlore.dev>
+References: <538719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-4904287281
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538719#issuecomment-4904372383
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsCross.aarch64-multiplatform.sdl3` does not fail on `master`, my testing on `staging-next` is blocked by systemd build failure.
+> If a project is pinning nixos-26.05 as nixpkgs, and someone updates the lockfile from npins on unstable
 
-Reading over the motivation again, i gather that this failure should not be triggered by a pkgsCross build but rather by binfmt emulation, which i at the moment am unable to test.
+Why would someone do that? If there is a dev shell, it is to be used, together with the tools and versions it provides.
 
-* Is this actually tested?
-* Are you using AI to author this PR?
+Breaking changes in npins can be really subtle, see https://github.com/andir/npins/issues/242
