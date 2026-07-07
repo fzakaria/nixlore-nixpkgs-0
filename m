@@ -1,38 +1,49 @@
-From: "Mukul Agarwal" <vcs@agarmu.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zotero: sign .app bundle on darwin
-Date: Tue, 07 Jul 2026 00:37:32 +0000
-Message-ID: <539109.patch.37121b66bb50@nixpkgs.nixlore.dev>
-In-Reply-To: <539109@nixpkgs.nixlore.dev>
-References: <539109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.customisation.callPackageWith: warn on functors
+Date: Tue, 07 Jul 2026 00:42:46 +0000
+Message-ID: <539110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539109/commits/37121b66bb50d612ffceae96780b0945f838ccc2
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539110
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zotero/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Trying this out in CI to see if there's any internal usages. If we're able to call `builtins.functionArgs` directly, it'll be a minor performance improvement. Whether we _want_ to do this depends on how much functors are used, whether we'd like to support them, and how minor the improvement really is.
 
-diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index 95e060d8899e..4399cd3e1f58 100644
---- a/pkgs/by-name/zo/zotero/package.nix
-+++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   buildNpmPackage,
-+  darwin,
-   nodejs_22,
-   perl,
-   python3,
-@@ -184,6 +185,7 @@ buildNpmPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     makeBinaryWrapper
-+    darwin.autoSignDarwinBinariesHook
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     wrapGAppsHook3
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539110
+base-commit: 60f3895575454da666c053dd7fa08778269f908d
