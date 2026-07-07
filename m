@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchPnpmDeps: fix changed hashes due to sqlite bump by reverting to old format
-Date: Tue, 07 Jul 2026 11:44:56 +0000
-Message-ID: <538919.c4903406807@nixpkgs.nixlore.dev>
-In-Reply-To: <538919@nixpkgs.nixlore.dev>
-References: <538919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] npins: 0.4.1 -> 0.5.0
+Date: Tue, 07 Jul 2026 11:48:41 +0000
+Message-ID: <538719.c4903436969@nixpkgs.nixlore.dev>
+In-Reply-To: <538719@nixpkgs.nixlore.dev>
+References: <538719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538919#issuecomment-4903406807
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538719#issuecomment-4903436969
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tests.pnpm.pnpm-fixup-state-db` is also failing because the test generates a hash based on `index.db`, but we know it's unstable. I'm updating the hash for now, but probably we should drop the test or change it to not rely on index.db. @Scrumplex what do you think?
+> Only a user already on unstable could do that, someone on a release wouldn't be able to.
+
+Unless you mean a specific use case of lockfile mode that shouldn't be a issue (or not having nixpkgs pinned). Otherwise you can do `nix-shell -E "import (import ./npins).nixpkgs {}" -A npins` to get a shell with the newer npins version. Its a bit chunky but this doesn't sound like a scenario that'd often come up anyhow (and something that as piegames said should be available in a dev shell).
