@@ -1,52 +1,34 @@
-From: "kinnrai" <kinnrai@users.noreply.github.com>
+From: "kinnrai" <me@kinnrai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codexbar: 0.37.2 -> 0.41.0, add kinnrai to maintainers
-Date: Tue, 07 Jul 2026 13:34:56 +0000
-Message-ID: <539272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] codexbar: add kinnrai to maintainers
+Date: Tue, 07 Jul 2026 13:34:57 +0000
+Message-ID: <539272.patch.2df537652286@nixpkgs.nixlore.dev>
+In-Reply-To: <539272@nixpkgs.nixlore.dev>
+References: <539272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539272/commits/2df53765228694960e627c3e4572afe5fad0e82f
 X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for `codexbar` and addition of myself to the maintainers to help keep it up to date.
-
-Changelog: https://github.com/steipete/CodexBar/releases/tag/v0.41.0
-Diff: https://github.com/steipete/CodexBar/compare/v0.37.2...v0.41.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539272
-base-commit: 27b88e03a4412fde83a7bbdcd4b88eb8245a15c7
+ pkgs/by-name/co/codexbar/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/co/codexbar/package.nix b/pkgs/by-name/co/codexbar/package.nix
+index 85f6342d1802..cd2b3fbf4ab8 100644
+--- a/pkgs/by-name/co/codexbar/package.nix
++++ b/pkgs/by-name/co/codexbar/package.nix
+@@ -38,7 +38,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Show usage stats for AI coding-provider limits";
+     homepage = "https://codex.bar/";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ Br1ght0ne ];
++    maintainers = with lib.maintainers; [
++      Br1ght0ne
++      kinnrai
++    ];
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
