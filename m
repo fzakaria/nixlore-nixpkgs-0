@@ -1,39 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2026-06-03 -> 0-unstable-2026-07-02
-Date: Tue, 07 Jul 2026 14:48:31 +0000
-Message-ID: <539293.patch.67ddb3f74b73@nixpkgs.nixlore.dev>
-In-Reply-To: <539293@nixpkgs.nixlore.dev>
-References: <539293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.99 -> 0.100
+Date: Tue, 07 Jul 2026 14:50:49 +0000
+Message-ID: <539194.c4905126070@nixpkgs.nixlore.dev>
+In-Reply-To: <539194@nixpkgs.nixlore.dev>
+References: <539194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539293/commits/67ddb3f74b73f61b2b9404df4fe3d45b19cc1f7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539194#issuecomment-4905126070
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index ca7be6545fa9..0355a62e8350 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2026-06-03";
-+  version = "0-unstable-2026-07-02";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "ca79ff62bd3fe0d31cd50762dcb1c8a46883044e";
--    hash = "sha256-pk29HELNbBfQZDoXeLotUUZlRbQx7k168Rcw1JUOnvU=";
-+    rev = "4af42d7f10993ee488ae37762a0e7034b9a004f6";
-+    hash = "sha256-Q+RxZ7j1odpxbZXdex2gfJ7uUqmIpNk1W/Cq39K1g0s=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539194`
+Commit: [`0c130e6604ff6a06d04bc6ec2f141a40da785c44`](https://github.com/NixOS/nixpkgs/commit/0c130e6604ff6a06d04bc6ec2f141a40da785c44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c130e6604ff6a06d04bc6ec2f141a40da785c44..pull/539194/head))
+Merge: [`c7f29dadf1529e46d6a0bf7af5cc660f5a6256b1`](https://github.com/NixOS/nixpkgs/commit/c7f29dadf1529e46d6a0bf7af5cc660f5a6256b1)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/28874334293/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- arelle (python313Packages.arelle)
+- calcure
+- python313Packages.arelle-headless
+- python313Packages.holidays
+- python313Packages.prophet
+- python314Packages.arelle
+- python314Packages.arelle-headless
+- python314Packages.holidays
+- python314Packages.prophet
+- tests.home-assistant-components.holiday
+- tests.home-assistant-components.workday
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- arelle (python313Packages.arelle)
+- calcure
+- python313Packages.arelle-headless
+- python313Packages.holidays
+- python313Packages.prophet
+- python314Packages.arelle
+- python314Packages.arelle-headless
+- python314Packages.holidays
+- python314Packages.prophet
+- tests.home-assistant-components.holiday
+- tests.home-assistant-components.workday
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 9 packages built:
+
+- arelle (python313Packages.arelle)
+- calcure
+- python313Packages.arelle-headless
+- python313Packages.holidays
+- python313Packages.prophet
+- python314Packages.arelle
+- python314Packages.arelle-headless
+- python314Packages.holidays
+- python314Packages.prophet
