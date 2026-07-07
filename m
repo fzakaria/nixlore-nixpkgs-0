@@ -1,27 +1,17 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Tue, 07 Jul 2026 07:49:56 +0000
-Message-ID: <538641.rc3534583022@nixpkgs.nixlore.dev>
-In-Reply-To: <538641.rc3532220585@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev> <538641.rc3532220585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: manually install icons and .desktop
+Date: Tue, 07 Jul 2026 07:56:27 +0000
+Message-ID: <538956.c4901456038@nixpkgs.nixlore.dev>
+In-Reply-To: <538956@nixpkgs.nixlore.dev>
+References: <538956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#discussion_r3534583022
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538956#issuecomment-4901456038
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-> @@ -86,9 +83,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  patches = [
-> +    # testprocess: handle asynchronous exec failure for missing executables.
-> +    # On aarch64 QEMU-user under Nix sandbox, SDL_CreateProcess may return a
-> +    # process instead of failing synchronously.  Accept both paths.
-> +    # https://github.com/libsdl-org/SDL/pull/15938
-> +    ./testprocess-async-exec-failure.patch
-> +  ];
-> +
+Thanks for your PR! I was developing my own fix around the same time, but after some deliberation I thought that these `subsituteInPlace` calls using the `.desktop` template would be too much of a maintenance burden long term, as you highlighted with the upcoming changes. I've opened https://github.com/NixOS/nixpkgs/pull/539093 which uses some patching to get the build script to create the `.desktop` template.
 
-Switched to `fetchpatch` from the merged upstream commit so the URL is the source of truth rather than a committed file.
+Thank you for highlighting the missing icons and the `mailspring.appdata.xml` file! I made sure to include those in my pr as well. I'd love to get your thoughts.
