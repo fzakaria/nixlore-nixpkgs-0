@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whichllm: 0.5.13 -> 0.5.15
-Date: Tue, 07 Jul 2026 08:51:21 +0000
-Message-ID: <539140.c4901914949@nixpkgs.nixlore.dev>
-In-Reply-To: <539140@nixpkgs.nixlore.dev>
-References: <539140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: sign on macOS
+Date: Tue, 07 Jul 2026 08:54:30 +0000
+Message-ID: <539109.r4643326810@nixpkgs.nixlore.dev>
+In-Reply-To: <539109@nixpkgs.nixlore.dev>
+References: <539109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539140#issuecomment-4901914949
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539109#pullrequestreview-4643326810
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jaredmontoya is a maintainer of all touched packages on the master branch.
+Clear approval. I can replicate that MacOS 26.5.2 kills the bin/zotero binary without this PR (I guess this is a macos change, as I'm sure it previously worked). With this PR, zotero launches as expected.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I also used targetPlatform where hostPlatform should be used. Thanks!
+
+Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
