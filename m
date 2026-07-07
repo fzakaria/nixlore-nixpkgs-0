@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa-unwrapped: 2.18.2 -> 2.18.4
-Date: Tue, 07 Jul 2026 10:29:54 +0000
-Message-ID: <537097.merged.1783420194@nixpkgs.nixlore.dev>
-In-Reply-To: <537097@nixpkgs.nixlore.dev>
-References: <537097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean4: pin cmake deps via cmake-content.json; add updateScript
+Date: Tue, 07 Jul 2026 10:32:32 +0000
+Message-ID: <537536.r4644147776@nixpkgs.nixlore.dev>
+In-Reply-To: <537536@nixpkgs.nixlore.dev>
+References: <537536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537536#pullrequestreview-4644147776
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89cabcedc1b322671e0bb1b917f3b6db01513834.
+I'll only speak for the (tiny) change to the CaDiCaL package, which is fine from my side now.
