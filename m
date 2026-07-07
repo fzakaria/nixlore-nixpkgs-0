@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.34.0 -> 0.34.1
-Date: Tue, 07 Jul 2026 21:48:00 +0000
-Message-ID: <539373.merged.1783460880@nixpkgs.nixlore.dev>
-In-Reply-To: <539373@nixpkgs.nixlore.dev>
-References: <539373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] kbd-ergol: init at 0-unstable-2026-07-03
+Date: Tue, 07 Jul 2026 21:53:17 +0000
+Message-ID: <539383.c4909385747@nixpkgs.nixlore.dev>
+In-Reply-To: <539383@nixpkgs.nixlore.dev>
+References: <539383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539373
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539383#issuecomment-4909385747
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb673f396d0194ad73bd4791b233e1cf83699841.
+Note that [one comment](https://github.com/NixOS/nixpkgs/pull/538175#issuecomment-4903360459) in the original PR confirms that it works as expected on `26.05`.
+
+The only thing blocking automerging is that I add myself in the maintainers in the original PR.
