@@ -1,27 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.modus-themes-exporter: init at 0-unstable-2026-04-24
-Date: Tue, 07 Jul 2026 20:17:56 +0000
-Message-ID: <539106.rc3539390477@nixpkgs.nixlore.dev>
-In-Reply-To: <539106.rc3532965565@nixpkgs.nixlore.dev>
-References: <539106@nixpkgs.nixlore.dev> <539106.rc3532965565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.38.0 -> 0.39.0
+Date: Tue, 07 Jul 2026 20:19:08 +0000
+Message-ID: <539105.merged.1783455548@nixpkgs.nixlore.dev>
+In-Reply-To: <539105@nixpkgs.nixlore.dev>
+References: <539105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539106#discussion_r3539390477
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539105
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/modus-themes-exporter/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/modus-themes-exporter/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  pname = "modus-themes-exporter";
-> +  version = "0-unstable-2026-04-24";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "protesilaos";
-> +    repo = "modus-themes-exporter";
-> +    rev = "a19c4b0f22d353afcd441fbbc6c0565858a86c9b";
-> +    hash = "sha256-/PCCArQUV1uhhbOC3fqSuUkgDqc4+QlLubTtjx8/vGc=";
-
-Prot replied that it is not planned
+Merged into master as 6beca2dd5c9a5c94b749df5b19aeafcf21dd3035.
