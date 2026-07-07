@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmx: init at 0.6.0
-Date: Tue, 07 Jul 2026 01:26:26 +0000
-Message-ID: <533683.c4899211567@nixpkgs.nixlore.dev>
-In-Reply-To: <533683@nixpkgs.nixlore.dev>
-References: <533683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] aws-c-http: 0.10.4 -> 0.11.0, aws-c-io: 0.22.0 -> 0.27.2
+Date: Tue, 07 Jul 2026 04:53:15 +0000
+Message-ID: <533861.closed.1783399995@nixpkgs.nixlore.dev>
+In-Reply-To: <533861@nixpkgs.nixlore.dev>
+References: <533861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533683#issuecomment-4899211567
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've got a couple failures, but I'm looking forward to reviewing when they're fixed.
+Closed without merging.
