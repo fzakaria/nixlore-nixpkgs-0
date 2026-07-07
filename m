@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-about: 0.9.0 -> 0.9.1
-Date: Mon, 06 Jul 2026 22:03:22 +0000
-Message-ID: <538130.c4898012113@nixpkgs.nixlore.dev>
-In-Reply-To: <538130@nixpkgs.nixlore.dev>
-References: <538130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] podman-desktop: 1.26.2 -> 1.28.2
+Date: Tue, 07 Jul 2026 01:27:35 +0000
+Message-ID: <538317.merged.1783387655@nixpkgs.nixlore.dev>
+In-Reply-To: <538317@nixpkgs.nixlore.dev>
+References: <538317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538130#issuecomment-4898012113
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538317
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like a config migration that downstream dependencies will have to adopt if they want to continue to build agents the current cargo-about release. Doesn't seem to be a nix issue with this crate.
-
-That still means we have to fix these packages or wait for upstream to publish fixes before merging this update.
+Merged into release-26.05 as 20919af35a0e14e3f8c6f78284fdecfcae206e9c.
