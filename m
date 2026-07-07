@@ -1,15 +1,54 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zodb: relax setuptools version requirement
-Date: Tue, 07 Jul 2026 18:12:08 +0000
-Message-ID: <539339.c4907042676@nixpkgs.nixlore.dev>
-In-Reply-To: <539339@nixpkgs.nixlore.dev>
-References: <539339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerApp: set __structuredAttrs = true for result package
+Date: Tue, 07 Jul 2026 18:14:22 +0000
+Message-ID: <539303.c4907060446@nixpkgs.nixlore.dev>
+In-Reply-To: <539303@nixpkgs.nixlore.dev>
+References: <539303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539339#issuecomment-4907042676
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539303#issuecomment-4907060446
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand it doesn't actually use the deprecated features which would require pinning it to 80. Pinning it to 80 would require more triage later when we finally do decide to delete the old version. Unpinning makes it very explicit it doesn't need to be setuptools 80, and will also fail at build time once upstream changes their pin here. Unpinning is imo less of a maintenance burden in the future.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539303 -p drake -p ceedling -p fpm -p licensee -p haste-client`
+Commit: [`76bece3dff1137372e0162be2480a48aec892434`](https://github.com/NixOS/nixpkgs/commit/76bece3dff1137372e0162be2480a48aec892434) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76bece3dff1137372e0162be2480a48aec892434..pull/539303/head))
+Merge: [`f978d9d45d3ac5fb786a85553816b518948f4860`](https://github.com/NixOS/nixpkgs/commit/f978d9d45d3ac5fb786a85553816b518948f4860)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/28888226759/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- ceedling
+- drake
+- fpm
+- haste-client
+- licensee
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- ceedling
+- drake
+- fpm
+- haste-client
+- licensee
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- ceedling
+- drake
+- fpm
+- haste-client
+- licensee
