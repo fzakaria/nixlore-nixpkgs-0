@@ -1,15 +1,15 @@
-From: "Kynson" <Kynson@users.noreply.github.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] npq: init at 3.19.6
-Date: Sun, 05 Jul 2026 13:04:00 +0000
-Message-ID: <527855.c4886137197@nixpkgs.nixlore.dev>
-In-Reply-To: <527855@nixpkgs.nixlore.dev>
-References: <527855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio6: 6.0.6 -> 6.0.11
+Date: Tue, 07 Jul 2026 16:36:34 +0000
+Message-ID: <528034.c4906106883@nixpkgs.nixlore.dev>
+In-Reply-To: <528034@nixpkgs.nixlore.dev>
+References: <528034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527855#issuecomment-4886137197
-X-GitHub-Login: Kynson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528034#issuecomment-4906106883
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the approval. May I know what should be done in order to proceed with further approval?
+6.0.11 is finally out for release - I plan to continue working on a project in it when I get home as a final test before marking this as ready for review. I don't foresee anything breaking as I've been using the built binary from this PR for a few updates.
