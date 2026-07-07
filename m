@@ -1,38 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scx.rustscheds: move EXPECTED_SCHEDULERS into env
-Date: Tue, 07 Jul 2026 13:14:34 +0000
-Message-ID: <539267.patch.a9deaa4beba0@nixpkgs.nixlore.dev>
-In-Reply-To: <539267@nixpkgs.nixlore.dev>
-References: <539267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openstack-rs: 0.13.5 -> 0.13.7
+Date: Tue, 07 Jul 2026 13:15:30 +0000
+Message-ID: <539239.c4904212727@nixpkgs.nixlore.dev>
+In-Reply-To: <539239@nixpkgs.nixlore.dev>
+References: <539239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539267/commits/a9deaa4beba0af53a98d8c71a8d1d5c40e7b121e
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539239#issuecomment-4904212727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@Lykos153 wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index 4a9da15a7ae5..6d1b52807861 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -48,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "-C link-args=-lz"
-       "-C link-args=-lzstd"
-     ];
-+    EXPECTED_SCHEDULERS = lib.concatStringsSep " " finalAttrs.passthru.schedulers;
-   };
- 
-   hardeningDisable = [
-@@ -64,7 +65,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   __structuredAttrs = true;
--  EXPECTED_SCHEDULERS = finalAttrs.passthru.schedulers;
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Lykos153 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Lykos153 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
