@@ -1,84 +1,41 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] rPackages.redatamx: fix build, set unfree
-Date: Tue, 07 Jul 2026 15:56:31 +0000
-Message-ID: <539315.patch.1c9b1139d56f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] rPackages.fraq: add missing deps
+Date: Tue, 07 Jul 2026 15:56:32 +0000
+Message-ID: <539315.patch.2867d59a3e02@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/1c9b1139d56fb4376760f1f7a017023e0c11789b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/2867d59a3e023cd57b6c40b0da15a25d2dbef6d7
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 53 ++++++++++++++++++++------
- 1 file changed, 42 insertions(+), 11 deletions(-)
+ pkgs/development/r-modules/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 1877b9401967..123f4824e99e 100644
+index 123f4824e99e..3c6c1ce9d34e 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -2857,19 +2857,50 @@ let
-       postPatch = "patchShebangs configure";
-     });
- 
--    redatamx = old.redatamx.overrideAttrs (attrs: {
--      preConfigure =
--        let
--          redatam-core = pkgs.fetchzip {
--            url = "https://redatam-core.s3.us-west-2.amazonaws.com/core-dev/linux/redatamx-core-linux-20241222.zip";
--            hash = "sha256-CagDpv7v5fj/NgaC5fmYc5UuKuBVlT3gauH2ItVnIIY=";
-+    redatamx = old.redatamx.overrideAttrs (
-+      finalAttrs: previousAttrs:
-+      let
-+        fetchCore =
-+          { platform, hash }:
-+          pkgs.fetchzip {
-+            name = "redatam-core-${platform}-${finalAttrs.version}";
-+            url = "https://redatam-core.s3.us-west-2.amazonaws.com/core-dev/${platform}/redatamx-core-${platform}-${finalAttrs.version}-final.zip";
-+            inherit hash;
-+          };
-+      in
-+      {
-+        passthru = (previousAttrs.passthru or { }) // {
-+          redatam-core-per-system = {
-+            "x86_64-linux" = fetchCore {
-+              platform = "linux";
-+              hash = "sha256-LNusDc4K6B+kAd+qWo789eiQG0dToEwu/RWwoFEjgRo=";
-+            };
-+            "aarch64-darwin" = fetchCore {
-+              platform = "macos-arm64";
-+              hash = "sha256-l7qLjM6jDtytAPgY7qVuVPEE6HUnZ1fPFxAzS6VnFY4=";
-+            };
-           };
--        in
--        ''
--          mkdir -p ./inst/redengine/
--          cp ${redatam-core}/lib/libredengine-1.0.0-rc2.so ./inst/redengine/libredengine-1.0.0-rc2.so
-+
-+          redatam-core = finalAttrs.passthru.redatam-core-per-system.${stdenv.hostPlatform.system};
-+        };
-+
-+        # upstream is checking for the wrong filename, so it tries and fails to download redatam-core
-+        # even if it's already installed to the target location, so let's just disable the check
-+        postPatch = ''
-+          substituteInPlace configure \
-+            --replace-fail '[ ! -e inst/redengine/$engine_file ]' 'false'
-         '';
--    });
-+
-+        preConfigure = ''
-+          install -Dm755 ${finalAttrs.passthru.redatam-core}/lib/libredengine* -t ./inst/redengine/
-+        '';
-+
-+        meta = (previousAttrs.meta or { }) // {
-+          platforms = lib.attrNames finalAttrs.passthru.redatam-core-per-system;
-+          license = lib.licenses.unfree; # See https://github.com/ideasybits/redatamx4r/blob/main/inst/License.txt
-+        };
-+      }
-+    );
- 
-     redland = old.redland.overrideAttrs (attrs: {
-       env = (attrs.env or { }) // {
+@@ -643,6 +643,7 @@ let
+     flint = [ pkgs.pkg-config ];
+     flowPeaks = [ pkgs.gsl ]; # for gsl-config
+     frailtyMMpen = [ pkgs.gsl ]; # for gsl-config
++    fraq = [ pkgs.pkg-config ];
+     fru = with pkgs; [
+       cargo
+       rustc
+@@ -1244,6 +1245,10 @@ let
+     ];
+     flowWorkspace = [ pkgs.zlib.dev ];
+     frailtyMMpen = [ pkgs.gsl ];
++    fraq = with pkgs; [
++      zlib
++      zstd
++    ];
+     fs = [ pkgs.libuv ];
+     gamstransfer = [ pkgs.zlib ];
+     gaston = with pkgs; [ zlib.dev ];
