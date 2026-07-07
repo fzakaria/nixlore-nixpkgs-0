@@ -1,50 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.11.0 -> 1.15.0
-Date: Tue, 07 Jul 2026 22:14:49 +0000
-Message-ID: <539392.c4909525604@nixpkgs.nixlore.dev>
-In-Reply-To: <539392@nixpkgs.nixlore.dev>
-References: <539392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic: use oo7 for Secret portal
+Date: Tue, 07 Jul 2026 22:15:08 +0000
+Message-ID: <539086.c4909527462@nixpkgs.nixlore.dev>
+In-Reply-To: <539086@nixpkgs.nixlore.dev>
+References: <539086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539392#issuecomment-4909525604
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539086#issuecomment-4909527462
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**P1 fixes:**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- **custom_node_path FileNotFoundError under systemd**: regenerated `use-writable-runtime-paths.patch` against the 0.27.0 base. The `--base-directory` default now falls back to `/var/lib/comfyui` when both `XDG_DATA_HOME` and `HOME` are unset, so systemd units without `User=` no longer produce `/.local/share/comfyui/custom_nodes`.
 
-Command: `nixpkgs-review pr 539392`
-Commit: `d54ad32cf240208fdddf37d0cff7b66a2ffab866`
+- **PYTHONPATH pollution**: added `--unset NIX_PYTHONPATH --unset PYTHONPATH` to the `makeBinaryWrapper` call.
 
----
-### `x86_64-linux`
+- **comfy-aimdo `aimdo.so` loading**: added `addDriverRunpath` postFixup so CUDA shared libraries are found at runtime.
 
-  :white_check_mark: 4 packages built:
+**Build fixes (0.27.0 migration):**
 
-- python313Packages.torchmd-net
-- python313Packages.warp-lang
-- python314Packages.torchmd-net
-- python314Packages.warp-lang
+- Added missing `comfyui-workflow-templates-json` and `comfyui-workflow-templates-media-assets-01` to `comfyui-workflow-templates` dependencies (these are new subpackages in the 0.27.0 release).
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.torchmd-net
-- python313Packages.warp-lang
-- python314Packages.torchmd-net
-- python314Packages.warp-lang
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python313Packages.torchmd-net
-- python313Packages.warp-lang
-- python314Packages.torchmd-net
-- python314Packages.warp-lang
+- Fixed hash for `comfyui-workflow-templates-json` 0.1.1 and `comfyui-workflow-templates-media-assets-01` 0.1.0 (SRI values were stale from the version bump).
