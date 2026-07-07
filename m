@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.38.0 -> 0.39.0
-Date: Tue, 07 Jul 2026 20:19:08 +0000
-Message-ID: <539105.merged.1783455548@nixpkgs.nixlore.dev>
-In-Reply-To: <539105@nixpkgs.nixlore.dev>
-References: <539105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.14.2 -> 0.14.3
+Date: Tue, 07 Jul 2026 20:19:10 +0000
+Message-ID: <539071.r4648610226@nixpkgs.nixlore.dev>
+In-Reply-To: <539071@nixpkgs.nixlore.dev>
+References: <539071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539071#pullrequestreview-4648610226
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6beca2dd5c9a5c94b749df5b19aeafcf21dd3035.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
