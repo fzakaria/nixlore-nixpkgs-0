@@ -1,17 +1,16 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore-evolution: fix darwin build
-Date: Tue, 07 Jul 2026 09:09:14 +0000
-Message-ID: <538827.c4902112018@nixpkgs.nixlore.dev>
-In-Reply-To: <538827@nixpkgs.nixlore.dev>
-References: <538827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spi-tools: 1.0.2 -> 1.1.0
+Date: Tue, 07 Jul 2026 09:20:23 +0000
+Message-ID: <538826.c4902206270@nixpkgs.nixlore.dev>
+In-Reply-To: <538826@nixpkgs.nixlore.dev>
+References: <538826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538827#issuecomment-4902112018
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538826#issuecomment-4902206270
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good to me! Could this benefit from an upstream change or is this Nix build specific?
-
-this is nix build specific. I would like to make build env more like upstream build environment in the long term
+Looks ok and it works!
+I believe we should switch to CMake since it supported in this changes.
