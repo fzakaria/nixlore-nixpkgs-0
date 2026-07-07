@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.47.2 -> 1.48.0
-Date: Tue, 07 Jul 2026 11:48:57 +0000
-Message-ID: <539242.patch.260c24c00121@nixpkgs.nixlore.dev>
-In-Reply-To: <539242@nixpkgs.nixlore.dev>
-References: <539242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 3.5.3 -> 3.6.1
+Date: Tue, 07 Jul 2026 11:51:30 +0000
+Message-ID: <539226.c4903459206@nixpkgs.nixlore.dev>
+In-Reply-To: <539226@nixpkgs.nixlore.dev>
+References: <539226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539242/commits/260c24c00121e2da36d4d28f3604ad68da597904
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539226#issuecomment-4903459206
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
-index bea2153517a6..217555adc6e7 100644
---- a/pkgs/by-name/ty/typos/package.nix
-+++ b/pkgs/by-name/ty/typos/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "typos";
--  version = "1.47.2";
-+  version = "1.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "typos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S7end5AqeNm4M/ox2BVb6mTGaJmO6jhz1Rczs0otaWk=";
-+    hash = "sha256-bXKdfq056p0gkbgEDysmHmIkZB0DowKZLlQA+93Fkuw=";
-   };
- 
--  cargoHash = "sha256-w39zZ508kBnrkesqlgGv+6Y9FRGHEZlNz48MaOixfP8=";
-+  cargoHash = "sha256-RlxKciOdzzvy8hweSBAy64hPJFmNRUgqEb7zbPQvrbc=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539226`
+Commit: [`3787684cc3cf0b043da8cbb90e0df9bdabf7d177`](https://github.com/NixOS/nixpkgs/commit/3787684cc3cf0b043da8cbb90e0df9bdabf7d177) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3787684cc3cf0b043da8cbb90e0df9bdabf7d177..pull/539226/head))
+Merge: [`f659351a4340626b72841e82a5db53e113661bd2`](https://github.com/NixOS/nixpkgs/commit/f659351a4340626b72841e82a5db53e113661bd2)
+
+Triggered by @lukas-sgx (68616614)
+Logs: https://github.com/lukas-sgx/nixpkgs-review-gha/actions/runs/28862684921/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wealthfolio
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wealthfolio
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
