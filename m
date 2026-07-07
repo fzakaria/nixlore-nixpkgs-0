@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.4.2 -> 3.4.5
-Date: Tue, 07 Jul 2026 20:54:13 +0000
-Message-ID: <539327.merged.1783457653@nixpkgs.nixlore.dev>
-In-Reply-To: <539327@nixpkgs.nixlore.dev>
-References: <539327@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk_4_1: Tauri app renders incorrectly
+Date: Tue, 07 Jul 2026 20:55:01 +0000
+Message-ID: <539384.c4908734271@nixpkgs.nixlore.dev>
+In-Reply-To: <539384@nixpkgs.nixlore.dev>
+References: <539384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539327
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539384#issuecomment-4908734271
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9229a23da06120484f891d0720ba4aa88332353.
+Not sure if this is a packaging issue, but any help as to what's happening would be appreciated.
