@@ -1,17 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-sitter: fix webUISupport build for 0.26.x
-Date: Tue, 07 Jul 2026 13:28:58 +0000
-Message-ID: <521961.rc3536825073@nixpkgs.nixlore.dev>
-In-Reply-To: <521961.rc3500887289@nixpkgs.nixlore.dev>
-References: <521961@nixpkgs.nixlore.dev> <521961.rc3500887289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vt-cli: 1.3.0 -> 1.3.1
+Date: Tue, 07 Jul 2026 19:41:59 +0000
+Message-ID: <521977.merged.1783453319@nixpkgs.nixlore.dev>
+In-Reply-To: <521977@nixpkgs.nixlore.dev>
+References: <521977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521961#discussion_r3536825073
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521977
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-
-Yes, that sounds right. Would you be able to reimplement that based on the implementation in #534687?
+Merged into master as d25e5ca86e9ba261e7fd01f38457f9ade7d08da6.
