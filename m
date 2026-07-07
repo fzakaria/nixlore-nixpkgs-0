@@ -1,15 +1,30 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sdrangel: 7.22.9 -> 7.27.1, satisfy more optional dependencies
-Date: Tue, 07 Jul 2026 09:56:56 +0000
-Message-ID: <539009.r4643847208@nixpkgs.nixlore.dev>
-In-Reply-To: <539009@nixpkgs.nixlore.dev>
-References: <539009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spi-tools: 1.0.2 -> 1.1.0
+Date: Tue, 07 Jul 2026 10:10:45 +0000
+Message-ID: <538826.c4902634300@nixpkgs.nixlore.dev>
+In-Reply-To: <538826@nixpkgs.nixlore.dev>
+References: <538826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539009#pullrequestreview-4643847208
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538826#issuecomment-4902634300
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, will approve it as soon as it builds on `aarch64-darwin`, I can also test it on that architecture if you need. Can't wait to test meshtastic from sdrangel, thank you!
+@maxmosk wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxmosk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maxmosk is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
