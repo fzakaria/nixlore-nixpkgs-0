@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] yaziPlugins: update on 2026-07-06
-Date: Tue, 07 Jul 2026 03:23:46 +0000
-Message-ID: <539004.merged.1783394626@nixpkgs.nixlore.dev>
-In-Reply-To: <539004@nixpkgs.nixlore.dev>
-References: <539004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.odfdo: 3.22.8 -> 3.22.10
+Date: Tue, 07 Jul 2026 03:39:51 +0000
+Message-ID: <539055.c4899882830@nixpkgs.nixlore.dev>
+In-Reply-To: <539055@nixpkgs.nixlore.dev>
+References: <539055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539055#issuecomment-4899882830
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 870699533b5ec7be46172c1358dcc848cfa5028b.
+@NixOS/nixpkgs-merge-bot merge
