@@ -1,51 +1,36 @@
-From: "fauxmight" <fauxmight@users.noreply.github.com>
+From: "A Frederick Christensen" <fauxmight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webull-desktop: correct issue #537123
-Date: Tue, 07 Jul 2026 20:30:20 +0000
-Message-ID: <539378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webull-desktop: correct issue #537123
+Date: Tue, 07 Jul 2026 20:30:21 +0000
+Message-ID: <539378.patch.40105b043ddc@nixpkgs.nixlore.dev>
+In-Reply-To: <539378@nixpkgs.nixlore.dev>
+References: <539378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539378/commits/40105b043ddc5042810de23823aa96199bd2d95f
 X-GitHub-Login: fauxmight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-curl-8.10.0 (dependency built in this derivation) in its original derivation had no patches.  Current patches to curl do not cleanly apply to 8.10.0 and are not applicable to 8.10.0
-
-## Things done
-Modify `[patches]` so that ONLY the `curl-gnutls-keep-symbols-compatible.patch` is applied.
-Fixes new failure to build since `nixpkgs` commit 3fcd08a
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+curl-8.10.0 (dependency built in this derivation) in its original
+derivation had no patches.  Current patches to curl do not cleanly
+apply to 8.10.0 and are not applicable to 8.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539378
-base-commit: 7e8f898f2fdd6f32b15a966e0e232effef5db6fa
+ pkgs/by-name/we/webull-desktop/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/we/webull-desktop/package.nix b/pkgs/by-name/we/webull-desktop/package.nix
+index 9b5af8ba61eb..831a0bd29f02 100644
+--- a/pkgs/by-name/we/webull-desktop/package.nix
++++ b/pkgs/by-name/we/webull-desktop/package.nix
+@@ -60,7 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
+       };
+ 
+       # Keep the "CURL_GNUTLS_3" symbol which is sought by libwbhttpsclient.so
+-      patches = (previousAttrs.patches or [ ]) ++ [
++      # "fix-wakeup-consumption.patch" that is applied to newer versions of curl
++      #                                is not needed and will not apply to curl-8.10.0
++      patches = [
+         (builtins.toFile "curl-gnutls-keep-symbols-compatible.patch" ''
+           --- a/lib/libcurl.vers.in
+           +++ b/lib/libcurl.vers.in
