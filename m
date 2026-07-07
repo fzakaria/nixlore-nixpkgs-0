@@ -1,19 +1,44 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.47.2 -> 1.48.0
-Date: Tue, 07 Jul 2026 15:02:06 +0000
-Message-ID: <539242.r4646393887@nixpkgs.nixlore.dev>
-In-Reply-To: <539242@nixpkgs.nixlore.dev>
-References: <539242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker-mlflow: 0.4.0 -> 0.5.0
+Date: Tue, 07 Jul 2026 15:02:32 +0000
+Message-ID: <539281.c4905237457@nixpkgs.nixlore.dev>
+In-Reply-To: <539281@nixpkgs.nixlore.dev>
+References: <539281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539242#pullrequestreview-4646393887
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539281#issuecomment-4905237457
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Command: `nixpkgs-review pr 539281`
+Commit: `577b3ec8cdc1b6719ba9dd46227a7a900d9dbf84`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow
