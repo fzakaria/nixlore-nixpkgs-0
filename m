@@ -1,58 +1,65 @@
-From: "alper-han" <89567766+alper-han@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crossmacro-daemon: 1.2.1 -> 1.3.1
-Date: Tue, 07 Jul 2026 22:53:57 +0000
-Message-ID: <539403.patch.6f9dfd69ed55@nixpkgs.nixlore.dev>
-In-Reply-To: <539403@nixpkgs.nixlore.dev>
-References: <539403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixfmt:_1.3.1_=E2=86=92_1.4.0?=
+Date: Tue, 07 Jul 2026 22:59:35 +0000
+Message-ID: <539393.c4909790528@nixpkgs.nixlore.dev>
+In-Reply-To: <539393@nixpkgs.nixlore.dev>
+References: <539393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539403/commits/6f9dfd69ed5533ae177c8ddedc2c8e2cc1c962fb
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539393#issuecomment-4909790528
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Apply missing Native AOT optimization flags (PublishAot, StripSymbols, etc.).
-- Move zlib to buildInputs to resolve cross-compilation target library linkage.
----
- pkgs/by-name/cr/crossmacro-daemon/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crossmacro-daemon/package.nix b/pkgs/by-name/cr/crossmacro-daemon/package.nix
-index c19cf34e5b24..b4e69eeef038 100644
---- a/pkgs/by-name/cr/crossmacro-daemon/package.nix
-+++ b/pkgs/by-name/cr/crossmacro-daemon/package.nix
-@@ -14,13 +14,13 @@
- 
- buildDotnetModule rec {
-   pname = "crossmacro-daemon";
--  version = "1.2.1";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "alper-han";
-     repo = "CrossMacro";
-     tag = "v${version}";
--    hash = "sha256-lMXp7ItwpZ14ATRKuR7Q8/FhfMNQ+YCgHL13oj6iBNs=";
-+    hash = "sha256-2L25A2OO2Ju6n1QlblNBtKva1PfbidFz/QESjLBVuSU=";
-   };
- 
-   projectFile = "src/CrossMacro.Daemon/CrossMacro.Daemon.csproj";
-@@ -44,7 +44,16 @@ buildDotnetModule rec {
-     zlib
-   ];
- 
--  dotnetFlags = [ "-p:Version=${version}" ];
-+  dotnetFlags = [
-+    "-p:PublishAot=true"
-+    "-p:PublishReadyToRun=false"
-+    "-p:OptimizationPreference=Speed"
-+    "-p:StripSymbols=true"
-+    "-p:IlcTrimMetadata=true"
-+    "-p:DebugType=None"
-+    "-p:DebugSymbols=false"
-+    "-p:Version=${version}"
-+  ];
- 
-   postInstall = ''
-     install -Dm644 scripts/assets/io.github.alper_han.crossmacro.policy \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539393`
+Commit: [`651e11fb0a63d58e6496791c00477dcfe467052b`](https://github.com/NixOS/nixpkgs/commit/651e11fb0a63d58e6496791c00477dcfe467052b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/651e11fb0a63d58e6496791c00477dcfe467052b..pull/539393/head))
+Merge: [`17122f9b69a9658dc4fb8fb5b65e39c549bb1885`](https://github.com/NixOS/nixpkgs/commit/17122f9b69a9658dc4fb8fb5b65e39c549bb1885)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/28903629059/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lixPackageSets.git.nil
+- lixPackageSets.latest.nil (lixPackageSets.lix_2_95.nil, lixPackageSets.stable.nil)
+- lixPackageSets.lix_2_94.nil
+- luarocks-packages-updater
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lixPackageSets.git.nil
+- lixPackageSets.latest.nil (lixPackageSets.lix_2_95.nil, lixPackageSets.stable.nil)
+- lixPackageSets.lix_2_94.nil
+- luarocks-packages-updater
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- lixPackageSets.git.nil
+- lixPackageSets.latest.nil (lixPackageSets.lix_2_95.nil, lixPackageSets.stable.nil)
+- lixPackageSets.lix_2_94.nil
+- luarocks-packages-updater
+- nil
+- nixfmt
+- nixfmt-tree
+- tests.texlive.tlpdbNix
