@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] hinoirisetr: init at 1.6.3
-Date: Tue, 07 Jul 2026 08:21:20 +0000
-Message-ID: <531793.c4901655935@nixpkgs.nixlore.dev>
-In-Reply-To: <531793@nixpkgs.nixlore.dev>
-References: <531793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin: dev-2026-05 -> dev-2026-07, ols: remove haiku support for dev-2026-05
+Date: Tue, 07 Jul 2026 13:37:19 +0000
+Message-ID: <531578.c4904414272@nixpkgs.nixlore.dev>
+In-Reply-To: <531578@nixpkgs.nixlore.dev>
+References: <531578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531793#issuecomment-4901655935
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531578#issuecomment-4904414272
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Rebased to master and updated to Odin 2026-07
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7192
+Sadly there is still no update for ols
