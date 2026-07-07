@@ -1,30 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jonboh" <jonboh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xdp-tools: strip debug info from test binaries
-Date: Tue, 07 Jul 2026 17:03:56 +0000
-Message-ID: <539158.c4906339895@nixpkgs.nixlore.dev>
-In-Reply-To: <539158@nixpkgs.nixlore.dev>
-References: <539158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn-webview-qt: 1.2.3 -> 1.3.0
+Date: Tue, 07 Jul 2026 17:04:08 +0000
+Message-ID: <539313.c4906341490@nixpkgs.nixlore.dev>
+In-Reply-To: <539313@nixpkgs.nixlore.dev>
+References: <539313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539158#issuecomment-4906339895
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539313#issuecomment-4906341490
+X-GitHub-Login: jonboh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vifino wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: vifino is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vifino is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+@meenzen @geri1701 can you confirm this version works? I no longer work where I used this package to connect to the FortiVPN, so I dont have a good way to test this apart from just checking the build.
+In addition if any of you is interested in taking up maintainership of this package I'd be happy to pass it on.
