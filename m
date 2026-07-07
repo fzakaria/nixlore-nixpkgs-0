@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent: 0.16.13 -> 0.16.17
-Date: Tue, 07 Jul 2026 10:53:17 +0000
-Message-ID: <539221.merged.1783421597@nixpkgs.nixlore.dev>
-In-Reply-To: <539221@nixpkgs.nixlore.dev>
-References: <539221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: fix linux desktop file, package using darwin .app
+Date: Tue, 07 Jul 2026 10:57:33 +0000
+Message-ID: <539093.r4644349734@nixpkgs.nixlore.dev>
+In-Reply-To: <539093@nixpkgs.nixlore.dev>
+References: <539093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539221
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539093#pullrequestreview-4644349734
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e26ace5c325ed5e2a9697a2190d6924b14708c0.
+Approved.
+
+Reviewed-by: viperML <viperML@users.noreply.github.com>
