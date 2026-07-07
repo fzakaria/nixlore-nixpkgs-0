@@ -1,28 +1,50 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.io: 2.7.1 -> 2.7.2
-Date: Tue, 07 Jul 2026 16:38:42 +0000
-Message-ID: <539322.r4647133411@nixpkgs.nixlore.dev>
-In-Reply-To: <539322@nixpkgs.nixlore.dev>
-References: <539322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.inject: 5.4.0 -> 5.4.1
+Date: Tue, 07 Jul 2026 16:39:49 +0000
+Message-ID: <539325.c4906135674@nixpkgs.nixlore.dev>
+In-Reply-To: <539325@nixpkgs.nixlore.dev>
+References: <539325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539322#pullrequestreview-4647133411
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539325#issuecomment-4906135674
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-```
-Summary:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  PASS                              262
-  FAIL                                0
+Command: `nixpkgs-review pr 539325`
+Commit: `d7009d08f6dcbe4fc3bda76cae34a1aed06c4a10`
 
-See the file fntests.log for additional details.
+---
+### `x86_64-linux`
 
-34 (of 38) .m files have no tests.
-```
+  :white_check_mark: 4 packages built:
 
-Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
+- python313Packages.inject
+- python313Packages.nixpkgs-updaters-library
+- python314Packages.inject
+- python314Packages.nixpkgs-updaters-library
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.inject
+- python313Packages.nixpkgs-updaters-library
+- python314Packages.inject
+- python314Packages.nixpkgs-updaters-library
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.inject
+- python313Packages.nixpkgs-updaters-library
+- python314Packages.inject
+- python314Packages.nixpkgs-updaters-library
