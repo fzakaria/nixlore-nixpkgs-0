@@ -1,15 +1,15 @@
-From: "esibun" <esibun@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: 3.2.0 -> 3.2.1
-Date: Tue, 07 Jul 2026 21:39:57 +0000
-Message-ID: <539295.c4909295867@nixpkgs.nixlore.dev>
-In-Reply-To: <539295@nixpkgs.nixlore.dev>
-References: <539295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gtree: 1.14.5 -> 1.14.9
+Date: Tue, 07 Jul 2026 21:40:05 +0000
+Message-ID: <539254.merged.1783460405@nixpkgs.nixlore.dev>
+In-Reply-To: <539254@nixpkgs.nixlore.dev>
+References: <539254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539295#issuecomment-4909295867
-X-GitHub-Login: esibun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, no issues on my side.  Thanks for the quick update!
+Merged into release-26.05 as 02f3df6d56d24260130a00b879fd32a65c04fdef.
