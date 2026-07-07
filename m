@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] podman-desktop: remove obsolete workaround
-Date: Tue, 07 Jul 2026 01:42:29 +0000
-Message-ID: <539124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.modus-themes-exporter: init at 0-unstable-2026-04-24
+Date: Tue, 07 Jul 2026 01:42:30 +0000
+Message-ID: <539106.rc3533044702@nixpkgs.nixlore.dev>
+In-Reply-To: <539106.rc3532968595@nixpkgs.nixlore.dev>
+References: <539106@nixpkgs.nixlore.dev> <539106.rc3532968595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539124
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539106#discussion_r3533044702
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538891.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/modus-themes-exporter/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/modus-themes-exporter/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "protesilaos";
+> +    repo = "modus-themes-exporter";
+> +    rev = "a19c4b0f22d353afcd441fbbc6c0565858a86c9b";
+> +    hash = "sha256-/PCCArQUV1uhhbOC3fqSuUkgDqc4+QlLubTtjx8/vGc=";
+> +  };
+> +
+> +  packageRequires = [ modus-themes ];
+> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=HEAD" ]; };
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/539124
-base-commit: 20919af35a0e14e3f8c6f78284fdecfcae206e9c
+`HEAD` works, I have been using in some of my packages, but I agree that the branch name should be better.
