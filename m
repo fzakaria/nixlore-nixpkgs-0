@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bambu-studio: 02.05.00.67 -> 02.08.00.50
-Date: Tue, 07 Jul 2026 09:29:03 +0000
-Message-ID: <518218.rc3535188135@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jul 2026 10:27:34 +0000
+Message-ID: <518218.rc3535605964@nixpkgs.nixlore.dev>
 In-Reply-To: <518218.rc3534825058@nixpkgs.nixlore.dev>
 References: <518218@nixpkgs.nixlore.dev> <518218.rc3534825058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518218#discussion_r3535188135
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518218#discussion_r3535605964
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +-#include <hpdf/hpdf.h>
 > ++#include <hpdf.h>
 
-WDYM? With `--replace-fail`, the substitution would fail loudly, exactly the same was as with a vendored `.patch`. Am I missing something?
+Hi,
+
+Nop is good to me.
+
+Best Regards
