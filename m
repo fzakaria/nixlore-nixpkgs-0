@@ -1,837 +1,751 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/47] rPackages: Remove explicit references to split outputs
-Date: Tue, 07 Jul 2026 15:56:35 +0000
-Message-ID: <539315.patch.9a18c354882b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/47] rPackages.buildRPackage: patch shebangs automatically in configure
+Date: Tue, 07 Jul 2026 15:56:36 +0000
+Message-ID: <539315.patch.febfb4bdfa45@nixpkgs.nixlore.dev>
 In-Reply-To: <539315@nixpkgs.nixlore.dev>
 References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/9a18c354882b71eacb6ae3081f6953a8580653fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315/commits/febfb4bdfa456ff3376c8f0a9e110169e3eafaca
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean up
 ---
- pkgs/development/r-modules/default.nix | 380 ++++++++++++-------------
- 1 file changed, 190 insertions(+), 190 deletions(-)
+ pkgs/development/r-modules/default.nix        | 392 +-----------------
+ .../development/r-modules/generic-builder.nix |   6 +
+ 2 files changed, 7 insertions(+), 391 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 3c6c1ce9d34e..a83b5a5fc253 100644
+index a83b5a5fc253..e50d9fe4b242 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -930,8 +930,8 @@ let
-       mpfr
-     ];
-     ArrayExpressHTS = with pkgs; [
--      zlib.dev
--      curl.dev
-+      zlib
-+      curl
-       which
-     ];
-     BNSP = [ pkgs.gsl ];
-@@ -946,7 +946,7 @@ let
-     ChemmineOB = with pkgs; [
-       eigen
-       openbabel
--      zlib.dev
-+      zlib
-     ];
-     DEploid = [ pkgs.zlib ];
-     DEploid_utils = [ pkgs.zlib ];
-@@ -959,43 +959,43 @@ let
-       xz
-       bzip2
-     ];
--    DropletUtils = [ pkgs.zlib.dev ];
--    EHRmuse = [ pkgs.gsl.dev ];
-+    DropletUtils = [ pkgs.zlib ];
-+    EHRmuse = [ pkgs.gsl ];
-     FLAMES = with pkgs; [
--      zlib.dev
--      bzip2.dev
--      xz.dev
-+      zlib
-+      bzip2
-+      xz
-     ];
-     GLAD = [ pkgs.gsl ];
-     GMMAT = with pkgs; [
--      zlib.dev
--      bzip2.dev
-+      zlib
-+      bzip2
-     ];
--    GRAB = [ pkgs.zlib.dev ];
-+    GRAB = [ pkgs.zlib ];
-     GeneralizedWendland = [ pkgs.gsl ];
-     GeoFIS = with pkgs; [
--      mpfr.dev
--      gmp.dev
-+      mpfr
-+      gmp
-     ];
-     GrafGen = [ pkgs.zlib ];
--    HDF5Array = [ pkgs.zlib.dev ];
--    HiCDCPlus = [ pkgs.zlib.dev ];
-+    HDF5Array = [ pkgs.zlib ];
-+    HiCDCPlus = [ pkgs.zlib ];
-     HiCParser = [ pkgs.zlib ];
-     HiCseg = [ pkgs.gsl ];
-     HiSpaR = [ pkgs.armadillo ];
--    HilbertVisGUI = [ pkgs.gtkmm2.dev ];
-+    HilbertVisGUI = [ pkgs.gtkmm2 ];
-     KFKSDS = [ pkgs.gsl ];
--    KSgeneral = [ pkgs.fftw.dev ];
-+    KSgeneral = [ pkgs.fftw ];
-     LOMAR = [ pkgs.gmp ];
-     Libra = [ pkgs.gsl ];
-     MAGEE = with pkgs; [
-       zlib
-       bzip2
-     ];
--    MedianaDesigner = [ pkgs.zlib.dev ];
-+    MedianaDesigner = [ pkgs.zlib ];
-     MethScope = with pkgs; [
-       ncurses
--      zlib.dev
-+      zlib
-     ];
-     NanoMethViz = [ pkgs.zlib ];
-     OpenCL = with pkgs; [
-@@ -1004,14 +1004,14 @@ let
-     ];
-     PING = [ pkgs.gsl ];
-     PKI = [ pkgs.openssl ];
--    PROJ = [ pkgs.proj.dev ];
--    PoissonBinomial = [ pkgs.fftw.dev ];
--    PoissonMultinomial = [ pkgs.fftw.dev ];
--    PopGenome = [ pkgs.zlib.dev ];
-+    PROJ = [ pkgs.proj ];
-+    PoissonBinomial = [ pkgs.fftw ];
-+    PoissonMultinomial = [ pkgs.fftw ];
-+    PopGenome = [ pkgs.zlib ];
-     QuasR = with pkgs; [
--      zlib.dev
--      xz.dev
--      bzip2.dev
-+      zlib
-+      xz
-+      bzip2
-     ];
-     R2SWF = with pkgs; [
-       zlib
-@@ -1020,7 +1020,7 @@ let
-     ];
-     RAppArmor = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libapparmor ];
-     RGtk2 = [ pkgs.gtk2 ];
--    RITCH = [ pkgs.zlib.dev ];
-+    RITCH = [ pkgs.zlib ];
-     RKHSMetaMod = [ pkgs.gsl ];
-     RMark = [ pkgs.which ];
-     RNetCDF = with pkgs; [
-@@ -1045,13 +1045,13 @@ let
-       boost
-       zlib
-     ];
--    Rarr = [ pkgs.zlib.dev ];
-+    Rarr = [ pkgs.zlib ];
-     RationalMatrix = [ pkgs.gmp ];
--    Rbowtie = with pkgs; [ zlib.dev ];
--    Rbowtie2 = [ pkgs.zlib.dev ];
-+    Rbowtie = with pkgs; [ zlib ];
-+    Rbowtie2 = [ pkgs.zlib ];
-     Rbwa = [ pkgs.zlib ];
--    RcppAlgos = [ pkgs.gmp.dev ];
--    RcppBigIntAlgos = [ pkgs.gmp.dev ];
-+    RcppAlgos = [ pkgs.gmp ];
-+    RcppBigIntAlgos = [ pkgs.gmp ];
-     RcppCNPy = [ pkgs.zlib ];
-     RcppCWB = with pkgs; [
-       pcre2
-@@ -1059,18 +1059,18 @@ let
-     ];
-     RcppPlanc = with pkgs; [
-       hwloc
--      hdf5.dev
-+      hdf5
-     ];
-     RcppZiggurat = [ pkgs.gsl ];
-     Rfastp = with pkgs; [
--      xz.dev
--      bzip2.dev
--      zlib.dev
-+      xz
-+      bzip2
-+      zlib
-     ];
-     Rglpk = [ pkgs.glpk ];
-     Rhdf5lib = with pkgs; [
-       curl
--      zlib.dev
-+      zlib
-     ];
-     Rhtslib = with pkgs; [
-       bzip2
-@@ -1079,7 +1079,7 @@ let
-       zlib
-     ];
-     Rlibeemd = [ pkgs.gsl ];
--    Rmmquant = [ pkgs.zlib.dev ];
-+    Rmmquant = [ pkgs.zlib ];
-     Rmpfr = with pkgs; [
-       gmp
-       mpfr
-@@ -1104,24 +1104,24 @@ let
-       cgl
-       clp
-     ];
--    Rwbo = [ pkgs.zlib.dev ];
-+    Rwbo = [ pkgs.zlib ];
-     SICtools = with pkgs; [
--      zlib.dev
--      ncurses.dev
-+      zlib
-+      ncurses
-     ];
--    SLmetrics = [ pkgs.zlib.dev ];
-+    SLmetrics = [ pkgs.zlib ];
-     SPARSEMODr = [ pkgs.gsl ];
-     SemiCompRisks = [ pkgs.gsl ];
-     ShortRead = [ pkgs.zlib ];
--    Signac = [ pkgs.zlib.dev ];
-+    Signac = [ pkgs.zlib ];
-     SuperGauss = [ pkgs.fftw ];
--    SynExtend = [ pkgs.zlib.dev ];
-+    SynExtend = [ pkgs.zlib ];
-     TAQMNGR = [ pkgs.zlib ];
-     TDA = [ pkgs.gmp ];
-     TransView = with pkgs; [
--      xz.dev
--      bzip2.dev
--      zlib.dev
-+      xz
-+      bzip2
-+      zlib
-     ];
-     V8 = with pkgs; [
-       nodejs-slim_22.libv8
-@@ -1130,10 +1130,10 @@ let
-       icu
-     ];
-     VariantAnnotation = with pkgs; [
--      zlib.dev
--      curl.dev
--      bzip2.dev
--      xz.dev
-+      zlib
-+      curl
-+      bzip2
-+      xz
-     ];
-     XML = with pkgs; [
-       libtool
-@@ -1144,10 +1144,10 @@ let
-     XVector = [ pkgs.zlib ];
-     XYomics = [ pkgs.boost ];
-     adbcpostgresql = with pkgs; [
--      readline.dev
--      zlib.dev
--      openssl.dev
--      libkrb5.dev
-+      readline
-+      zlib
-+      openssl
-+      libkrb5
-       openpam
-       libpq
-     ];
-@@ -1159,7 +1159,7 @@ let
-     affyio = [ pkgs.zlib ];
-     arcgisplaces = [ pkgs.openssl ];
-     archive = [ pkgs.libarchive ];
--    arrangements = with pkgs; [ gmp.dev ];
-+    arrangements = with pkgs; [ gmp ];
-     asciicast = with pkgs; [
-       # deps for `R CMD config --ldflags`
-       bzip2
-@@ -1171,20 +1171,20 @@ let
-     ];
-     audio = [ pkgs.portaudio ];
-     bamsignals = with pkgs; [
--      zlib.dev
--      xz.dev
-+      zlib
-+      xz
-       bzip2
-     ];
-     baseline = [ pkgs.lapack ];
--    bayesWatch = [ pkgs.boost.dev ];
-+    bayesWatch = [ pkgs.boost ];
-     bbl = with pkgs; [ gsl ];
-     bgx = [ pkgs.boost ];
--    bigmemory = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libuuid.dev ];
-+    bigmemory = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libuuid ];
-     bigrquerystorage = with pkgs; [
-       grpc
-       protobuf
-     ];
--    bigsnpr = [ pkgs.zlib.dev ];
-+    bigsnpr = [ pkgs.zlib ];
-     bio3d = [ pkgs.zlib ];
-     bioacoustics = [ pkgs.fftw ];
-     blosc = [ pkgs.c-blosc ];
-@@ -1207,31 +1207,31 @@ let
-     ];
-     crandep = [ pkgs.gsl ];
-     csaw = with pkgs; [
--      zlib.dev
--      xz.dev
--      bzip2.dev
-+      zlib
-+      xz
-+      bzip2
-       curl
-     ];
-     curl = [ pkgs.curl ];
-     data_table = [ pkgs.zlib ];
-     deepSNV = with pkgs; [
--      xz.dev
--      bzip2.dev
--      zlib.dev
-+      xz
-+      bzip2
-+      zlib
-     ];
-     devEMF = [ pkgs.zlib ];
-     diffHic = with pkgs; [
--      xz.dev
--      bzip2.dev
-+      xz
-+      bzip2
-     ];
-     diversitree = [ pkgs.fftw ];
--    divest = [ pkgs.zlib.dev ];
-+    divest = [ pkgs.zlib ];
-     econetwork = [ pkgs.gsl ];
--    eds = [ pkgs.zlib.dev ];
-+    eds = [ pkgs.zlib ];
-     epialleleR = with pkgs; [
--      xz.dev
--      bzip2.dev
--      zlib.dev
-+      xz
-+      bzip2
-+      zlib
-     ];
-     fastpng = [ pkgs.zlib ];
-     fftw = [ pkgs.fftw ];
-@@ -1243,7 +1243,7 @@ let
-       mpfr
-       flint
-     ];
--    flowWorkspace = [ pkgs.zlib.dev ];
-+    flowWorkspace = [ pkgs.zlib ];
-     frailtyMMpen = [ pkgs.gsl ];
-     fraq = with pkgs; [
-       zlib
-@@ -1251,17 +1251,17 @@ let
-     ];
-     fs = [ pkgs.libuv ];
-     gamstransfer = [ pkgs.zlib ];
--    gaston = with pkgs; [ zlib.dev ];
-+    gaston = with pkgs; [ zlib ];
-     gdalcubes = with pkgs; [
--      proj.dev
--      sqlite.dev
-+      proj
-+      sqlite
-     ];
-     gdalraster = [ pkgs.proj ];
-     gdtools =
-       with pkgs;
-       [
-         cairo
--        fontconfig.lib
-+        fontconfig
-         freetype
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-@@ -1269,7 +1269,7 @@ let
-         libxdmcp
-       ];
-     gert = [ pkgs.libgit2 ];
--    gfilogisreg = [ pkgs.gmp.dev ];
-+    gfilogisreg = [ pkgs.gmp ];
-     ggiraph = [ pkgs.libpng ];
-     git2r = [ pkgs.libgit2 ];
-     glpkAPI = [ pkgs.gmp ];
-@@ -1285,7 +1285,7 @@ let
-     ];
-     hadron = [ pkgs.gsl ];
-     haven = [ pkgs.zlib ];
--    hipread = [ pkgs.zlib.dev ];
-+    hipread = [ pkgs.zlib ];
-     httpuv = [ pkgs.zlib ];
-     hypergeo2 = with pkgs; [
-       gmp
-@@ -1294,7 +1294,7 @@ let
-     iBMQ = [ pkgs.gsl ];
-     igraph = with pkgs; [
-       gmp
--      libxml2.dev
-+      libxml2
-       glpk
-     ];
-     ijtiff = with pkgs; [
-@@ -1319,28 +1319,28 @@ let
-       mpfr
-     ];
-     iscream = with pkgs; [
--      bzip2.dev
--      xz.dev
--      zlib.dev
-+      bzip2
-+      xz
-+      zlib
-     ];
-     jack = with pkgs; [
--      gmp.dev
--      mpfr.dev
-+      gmp
-+      mpfr
-     ];
-     jackalope = with pkgs; [
--      zlib.dev
--      xz.dev
--      bzip2.dev
-+      zlib
-+      xz
-+      bzip2
-     ];
-     jpeg = [ pkgs.libjpeg ];
-     jqr = [ pkgs.jq ];
-     knowYourCG = with pkgs; [
--      zlib.dev
--      ncurses.dev
-+      zlib
-+      ncurses
-     ];
-     kza = [ pkgs.fftw ];
-     landsepi = [ pkgs.gsl ];
--    largeList = [ pkgs.zlib.dev ];
-+    largeList = [ pkgs.zlib ];
-     leidenAlg = [ pkgs.gmp ];
-     libdeflate = [ pkgs.libdeflate ];
-     libstable4u = [ pkgs.gsl ];
-@@ -1360,30 +1360,30 @@ let
-       clp
-     ];
-     lwgeom = [ pkgs.proj ];
--    mBvs = [ pkgs.gsl.dev ];
-+    mBvs = [ pkgs.gsl ];
-     maftools = with pkgs; [
--      zlib.dev
-+      zlib
-       bzip2
--      xz.dev
-+      xz
-     ];
-     magick = [ pkgs.imagemagick ];
--    mappoly = [ pkgs.zlib.dev ];
-+    mappoly = [ pkgs.zlib ];
-     markets = [ pkgs.gsl ];
--    matchingMarkets = [ pkgs.zlib.dev ];
-+    matchingMarkets = [ pkgs.zlib ];
-     methylKit = with pkgs; [
--      zlib.dev
--      bzip2.dev
--      xz.dev
-+      zlib
-+      bzip2
-+      xz
-     ];
--    milorGWAS = [ pkgs.zlib.dev ];
-+    milorGWAS = [ pkgs.zlib ];
-     mitoClone2 = with pkgs; [
--      xz.dev
--      bzip2.dev
--      zlib.dev
-+      xz
-+      bzip2
-+      zlib
-     ];
-     mixcat = [ pkgs.gsl ];
-     multibridge = [ pkgs.mpfr ];
--    mutscan = [ pkgs.zlib.dev ];
-+    mutscan = [ pkgs.zlib ];
-     mvabund = [ pkgs.gsl ];
-     mwaved = [ pkgs.fftw ];
-     nanonext = with pkgs; [
-@@ -1392,8 +1392,8 @@ let
-     ];
-     nat = [ pkgs.which ];
-     nat_templatebrains = [ pkgs.which ];
--    ncdfFlow = [ pkgs.zlib.dev ];
--    ndjson = [ pkgs.zlib.dev ];
-+    ncdfFlow = [ pkgs.zlib ];
-+    ndjson = [ pkgs.zlib ];
-     neojags = [ pkgs.jags ];
-     nloptr = [ pkgs.nlopt ];
-     odbc = [ pkgs.unixodbc ];
-@@ -1408,41 +1408,41 @@ let
-     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
-     pcaL1 = [ pkgs.clp ];
-     pdftools = [ pkgs.poppler ];
--    pgenlibr = [ pkgs.zlib.dev ];
-+    pgenlibr = [ pkgs.zlib ];
-     pliman = with pkgs; [
--      fftw.dev
--      libpng.dev
-+      fftw
-+      libpng
-     ];
-     png = [ pkgs.libpng ];
-     podkat = with pkgs; [
--      zlib.dev
--      xz.dev
--      bzip2.dev
-+      zlib
-+      xz
-+      bzip2
-     ];
--    poisbinom = [ pkgs.fftw.dev ];
-+    poisbinom = [ pkgs.fftw ];
-     pqsfinder = [ pkgs.boost ];
--    proj4 = [ pkgs.proj.dev ];
-+    proj4 = [ pkgs.proj ];
-     protolite = [ pkgs.protobuf ];
--    psbcGroup = [ pkgs.gsl.dev ];
--    qckitfastq = [ pkgs.zlib.dev ];
-+    psbcGroup = [ pkgs.gsl ];
-+    qckitfastq = [ pkgs.zlib ];
-     qpdf = with pkgs; [
--      libjpeg.dev
--      zlib.dev
-+      libjpeg
-+      zlib
-     ];
--    qqconf = [ pkgs.fftw.dev ];
--    qrqc = [ pkgs.zlib.dev ];
-+    qqconf = [ pkgs.fftw ];
-+    qrqc = [ pkgs.zlib ];
-     qspray = with pkgs; [
--      gmp.dev
--      mpfr.dev
-+      gmp
-+      mpfr
-     ];
-     rDEA = [ pkgs.glpk ];
-     rGEDI = with pkgs; [
--      libgeotiff.dev
-+      libgeotiff
-       libaec
--      zlib.dev
--      hdf5.dev
-+      zlib
-+      hdf5
-     ];
--    rJPSGCS = [ pkgs.zlib.dev ];
-+    rJPSGCS = [ pkgs.zlib ];
-     rJava = with pkgs; [
-       # deps for `R CMD config --ldflags`
-       bzip2
-@@ -1453,25 +1453,25 @@ let
-       zlib
-     ];
-     raer = with pkgs; [
--      zlib.dev
--      xz.dev
--      bzip2.dev
-+      zlib
-+      xz
-+      bzip2
-     ];
-     ragg =
-       with pkgs;
-       [
--        freetype.dev
--        libpng.dev
--        libtiff.dev
--        zlib.dev
--        libjpeg.dev
--        bzip2.dev
-+        freetype
-+        libpng
-+        libtiff
-+        zlib
-+        libjpeg
-+        bzip2
-         libwebp
-       ]
--      ++ lib.optional stdenv.hostPlatform.isDarwin lerc.dev;
-+      ++ lib.optional stdenv.hostPlatform.isDarwin lerc;
-     ratioOfQsprays = with pkgs; [
--      gmp.dev
--      mpfr.dev
-+      gmp
-+      mpfr
-     ];
-     ravetools = [ pkgs.fftw ];
-     rawrr = [ pkgs.mono ];
-@@ -1486,13 +1486,13 @@ let
-     rgl = with pkgs; [
-       libGLU
-       libGL
--      libx11.dev
--      freetype.dev
--      libpng.dev
-+      libx11
-+      freetype
-+      libpng
-     ];
-     rhdf5filters = with pkgs; [
--      zlib.dev
--      bzip2.dev
-+      zlib
-+      bzip2
-     ];
-     ridge = [ pkgs.gsl ];
-     rjags = [ pkgs.jags ];
-@@ -1501,16 +1501,16 @@ let
-       sqlite
-     ];
-     rmatio = [ pkgs.zlib ];
--    rmumps = with pkgs; [ zlib.dev ];
-+    rmumps = with pkgs; [ zlib ];
-     rrd = [ pkgs.rrdtool ];
-     rsbml = [ pkgs.libsbml ];
--    rsvg = [ pkgs.librsvg.dev ];
-+    rsvg = [ pkgs.librsvg ];
-     rswipl = with pkgs; [
--      ncurses.dev
-+      ncurses
-       libxcrypt
--      zlib.dev
-+      zlib
-     ];
--    rtk = [ pkgs.zlib.dev ];
-+    rtk = [ pkgs.zlib ];
-     rtmpt = [ pkgs.gsl ];
-     rtracklayer = with pkgs; [
-       zlib
-@@ -1521,26 +1521,26 @@ let
-     rzmq = [ pkgs.zeromq ];
-     s2 = with pkgs; [
-       abseil-cpp
--      openssl.dev
-+      openssl
-     ];
--    saeMSPE = [ pkgs.gsl.dev ];
-+    saeMSPE = [ pkgs.gsl ];
-     sbrl = [ pkgs.gmp ];
--    scModels = [ pkgs.mpfr.dev ];
-+    scModels = [ pkgs.mpfr ];
-     scPipe = with pkgs; [
--      bzip2.dev
--      xz.dev
--      zlib.dev
-+      bzip2
-+      xz
-+      zlib
-     ];
--    screenCounter = [ pkgs.zlib.dev ];
-+    screenCounter = [ pkgs.zlib ];
-     sdcTable = with pkgs; [
-       gmp
-       glpk
-     ];
--    seqTools = [ pkgs.zlib.dev ];
-+    seqTools = [ pkgs.zlib ];
-     seqbias = with pkgs; [
--      zlib.dev
--      bzip2.dev
--      xz.dev
-+      zlib
-+      bzip2
-+      xz
-     ];
-     seqinr = [ pkgs.zlib ];
-     seqminer = with pkgs; [
-@@ -1561,30 +1561,30 @@ let
-     simplexreg = [ pkgs.gsl ];
-     snpStats = [ pkgs.zlib ];
-     sodium = [ pkgs.libsodium ];
--    spFW = [ pkgs.fftw.dev ];
-+    spFW = [ pkgs.fftw ];
-     spaMM = [ pkgs.gsl ];
--    sparkwarc = [ pkgs.zlib.dev ];
-+    sparkwarc = [ pkgs.zlib ];
-     spate = [ pkgs.fftw ];
--    specklestar = [ pkgs.fftw.dev ];
-+    specklestar = [ pkgs.fftw ];
-     sphereTessellation = with pkgs; [
--      gmp.dev
--      mpfr.dev
-+      gmp
-+      mpfr
-     ];
--    spp = with pkgs; [ zlib.dev ];
-+    spp = with pkgs; [ zlib ];
-     ssh = with pkgs; [ libssh ];
-     strawr = [ pkgs.curl ];
-     stringfish = [ pkgs.pcre2 ];
-     stringi = [ pkgs.icu74 ];
-     stsm = [ pkgs.gsl ];
-     surveyvoi = with pkgs; [
--      gmp.dev
--      mpfr.dev
-+      gmp
-+      mpfr
-     ];
-     svKomodo = [ pkgs.which ];
-     svglite = [ pkgs.libpng ];
-     symbolicQspray = with pkgs; [
--      gmp.dev
--      mpfr.dev
-+      gmp
-+      mpfr
-     ];
-     symengine = with pkgs; [
-       mpfr
-@@ -1613,14 +1613,14 @@ let
-       leptonica
-     ];
-     textshaping = with pkgs; [
--      harfbuzz.dev
--      freetype.dev
-+      harfbuzz
-+      freetype
-       fribidi
-       libpng
-     ];
-     tfevents = [ pkgs.protobuf ];
-     themetagenomics = [ pkgs.zlib ];
--    tidypopgen = [ pkgs.zlib.dev ];
-+    tidypopgen = [ pkgs.zlib ];
-     tiff = [ pkgs.libtiff ];
-     tikzDevice = with pkgs; [
-       which
-@@ -1631,17 +1631,17 @@ let
-       tk
-     ];
-     topicmodels = [ pkgs.gsl ];
--    transmogR = [ pkgs.zlib.dev ];
-+    transmogR = [ pkgs.zlib ];
-     udunits2 = with pkgs; [
-       udunits
-       expat
-     ];
--    ulid = [ pkgs.zlib.dev ];
-+    ulid = [ pkgs.zlib ];
-     unigd =
-       with pkgs;
-       [
--        cairo.dev
--        libpng.dev
-+        cairo
-+        libpng
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         expat
-@@ -1659,7 +1659,7 @@ let
-       zstd
-     ];
-     vapour = [ pkgs.proj ];
--    vcfR = with pkgs; [ zlib.dev ];
-+    vcfR = with pkgs; [ zlib ];
-     vcfppR = with pkgs; [
-       bzip2
-       curl
-@@ -1669,7 +1669,7 @@ let
-     ];
-     vdiffr = [ pkgs.libpng ];
-     webp = [ pkgs.libwebp ];
--    writexl = with pkgs; [ zlib.dev ];
-+    writexl = with pkgs; [ zlib ];
-     xdvir = [ pkgs.freetype ];
-     xml2 = [ pkgs.libxml2 ];
-     xslt =
-@@ -1680,7 +1680,7 @@ let
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [ xz ];
-     yyjsonr = [ pkgs.zlib ];
--    zlib = [ pkgs.zlib.dev ];
-+    zlib = [ pkgs.zlib ];
-     # keep-sorted end
-   };
+@@ -1919,10 +1919,6 @@ let
+       '';
+     });
  
-@@ -2069,8 +2069,8 @@ let
+-    BigDataStatMeth = old.BigDataStatMeth.overrideAttrs (_: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     BiocParallel = old.BiocParallel.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         NIX_CFLAGS_COMPILE =
+@@ -1957,14 +1953,6 @@ let
+       };
+     });
  
-     ROracle = old.ROracle.overrideAttrs (attrs: {
-       configureFlags = [
--        "--with-oci-lib=${pkgs.oracle-instantclient.lib}/lib"
--        "--with-oci-inc=${pkgs.oracle-instantclient.dev}/include"
-+        "--with-oci-lib=${lib.getLib pkgs.oracle-instantclient}/lib"
-+        "--with-oci-inc=${lib.getDev pkgs.oracle-instantclient}/include"
+-    Colossus = old.Colossus.overrideAttrs (_: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    Cyclops = old.Cyclops.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     FLAMES = old.FLAMES.overrideAttrs (attrs: {
+       patches = [ ./patches/FLAMES.patch ];
+     });
+@@ -2018,9 +2006,6 @@ let
+         # needed to avoid "log limit exceeded" on Hydra
+         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -Wno-ignored-attributes";
+       };
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+     });
+ 
+     PICS = old.PICS.overrideAttrs (attrs: {
+@@ -2074,18 +2059,10 @@ let
        ];
      });
  
-@@ -2088,8 +2088,8 @@ let
+-    RPesto = old.RPesto.overrideAttrs (_: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     RProtoBuf = old.RProtoBuf.overrideAttrs (attrs: {
+       configureFlags = [ "ac_cv_prog_cxx_cxx11=" ];
+     });
  
+-    RSQLite = old.RSQLite.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
      RVowpalWabbit = old.RVowpalWabbit.overrideAttrs (attrs: {
        configureFlags = [
--        "--with-boost=${pkgs.boost.dev}"
--        "--with-boost-libdir=${pkgs.boost.out}/lib"
-+        "--with-boost=${lib.getDev pkgs.boost}"
-+        "--with-boost-libdir=${lib.getLib pkgs.boost}/lib"
+         "--with-boost=${lib.getDev pkgs.boost}"
+@@ -2106,22 +2083,6 @@ let
+       '';
+     });
+ 
+-    RcppArmadillo = old.RcppArmadillo.overrideAttrs (attrs: {
+-      patchPhase = "patchShebangs configure";
+-    });
+-
+-    RcppCGAL = old.RcppCGAL.overrideAttrs (_: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    RcppGetconf = old.RcppGetconf.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    RcppParallel = old.RcppParallel.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     Rdisop = old.Rdisop.overrideAttrs (_: {
+       hardeningDisable = [ "format" ];
+     });
+@@ -2184,10 +2145,6 @@ let
+       hardeningDisable = [ "format" ];
+     });
+ 
+-    SQLFormatteR = old.SQLFormatteR.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     SamplerCompare = old.SamplerCompare.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         PKG_LIBS = "-L${pkgs.blas}/lib -lblas -L${pkgs.lapack}/lib -llapack";
+@@ -2202,10 +2159,6 @@ let
+       '';
+     });
+ 
+-    SpliceWiz = old.SpliceWiz.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     SynExtend = old.SynExtend.overrideAttrs (attrs: {
+       # build might fail due to race condition
+       enableParallelBuilding = false;
+@@ -2215,7 +2168,6 @@ let
+       preConfigure = ''
+         export V8_PKG_CFLAGS="$(pkg-config --cflags v8)";
+         export V8_PKG_LIBS="$(pkg-config --libs v8)";
+-        patchShebangs configure
+       '';
+ 
+       env = (attrs.env or { }) // {
+@@ -2304,34 +2256,12 @@ let
+         '';
+       });
+ 
+-    acs = old.acs.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     alcyon = old.alcyon.overrideAttrs (attrs: {
+       configureFlags = [
+         "--enable-force-openmp"
        ];
      });
  
-@@ -2130,7 +2130,7 @@ let
-       let
-         hdf5 = pkgs.hdf5.overrideAttrs (attrs: {
-           cmakeFlags = attrs.cmakeFlags ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
--          buildInputs = attrs.buildInputs ++ [ pkgs.curl.dev ];
-+          buildInputs = attrs.buildInputs ++ [ pkgs.curl ];
-           postInstall = attrs.postInstall or "" + ''
-             cp src/libhdf5.settings $dev/lib
-           '';
-@@ -2138,7 +2138,7 @@ let
-       in
-       old.Rhdf5lib.overrideAttrs (attrs: {
-         propagatedBuildInputs = attrs.propagatedBuildInputs ++ [
--          hdf5.dev
-+          hdf5
-           pkgs.libaec
-         ];
-         patches = [ ./patches/Rhdf5lib.patch ];
-@@ -2688,7 +2688,7 @@ let
-         patchShebangs configure
+-    arcgisgeocode = old.arcgisgeocode.overrideAttrs (_: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    arcgisplaces = old.arcgisplaces.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    arcgisutils = old.arcgisutils.overrideAttrs (_: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    arcpbf = old.arcpbf.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     # it can happen that the major version of arrow-cpp is ahead of the
+     # rPackages.arrow that would be built from CRAN sources; therefore, to avoid
+     # build failures and manual updates of the hash, we use the R source at
+@@ -2345,62 +2275,15 @@ let
+       src = pkgs.arrow-cpp.src;
+       name = "r-arrow-${pkgs.arrow-cpp.version}";
+       prePatch = "cd r";
+-      postPatch = ''
+-        patchShebangs configure
+-      '';
+       buildInputs = attrs.buildInputs ++ [
+         pkgs.arrow-cpp
+       ];
+     });
+ 
+-    astgrepr = old.astgrepr.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    awdb = old.awdb.overrideAttrs (attrs: {
+-      postPatch = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    b32 = old.b32.overrideAttrs (_: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+-    b64 = old.b64.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    bigPLSR = old.bigPLSR.overrideAttrs (_: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+-    cartogramR = old.cartogramR.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    caugi = old.caugi.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    ciflyr = old.ciflyr.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     cisPath = old.cisPath.overrideAttrs (attrs: {
+       hardeningDisable = [ "format" ];
+     });
+ 
+-    clarabel = old.clarabel.overrideAttrs (attrs: {
+-      postPatch = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    clustermq = old.clustermq.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     covidsymptom = old.covidsymptom.overrideAttrs (attrs: {
+       preConfigure = "rm R/covidsymptomdata.R";
+     });
+@@ -2409,27 +2292,14 @@ let
+       enableParallelBuilding = false;
+     });
+ 
+-    curl = old.curl.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     data_table = old.data_table.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -fopenmp";
+       };
+-      patchPhase = "patchShebangs configure";
+-    });
+-
+-    datefixR = old.datefixR.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+     });
+ 
+     dbarts = old.dbarts.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
+ 
+-    enderecobr = old.enderecobr.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     exifr = old.exifr.overrideAttrs (attrs: {
+       postPatch = ''
+         for f in .onLoad .onAttach ; do
+@@ -2445,10 +2315,6 @@ let
        '';
+     });
+ 
+-    fcl = old.fcl.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     findpython = old.findpython.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace "R/find_python_cmd.r" \
+@@ -2458,28 +2324,13 @@ let
+       '';
+     });
+ 
+-    fio = old.fio.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    fixest = old.fixest.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     float = old.float.overrideAttrs (attrs: {
+       enableParallelBuilding = false;
+     });
+ 
+     flowClust = old.flowClust.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
+ 
+-    gadjid = old.gadjid.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     gdtools = old.gdtools.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
        env = (attrs.env or { }) // {
--        PKGCONFIG_CFLAGS = "-I${pkgs.openssl.dev}/include -I${pkgs.cyrus_sasl.dev}/include -I${pkgs.zlib.dev}/include";
-+        PKGCONFIG_CFLAGS = "-I${lib.getDev pkgs.openssl}/include -I${lib.getDev pkgs.cyrus_sasl}/include -I${lib.getDev pkgs.zlib}/include";
+         NIX_LDFLAGS = "-lfontconfig -lfreetype";
+       };
+@@ -2504,10 +2355,6 @@ let
+       };
+     });
+ 
+-    gmailr = old.gmailr.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     gmapR = old.gmapR.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         # Avoid incompatible pointer type error
+@@ -2534,10 +2381,6 @@ let
+       '';
+     });
+ 
+-    h3o = old.h3o.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     harbinger = old.harbinger.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         LC_ALL = "en_US.UTF-8";
+@@ -2549,26 +2392,6 @@ let
+       buildInputs = attrs.buildInputs ++ [ new.Rhdf5lib.hdf5 ];
+     });
+ 
+-    heck = old.heck.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    httpuv = old.httpuv.overrideAttrs (_: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    httr2 = old.httr2.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+-    ijtiff = old.ijtiff.overrideAttrs (_: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     immunotation =
+       let
+         MHC41alleleList = fetchurl {
+@@ -2607,14 +2430,6 @@ let
+         '';
+       });
+ 
+-    instantiate = old.instantiate.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    ironseed = old.ironseed.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     iscream = old.iscream.overrideAttrs (attrs: {
+       # https://huishenlab.github.io/iscream/articles/htslib.html
+       # Rhtslib (in LinkingTo) is not needed if we provide a proper htslib
+@@ -2623,28 +2438,6 @@ let
+         ++ [ pkgs.htslib ];
+     });
+ 
+-    jqr = old.jqr.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    keyring = old.keyring.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    libdeflate = old.libdeflate.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    libgeos = old.libgeos.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     littler = old.littler.overrideAttrs (attrs: {
+       postInstall = ''
+         install -d $out/bin $out/share/man/man1
+@@ -2661,19 +2454,11 @@ let
+         substituteInPlace configure \
+           --replace-fail '--libs SYMPHONY' '--libs symphony' \
+           --replace-fail '--cflags SYMPHONY' '--cflags symphony'
+-        patchShebangs configure
+       '';
+     });
+ 
+     luajr = old.luajr.overrideAttrs (attrs: {
+       hardeningDisable = [ "format" ];
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    magick = old.magick.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+     });
+ 
+     metahdep = old.metahdep.overrideAttrs (attrs: {
+@@ -2684,9 +2469,6 @@ let
+     });
+ 
+     mongolite = old.mongolite.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+       env = (attrs.env or { }) // {
+         PKGCONFIG_CFLAGS = "-I${lib.getDev pkgs.openssl}/include -I${lib.getDev pkgs.cyrus_sasl}/include -I${lib.getDev pkgs.zlib}/include";
          PKGCONFIG_LIBS = "-Wl,-rpath,${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.openssl}/lib -L${pkgs.cyrus_sasl.out}/lib -L${pkgs.zlib.out}/lib -lssl -lcrypto -lsasl2 -lz";
+@@ -2699,10 +2481,6 @@ let
        };
      });
-@@ -2753,7 +2753,7 @@ let
  
-     openssl = old.openssl.overrideAttrs (attrs: {
+-    nanoparquet = old.nanoparquet.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     nearfar =
+       let
+         angrist = fetchurl {
+@@ -2727,16 +2505,6 @@ let
+       enableParallelBuilding = false;
+     });
+ 
+-    ocf = old.ocf.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    odbc = old.odbc.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     oligo = old.oligo.overrideAttrs (_: {
+       hardeningDisable = [ "format" ];
+     });
+@@ -2758,23 +2526,9 @@ let
+       };
+     });
+ 
+-    orbweaver = old.orbweaver.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    otelsdk = old.otelsdk.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     pak = old.pak.overrideAttrs (attrs: {
+       preConfigure = ''
+-        patchShebangs configure
+-        patchShebangs src/library/curl/configure
+-        patchShebangs src/library/keyring/configure
+-        patchShebangs src/library/pkgdepends/configure
+-        patchShebangs src/library/ps/configure
+-        patchShebangs src/library/tsitter/configure
+-        patchShebangs src/library/tstoml/configure
++        patchShebangs src/library/*/configure
+       '';
+     });
+ 
+@@ -2786,34 +2540,6 @@ let
+       '';
+     });
+ 
+-    pingr = old.pingr.overrideAttrs (_: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    pkgdepends = old.pkgdepends.overrideAttrs (attrs: {
+-      postPatch = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    protolite = old.protolite.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    prqlr = old.prqlr.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    ps = old.ps.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+-    purrr = old.purrr.overrideAttrs (attrs: {
+-      patchPhase = "patchShebangs configure";
+-    });
+-
+     quarto = old.quarto.overrideAttrs (attrs: {
+       propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.quarto ];
+       postPatch = ''
+@@ -2837,10 +2563,6 @@ let
+       '';
+     });
+ 
+-    ramr = old.ramr.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     rawrr = old.rawrr.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace "R/zzz.R" "R/dotNetAssembly.R" --replace-warn \
+@@ -2858,10 +2580,6 @@ let
+       '';
+     });
+ 
+-    rbm25 = old.rbm25.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     redatamx = old.redatamx.overrideAttrs (
+       finalAttrs: previousAttrs:
+       let
+@@ -2944,10 +2662,6 @@ let
+       patches = [ ./patches/rhdf5filters.patch ];
+     });
+ 
+-    rlang = old.rlang.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     rmarkdown = old.rmarkdown.overrideAttrs (_: {
+       preConfigure = ''
+         substituteInPlace R/pandoc.R \
+@@ -2959,7 +2673,6 @@ let
        env = (attrs.env or { }) // {
--        PKGCONFIG_CFLAGS = "-I${pkgs.openssl.dev}/include";
-+        PKGCONFIG_CFLAGS = "-I${lib.getDev pkgs.openssl}/include";
-         PKGCONFIG_LIBS = "-Wl,-rpath,${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.openssl}/lib -lssl -lcrypto";
+         LIBCLANG_PATH = "${lib.getLib pkgs.libclang}/lib";
+       };
+-      postPatch = "patchShebangs configure";
+     });
+ 
+     rpanel = old.rpanel.overrideAttrs (attrs: {
+@@ -2971,34 +2684,12 @@ let
        };
      });
-@@ -3160,7 +3160,7 @@ let
  
+-    rpf = old.rpf.overrideAttrs (attrs: {
+-      patchPhase = "patchShebangs configure";
+-    });
+-
+-    rrd = old.rrd.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    rsgeo = old.rsgeo.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    rshift = old.rshift.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     rstan = old.rstan.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION";
+       };
+     });
+ 
+-    rtiktoken = old.rtiktoken.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     rvisidata = old.rvisidata.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace R/main.r --replace-fail \
+@@ -3008,10 +2699,6 @@ let
+       '';
+     });
+ 
+-    rzmq = old.rzmq.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+     s2 = old.s2.overrideAttrs (attrs: {
+       preConfigure = ''
+         substituteInPlace "configure" \
+@@ -3025,16 +2712,6 @@ let
+       };
+     });
+ 
+-    socratadata = old.socratadata.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    sodium = old.sodium.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     sparklyr = old.sparklyr.overrideAttrs (attrs: {
+       # Pyspark's spark is full featured and better maintained than pkgs.spark
+       preConfigure = ''
+@@ -3052,10 +2729,6 @@ let
+       '';
+     });
+ 
+-    surtvep = old.surtvep.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     symengine = old.symengine.overrideAttrs (_: {
+       preConfigure = ''
+         rm configure
+@@ -3066,14 +2739,6 @@ let
+       '';
+     });
+ 
+-    systemfonts = old.systemfonts.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+-    });
+-
+-    tergo = old.tergo.overrideAttrs (attrs: {
+-      patchPhase = "patchShebangs configure";
+-    });
+-
+     tesseract = old.tesseract.overrideAttrs (_: {
+       preConfigure = ''
+         substituteInPlace configure \
+@@ -3086,7 +2751,6 @@ let
+     });
+ 
+     timeless = old.timeless.overrideAttrs (attrs: {
+-      preConfigure = "patchShebangs configure";
+       cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+         src = attrs.src;
+         sourceRoot = "timeless/src/rust";
+@@ -3101,20 +2765,6 @@ let
+       ];
+     });
+ 
+-    tok = old.tok.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    tomledit = old.tomledit.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    torch = old.torch.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     trajeR = old.trajeR.overrideAttrs (attrs: {
+       patches = [ ./patches/trajeR.patch ];
+     });
+@@ -3140,24 +2790,12 @@ let
+       '';
+     });
+ 
+-    unsum = old.unsum.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+     vegan3d = old.vegan3d.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         RGL_USE_NULL = "true";
+       };
+     });
+ 
+-    waysign = old.waysign.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    webfakes = old.webfakes.overrideAttrs (_: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
      websocket = old.websocket.overrideAttrs (attrs: {
        env = (attrs.env or { }) // {
--        PKGCONFIG_CFLAGS = "-I${pkgs.openssl.dev}/include";
-+        PKGCONFIG_CFLAGS = "-I${lib.getDev pkgs.openssl}/include";
-         PKGCONFIG_LIBS = "-Wl,-rpath,${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.openssl}/lib -lssl -lcrypto";
+         PKGCONFIG_CFLAGS = "-I${lib.getDev pkgs.openssl}/include";
+@@ -3165,39 +2803,11 @@ let
        };
      });
+ 
+-    x13binary = old.x13binary.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+-    xactonomial = old.xactonomial.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    xml2 = old.xml2.overrideAttrs (attrs: {
+-      preConfigure = ''
+-        patchShebangs configure
+-      '';
+-    });
+-
+     xslt = old.xslt.overrideAttrs (attrs: {
+       env = (attrs.env or { }) // {
+         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE + " -fpermissive";
+       };
+     });
+-
+-    yaml12 = old.yaml12.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    ymd = old.ymd.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+-
+-    zoomerjoin = old.zoomerjoin.overrideAttrs (attrs: {
+-      postPatch = "patchShebangs configure";
+-    });
+     # keep-sorted end
+   };
+ in
+diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
+index df463e2f564b..cda092362821 100644
+--- a/pkgs/development/r-modules/generic-builder.nix
++++ b/pkgs/development/r-modules/generic-builder.nix
+@@ -38,8 +38,14 @@ stdenv.mkDerivation (
+ 
+     configurePhase = ''
+       runHook preConfigure
++
+       export MAKEFLAGS+="''${enableParallelBuilding:+-j$NIX_BUILD_CORES}"
+       export R_LIBS_SITE="$R_LIBS_SITE''${R_LIBS_SITE:+:}$out/library"
++
++      if [ -f ./configure ] && [ -z "''${dontPatchShebangsInConfigure:-}" ]; then
++        patchShebangs --build ./configure
++      fi
++
+       runHook postConfigure
+     '';
+ 
