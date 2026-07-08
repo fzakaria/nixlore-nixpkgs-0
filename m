@@ -1,63 +1,49 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synchrony: 2.4.5 -> 2.4.6, use pnpm 11
-Date: Wed, 08 Jul 2026 09:00:06 +0000
-Message-ID: <539518.patch.ee49f3fdce4b@nixpkgs.nixlore.dev>
-In-Reply-To: <539518@nixpkgs.nixlore.dev>
-References: <539518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmotor: 0.6.1 -> 0.6.2
+Date: Wed, 08 Jul 2026 09:00:39 +0000
+Message-ID: <539519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539518/commits/ee49f3fdce4b334c05631c669b396ee6e92905fb
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539519
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/synchrony/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Changelog: https://github.com/reilleya/openMotor/releases/tag/v0.6.2
 
-diff --git a/pkgs/by-name/sy/synchrony/package.nix b/pkgs/by-name/sy/synchrony/package.nix
-index dea713c14c70..30fbc199171a 100644
---- a/pkgs/by-name/sy/synchrony/package.nix
-+++ b/pkgs/by-name/sy/synchrony/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   nodejs,
--  pnpm_9,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nix-update-script,
-@@ -12,26 +12,26 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "synchrony";
--  version = "2.4.5";
-+  version = "2.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "relative";
-     repo = "synchrony";
-     rev = finalAttrs.version;
--    hash = "sha256-nJ6H1SZAQCG6U3BPEPmm+BGQa8Af+Vb1E+Lv8lIqDBE=";
-+    hash = "sha256-D+XibmfMd3jZUEnHqStOuvcrEhDvodey0GXQ57RvJ38=";
-   };
- 
-   nativeBuildInputs = [
-     nodejs
-     pnpmConfigHook
--    pnpm_9
-+    pnpm_11
-   ];
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_9;
-+    pnpm = pnpm_11;
-     fetcherVersion = 3;
--    hash = "sha256-c6wtu/3tNCobLqJaB3hB9HP34ObijBQ/9ZcIzGetaT0=";
-+    hash = "sha256-geA40z7KH4kluCgz1EmmYqeGkBjEXgmrUDsUewpD7Xc=";
-   };
- 
-   buildPhase = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539519
+base-commit: 7de9926b004901f172e4fc5a1ea72da556267c3b
