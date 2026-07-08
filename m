@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dblab: 0.42.0 -> 0.43.0
-Date: Wed, 08 Jul 2026 16:19:25 +0000
-Message-ID: <539549.merged.1783527565@nixpkgs.nixlore.dev>
-In-Reply-To: <539549@nixpkgs.nixlore.dev>
-References: <539549@nixpkgs.nixlore.dev>
+Subject: Re: apache-airflow: security issues < 3.3.0
+Date: Wed, 08 Jul 2026 18:15:29 +0000
+Message-ID: <539508.c4917873072@nixpkgs.nixlore.dev>
+In-Reply-To: <539508@nixpkgs.nixlore.dev>
+References: <539508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539549
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539508#issuecomment-4917873072
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a7d4135480472ccc9aa4d48dc0bb3775c5e6a4.
+The fix is in `master` but not in the current stable, the backport is https://github.com/NixOS/nixpkgs/pull/539527
