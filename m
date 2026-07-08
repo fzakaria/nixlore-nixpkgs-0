@@ -1,35 +1,73 @@
 From: =?utf-8?q?Oliver_J=C3=B5gar?= <me@treier.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add treierxyz
-Date: Wed, 08 Jul 2026 20:33:28 +0000
-Message-ID: <539709.patch.b5b7b656f03c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ancient: init at 2.3.0
+Date: Wed, 08 Jul 2026 20:33:29 +0000
+Message-ID: <539709.patch.43dc04bfad5e@nixpkgs.nixlore.dev>
 In-Reply-To: <539709@nixpkgs.nixlore.dev>
 References: <539709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709/commits/b5b7b656f03c5643fb7ba7d5226a037ff49555b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709/commits/43dc04bfad5e2fa478afd9bf7fa8821415d7302a
 X-GitHub-Login: treierxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/an/ancient/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/an/ancient/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2365861fdf9e..5b4d643d9985 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30165,6 +30165,12 @@
-     githubId = 144389458;
-     name = "sapii";
-   };
-+  treierxyz = {
-+    email = "me@treier.xyz";
-+    github = "treierxyz";
-+    githubId = 33978534;
-+    name = "Oliver Jõgar";
+diff --git a/pkgs/by-name/an/ancient/package.nix b/pkgs/by-name/an/ancient/package.nix
+new file mode 100644
+index 000000000000..e043e433c597
+--- /dev/null
++++ b/pkgs/by-name/an/ancient/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  pkg-config,
++  autoconf-archive,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ancient";
++  version = "2.3.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "temisu";
++    repo = "ancient";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-raRKg4Gm4JFaTGbuBldCOGEAAAQjf92Ud99lyFa/u2w=";
 +  };
-   trespaul = {
-     email = "paul@trespaul.com";
-     github = "trespaul";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    autoconf-archive
++  ];
++
++  meta = {
++    description = "Modern decompressor for old data compression formats";
++    longDescription = ''
++      Collection of decompression routines for old formats
++      popular in the Amiga, Atari, and some other systems from
++      the 80's and 90's, as well as some that are currently
++      used which were used in some specific way in these old systems.
++    '';
++    homepage = "https://github.com/temisu/ancient/";
++    changelog = "https://github.com/temisu/ancient/releases/tag/v${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      bsd2
++      bzip2
++    ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ treierxyz ];
++    mainProgram = "ancient";
++  };
++})
