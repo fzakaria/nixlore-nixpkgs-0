@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.3 -> 4.6.4
-Date: Wed, 08 Jul 2026 11:06:37 +0000
-Message-ID: <539548.merged.1783508797@nixpkgs.nixlore.dev>
-In-Reply-To: <539548@nixpkgs.nixlore.dev>
-References: <539548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-enterprise: 0.15.5 -> 0.16.14
+Date: Wed, 08 Jul 2026 11:16:56 +0000
+Message-ID: <539523.r4653583527@nixpkgs.nixlore.dev>
+In-Reply-To: <539523@nixpkgs.nixlore.dev>
+References: <539523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539548
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539523#pullrequestreview-4653583527
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9a5072103373beaa44a387be4ae8017d9b9256d4.
+Changes requested.
+
+Do not merge; it seems we forgot to make separate stalwart-enterprise_0_15 and _0_16 versions
