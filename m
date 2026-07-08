@@ -1,50 +1,23 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zig-zlint: 0.8.1 -> 0.9.0
-Date: Wed, 08 Jul 2026 06:46:29 +0000
-Message-ID: <539481.patch.f10e966cae32@nixpkgs.nixlore.dev>
-In-Reply-To: <539481@nixpkgs.nixlore.dev>
-References: <539481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sail: 0.6.5 -> 0.6.6
+Date: Wed, 08 Jul 2026 06:46:30 +0000
+Message-ID: <539480.rc3541790048@nixpkgs.nixlore.dev>
+In-Reply-To: <539480.patch.db2d4110bda9@nixpkgs.nixlore.dev>
+References: <539480@nixpkgs.nixlore.dev> <539480.patch.db2d4110bda9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539481/commits/f10e966cae3200c836547b69929f36e81036fc00
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539480#discussion_r3541790048
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zig-zlint/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/sa/sail/package.nix b/pkgs/by-name/sa/sail/package.nix
+> @@ -11,16 +11,16 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "sail";
+> -  version = "0.6.5";
+> +  version = "0.6.6";
 
-diff --git a/pkgs/by-name/zi/zig-zlint/package.nix b/pkgs/by-name/zi/zig-zlint/package.nix
-index d883df68ca2a..568027eb7bb0 100644
---- a/pkgs/by-name/zi/zig-zlint/package.nix
-+++ b/pkgs/by-name/zi/zig-zlint/package.nix
-@@ -3,23 +3,23 @@
-   stdenv,
-   fetchFromGitHub,
-   callPackage,
--  zig_0_15,
-+  zig_0_16,
-   versionCheckHook,
- }:
- 
- let
--  zig = zig_0_15;
-+  zig = zig_0_16;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zig-zlint";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     name = "zlint"; # tests expect this
-     owner = "DonIsaac";
-     repo = "zlint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yjMgmO/kjLA9eBPXY+TgfVLyOLIpBtBigItJuon+t9k=";
-+    hash = "sha256-z5HYJbt4VAOI/o9TqFdZ4Q1BhgIin/NR29gFIZCX/i0=";
-   };
- 
-   nativeBuildInputs = [
+The PR description links to the v0.6.5 release changelog, but this PR updates Sail/pysail to 0.6.6. Please update the PR description to reference the 0.6.6 release notes (or clarify why 0.6.5 is intentional) to avoid reviewer confusion.
