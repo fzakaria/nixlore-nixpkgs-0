@@ -1,63 +1,74 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamtype: 0.9.1 -> 0.9.2
-Date: Wed, 08 Jul 2026 15:55:22 +0000
-Message-ID: <539655.patch.07ec624b825a@nixpkgs.nixlore.dev>
-In-Reply-To: <539655@nixpkgs.nixlore.dev>
-References: <539655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.56 -> 0.0.57
+Date: Wed, 08 Jul 2026 15:56:10 +0000
+Message-ID: <539585.c4916685777@nixpkgs.nixlore.dev>
+In-Reply-To: <539585@nixpkgs.nixlore.dev>
+References: <539585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539655/commits/07ec624b825abeccb0210c664d623ebb5fd1c07d
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539585#issuecomment-4916685777
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/teamtype/teamtype/releases/tag/v0.9.2
-Diff: https://github.com/teamtype/teamtype/compare/v0.9.1...v0.9.2
----
- pkgs/by-name/te/teamtype/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
-index 0cc194af9771..48a847e1075e 100644
---- a/pkgs/by-name/te/teamtype/package.nix
-+++ b/pkgs/by-name/te/teamtype/package.nix
-@@ -11,18 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "teamtype";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "teamtype";
-     repo = "teamtype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-74MufpLTACkPevzOyaXw2Rr7S7VvaFEYHEyTQYwKVT8=";
-+    hash = "sha256-FsT1ako/3EIPynWuBqCSiwaZtMnsd7ypJnrh+4EDRwM=";
-   };
- 
--  sourceRoot = "${finalAttrs.src.name}/daemon";
--
--  cargoHash = "sha256-OIOffnCC9PlT/SXPOuTnKx3feZnkHP+jzbQIJWX0tzk=";
-+  cargoHash = "sha256-gphTpVKbmfYJSUasOCtNgyMKI9JU/if8KcH7Lu3Svjs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -52,6 +50,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-+  # E2E Tests fail reporting:
-+  # Before running e2e tests you must build /build/source/target/debug/teamtype
-+  checkFlags = [
-+    "--skip=nvim_processes_deltas_correctly"
-+    "--skip=nvim_sends_correct_delta"
-+    "--skip=nvim_sends_something_to_socket"
-+    "--skip=plugin_loaded"
-+    "--skip=teamtype_executable_from_nvim"
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539585`
+Commit: `8ad8d5f68b14586f35c87c51eca79400d8c16f4a`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.simple-container
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple-vm
+
+  :white_check_mark: 8 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.simple-container
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple-vm
+
+  :white_check_mark: 8 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- ty
