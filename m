@@ -1,15 +1,19 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.6.9 -> 26.7.3
-Date: Wed, 08 Jul 2026 12:28:19 +0000
-Message-ID: <539574.c4914766856@nixpkgs.nixlore.dev>
-In-Reply-To: <539574@nixpkgs.nixlore.dev>
-References: <539574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skrl: add missing test dependency hypothesis
+Date: Wed, 08 Jul 2026 12:31:02 +0000
+Message-ID: <539584.r4654089373@nixpkgs.nixlore.dev>
+In-Reply-To: <539584@nixpkgs.nixlore.dev>
+References: <539584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539574#issuecomment-4914766856
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539584#pullrequestreview-4654089373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
