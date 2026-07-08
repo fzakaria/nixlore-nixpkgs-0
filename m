@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gops: add updateScript
-Date: Wed, 08 Jul 2026 14:53:07 +0000
-Message-ID: <538049.c4916090596@nixpkgs.nixlore.dev>
-In-Reply-To: <538049@nixpkgs.nixlore.dev>
-References: <538049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-beta-unwrapped: 152.0b10 -> 153.0b13; firefox-devedition-unwrapped: 153.0b11 -> 153.0b13
+Date: Wed, 08 Jul 2026 15:23:03 +0000
+Message-ID: <537915.closed.1783524183@nixpkgs.nixlore.dev>
+In-Reply-To: <537915@nixpkgs.nixlore.dev>
+References: <537915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538049#issuecomment-4916090596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3149
+Closed without merging.
