@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mcp-server-fetch: 2026.6.16 -> 2026.7.4
-Date: Wed, 08 Jul 2026 10:31:23 +0000
-Message-ID: <539545.patch.d93c50f9a681@nixpkgs.nixlore.dev>
-In-Reply-To: <539545@nixpkgs.nixlore.dev>
-References: <539545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] go_1_27: init at 1.27rc2
+Date: Wed, 08 Jul 2026 10:31:24 +0000
+Message-ID: <539542.c4913868766@nixpkgs.nixlore.dev>
+In-Reply-To: <539542@nixpkgs.nixlore.dev>
+References: <539542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539545/commits/d93c50f9a681a272d6b0f8999e46ed26154d9ebb
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539542#issuecomment-4913868766
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-fetch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mc/mcp-server-fetch/package.nix b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-index bb6b29766de1..e086399f3b6d 100644
---- a/pkgs/by-name/mc/mcp-server-fetch/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-fetch";
--  version = "2026.6.16";
-+  version = "2026.7.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539542`
+Commit: `429fed22e5bb75eecb54c87bcf72785892be09e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go_1_27
