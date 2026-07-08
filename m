@@ -1,57 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: gimp: integer overflow in read_rle_channel()
-Date: Wed, 08 Jul 2026 08:47:05 +0000
-Message-ID: <539512@nixpkgs.nixlore.dev>
+Subject: String::Util versions before 1.36 for Perl are susceptible to a regular expression denial of service
+Date: Wed, 08 Jul 2026 08:47:11 +0000
+Message-ID: <539513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539513
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2092)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2093)
 
-## [CVE-2026-58384](https://nvd.nist.gov/vuln/detail/CVE-2026-58384)
+## [CVE-2026-14895](https://nvd.nist.gov/vuln/detail/CVE-2026-14895)
 
-**7.3 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+**String::Util versions before 1.36 for Perl are susceptible to a regular expression denial of service**
+String::Util versions before 1.36 for Perl are susceptible to a regular expression denial of service.
 
-**Gimp: gimp: integer overflow in read_rle_channel()**
-A flaw was found in GIMP's PSD parser. An integer overflow in read_RLE_channel() can cause an undersized heap allocation for the RLE row-length table, after which subsequent per-row writes corrupt heap memory. This could lead to memory corruption, potentially resulting in denial of service or arbitrary code execution.
+The trim and rtrim functions stripped trailing whitespace with s/\s*$//u. Because \s* matches greedily and the $ anchor fails whenever a non-whitespace character follows the whitespace, the regex engine retries the match at each offset of a long whitespace run, producing quadratic backtracking. The fix replaces \s*$ with \s+$.
+
+Any caller that passes untrusted input to trim or rtrim can trigger CPU exhaustion with a string containing a long run of whitespace.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-58384 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2497431](https://bugzilla.redhat.com/show_bug.cgi?id=2497431) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://gitlab.gnome.org/GNOME/gimp/-/commit/da29e217
-- https://gitlab.gnome.org/GNOME/gimp/-/issues/16216
+- https://github.com/scottchiefbaker/String-Util/commit/f8150867aaeb8f57c59601aefb2193f2caed8745.patch (`patch`)
+- https://metacpan.org/release/BAKERSCOT/String-Util-1.36/diff/BAKERSCOT/String-Util-1.35#lib/String/Util.pm
 
 ### Affected packages
 
-- `gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp+in%3Atitle+-%3E+in%3Atitle))
-  - 3.0.8@nixos-26.05
-  - 3.2.4@nixos-unstable
-- `gimp3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3+in%3Atitle+-%3E+in%3Atitle))
-  - 3.0.8@nixos-26.05
-  - 3.2.4@nixos-unstable
-Affected package maintainers: cc @jtojnar, @bddvlpr
+- `perlPackages.StringUtil` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.StringUtil+in%3Atitle+-%3E+in%3Atitle))
+  - 1.34@nixos-26.05
+  - 1.34@nixos-unstable
+- `perl5Packages.StringUtil` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.StringUtil+in%3Atitle+-%3E+in%3Atitle))
+  - 1.34@nixos-26.05
+  - 1.34@nixos-unstable
 
 # Next steps
 
@@ -59,4 +41,4 @@ Affected package maintainers: cc @jtojnar, @bddvlpr
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/539512
+GitHub: https://github.com/NixOS/nixpkgs/issues/539513
