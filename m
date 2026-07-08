@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nothing4You" <Nothing4You@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.26.68 -> 0.26.69
-Date: Wed, 08 Jul 2026 12:49:47 +0000
-Message-ID: <539597.patch.269dcb2b8cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <539597@nixpkgs.nixlore.dev>
-References: <539597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_prek_0.3.11_=E2=86=92_0.4.8?=
+Date: Wed, 08 Jul 2026 12:50:30 +0000
+Message-ID: <539598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539597/commits/269dcb2b8cc27703caa85be46a9723c262b2fabf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539598
+X-GitHub-Login: Nothing4You
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 8580eba1a948..c7ebd733a69f 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "c2patool";
--  version = "0.26.68";
-+  version = "0.26.69";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = "c2pa-rs";
-     tag = "c2patool-v${finalAttrs.version}";
--    hash = "sha256-0St3EoHvUQtfPF0LOLkbQ3C6NT/R+F9YhQoE0TpDTOc=";
-+    hash = "sha256-BTPkqRfET77IrNafeo/sPT/4AxXb87prqbu+GjKErG8=";
-   };
- 
--  cargoHash = "sha256-lUHRGfI/GW9ZMEor5NPATt/ih6D/AhvGbL4H7FtyzDQ=";
-+  cargoHash = "sha256-cMvRDRVXa4044F7pHM+X3NcBB8OtgfIw6Sxw6PilNKs=";
- 
-   # use the non-vendored openssl
-   env.OPENSSL_NO_VENDOR = 1;
+- Unstable (26.11)
+
+### Package name
+
+prek
+
+### Upstream version
+
+0.4.8
+
+### Nixpkgs version
+
+0.3.11
+
+### Changelog
+
+https://github.com/j178/prek/releases/tag/v0.4.8
+
+### Additional context
+
+It seems that on May 15 there was already a PR merged to the staging branch for 0.3.13: https://github.com/NixOS/nixpkgs/pull/518875
+A month later, on June 13th, another PR was merged for 0.4.4: https://github.com/NixOS/nixpkgs/pull/527219
+Neither version has arrived on unstable yet and even staging is lagging behind several versions again already.
+
+### Notify maintainers
+
+@knl
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/539598
