@@ -1,17 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "savtrip" <savtrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] part-db: 2.4.0 -> 2.13.1
-Date: Wed, 08 Jul 2026 08:25:56 +0000
-Message-ID: <539197.c4912842019@nixpkgs.nixlore.dev>
-In-Reply-To: <539197@nixpkgs.nixlore.dev>
-References: <539197@nixpkgs.nixlore.dev>
+Subject: Re: Hugo: security issues < 0.163.1
+Date: Wed, 08 Jul 2026 08:26:09 +0000
+Message-ID: <539163.c4912844253@nixpkgs.nixlore.dev>
+In-Reply-To: <539163@nixpkgs.nixlore.dev>
+References: <539163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539197#issuecomment-4912842019
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539163#issuecomment-4912844253
+X-GitHub-Login: savtrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> contribution guidelines
-
-Thanks, split into three logical commits now.
+Hi @MiniHarinn -- I saw this issue come up with security of hugo, happy to help out with it, have you dealt with a situation like this before (this is my first time)?
