@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdwarf: 2.3.1 -> 2.3.2
+Subject: [PATCH 1/1] dwarfdump: 2.3.1 -> 2.3.2
 Date: Wed, 08 Jul 2026 02:07:00 +0000
-Message-ID: <539433.patch.c1c4dd8de28c@nixpkgs.nixlore.dev>
-In-Reply-To: <539433@nixpkgs.nixlore.dev>
-References: <539433@nixpkgs.nixlore.dev>
+Message-ID: <539434.patch.8ae1f9e8e710@nixpkgs.nixlore.dev>
+In-Reply-To: <539434@nixpkgs.nixlore.dev>
+References: <539434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539433/commits/c1c4dd8de28c6214cb92ce499371707c728172ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539434/commits/8ae1f9e8e710e814ac2a7674afb1d8b9877a57aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
