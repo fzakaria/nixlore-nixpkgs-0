@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-ext-applet-sysinfo: 0-unstable-2026-06-25 -> 0-unstable-2026-07-04
-Date: Wed, 08 Jul 2026 03:02:54 +0000
-Message-ID: <539446.patch.4c87fb460641@nixpkgs.nixlore.dev>
-In-Reply-To: <539446@nixpkgs.nixlore.dev>
-References: <539446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codexbar: add kinnrai as maintainer
+Date: Wed, 08 Jul 2026 03:04:14 +0000
+Message-ID: <539447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539446/commits/4c87fb460641523785f74971015464c31f3e9fda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539447
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adding myself to meta.maintainers to help keep `codexbar` up to date.
 
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix b/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-index 0e61da227562..ffcf6943eeb8 100644
---- a/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage {
-   pname = "cosmic-ext-applet-sysinfo";
--  version = "0-unstable-2026-06-25";
-+  version = "0-unstable-2026-07-04";
- 
-   src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "cosmic-ext-applet-sysinfo";
--    rev = "34ed2a114ec327431e576dc8060e767d15d3571f";
--    hash = "sha256-9BF51WrASOSyBTmAenk02cR0fab2S7qU8KMfkgZGZDE=";
-+    rev = "f00dfa49568f8e9d97cd109fa67045ddc6df78d7";
-+    hash = "sha256-e/dmBJik953u1JSQwQ+n9A3jTVmcefKSkF+EmXhg73o=";
-   };
- 
-   cargoHash = "sha256-KVnvyiF2rXb9gio3o+dE9w/zZ5gcad1uEbWHMBC3yDc=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539447
+base-commit: e01538096cc35f1070cad053580b0822abcb1d50
