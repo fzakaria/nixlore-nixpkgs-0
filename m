@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-rust-analyzer: 0-unstable-2026-06-16 -> 0-unstable-2026-07-01
-Date: Wed, 08 Jul 2026 18:39:43 +0000
-Message-ID: <539387.r4657009746@nixpkgs.nixlore.dev>
-In-Reply-To: <539387@nixpkgs.nixlore.dev>
-References: <539387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-rs: 0.12.1 -> 0.12.2
+Date: Wed, 08 Jul 2026 18:40:31 +0000
+Message-ID: <539208.merged.1783536031@nixpkgs.nixlore.dev>
+In-Reply-To: <539208@nixpkgs.nixlore.dev>
+References: <539208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539387#pullrequestreview-4657009746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539208
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 748324dc98adfa95229241b2163415f50b4f63d8.
