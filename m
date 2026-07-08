@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/nixpkgs: add zstd flavored nixexprs tarballs
-Date: Wed, 08 Jul 2026 05:32:15 +0000
-Message-ID: <535272.rc3541439692@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 08:36:08 +0000
+Message-ID: <535272.rc3542446415@nixpkgs.nixlore.dev>
 In-Reply-To: <535272.rc3475760385@nixpkgs.nixlore.dev>
 References: <535272@nixpkgs.nixlore.dev> <535272.rc3475760385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535272#discussion_r3541439692
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535272#discussion_r3542446415
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    tar cfJ $out/tarballs/$releaseName.tar.xz $releaseName
 > +    XZ_OPT="-T0" tar \
 
-0 or some concrete number (like 8?) should be OK for hydra.nixos.org (and I don't think it will get commonly built elsewhere) &ndash; but perhaps with some comment.
+Left it at 0 and added a comment.
