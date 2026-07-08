@@ -1,85 +1,60 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] cmake-parser: init at v0.9.2
-Date: Wed, 08 Jul 2026 09:35:24 +0000
-Message-ID: <539525.patch.c7080d8ceea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] jrl-cmakemodules-scripts: init at v2.1.0
+Date: Wed, 08 Jul 2026 09:35:25 +0000
+Message-ID: <539525.patch.20150a6a619d@nixpkgs.nixlore.dev>
 In-Reply-To: <539525@nixpkgs.nixlore.dev>
 References: <539525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/c7080d8ceea8817b5b03f554cd6929d8cb5d7614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/20150a6a619d3ee4231a5f748c531ec5e9874595
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cmake-parser/default.nix   | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/cmake-parser/default.nix
+ .../jr/jrl-cmakemodules-scripts/package.nix   | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
 
-diff --git a/pkgs/development/python-modules/cmake-parser/default.nix b/pkgs/development/python-modules/cmake-parser/default.nix
+diff --git a/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix b/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
 new file mode 100644
-index 000000000000..2ad7294720c1
+index 000000000000..2bce816b5831
 --- /dev/null
-+++ b/pkgs/development/python-modules/cmake-parser/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
+@@ -0,0 +1,35 @@
 +{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  attrs,
-+  nix-update-script,
++  jrl-cmakemodules,
++  python3Packages,
 +}:
++python3Packages.buildPythonApplication (finalAttrs: {
++  inherit (jrl-cmakemodules) version src;
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "cmake-parser";
-+  version = "0.9.2";
++  pname = "jrl-cmakemodules-scripts";
 +  pyproject = true;
-+  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "roehling";
-+    repo = "cmake_parser";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4hJYlnDOuO+Rs1r9/scWK+BZAU9zSH5BTEvkiS3LUh8=";
-+  };
++  sourceRoot = "${finalAttrs.src.name}/v2/scripts";
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  build-system = [ python3Packages.setuptools ];
 +
 +  dependencies = [
-+    attrs
++    python3Packages.cmake-parser
++    python3Packages.packaging
++    python3Packages.rich
++    python3Packages.ruamel-yaml
++    python3Packages.tomlkit
 +  ];
 +
-+  pythonImportsCheck = [
-+    "cmake_parser"
++  nativeCheckInputs = [
++    python3Packages.pytest-mock
++    python3Packages.pytestCheckHook
 +  ];
 +
-+  passthru.updateScript = nix-update-script { };
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-+  meta = {
-+    description = "Parse CMake files with Python";
-+    homepage = "https://github.com/roehling/cmake_parser";
-+    changelog = "https://github.com/roehling/cmake_parser/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nim65s ];
++  meta = jrl-cmakemodules.meta // {
++    description = "Release scripting tools for JRL CMake modules";
++    mainProgram = "jrl-release";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f0451578dbf..0eb091aac18b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3289,6 +3289,8 @@ self: super: with self; {
- 
-   cmake-build-extension = callPackage ../development/python-modules/cmake-build-extension { };
- 
-+  cmake-parser = callPackage ../development/python-modules/cmake-parser { };
-+
-   cmarkgfm = callPackage ../development/python-modules/cmarkgfm { };
- 
-   cmd2 = callPackage ../development/python-modules/cmd2 { };
