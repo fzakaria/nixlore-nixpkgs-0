@@ -1,15 +1,24 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mise: 2026.7.1 -> 2026.7.2
-Date: Wed, 08 Jul 2026 15:09:04 +0000
-Message-ID: <539624.merged.1783523344@nixpkgs.nixlore.dev>
-In-Reply-To: <539624@nixpkgs.nixlore.dev>
-References: <539624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] uvwasi: add support for static-only builds
+Date: Wed, 08 Jul 2026 15:09:47 +0000
+Message-ID: <539641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539624
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab23c37a757b944d96e61fb9ea6812b26c8c3fae.
+Bot-based backport to `staging-26.05`, triggered by a label in #538196.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539641
+base-commit: 0fc9fc1c5659b0e5cbfe2889b7660d30c8dd32cb
