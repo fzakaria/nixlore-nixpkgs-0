@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/sabnzbd: add secretValues option
-Date: Wed, 08 Jul 2026 21:42:32 +0000
-Message-ID: <539396.merged.1783546952@nixpkgs.nixlore.dev>
-In-Reply-To: <539396@nixpkgs.nixlore.dev>
-References: <539396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] part-db: 2.4.0 -> 2.13.1
+Date: Wed, 08 Jul 2026 21:58:35 +0000
+Message-ID: <539197.merged.1783547915@nixpkgs.nixlore.dev>
+In-Reply-To: <539197@nixpkgs.nixlore.dev>
+References: <539197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539396
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d3c39c40a958ab8e6b8bfee6689b0d0e8bdb0951.
+Merged into master as 8de8564a014a20220991a961ebd31f18586b99a8.
