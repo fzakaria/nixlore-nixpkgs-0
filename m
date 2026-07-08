@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rio_0.4.5_=E2=86=92_0.4.7?=
-Date: Wed, 08 Jul 2026 16:20:17 +0000
-Message-ID: <539335.closed.1783527617@nixpkgs.nixlore.dev>
-In-Reply-To: <539335@nixpkgs.nixlore.dev>
-References: <539335@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian: Crashes upon launch when using harper x86_64 linux
+Date: Wed, 08 Jul 2026 16:44:04 +0000
+Message-ID: <539153.c4917097741@nixpkgs.nixlore.dev>
+In-Reply-To: <539153@nixpkgs.nixlore.dev>
+References: <539153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539335
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539153#issuecomment-4917097741
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Probably the prebuilt bindings in the release archive (btime, get-fonts) are only compatible with Electron 40. So the electron_40 pin needs to be restored.
