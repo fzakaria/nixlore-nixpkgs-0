@@ -1,17 +1,17 @@
-From: "lazulyra" <lazulyra@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mango: rename from mangowc
-Date: Wed, 08 Jul 2026 15:23:57 +0000
-Message-ID: <539030.c4916387901@nixpkgs.nixlore.dev>
-In-Reply-To: <539030@nixpkgs.nixlore.dev>
-References: <539030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aver: init at 0.26.0
+Date: Wed, 08 Jul 2026 15:24:23 +0000
+Message-ID: <539018.r4655582167@nixpkgs.nixlore.dev>
+In-Reply-To: <539018@nixpkgs.nixlore.dev>
+References: <539018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539030#issuecomment-4916387901
-X-GitHub-Login: lazulyra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539018#pullrequestreview-4655582167
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, missed this in #534515, should've renamed the module too. Thanks for catching it and following up. Tested locally with both `programs.mangowc` and `programs.mango`, both build successfully. Although I don't see the need to change the package name in release notes(since it's still named as `mangowc`), pointing to the correct repository seems fine.
+Changes requested.
 
-Unfortunately, if I don't change the ref (#opt-programs.mango(wc).enable), it fails to build the manual; I've been trying to get redirects.json to work with it but no luck there. Would leaving the package as [mangowc] but changing the link be preferable?
+Since you are initializing the package to begin with, you can just squash the two commits into one `aver: init at ...` commit.
