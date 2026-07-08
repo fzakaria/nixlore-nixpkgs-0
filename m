@@ -1,43 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frostlefog" <Frostlefog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serfdom: 0.10.2 -> 0.11.0
-Date: Wed, 08 Jul 2026 00:41:27 +0000
-Message-ID: <539422.patch.886013209767@nixpkgs.nixlore.dev>
-In-Reply-To: <539422@nixpkgs.nixlore.dev>
-References: <539422@nixpkgs.nixlore.dev>
+Subject: Update Request: mcpelauncher-client 1.6.4 -> 1.7.6
+Date: Wed, 08 Jul 2026 00:41:28 +0000
+Message-ID: <539423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539422/commits/886013209767f2f196cfccd35adf7d2488ccf0a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539423
+X-GitHub-Login: Frostlefog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serfdom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/se/serfdom/package.nix b/pkgs/by-name/se/serfdom/package.nix
-index ce703cbe35b0..bef0a0357600 100644
---- a/pkgs/by-name/se/serfdom/package.nix
-+++ b/pkgs/by-name/se/serfdom/package.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule rec {
-   pname = "serf";
--  version = "0.10.2";
-+  version = "0.11.0";
-   rev = "a2bba5676d6e37953715ea10e583843793a0c507";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "serf";
-     rev = "v${version}";
--    sha256 = "sha256-8kMQu3UYGihlYW7rdh1IkvRR/FgFK/N+iay0y6qOOWE=";
-+    sha256 = "sha256-zgcMZJkcQgYLiZolN57bIAM8WdR5AccKR9To67TT/sI=";
-   };
- 
--  vendorHash = "sha256-aNAbE8yFp8HUgdRtt/3eVz4VAaqSTPB4XKKLl1o7YRc=";
-+  vendorHash = "sha256-8QnGF5RVN32Q/R9m32BM6LGxqCRajV+5C+HKw4WuVE0=";
- 
-   subPackages = [ "cmd/serf" ];
- 
+- Unstable (26.11)
+
+### Package name
+
+mcpelauncher-client
+
+### Upstream version
+
+1.7.6
+
+### Nixpkgs version
+
+1.6.4
+
+### Changelog
+
+Previous release didn't contain the right code this should fix that  Some prebuilds cannot host xbox live multiplayer due to outdated libcurl 8.0.1  This release updates some macOS and linux binaries to current libcurl 8.21.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@Aleksanaa 
+@Morxemplum
+@phanirithvij 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/539423
