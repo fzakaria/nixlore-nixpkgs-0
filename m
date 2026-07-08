@@ -1,17 +1,31 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-ide: build from source
-Date: Wed, 08 Jul 2026 13:44:23 +0000
-Message-ID: <539616.c4915428280@nixpkgs.nixlore.dev>
-In-Reply-To: <539616@nixpkgs.nixlore.dev>
-References: <539616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: fix env.CGO_ENABLED set to ""
+Date: Wed, 08 Jul 2026 13:52:18 +0000
+Message-ID: <539612.c4915506377@nixpkgs.nixlore.dev>
+In-Reply-To: <539612@nixpkgs.nixlore.dev>
+References: <539612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539616#issuecomment-4915428280
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539612#issuecomment-4915506377
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A small note:
-One feature that doesn't work despite me trying is the "About Arduino IDE" page in the app.
-The app seems to launch in dev mode, this shouldn't cause any issues but I felt I should mention it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539612`
+Commit: `b1ba85535d852ffed5a2f87fc62cc5fb5cab554a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- git-team
+- go-mockery
+- go-mockery_2
+- opencloud
+- sesh
