@@ -1,130 +1,101 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.azure-kusto-data: 6.0.3 -> 6.0.4
-Date: Wed, 08 Jul 2026 20:06:34 +0000
-Message-ID: <539704.patch.1f5dffd17f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.msticpy: 3.0.0 -> 3.0.1
+Date: Wed, 08 Jul 2026 20:06:35 +0000
+Message-ID: <539704.patch.9fe4774aad9e@nixpkgs.nixlore.dev>
 In-Reply-To: <539704@nixpkgs.nixlore.dev>
 References: <539704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539704/commits/1f5dffd17f1790cd1a73f238ad5c788185a571e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539704/commits/9fe4774aad9ed6e15ea8a42b13888e63e503c88a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Azure/azure-kusto-python/compare/v6.0.3...v6.0.4
+Diff: https://github.com/microsoft/msticpy/compare/v3.0.0...v3.0.1
 
-Changelog: https://github.com/Azure/azure-kusto-python/releases/tag/v6.0.4
+Changelog: https://github.com/microsoft/msticpy/releases/tag/v3.0.1
 ---
- .../azure-kusto-data/default.nix              | 54 +++++++++++++------
- 1 file changed, 37 insertions(+), 17 deletions(-)
+ .../python-modules/msticpy/default.nix        | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-kusto-data/default.nix b/pkgs/development/python-modules/azure-kusto-data/default.nix
-index f511f6357c61..4aece96fb20b 100644
---- a/pkgs/development/python-modules/azure-kusto-data/default.nix
-+++ b/pkgs/development/python-modules/azure-kusto-data/default.nix
-@@ -1,36 +1,49 @@
+diff --git a/pkgs/development/python-modules/msticpy/default.nix b/pkgs/development/python-modules/msticpy/default.nix
+index 1f1035a660ae..b4908686fadb 100644
+--- a/pkgs/development/python-modules/msticpy/default.nix
++++ b/pkgs/development/python-modules/msticpy/default.nix
+@@ -1,5 +1,12 @@
  {
    lib,
--  aiohttp,
--  aioresponses,
--  asgiref,
--  azure-core,
--  azure-identity,
-   buildPythonPackage,
-   fetchFromGitHub,
++  buildPythonPackage,
++  fetchFromGitHub,
 +
 +  # build-system
-+  uv-build,
++  setuptools,
 +
 +  # dependencies
-+  azure-core,
-+  azure-identity,
-   ijson,
+   attrs,
+   azure-common,
+   azure-core,
+@@ -11,12 +18,9 @@
+   azure-monitor-query,
+   beautifulsoup4,
+   bokeh,
+-  buildPythonPackage,
+-  cache,
+   cryptography,
+   deprecated,
+   dnspython,
+-  fetchFromGitHub,
+   folium,
+   geoip2,
+   html5lib,
+@@ -26,9 +30,8 @@
+   ipywidgets,
+   keyring,
+   lxml,
+-  markdown,
+-  msal-extensions,
    msal,
-+  python-dateutil,
-+  requests,
-+
-+  # optional-dependencies
-+
-+  # tests
-+  # aio:
-+  aiohttp,
-+  asgiref,
-+  # pandas:
-   pandas,
-+
-+  # tests
-+  aioresponses,
-   pytest-asyncio,
-   pytest-xdist,
-   pytestCheckHook,
--  python-dateutil,
--  requests,
--  uv-build,
- }:
++  msal-extensions,
+   msrest,
+   msrestazure,
+   nest-asyncio,
+@@ -40,7 +43,6 @@
+   pygments,
+   pyjwt,
+   pyyaml,
+-  setuptools,
+   tldextract,
+   tqdm,
+   typing-extensions,
+@@ -49,23 +51,25 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-kusto-data";
--  version = "6.0.3";
-+  version = "6.0.4";
+ buildPythonPackage (finalAttrs: {
+   pname = "msticpy";
+-  version = "3.0.0";
++  version = "3.0.1";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-kusto-python";
--    tag = "v${version}";
--    hash = "sha256-n69KpWZpAVMjr7d1QRQ/J/SgeTLkadJUhCgD62F6O7w=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iggsVxLmDbP6+oSPaIiujPLsZAWwm5VLZSl+HYm0DIQ=";
+     owner = "microsoft";
+     repo = "msticpy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aX5Nd0tNuweBp2SqGwe4/Z4LcdJaX3p5LLNQAOdGVGo=";
++    hash = "sha256-utE77oSCAAYKmsyf8ZPep7spUSIoJXBU6NzeLpDIvUs=";
    };
  
--  sourceRoot = "${src.name}/${pname}";
-+  sourceRoot = "${finalAttrs.src.name}/azure-kusto-data";
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-@@ -42,7 +55,6 @@ buildPythonPackage rec {
++  build-system = [ setuptools ];
++
    pythonRelaxDeps = [
-     "ijson"
+     "azure-kusto-data"
+     "bokeh"
++    "nest_asyncio"
++    "pandas"
    ];
 -
+-  build-system = [ setuptools ];
+-
    dependencies = [
-     azure-core
-     azure-identity
-@@ -66,22 +78,30 @@ buildPythonPackage rec {
-     pytest-xdist
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pythonImportsCheck = [ "azure.kusto.data" ];
- 
-+  disabledTests = [
-+    # AssertionError: Attributes of DataFrame.iloc[:, 1] (column name="rowguid") are different
-+    "test_sanity_data_frame"
-+  ];
-+
-   disabledTestPaths = [
-     # Tests require network access
-     "tests/aio/test_async_token_providers.py"
-     "tests/test_token_providers.py"
-     "tests/test_e2e_data.py"
-+
-+    # AssertionError: assert <class 'pandas.Timestamp'> is <class 'pandas.api.typing.NaTType'>
-+    "tests/test_helpers.py"
-   ];
- 
-   meta = {
-     description = "Kusto Data Client";
-     homepage = "https://github.com/Azure/azure-kusto-python/tree/master/azure-kusto-data";
--    changelog = "https://github.com/Azure/azure-kusto-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Azure/azure-kusto-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+     attrs
+     azure-common
