@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astc-encoder: 5.4.0 -> 5.6.0
-Date: Wed, 08 Jul 2026 07:58:59 +0000
-Message-ID: <529990.c4912630621@nixpkgs.nixlore.dev>
-In-Reply-To: <529990@nixpkgs.nixlore.dev>
-References: <529990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/facter: add debug reporting for generated config
+Date: Wed, 08 Jul 2026 11:26:28 +0000
+Message-ID: <530006.rc3543520060@nixpkgs.nixlore.dev>
+In-Reply-To: <530006.patch.905d2a990a0c@nixpkgs.nixlore.dev>
+References: <530006@nixpkgs.nixlore.dev> <530006.patch.905d2a990a0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529990#issuecomment-4912630621
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530006#discussion_r3543520060
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasisdormax wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nixos-facter/ignore-unknown-udev-bus.patch b/pkgs/by-name/ni/nixos-facter/ignore-unknown-udev-bus.patch
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: dasisdormax is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dasisdormax is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+This should be contributed upstream, not quietly patched here.
