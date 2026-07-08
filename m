@@ -1,50 +1,31 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.persim: use finalAttrs
-Date: Wed, 08 Jul 2026 14:53:12 +0000
-Message-ID: <539639.patch.b0f9b7c98b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.persim: enable __structuredAttrs
+Date: Wed, 08 Jul 2026 14:53:13 +0000
+Message-ID: <539639.patch.f97932818283@nixpkgs.nixlore.dev>
 In-Reply-To: <539639@nixpkgs.nixlore.dev>
 References: <539639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539639/commits/b0f9b7c98b42368f83721deb38fdf60c89f8fd39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539639/commits/f97932818283b2d1f3ba55f99e262037d235fa72
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/persim/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/persim/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/persim/default.nix b/pkgs/development/python-modules/persim/default.nix
-index 9c8dbff7ac49..b3231169d3b9 100644
+index b3231169d3b9..ec7df3e4daad 100644
 --- a/pkgs/development/python-modules/persim/default.nix
 +++ b/pkgs/development/python-modules/persim/default.nix
-@@ -12,13 +12,14 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "persim";
+@@ -17,6 +17,8 @@ buildPythonPackage (finalAttrs: {
    version = "0.3.8";
    format = "setuptools";
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) version;
-+    pname = "persim";
-     hash = "sha256-4T0YWEF2uKdk0W1+Vt8I3Mi6ZsazJXoHI0W+O9WbpA0=";
-   };
- 
-@@ -62,8 +63,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Distances and representations of persistence diagrams";
-     homepage = "https://persim.scikit-tda.org";
--    changelog = "https://github.com/scikit-tda/persim/releases/tag/v${version}";
-+    changelog = "https://github.com/scikit-tda/persim/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+     inherit (finalAttrs) version;
+     pname = "persim";
