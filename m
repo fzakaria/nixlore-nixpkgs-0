@@ -1,40 +1,34 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailspring: build from source, 1.21.1 -> 1.22.0
-Date: Wed, 08 Jul 2026 09:39:49 +0000
-Message-ID: <521117.c4913456128@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 10:47:48 +0000
+Message-ID: <521117.c4914002249@nixpkgs.nixlore.dev>
 In-Reply-To: <521117@nixpkgs.nixlore.dev>
 References: <521117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521117#issuecomment-4913456128
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521117#issuecomment-4914002249
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, I've observed some instability in Mailspring. I'm not sure if this is specific to my setup, or happens to other people. Maybe this is realted to this new packaging?
-
-It starts leaking memory, reaching 10G, and then crashes:
-
+Any specific action you took when the crash happened? I just reset mailsprings config, resynced it with my mailbox and I was unable to reproduce
 
 ```
-$ systemctl --user status app-Mailspring-5142.scope
-● app-Mailspring-5142.scope
-     Loaded: loaded (/run/user/10000/systemd/transient/app-Mailspring-5142.scope; transient)
+● run-p24740-i82868.scope - [systemd-run] /home/summit/.nix-profile/bin/mailspring --password-store=gnome-libsecret
+     Loaded: loaded (/run/user/1000/systemd/transient/run-p24740-i82868.scope; transient)
   Transient: yes
-     Active: active (running) since Wed 2026-07-08 11:27:13 CEST; 9min ago
- Invocation: 0206a787f86443d5972476c17b3ce6f6
-      Tasks: 45 (limit: 37783)
-     Memory: 11.5G (peak: 11.5G)
-        CPU: 21min 34.173s
-     CGroup: /user.slice/user-10000.slice/user@10000.service/app.slice/app-Mailspring-5142.scope
-             ├─5142 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/electron /nix/store/n4blrs6x1qkxjn7yqnjfbbvy1aash9zg-mailspring-1.22.0/share/mailspring/resources/app.asar --background --password-store=gnome-libsecret
-             └─5301 /proc/self/exe --type=renderer --crashpad-handler-pid=5228 --enable-crash-reporter=e4b7c84b-e3dc-496f-ad98-b30e2e276662,no_channel --user-data-dir=/x/.config/Mailspring --secure-schemes=mailspring --cors-schemes=mailspring --fetch-schemes=mailspring ->
-
-jul 08 11:27:13 y systemd[1609]: Started app-Mailspring-5142.scope.
-jul 08 11:36:43 y systemd-coredump[7277]: [🡕] Process 5142 (electron) of user 10000 dumped core.
-
-                                          Stack trace of thread 5142:
-                                          #0  0x00005ec5e86dd8fd n/a (n/a + 0x0)
-                                          ELF object binary architecture: AMD x86-64
+     Active: active (running) since Wed 2026-07-08 11:25:54 BST; 20min ago
+ Invocation: a135116c50954f599a6758f38d91cafa
+      Tasks: 37 (limit: 38377)
+     Memory: 177.3M (peak: 789.5M)
+        CPU: 1min 2.470s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p24740-i82868.scope
+             ├─24743 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/electron --type=zygote --no-zygote-sandbox
+             ├─24744 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/electron --type=zygote
+             ├─24747 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/electron --type=zygote
+             ├─24762 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=/home/summit/.config/Mailspring/Crashpad "--url=https://id.getmailspring.com/report-crash?ver=1.22.0&platform=linux" --annotation=_companyName=Mailspring --annotation=_productName=Mailspring --annotation=_version=1.22.0 "--annotation=lsb-release=NixOS 26.11 (Zokor)" --annotation=plat=Linux --annotation=prod=Electron --annotation=ver=41.9.1 --initial-client-fd=42 --shared-client-connection
+             ├─24782 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/electron --type=zygote --no-zygote-sandbox
+             ├─24785 /proc/self/exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --render-node-override=/dev/dri/renderD128 --crashpad-handler-pid=24762 --enable-crash-reporter=f9a992c7-7a3e-4255-a6e6-6edc74567dbf,no_channel --user-data-dir=/home/summit/.config/Mailspring --secure-schemes=mailspring --cors-schemes=mailspring --fetch-schemes=mailspring --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,6012752832884501356,3267272911706284255,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,1446699128419808718,2382489718278235821,4 --trace-process-track-uuid=3190708989122997041
+             └─24840 /nix/store/ldnv80k4ad4y3j8y2075djdghjhwz7k8-electron-unwrapped-41.9.1/libexec/electron/electron --type=zygote --no-zygote-sandbox
 ```
