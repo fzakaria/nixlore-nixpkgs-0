@@ -1,31 +1,15 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_apacheKafka:_4=5F2:_4.2.0_=E2=86=92_4.2.1?=
-Date: Wed, 08 Jul 2026 09:43:23 +0000
-Message-ID: <539531.patch.a30317c408d0@nixpkgs.nixlore.dev>
-In-Reply-To: <539531@nixpkgs.nixlore.dev>
-References: <539531@nixpkgs.nixlore.dev>
+Subject: Re: apache-airflow: security issues < 3.3.0
+Date: Wed, 08 Jul 2026 09:44:42 +0000
+Message-ID: <539508.c4913495260@nixpkgs.nixlore.dev>
+In-Reply-To: <539508@nixpkgs.nixlore.dev>
+References: <539508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539531/commits/a30317c408d0181ca5c88be1223638aa315fc937
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539508#issuecomment-4913495260
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 012b74eb4871942a1972944de9ac5777f1b2540e)
----
- pkgs/servers/apache-kafka/4_2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/apache-kafka/4_2.nix b/pkgs/servers/apache-kafka/4_2.nix
-index 3bd24b89698f..66a82d08d87d 100644
---- a/pkgs/servers/apache-kafka/4_2.nix
-+++ b/pkgs/servers/apache-kafka/4_2.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  kafkaVersion = "4.2.0";
-+  kafkaVersion = "4.2.1";
-   scalaVersion = "2.13";
--  hash = "sha256-ZklCfC0GKQih+guUHY0idPUlNiAvqhsT41RbOVoihfs=";
-+  hash = "sha256-z/g5pZlKj9mwJrVU0JhSgHpu+f1NgkbvFRcyYx2knfo=";
- }
+PRs with updates are submitted to both `master` and `release-26.05` (update stands on the other commit which already in `master`, I doubted that automatic backport will handle that). Waiting for approval by a commiter.
