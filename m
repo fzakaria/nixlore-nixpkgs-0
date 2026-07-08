@@ -1,486 +1,656 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyogrio: 0.12.1 -> 0.13.0
-Date: Wed, 08 Jul 2026 14:43:57 +0000
-Message-ID: <536793.c4916001274@nixpkgs.nixlore.dev>
-In-Reply-To: <536793@nixpkgs.nixlore.dev>
-References: <536793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: cleanup dependencies
+Date: Wed, 08 Jul 2026 15:12:06 +0000
+Message-ID: <536976.c4916277472@nixpkgs.nixlore.dev>
+In-Reply-To: <536976@nixpkgs.nixlore.dev>
+References: <536976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536793#issuecomment-4916001274
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536976#issuecomment-4916277472
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 536793`
-Commit: [`7499bc8861a8ac347005a80dd4e5b7e5877c0993`](https://github.com/NixOS/nixpkgs/commit/7499bc8861a8ac347005a80dd4e5b7e5877c0993) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7499bc8861a8ac347005a80dd4e5b7e5877c0993..pull/536793/head))
-Merge: [`3f8db5cdb2baefbae760f193835b9a25cb2ea7c6`](https://github.com/NixOS/nixpkgs/commit/3f8db5cdb2baefbae760f193835b9a25cb2ea7c6)
+Command: `nixpkgs-review pr 536976`
+Commit: `0c6b89df83e03fb7e8ba234a4d8b6f9513eadcae`
 
-Logs: https://github.com/imincik/nixpkgs-review-gha/actions/runs/28928194792/attempts/2
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
-  ' \
-  /nix/store/9nm2gcr1bbij4ss1y0205ms9m62mp8i6-python3.14-pandera-0.30.1 \
-  /nix/store/623mbfcvmgjk1pypsailvc217gg0wawp-cai-1.1.5-unstable-2026-06-05 \
-  /nix/store/659h1aqhjqs0b2z3d6j26s6cbb0f69wd-python3.14-plotnine-0.15.7-dist \
-  /nix/store/k7xqmv0h0s13j2yhvdk0ashkjwigmc3a-python3.14-bsuite-0.3.5-dist \
-  /nix/store/llxg7407dlngxm6kd4x58glmclxirhjv-python3.13-inequality-1.1.2 \
-  /nix/store/6lgi5g0jz40yjl8dkmbvasfalx68yklm-python3.14-geoarrow-pyarrow-0.3.0-dist \
-  /nix/store/syrh0dkvp2k0klw3vprqxy3b71n1a66a-python3.13-geodatasets-2026.5.1 \
-  /nix/store/x3pjas7lr1gaigisswa1ck1c3agywcm4-python3.13-momepy-0.11.0 \
-  /nix/store/f4fm14979m1ngwx2vlfq900af6avjc93-python3.13-pyogrio-0.13.0-dist \
-  /nix/store/9wanbzb62fl9ncf9an7gghc4lcq6ambw-python3.14-mapclassify-2.10.0 \
-  /nix/store/hydk47l0dfyh23mad1kwchq04h4gvhjm-python3.14-streamlit-folium-0.27.2 \
-  /nix/store/l28458ba14074kn8ppbyr3i75crkf433-python3.14-momepy-0.11.0-dist \
-  /nix/store/rkj1yvq13h66w4wcm203d4lxjqfj2b5s-python3.14-odc-stac-0.5.2 \
-  /nix/store/pxn3vm98my04c1lj3bmb7jw75lrs49aw-python3.14-msticpy-3.0.0 \
-  /nix/store/qcak4ihj3p0a3c8k0jgl9py6j9wqrb4x-python3.14-folium-0.20.0 \
-  /nix/store/a3p6kv0i5nsgclj5kvx1srqlq9y4hm21-python3.13-osmnx-2.1.0 \
-  /nix/store/k6636iivaj8hyf0aharqbh07z467r5ll-python3.13-wktutils-2.0.0-dist \
-  /nix/store/5787ks3siamgl3fmzanrv04avpg6d1jn-python3.13-wktutils-2.0.0 \
-  /nix/store/s75iz1ddckmbzsllrcw1i1shg1fny2dq-python3.14-streamlit-folium-0.27.2-dist \
-  /nix/store/31v56biz5acqv5ibn7l3kq7d8l012arx-python3.13-overturemaps-1.0.1 \
-  /nix/store/3fchabyplxc3xrpsrn5i0va4a3qx2y2j-python3.14-geoarrow-pyarrow-0.3.0 \
-  /nix/store/d1yyn3bpinwk5pg7h2a5zffx44pq7bx3-python3.13-geopandas-1.1.3 \
-  /nix/store/afj3w5d3pnk5pcilvnzhnnzgxbp1p260-python3.14-lida-0.0.14 \
-  /nix/store/fbrfpfci1qg3h562iw72arjcndji0x23-python3.13-overturemaps-1.0.1-dist \
-  /nix/store/13nq08rvdga5pgsasakxh5696zfxi2pn-python3.14-msticpy-3.0.0-dist \
-  /nix/store/813gy13917glgfwn9l23fvj9alxc5yj9-cai-1.1.5-unstable-2026-06-05-dist \
-  /nix/store/0p85ys7jxmvyyi59lvkvdg55mxw5ysyb-python3.14-plotnine-0.15.7 \
-  /nix/store/ph8pa28512zdprvcbrsgs0q6mnhvvjmp-python3.13-libpysal-4.14.1 \
-  /nix/store/73wpsq4rzpai09vwd1a06adfv40h1ry5-python3.13-folium-0.20.0 \
-  /nix/store/29ynpd4md2xy2jblvhfzljrwfpan5y8p-python3.13-osmnx-2.1.0-dist \
-  /nix/store/q3vf2xl687c6yypjddhp63y23w248wjq-python3.13-mapclassify-2.10.0-dist \
-  /nix/store/a829g1gysiiwglapxyzxgsbahcd06cw3-python3.14-osmnx-2.1.0-dist \
-  /nix/store/lplz1m54rap88yc1i4nhxx5kgg72mifn-python3.13-bsuite-0.3.5 \
-  /nix/store/6h6ggcjf4xa1qszwksgy1d0mmgkk6nam-python3.14-geodatasets-2026.5.1-dist \
-  /nix/store/px5fq8iwcg9f2s3cdi8scldpm93fxaqj-python3.14-geopandas-1.1.3-dist \
-  /nix/store/hl72hdsbvrkbsqblmcl8psgqpgi62wm0-python3.14-odc-loader-0.6.4-dist \
-  /nix/store/qaf78ncbmfn6pyjky42jly1nlvllqwdp-python3.13-shimmy-2.0.1-dist \
-  /nix/store/89yfy26f4rjij36avfijydyi6l1w8r9w-python3.13-vmas-1.5.2 \
-  /nix/store/36srvnzamsnxlx4s2dfng61p12jc6rny-python3.13-folium-0.20.0-dist \
-  /nix/store/q2l99vbsyj5wqng0fzz3cmf1ghpkpx56-python3.13-msticpy-3.0.0-dist \
-  /nix/store/j6skskyxdkb45fkcjjs2ykf6m753x98z-python3.13-geopandas-1.1.3-dist \
-  /nix/store/aa1s8w4x3vcwz0a9h9pf9a8m33616962-python3.13-plotnine-0.15.7-dist \
-  /nix/store/4s541p8q6msga2wayh1j8ywvgwsy0zg4-python3.13-odc-geo-0.5.2-dist \
-  /nix/store/cqmwx22vaggvvif8y8pyvxwmzgil06m4-python3.13-geoarrow-pyarrow-0.3.0 \
-  /nix/store/bhv67r73xzscij09hanv3gngi8n80sz3-python3.14-geodatasets-2026.5.1 \
-  /nix/store/x9mv6xhsf7rzyrncp8z4pn20rh4zb4na-python3.13-plotnine-0.15.7 \
-  /nix/store/khvdzakd0hgcd4mrb499jxnjr8gsm5qx-python3.13-geoparquet-0.7.5 \
-  /nix/store/rz5a0bbsza5bbvkfmlbc69ihn6ns7fn6-python3.14-pandera-0.30.1-dist \
-  /nix/store/mdc7cbhll9a822nc89wd82q6ip2gf3sx-python3.13-mapclassify-2.10.0 \
-  /nix/store/6yxcwl5w8jcf1l7v8d2z4vcb1apwlhkk-python3.13-pyogrio-0.13.0 \
-  /nix/store/rfq39b4nzh43izdxmvy5r9vp525dvkra-python3.13-pandera-0.30.1 \
-  /nix/store/pcly0q35knhfhlpnsdw8c5qk9zr5q5pb-python3.14-libpysal-4.14.1 \
-  /nix/store/k2k953swi26vv3q8dm6lpxzk9kvxr2xv-python3.13-odc-loader-0.6.4-dist \
-  /nix/store/syws26i16w5dn1hjlrqsf8ikfyqga4zw-python3.13-bsuite-0.3.5-dist \
-  /nix/store/jxq5rq90s7av4vhjdsxhy7jlr0i9rrh1-python3.14-libpysal-4.14.1-dist \
-  /nix/store/zbilal8v6hivfh1n2h7z8gypbk8ssa2g-python3.13-odc-stac-0.5.2-dist \
-  /nix/store/989spxvk8yks69v03lzjcndj2pddwfww-python3.14-lida-0.0.14-dist \
-  /nix/store/v3xxj1lr736wyv9y0izqndwklhfljh1f-python3.14-inequality-1.1.2-dist \
-  /nix/store/xlxv7n044gsdmsb27samzsnz75wr06r1-python3.14-odc-geo-0.5.2 \
-  /nix/store/rnh34ni6b0xv14gwgvlzrij2s3gs86z5-python3.13-streamlit-folium-0.27.2 \
-  /nix/store/113icmk9m7rfl273qygggj1i9mw2br1f-python3.13-odc-stac-0.5.2 \
-  /nix/store/lkks5jnwcghrnci1b6qpzxg60zhs8h5n-python3.14-folium-0.20.0-dist \
-  /nix/store/33wq8msvpjkn7xghbl39pydy7gpqrvl4-python3.14-pyogrio-0.13.0-dist \
-  /nix/store/cyl6rnnrwm5j9mr16iqdyrm3rhllwy7a-python3.14-geopandas-1.1.3 \
-  /nix/store/whv2g0x53bv76398gz8p70jdwcxzhr9h-pyspread-2.4.5-dist \
-  /nix/store/smi9nj2n80xp3r02d2fvlqyw74a6x239-python3.14-pyogrio-0.13.0 \
-  /nix/store/rss06byh2i5p03li6z64apqimzqyb6qh-python3.13-geodatasets-2026.5.1-dist \
-  /nix/store/p2ndmmjw634kii149d7yrnm59vhn4prb-python3.13-streamlit-folium-0.27.2-dist \
-  /nix/store/7fxhqxbjbr41z8iwh69y8hjqrlxzzgz3-python3.14-odc-stac-0.5.2-dist \
-  /nix/store/0jzikkzasnkvlymhy930g84cijx0nl4s-python3.13-vmas-1.5.2-dist \
-  /nix/store/l8bifjkfahh3j41pa4qaxaaxwc2n1sbv-python3.13-momepy-0.11.0-dist \
-  /nix/store/hg9pq6zb90j9ad4gwv21zynsvv2wpzvx-python3.13-odc-loader-0.6.4 \
-  /nix/store/pd0v5x9ckavprcdznb65dljn47i19mnj-supercell-wx-0.5.3 \
-  /nix/store/a1pkh2ffwqzljjxvmsaygz5pnvv0m4l8-python3.13-pandera-0.30.1-dist \
-  /nix/store/z6dqdxmv92hw3aq0r18zijfc38f690yg-python3.14-wktutils-2.0.0 \
-  /nix/store/cffm7jfzg3p0inr92rrx831zp6hr7822-python3.13-libpysal-4.14.1-dist \
-  /nix/store/qdix1l4w12a24rrcdpjavfysqzln9s9h-python3.14-geoparquet-0.7.5 \
-  /nix/store/41b21gb45c9ikw6x26s0awj2h32jsp2f-python3.13-shimmy-2.0.1 \
-  /nix/store/2iqbn9xm2d90ka3g2149fmb6dswdywvq-pyspread-2.4.5 \
-  /nix/store/7al4y8blmv09dxshbmsqcanc6p37m812-python3.14-odc-loader-0.6.4 \
-  /nix/store/ghh7p41mzrll26brqs6vn9mkwkskifvy-python3.14-momepy-0.11.0 \
-  /nix/store/4p3lq0jsmyparqqk5051ys6k5njy5cqn-python3.13-msticpy-3.0.0 \
-  /nix/store/lp7ia9mjjpwzc5simib1dkcqf5amhnzv-python3.13-inequality-1.1.2-dist \
-  /nix/store/8ds38mai4sksfgvqy02va8f4s81p3by7-python3.13-lida-0.0.14 \
-  /nix/store/ny7b2cxpjcxcwfi0b9lyd0dzdqv0p4pv-python3.14-geoparquet-0.7.5-dist \
-  /nix/store/dm78lnkjjx7c97jkjyqsacwb559lqsy1-python3.14-bsuite-0.3.5 \
-  /nix/store/f72j43ykjwbdzy6r8mkc2xvdsv40g5h1-python3.13-lida-0.0.14-dist \
-  /nix/store/kaiyf49iwq789b10p7jyl39h7gcxcw6g-python3.14-mapclassify-2.10.0-dist \
-  /nix/store/qqlnfljk96f0z97filj1w8cp1x0jq1yb-python3.13-geoparquet-0.7.5-dist \
-  /nix/store/fnbfj8jycf5dwkdwmjx0nlwmybp1ivss-python3.13-geoarrow-pyarrow-0.3.0-dist \
-  /nix/store/zg4lad9nchn6jxb0ykqis7g86v4aasaa-python3.13-odc-geo-0.5.2 \
-  /nix/store/2m2c49hhmvvlalzk9hf22m1a23147adn-python3.14-inequality-1.1.2 \
-  /nix/store/hs1iqcrni2fj92cwh8zk5s27y0d3c761-python3.14-odc-geo-0.5.2-dist \
-  /nix/store/pygz60nhza8azkn1iar00jbbcfbs1ds6-python3.14-osmnx-2.1.0 \
-  /nix/store/svn0z1n3ac0140pmslqj3rk762z36fqi-python3.14-wktutils-2.0.0-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
-  ' \
-  /nix/store/007xjvy4zrfm74sinqzvm4as3ix97rih-supercell-wx-0.5.3 \
-  /nix/store/d1dwsc73nx5h41b8r3gw7kzhw229ar2l-python3.13-odc-loader-0.6.4-dist \
-  /nix/store/76flgyb4ab0p3fcnrmm3din72pkdflmh-python3.13-odc-stac-0.5.2-dist \
-  /nix/store/g9i3ppk0maii42yr6cnqmcxwfrj75b8a-python3.13-msticpy-3.0.0 \
-  /nix/store/4lzjdfd0xylabjk1jac9pbaz9wcsmdca-python3.13-osmnx-2.1.0-dist \
-  /nix/store/yq12yifmxdg2y9qzvpl8x25fdlpjzv9n-python3.14-bsuite-0.3.5-dist \
-  /nix/store/b1haqi8ka9571wznssxdp3ghjqm45zmx-python3.14-lida-0.0.14 \
-  /nix/store/k9phk8490fkznb6b9kqx232q68x1yfyw-python3.14-odc-geo-0.5.2 \
-  /nix/store/nd63n77m00fjxml7kclbmwf3hz20npg6-python3.13-lida-0.0.14 \
-  /nix/store/4ga1r366lbshzha9mg5kxdagfbv89pvh-python3.14-libpysal-4.14.1-dist \
-  /nix/store/y8f2karadjbslx8l028197kdzrfpz3av-python3.14-geopandas-1.1.3-dist \
-  /nix/store/vqmw8g1228dsn2mdfig1mc5b07n8ma0w-python3.13-folium-0.20.0-dist \
-  /nix/store/j07wq4hm1wq7gs9a7fyyms8drzvrhls4-python3.14-mapclassify-2.10.0 \
-  /nix/store/4sar7pkm25rbxk7nkpsdyczwv2612np2-python3.14-wktutils-2.0.0-dist \
-  /nix/store/cgiyhyfxhblnw3lks328jh0043vdl85a-python3.13-streamlit-folium-0.27.2 \
-  /nix/store/05j0780wjm9s7z9h4a7nwy55mq6p68pv-python3.14-pandera-0.30.1-dist \
-  /nix/store/8cb9f93c3qsqyhhi6yyqq91g1isdcii3-python3.13-geoparquet-0.7.5-dist \
-  /nix/store/cwm5iw9ycc5k643vapm5znq5ba8pmgg4-python3.13-msticpy-3.0.0-dist \
-  /nix/store/clq6gwx9q7ck3lnjxny1sdp028h06pbn-python3.13-inequality-1.1.2 \
-  /nix/store/57z1v6dv47sc3v7i7rvxp4c3bnsg2qmh-python3.13-odc-stac-0.5.2 \
-  /nix/store/2cwrl51ifs567y41hzc8kpdmp5jil7jd-python3.13-libpysal-4.14.1 \
-  /nix/store/2rvz9gzb9lh657dwr0a1y1kbrmqvlw46-pyspread-2.4.5 \
-  /nix/store/b9smyfy8dasshgwd1kjkj11d11bngl4k-python3.14-geodatasets-2026.5.1 \
-  /nix/store/irp0mzs4kjgy04zzi5n6cxgllyp07mlq-python3.13-shimmy-2.0.1 \
-  /nix/store/cmxdhlq7k1h3j6nd28hzywf7iwc16zqy-python3.14-inequality-1.1.2-dist \
-  /nix/store/iv8dzsy4szmfrl62c7z98a81hx337wpd-python3.13-vmas-1.5.2 \
-  /nix/store/r4025mc96qnmn79lfac94w4anqhv9f4b-python3.14-lida-0.0.14-dist \
-  /nix/store/63vak798250sfszygf35qrdhx4plhp1w-python3.14-folium-0.20.0-dist \
-  /nix/store/n215kf6vz1nz71hrv38lkhwmbkm1cymn-python3.13-plotnine-0.15.7-dist \
-  /nix/store/g8rxx57k5agyyv9xplfaq9g1bxwxwgjf-python3.13-geopandas-1.1.3-dist \
-  /nix/store/shig5f800h64rk97x88fc7d0pgyzws8i-python3.14-odc-stac-0.5.2 \
-  /nix/store/3qwyg1izn213yi8dvlirrg82jw35mpfd-python3.14-osmnx-2.1.0-dist \
-  /nix/store/akgv24vqma7w4dj8rwngbmv1a2s75vjc-python3.13-geoparquet-0.7.5 \
-  /nix/store/q8bqjy2bk6albl7c8hgjb99dsgfj0144-python3.13-folium-0.20.0 \
-  /nix/store/4fwkb61ad8j9nxwdjvgbdmpha795lp94-python3.14-pyogrio-0.13.0-dist \
-  /nix/store/vqyc0cw402wqwv39f0qqrkh6sqahch6p-python3.14-osmnx-2.1.0 \
-  /nix/store/qjwwjiz3qqh2jb39bmz18bgbdaxcmj2n-python3.14-folium-0.20.0 \
-  /nix/store/myimb7x7kv6jga8i8g87l2d3lamywa2z-python3.13-overturemaps-1.0.1-dist \
-  /nix/store/hgynvdaqk3yd9mnns3fw1zwrv40q21sy-python3.14-streamlit-folium-0.27.2-dist \
-  /nix/store/fagrxhy3jspbpswy1ldxkxyw0x8p723w-python3.14-momepy-0.11.0-dist \
-  /nix/store/yc4s85vbgxaqmch0szzc8qb4zd44cjdw-python3.14-streamlit-folium-0.27.2 \
-  /nix/store/xq1isidyk6c40lg91rir51yjsy6gza6p-python3.13-pandera-0.30.1 \
-  /nix/store/xycjnrqqkbrzys3az54m6s7jv5202gdk-python3.14-plotnine-0.15.7-dist \
-  /nix/store/75291zs8cwa9wchki0f0dyspn456d3av-python3.14-plotnine-0.15.7 \
-  /nix/store/fcb6b7i5rsrbpp8his8llyysp2wqpi6y-python3.13-mapclassify-2.10.0-dist \
-  /nix/store/zhgq3adkyd8qw5dnihp3fbl0g4d9bs0d-python3.13-odc-geo-0.5.2-dist \
-  /nix/store/5aiyn11xi9a2asp43wrnvz0xbg2wlf1k-python3.13-inequality-1.1.2-dist \
-  /nix/store/2w3zdbxaqf2gkc9s9gksw6irnhv3wriy-python3.14-odc-loader-0.6.4-dist \
-  /nix/store/fmcfhvaz4dxpv81in0mz5vlbd3v9syin-python3.14-geoparquet-0.7.5-dist \
-  /nix/store/2m3rglz4v5vvczni1z6iill714q349qf-python3.14-wktutils-2.0.0 \
-  /nix/store/a3ngpppqm8zqhmny09rymxjy6rz7ch81-python3.13-wktutils-2.0.0 \
-  /nix/store/bxkn9rrzlj6q9wpzahq34lvschc930h5-python3.13-overturemaps-1.0.1 \
-  /nix/store/1ddpmx499yd1wlhcqzbdm3d3sx4yck1g-python3.13-lida-0.0.14-dist \
-  /nix/store/23iza5n4kd715s1mgggvnb2ms05nzyjc-python3.14-geoarrow-pyarrow-0.3.0-dist \
-  /nix/store/v8cimih74wgmw61nk5awzngn584dz3sj-python3.13-bsuite-0.3.5 \
-  /nix/store/npqq6bggwvbwxk7zw6mqkx25b58hspvv-python3.14-geoarrow-pyarrow-0.3.0 \
-  /nix/store/xjk28rzahz1xafx13q43i2d64ich4z4d-python3.13-geopandas-1.1.3 \
-  /nix/store/3xn3pvscgxb3khp4k1mz8h6qwz5jaig9-python3.13-momepy-0.11.0 \
-  /nix/store/6v0c71f6ps08kcghs9vg4sjbvr33n04p-python3.13-vmas-1.5.2-dist \
-  /nix/store/41c2rny848p0imsyikjs8ifp54ss802s-python3.13-mapclassify-2.10.0 \
-  /nix/store/jm6qbbzi9rqyjzlqjcn95npp7mp7f99p-python3.14-geodatasets-2026.5.1-dist \
-  /nix/store/8vl0f680qi1np2qym4wwim3c7jfkm1nw-python3.13-osmnx-2.1.0 \
-  /nix/store/jss7bn708d8dbgdkwqawl5bqwd4mk8a4-python3.14-bsuite-0.3.5 \
-  /nix/store/40bxi39yzpcyi6cshahbp4q4yl2cyqr6-python3.13-wktutils-2.0.0-dist \
-  /nix/store/1jvp7sb3fxv7wd4wgrqb39aps1b54vrl-python3.14-odc-loader-0.6.4 \
-  /nix/store/db32z8hsg8caj6ya34l67c5gwkscjvih-python3.14-geoparquet-0.7.5 \
-  /nix/store/aql1k8cbyca8skfzqn2wj217ylhy4kap-python3.13-momepy-0.11.0-dist \
-  /nix/store/wr58g2aw55x3rpwhj273ks68mvbh1pi5-python3.13-libpysal-4.14.1-dist \
-  /nix/store/bjgkb7l4cql515flrjakzskmxzc6kxf5-python3.13-streamlit-folium-0.27.2-dist \
-  /nix/store/82cx0dp67zc49c79in363dib1dmzf18f-python3.14-odc-stac-0.5.2-dist \
-  /nix/store/3802bf7b056mq4i6c9anlrjzlpb52q77-python3.14-odc-geo-0.5.2-dist \
-  /nix/store/4grigjskygg9vj2ribn88vig6sr25438-python3.14-inequality-1.1.2 \
-  /nix/store/081n7h294izpyyr7ci2jpqrhij37mydb-python3.14-libpysal-4.14.1 \
-  /nix/store/gmlvp17i79ycfgksjwy0n6syh4sbpv3j-cai-1.1.5-unstable-2026-06-05-dist \
-  /nix/store/slkwn89347f0bkh259vl8cqf9b73c6mb-python3.13-geoarrow-pyarrow-0.3.0-dist \
-  /nix/store/s8diqbqjib0v0cf58anw1q5b575km1wj-python3.14-msticpy-3.0.0-dist \
-  /nix/store/yvibv6vazh3d7qird43xk18rks1xrv4s-python3.13-shimmy-2.0.1-dist \
-  /nix/store/ipws5bgyajwzjcds86n9l1j6icl52cgf-python3.14-mapclassify-2.10.0-dist \
-  /nix/store/yjid5x7pg2v9rs0ms1almnxibl5g8274-python3.13-geoarrow-pyarrow-0.3.0 \
-  /nix/store/h5lqwsdrz1zj28y7sq3y0426brv2dncm-pyspread-2.4.5-dist \
-  /nix/store/xiz036migbfwdghinid76a6fzra834zs-python3.13-bsuite-0.3.5-dist \
-  /nix/store/nlnharx0qw8g0yaqpcwz5yycz4fmvd3k-python3.13-odc-geo-0.5.2 \
-  /nix/store/2g7qc8jrsjcwk66bms503hgqh06v3rn7-python3.13-pyogrio-0.13.0 \
-  /nix/store/vg3pckl2csxcschc1k3glrwr4fmy3302-python3.13-pyogrio-0.13.0-dist \
-  /nix/store/52fa8g61g6fwv70l50gny79mmbpdp7g9-cai-1.1.5-unstable-2026-06-05 \
-  /nix/store/8n1wza33l4sg4hakbvw678v8d1wjqx71-python3.14-pandera-0.30.1 \
-  /nix/store/1ivrw110agj1rzplxby8nfmqclf8q7sv-python3.14-geopandas-1.1.3 \
-  /nix/store/slqhj6s2fwjgx3x808z1nrrxyd9ag2a3-python3.13-geodatasets-2026.5.1-dist \
-  /nix/store/n8ziwiiprv1ir570p2jawh624s499p3n-python3.14-momepy-0.11.0 \
-  /nix/store/b89nhj581y9kjq3xmwvn6d86pnazlkiv-python3.13-geodatasets-2026.5.1 \
-  /nix/store/ldwmvv9anslxmffynpgsaxq79ll9m93r-python3.14-pyogrio-0.13.0 \
-  /nix/store/111ybf9hhhsb85g84cf72wci0yz3wj67-python3.13-plotnine-0.15.7 \
-  /nix/store/iv38z8grzn3rn3fia17pzngdxdn3rasq-python3.13-pandera-0.30.1-dist \
-  /nix/store/2xal7rsi8i9pfflfgllpmrld2j0gav9b-python3.14-msticpy-3.0.0 \
-  /nix/store/jaa6silkfvp70lmcwhm847flwy5nqlny-python3.13-odc-loader-0.6.4
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
-  ' \
-  /nix/store/7l6a4vl2hcycpraxf76gahgmgkyi3248-python3.14-geodatasets-2026.5.1-dist \
-  /nix/store/2wc3jps42riqlp7j388xfal26ld2r2iq-python3.14-msticpy-3.0.0 \
-  /nix/store/9bc2lzv3qxb29ra2ckynq1iv0axbmlf2-python3.14-libpysal-4.14.1-dist \
-  /nix/store/1p1gwnax7899dnmgx117qdy6x5hbpk6m-python3.13-folium-0.20.0-dist \
-  /nix/store/dh80z6jp015g7wcvq887vlqb1ssqlp6a-python3.13-geopandas-1.1.3 \
-  /nix/store/8yw62v4p7nvcijvyjsyrym24pa2cbs82-python3.13-libpysal-4.14.1 \
-  /nix/store/xz18jhyymkz8n6wmcpmv8f9qjbsbx5h9-python3.13-libpysal-4.14.1-dist \
-  /nix/store/1ghsrykcs615r88cs7kjscj6113lr20z-python3.14-bsuite-0.3.5-dist \
-  /nix/store/8x2fc0jlsdrh4kihh4dqq6iagiwmblwp-cai-1.1.5-unstable-2026-06-05-dist \
-  /nix/store/rb5j04j0msjdgr9n24m9071gbxxdinpg-python3.14-folium-0.20.0 \
-  /nix/store/x0ifdak5sbvqppgkydy3yvj4i8nf6zrc-python3.13-geoparquet-0.7.5-dist \
-  /nix/store/b6z9x7shb84vp2wj4vm0zngzpc0xf50n-python3.13-streamlit-folium-0.27.2 \
-  /nix/store/hb4slrhmsfx0b47plyzaxg91rgg0s9xv-python3.13-streamlit-folium-0.27.2-dist \
-  /nix/store/r0p9xv61maixzj6p46az9gdl6jphbbhs-python3.14-mapclassify-2.10.0-dist \
-  /nix/store/9m4q9jzacx51nxx0xwr4pmpmms4lmnyv-python3.14-plotnine-0.15.7 \
-  /nix/store/ais7s6addbnp33mihn4dsygw9p6fbh9i-python3.13-overturemaps-1.0.1 \
-  /nix/store/bfn0d8vzsbcdqkx667cqml14qnjpidpf-python3.13-msticpy-3.0.0-dist \
-  /nix/store/zqk57zpc56f10z2gchfjr6vknwplqs93-python3.13-geoparquet-0.7.5 \
-  /nix/store/5gbqk79kp9dpdd9xa8aaii1g1knhmv8p-python3.13-odc-geo-0.5.2 \
-  /nix/store/yfpz7r3s6ss35i5wsg6csm0m2ybakmkb-python3.14-geoarrow-pyarrow-0.3.0-dist \
-  /nix/store/fpvv2yb30v4p23hy750hznz8wfsmfxib-python3.14-odc-geo-0.5.2-dist \
-  /nix/store/rdq12j9lkkarmnbl849npy52gw5055qj-python3.13-wktutils-2.0.0 \
-  /nix/store/a7ql0pivixfsg02g7v2d0nmnf1r0yxjr-python3.14-osmnx-2.1.0 \
-  /nix/store/6i2n1hksxpdvlyfx598i5cyhdb00avhs-python3.13-inequality-1.1.2-dist \
-  /nix/store/5h1sgni5bxbkzgvgb4v31klxl3sagcs6-python3.13-folium-0.20.0 \
-  /nix/store/4d0d750mghx1swm6dgf0cmi88cidmiih-python3.13-mapclassify-2.10.0 \
-  /nix/store/gwk5sslbkrj2cajd0fjdz4kzpq8asa7k-python3.13-pyogrio-0.13.0-dist \
-  /nix/store/hhrr7p80b4qb0b94k69k8mgb8wvz9a31-python3.13-msticpy-3.0.0 \
-  /nix/store/srrip7dk19c62cli5cywcs2ynswpnbb8-python3.14-mapclassify-2.10.0 \
-  /nix/store/8w85pdwshwfvvghgjlfgz0573xnzkn8i-python3.14-streamlit-folium-0.27.2 \
-  /nix/store/j0hj877bf8pxjp3y2h09r1mhsg7vzqhk-python3.13-mapclassify-2.10.0-dist \
-  /nix/store/dn4h61qwr5qvgyscrzmpq04nfs0mhasd-python3.13-wktutils-2.0.0-dist \
-  /nix/store/l2xaqnp13hdk6ngrngf00ysxq2c7zlz0-python3.13-inequality-1.1.2 \
-  /nix/store/358qkzq3i15l7vx1rc2z2gg6kg7s6mng-python3.14-streamlit-folium-0.27.2-dist \
-  /nix/store/s405dhswczd55dhljjc38gafdzhvwbr0-python3.14-wktutils-2.0.0-dist \
-  /nix/store/iqm0i1ndy7kz3rf0mm6c62wc35v0wz19-python3.14-odc-loader-0.6.4 \
-  /nix/store/p0xnkjgbkv7wghwxisbhzd9sv88w1ccz-python3.13-geodatasets-2026.5.1-dist \
-  /nix/store/ypdznk2slapg4vv1xgdyiq4lqrc55lsh-python3.13-bsuite-0.3.5 \
-  /nix/store/hggpjhcfy00dr52rlppchcj0hvknwkj4-python3.14-odc-stac-0.5.2 \
-  /nix/store/djz5qxwaab0ja3z18r33xgrpanh4ba5l-python3.13-odc-loader-0.6.4-dist \
-  /nix/store/21q30xdpaigjqhj0ypsci5w612hbl3yc-python3.14-plotnine-0.15.7-dist \
-  /nix/store/642fwck6k0rq78vsl8pk1mrz1jjcnkqp-python3.13-osmnx-2.1.0-dist \
-  /nix/store/r5z98im2zghdanwk1hn4dxgmfq7xz5i6-python3.14-odc-geo-0.5.2 \
-  /nix/store/y5w5513l1ac86hh4vabsz9hkfaradlz2-python3.13-plotnine-0.15.7-dist \
-  /nix/store/ifwyq53vmmx0431fpazzldaywsckg2ji-python3.13-geoarrow-pyarrow-0.3.0-dist \
-  /nix/store/s6mk88g6bc1d53nmfacmxs2lnj57jym1-python3.14-pandera-0.30.1-dist \
-  /nix/store/iswywbrv7b1s5ci1pr0s1nslad1d3zb5-python3.14-bsuite-0.3.5 \
-  /nix/store/gvihvaakkv3m6m4pngnnhnw2yfv621in-python3.13-bsuite-0.3.5-dist \
-  /nix/store/mga44g0snw4h7xx777yghxjy12jj28gx-python3.14-folium-0.20.0-dist \
-  /nix/store/djcqqh20b2i3wc01s7db5zyqvxv6mixg-python3.14-geopandas-1.1.3 \
-  /nix/store/1v95qcfz45qdfijkynimxbi00kw25rzg-python3.13-overturemaps-1.0.1-dist \
-  /nix/store/g043diid246628yzsaf5isjx46l4mzbf-python3.13-odc-stac-0.5.2-dist \
-  /nix/store/js1zg7s82rxsizcjnwsxcxljn6xl1z2v-python3.14-wktutils-2.0.0 \
-  /nix/store/4yr455mwhrnndh1rjc9xr48jwqxxj6ig-python3.14-odc-stac-0.5.2-dist \
-  /nix/store/zmz14zp9rhr5mj72plx8hlbrzs2d1idp-python3.14-pyogrio-0.13.0 \
-  /nix/store/0nafx3vj9vb6fza2mzwnbjkd655mif2a-python3.14-momepy-0.11.0 \
-  /nix/store/3qbvs8jjsl5xp1cqzdscf8q04xffhxhm-cai-1.1.5-unstable-2026-06-05 \
-  /nix/store/acy0cvwkf9skpdcf8hdi6kg2w2v2890v-python3.14-geoparquet-0.7.5 \
-  /nix/store/w9sz2kpsmngj1q04blqmi0gx48m4iyly-python3.13-geodatasets-2026.5.1 \
-  /nix/store/zg6gypf0sfyh5amnca8f26fn72yznbls-python3.13-pandera-0.30.1 \
-  /nix/store/asd79b59y6mnni29ss0pr9h4yyfid7q0-python3.13-pandera-0.30.1-dist \
-  /nix/store/ysigg2xr96w9a7cx7hiy72n4spp8nn0z-python3.14-odc-loader-0.6.4-dist \
-  /nix/store/7k37nwp637jjiv82phnxksxw9jj5wrql-python3.13-geoarrow-pyarrow-0.3.0 \
-  /nix/store/6rs07caf3vqi17fxbfbxnwk0liq6dg86-python3.13-momepy-0.11.0 \
-  /nix/store/d3kc5167m9frqd4inh1ldasjrclhns3v-python3.13-osmnx-2.1.0 \
-  /nix/store/j8x3lfdp0gqkj2fg9i221m4jk6b4riff-python3.14-libpysal-4.14.1 \
-  /nix/store/6dk7gdv5wdh35s74k1if6rb2gkibap42-python3.13-momepy-0.11.0-dist \
-  /nix/store/knipcgnwccfs0ds71vga1prs5ldngnhm-python3.13-plotnine-0.15.7 \
-  /nix/store/pk19iqj5n3ayyy5g55cm4mrjk11alqvk-python3.14-momepy-0.11.0-dist \
-  /nix/store/ww84nvw3hfgsq2k7gbpdl4m67rcci7wy-python3.13-pyogrio-0.13.0 \
-  /nix/store/4fbwxcay3bdasld95zc6rxbpcdyf5in3-python3.13-geopandas-1.1.3-dist \
-  /nix/store/jrbfxgxsl93avazmmvfnjb8nn573ini4-python3.14-osmnx-2.1.0-dist \
-  /nix/store/77n1ql3927zdwjwsg1mzmzn563nzrqq7-python3.14-geoparquet-0.7.5-dist \
-  /nix/store/sg83bi973mhcf2k8drl53w6gaxzpwpsg-python3.14-geopandas-1.1.3-dist \
-  /nix/store/a4qmqpi0ahiy0f24qbcg3wvf5bsnj8aw-python3.14-pandera-0.30.1 \
-  /nix/store/bwq21n9pz1gi302v72mcjjchhxkfrs97-python3.13-odc-geo-0.5.2-dist \
-  /nix/store/cqyw6i0fvwr6rpp0w8h2fr2a13mcj30m-python3.14-inequality-1.1.2 \
-  /nix/store/w1r6nfmlbdmzsa4bpsiq7shmhv6vpz0i-python3.14-geodatasets-2026.5.1 \
-  /nix/store/ihbfxmidhjgj38n6g0nk49mdngdbay5q-python3.13-odc-loader-0.6.4 \
-  /nix/store/ff570aaxznrypk1a100gmmbzbybgw4bf-python3.14-msticpy-3.0.0-dist \
-  /nix/store/kz97mm6i2n6x84mixr2x670v2hjcnwgy-python3.14-inequality-1.1.2-dist \
-  /nix/store/2w8ddahnxwnf72z17rl2i7q5ymj5g6ym-python3.14-pyogrio-0.13.0-dist \
-  /nix/store/g0c4mh8aq4ra5g1zw60ksjc28l7yn8iv-python3.13-odc-stac-0.5.2 \
-  /nix/store/5zmcldzpni2n57kllp4gcha1iwm8s24x-python3.14-geoarrow-pyarrow-0.3.0
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 48 packages built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- cai
-- overturemaps
-- pyspread
-- python313Packages.bsuite
-- python313Packages.folium
-- python313Packages.geoarrow-pyarrow
-- python313Packages.geodatasets
-- python313Packages.geopandas
-- python313Packages.geoparquet
-- python313Packages.inequality
-- python313Packages.libpysal
-- python313Packages.lida
-- python313Packages.mapclassify
-- python313Packages.momepy
-- python313Packages.msticpy
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.odc-stac
-- python313Packages.osmnx
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- vllm
+
+  :white_check_mark: 623 packages built:
+
+- adscan
+- aider-chat-full
+- aider-chat-with-help
+- alpaca
+- backgroundremover
+- calibre
+- contact
+- convertx
+- crewai (python313Packages.crewai)
+- easyocr (python313Packages.easyocr)
+- exo
+- frigate
+- heretic (python313Packages.heretic-llm)
+- hns
+- lacus
+- libretranslate (python313Packages.libretranslate)
+- markitdown-mcp
+- meshtastic
+- minari (python313Packages.minari)
+- mokuro
+- music-assistant
+- newelle
+- obliteratus
+- open-webui
+- openai-whisper (python313Packages.openai-whisper)
+- openllm
+- opensplat
+- opensplatWithCuda
+- opensplatWithRocm
+- optiland
+- owocr
+- pianotrans
+- piper-tts
+- pocket-tts (python313Packages.pocket-tts)
+- python313Packages.accelerate
+- python313Packages.albumentations
+- python313Packages.ale-py
+- python313Packages.amd-aiter
+- python313Packages.amd-quark
+- python313Packages.anndata
+- python313Packages.apptools
+- python313Packages.apricot-select
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.array-api-compat
+- python313Packages.array-record
+- python313Packages.arviz
+- python313Packages.arviz-plots
+- python313Packages.asteroid-filterbanks
+- python313Packages.attacut
+- python313Packages.augmax
+- python313Packages.ax-platform
+- python313Packages.bambi
+- python313Packages.beat-this
+- python313Packages.bitsandbytes
+- python313Packages.blosc2
+- python313Packages.botorch
+- python313Packages.brax
+- python313Packages.captum
+- python313Packages.clean-fid
+- python313Packages.cleanlab
+- python313Packages.cleanvision
+- python313Packages.clip
+- python313Packages.clip-anytorch
+- python313Packages.cltk
+- python313Packages.clu
+- python313Packages.cnvkit
+- python313Packages.colbert-ai
+- python313Packages.compressai
+- python313Packages.compressed-tensors
+- python313Packages.corner
+- python313Packages.crawl4ai
+- python313Packages.ctranslate2
+- python313Packages.curated-transformers
+- python313Packages.cut-cross-entropy
+- python313Packages.cvxpy
+- python313Packages.daft
+- python313Packages.dctorch
+- python313Packages.deepdish
+- python313Packages.deepface
+- python313Packages.deepsearch-toolkit
+- python313Packages.deepwave
+- python313Packages.detectron2
+- python313Packages.diffusers
+- python313Packages.distrax
+- python313Packages.dm-control
+- python313Packages.dm-sonnet
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.e3nn
+- python313Packages.edward
+- python313Packages.effdet
+- python313Packages.einops
+- python313Packages.emmiai-noether
+- python313Packages.encodec
+- python313Packages.envisage
+- python313Packages.etils
+- python313Packages.evosax
+- python313Packages.executorch
+- python313Packages.experiment-utilities
+- python313Packages.facenet-pytorch
+- python313Packages.fairscale
+- python313Packages.fastai
+- python313Packages.faster-whisper
+- python313Packages.fastmri
+- python313Packages.fickling
+- python313Packages.finetuning-scheduler
+- python313Packages.fireworks-ai
+- python313Packages.flammkuchen
+- python313Packages.flash-attn-4
+- python313Packages.flash-linear-attention
+- python313Packages.flax
+- python313Packages.flowjax
+- python313Packages.flyingsquid
+- python313Packages.funsor
+- python313Packages.fvcore
+- python313Packages.geotorch
+- python313Packages.gliner
+- python313Packages.gluonts
+- python313Packages.gpytorch
+- python313Packages.grad-cam
+- python313Packages.gradio
+- python313Packages.graphtage
+- python313Packages.guidance
+- python313Packages.gymnasium
+- python313Packages.h5io
+- python313Packages.hoptorch
+- python313Packages.hyper-connections
+- python313Packages.ignite
+- python313Packages.imagededup
+- python313Packages.imgcat
+- python313Packages.invisible-watermark
+- python313Packages.iopath
+- python313Packages.jaxopt
+- python313Packages.julius
+- python313Packages.k-diffusion
+- python313Packages.keras
+- python313Packages.kokoro
+- python313Packages.kornia
+- python313Packages.kornia-rs
+- python313Packages.lacuscore
+- python313Packages.lancedb
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-huggingface
+- python313Packages.layoutparser
+- python313Packages.lerobot
+- python313Packages.lightning
+- python313Packages.linear-operator
+- python313Packages.lion-pytorch
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llguidance
+- python313Packages.llm-sentence-transformers
+- python313Packages.lm-eval
+- python313Packages.local-attention
+- python313Packages.lpips
+- python313Packages.mace-torch
+- python313Packages.manga-ocr
+- python313Packages.manifest-ml
+- python313Packages.markitdown
+- python313Packages.mayavi
+- python313Packages.mdtraj
+- python313Packages.meshtastic
+- python313Packages.mflux
+- python313Packages.mhcflurry
+- python313Packages.mim-solvers
+- python313Packages.mistral-common
+- python313Packages.mlcroissant
+- python313Packages.mlx-lm
+- python313Packages.mlx-vlm
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.mne
+- python313Packages.monai
+- python313Packages.monotonic-alignment-search
+- python313Packages.monty
+- python313Packages.mtcnn
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.muon-optimizer
+- python313Packages.nianet
+- python313Packages.nnaudio
+- python313Packages.noisereduce
+- python313Packages.numpyro
+- python313Packages.nutpie
+- python313Packages.nvdlfw-inspect
+- python313Packages.nvidia-cutlass
+- python313Packages.nvidia-dlprof-pytorch-nvtx
+- python313Packages.onnx-asr
+- python313Packages.onnx-ir
+- python313Packages.onnxscript
+- python313Packages.open-clip-torch
+- python313Packages.openmm-torch
+- python313Packages.opt-einsum-fx
+- python313Packages.optiland
+- python313Packages.optimum
+- python313Packages.optimum-onnx
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-export
+- python313Packages.osqp
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.paddleocr
+- python313Packages.paddlepaddle
+- python313Packages.pandantic
+- python313Packages.pandas-stubs
 - python313Packages.pandera
-- python313Packages.plotnine
-- python313Packages.pyogrio
+- python313Packages.pdfplumber
+- python313Packages.peacasso
+- python313Packages.peft
+- python313Packages.pepit
+- python313Packages.pettingzoo
+- python313Packages.pgmpy
+- python313Packages.piano-transcription-inference
+- python313Packages.pomegranate
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-pipeline
+- python313Packages.pyg-lib
+- python313Packages.pylance
+- python313Packages.pymanopt
+- python313Packages.pymc
+- python313Packages.pymoo
+- python313Packages.pypasser
+- python313Packages.pyro-ppl
+- python313Packages.pyseries
+- python313Packages.pytensor
+- python313Packages.pytorch-bench
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-memlab
+- python313Packages.pytorch-metric-learning
+- python313Packages.pytorch-msssim
+- python313Packages.pytorch-pfn-extras
+- python313Packages.pytorch-tabnet
+- python313Packages.pytorch-tokenizers
+- python313Packages.pytorch3d
+- python313Packages.pytorchviz
+- python313Packages.qpsolvers
+- python313Packages.quack-kernels
+- python313Packages.qutip
+- python313Packages.rerun-sdk
+- python313Packages.resize-right
+- python313Packages.retinaface
+- python313Packages.rlax
+- python313Packages.rlcard
+- python313Packages.roma
+- python313Packages.rotary-embedding-torch
+- python313Packages.safetensors
+- python313Packages.sam2
+- python313Packages.scanpy
+- python313Packages.scikit-bio
+- python313Packages.scikit-survival
+- python313Packages.sentence-transformers
+- python313Packages.shap
 - python313Packages.shimmy
-- python313Packages.streamlit-folium
+- python313Packages.silero-vad
+- python313Packages.skorch
+- python313Packages.skrl
+- python313Packages.slicer
+- python313Packages.smolagents
+- python313Packages.snorkel
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-loggers
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-transformers
+- python313Packages.speechbrain
+- python313Packages.speechrecognition
+- python313Packages.stable-baselines3
+- python313Packages.stanza
+- python313Packages.staticvectors
+- python313Packages.stytra
+- python313Packages.syne-tune
+- python313Packages.tables
+- python313Packages.tami4edgeapi
+- python313Packages.tensorboardx
+- python313Packages.tensordict
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-probability
+- python313Packages.textacy
+- python313Packages.textnets
+- python313Packages.tianshou
+- python313Packages.tilelang
+- python313Packages.timm
+- python313Packages.tinygrad
+- python313Packages.torch (python313Packages.torchWithoutCuda, python313Packages.torchWithoutRocm)
+- python313Packages.torch-audiomentations
+- python313Packages.torch-c-dlpack-ext
+- python313Packages.torch-cluster
+- python313Packages.torch-einops-utils
+- python313Packages.torch-ema
+- python313Packages.torch-geometric
+- python313Packages.torch-no-triton
+- python313Packages.torch-pitch-shift
+- python313Packages.torch-tb-profiler
+- python313Packages.torchWithCuda
+- python313Packages.torchWithRocm
+- python313Packages.torchWithVulkan
+- python313Packages.torchao
+- python313Packages.torchaudio
+- python313Packages.torchbench
+- python313Packages.torchcodec
+- python313Packages.torchcrepe
+- python313Packages.torchdata
+- python313Packages.torchdiffeq
+- python313Packages.torchinfo
+- python313Packages.torchio
+- python313Packages.torchlibrosa
+- python313Packages.torchmd-net
+- python313Packages.torchmetrics
+- python313Packages.torchprofile
+- python313Packages.torchsde
+- python313Packages.torchsnapshot
+- python313Packages.torchsummary
+- python313Packages.torchtitan
+- python313Packages.torchtnt
+- python313Packages.torchvision
+- python313Packages.trainer
+- python313Packages.transformers
+- python313Packages.translatehtml
+- python313Packages.treescope
+- python313Packages.trl
+- python313Packages.ttach
+- python313Packages.txtai
+- ultralytics (python313Packages.ultralytics)
+- python313Packages.ultralytics-thop
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unstructured-inference
+- python313Packages.viser
 - python313Packages.vmas
-- python313Packages.wktutils
-- python314Packages.bsuite
-- python314Packages.folium
-- python314Packages.geoarrow-pyarrow
-- python314Packages.geodatasets
-- python314Packages.geopandas
-- python314Packages.geoparquet
-- python314Packages.inequality
-- python314Packages.libpysal
-- python314Packages.lida
-- python314Packages.mapclassify
-- python314Packages.momepy
-- python314Packages.msticpy
-- python314Packages.odc-geo
-- python314Packages.odc-loader
-- python314Packages.odc-stac
-- python314Packages.osmnx
+- python313Packages.vqgan-jax
+- python313Packages.wandb
+- python313Packages.waymax
+- python313Packages.webdataset
+- whisperx (python313Packages.whisperx)
+- python313Packages.x-transformers
+- python313Packages.xarray-einstats
+- python313Packages.xformers
+- python313Packages.xgrammar
+- python314Packages.accelerate
+- python314Packages.albumentations
+- python314Packages.amd-aiter
+- python314Packages.amd-quark
+- python314Packages.anndata
+- python314Packages.apptools
+- python314Packages.apricot-select
+- python314Packages.array-api-compat
+- python314Packages.arviz
+- python314Packages.arviz-plots
+- python314Packages.asteroid-filterbanks
+- python314Packages.attacut
+- python314Packages.augmax
+- python314Packages.beat-this
+- python314Packages.bitsandbytes
+- python314Packages.blosc2
+- python314Packages.captum
+- python314Packages.clean-fid
+- python314Packages.cleanvision
+- python314Packages.clip
+- python314Packages.clip-anytorch
+- python314Packages.cnvkit
+- python314Packages.colbert-ai
+- python314Packages.compressai
+- python314Packages.compressed-tensors
+- python314Packages.corner
+- python314Packages.crawl4ai
+- python314Packages.crewai
+- python314Packages.ctranslate2
+- python314Packages.curated-transformers
+- python314Packages.cut-cross-entropy
+- python314Packages.cvxpy
+- python314Packages.dctorch
+- python314Packages.deepdish
+- python314Packages.deepsearch-toolkit
+- python314Packages.deepwave
+- python314Packages.detectron2
+- python314Packages.diffusers
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.e3nn
+- python314Packages.easyocr
+- python314Packages.effdet
+- python314Packages.einops
+- python314Packages.emmiai-noether
+- python314Packages.encodec
+- python314Packages.envisage
+- python314Packages.experiment-utilities
+- python314Packages.facenet-pytorch
+- python314Packages.fairscale
+- python314Packages.faster-whisper
+- python314Packages.fastmri
+- python314Packages.finetuning-scheduler
+- python314Packages.fireworks-ai
+- python314Packages.flammkuchen
+- python314Packages.flash-attn-4
+- python314Packages.flash-linear-attention
+- python314Packages.flyingsquid
+- python314Packages.funsor
+- python314Packages.fvcore
+- python314Packages.geotorch
+- python314Packages.gliner
+- python314Packages.gpytorch
+- python314Packages.grad-cam
+- python314Packages.gradio
+- python314Packages.guidance
+- python314Packages.h5io
+- python314Packages.heretic-llm
+- python314Packages.hoptorch
+- python314Packages.hyper-connections
+- python314Packages.ignite
+- python314Packages.imagededup
+- python314Packages.invisible-watermark
+- python314Packages.iopath
+- python314Packages.jaxopt
+- python314Packages.julius
+- python314Packages.k-diffusion
+- python314Packages.kornia
+- python314Packages.kornia-rs
+- python314Packages.lacuscore
+- python314Packages.lancedb
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-huggingface
+- python314Packages.layoutparser
+- python314Packages.lightning
+- python314Packages.linear-operator
+- python314Packages.lion-pytorch
+- python314Packages.llguidance
+- python314Packages.llm-sentence-transformers
+- python314Packages.lm-eval
+- python314Packages.local-attention
+- python314Packages.lpips
+- python314Packages.mace-torch
+- python314Packages.manga-ocr
+- python314Packages.manifest-ml
+- python314Packages.markitdown
+- python314Packages.mayavi
+- python314Packages.mdtraj
+- python314Packages.meshtastic
+- python314Packages.mflux
+- python314Packages.mhcflurry
+- python314Packages.mim-solvers
+- python314Packages.mistral-common
+- python314Packages.mlx-lm
+- python314Packages.mlx-vlm
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.mne
+- python314Packages.monai
+- python314Packages.monotonic-alignment-search
+- python314Packages.monty
+- python314Packages.muon-optimizer
+- python314Packages.nianet
+- python314Packages.nnaudio
+- python314Packages.noisereduce
+- python314Packages.nvdlfw-inspect
+- python314Packages.nvidia-cutlass
+- python314Packages.nvidia-dlprof-pytorch-nvtx
+- python314Packages.onnx-asr
+- python314Packages.onnx-ir
+- python314Packages.onnxscript
+- python314Packages.open-clip-torch
+- python314Packages.openai-whisper
+- python314Packages.openmm-torch
+- python314Packages.opt-einsum-fx
+- python314Packages.optiland
+- python314Packages.optimum
+- python314Packages.optimum-onnx
+- python314Packages.optuna
+- python314Packages.osqp
+- python314Packages.outlines-core
+- python314Packages.pandantic
+- python314Packages.pandas-stubs
 - python314Packages.pandera
-- python314Packages.plotnine
-- python314Packages.pyogrio
-- python314Packages.streamlit-folium
-- python314Packages.wktutils
-- supercell-wx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 48 packages built:
-
-- cai
-- overturemaps
-- pyspread
-- python313Packages.bsuite
-- python313Packages.folium
-- python313Packages.geoarrow-pyarrow
-- python313Packages.geodatasets
-- python313Packages.geopandas
-- python313Packages.geoparquet
-- python313Packages.inequality
-- python313Packages.libpysal
-- python313Packages.lida
-- python313Packages.mapclassify
-- python313Packages.momepy
-- python313Packages.msticpy
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.odc-stac
-- python313Packages.osmnx
-- python313Packages.pandera
-- python313Packages.plotnine
-- python313Packages.pyogrio
-- python313Packages.shimmy
-- python313Packages.streamlit-folium
-- python313Packages.vmas
-- python313Packages.wktutils
-- python314Packages.bsuite
-- python314Packages.folium
-- python314Packages.geoarrow-pyarrow
-- python314Packages.geodatasets
-- python314Packages.geopandas
-- python314Packages.geoparquet
-- python314Packages.inequality
-- python314Packages.libpysal
-- python314Packages.lida
-- python314Packages.mapclassify
-- python314Packages.momepy
-- python314Packages.msticpy
-- python314Packages.odc-geo
-- python314Packages.odc-loader
-- python314Packages.odc-stac
-- python314Packages.osmnx
-- python314Packages.pandera
-- python314Packages.plotnine
-- python314Packages.pyogrio
-- python314Packages.streamlit-folium
-- python314Packages.wktutils
-- supercell-wx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 42 packages built:
-
-- cai
-- overturemaps
-- python313Packages.bsuite
-- python313Packages.folium
-- python313Packages.geoarrow-pyarrow
-- python313Packages.geodatasets
-- python313Packages.geopandas
-- python313Packages.geoparquet
-- python313Packages.inequality
-- python313Packages.libpysal
-- python313Packages.mapclassify
-- python313Packages.momepy
-- python313Packages.msticpy
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.odc-stac
-- python313Packages.osmnx
-- python313Packages.pandera
-- python313Packages.plotnine
-- python313Packages.pyogrio
-- python313Packages.streamlit-folium
-- python313Packages.wktutils
-- python314Packages.bsuite
-- python314Packages.folium
-- python314Packages.geoarrow-pyarrow
-- python314Packages.geodatasets
-- python314Packages.geopandas
-- python314Packages.geoparquet
-- python314Packages.inequality
-- python314Packages.libpysal
-- python314Packages.mapclassify
-- python314Packages.momepy
-- python314Packages.msticpy
-- python314Packages.odc-geo
-- python314Packages.odc-loader
-- python314Packages.odc-stac
-- python314Packages.osmnx
-- python314Packages.pandera
-- python314Packages.plotnine
-- python314Packages.pyogrio
-- python314Packages.streamlit-folium
-- python314Packages.wktutils
+- python314Packages.pdfplumber
+- python314Packages.peacasso
+- python314Packages.peft
+- python314Packages.pepit
+- python314Packages.pgmpy
+- python314Packages.piano-transcription-inference
+- python314Packages.pocket-tts
+- python314Packages.pomegranate
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-pipeline
+- python314Packages.pyg-lib
+- python314Packages.pylance
+- python314Packages.pymoo
+- python314Packages.pypasser
+- python314Packages.pyro-ppl
+- python314Packages.pyseries
+- python314Packages.pytorch-bench
+- python314Packages.pytorch-lightning
+- python314Packages.pytorch-memlab
+- python314Packages.pytorch-metric-learning
+- python314Packages.pytorch-msssim
+- python314Packages.pytorch-pfn-extras
+- python314Packages.pytorch-tabnet
+- python314Packages.pytorch-tokenizers
+- python314Packages.pytorch3d
+- python314Packages.pytorchviz
+- python314Packages.qpsolvers
+- python314Packages.quack-kernels
+- python314Packages.qutip
+- python314Packages.rerun-sdk
+- python314Packages.resize-right
+- python314Packages.rlcard
+- python314Packages.roma
+- python314Packages.rotary-embedding-torch
+- python314Packages.safetensors
+- python314Packages.sam2
+- python314Packages.scanpy
+- python314Packages.scikit-bio
+- python314Packages.scikit-survival
+- python314Packages.sentence-transformers
+- python314Packages.shap
+- python314Packages.silero-vad
+- python314Packages.skorch
+- python314Packages.slicer
+- python314Packages.smolagents
+- python314Packages.snorkel
+- python314Packages.spacy-loggers
+- python314Packages.speechbrain
+- python314Packages.speechrecognition
+- python314Packages.stanza
+- python314Packages.staticvectors
+- python314Packages.stytra
+- python314Packages.tables
+- python314Packages.tami4edgeapi
+- python314Packages.tensorboardx
+- python314Packages.tensordict
+- python314Packages.tilelang
+- python314Packages.timm
+- python314Packages.tinygrad
+- python314Packages.torch (python314Packages.torchWithoutCuda, python314Packages.torchWithoutRocm)
+- python314Packages.torch-audiomentations
+- python314Packages.torch-c-dlpack-ext
+- python314Packages.torch-cluster
+- python314Packages.torch-einops-utils
+- python314Packages.torch-ema
+- python314Packages.torch-geometric
+- python314Packages.torch-no-triton
+- python314Packages.torch-pitch-shift
+- python314Packages.torch-tb-profiler
+- python314Packages.torchWithCuda
+- python314Packages.torchWithRocm
+- python314Packages.torchWithVulkan
+- python314Packages.torchaudio
+- python314Packages.torchbench
+- python314Packages.torchcodec
+- python314Packages.torchcrepe
+- python314Packages.torchdata
+- python314Packages.torchdiffeq
+- python314Packages.torchinfo
+- python314Packages.torchio
+- python314Packages.torchlibrosa
+- python314Packages.torchmd-net
+- python314Packages.torchmetrics
+- python314Packages.torchprofile
+- python314Packages.torchsde
+- python314Packages.torchsnapshot
+- python314Packages.torchsummary
+- python314Packages.torchtitan
+- python314Packages.torchtnt
+- python314Packages.torchvision
+- python314Packages.trainer
+- python314Packages.transformers
+- python314Packages.treescope
+- python314Packages.trl
+- python314Packages.ttach
+- python314Packages.txtai
+- python314Packages.ultralytics
+- python314Packages.ultralytics-thop
+- python314Packages.unstructured-inference
+- python314Packages.viser
+- python314Packages.wandb
+- python314Packages.webdataset
+- python314Packages.whisperx
+- python314Packages.x-transformers
+- python314Packages.xarray-einstats
+- python314Packages.xformers
+- python314Packages.xgrammar
+- ramalama
+- rembg
+- rlama
+- tests.home-assistant-components.tami4
+- tocpdf
+- tts
+- unbook
+- unstructured-api
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- whisper-ctranslate2
+- witnessme
+- wyoming-faster-whisper
+- wyoming-piper
