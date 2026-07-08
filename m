@@ -1,17 +1,30 @@
-From: "Sped0n" <Sped0n@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diun: fix env.CGO_ENABLED set to "" instead of 0
-Date: Wed, 08 Jul 2026 13:26:23 +0000
-Message-ID: <539595.r4654554222@nixpkgs.nixlore.dev>
-In-Reply-To: <539595@nixpkgs.nixlore.dev>
-References: <539595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goda: 0.9.3 -> 0.9.4
+Date: Wed, 08 Jul 2026 13:29:56 +0000
+Message-ID: <539575.c4915297554@nixpkgs.nixlore.dev>
+In-Reply-To: <539575@nixpkgs.nixlore.dev>
+References: <539575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539595#pullrequestreview-4654554222
-X-GitHub-Login: Sped0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539575#issuecomment-4915297554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@michaeladler wants to merge this PR.
 
-Reviewed-by: Sped0n <Sped0n@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: michaeladler is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: michaeladler is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
