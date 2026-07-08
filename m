@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aver: init at 0.26.0
-Date: Wed, 08 Jul 2026 15:37:48 +0000
-Message-ID: <539018.r4655696647@nixpkgs.nixlore.dev>
-In-Reply-To: <539018@nixpkgs.nixlore.dev>
-References: <539018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: allow overriding default ssh opts via environment
+Date: Wed, 08 Jul 2026 15:40:47 +0000
+Message-ID: <538973.merged.1783525247@nixpkgs.nixlore.dev>
+In-Reply-To: <538973@nixpkgs.nixlore.dev>
+References: <538973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539018#pullrequestreview-4655696647
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538973
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Merged into staging-nixos as dd1d5d8ef613d1559ae541d604edb2c0f91d265b.
