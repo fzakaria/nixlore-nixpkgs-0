@@ -1,27 +1,30 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krunkit: 1.2.2 -> 1.3.2
-Date: Wed, 08 Jul 2026 02:26:33 +0000
-Message-ID: <537958.rc3540837433@nixpkgs.nixlore.dev>
-In-Reply-To: <537958.patch.c8d9891922cf@nixpkgs.nixlore.dev>
-References: <537958@nixpkgs.nixlore.dev> <537958.patch.c8d9891922cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] gpclient: 2.5.1 -> 2.6.4
+Date: Wed, 08 Jul 2026 02:30:59 +0000
+Message-ID: <537982.c4910852167@nixpkgs.nixlore.dev>
+In-Reply-To: <537982@nixpkgs.nixlore.dev>
+References: <537982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537958#discussion_r3540837433
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537982#issuecomment-4910852167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krunkit/package.nix b/pkgs/by-name/kr/krunkit/package.nix
-> @@ -52,15 +52,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    );
->      updateScript = nix-update-script { };
->    };
->  
->    meta = {
->      description = "Launch configurable virtual machines with libkrun";
-> -    homepage = "https://github.com/containers/krunkit";
-> +    homepage = "https://github.com/libkrun/krunkit";
+@booxter wants to merge this PR.
 
-This _could_ too.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: booxter is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
