@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] espeak{edit,-classic}: move to by-name/, add missing runHooks
-Date: Wed, 08 Jul 2026 20:43:20 +0000
-Message-ID: <539391.merged.1783543400@nixpkgs.nixlore.dev>
-In-Reply-To: <539391@nixpkgs.nixlore.dev>
-References: <539391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marge-bot: specify correct dependencies
+Date: Wed, 08 Jul 2026 20:43:29 +0000
+Message-ID: <539407.r4657770393@nixpkgs.nixlore.dev>
+In-Reply-To: <539407@nixpkgs.nixlore.dev>
+References: <539407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539391
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539407#pullrequestreview-4657770393
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d7d33d7bfe5cdaed80df0a80dacffca27a55ee2.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
