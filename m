@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-06-29 -> sdk-v0.0.5-unstable-2026-07-07
-Date: Wed, 08 Jul 2026 07:56:14 +0000
-Message-ID: <539417.c4912610381@nixpkgs.nixlore.dev>
-In-Reply-To: <539417@nixpkgs.nixlore.dev>
-References: <539417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.30.3 -> 1.31.0
+Date: Wed, 08 Jul 2026 07:57:34 +0000
+Message-ID: <539427.merged.1783497454@nixpkgs.nixlore.dev>
+In-Reply-To: <539427@nixpkgs.nixlore.dev>
+References: <539427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539417#issuecomment-4912610381
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539427
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e9ac6c058ac7e2994e98d117541e71370a111ba9.
