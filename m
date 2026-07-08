@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kew: 4.0.0 -> 4.1.8
-Date: Wed, 08 Jul 2026 22:29:53 +0000
-Message-ID: <539735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kew: 4.0.0 -> 4.1.8
+Date: Wed, 08 Jul 2026 22:29:54 +0000
+Message-ID: <539735.patch.cfd9a687d6c3@nixpkgs.nixlore.dev>
+In-Reply-To: <539735@nixpkgs.nixlore.dev>
+References: <539735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539735/commits/cfd9a687d6c351c03ede3555f614bfa7a6b1df3d
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://codeberg.org/ravachol/kew/releases/tag/v4.1.8
 Diff: https://codeberg.org/ravachol/kew/compare/v4.0.0...v4.1.8
-
- `PREFIX` needs to be set before the install phase, see https://codeberg.org/ravachol/kew/issues/214#issuecomment-18428126. 
-
-Supersedes: #538731
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539735
-base-commit: 4f63f39545746aa3c539abe85165e84e8ff0c3db
+ pkgs/by-name/ke/kew/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+index ee65e8acfc15..18c673079514 100644
+--- a/pkgs/by-name/ke/kew/package.nix
++++ b/pkgs/by-name/ke/kew/package.nix
+@@ -34,13 +34,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kew";
+-  version = "4.0.0";
++  version = "4.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ravachol";
+     repo = "kew";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DtYiqAM5q6H5f1s39CMO/kA1tPFvwcmzS31gZqPz8MQ=";
++    hash = "sha256-qT1hroZPmZezAQ1PzpDMLDgN8PufwbFtuIYGqvAcvNo=";
+   };
+ 
+   postPatch = ''
+@@ -83,9 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
+   installFlags = [
+     "MAN_DIR=${placeholder "out"}/share/man"
+-    "PREFIX=${placeholder "out"}"
+   ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
