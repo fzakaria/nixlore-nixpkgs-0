@@ -1,19 +1,33 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: fix rendering issue with non-C numeric locales
-Date: Wed, 08 Jul 2026 03:39:32 +0000
-Message-ID: <539455.r4650715005@nixpkgs.nixlore.dev>
-In-Reply-To: <539455@nixpkgs.nixlore.dev>
-References: <539455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: 2.7.3 -> 2.8.0
+Date: Wed, 08 Jul 2026 03:40:50 +0000
+Message-ID: <539119.r4650719368@nixpkgs.nixlore.dev>
+In-Reply-To: <539119@nixpkgs.nixlore.dev>
+References: <539119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539455#pullrequestreview-4650715005
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539119#pullrequestreview-4650719368
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+## `nixpkgs-review` result
 
-Please target `release-26.05` instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539119`
+Commit: `5ee9618378131cddda2f598503c93e589346c9c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- step-kms-plugin
+- yubihsm-setup
+- yubihsm-shell
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
