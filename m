@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.configargparse: 1.7.1 -> 1.7.5
-Date: Wed, 08 Jul 2026 08:20:21 +0000
-Message-ID: <539414.r4652208752@nixpkgs.nixlore.dev>
-In-Reply-To: <539414@nixpkgs.nixlore.dev>
-References: <539414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: 1.34.6 -> 1.34.7
+Date: Wed, 08 Jul 2026 08:25:08 +0000
+Message-ID: <539085.c4912835248@nixpkgs.nixlore.dev>
+In-Reply-To: <539085@nixpkgs.nixlore.dev>
+References: <539085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539414#pullrequestreview-4652208752
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539085#issuecomment-4912835248
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+I suppose we should get that to `staging-next-26.05` fast.  (and `staging` as well)
