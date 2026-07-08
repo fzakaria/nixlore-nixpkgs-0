@@ -1,184 +1,146 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.fiona: cleanup, fix
-Date: Wed, 08 Jul 2026 20:06:31 +0000
-Message-ID: <539704.patch.f4d247907160@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pyogrio: 0.12.1 -> 0.13.0
+Date: Wed, 08 Jul 2026 20:06:32 +0000
+Message-ID: <539704.patch.149a0aa13b64@nixpkgs.nixlore.dev>
 In-Reply-To: <539704@nixpkgs.nixlore.dev>
 References: <539704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539704/commits/f4d2479071604c8f6e958d05553d8ace5aa6e678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539704/commits/149a0aa13b6447e4c1ddd235fd37a5d470b34719
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fiona/default.nix          | 103 ++++++------------
- 1 file changed, 31 insertions(+), 72 deletions(-)
+Diff: https://github.com/geopandas/pyogrio/compare/v0.12.1...v0.13.0
 
-diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
-index 04db9811aa1d..53ff21fdfa53 100644
---- a/pkgs/development/python-modules/fiona/default.nix
-+++ b/pkgs/development/python-modules/fiona/default.nix
-@@ -25,9 +25,10 @@
-   pytestCheckHook,
-   pytz,
-   snuggs,
-+  versionCheckHook,
+Changelog: https://github.com/geopandas/pyogrio/blob/v0.13.0/CHANGES.md
+---
+ .../python-modules/pyogrio/default.nix        | 72 +++++++++++++------
+ 1 file changed, 52 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyogrio/default.nix b/pkgs/development/python-modules/pyogrio/default.nix
+index fe5268a592a6..b96626ec76e7 100644
+--- a/pkgs/development/python-modules/pyogrio/default.nix
++++ b/pkgs/development/python-modules/pyogrio/default.nix
+@@ -2,55 +2,74 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pytestCheckHook,
++  gdal,
+ 
+-  certifi,
++  # build-system
+   cython,
+-  gdal,
+-  numpy,
+-  packaging,
+   setuptools,
+   versioneer,
+-  wheel,
++
++  # dependencies
++  certifi,
++  numpy,
++  packaging,
++
++  # tests
++  fiona,
++  pandas,
++  pytest-benchmark,
++  pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "fiona";
-   version = "1.10.1";
+   pname = "pyogrio";
+-  version = "0.12.1";
++  version = "0.13.0";
    pyproject = true;
-@@ -35,18 +36,20 @@ buildPythonPackage rec {
++  __structuredAttrs = true;
+ 
    src = fetchFromGitHub {
-     owner = "Toblerity";
-     repo = "Fiona";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-5NN6PBh+6HS9OCc9eC2TcBvkcwtI4DV8qXnz4tlaMXc=";
+     owner = "geopandas";
+     repo = "pyogrio";
+-    tag = "v${version}";
+-    hash = "sha256-c3bd8gxsHCzLKmy8baiIUbTXzZWms/NlDg7Az6TWrfM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9WaJMrh3FN4hWpdGNq2TynoLqT91tLQ7iTTl/NWYQTI=";
    };
  
    postPatch = ''
      substituteInPlace pyproject.toml \
-       --replace-fail "cython~=3.0.2" cython
--
-+  ''
-+  +
-     # pyparsing deprecated parseString in favor of parse_string
--    substituteInPlace fiona/fio/features.py fiona/_vendor/snuggs.py \
--      --replace-fail parseString parse_string
--  '';
-+    ''
-+      substituteInPlace fiona/fio/features.py fiona/_vendor/snuggs.py \
-+        --replace-fail parseString parse_string
-+    '';
+-      --replace-fail "versioneer[toml]==0.28" "versioneer[toml]"
++      --replace-fail \
++        "versioneer[toml]==0.28" \
++        "versioneer[toml]"
+   '';
  
-   build-system = [
+-  nativeBuildInputs = [
++  build-system = [
      cython
-@@ -72,17 +75,21 @@ buildPythonPackage rec {
-     s3 = [ boto3 ];
-   };
- 
-+  pythonImportsCheck = [ "fiona" ];
+-    gdal # for gdal-config
+     setuptools
+     versioneer
+-    wheel
++  ];
 +
-   nativeCheckInputs = [
-     fsspec
-     pytestCheckHook
-     pytz
-     shapely
-     snuggs
-+    versionCheckHook
-   ]
--  ++ optional-dependencies.s3;
-+  ++ finalAttrs.passthru.optional-dependencies.s3;
++  nativeBuildInputs = [
++    gdal # for gdal-config
+   ];
  
-+  # prevent importing local fiona
+   buildInputs = [ gdal ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     certifi
+     numpy
+     packaging
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "pyogrio" ];
++
++  nativeCheckInputs = [
++    fiona
++    pandas
++    pytestCheckHook
++    pytest-benchmark
++  ];
+ 
    preCheck = ''
--    rm -r fiona # prevent importing local fiona
-+    rm -r fiona
+-    python setup.py build_ext --inplace
++    rm pyogrio/__init__.py
    '';
  
    disabledTestMarks = [
-@@ -91,84 +98,36 @@ buildPythonPackage rec {
-     "gdal"
+@@ -58,13 +77,26 @@ buildPythonPackage rec {
+     "network"
    ];
  
-+  pytestFlags = [
-+    # UserWarning: The parameter --where is used more than once. Remove its duplicate as parameters should be unique.
-+    "-Wignore::UserWarning"
+-  pythonImportsCheck = [ "pyogrio" ];
++  disabledTests = [
++    # Circular dependencies with geopandas
++    "test_detect_zip_path"
++    "test_path_absolute"
++    "test_path_relative_dataframe"
++    "test_uri_local_file_dataframe"
++    "test_vsi_handling_read_dataframe"
++    "test_zip_path_dataframe"
 +  ];
 +
-   disabledTests = [
-     # Some tests access network, others test packaging
-     "http"
-     "https"
-     "wheel"
- 
--    # see: https://github.com/Toblerity/Fiona/issues/1273
--    "test_append_memoryfile_drivers"
-+    # AssertionError: assert """"bool": true""" in data
-+    "test_write_bool_subtype"
- 
--    # AssertionError CLI exists with non-zero error code
--    # This is a regression introduced by https://github.com/NixOS/nixpkgs/pull/448189
--    "test_bbox_json_yes"
--    "test_bbox_no"
--    "test_bbox_where"
--    "test_bbox_yes"
--    "test_bbox_yes_two_files"
--    "test_bool_seq"
--    "test_bounds_explode_with_obj"
--    "test_calc_seq"
--    "test_collect_ld"
--    "test_collect_no_rs"
--    "test_collect_noparse"
--    "test_collect_noparse_records"
--    "test_collect_noparse_rs"
--    "test_collect_rec_buffered"
--    "test_collect_rs"
--    "test_creation_options"
--    "test_different_crs"
--    "test_distrib"
--    "test_distrib_no_rs"
--    "test_dst_crs_default_to_src_crs"
--    "test_dst_crs_epsg3857"
--    "test_dst_crs_no_src"
--    "test_existing_property"
--    "test_explode"
--    "test_explode_output_rs"
--    "test_explode_pp"
--    "test_explode_with_id"
--    "test_filter"
--    "test_fio_load_layer"
--    "test_fio_load_layer_append"
--    "test_load__auto_detect_format"
--    "test_load__auto_detect_format"
--    "test_load__auto_detect_format"
--    "test_load__auto_detect_format"
--    "test_load__auto_detect_format"
--    "test_map_count"
--    "test_multi_layer"
--    "test_one"
--    "test_precision"
--    "test_reduce_area"
--    "test_reduce_area"
--    "test_reduce_union"
--    "test_reduce_union_zip_properties"
--    "test_seq"
--    "test_seq"
--    "test_seq_no_rs"
--    "test_seq_rs"
--    "test_seq_rs"
--    "test_two"
--    "test_vfs"
--    "test_where_no"
--    "test_where_yes"
--    "test_where_yes_two_files"
--    "test_with_id"
--    "test_with_obj"
--  ];
-+    # AssertionError: assert '"coordinates": [ [ [ -111.74, 42.0 ], [ -111.66, 42.0 ]' in f.read(2000)
-+    "test_open_kwargs"
- 
--  pythonImportsCheck = [ "fiona" ];
-+    # fiona.errors.DatasetDeleteError: Driver does not support dataset removal operation
-+    "test_remove"
- 
--  doInstallCheck = true;
-+    # see: https://github.com/Toblerity/Fiona/issues/1273
-+    "test_append_memoryfile_drivers"
++  disabledTestPaths = [
++    # NameError: name 'shapely' is not defined
++    "pyogrio/tests/test_geopandas_io.py"
 +  ];
  
    meta = {
--    changelog = "https://github.com/Toblerity/Fiona/blob/${src.rev}/CHANGES.txt";
-     description = "OGR's neat, nimble, no-nonsense API for Python";
-+    changelog = "https://github.com/Toblerity/Fiona/blob/${finalAttrs.src.tag}/CHANGES.txt";
-     mainProgram = "fio";
-     homepage = "https://fiona.readthedocs.io/";
-     license = lib.licenses.bsd3;
+     description = "Vectorized spatial vector file format I/O using GDAL/OGR";
+     homepage = "https://pyogrio.readthedocs.io/";
+-    changelog = "https://github.com/geopandas/pyogrio/blob/${src.tag}/CHANGES.md";
++    changelog = "https://github.com/geopandas/pyogrio/blob/${finalAttrs.src.tag}/CHANGES.md";
+     license = lib.licenses.mit;
      teams = [ lib.teams.geospatial ];
    };
 -}
