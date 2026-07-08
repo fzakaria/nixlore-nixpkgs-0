@@ -1,49 +1,45 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aiden.schembri.23@um.edu.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmotor: 0.6.1 -> 0.6.2
-Date: Wed, 08 Jul 2026 09:00:39 +0000
-Message-ID: <539519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmotor: 0.6.1 -> 0.6.2
+Date: Wed, 08 Jul 2026 09:00:40 +0000
+Message-ID: <539519.patch.eae90b243f97@nixpkgs.nixlore.dev>
+In-Reply-To: <539519@nixpkgs.nixlore.dev>
+References: <539519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539519/commits/eae90b243f97efd238318675c6569bf4ca9ada2e
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/reilleya/openMotor/releases/tag/v0.6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539519
-base-commit: 7de9926b004901f172e4fc5a1ea72da556267c3b
+ pkgs/by-name/op/openmotor/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openmotor/package.nix b/pkgs/by-name/op/openmotor/package.nix
+index e06ef932f2c1..1b29e1c4918f 100644
+--- a/pkgs/by-name/op/openmotor/package.nix
++++ b/pkgs/by-name/op/openmotor/package.nix
+@@ -11,16 +11,20 @@
+   nix-update-script,
+ }:
+ 
++let
++  # openMotor does not use QtPdf, which pulls in QtWebEngine.
++  pyqt6 = python3Packages.pyqt6.override { withPdf = false; };
++in
+ python3Packages.buildPythonApplication rec {
+   pname = "openmotor";
+-  version = "0.6.1";
++  version = "0.6.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "reilleya";
+     repo = "openMotor";
+     tag = "v${version}";
+-    hash = "sha256-5b/Q/qjd2EH+OG6pAZhPTnEnFy0e/reBH8sIH0DZORo=";
++    hash = "sha256-DPEC0nW2z7kuOAZE6ZWk1Ge+cx2V9XdwjWMDOcKPLdY=";
+   };
+ 
+   patches = [
