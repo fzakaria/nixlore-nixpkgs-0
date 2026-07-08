@@ -1,44 +1,54 @@
-From: "yaaaarn" <30006414+yaaaarn@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fast: 0-unstable-2026-07-08 -> 0.1.0
-Date: Wed, 08 Jul 2026 03:12:25 +0000
-Message-ID: <539449.patch.36e01a3c1239@nixpkgs.nixlore.dev>
-In-Reply-To: <539449@nixpkgs.nixlore.dev>
-References: <539449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxfont_2: 2.0.7 -> 2.0.8
+Date: Wed, 08 Jul 2026 03:13:38 +0000
+Message-ID: <539450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539449/commits/36e01a3c12394f32fdc94832c81c0885b267e109
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539450
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fast/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+announcement: https://lists.x.org/archives/xorg-announce/2026-July/003715.html
+advisory: https://lists.x.org/archives/xorg-announce/2026-July/003714.html
 
-diff --git a/pkgs/by-name/fa/fast/package.nix b/pkgs/by-name/fa/fast/package.nix
-index ce855a668197..61f77ee46591 100644
---- a/pkgs/by-name/fa/fast/package.nix
-+++ b/pkgs/by-name/fa/fast/package.nix
-@@ -3,17 +3,17 @@
-   buildGoModule,
-   fetchFromGitHub,
- }:
--buildGoModule {
-+buildGoModule rec {
-   pname = "fast";
--  version = "0-unstable-2026-07-08";
-+  version = "0.1.0";
- 
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "maaslalani";
-     repo = "fast";
--    rev = "67b965563bc80f35533ee033a5e4243a40a0b6a7";
--    hash = "sha256-1O80kvCndCHwnjsr9HwnWAZJADu7H8JfImyNUVMbDTA=";
-+    tag = "v${version}";
-+    hash = "sha256-/Li5AAuuHkVqJzmh38g5CPQXWj4RY0TRwvtjlpydosg=";
-   };
- 
-   vendorHash = "sha256-YSjJ8NOL97hXZLnfGYIjoKmARv+gWOsv+5qkl9konnA=";
+Fixes: CVE-2026-56001, CVE-2026-56002, CVE-2026-56003
+
+we're not sure on whether we should backport this or try to pick the patches. as per the release announcement, this comes with "the removal of a decades-obsolete compat API.", but we don't know if that's likely to cause issues. would appreciate the judgement of others, we can try to do either :)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539450
+base-commit: 41c8b60446f481bcfa26eb970570a97a4ad5fb14
