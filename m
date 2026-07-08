@@ -1,40 +1,28 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "treierxyz" <treierxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Wed, 08 Jul 2026 20:56:02 +0000
-Message-ID: <539715.patch.0f0348e285e9@nixpkgs.nixlore.dev>
-In-Reply-To: <539715@nixpkgs.nixlore.dev>
-References: <539715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
+Date: Wed, 08 Jul 2026 20:56:28 +0000
+Message-ID: <539709.c4919131518@nixpkgs.nixlore.dev>
+In-Reply-To: <539709@nixpkgs.nixlore.dev>
+References: <539709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539715/commits/0f0348e285e9dbe011f695232891249610745ee9
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#issuecomment-4919131518
+X-GitHub-Login: treierxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5e596553f08b..6f11a06ba4fb 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -363,7 +363,8 @@
-       ];
-     "aqvify" =
-       ps: with ps; [
--      ]; # missing inputs: pyaqvify
-+        pyaqvify
-+      ];
-     "aranet" =
-       ps: with ps; [
-         aioesphomeapi
-@@ -7842,6 +7843,7 @@
-     "apsystems"
-     "aquacell"
-     "aqualogic"
-+    "aqvify"
-     "aranet"
-     "arcam_fmj"
-     "arve"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539709`
+Commit: `162d3dd5deeac5e1fb0aff454058104d2a6a3a0d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ancient
+- ocp
