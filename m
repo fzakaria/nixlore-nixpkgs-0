@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_home-assistant-custom-components.versatile?= =?utf-8?q?=5Fthermostat_9.3.3_=E2=86=92_10.0.1?=
-Date: Wed, 08 Jul 2026 07:30:35 +0000
-Message-ID: <528004.closed.1783495835@nixpkgs.nixlore.dev>
-In-Reply-To: <528004@nixpkgs.nixlore.dev>
-References: <528004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geckodriver: 0.36.0 -> 0.37.0
+Date: Wed, 08 Jul 2026 09:43:53 +0000
+Message-ID: <527670.merged.1783503833@nixpkgs.nixlore.dev>
+In-Reply-To: <527670@nixpkgs.nixlore.dev>
+References: <527670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528004
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527670
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c1d8e28a53119b238a397680b4445e3781217dfb.
