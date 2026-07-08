@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: 2.44.0 -> 2.46.0
-Date: Sun, 05 Jul 2026 18:39:51 +0000
-Message-ID: <494087.closed.1783276791@nixpkgs.nixlore.dev>
-In-Reply-To: <494087@nixpkgs.nixlore.dev>
-References: <494087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimme-aws-creds: pin okta version
+Date: Wed, 08 Jul 2026 14:45:40 +0000
+Message-ID: <494062.c4916017922@nixpkgs.nixlore.dev>
+In-Reply-To: <494062@nixpkgs.nixlore.dev>
+References: <494062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494087
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494062#issuecomment-4916017922
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @jbgosselin @SuperSandro2000 can we move forward with the merge?
+
+Sorry for the long delay.
+
+I think what @FliegendeWurst is saying makes sense, we could add an okta_2 package that would be stuck to the latest v2, v2.9.13 .
+
+Additionally, I see that on master of `gimme-aws-creds`, it seems they bumped the version to v3 of the sdk. they haven't released a new version of it including this change.
