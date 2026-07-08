@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: 7.1.0 -> 7.1.0-unstable-2026-01-25
-Date: Tue, 07 Jul 2026 23:43:00 +0000
-Message-ID: <538585.r4649731945@nixpkgs.nixlore.dev>
-In-Reply-To: <538585@nixpkgs.nixlore.dev>
-References: <538585@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_google-drive-ocamlfuse:_0.7.32_=E2=86=92_0.9.0?=
+Date: Wed, 08 Jul 2026 00:55:31 +0000
+Message-ID: <538880.c4910402658@nixpkgs.nixlore.dev>
+In-Reply-To: <538880@nixpkgs.nixlore.dev>
+References: <538880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538585#pullrequestreview-4649731945
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538880#issuecomment-4910402658
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I’ve just restricted the `meta.platforms` attributes to `linux`.
