@@ -1,41 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.37.1 -> 1.37.3
-Date: Wed, 08 Jul 2026 19:49:55 +0000
-Message-ID: <539701.patch.bf0e14a7e580@nixpkgs.nixlore.dev>
-In-Reply-To: <539701@nixpkgs.nixlore.dev>
-References: <539701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 152.0.4-1 -> 152.0.5-1
+Date: Wed, 08 Jul 2026 19:52:47 +0000
+Message-ID: <539702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539701/commits/bf0e14a7e58039a803f1eb7c7c1edf46c4fd00f5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.37.1...v1.37.3
+Bot-based backport to `release-26.05`, triggered by a label in #539529.
 
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.37.3/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 7695acb24b8d..b4be151088d4 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nerva";
--  version = "1.37.1";
-+  version = "1.37.3";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gBPZSrXAm7DPxeO//To97sNyovCEJdYoaa4viCvLPME=";
-+    hash = "sha256-64ce9aoJhqRoijap//dYkhDARvbAeEn0JM21ekjtGgA=";
-   };
- 
-   vendorHash = "sha256-Z0MSD+1/1VzrJ+pz5x0JvxrCxtJe59ckaTqHK/+TVN8=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/539702
+base-commit: e6b3a6aea7758b33a91dd95385cb212087f4eb00
