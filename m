@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] lib.meta.getDarwinApp': init, add tests
-Date: Wed, 08 Jul 2026 07:57:11 +0000
-Message-ID: <539500.patch.7246360b7d58@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] lib.meta.getDarwinApp: init, add tests
+Date: Wed, 08 Jul 2026 07:57:12 +0000
+Message-ID: <539500.patch.2c2686cbbed0@nixpkgs.nixlore.dev>
 In-Reply-To: <539500@nixpkgs.nixlore.dev>
 References: <539500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500/commits/7246360b7d587d439df8d42d6847488f076e161e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500/commits/2c2686cbbed0efd15f0b1c3f657da865bb0ba0ad
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,32 +17,32 @@ This is useful for nix-darwin system.defaults.dock.persistent-apps
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
  lib/default.nix    |  1 +
- lib/meta.nix       | 48 ++++++++++++++++++++++++++++++++++++++++++++++
- lib/tests/misc.nix | 16 ++++++++++++++++
- 3 files changed, 65 insertions(+)
+ lib/meta.nix       | 36 ++++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 11 +++++++++++
+ 3 files changed, 48 insertions(+)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index 56baba8708c5..d67d80c09f81 100644
+index d67d80c09f81..a22b05d483b7 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
 @@ -452,6 +452,7 @@ let
          getLicenseFromSpdxIdOr
          getExe
          getExe'
-+        getDarwinApp'
++        getDarwinApp
+         getDarwinApp'
          ;
        inherit (self.filesystem)
-         pathType
 diff --git a/lib/meta.nix b/lib/meta.nix
-index 1defd305abc0..f943302e41f3 100644
+index f943302e41f3..c87b2d735489 100644
 --- a/lib/meta.nix
 +++ b/lib/meta.nix
-@@ -581,6 +581,54 @@ rec {
+@@ -581,6 +581,42 @@ rec {
        || throw "lib.meta.getExe': The second argument \"${y}\" is a nested path with a \"/\" character, but it should just be the name of the executable instead.";
      "${getBin x}/bin/${y}";
  
 +  /**
-+    Get the path of an darwin app for a derivation.
++    Get the path to the main darwin app of a package based on `meta.mainDarwinApp`
 +
 +    # Inputs
 +
@@ -50,79 +50,62 @@ index 1defd305abc0..f943302e41f3 100644
 +
 +    : 1\. Function argument
 +
-+    `y`
-+
-+    : 2\. Function argument
-+
 +    # Type
 +
 +    ```
-+    getDarwinApp' :: Derivation -> String -> StorePath
++    getDarwinApp :: Derivation -> StorePath
 +    ```
 +
 +    # Examples
 +    :::{.example}
-+    ## `lib.meta.getDarwinApp'` usage example
++    ## `lib.meta.getDarwinApp` usage example
 +
 +    ```nix
-+    getDarwinApp' pkgs.linear "Linear.app"
-+    => "/nix/store/z4vh6ldb2vpspv307q7mk6wazfmh5dic-linear-1.30.2/Applications/Linear.app"
-+    getDarwinApp' pkgs.vscodium "VSCodium.app"
++    getDarwinApp pkgs.vscodium
 +    => "/nix/store/0y95mgmlrs8cayv2cnj23xjfljwhlib0-vscodium-1.121.03429/Applications/VSCodium.app"
++    getDarwinApp pkgs.slack
++    => "/nix/store/g52cl8dblki8dr5bkr0vajpkralkmhi0-slack-4.49.89/Applications/Slack.app"
 +    ```
 +
 +    :::
 +  */
-+  getDarwinApp' =
-+    x: y:
-+    assert
-+      isDerivation x
-+      || throw "lib.meta.getDarwinApp': The first argument is of type ${typeOf x}, but it should be a derivation instead.";
-+    assert
-+      isString y
-+      || throw "lib.meta.getDarwinApp': The second argument is of type ${typeOf y}, but it should be a string instead.";
-+    assert
-+      lib.hasInfix "/" y == false
-+      || throw "lib.meta.getDarwinApp': The second argument \"${y}\" is a nested path with a \"/\" character, but it should just be the name of the app instead.";
-+    assert
-+      lib.hasSuffix ".app" y
-+      || throw "lib.meta.getDarwinApp': The second argument \"${y}\" must end in `.app`";
-+    "${lib.getOutput "out" x}/Applications/${y}";
++  getDarwinApp =
++    x:
++    getDarwinApp' x (
++      x.meta.mainDarwinApp or (builtins.throw "getDarwinApp: Package ${
++        lib.strings.escapeNixIdentifier x.meta.name or x.pname or x.name
++      } does not have the meta.mainDarwinApp attribute. If the package has a main darwin app, please set `meta.mainDarwinApp` in its definition to make this error go away. Otherwise, if the package does not have a main darwin app, or if you don't control its definition, use getDarwinApp' to specify the name to the program, such as lib.getDarwinApp' vscodium \"VSCodium.app\".")
++    );
 +
    /**
-     Generate [CPE parts](#var-meta-identifiers-cpeParts) from inputs. Copies `vendor` and `version` to the output, and sets `update` to `*`.
+     Get the path of an darwin app for a derivation.
  
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index cfbf0d93b2e4..8aa6cfafe9ca 100644
+index 8aa6cfafe9ca..643c3b0b8a25 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
 @@ -61,6 +61,7 @@ let
      genList
      getExe
      getExe'
-+    getDarwinApp'
++    getDarwinApp
+     getDarwinApp'
      getLicenseFromSpdxIdOr
      groupBy
-     groupBy'
-@@ -4752,6 +4753,21 @@ runTests {
+@@ -4753,6 +4754,16 @@ runTests {
  
    testGetExe'FailureSecondArg = testingThrow (getExe' { type = "derivation"; } "dir/executable");
  
-+  testGetDarwinApp'Output = {
-+    expr = getDarwinApp' {
++  testGetDarwinAppOutput = {
++    expr = getDarwinApp {
 +      type = "derivation";
 +      out = "somelonghash";
 +      bin = "somelonghash";
-+    } "app.app";
-+    expected = "somelonghash/Applications/app.app";
++      meta.mainDarwinApp = "mainDarwinApp.app";
++    };
++    expected = "somelonghash/Applications/mainDarwinApp.app";
 +  };
 +
-+  testGetDarwinApp'FailureFirstArg = testingThrow (getDarwinApp' "not a derivation" "executable");
-+
-+  testGetDarwinApp'FailureSecondArg = testingThrow (
-+    getDarwinApp' { type = "derivation"; } "dir/executable"
-+  );
-+
-   testGetLicenseFromSpdxIdOrExamples = {
-     expr = [
-       (getLicenseFromSpdxIdOr "MIT" null)
+   testGetDarwinApp'Output = {
+     expr = getDarwinApp' {
+       type = "derivation";
