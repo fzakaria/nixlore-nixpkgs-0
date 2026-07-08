@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xwayland: 24.1.12 -> 24.1.13
-Date: Wed, 08 Jul 2026 07:10:07 +0000
-Message-ID: <539488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland: 24.1.12 -> 24.1.13
+Date: Wed, 08 Jul 2026 07:10:08 +0000
+Message-ID: <539488.patch.e573bf1f2438@nixpkgs.nixlore.dev>
+In-Reply-To: <539488@nixpkgs.nixlore.dev>
+References: <539488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539488/commits/e573bf1f24384fc8f3dae354eebf4858126b7584
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539432.
+announcement: https://lists.x.org/archives/xorg-announce/2026-July/003717.html
+advisory: https://lists.x.org/archives/xorg-announce/2026-July/003716.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-55999, CVE-2026-56000
+(cherry picked from commit 74aae8a95addd05b8b78e7302d17ea30695738e3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539488
-base-commit: 27e7cf3a4647c647dec1bef9236edb92409a39f0
+ pkgs/by-name/xw/xwayland/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xw/xwayland/package.nix b/pkgs/by-name/xw/xwayland/package.nix
+index 3cbc38b3f223..b608821cbfc5 100644
+--- a/pkgs/by-name/xw/xwayland/package.nix
++++ b/pkgs/by-name/xw/xwayland/package.nix
+@@ -56,11 +56,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xwayland";
+-  version = "24.1.12";
++  version = "24.1.13";
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/xwayland-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-bfAsURuSwbmEhzTZ0bA6TCT4N1ujytpE6WhKIbX3jiE=";
++    hash = "sha256-FzrqPW95YJFkwEUo4cjkybYPzVk5HDydrUZnKX1yf7Y=";
+   };
+ 
+   postPatch = ''
