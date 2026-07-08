@@ -1,15 +1,15 @@
-From: "zacharyweiss" <zacharyweiss@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bluebubbles:_1.15.4_=E2=86=92_1.15.7?=
-Date: Wed, 08 Jul 2026 16:59:50 +0000
-Message-ID: <539381.c4917230321@nixpkgs.nixlore.dev>
-In-Reply-To: <539381@nixpkgs.nixlore.dev>
-References: <539381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.0 -> 4.4.1
+Date: Wed, 08 Jul 2026 17:09:54 +0000
+Message-ID: <539361.merged.1783530594@nixpkgs.nixlore.dev>
+In-Reply-To: <539361@nixpkgs.nixlore.dev>
+References: <539361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539381#issuecomment-4917230321
-X-GitHub-Login: zacharyweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539361
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8dbdf5680bb5cf71d2fb5b0c528d18d7bb5a52de.
