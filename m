@@ -1,27 +1,27 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "kolmodin" <kolmodin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-bin: init at 0.47.4
-Date: Wed, 08 Jul 2026 20:49:01 +0000
-Message-ID: <539710.c4919075215@nixpkgs.nixlore.dev>
-In-Reply-To: <539710@nixpkgs.nixlore.dev>
-References: <539710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.309.1 -> 0.311.1
+Date: Wed, 08 Jul 2026 20:49:06 +0000
+Message-ID: <539623.c4919075774@nixpkgs.nixlore.dev>
+In-Reply-To: <539623@nixpkgs.nixlore.dev>
+References: <539623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539710#issuecomment-4919075215
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539623#issuecomment-4919075774
+X-GitHub-Login: kolmodin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Oh, I got this error:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+$ nix-build . -A evcc.tests.evcc
+this derivation will be built:
+  /nix/store/89q63r4gi1nmlxarcjdnsbhb80c743fy-container-test-run-evcc.drv
+error: Cannot build '/nix/store/89q63r4gi1nmlxarcjdnsbhb80c743fy-container-test-run-evcc.drv'.
+       Reason: missing system features
+       Required features: {kvm, nixos-test, uid-range}
+       Available features: {benchmark, big-parallel, nixos-test, uid-range}
+```
 
-Command: `nixpkgs-review pr 539710`
-Commit: `e06dc4fce19614bc6f4d2eb642a4aa30a5980aae`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- kitty-bin
+Also, once you've started `0.311.0`, it changes the local db and `0.309.1` will fail to start.
