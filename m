@@ -1,35 +1,34 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Holiu" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xdp-tools: strip debug info from test binaries
-Date: Wed, 08 Jul 2026 10:15:02 +0000
-Message-ID: <539539.patch.4791e0e2aa38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Fix maintainer name in maintainer-list.nix
+Date: Wed, 08 Jul 2026 10:15:03 +0000
+Message-ID: <539539.patch.984418b0965e@nixpkgs.nixlore.dev>
 In-Reply-To: <539539@nixpkgs.nixlore.dev>
 References: <539539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539539/commits/4791e0e2aa381d9eec48623d0cd265604a22db68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539539/commits/984418b0965e34400f6399cc58ab148d838cb987
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xd/xdp-tools/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
-index 23e2125719e7..2f5039187884 100644
---- a/pkgs/by-name/xd/xdp-tools/package.nix
-+++ b/pkgs/by-name/xd/xdp-tools/package.nix
-@@ -92,6 +92,12 @@ stdenv.mkDerivation (finalAttrs: {
-     nuke-refs "$lib"/lib/bpf/*.o
-   '';
- 
-+  stripDebugList = [
-+    "bin"
-+    "lib"
-+    "share/xdp-tools"
-+  ];
-+
-   meta = {
-     homepage = "https://github.com/xdp-project/xdp-tools";
-     description = "Library and utilities for use with XDP";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 408d0e11ef17..ef531e13ede4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11161,9 +11161,9 @@
+     github = "HolgerPeters";
+     githubId = 4097049;
+   };
+-  Holiu0618 = {
++  Holiu618 = {
+     email = "zvttt9db@anonaddy.me";
+-    github = "Holiu0618";
++    github = "Holiu618";
+     githubId = 165534185;
+     name = "Holiu";
+   };
