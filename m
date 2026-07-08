@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.meta-types: add binary either/both combinators
-Date: Wed, 08 Jul 2026 05:26:05 +0000
-Message-ID: <537659.merged.1783488365@nixpkgs.nixlore.dev>
-In-Reply-To: <537659@nixpkgs.nixlore.dev>
-References: <537659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.versatile_thermostat: 9.3.3 -> 10.0.2
+Date: Wed, 08 Jul 2026 07:05:11 +0000
+Message-ID: <538043.rc3541896362@nixpkgs.nixlore.dev>
+In-Reply-To: <538043.rc3540502367@nixpkgs.nixlore.dev>
+References: <538043@nixpkgs.nixlore.dev> <538043.rc3540502367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537659
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538043#discussion_r3541896362
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56e510df3a21a405b21b7cd729d43ea1ff5d4a99.
+> diff --git a/pkgs/development/python-modules/vtherm-api/default.nix b/pkgs/development/python-modules/vtherm-api/default.nix
+
+Done, tests are enabled now (`66 passed`).
