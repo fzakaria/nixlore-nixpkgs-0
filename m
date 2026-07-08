@@ -1,15 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apache-airflow: security issues < 3.3.0
-Date: Wed, 08 Jul 2026 18:15:29 +0000
-Message-ID: <539508.reopened.1783534529@nixpkgs.nixlore.dev>
-In-Reply-To: <539508@nixpkgs.nixlore.dev>
-References: <539508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace-bridge: 1.6.0 -> 1.6.1
+Date: Wed, 08 Jul 2026 18:47:13 +0000
+Message-ID: <539497.r4657057333@nixpkgs.nixlore.dev>
+In-Reply-To: <539497@nixpkgs.nixlore.dev>
+References: <539497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539508
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539497#pullrequestreview-4657057333
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
