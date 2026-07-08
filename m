@@ -1,69 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.3 -> 4.6.4
-Date: Wed, 08 Jul 2026 10:47:52 +0000
-Message-ID: <539548.c4914002738@nixpkgs.nixlore.dev>
-In-Reply-To: <539548@nixpkgs.nixlore.dev>
-References: <539548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-icon-theme: 8.2.0 -> 8.2.0-unstable-2026-07-06
+Date: Wed, 08 Jul 2026 10:48:20 +0000
+Message-ID: <539552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539548#issuecomment-4914002738
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539552
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Includes missing icons on GTK4 applications
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`434cc06`](https://github.com/Defelo/nixpkgs-review-gha/commit/434cc06e968970fc5328cf1fe80bc2803cb6f8a2))
+https://github.com/elementary/icons/compare/8.2.0...82b7dac6d3661d35fe3e4b32594dc7c7918028e9
 
-Command: `nixpkgs-review pr 539548 -a zipline.tests`
-Commit: [`884d4f292a515c534ebdc6aaa65eb337ba8ce399`](https://github.com/NixOS/nixpkgs/commit/884d4f292a515c534ebdc6aaa65eb337ba8ce399) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/884d4f292a515c534ebdc6aaa65eb337ba8ce399..pull/539548/head))
-Merge: [`1a89fd71284785d265d6ebc4ce1123694a62f90b`](https://github.com/NixOS/nixpkgs/commit/1a89fd71284785d265d6ebc4ce1123694a62f90b)
+## Things done
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/28936299495/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/kihj09py90knj2mqvxk4a82vbpn2cyba-vm-test-run-zipline \
-  /nix/store/23gw70ql6k58wfnzkdmzscn2ak8sf1i3-zipline-4.6.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/bhknywpwngw21dakjzp3frcb3rpnaz84-zipline-4.6.4
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- zipline
-- zipline.tests.zipline
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zipline
-:grey_question: 1 package not supported on this runner:
-
-- zipline.tests.zipline
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:grey_question: 1 package not supported on this runner:
-
-- zipline.tests.zipline
+GitHub: https://github.com/NixOS/nixpkgs/pull/539552
+base-commit: b4cb3b83dafc057758133312ddbd9afeb6eab391
