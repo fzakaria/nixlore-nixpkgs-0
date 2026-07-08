@@ -1,17 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nwchem: migrate to by-name, use strictDeps and structuredAttrs
-Date: Wed, 08 Jul 2026 08:13:15 +0000
-Message-ID: <539409.r4652159990@nixpkgs.nixlore.dev>
-In-Reply-To: <539409@nixpkgs.nixlore.dev>
-References: <539409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: 1.34.6 -> 1.34.7
+Date: Wed, 08 Jul 2026 08:17:06 +0000
+Message-ID: <539085.c4912773277@nixpkgs.nixlore.dev>
+In-Reply-To: <539085@nixpkgs.nixlore.dev>
+References: <539085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539409#pullrequestreview-4652159990
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539085#issuecomment-4912773277
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Mark parameters in callbacks as const
+> 
+> I hope we won't see much (compile-time) breakages from that.
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+We probably will, upstream has released https://github.com/c-ares/c-ares/releases/tag/v1.34.8 12 hours after this was merged to revert a breakage introduced by 1.34.7 (which at least affects nodejs)
