@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gh-dash: 4.24.1 -> 4.25.0
-Date: Wed, 08 Jul 2026 09:00:43 +0000
-Message-ID: <539515.merged.1783501243@nixpkgs.nixlore.dev>
-In-Reply-To: <539515@nixpkgs.nixlore.dev>
-References: <539515@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.js=5Fof=5Foc?= =?utf-8?q?aml:_6.4.0_=E2=86=92_6.4.1?=
+Date: Wed, 08 Jul 2026 09:03:57 +0000
+Message-ID: <539520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539520
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 86d08da023762c6cf7e01592fe3218ae8825158e.
+Bot-based backport to `release-26.05`, triggered by a label in #537652.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539520
+base-commit: 86d08da023762c6cf7e01592fe3218ae8825158e
