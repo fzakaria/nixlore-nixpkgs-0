@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pvz-portable-unwrapped: 0.1.25 -> 0.1.26
-Date: Wed, 08 Jul 2026 07:21:07 +0000
-Message-ID: <539493.patch.211b8f674c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <539493@nixpkgs.nixlore.dev>
-References: <539493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.std-uritemplate: 2.0.10 -> 2.0.11
+Date: Wed, 08 Jul 2026 07:23:35 +0000
+Message-ID: <539486.c4912373643@nixpkgs.nixlore.dev>
+In-Reply-To: <539486@nixpkgs.nixlore.dev>
+References: <539486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539493/commits/211b8f674c3acefe2f8af2493ca7b8c9a6c351ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539486#issuecomment-4912373643
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pvz-portable-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-index 3523439b45de..99ec68180031 100644
---- a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-+++ b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pvz-portable-unwrapped";
--  version = "0.1.25";
-+  version = "0.1.26";
- 
-   src = fetchFromGitHub {
-     owner = "wszqkzqk";
-     repo = "PvZ-Portable";
-     tag = finalAttrs.version;
--    hash = "sha256-ePPDzHlUu+b0bbRHSHtbgqOVrOdW3FR0WPXZM9iTKWM=";
-+    hash = "sha256-IsU/l7k7F79nfM6TYdbcofOmJKm6v55HR7HHAZc7sH0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539486`
+Commit: `c774789fb2b9c0cb4e408f796f136dc9ccd07da3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- parsedmarc (python313Packages.parsedmarc)
+- prowler
+- python313Packages.microsoft-kiota-abstractions
+- python313Packages.microsoft-kiota-authentication-azure
+- python313Packages.microsoft-kiota-http
+- python313Packages.microsoft-kiota-serialization-form
+- python313Packages.microsoft-kiota-serialization-json
+- python313Packages.microsoft-kiota-serialization-multipart
+- python313Packages.microsoft-kiota-serialization-text
+- python313Packages.msgraph-core
+- python313Packages.msgraph-sdk
+- python313Packages.std-uritemplate
+- python314Packages.microsoft-kiota-abstractions
+- python314Packages.microsoft-kiota-authentication-azure
+- python314Packages.microsoft-kiota-http
+- python314Packages.microsoft-kiota-serialization-form
+- python314Packages.microsoft-kiota-serialization-json
+- python314Packages.microsoft-kiota-serialization-multipart
+- python314Packages.microsoft-kiota-serialization-text
+- python314Packages.msgraph-core
+- python314Packages.msgraph-sdk
+- python314Packages.parsedmarc
+- python314Packages.std-uritemplate
+- scoutsuite
