@@ -1,12 +1,12 @@
 From: "bstanderline" <153822813+bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zabbix: 6.0.46 -> 6.0.47
-Date: Wed, 08 Jul 2026 08:13:21 +0000
-Message-ID: <539502.patch.4bc289c6ac9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zabbix70: 7.0.27 -> 7.0.28
+Date: Wed, 08 Jul 2026 08:13:22 +0000
+Message-ID: <539502.patch.20dc14103676@nixpkgs.nixlore.dev>
 In-Reply-To: <539502@nixpkgs.nixlore.dev>
 References: <539502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539502/commits/4bc289c6ac9d608693b3aa2a61d411c7764c3495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539502/commits/20dc14103676b1113118a9f179a1c4d5b9ac2d9b
 X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 79736b4e3979..b83e4076bb08 100644
+index b83e4076bb08..d2404b18e61d 100644
 --- a/pkgs/servers/monitoring/zabbix/versions.nix
 +++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -8,7 +8,7 @@ generic: {
-     hash = "sha256-FeTCM+Zch5IoJNAautYk80Eou7SvAhp1446Jto4T6FE=";
+@@ -4,8 +4,8 @@ generic: {
+     hash = "sha256-uouF3zlrg76SFpxk7EAn1+HsedZzGG/0gcKqqOUka+w=";
+   };
+   v70 = generic {
+-    version = "7.0.27";
+-    hash = "sha256-FeTCM+Zch5IoJNAautYk80Eou7SvAhp1446Jto4T6FE=";
++    version = "7.0.28";
++    hash = "sha256-AgomSaRQpkLD10V361g+wXX0vYXr4sPTnt45lIfh2jM=";
    };
    v60 = generic {
--    version = "6.0.46";
--    hash = "sha256-WwI1cv8iHXyOBhzBis/n0Wom9GQgFnCZoJrbOcpc4Ao=";
-+    version = "6.0.47";
-+    hash = "sha256-OxmVVCablDeDLogGq9dnNYHHfWhl3XZgoDa7oKgUuQ0=";
-   };
- }
+     version = "6.0.47";
