@@ -1,45 +1,47 @@
-From: =?utf-8?q?David_L=C3=B3pez?= <hola@devel0pez.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysail: 0.6.5 -> 0.6.6
-Date: Wed, 08 Jul 2026 06:44:35 +0000
-Message-ID: <539480.patch.47340d6fae02@nixpkgs.nixlore.dev>
-In-Reply-To: <539480@nixpkgs.nixlore.dev>
-References: <539480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig-zlint: 0.8.1 -> 0.9.0
+Date: Wed, 08 Jul 2026 06:46:28 +0000
+Message-ID: <539481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539480/commits/47340d6fae02f40bd05185c3a5704d7d93d1f8fc
-X-GitHub-Login: davidlghellin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539481
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
-index 9fabfa299b10..85970bf56c5b 100644
---- a/pkgs/development/python-modules/pysail/default.nix
-+++ b/pkgs/development/python-modules/pysail/default.nix
-@@ -13,19 +13,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysail";
--  version = "0.6.5";
-+  version = "0.6.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lakehq";
-     repo = "sail";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pCxlGCOLxupgxCtRfUSLbA88dFIWvO16fgibLmydNBQ=";
-+    hash = "sha256-DpkoC7uShuReOBN5tjvcCSH1LH/e+fj3gp47idsEGEg=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-V3FS28H+lGORTFYWaMNeLdz0s+Bv4bo3By5VlIOWiOc=";
-+    hash = "sha256-byjxrJN+Q+Rn3pq/FWXxzheZyUs+aoTvfileahqinuA=";
-   };
- 
-   # The `generate-import-lib` PyO3 feature only matters when building Windows
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539481
+base-commit: 872156da028a4f55e4a9ab74b30ff580481ea192
