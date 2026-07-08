@@ -1,32 +1,30 @@
-From: "FraioVeio" <fraiomobile@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: fix githubId for fraioveio
-Date: Wed, 08 Jul 2026 08:54:48 +0000
-Message-ID: <539517.patch.bf7b4beded24@nixpkgs.nixlore.dev>
-In-Reply-To: <539517@nixpkgs.nixlore.dev>
-References: <539517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gh-dash: 4.24.1 -> 4.25.0
+Date: Wed, 08 Jul 2026 08:55:20 +0000
+Message-ID: <539515.c4913075601@nixpkgs.nixlore.dev>
+In-Reply-To: <539515@nixpkgs.nixlore.dev>
+References: <539515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539517/commits/bf7b4beded244662017df4e945a9c629d808ce57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539515#issuecomment-4913075601
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 576a40e0be905cc8151fef3fdc44d2388dd057f2)
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bc3cf1caad59..5fcc23f9fd45 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9225,7 +9225,7 @@
-   fraioveio = {
-     email = "francesco@vecchia.lol";
-     github = "FraioVeio";
--    githubId = 181361445;
-+    githubId = 44584365;
-     name = "Francesco Vecchia";
-   };
-   franciscod = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
