@@ -1,27 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn: 6.5.0 -> 6.5.1
-Date: Wed, 08 Jul 2026 20:22:38 +0000
-Message-ID: <539399.rc3547017315@nixpkgs.nixlore.dev>
-In-Reply-To: <539399.rc3542065703@nixpkgs.nixlore.dev>
-References: <539399@nixpkgs.nixlore.dev> <539399.rc3542065703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: 3.5.0.84344 -> 3.6.1.85592
+Date: Wed, 08 Jul 2026 20:39:43 +0000
+Message-ID: <539251.c4919007370@nixpkgs.nixlore.dev>
+In-Reply-To: <539251@nixpkgs.nixlore.dev>
+References: <539251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539399#discussion_r3547017315
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539251#issuecomment-4919007370
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-vpn/darwin.nix b/pkgs/by-name/pr/proton-vpn/darwin.nix
-> @@ -31,15 +35,52 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +      fi
-> +
-> +      sri_hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash")
-> +      update-source-version proton-vpn "$version" "$sri_hash" \
-> +        --system=aarch64-darwin \
-> +        --file=./pkgs/by-name/pr/proton-vpn/darwin.nix
-> +    '';
-> +  });
+Running with no issues on NixOS x86.
 
-Mmh, looking at other sparkle based update scripts fetching metadata from the sparkle (apart from the version) is rather uncommon. I would prefer the shorter more common version.
+@NixOS/nixpkgs-merge-bot merge
