@@ -1,17 +1,20 @@
-From: "ariariarias" <ariariarias@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian: Crashes upon launch when using harper x86_64 linux
-Date: Wed, 08 Jul 2026 15:55:13 +0000
-Message-ID: <539153.c4916677210@nixpkgs.nixlore.dev>
-In-Reply-To: <539153@nixpkgs.nixlore.dev>
-References: <539153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: fix launch failure with EGL-only glew
+Date: Wed, 08 Jul 2026 16:02:37 +0000
+Message-ID: <539294.c4916743333@nixpkgs.nixlore.dev>
+In-Reply-To: <539294@nixpkgs.nixlore.dev>
+References: <539294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539153#issuecomment-4916677210
-X-GitHub-Login: ariariarias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539294#issuecomment-4916743333
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also getting the same error verbatim, though it freezes forever when trying to print stack trace for some reason. X86 AMD laptop, igpu.
+In any case I have tested now that this change indeed makes Meshlab start again, so I'll merge it since it's a straight improvement over it not starting at all.
 
-This occurs when building from the latest unstable commit for me, but pinning electron back to electron_40 (undoing #538084) fixes it.
+Linking here the other packages that do it this way:
+
+* bc2d23018611a20e9af5ef97889095869e9ac5ec openscad: override glew to disable EGL fixing build failure (#530580)
+* 64362435546190aecbd584a96038b3f4477886e9 rpcs3: override glew to disable EGL fixing build failure (#530692)
