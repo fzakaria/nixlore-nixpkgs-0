@@ -1,17 +1,15 @@
-From: "ariariarias" <ariariarias@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian: Crashes upon launch when using harper x86_64 linux
-Date: Wed, 08 Jul 2026 17:47:33 +0000
-Message-ID: <539153.c4917613592@nixpkgs.nixlore.dev>
-In-Reply-To: <539153@nixpkgs.nixlore.dev>
-References: <539153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: fix MinGW atomic runtime bootstrap
+Date: Wed, 08 Jul 2026 17:58:44 +0000
+Message-ID: <539430.c4917700528@nixpkgs.nixlore.dev>
+In-Reply-To: <539430@nixpkgs.nixlore.dev>
+References: <539430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539153#issuecomment-4917613592
-X-GitHub-Login: ariariarias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539430#issuecomment-4917700528
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I narrowed it down to an incompatibility with certain plugins. The one i found in my vault causing this was Harper, a grammar checker. That's one out of my 32 plugins, so this is likely a niche issue.
-
-Disabling the plugin or creating a new vault, everything works fine.
+linking #506348 for previous discussion. not familiar with Windows at all but the point of putting libatomic into a DSO is to ensure that the global state is unique in the process, so unless the platform is statically linked a DSO is the only safe choice (or so I thought). why is omitting the DSO safe here?
