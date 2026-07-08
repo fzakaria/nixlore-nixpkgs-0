@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport staging-next-26.05] openmpCheckPhaseHook: init
-Date: Wed, 08 Jul 2026 09:25:33 +0000
-Message-ID: <539501.merged.1783502733@nixpkgs.nixlore.dev>
-In-Reply-To: <539501@nixpkgs.nixlore.dev>
-References: <539501@nixpkgs.nixlore.dev>
+Subject: Re: calibre: Arbitrary Code Execution in Template Formatter via Book Metadata
+Date: Wed, 08 Jul 2026 09:28:41 +0000
+Message-ID: <539510.c4913368445@nixpkgs.nixlore.dev>
+In-Reply-To: <539510@nixpkgs.nixlore.dev>
+References: <539510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539501
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539510#issuecomment-4913368445
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-26.05 as a8a129ffe70466a08166648ebe07e11eb0f03b4b.
+9.10.0 has been merged with #535892 and #535897
