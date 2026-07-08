@@ -1,17 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tellico: 4.2 -> 4.2.1
-Date: Wed, 08 Jul 2026 16:13:55 +0000
-Message-ID: <538281.r4655981359@nixpkgs.nixlore.dev>
-In-Reply-To: <538281@nixpkgs.nixlore.dev>
-References: <538281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-render-docs: extend admonition support
+Date: Wed, 08 Jul 2026 20:02:45 +0000
+Message-ID: <538502.c4918734931@nixpkgs.nixlore.dev>
+In-Reply-To: <538502@nixpkgs.nixlore.dev>
+References: <538502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538281#pullrequestreview-4655981359
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538502#issuecomment-4918734931
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We have the next documentation team meeting on Wednesday, I'll add it to the agenda.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Did the docs team come to any conclusions?
