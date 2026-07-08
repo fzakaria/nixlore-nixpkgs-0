@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Tue, 07 Jul 2026 17:23:48 +0000
-Message-ID: <535735.rc3538420148@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 05:35:25 +0000
+Message-ID: <535735.rc3541452262@nixpkgs.nixlore.dev>
 In-Reply-To: <535735.rc3499134124@nixpkgs.nixlore.dev>
 References: <535735@nixpkgs.nixlore.dev> <535735.rc3499134124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#discussion_r3538420148
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#discussion_r3541452262
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,18 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++                 NULs (the empty pair terminating the needed/path-list).  */
 > ++              if (note->n_descsz > 2
 
-@domenkozar I still find this odd: It now is
-
-```
-+                 [..].  descsz >= 2 is required for the two reads
-+                 below; > 2 also rejects a bare "\0\0" descriptor carrying no
-+                 pairs.
-```
-
-I can see how the "at least 2" check is required for the `strlen`-advancing `_dl_lookup_nixos_cache` loop below to terminate correctly.
-
-But the justification to use `n_descsz > 2` instead seems handwavy to me.
-
-What would `"\0\0"` mean? If we didnt reject it here, would it be rejected somewhere else? If yes, this code should probably be just `>= 2`.
-
-Also, I smell some unwritten contracts in here between `patchelf` and this code. For example, what would `"\0"` be as a descriptor, and why would it not be valid?
+Sure, would you be happy with `>= 2` and a test?
