@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.selectel_selectel: 8.1.0 -> 8.2.1
-Date: Wed, 08 Jul 2026 19:02:51 +0000
-Message-ID: <539579.merged.1783537371@nixpkgs.nixlore.dev>
-In-Reply-To: <539579@nixpkgs.nixlore.dev>
-References: <539579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diun: fix env.CGO_ENABLED set to "" instead of 0
+Date: Wed, 08 Jul 2026 19:04:18 +0000
+Message-ID: <539595.merged.1783537458@nixpkgs.nixlore.dev>
+In-Reply-To: <539595@nixpkgs.nixlore.dev>
+References: <539595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539595
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcfca2feda62e215fe157090bd53206ab5e8af09.
+Merged into master as 780ab7c615f336fb757bc436d358bafd7ddbed87.
