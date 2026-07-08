@@ -1,61 +1,47 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.142.5 -> 0.144.1
-Date: Wed, 08 Jul 2026 14:30:32 +0000
-Message-ID: <539632.patch.4e6c396fbc09@nixpkgs.nixlore.dev>
-In-Reply-To: <539632@nixpkgs.nixlore.dev>
-References: <539632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.telegraph: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Wed, 08 Jul 2026 14:33:18 +0000
+Message-ID: <539630.c4915900173@nixpkgs.nixlore.dev>
+In-Reply-To: <539630@nixpkgs.nixlore.dev>
+References: <539630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539632/commits/4e6c396fbc0974adf2d938594afe665df15999fd
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539630#issuecomment-4915900173
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index bb15ec6f77af..6fa2aff8ea20 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -26,29 +26,34 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.142.5";
-+  version = "0.144.1";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-Ua1UVArTvjHcg3bPK1FYyShYiIUH3AOxtoUTvA4UZwU=";
-+    hash = "sha256-KHgrqIZyAmLhTZSRYbb7huBO8neOib/B1Vx/oPW2nEU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-1gDiCB3Nf/0aIm+EoL3g9C0xbCi3cv6TfH5VytjJpOY=";
-+  cargoHash = "sha256-S4dsZXfmKvJItL2XYKyxfhqdCMATEG6oPjrtVRwkuYc=";
- 
-   __structuredAttrs = true;
- 
--  # Match upstream's release build for the codex binary only.
-+  # Match upstream's release build for the codex binary, plus its
-+  # codex-code-mode-host runtime companion for out-of-process V8 execution.
-   cargoBuildFlags = [
-     "--package"
-     "codex-cli"
-+    "--package"
-+    "codex-code-mode-host"
-   ];
-   cargoCheckFlags = [
-     "--package"
-     "codex-cli"
-+    "--package"
-+    "codex-code-mode-host"
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 539630`
+Commit: [`4be036d83e49ad5b2c78babb8faa548527e847f1`](https://github.com/NixOS/nixpkgs/commit/4be036d83e49ad5b2c78babb8faa548527e847f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4be036d83e49ad5b2c78babb8faa548527e847f1..pull/539630/head))
+Merge: [`25f0cb3e2773f5d712c1713592047762b3267142`](https://github.com/NixOS/nixpkgs/commit/25f0cb3e2773f5d712c1713592047762b3267142)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/28950370994/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.telegraph
+- python314Packages.telegraph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.telegraph
+- python314Packages.telegraph
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.telegraph
+- python314Packages.telegraph
