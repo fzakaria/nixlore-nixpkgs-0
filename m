@@ -1,34 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "partisani" <partisani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hk: 1.48.0 -> 1.50.0
-Date: Wed, 08 Jul 2026 17:29:22 +0000
-Message-ID: <539640.c4917464655@nixpkgs.nixlore.dev>
-In-Reply-To: <539640@nixpkgs.nixlore.dev>
-References: <539640@nixpkgs.nixlore.dev>
+Subject: Build failure: ttf-envy-code-r
+Date: Wed, 08 Jul 2026 17:31:32 +0000
+Message-ID: <539675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539640#issuecomment-4917464655
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539675
+X-GitHub-Login: partisani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne wants to merge this PR.
+### Nixpkgs version
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Br1ght0ne is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Br1ght0ne is a maintainer of all touched packages on the master branch.
+- Unstable (26.11)
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - typedrat
+### Steps to reproduce
 
-:x: Pull Request could not be merged (#305350)
+* try to build `ttf-envy-code-r`
+* done
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+couldn't search for it due to an error in the hydra web ui
+
+### Relevant log output
+
+```console
+none
+```
+
+### Additional context
+
+the current url for downloading Envy Code R is: https://dl.damieng.com/fonts/original/EnvyCodeR-PR7.zip
+
+the url that used to host Envy Code R was: https://download.damieng.com/fonts/original/EnvyCodeR-PR7.zip
+
+i tried submitting a pr but i couldn't test it, as the unstable branch had some problems with firefox compilation...
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.12-zen1, NixOS, 26.11 (Zokor), 26.11.20260616.567a49d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/pfwrb65dsv8phlsf1m98bvz11cvgb290-source`
+
+### Notify maintainers
+
+* no mantainers (i'd like being one)
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/539675
