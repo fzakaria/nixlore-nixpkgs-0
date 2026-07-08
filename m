@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql18Packages.plpython3: ModuleNotFoundError when trying to use any python module
-Date: Wed, 08 Jul 2026 21:07:11 +0000
-Message-ID: <539578.c4919216308@nixpkgs.nixlore.dev>
-In-Reply-To: <539578@nixpkgs.nixlore.dev>
-References: <539578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.212 -> 0.0.216
+Date: Wed, 08 Jul 2026 21:08:25 +0000
+Message-ID: <539696.r4657918510@nixpkgs.nixlore.dev>
+In-Reply-To: <539696@nixpkgs.nixlore.dev>
+References: <539696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539578#issuecomment-4919216308
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539696#pullrequestreview-4657918510
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in #539717.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
