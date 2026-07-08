@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: fix githubId for fraioveio
-Date: Wed, 08 Jul 2026 13:25:02 +0000
-Message-ID: <539517.merged.1783517102@nixpkgs.nixlore.dev>
-In-Reply-To: <539517@nixpkgs.nixlore.dev>
-References: <539517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: fix riscv64-linux build
+Date: Wed, 08 Jul 2026 13:45:58 +0000
+Message-ID: <539503.c4915442430@nixpkgs.nixlore.dev>
+In-Reply-To: <539503@nixpkgs.nixlore.dev>
+References: <539503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539517
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539503#issuecomment-4915442430
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 866dd157fa7e2a95a7ed0cf9ed740a9e11fec428.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539503 --package nodejs-slim`
+Commit: `a6110e0e9fbb981b4c85fd5f65074eb304bfdd6b`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nodejs-slim
