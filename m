@@ -1,103 +1,30 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "torstenboettjer" <torstenboettjer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2026-06-25 -> 7.0.2
-Date: Wed, 08 Jul 2026 16:26:45 +0000
-Message-ID: <539661.patch.37cee940fb61@nixpkgs.nixlore.dev>
-In-Reply-To: <539661@nixpkgs.nixlore.dev>
-References: <539661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rescile-ce: init at 0.1.185
+Date: Wed, 08 Jul 2026 16:31:13 +0000
+Message-ID: <539662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539661/commits/37cee940fb6189f93930800d9cddfe0ef75c72f8
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539662
+X-GitHub-Login: torstenboettjer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/typescript-go/compare/c080da62e73c5ea066b381303c74ae00b53368ac...typescript/v7.0.2
+### Description
+This PR introduces `rescile-ce` (Rescile Community Edition) at version `0.1.185`. It is a unified configuration server engineered for hybrid cloud automation.
 
-Changelog: https://github.com/microsoft/typescript-go/releases/tag/typescript/v7.0.2
+As the upstream build system for this tool is not fully open-sourced yet, this package securely targets the official pre-compiled release binaries. It handles cross-platform targeting for:
+- `x86_64-linux` (properly patched with an ELF interpreter and rpath settings via `patchelf`)
+- `aarch64-darwin` (macOS Apple Silicon)
+
+The package structure follows the modern RFC 140 standard inside `pkgs/by-name/`.
+
+### Checklist
+- [x] Tested using sandbox layout (`nix-build -A rescile-ce`)
+- [x] Verified structure with the `by-name` placement script
+- [x] Valid metadata fields provided (`description`, `homepage`, `license`, `platforms`)
+- [x] Commit message matches formatting rules (`rescile-ce: init at 0.1.185`)
+
 ---
- pkgs/by-name/ty/typescript-go/package.nix | 34 ++++++++++++-----------
- 1 file changed, 18 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index 6c5ff963c216..dedb43a35802 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -3,6 +3,7 @@
-   buildGo126Module,
-   fetchFromGitHub,
-   _experimental-update-script-combinators,
-+  versionCheckHook,
-   nix-update-script,
-   writeShellApplication,
-   nix,
-@@ -13,19 +14,19 @@
- let
-   buildGoModule = buildGo126Module;
- in
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "typescript-go";
--  version = "0-unstable-2026-06-25";
-+  version = "7.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "c080da62e73c5ea066b381303c74ae00b53368ac";
--    hash = "sha256-B8CktiQg+JJKE6Lb19LgpAluXI2+ubo5dikEhQQxDs8=";
-+    tag = "typescript/v${finalAttrs.version}";
-+    hash = "sha256-fRejdQSwaxSS2pjHrbJO2CQgZS5lWJmBNEM/TgbJTJ8=";
-     fetchSubmodules = false;
-   };
- 
--  vendorHash = "sha256-RKlkRodWH6DaAi1CZziBgIOfzFLm8aih+a0kHNekf5U=";
-+  vendorHash = "sha256-q6dMb2ab4uZ3GTrcA7v2JzfmOM+ZzBcJN6gKOpLfM/k=";
- 
-   ldflags = [
-     "-s"
-@@ -38,21 +39,21 @@ buildGoModule {
-     "cmd/tsgo"
-   ];
- 
--  doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--
--    version="$("$out/bin/tsgo" --version)"
--    [[ "$version" == *"7.0.0"* ]]
--
--    runHook postInstallCheck
-+  postInstall = ''
-+    ln -s "$out/bin/tsgo" "$out/bin/tsc"
-   '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-   passthru = {
-     updateScript = _experimental-update-script-combinators.sequence [
-       (nix-update-script {
-         extraArgs = [
--          "--version=branch"
-+          "--use-github-releases"
-+          "--version-regex=^typescript/v([\\d.]+)$"
-           "--src-only"
-         ];
-       })
-@@ -81,10 +82,11 @@ buildGoModule {
-   meta = {
-     description = "Go implementation of TypeScript";
-     homepage = "https://github.com/microsoft/typescript-go";
-+    changelog = "https://github.com/microsoft/typescript-go/releases/tag/typescript/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       kachick
-     ];
--    mainProgram = "tsgo";
-+    mainProgram = "tsc";
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/539662
+base-commit: 04c920d6a13df45afd600774c7fe9a4618c1d50e
