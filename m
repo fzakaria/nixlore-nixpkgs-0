@@ -1,49 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport staging-next-26.05] openmpCheckPhaseHook: init
-Date: Wed, 08 Jul 2026 08:12:59 +0000
-Message-ID: <539501@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] openmpCheckPhaseHook: init
+Date: Wed, 08 Jul 2026 08:13:00 +0000
+Message-ID: <539501.patch.fef053dbdaf6@nixpkgs.nixlore.dev>
+In-Reply-To: <539501@nixpkgs.nixlore.dev>
+References: <539501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539501/commits/fef053dbdaf6e07c4da07883895df7439fab36dc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/535725 for 26.05
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8ff970916b975cfd1b79ff3751061526fe88614b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539501
-base-commit: 22db7f909e1d88b5ae3b361a62974873d9bdefc5
+ .../op/openmpCheckPhaseHook/omp-check-hook.sh        | 11 +++++++++++
+ pkgs/by-name/op/openmpCheckPhaseHook/package.nix     | 12 ++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh
+ create mode 100644 pkgs/by-name/op/openmpCheckPhaseHook/package.nix
+
+diff --git a/pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh b/pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh
+new file mode 100644
+index 000000000000..b3279b170360
+--- /dev/null
++++ b/pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh
+@@ -0,0 +1,11 @@
++preCheckHooks+=('setupOmpCheck')
++preInstallCheckHooks+=('setupOmpCheck')
++
++
++setupOmpCheck() {
++  # Limit number of OpenMP threads. Default is "all cores".
++  # Using all cores causes high load on builders if checks are executed with NIX_BUILD_CORE parallelism.
++  # This gets even worse if multiple builds are scheduled on the same machine, potentially growing O(n^3) without explicit core limits.
++  export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
++}
++
+diff --git a/pkgs/by-name/op/openmpCheckPhaseHook/package.nix b/pkgs/by-name/op/openmpCheckPhaseHook/package.nix
+new file mode 100644
+index 000000000000..9e30609e8de5
+--- /dev/null
++++ b/pkgs/by-name/op/openmpCheckPhaseHook/package.nix
+@@ -0,0 +1,12 @@
++{
++  lib,
++  makeSetupHook,
++}:
++
++makeSetupHook {
++  name = "omp-checkPhase-hook";
++
++  __structuredAttrs = true;
++
++  meta.license = lib.licenses.mit;
++} ./omp-check-hook.sh
