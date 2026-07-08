@@ -1,49 +1,15 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libffiReal: 3.6.0 -> 3.7.0
-Date: Wed, 08 Jul 2026 22:32:32 +0000
-Message-ID: <539736.patch.f7bf67a87391@nixpkgs.nixlore.dev>
-In-Reply-To: <539736@nixpkgs.nixlore.dev>
-References: <539736@nixpkgs.nixlore.dev>
+Subject: Re: anki: launching results in black screen x86_64 linux
+Date: Wed, 08 Jul 2026 22:38:34 +0000
+Message-ID: <539697.c4919828223@nixpkgs.nixlore.dev>
+In-Reply-To: <539697@nixpkgs.nixlore.dev>
+References: <539697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539736/commits/f7bf67a87391cada64e24f98a57fce360d3e49d1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539697#issuecomment-4919828223
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ddab585265ba2f87f813bba9e51e382c4f8ee344)
----
- pkgs/by-name/li/libffiReal/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
-index 8b91df2f4ebf..3ccee9419fc5 100644
---- a/pkgs/by-name/li/libffiReal/package.nix
-+++ b/pkgs/by-name/li/libffiReal/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libffi";
--  version = "3.6.0";
-+  version = "3.7.0";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-Mf8f4y3q6/uziHJ/Mmd7slS/KkE4LFFGTAsYN8numCg=";
-+    hash = "sha256-IlXFpjjftRv2fCChKnu3DRf+senqurrAX1VzFG9YZDY=";
-   };
- 
-   # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -32,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ./freebsd-tsan-pthread.patch
-   ];
- 
-+  # To workaround https://github.com/libffi/libffi/issues/993, we empty the test file:
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin "echo 'int main (void) { return 0; }' > testsuite/libffi.call/i128-1.c";
-+
-   strictDeps = true;
-   outputs = [
-     "out"
+I am also on https://github.com/NixOS/nixpkgs/commit/d407951447dcd00442e97087bf374aad70c04cea and this does not happen for me. You say it doesn't happen on https://github.com/NixOS/nixpkgs/commit/567a49d1913ce81ac6e9582e3553dd90a955875f . Could you run a `git bisect` to identify the exact commit where it breaks for you?
