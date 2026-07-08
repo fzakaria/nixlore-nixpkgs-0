@@ -1,29 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canopy: init at 0.2.3
-Date: Wed, 01 Jul 2026 10:15:54 +0000
-Message-ID: <461838.rc3505039651@nixpkgs.nixlore.dev>
-In-Reply-To: <461838.patch.2b2cf676deff@nixpkgs.nixlore.dev>
-References: <461838@nixpkgs.nixlore.dev> <461838.patch.2b2cf676deff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
+Date: Wed, 08 Jul 2026 16:21:58 +0000
+Message-ID: <461881.rc3545607459@nixpkgs.nixlore.dev>
+In-Reply-To: <461881.rc3329950616@nixpkgs.nixlore.dev>
+References: <461881@nixpkgs.nixlore.dev> <461881.rc3329950616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461838#discussion_r3505039651
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#discussion_r3545607459
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/canopy/package.nix b/pkgs/by-name/ca/canopy/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/po/polymc/package.nix b/pkgs/by-name/po/polymc/package.nix
+> @@ -0,0 +1,132 @@
 > [...]
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "canopy";
-> +  version = "0-unstable-2025-11-14";
+> +      ++ additionalBinaries;
+> +    in
+> +    [
+> +      "--prefix POLYMC_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      "--set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}:${mangohud}/lib/mangohud"
+> +      "--prefix PATH : ${lib.makeBinPath runtimeBins}"
 
-The latest release version is 0.2.3.
-
-But in any case, I'm not sure the program has enough users to warrant inclusion in nixpkgs.
+https://github.com/NixOS/nixpkgs/pull/526277 has made it to master now
