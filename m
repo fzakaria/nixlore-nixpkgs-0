@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnox: 1.20.0 -> 1.29.0
-Date: Wed, 08 Jul 2026 17:29:19 +0000
-Message-ID: <539638.c4917464307@nixpkgs.nixlore.dev>
-In-Reply-To: <539638@nixpkgs.nixlore.dev>
-References: <539638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hk: 1.48.0 -> 1.50.0
+Date: Wed, 08 Jul 2026 17:29:22 +0000
+Message-ID: <539640.c4917464655@nixpkgs.nixlore.dev>
+In-Reply-To: <539640@nixpkgs.nixlore.dev>
+References: <539640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539638#issuecomment-4917464307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539640#issuecomment-4917464655
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,6 +29,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - tiptenbrink
+> - typedrat
 
 :x: Pull Request could not be merged (#305350)
