@@ -1,43 +1,39 @@
 From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] update netbird server modules
-Date: Wed, 08 Jul 2026 09:40:04 +0000
-Message-ID: <487367.rc3542864837@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 09:42:50 +0000
+Message-ID: <487367.rc3542882754@nixpkgs.nixlore.dev>
 In-Reply-To: <487367.patch.823ec28ef7b3@nixpkgs.nixlore.dev>
 References: <487367@nixpkgs.nixlore.dev> <487367.patch.823ec28ef7b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487367#discussion_r3542864837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487367#discussion_r3542882754
 X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
-> @@ -126,6 +145,30 @@ let
-> [...]
-> +        "http://localhost:53000/"
-> +        "http://localhost:54000/"
-> +      ];
-> +      Owner = {
-> +        Email = "";
-> +        Password = "";
-> +        Username = "";
-> +      };
+> @@ -59,6 +63,12 @@ let
+>        TimeBasedCredentials = false;
+>      };
 
-The embedded IdP's owner is seeded here with a `Password` field.
+As @b12f correctly noted, shipping a default TURN server alongside the recommended native relay is wrong — and it also drags in two placeholder secrets (the `Turns` plaintext password and `Secret`) that trip the world-readable warnings on every relay-only setup, including the relay example in this PR's own `server.md`:
 
-The embedded IdP reads the owner's bcrypt hash from `Owner.Hash`, not `Owner.Password`. `OwnerConfig` in `management/server/idp/embedded.go` has exactly three fields — `Email`, `Hash`, `Username` (no `Password`) — and the owner is only seeded when `c.Owner.Hash != ""`, so an `Owner.Password` key is silently dropped by the JSON decoder and the admin is never created (login fails). Renaming the key to `Hash` fixes it.
-
-**This is not version drift — `Password` has never existed.** The embedded IdP was introduced in netbird **v0.62.0** (`embedded.go` is absent in v0.61.0 and earlier), and `OwnerConfig` has used `Hash` from that first release through the current **v0.74.2**. The value the PR supplies is already a bcrypt hash (per the `htpasswd` comment), so only the key name is wrong.
-
-Likely origin of the name: the owner is mapped into a Dex `dex.Password{ Hash: []byte(c.Owner.Hash) }` where it's consumed — the Dex *type* is named `Password`, but its credential field is `Hash`. Easy to conflate the type name with the config key.
-
-```suggestion
-      Owner = {
-        Email = "";
-        Hash = "";
-        Username = "";
-      };
+```
+The TURNConfig.Secret is world-readable in the Nix Store, you should provide it as a _secret.
+A TURNConfig.Turns password is world-readable in the Nix Store, you should provide it as a _secret.
 ```
 
-*Implemented in [`0e667c8`](https://github.com/RafaelKr/nixpkgs/commit/0e667c82c4fc873a1f1198b99c8ac74849e82637) (with the `server.md` fix below) — cherry-pick-ready.*
+Emptying `Turns` and nulling `Secret` fixes both: coturn overrides `Turns` via `server.nix` (`mkDefault`), and relay/no-TURN setups get a clean config. With `Secret = null` the existing `isString` world-readable check is already correct, so **no warning-gating is needed**. (For `TimeBasedCredentials`, add a small assertion that `Secret` is set when it is enabled.) A fuller alternative is to drop the whole `TURNConfig` block from the defaults and populate it only under the coturn branch — cleaner separation, but more invasive. The `Stuns` list must stay: STUN is needed for direct P2P even with the relay (the relay ships an embedded STUN on `:3478`, which the default `Stuns` entry targets).
+
+```suggestion
+    TURNConfig = {
+      Turns = [ ];
+
+      CredentialsTTL = "12h";
+      Secret = null;
+      TimeBasedCredentials = false;
+    };
+```
+
+*Implemented in [`2a9d1aa`](https://github.com/RafaelKr/nixpkgs/commit/2a9d1aa21ce03182676a6ca6089f145f1c83ee4c) — cherry-pick-ready.*
