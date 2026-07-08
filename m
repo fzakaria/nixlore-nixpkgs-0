@@ -1,27 +1,16 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-nspawn: Refactor options and output
-Date: Tue, 07 Jul 2026 22:02:39 +0000
-Message-ID: <512577.rc3539943297@nixpkgs.nixlore.dev>
-In-Reply-To: <512577.rc3471750363@nixpkgs.nixlore.dev>
-References: <512577@nixpkgs.nixlore.dev> <512577.rc3471750363@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel: Non-existing Beszel Hub ExecStartPre command
+Date: Wed, 08 Jul 2026 12:24:08 +0000
+Message-ID: <512567.c4914734666@nixpkgs.nixlore.dev>
+In-Reply-To: <512567@nixpkgs.nixlore.dev>
+References: <512567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512577#discussion_r3539943297
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512567#issuecomment-4914734666
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/nspawn.nix b/nixos/modules/system/boot/systemd/nspawn.nix
-> @@ -180,23 +232,14 @@ in
-> [...]
-> +        value.source = value.unit;
-> +      }) cfg;
->      in
->      mkMerge [
->        (mkIf (cfg != { }) {
-> -        environment.etc."systemd/nspawn".source = mkIf (cfg != { }) (generateUnits {
-> -          allowCollisions = false;
-> -          type = "nspawn";
-
-The only thing there is the typeDir entry, I don't see the point removing it for now in case someone is using it for some reason elsewhere.
+Sorry, forgot about this issue.
+When the PR merges, it should be fixed :)
