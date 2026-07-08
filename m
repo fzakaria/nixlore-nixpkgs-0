@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.caio: 0.10.1 -> 0.10.2
-Date: Wed, 08 Jul 2026 09:42:55 +0000
-Message-ID: <539530.patch.8edb81c30914@nixpkgs.nixlore.dev>
-In-Reply-To: <539530@nixpkgs.nixlore.dev>
-References: <539530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_apacheKafka:_4=5F2:_4.2.0_?= =?utf-8?q?=E2=86=92_4.2.1?=
+Date: Wed, 08 Jul 2026 09:43:22 +0000
+Message-ID: <539531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539530/commits/8edb81c309141f5640c4b824a17a6c6eb88e2a57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539531
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/caio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of the relevant 4.2.x apacheKafka for 26.05
 
-diff --git a/pkgs/development/python-modules/caio/default.nix b/pkgs/development/python-modules/caio/default.nix
-index 897dbf76fee8..b56cf5f4f9b4 100644
---- a/pkgs/development/python-modules/caio/default.nix
-+++ b/pkgs/development/python-modules/caio/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "caio";
--  version = "0.10.1";
-+  version = "0.10.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mosquito";
-     repo = "caio";
-     tag = finalAttrs.version;
--    hash = "sha256-IeyksrYpLMc9PJjpYeaOgLx26CeVMoR/3r2RX66ucDs=";
-+    hash = "sha256-NnE5f+HepIjao7TL9XFgw9jqGeJSRn55iSt1WWtgeiw=";
-   };
- 
-   build-system = [ setuptools ];
+(cherry picked from commit 012b74eb4871942a1972944de9ac5777f1b2540e)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539531
+base-commit: 86d08da023762c6cf7e01592fe3218ae8825158e
