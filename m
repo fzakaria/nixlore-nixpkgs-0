@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio6: 6.0.6 -> 6.0.11
-Date: Tue, 07 Jul 2026 22:12:12 +0000
-Message-ID: <528034.c4909510949@nixpkgs.nixlore.dev>
-In-Reply-To: <528034@nixpkgs.nixlore.dev>
-References: <528034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.10.1 -> 0.10.3
+Date: Wed, 08 Jul 2026 03:02:19 +0000
+Message-ID: <527647.merged.1783479739@nixpkgs.nixlore.dev>
+In-Reply-To: <527647@nixpkgs.nixlore.dev>
+References: <527647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528034#issuecomment-4909510949
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527647
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7197
+Merged into master as e01538096cc35f1070cad053580b0822abcb1d50.
