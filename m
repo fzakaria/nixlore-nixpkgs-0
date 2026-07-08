@@ -1,37 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsrpt-reporter: disable failing tests
-Date: Wed, 08 Jul 2026 16:06:49 +0000
-Message-ID: <539658.patch.ec272fbc8da8@nixpkgs.nixlore.dev>
-In-Reply-To: <539658@nixpkgs.nixlore.dev>
-References: <539658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: cleanup
+Date: Wed, 08 Jul 2026 16:08:26 +0000
+Message-ID: <539650.c4916795021@nixpkgs.nixlore.dev>
+In-Reply-To: <539650@nixpkgs.nixlore.dev>
+References: <539650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539658/commits/ec272fbc8da8d8ba6e388ec03066f092c65d40ed
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539650#issuecomment-4916795021
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests match on argparse output, which changed in Python 3.14.
----
- pkgs/by-name/tl/tlsrpt-reporter/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tl/tlsrpt-reporter/package.nix b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-index fe34b0d91050..ad67d0e61a70 100644
---- a/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-+++ b/pkgs/by-name/tl/tlsrpt-reporter/package.nix
-@@ -58,6 +58,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     python3.pkgs.pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # argparse string matching offset since py314
-+    "test_b0rkcmd"
-+    "test_intarg_cmd_float"
-+    "test_intarg_cmd_string"
-+  ];
-+
-   pythonImportsCheck = [
-     "tlsrpt_reporter"
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539650`
+Commit: `21bb5d32a6754c18fe72410c5b0684b4b8ad0d78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
