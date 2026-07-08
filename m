@@ -1,15 +1,15 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitra: 5.0.0 -> 5.6.0
-Date: Wed, 08 Jul 2026 15:19:35 +0000
-Message-ID: <539338.merged.1783523975@nixpkgs.nixlore.dev>
-In-Reply-To: <539338@nixpkgs.nixlore.dev>
-References: <539338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.21.1-Beta -> 0.21.2-Beta
+Date: Wed, 08 Jul 2026 15:20:13 +0000
+Message-ID: <539352.merged.1783524013@nixpkgs.nixlore.dev>
+In-Reply-To: <539352@nixpkgs.nixlore.dev>
+References: <539352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539352
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e5e44b12ea0c3c33f2c96377bde386ef22f7d24.
+Merged into master as 594f8ae17461e1d42187ab9718886c01c6767ca5.
