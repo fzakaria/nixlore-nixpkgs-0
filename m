@@ -1,15 +1,15 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: 4.1.2 -> 4.1.4
-Date: Wed, 08 Jul 2026 09:45:58 +0000
-Message-ID: <539418.c4913506185@nixpkgs.nixlore.dev>
-In-Reply-To: <539418@nixpkgs.nixlore.dev>
-References: <539418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxfont_2: 2.0.7 -> 2.0.8
+Date: Wed, 08 Jul 2026 09:54:56 +0000
+Message-ID: <539450.c4913580725@nixpkgs.nixlore.dev>
+In-Reply-To: <539450@nixpkgs.nixlore.dev>
+References: <539450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539418#issuecomment-4913506185
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539450#issuecomment-4913580725
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I expect it will be OK to backport.  They say "ridiculously old" and only make it a patch-level bump (and X is a relatively conservative space).
