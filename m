@@ -1,15 +1,17 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero: sign on macOS
-Date: Wed, 08 Jul 2026 14:55:29 +0000
-Message-ID: <539109.c4916113086@nixpkgs.nixlore.dev>
-In-Reply-To: <539109@nixpkgs.nixlore.dev>
-References: <539109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codexbar: add kinnrai as maintainer
+Date: Wed, 08 Jul 2026 15:06:30 +0000
+Message-ID: <539447.r4655427281@nixpkgs.nixlore.dev>
+In-Reply-To: <539447@nixpkgs.nixlore.dev>
+References: <539447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539109#issuecomment-4916113086
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539447#pullrequestreview-4655427281
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you both for reviewing!
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
