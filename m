@@ -1,38 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud33Packages.apps.memories: 8.0.1 -> 8.1.0
-Date: Wed, 08 Jul 2026 13:02:51 +0000
-Message-ID: <539602.patch.d8f1a2879513@nixpkgs.nixlore.dev>
-In-Reply-To: <539602@nixpkgs.nixlore.dev>
-References: <539602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skrl: add missing test dependency hypothesis
+Date: Wed, 08 Jul 2026 13:04:24 +0000
+Message-ID: <539584.merged.1783515864@nixpkgs.nixlore.dev>
+In-Reply-To: <539584@nixpkgs.nixlore.dev>
+References: <539584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539602/commits/d8f1a2879513c2b45a6ac5b60571dd54fabec9f4
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539584
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pulsejet/memories/releases/tag/v8.1.0
----
- pkgs/servers/nextcloud/packages/apps/memories.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
-index e49f1e45ccf4..671462f80cf6 100644
---- a/pkgs/servers/nextcloud/packages/apps/memories.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/memories.nix
-@@ -18,10 +18,11 @@ let
-       srcHash = "sha256-KyUfrKHnRO3lMin0seSNFRnRRTPo12NbbvbkSpxSMQE=";
-     };
-     "33" = {
--      version = "8.0.1";
--      appHash = "sha256-B+O78qjBQbmMnFAvH/5a+YBive+rkBG9AKTX7G3qNR0=";
--      srcHash = "sha256-t/DiGJzSey9YpV5GkepKSGjr5gXc9KWDBtSY5UPRlEU=";
-+      version = "8.1.0";
-+      appHash = "sha256-SQ1gPdfICFqNBJM0dJOfKIJ/E1tBBcBQOjRdb/mKb04=";
-+      srcHash = "sha256-T0oz5d4kPX/Pm06vKGTrltUFd1pKccsz5IDjv/Vmuz0=";
-     };
-+    "34" = latestVersionForNc."33";
-   };
-   currentVersionInfo =
-     latestVersionForNc.${ncVersion}
+Merged into master as 34c244bed9e197e37dbf0720666f9974b0f50e20.
