@@ -1,16 +1,17 @@
-From: "valyntyler" <valyntyler@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slskd `user` option broken
-Date: Wed, 08 Jul 2026 19:00:36 +0000
-Message-ID: <539692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: cleanup
+Date: Wed, 08 Jul 2026 19:01:04 +0000
+Message-ID: <539650.r4657145144@nixpkgs.nixlore.dev>
+In-Reply-To: <539650@nixpkgs.nixlore.dev>
+References: <539650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539692
-X-GitHub-Login: valyntyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539650#pullrequestreview-4657145144
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.slskd.user` can be set but the service starts with the flag `--app-dir /var/lib/slskd`. this means that for the service can not access for instance `/home/user/Downloads` since it does not believe it exists.
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/539692
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
