@@ -1,23 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] liquid-dsp: 1.6.0 -> 1.8.0
-Date: Wed, 08 Jul 2026 11:37:24 +0000
-Message-ID: <538038.rc3543586094@nixpkgs.nixlore.dev>
-In-Reply-To: <538038.rc3518120437@nixpkgs.nixlore.dev>
-References: <538038@nixpkgs.nixlore.dev> <538038.rc3518120437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 1.0.10 -> 1.0.11
+Date: Wed, 08 Jul 2026 11:38:15 +0000
+Message-ID: <537676.merged.1783510695@nixpkgs.nixlore.dev>
+In-Reply-To: <537676@nixpkgs.nixlore.dev>
+References: <537676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538038#discussion_r3543586094
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fm/fm-tune/package.nix b/pkgs/by-name/fm/fm-tune/package.nix
-> @@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
->      soapysdr
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace Makefile --replace std=c99 std=gnu99
-
-https://github.com/NixOS/nixpkgs/pull/539571
+Merged into master as 931658526b0b0d6ae57ecc7f6a58c1dccfb0133a.
