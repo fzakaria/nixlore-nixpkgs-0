@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] nixos/nixpkgs: add zstd flavored nixexprs tarballs
-Date: Wed, 08 Jul 2026 14:29:16 +0000
-Message-ID: <539631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/channel: add zstd flavored nixexprs tarball
+Date: Wed, 08 Jul 2026 14:29:17 +0000
+Message-ID: <539631.patch.af2afa218f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <539631@nixpkgs.nixlore.dev>
+References: <539631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539631/commits/af2afa218f5e4c9b2a7eb589ca0916939d93a5e3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535272.
+This can significantly speed up consumption of nixexprs because zstd
+decompress is generally 10x faster than xz.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 69353cef31aba396015c342c3e4e7a52f89ea683)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539631
-base-commit: 866dd157fa7e2a95a7ed0cf9ed740a9e11fec428
+ nixos/lib/make-channel.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
+index e366006e908c..f4fca9bf2f7b 100644
+--- a/nixos/lib/make-channel.nix
++++ b/nixos/lib/make-channel.nix
+@@ -18,7 +18,10 @@ pkgs.releaseTools.makeSourceTarball {
+   officialRelease = false; # FIXME: fix this in makeSourceTarball
+   inherit version versionSuffix;
+ 
+-  buildInputs = [ pkgs.nix ];
++  buildInputs = with pkgs; [
++    nix
++    zstd
++  ];
+ 
+   distPhase = ''
+     rm -rf .git
+@@ -33,5 +36,10 @@ pkgs.releaseTools.makeSourceTarball {
+     cd ..
+     chmod -R u+w $releaseName
+     tar cfJ $out/tarballs/$releaseName.tar.xz $releaseName
++    tar \
++      --create \
++      --file="$out/tarballs/$releaseName.tar.zst" \
++      --use-compress-program="zstd -19 -T$NIX_BUILD_CORES" \
++      $releaseName
+   '';
+ }
