@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] uvwasi: add support for static-only builds
-Date: Wed, 08 Jul 2026 15:09:47 +0000
-Message-ID: <539641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uvwasi: add support for static-only builds
+Date: Wed, 08 Jul 2026 15:09:48 +0000
+Message-ID: <539641.patch.cd11ebe6d821@nixpkgs.nixlore.dev>
+In-Reply-To: <539641@nixpkgs.nixlore.dev>
+References: <539641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539641/commits/cd11ebe6d821faf318a4215cc77bbf903d81a215
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #538196.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 17e6e533cc76bc80c9d502c02180f11598283483)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539641
-base-commit: 0fc9fc1c5659b0e5cbfe2889b7660d30c8dd32cb
+ pkgs/by-name/uv/uvwasi/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/uv/uvwasi/package.nix b/pkgs/by-name/uv/uvwasi/package.nix
+index 8d48132e945e..5194fdc7ab07 100644
+--- a/pkgs/by-name/uv/uvwasi/package.nix
++++ b/pkgs/by-name/uv/uvwasi/package.nix
+@@ -8,6 +8,7 @@
+   stdenv,
+   testers,
+   validatePkgConfig,
++  static ? stdenv.hostPlatform.isStatic, # generates static libraries *only*
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -21,6 +22,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+vz/qTMRRDHV1VE4nny9vYYtarZHk1xoM4EZiah3jnY=";
+   };
+ 
++  patches = [
++    # FIXME: remove when included in a release
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/uvwasi/commit/0820128569533c855d60c0f6382acbb14aa62ad2.patch?full_index=1";
++      hash = "sha256-psjivoarqisOuCdVJAWuFH0aITzwb/obmal3ewVXvG4=";
++    })
++  ];
++  postPatch = lib.optionalString static ''
++    substituteInPlace CMakeLists.txt --replace-fail 'TARGETS uvwasi_a uvwasi' 'TARGETS uvwasi_a'
++  '';
++  cmakeFlags = [
++    (lib.cmakeBool "UVWASI_BUILD_SHARED" (!static))
++  ];
++
+   outputs = [
+     "out"
+   ];
