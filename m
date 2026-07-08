@@ -1,15 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] gpclient: 2.5.1 -> 2.6.4
-Date: Wed, 08 Jul 2026 02:36:06 +0000
-Message-ID: <537982.merged.1783478166@nixpkgs.nixlore.dev>
-In-Reply-To: <537982@nixpkgs.nixlore.dev>
-References: <537982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krunkit: 1.2.2 -> 1.3.2
+Date: Wed, 08 Jul 2026 02:40:59 +0000
+Message-ID: <537958.c4910897760@nixpkgs.nixlore.dev>
+In-Reply-To: <537958@nixpkgs.nixlore.dev>
+References: <537958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537982
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537958#issuecomment-4910897760
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 559746b7f3182241a9e265e89864c59d5b28b16a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537958`
+Commit: `c8d9891922cf94c6835c57f9db7ed00f507b840c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 11 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- colima
+- krunkit
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- snouty
