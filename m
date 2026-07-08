@@ -1,17 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.75 -> 7.76
-Date: Wed, 08 Jul 2026 11:25:02 +0000
-Message-ID: <539342.r4653632890@nixpkgs.nixlore.dev>
-In-Reply-To: <539342@nixpkgs.nixlore.dev>
-References: <539342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codexbar: add kinnrai as maintainer
+Date: Wed, 08 Jul 2026 11:29:48 +0000
+Message-ID: <539447.r4653661780@nixpkgs.nixlore.dev>
+In-Reply-To: <539447@nixpkgs.nixlore.dev>
+References: <539447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539342#pullrequestreview-4653632890
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539447#pullrequestreview-4653661780
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Reviewed-by: lukas-sgx <lukas-sgx@users.noreply.github.com>
