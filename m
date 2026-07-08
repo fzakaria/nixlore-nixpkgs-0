@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 150.0.7871.46 -> 150.0.7871.100
-Date: Wed, 08 Jul 2026 22:51:09 +0000
-Message-ID: <539729.c4919894948@nixpkgs.nixlore.dev>
-In-Reply-To: <539729@nixpkgs.nixlore.dev>
-References: <539729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-bamboo-networking: init at 1.1.0
+Date: Wed, 08 Jul 2026 22:52:40 +0000
+Message-ID: <539738.c4919902767@nixpkgs.nixlore.dev>
+In-Reply-To: <539738@nixpkgs.nixlore.dev>
+References: <539738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539729#issuecomment-4919894948
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539738#issuecomment-4919902767
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,21 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 539729`
-Commit: `5a50dd170dcf678d2e586e9a3e7f7e45dc4d6903`
+Command: `nixpkgs-review pr 539738`
+Commit: `72db763b1e47402961e64c662614170b0e5c360e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- google-chrome
-- netflix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+- open-bamboo-networking
