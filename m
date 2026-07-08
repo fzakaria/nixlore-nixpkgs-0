@@ -1,48 +1,80 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6Packages.fcitx5-configtool: remove qt5 conditions
-Date: Wed, 08 Jul 2026 10:49:36 +0000
-Message-ID: <539554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6Packages.fcitx5-configtool: remove qt5 conditions
+Date: Wed, 08 Jul 2026 10:49:37 +0000
+Message-ID: <539554.patch.3b5b6649121a@nixpkgs.nixlore.dev>
+In-Reply-To: <539554@nixpkgs.nixlore.dev>
+References: <539554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539554/commits/3b5b6649121a60507a9aede0d5acbc3ad4ecaf81
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ever since 01fc72b3566368a219470f4ac0b456216cf5ba29 we don't distribute
+libsForQt5.fcitx5-configtool so the qt5 conditions are redundant.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539554
-base-commit: 724b6dd8a9396942b88e04c36be3afbf64be302d
+ .../inputmethods/fcitx5/fcitx5-configtool.nix | 32 +++++--------------
+ 1 file changed, 8 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+index 360d259363a3..ac9471788ccf 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+@@ -11,20 +11,16 @@
+   qtsvg,
+   qtwayland,
+   qtdeclarative,
+-  qtx11extras ? null,
+   kitemviews,
+   kwidgetsaddons,
+-  qtquickcontrols2 ? null,
+   kcmutils,
+   kcoreaddons,
+   kdeclarative,
+   kirigami ? null,
+-  kirigami2 ? null,
+   isocodes,
+   xkeyboard-config,
+   libxkbfile,
+   libplasma ? null,
+-  plasma-framework ? null,
+   wrapQtAppsHook,
+   kcmSupport ? true,
+ }:
+@@ -64,26 +60,14 @@ stdenv.mkDerivation rec {
+     xkeyboard-config
+     libxkbfile
+   ]
+-  ++ lib.optionals (lib.versions.major qtbase.version == "5") [
+-    qtx11extras
+-  ]
+-  ++ lib.optionals kcmSupport (
+-    [
+-      qtdeclarative
+-      kcoreaddons
+-      kdeclarative
+-    ]
+-    ++ lib.optionals (lib.versions.major qtbase.version == "5") [
+-      qtquickcontrols2
+-      plasma-framework
+-      kirigami2
+-    ]
+-    ++ lib.optionals (lib.versions.major qtbase.version == "6") [
+-      kcmutils
+-      libplasma
+-      kirigami
+-    ]
+-  );
++  ++ lib.optionals kcmSupport [
++    qtdeclarative
++    kcoreaddons
++    kdeclarative
++    kcmutils
++    libplasma
++    kirigami
++  ];
+ 
+   meta = {
+     description = "Configuration Tool for Fcitx5";
