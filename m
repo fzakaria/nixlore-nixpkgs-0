@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.15.1 -> 0.15.7
-Date: Wed, 08 Jul 2026 17:35:07 +0000
-Message-ID: <539088.c4917511571@nixpkgs.nixlore.dev>
-In-Reply-To: <539088@nixpkgs.nixlore.dev>
-References: <539088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-auth: init at 0.1.0
+Date: Wed, 08 Jul 2026 17:42:21 +0000
+Message-ID: <539296.merged.1783532541@nixpkgs.nixlore.dev>
+In-Reply-To: <539296@nixpkgs.nixlore.dev>
+References: <539296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539088#issuecomment-4917511571
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539296
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539676
+Merged into master as 2569f3cbc87a37c2cd37ec4c01b2c9271503148f.
