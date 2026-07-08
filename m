@@ -1,53 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: 3.12.4 -> 3.13.1
-Date: Wed, 08 Jul 2026 09:45:01 +0000
-Message-ID: <539532.patch.a430b3011bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <539532@nixpkgs.nixlore.dev>
-References: <539532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] c-ares: 1.34.7 -> 1.34.8
+Date: Wed, 08 Jul 2026 09:46:30 +0000
+Message-ID: <539533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539532/commits/a430b3011bd5767fe8a2f434409a854d9445ce66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539533
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OSGeo/gdal/compare/v3.12.4...v3.13.1
+Bot-based backport to `staging-26.05`, triggered by a label in #539516.
 
-Changelog: https://github.com/OSGeo/gdal/blob/v3.13.1/NEWS.md
-(cherry picked from commit 959953143a3cf335d81e15da5a631b9f3965a85d)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/gd/gdal/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index b8800268e3b7..7f9c9f1684d1 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -83,13 +83,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
--  version = "3.12.4";
-+  version = "3.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sD/ZAOvMWK2+AGw6wgziDsheH+hwUwhd7i2f65cjFKg=";
-+    hash = "sha256-IsSENjOJpCMnGR1O8/gV6X7GTNIK/c+JIYBrkxDgj/A=";
-   };
- 
-   nativeBuildInputs = [
-@@ -257,8 +257,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   disabledTestPaths = [
-     # tests that attempt to make network requests
-+    "gcore/basic_test.py::test_hint_http"
-     "gcore/vsis3.py"
-     "gdrivers/gdalhttp.py"
-+    "gdrivers/hdf5multidim.py::test_hdf5_multimdim_eos_grid_dimension_list"
-     "gdrivers/wms.py"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+GitHub: https://github.com/NixOS/nixpkgs/pull/539533
+base-commit: 2f108b9d935fcdfa7aed10e4055dc36765379d8a
