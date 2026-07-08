@@ -1,15 +1,27 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck2: 2026-04-15 -> 2026-07-15
-Date: Wed, 08 Jul 2026 07:40:19 +0000
-Message-ID: <517126.c4912492799@nixpkgs.nixlore.dev>
-In-Reply-To: <517126@nixpkgs.nixlore.dev>
-References: <517126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] proton-cli: init at 1.9.0
+Date: Wed, 08 Jul 2026 15:49:33 +0000
+Message-ID: <517435.c4916624870@nixpkgs.nixlore.dev>
+In-Reply-To: <517435@nixpkgs.nixlore.dev>
+References: <517435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517126#issuecomment-4912492799
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517435#issuecomment-4916624870
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be, once this is merged. Thanks!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 517435`
+Commit: `97c4ea081243c5bce92686cde0d7717477360b76`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- proton-cli
