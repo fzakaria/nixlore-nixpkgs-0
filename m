@@ -1,52 +1,59 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] eiquadprog: use jrl-cmakemodules docs helper
-Date: Wed, 08 Jul 2026 09:35:33 +0000
-Message-ID: <539525.patch.854650f051b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] tsid: use jrl-cmakemodules docs helper
+Date: Wed, 08 Jul 2026 09:35:34 +0000
+Message-ID: <539525.patch.a6d994dd1380@nixpkgs.nixlore.dev>
 In-Reply-To: <539525@nixpkgs.nixlore.dev>
 References: <539525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/854650f051b8d819b8ae467cbaa0a8fc56519378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/a6d994dd138069abc7c970888ec18f9057eba450
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ei/eiquadprog/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/by-name/ts/tsid/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ei/eiquadprog/package.nix b/pkgs/by-name/ei/eiquadprog/package.nix
-index d454b9c1ba42..145c9051b8d4 100644
---- a/pkgs/by-name/ei/eiquadprog/package.nix
-+++ b/pkgs/by-name/ei/eiquadprog/package.nix
-@@ -1,12 +1,9 @@
+diff --git a/pkgs/by-name/ts/tsid/package.nix b/pkgs/by-name/ts/tsid/package.nix
+index ec43fc9c74f2..a9167ce1a6d5 100644
+--- a/pkgs/by-name/ts/tsid/package.nix
++++ b/pkgs/by-name/ts/tsid/package.nix
+@@ -1,11 +1,9 @@
  {
-   boost,
 -  cmake,
 -  doxygen,
-   eigen,
+   eiquadprog,
    fetchFromGitHub,
-   jrl-cmakemodules,
++  jrl-cmakemodules,
    lib,
+   osqp-eigen,
 -  pkg-config,
+   pinocchio,
+   proxsuite,
    stdenv,
- }:
+@@ -22,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-f/SecQfEmrlelVR5584KIHFwwrp5Cy2aBMKI/rxuPmc=";
+   };
  
-@@ -26,12 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+-  cmakeFlags = [
++  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
+     (lib.cmakeBool "BUILD_WITH_OSQP" true)
+     (lib.cmakeBool "BUILD_WITH_PROXQP" true)
+@@ -34,10 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
      "doc"
    ];
  
 -  nativeBuildInputs = [
--    cmake
 -    doxygen
+-    cmake
 -    pkg-config
--    jrl-cmakemodules
--  ];
-+  cmakeFlags = jrl-cmakemodules.docsCmakeFlags;
-+
 +  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
-+  buildInputs = [ jrl-cmakemodules ];
-   propagatedBuildInputs = [ eigen ];
-   checkInputs = [ boost ];
++
++  buildInputs = [
++    jrl-cmakemodules
+   ];
  
+   propagatedBuildInputs = [
