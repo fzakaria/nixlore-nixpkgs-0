@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2026-06-18 -> 0-unstable-2026-06-23
-Date: Tue, 07 Jul 2026 13:43:39 +0000
-Message-ID: <536010.c4904473790@nixpkgs.nixlore.dev>
-In-Reply-To: <536010@nixpkgs.nixlore.dev>
-References: <536010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-06-27
+Date: Wed, 08 Jul 2026 04:56:23 +0000
+Message-ID: <535855.c4911505247@nixpkgs.nixlore.dev>
+In-Reply-To: <535855@nixpkgs.nixlore.dev>
+References: <535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536010#issuecomment-4904473790
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855#issuecomment-4911505247
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539275
+Can we get https://github.com/NixOS/nixpkgs/pull/539379 included? It's a security release. @mweinelt
