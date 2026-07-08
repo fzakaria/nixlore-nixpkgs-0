@@ -1,85 +1,44 @@
-From: "Evan Richter" <evanjrichter@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maskromtool: 2024-08-18 -> 2026-07-04
-Date: Wed, 08 Jul 2026 20:37:43 +0000
-Message-ID: <539713.patch.eb461e4e2cff@nixpkgs.nixlore.dev>
-In-Reply-To: <539713@nixpkgs.nixlore.dev>
-References: <539713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] putty: migrate to by-name, use strictDeps, structuredAttrs, finalAttrs
+Date: Wed, 08 Jul 2026 20:44:03 +0000
+Message-ID: <539712.c4919039316@nixpkgs.nixlore.dev>
+In-Reply-To: <539712@nixpkgs.nixlore.dev>
+References: <539712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539713/commits/eb461e4e2cff6f95ae79f13155d6966005d528ca
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539712#issuecomment-4919039316
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maskromtool/package.nix | 27 +++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/maskromtool/package.nix b/pkgs/by-name/ma/maskromtool/package.nix
-index d3af7bd976d1..66b3e917a201 100644
---- a/pkgs/by-name/ma/maskromtool/package.nix
-+++ b/pkgs/by-name/ma/maskromtool/package.nix
-@@ -4,37 +4,60 @@
-   fetchFromGitHub,
-   cmake,
-   qt6,
-+  yara-x,
-+  replxx,
-+  readline,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "maskromtool";
--  version = "2024-08-18";
-+  version = "2026-07-04";
- 
-   src = fetchFromGitHub {
-     owner = "travisgoodspeed";
-     repo = "maskromtool";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-iuCjAAVEKVwJuAgKITwkXGhKau2DVWhFQLPjp28tjIo=";
-+    hash = "sha256-QO2s+nGmf0XTq+PRcIqjEeuc6djzQv8TcJjlYYs/X5c=";
-+    fetchSubmodules = true;
-   };
- 
-+  postPatch = ''
-+    # remove hardcoded PKG_CONFIG_PATH
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail \
-+        'set(ENV{PKG_CONFIG_PATH} "c:/lib/pkgconfig;/usr/local/lib64")' \
-+        ""
-+  '';
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
-+  ];
-+
-   buildInputs = [
-     qt6.qtbase
-     qt6.qtcharts
-     qt6.qttools
-+    yara-x
-+    replxx
-+    readline
-   ];
- 
-   nativeBuildInputs = [
-     cmake
-+    pkg-config
-     qt6.wrapQtAppsHook
-   ];
- 
-   meta = {
-     description = "CAD tool for extracting bits from Mask ROM photographs";
-     homepage = "https://github.com/travisgoodspeed/maskromtool";
-+    changelog = "https://github.com/travisgoodspeed/maskromtool/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       beerware
-       gpl1Plus
-     ];
-     maintainers = with lib.maintainers; [ evanrichter ];
-+    mainProgram = "maskromtool";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539712`
+Commit: [`554a9e5a74f4b4edf7f430715470cff4e1c737ad`](https://github.com/NixOS/nixpkgs/commit/554a9e5a74f4b4edf7f430715470cff4e1c737ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/554a9e5a74f4b4edf7f430715470cff4e1c737ad..pull/539712/head))
+Merge: [`85d1926c934ef9aa8741c37009a2c2a76fd6da12`](https://github.com/NixOS/nixpkgs/commit/85d1926c934ef9aa8741c37009a2c2a76fd6da12)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/28973953696/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- putty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- putty
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- putty
