@@ -1,53 +1,41 @@
-From: "Xu-jinhua" <Xu-jinhua@users.noreply.github.com>
+From: "Jinhua Xu" <jinhua.xu@zju.edu.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: fix rendering with non-C numeric locales
-Date: Wed, 08 Jul 2026 03:46:40 +0000
-Message-ID: <539457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: fix rendering with non-C numeric locales
+Date: Wed, 08 Jul 2026 03:46:41 +0000
+Message-ID: <539457.patch.304ccc71ef04@nixpkgs.nixlore.dev>
+In-Reply-To: <539457@nixpkgs.nixlore.dev>
+References: <539457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539457/commits/304ccc71ef04304f9fce698501c25946bea699f5
 X-GitHub-Login: Xu-jinhua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes rendering issues when WeChat running under decimal-comma locales such as `it_IT.UTF-8`.
+Set LC_NUMERIC=C for the Linux wrapper to avoid rendering issues with decimal-comma locales.
 
-Without this, some UI elements such as chat bubbles, icons, and window controls may disappear.
-
-Reference: https://github.com/web1n/wechat-universal-flatpak/issues/75
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: shmul95 <146193617+shmul95@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539457
-base-commit: 7ac38fb0648c4ef8fb0021cbf02747117adbe2f9
+ pkgs/by-name/we/wechat/linux.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/we/wechat/linux.nix b/pkgs/by-name/we/wechat/linux.nix
+index 0cd55930e051..33453e1c5482 100644
+--- a/pkgs/by-name/we/wechat/linux.nix
++++ b/pkgs/by-name/we/wechat/linux.nix
+@@ -170,6 +170,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   preFixup = ''
+     mkdir -p "$out/bin"
+ 
++    # Force LC_NUMERIC=C so WeChat's bundled Skia SVG parser (strtod) works under decimal-comma locales.
+     makeShellWrapper "$out/opt/wechat/wechat" "$out/bin/wechat" \
+       "''${gappsWrapperArgs[@]}" \
+       --suffix PATH : "${
+@@ -185,6 +186,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       --set XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb" \
+       --set XLOCALEDIR "${libx11}/share/X11/locale" \
+       --set-default QT_AUTO_SCREEN_SCALE_FACTOR 1 \
++      --set LC_NUMERIC C \
+       --run '
+         if [ -z "''${QT_QPA_PLATFORM:-}" ]; then
+           if [ -n "''${WAYLAND_DISPLAY:-}" ] || [ "''${XDG_SESSION_TYPE:-}" = wayland ]; then
