@@ -1,45 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carapace-bridge: 1.6.0 -> 1.6.1
-Date: Wed, 08 Jul 2026 07:50:31 +0000
-Message-ID: <539497.patch.c0e97c0cf877@nixpkgs.nixlore.dev>
-In-Reply-To: <539497@nixpkgs.nixlore.dev>
-References: <539497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pspy: init at 1.2.1
+Date: Wed, 08 Jul 2026 07:51:13 +0000
+Message-ID: <539498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539497/commits/c0e97c0cf87757b593eb5cd1f751dbea4f62cb3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539498
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/carapace-bridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Monitor linux processes without root permissions
 
-diff --git a/pkgs/by-name/ca/carapace-bridge/package.nix b/pkgs/by-name/ca/carapace-bridge/package.nix
-index b90b398a0eba..61f067249e5b 100644
---- a/pkgs/by-name/ca/carapace-bridge/package.nix
-+++ b/pkgs/by-name/ca/carapace-bridge/package.nix
-@@ -8,19 +8,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "carapace-bridge";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "carapace-sh";
-     repo = "carapace-bridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HEVFg9rW1UiRpcZlENTg+YgB/AwmtuEuNqTf4jXW4wU=";
-+    hash = "sha256-+PxsIkNRG9lwmhdzW/KB+CUkjJUXpYNn82m1tqIo/NE=";
-   };
- 
-   # buildGoModule tries to run `go mod vendor` instead of `go work vendor` on
-   # the workspace if proxyVendor is off
-   proxyVendor = true;
--  vendorHash = "sha256-RLx5QtA3oTsDSmSWoRqV0LJ+rSifSRc+WAQyeh0Xnbw=";
-+  vendorHash = "sha256-5d1LTwfYJe2RCNYNpKbO/3ofayTXDHD+OFul+wuXO0w=";
- 
-   postPatch = ''
-     substituteInPlace cmd/carapace-bridge/main.go \
+https://github.com/dominicbreuker/pspy
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539498
+base-commit: ee2d1dfb85ab6ef2898517939808cce832952058
