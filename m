@@ -1,19 +1,17 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "ariariarias" <ariariarias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serverpod_cli: 3.4.10 -> 3.4.11
-Date: Wed, 08 Jul 2026 17:44:28 +0000
-Message-ID: <539416.r4656632259@nixpkgs.nixlore.dev>
-In-Reply-To: <539416@nixpkgs.nixlore.dev>
-References: <539416@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian: Crashes upon launch when using harper x86_64 linux
+Date: Wed, 08 Jul 2026 17:47:33 +0000
+Message-ID: <539153.c4917613592@nixpkgs.nixlore.dev>
+In-Reply-To: <539153@nixpkgs.nixlore.dev>
+References: <539153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539416#pullrequestreview-4656632259
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539153#issuecomment-4917613592
+X-GitHub-Login: ariariarias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I narrowed it down to an incompatibility with certain plugins. The one i found in my vault causing this was Harper, a grammar checker. That's one out of my 32 plugins, so this is likely a niche issue.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
+Disabling the plugin or creating a new vault, everything works fine.
