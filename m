@@ -1,38 +1,30 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.skrl: add missing test dependency hypothesis
-Date: Wed, 08 Jul 2026 12:25:20 +0000
-Message-ID: <539584.patch.e78efb18b7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.skrl: enable __structuredAttrs
+Date: Wed, 08 Jul 2026 12:25:21 +0000
+Message-ID: <539584.patch.b7f5b85041e2@nixpkgs.nixlore.dev>
 In-Reply-To: <539584@nixpkgs.nixlore.dev>
 References: <539584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539584/commits/e78efb18b7ed55ce0725a9bb4c62605e7c014118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539584/commits/b7f5b85041e2e50cdf8f3b3a791d5b165689f011
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skrl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/skrl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/skrl/default.nix b/pkgs/development/python-modules/skrl/default.nix
-index 2990385ef1ab..7621226cbd38 100644
+index 7621226cbd38..6fa48b98f9bb 100644
 --- a/pkgs/development/python-modules/skrl/default.nix
 +++ b/pkgs/development/python-modules/skrl/default.nix
-@@ -17,6 +17,7 @@
+@@ -30,6 +30,7 @@ buildPythonPackage (finalAttrs: {
+   pname = "skrl";
+   version = "1.4.3";
+   pyproject = true;
++  __structuredAttrs = true;
  
-   # tests
-   flax,
-+  hypothesis,
-   jax,
-   optax,
-   pettingzoo,
-@@ -70,6 +71,7 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     flax
-+    hypothesis
-     jax
-     optax
-     pettingzoo
+   src = fetchFromGitHub {
+     owner = "Toni-SM";
