@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: set __structuredAttrs = true for result package
-Date: Wed, 08 Jul 2026 21:30:26 +0000
-Message-ID: <539303.merged.1783546226@nixpkgs.nixlore.dev>
-In-Reply-To: <539303@nixpkgs.nixlore.dev>
-References: <539303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/sabnzbd: add secretValues option
+Date: Wed, 08 Jul 2026 21:42:32 +0000
+Message-ID: <539396.merged.1783546952@nixpkgs.nixlore.dev>
+In-Reply-To: <539396@nixpkgs.nixlore.dev>
+References: <539396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539303
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539396
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab52c90582ecc1ef57980004832431d832fb4984.
+Merged into release-26.05 as d3c39c40a958ab8e6b8bfee6689b0d0e8bdb0951.
