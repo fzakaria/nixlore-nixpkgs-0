@@ -1,77 +1,24 @@
-From: "partisani" <partisani@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ttf-envy-code-r
-Date: Wed, 08 Jul 2026 17:31:32 +0000
-Message-ID: <539675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.15.1 -> 0.15.7
+Date: Wed, 08 Jul 2026 17:35:05 +0000
+Message-ID: <539676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539675
-X-GitHub-Login: partisani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539676
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-26.05`, triggered by a label in #539088.
 
-- Unstable (26.11)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Steps to reproduce
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-* try to build `ttf-envy-code-r`
-* done
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-couldn't search for it due to an error in the hydra web ui
-
-### Relevant log output
-
-```console
-none
-```
-
-### Additional context
-
-the current url for downloading Envy Code R is: https://dl.damieng.com/fonts/original/EnvyCodeR-PR7.zip
-
-the url that used to host Envy Code R was: https://download.damieng.com/fonts/original/EnvyCodeR-PR7.zip
-
-i tried submitting a pr but i couldn't test it, as the unstable branch had some problems with firefox compilation...
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.12-zen1, NixOS, 26.11 (Zokor), 26.11.20260616.567a49d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/pfwrb65dsv8phlsf1m98bvz11cvgb290-source`
-
-### Notify maintainers
-
-* no mantainers (i'd like being one)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/539675
+GitHub: https://github.com/NixOS/nixpkgs/pull/539676
+base-commit: 7f322d6117d9b5c9e098c99aca9ed356f073fbe5
