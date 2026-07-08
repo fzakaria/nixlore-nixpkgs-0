@@ -1,15 +1,15 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SiYuan: security issues < 3.7.0
-Date: Wed, 08 Jul 2026 11:19:00 +0000
-Message-ID: <535200.closed.1783509540@nixpkgs.nixlore.dev>
-In-Reply-To: <535200@nixpkgs.nixlore.dev>
-References: <535200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add zstd flavored nixexprs tarballs
+Date: Wed, 08 Jul 2026 14:22:57 +0000
+Message-ID: <535272.c4915803310@nixpkgs.nixlore.dev>
+In-Reply-To: <535272@nixpkgs.nixlore.dev>
+References: <535272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535200
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535272#issuecomment-4915803310
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested nixpkgs tarball and nixos channel attributes.
