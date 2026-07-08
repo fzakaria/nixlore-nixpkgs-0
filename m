@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msolve: 0.10.0 -> 0.10.1
-Date: Wed, 08 Jul 2026 13:58:26 +0000
-Message-ID: <539621.patch.d8de48c92914@nixpkgs.nixlore.dev>
-In-Reply-To: <539621@nixpkgs.nixlore.dev>
-References: <539621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] weechat: 4.9.2 -> 4.9.3
+Date: Wed, 08 Jul 2026 14:04:20 +0000
+Message-ID: <539622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539621/commits/d8de48c92914656a0ae452e8b247aad2664e8229
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/msolve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #538960.
 
-diff --git a/pkgs/by-name/ms/msolve/package.nix b/pkgs/by-name/ms/msolve/package.nix
-index 12e2425f11e5..a09e04895b9a 100644
---- a/pkgs/by-name/ms/msolve/package.nix
-+++ b/pkgs/by-name/ms/msolve/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "msolve";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "algebraic-solving";
-     repo = "msolve";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SGsmFQRkURw2n5KeVij7nylf2raW4deHVCl4c5bqCKk=";
-+    hash = "sha256-7FQu+7gELvNqDUNotJV70qYnSgsli6+3GgG24Am1vak=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539622
+base-commit: 866dd157fa7e2a95a7ed0cf9ed740a9e11fec428
