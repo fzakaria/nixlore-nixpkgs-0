@@ -1,31 +1,38 @@
 From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] orca-slicer: add GStreamer gtksink plugin as dependency
-Date: Wed, 08 Jul 2026 02:33:24 +0000
-Message-ID: <539441.patch.138998ca74d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] orca-slicer: 2.4.1 -> 2.4.2
+Date: Wed, 08 Jul 2026 02:33:25 +0000
+Message-ID: <539441.patch.db9c29bbcc4e@nixpkgs.nixlore.dev>
 In-Reply-To: <539441@nixpkgs.nixlore.dev>
 References: <539441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539441/commits/138998ca74d541ca9410f5823c07d25dc44b9267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539441/commits/db9c29bbcc4e5bc26593482aec9dd1c7b344b058
 X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orca-slicer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/or/orca-slicer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index f14fc110cf95..d3c45c274ba2 100644
+index d3c45c274ba2..50cbdeffc260 100644
 --- a/pkgs/by-name/or/orca-slicer/package.nix
 +++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -111,7 +111,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-bad
--    gst_all_1.gst-plugins-good
-+    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
-     gtk3
-     hicolor-icon-theme
-     libsecret
+@@ -63,13 +63,13 @@ in
+ # with --cores 32 on clang).
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "orca-slicer";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "OrcaSlicer";
+     repo = "OrcaSlicer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NJvJAQfkacMjMIirAoOND/G1GaXeMcNleiGQKoe+654=";
++    hash = "sha256-gUwLC0XkeohEdL0EScdOrA8MWXGuR8kUfezoQsk9i/A=";
+   };
+ 
+   __structuredAttrs = true;
