@@ -1,32 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: enable structuredAttrs and strictDeps
-Date: Wed, 08 Jul 2026 22:49:45 +0000
-Message-ID: <539739.patch.1eadb818dd32@nixpkgs.nixlore.dev>
-In-Reply-To: <539739@nixpkgs.nixlore.dev>
-References: <539739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 150.0.7871.46 -> 150.0.7871.100
+Date: Wed, 08 Jul 2026 22:51:09 +0000
+Message-ID: <539729.c4919894948@nixpkgs.nixlore.dev>
+In-Reply-To: <539729@nixpkgs.nixlore.dev>
+References: <539729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539739/commits/1eadb818dd32685855fe25d6cf188e42d3170328
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539729#issuecomment-4919894948
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-mozilla-mach/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index cee18f7439ef..58f3f6000a56 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -304,6 +304,9 @@ buildStdenv.mkDerivation {
- 
-   inherit src unpackPhase;
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   meta =
-     meta
-     // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539729`
+Commit: `5a50dd170dcf678d2e586e9a3e7f7e45dc4d6903`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
