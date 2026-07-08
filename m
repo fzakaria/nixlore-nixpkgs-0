@@ -1,15 +1,15 @@
-From: "satr14washere" <satr14washere@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brave-origin: init at 1.91.157
-Date: Wed, 08 Jul 2026 13:21:54 +0000
-Message-ID: <511131.c4915226119@nixpkgs.nixlore.dev>
-In-Reply-To: <511131@nixpkgs.nixlore.dev>
-References: <511131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fnox: init at 1.20.0
+Date: Wed, 08 Jul 2026 14:16:29 +0000
+Message-ID: <511494.merged.1783520189@nixpkgs.nixlore.dev>
+In-Reply-To: <511494@nixpkgs.nixlore.dev>
+References: <511494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511131#issuecomment-4915226119
-X-GitHub-Login: satr14washere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511494
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any updates on this?
+Merged into master as cfa233957fa5f91922047596af29c5a918530752.
