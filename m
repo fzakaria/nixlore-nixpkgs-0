@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.10.1 -> 0.10.3
-Date: Wed, 08 Jul 2026 03:02:19 +0000
-Message-ID: <527647.merged.1783479739@nixpkgs.nixlore.dev>
-In-Reply-To: <527647@nixpkgs.nixlore.dev>
-References: <527647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
+Date: Wed, 08 Jul 2026 05:39:38 +0000
+Message-ID: <527821.c4911715825@nixpkgs.nixlore.dev>
+In-Reply-To: <527821@nixpkgs.nixlore.dev>
+References: <527821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527647
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-4911715825
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e01538096cc35f1070cad053580b0822abcb1d50.
+rebased on master
