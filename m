@@ -1,51 +1,75 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyaqvify: init at 0.0.12
-Date: Wed, 08 Jul 2026 20:56:00 +0000
-Message-ID: <539715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyaqvify: init at 0.0.12
+Date: Wed, 08 Jul 2026 20:56:01 +0000
+Message-ID: <539715.patch.38e9cfaceedb@nixpkgs.nixlore.dev>
+In-Reply-To: <539715@nixpkgs.nixlore.dev>
+References: <539715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539715/commits/38e9cfaceedb0f8e28604eb87376c46192e6249f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/pyaqvify/
-- https://github.com/astrandb/pyaqvify
-- https://www.home-assistant.io/integrations/aqvify
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539715
-base-commit: 44ed4649e08b6b5f3a9315b7154f38a251552dba
+ .../python-modules/pyaqvify/default.nix       | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaqvify/default.nix
+
+diff --git a/pkgs/development/python-modules/pyaqvify/default.nix b/pkgs/development/python-modules/pyaqvify/default.nix
+new file mode 100644
+index 000000000000..bd76815e5cc9
+--- /dev/null
++++ b/pkgs/development/python-modules/pyaqvify/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  aiohttp,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pyaqvify";
++  version = "0.0.12";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "astrandb";
++    repo = "pyaqvify";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZSSr7cWDvPxVq8YIqCPpE+nxrk/UHuNGZ/muyiGyp/c=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  pythonImportsCheck = [ "pyaqvify" ];
++
++  doCheck = false; # no tests
++
++  meta = {
++    description = "Python async library for Aqvify integration with Home Assistant";
++    homepage = "https://github.com/astrandb/pyaqvify";
++    changelog = "https://github.com/astrandb/pyaqvify/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5108c480dd04..498b2badb153 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14024,6 +14024,8 @@ self: super: with self; {
+ 
+   pyaprilaire = callPackage ../development/python-modules/pyaprilaire { };
+ 
++  pyaqvify = callPackage ../development/python-modules/pyaqvify { };
++
+   pyarlo = callPackage ../development/python-modules/pyarlo { };
+ 
+   pyarr = callPackage ../development/python-modules/pyarr { };
