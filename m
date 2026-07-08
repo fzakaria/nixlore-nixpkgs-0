@@ -1,27 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Wed, 08 Jul 2026 05:35:25 +0000
-Message-ID: <535735.rc3541452262@nixpkgs.nixlore.dev>
-In-Reply-To: <535735.rc3499134124@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev> <535735.rc3499134124@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 06:44:05 +0000
+Message-ID: <535735.c4912084427@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#discussion_r3541452262
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4912084427
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/ldcache.patch b/pkgs/development/libraries/glibc/ldcache.patch
-> @@ -0,0 +1,208 @@
-> [...]
-> ++              && note->n_type == NT_NIXOS_LD_CACHE
-> ++              && memcmp (note + 1, ELF_NOTE_NIXOS, sizeof ELF_NOTE_NIXOS) == 0)
-> ++            {
-> ++              const char *desc = (const char *) note
-> ++                                 + ELF_NOTE_DESC_OFFSET (note->n_namesz, align);
-> ++              /* The descriptor must lie within the segment and end with two
-> ++                 NULs (the empty pair terminating the needed/path-list).  */
-> ++              if (note->n_descsz > 2
+> I think this is ready for the staging round, I'll do more fixes there if we hit any regressions.
 
-Sure, would you be happy with `>= 2` and a test?
+https://github.com/NixOS/nixpkgs/pull/535735#pullrequestreview-4581645648
+
+> I know I'm repeating myself but in the blog post I explain we can upstream to glibc once we have battle tested this in nixpkgs first.
+
+So I think it's well-established that unstable is a misnomer and actually rolling.
+Can we not use people using that as a testbed, please?
+
+If you're confident that the patch is fine, send it upstream.
