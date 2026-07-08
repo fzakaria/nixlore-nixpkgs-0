@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tmodbus: init at 0.4.1; python3Packages.modbus-connnection: init at 3.3.0
-Date: Wed, 08 Jul 2026 16:34:43 +0000
-Message-ID: <538840.merged.1783528483@nixpkgs.nixlore.dev>
-In-Reply-To: <538840@nixpkgs.nixlore.dev>
-References: <538840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mango: rename from mangowc
+Date: Wed, 08 Jul 2026 16:56:10 +0000
+Message-ID: <539030.c4917198325@nixpkgs.nixlore.dev>
+In-Reply-To: <539030@nixpkgs.nixlore.dev>
+References: <539030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539030#issuecomment-4917198325
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf6982d96291d3eeb0a7a7dd917d448129f47b9e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7203
