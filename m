@@ -1,50 +1,30 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pylacrosse: migrate to pyproject
-Date: Wed, 08 Jul 2026 15:25:27 +0000
-Message-ID: <539643.patch.de8f4eb4ba21@nixpkgs.nixlore.dev>
-In-Reply-To: <539643@nixpkgs.nixlore.dev>
-References: <539643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd-ergol: 0-unstable-2026-07-03 -> 0-unstable-2026-07-07
+Date: Wed, 08 Jul 2026 15:26:58 +0000
+Message-ID: <539594.c4916416679@nixpkgs.nixlore.dev>
+In-Reply-To: <539594@nixpkgs.nixlore.dev>
+References: <539594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539643/commits/de8f4eb4ba2139088b934a4a89c1512387cbf06a
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539594#issuecomment-4916416679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylacrosse/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+@xaltsc wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pylacrosse/default.nix b/pkgs/development/python-modules/pylacrosse/default.nix
-index 9f9e19509009..8283dff15d8d 100644
---- a/pkgs/development/python-modules/pylacrosse/default.nix
-+++ b/pkgs/development/python-modules/pylacrosse/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   mock,
-   pyserial,
-   pytestCheckHook,
-@@ -10,7 +11,7 @@
- buildPythonPackage (finalAttrs: {
-   pname = "pylacrosse";
-   version = "0.5";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -26,7 +27,9 @@ buildPythonPackage (finalAttrs: {
-       --replace "version = version," "version = '${finalAttrs.version}',"
-   '';
- 
--  propagatedBuildInputs = [ pyserial ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pyserial ];
- 
-   nativeCheckInputs = [
-     mock
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xaltsc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xaltsc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
