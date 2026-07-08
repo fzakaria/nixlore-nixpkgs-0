@@ -1,41 +1,47 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] coal: use jrl-cmakemodules docs helper
-Date: Wed, 08 Jul 2026 09:35:30 +0000
-Message-ID: <539525.patch.47aab6da10b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] pinocchio: use jrl-cmakemodules docs helper
+Date: Wed, 08 Jul 2026 09:35:31 +0000
+Message-ID: <539525.patch.88b3b32f4972@nixpkgs.nixlore.dev>
 In-Reply-To: <539525@nixpkgs.nixlore.dev>
 References: <539525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/47aab6da10b096e7b7a38a97e5b3a0be40b08f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/88b3b32f4972b3227114da1c4c44c168c4fab0c4
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coal/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/by-name/pi/pinocchio/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/co/coal/package.nix b/pkgs/by-name/co/coal/package.nix
-index eceb6312814b..98d764680a91 100644
---- a/pkgs/by-name/co/coal/package.nix
-+++ b/pkgs/by-name/co/coal/package.nix
-@@ -2,14 +2,11 @@
-   lib,
+diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
+index 66de2a0d5466..842951d1f6a5 100644
+--- a/pkgs/by-name/pi/pinocchio/package.nix
++++ b/pkgs/by-name/pi/pinocchio/package.nix
+@@ -5,10 +5,8 @@
+   nix-update-script,
    stdenv,
-   fetchFromGitHub,
+ 
+-  # nativeBuildInputs
 -  cmake,
 -  doxygen,
-   boost,
-   eigen,
-   jrl-cmakemodules,
-   assimp,
-   octomap,
 -  pkg-config,
-   qhull,
-   zlib,
- }:
-@@ -27,15 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
++  # buildInputs
++  jrl-cmakemodules,
+ 
+   # propagatedBuildInputs
+   boost,
+@@ -16,7 +14,6 @@
+   coal,
+   console-bridge,
+   eigen,
+-  jrl-cmakemodules,
+   urdfdom,
+ 
+   # nativeCheckInputs
+@@ -52,10 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
  
    strictDeps = true;
  
@@ -50,17 +56,20 @@ index eceb6312814b..98d764680a91 100644
    ];
  
    propagatedBuildInputs = [
-     assimp
--    jrl-cmakemodules
-     octomap
-     qhull
-     zlib
-@@ -43,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -63,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
+     coal
+     console-bridge
      eigen
-   ];
+-    jrl-cmakemodules
+     urdfdom
+   ]
+   ++ lib.optionals collisionSupport [ coal ]
+@@ -88,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "test-cpp-algorithm-utils-force"
+     ];
  
 -  cmakeFlags = [
 +  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-     (lib.cmakeBool "COAL_BACKWARD_COMPATIBILITY_WITH_HPP_FCL" true)
-     (lib.cmakeBool "COAL_HAS_QHULL" true)
-     (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
+     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
+     (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
+     (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
