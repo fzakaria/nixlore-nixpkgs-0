@@ -1,61 +1,27 @@
-From: "OliMoli" <olimoli@disroot.org>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayshot: add shell completions
-Date: Wed, 08 Jul 2026 20:48:18 +0000
-Message-ID: <539714.patch.7de9bafb301a@nixpkgs.nixlore.dev>
-In-Reply-To: <539714@nixpkgs.nixlore.dev>
-References: <539714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-bin: init at 0.47.4
+Date: Wed, 08 Jul 2026 20:49:01 +0000
+Message-ID: <539710.c4919075215@nixpkgs.nixlore.dev>
+In-Reply-To: <539710@nixpkgs.nixlore.dev>
+References: <539710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539714/commits/7de9bafb301aeca5aff1791217117ceedef15e19
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539710#issuecomment-4919075215
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayshot/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wayshot/package.nix b/pkgs/by-name/wa/wayshot/package.nix
-index eaadd5ddfad3..e52d7b41b7e7 100644
---- a/pkgs/by-name/wa/wayshot/package.nix
-+++ b/pkgs/by-name/wa/wayshot/package.nix
-@@ -3,10 +3,12 @@
-   libgbm,
-   libjxl,
-   libGL,
-+  stdenv,
-   fetchFromGitHub,
-   nix-update-script,
-   pango,
-   pkg-config,
-+  installShellFiles,
-   rustPlatform,
-   wayland,
- }:
-@@ -20,7 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rev = "v${finalAttrs.version}";
-     hash = "sha256-sbY3h3FoWxDmxSng9YvYpt3kyasVJGsykYC/7tblFn8=";
-   };
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+  ];
-   buildInputs = [
-     pango
-     libgbm
-@@ -30,6 +35,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
-   cargoHash = "sha256-J7ZKWx258bBCNBd061aCeKgTdcWMUF4yzAiIa9l8ZRA=";
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd wayshot \
-+      --bash <($out/bin/wayshot --completions bash) \
-+      --fish <($out/bin/wayshot --completions fish) \
-+      --zsh <($out/bin/wayshot --completions zsh)
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539710`
+Commit: `e06dc4fce19614bc6f4d2eb642a4aa30a5980aae`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kitty-bin
