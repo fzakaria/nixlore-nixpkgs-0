@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.conan: 0.0.6 -> 0.0.7
-Date: Mon, 06 Jul 2026 00:44:07 +0000
-Message-ID: <495840.closed.1783298647@nixpkgs.nixlore.dev>
-In-Reply-To: <495840@nixpkgs.nixlore.dev>
-References: <495840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbit-manage: init module
+Date: Wed, 08 Jul 2026 18:19:21 +0000
+Message-ID: <495731.c4917922644@nixpkgs.nixlore.dev>
+In-Reply-To: <495731@nixpkgs.nixlore.dev>
+References: <495731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495840
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495731#issuecomment-4917922644
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Since this service module directly correlates to a package, how about making it a [modular service](https://github.com/NixOS/nixpkgs/blob/master/nixos/README-modular-services.md)?
