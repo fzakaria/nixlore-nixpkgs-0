@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
-Date: Wed, 08 Jul 2026 08:37:49 +0000
-Message-ID: <532778.rc3542456656@nixpkgs.nixlore.dev>
-In-Reply-To: <532778.rc3526410620@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev> <532778.rc3526410620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sabnzbd: offload config format to pkgs.formats.configobj
+Date: Wed, 08 Jul 2026 10:54:34 +0000
+Message-ID: <532722.c4914053222@nixpkgs.nixlore.dev>
+In-Reply-To: <532722@nixpkgs.nixlore.dev>
+References: <532722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#discussion_r3542456656
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532722#issuecomment-4914053222
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  # chethat both versions can be parsed
-> +  @pythonWithPackaging@ -c "from packaging.version import Version; from sys import argv; Version(argv[1]); Version(argv[2])" "$derivationVersion" "$metadataVersion"
-> +
-> +  if @pythonWithPackaging@ -c "from packaging.version import Version; from sys import argv, exit; exit(Version(argv[1]) == Version(argv[2]))" "$derivationVersion" "$metadataVersion"; then
-> +    echo "The '$derivationPname' derivation has version '$derivationVersion' but .dist-info/METADATA specifies version '$metadataVersion'."
-> +    echo "This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}."
-> +    echo "Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version."
-
-sgmt.
+This is really great ! :)
