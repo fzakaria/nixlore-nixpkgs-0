@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 150.0.7871.46-1 -> 150.0.7871.100-1
-Date: Wed, 08 Jul 2026 18:53:18 +0000
-Message-ID: <539686.c4918209763@nixpkgs.nixlore.dev>
-In-Reply-To: <539686@nixpkgs.nixlore.dev>
-References: <539686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.selectel_selectel: 8.1.0 -> 8.2.1
+Date: Wed, 08 Jul 2026 18:53:19 +0000
+Message-ID: <539579.r4657096761@nixpkgs.nixlore.dev>
+In-Reply-To: <539579@nixpkgs.nixlore.dev>
+References: <539579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539686#issuecomment-4918209763
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539579#pullrequestreview-4657096761
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539688
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
