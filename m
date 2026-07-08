@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FraioVeio" <fraiomobile@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers: fix githubId for fraioveio
-Date: Wed, 08 Jul 2026 08:54:47 +0000
-Message-ID: <539517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: fix githubId for fraioveio
+Date: Wed, 08 Jul 2026 08:54:48 +0000
+Message-ID: <539517.patch.bf7b4beded24@nixpkgs.nixlore.dev>
+In-Reply-To: <539517@nixpkgs.nixlore.dev>
+References: <539517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539517/commits/bf7b4beded244662017df4e945a9c629d808ce57
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #537497.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 576a40e0be905cc8151fef3fdc44d2388dd057f2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539517
-base-commit: a27e08e32fe2996c28300b1596178fc4d05bc3af
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bc3cf1caad59..5fcc23f9fd45 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9225,7 +9225,7 @@
+   fraioveio = {
+     email = "francesco@vecchia.lol";
+     github = "FraioVeio";
+-    githubId = 181361445;
++    githubId = 44584365;
+     name = "Francesco Vecchia";
+   };
+   franciscod = {
