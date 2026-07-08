@@ -1,27 +1,44 @@
-From: "temidaradev" <temidaradev@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopuz: 0.8.2 -> 0.9.0
-Date: Wed, 08 Jul 2026 10:31:58 +0000
-Message-ID: <539021.rc3543188902@nixpkgs.nixlore.dev>
-In-Reply-To: <539021.rc3537292134@nixpkgs.nixlore.dev>
-References: <539021@nixpkgs.nixlore.dev> <539021.rc3537292134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] music-assistant-desktop: 0.4.4 -> 0.5.0
+Date: Wed, 08 Jul 2026 10:50:16 +0000
+Message-ID: <539001.c4914021417@nixpkgs.nixlore.dev>
+In-Reply-To: <539001@nixpkgs.nixlore.dev>
+References: <539001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539021#discussion_r3543188902
-X-GitHub-Login: temidaradev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539001#issuecomment-4914021417
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
-> @@ -24,20 +25,38 @@
-> [...]
-> +    "aarch64-apple-darwin" = "1sh0y3dq0llz6hfx8qgx13sc6vjbw1xzzwfrl236wx8f9w7x1nzn";
-> +    "x86_64-apple-darwin" = "1h0j3qw5ad2c83mh36pr18s1vp598rscj3zzxpl7vynzj6q321s3";
-> +    "aarch64-unknown-linux-gnu" = "0nli54vqcrfh9nkz7ma7230k0xmhcrk0jmfbyxcp3rxybarygvxy";
-> +    "x86_64-unknown-linux-gnu" = "0pdp6h7vbjvq5l9lh25qilmp6xrxg7mj8m263h44f0lv9swnqix6";
-> +  };
-> +  librustyV8 = fetchurl {
-> +    url = "https://github.com/denoland/rusty_v8/releases/download/v${rustyV8Version}/librusty_v8_release_${rustyV8Target}.a.gz";
-> +    sha256 =
+## :white_check_mark: `nixpkgs-review` result
 
-done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 539001`
+Commit: [`db4b87c67cd2119c066329d77a05db86ce287aa4`](https://github.com/NixOS/nixpkgs/commit/db4b87c67cd2119c066329d77a05db86ce287aa4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db4b87c67cd2119c066329d77a05db86ce287aa4..pull/539001/head))
+Merge: [`dd598854bbe83a64e6cf3e579ddf7286d67d1171`](https://github.com/NixOS/nixpkgs/commit/dd598854bbe83a64e6cf3e579ddf7286d67d1171)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28936247083/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- music-assistant-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- music-assistant-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- music-assistant-desktop
