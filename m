@@ -1,15 +1,24 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2026-06-27
-Date: Wed, 08 Jul 2026 04:56:23 +0000
-Message-ID: <535855.c4911505247@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 06:03:00 +0000
+Message-ID: <535855.rc3541575064@nixpkgs.nixlore.dev>
 In-Reply-To: <535855@nixpkgs.nixlore.dev>
 References: <535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855#issuecomment-4911505247
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855#discussion_r3541575064
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get https://github.com/NixOS/nixpkgs/pull/539379 included? It's a security release. @mweinelt
+> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+> @@ -408,6 +414,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    # that trip up clang with format security enabled.
+>    hardeningDisable = [ "format" ];
+>  
+> +  # TODO: Clean up on `staging`.
+> +  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
+> +
+
+This needs to be darwin-only, right?  It's broken right now on linux, e.g. https://hydra.nixos.org/build/336656534/nixlog/1/tail
