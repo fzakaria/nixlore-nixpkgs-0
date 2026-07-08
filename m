@@ -1,15 +1,19 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [26.05] podman: 5.8.2 -> 5.8.4
-Date: Wed, 08 Jul 2026 09:28:01 +0000
-Message-ID: <536367.c4913363184@nixpkgs.nixlore.dev>
-In-Reply-To: <536367@nixpkgs.nixlore.dev>
-References: <536367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wezterm: 0-unstable-2026-06-22 -> 0-unstable-2026-07-05
+Date: Wed, 08 Jul 2026 15:51:33 +0000
+Message-ID: <536327.r4655811222@nixpkgs.nixlore.dev>
+In-Reply-To: <536327@nixpkgs.nixlore.dev>
+References: <536327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367#issuecomment-4913363184
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536327#pullrequestreview-4655811222
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe `glances` and `snouty` also don't build on release-26.05.
+Approved.
+
+Even though the existence of the update script is itself questionable, I see no reason to block this PR on it.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
