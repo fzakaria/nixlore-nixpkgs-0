@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marge-bot: specify correct dependencies
-Date: Wed, 08 Jul 2026 20:58:31 +0000
-Message-ID: <539407.merged.1783544311@nixpkgs.nixlore.dev>
-In-Reply-To: <539407@nixpkgs.nixlore.dev>
-References: <539407@nixpkgs.nixlore.dev>
+Subject: Re: How to proceed with ponyc
+Date: Wed, 08 Jul 2026 21:05:22 +0000
+Message-ID: <539080.c4919198236@nixpkgs.nixlore.dev>
+In-Reply-To: <539080@nixpkgs.nixlore.dev>
+References: <539080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539407
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539080#issuecomment-4919198236
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4db50c6b782b3e8efdff0a6c9e35b3f1b829e622.
+I'll start a _draft_ PR today against a snapshot of main.  I actually wrote one of the first drafts of the embedded linker logic so I'm very familiar with it.
+
+The newest ponyc has some *really* nice new features, such as automatic compilation of C shims which makes for a very nice developer experience.
