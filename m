@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: 0.36.0 -> 0.37.0
-Date: Wed, 08 Jul 2026 09:43:53 +0000
-Message-ID: <527670.merged.1783503833@nixpkgs.nixlore.dev>
-In-Reply-To: <527670@nixpkgs.nixlore.dev>
-References: <527670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npq: init at 3.19.6
+Date: Wed, 08 Jul 2026 13:11:24 +0000
+Message-ID: <527855.c4915134792@nixpkgs.nixlore.dev>
+In-Reply-To: <527855@nixpkgs.nixlore.dev>
+References: <527855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527670
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527855#issuecomment-4915134792
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1d8e28a53119b238a397680b4445e3781217dfb.
+Post here https://discourse.nixosstag.fcio.net/t/prs-ready-for-review/3032
+
+Or in the dedicated matrix room
