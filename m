@@ -1,42 +1,43 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] blas: propagate openmpCheckPhaseHook
-Date: Wed, 08 Jul 2026 08:13:04 +0000
-Message-ID: <539501.patch.04a27bf02fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.numpy: propagate openmpCheckPhaseHook
+Date: Wed, 08 Jul 2026 08:13:05 +0000
+Message-ID: <539501.patch.ace3e0ed624d@nixpkgs.nixlore.dev>
 In-Reply-To: <539501@nixpkgs.nixlore.dev>
 References: <539501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539501/commits/04a27bf02fa6f1bb2ab153e7e0af18a9ca79bbb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539501/commits/ace3e0ed624ded2153086d55b6e84df13dc5e5c9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df838c503eaeb72f9a100ccf8e5914fe65a11502)
+(cherry picked from commit b3944a1e306623cb152573d1aaad9ba569a9d67f)
 ---
- pkgs/by-name/bl/blas/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/numpy/2.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/bl/blas/package.nix b/pkgs/by-name/bl/blas/package.nix
-index 01ad1839c339..51deec6c5c64 100644
---- a/pkgs/by-name/bl/blas/package.nix
-+++ b/pkgs/by-name/bl/blas/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   lapack-reference,
-   openblas,
+diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+index 67c60475fd5f..22d2b00dcd9b 100644
+--- a/pkgs/development/python-modules/numpy/2.nix
++++ b/pkgs/development/python-modules/numpy/2.nix
+@@ -19,6 +19,8 @@
+   coreutils,
+   lapack,
+ 
 +  openmpCheckPhaseHook,
-   isILP64 ? false,
-   blasProvider ? openblas,
- }:
-@@ -186,6 +187,10 @@ stdenv.mkDerivation {
-     "dev"
++
+   # Reverse dependency
+   sage,
+ 
+@@ -113,6 +115,10 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
    ];
  
 +  propagatedNativeBuildInputs = [
 +    openmpCheckPhaseHook
 +  ];
 +
-   meta = (blasProvider'.meta or { }) // {
-     description = "${lib.getName blasProvider} with just the BLAS C and FORTRAN ABI";
-   };
+   preCheck = ''
+     pushd $out
+     # For numpy-config executable to be available during tests
