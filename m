@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] leetcode-cli: bump, modernize, adopt
-Date: Wed, 08 Jul 2026 18:56:50 +0000
-Message-ID: <538915.rc3546541800@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 18:57:22 +0000
+Message-ID: <538915.rc3546544722@nixpkgs.nixlore.dev>
 In-Reply-To: <538915.rc3546515359@nixpkgs.nixlore.dev>
 References: <538915@nixpkgs.nixlore.dev> <538915.rc3546515359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538915#discussion_r3546541800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538915#discussion_r3546544722
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-EafEz5MhY9f56N1LCPaW+ktYrV01r9vHCbublDnfAKg=";
 > +  src = fetchFromGitHub {
 
-GitHub is more common and fetching directly from source is encouraged in Nixpkgs these days
+also marginally lowers our attack surface to supply chain attacks
