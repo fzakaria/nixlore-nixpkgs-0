@@ -1,17 +1,30 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms-shell: 1.4.6 -> 1.5.0
-Date: Wed, 08 Jul 2026 23:20:59 +0000
-Message-ID: <539682.r4658579068@nixpkgs.nixlore.dev>
-In-Reply-To: <539682@nixpkgs.nixlore.dev>
-References: <539682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arwn-client: init at 0.2.1
+Date: Wed, 08 Jul 2026 23:21:47 +0000
+Message-ID: <539746.rc3547832372@nixpkgs.nixlore.dev>
+In-Reply-To: <539746.patch.49586ee0f7f7@nixpkgs.nixlore.dev>
+References: <539746@nixpkgs.nixlore.dev> <539746.patch.49586ee0f7f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539682#pullrequestreview-4658579068
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539746#discussion_r3547832372
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/arwn-client/default.nix b/pkgs/development/python-modules/arwn-client/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pythonImportsCheck = [ "arwn_client" ];
+> +
+> +  meta = {
+> +    description = "Python client library for parsing ARWN weather station MQTT messages";
+> +    homepage = "https://github.com/sdague/arwn-client";
+> +    changelog = "https://github.com/sdague/arwn-client/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ lib.maintainers.jamiemagee ];
 
-Reviewed-by: LuckShiba <LuckShiba@users.noreply.github.com>
+```suggestion
+    mainProgram = "arwn-client";
+    maintainers = [ lib.maintainers.jamiemagee ];
+```
