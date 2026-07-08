@@ -1,12 +1,12 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnox: 1.20.0 -> 1.29.0
-Date: Wed, 08 Jul 2026 17:23:08 +0000
-Message-ID: <539638.c4917416877@nixpkgs.nixlore.dev>
-In-Reply-To: <539638@nixpkgs.nixlore.dev>
-References: <539638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hk: 1.48.0 -> 1.50.0
+Date: Wed, 08 Jul 2026 17:23:17 +0000
+Message-ID: <539640.c4917418082@nixpkgs.nixlore.dev>
+In-Reply-To: <539640@nixpkgs.nixlore.dev>
+References: <539640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539638#issuecomment-4917416877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539640#issuecomment-4917418082
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
