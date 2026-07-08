@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/channel: add zstd flavored nixexprs tarball
-Date: Wed, 08 Jul 2026 14:29:17 +0000
-Message-ID: <539631.patch.af2afa218f5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] make-tarball.nix: add zstd flavored nixexprs tarball
+Date: Wed, 08 Jul 2026 14:29:18 +0000
+Message-ID: <539631.patch.18d8df8f4825@nixpkgs.nixlore.dev>
 In-Reply-To: <539631@nixpkgs.nixlore.dev>
 References: <539631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539631/commits/af2afa218f5e4c9b2a7eb589ca0916939d93a5e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539631/commits/18d8df8f4825f0783b8571371bc8a0d0bdf7d700
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,35 +15,43 @@ Content-Transfer-Encoding: 8bit
 This can significantly speed up consumption of nixexprs because zstd
 decompress is generally 10x faster than xz.
 
-(cherry picked from commit 69353cef31aba396015c342c3e4e7a52f89ea683)
+(cherry picked from commit 1088aac127e43eedf50daf50f1c32378aa60368d)
 ---
- nixos/lib/make-channel.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/top-level/make-tarball.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
-index e366006e908c..f4fca9bf2f7b 100644
---- a/nixos/lib/make-channel.nix
-+++ b/nixos/lib/make-channel.nix
-@@ -18,7 +18,10 @@ pkgs.releaseTools.makeSourceTarball {
-   officialRelease = false; # FIXME: fix this in makeSourceTarball
-   inherit version versionSuffix;
- 
--  buildInputs = [ pkgs.nix ];
-+  buildInputs = with pkgs; [
-+    nix
+diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+index 3318b17ba926..356d519e82c9 100644
+--- a/pkgs/top-level/make-tarball.nix
++++ b/pkgs/top-level/make-tarball.nix
+@@ -24,6 +24,7 @@ pkgs.releaseTools.sourceTarball {
+     jq
+     lib-tests
+     brotli
 +    zstd
-+  ];
+   ];
  
-   distPhase = ''
-     rm -rf .git
-@@ -33,5 +36,10 @@ pkgs.releaseTools.makeSourceTarball {
-     cd ..
-     chmod -R u+w $releaseName
-     tar cfJ $out/tarballs/$releaseName.tar.xz $releaseName
+   configurePhase = ''
+@@ -79,5 +80,22 @@ pkgs.releaseTools.sourceTarball {
+       --mode=ug+w \
+       --hard-dereference \
+       $src $(pwd)/{.version-suffix,.git-revision}
++
 +    tar \
 +      --create \
-+      --file="$out/tarballs/$releaseName.tar.zst" \
-+      --use-compress-program="zstd -19 -T$NIX_BUILD_CORES" \
-+      $releaseName
++      --use-compress-program="zstd -19 -T0" \
++      --file=$out/tarballs/$releaseName.tar.zst \
++      --absolute-names \
++      --transform="s|^$src|$releaseName|g" \
++      --transform="s|^$(pwd)|$releaseName|g" \
++      --owner=0 \
++      --group=0 \
++      --numeric-owner \
++      --format=gnu \
++      --sort=name \
++      --mtime="@$SOURCE_DATE_EPOCH" \
++      --mode=ug+w \
++      --hard-dereference \
++      $src $(pwd)/{.version-suffix,.git-revision}
    '';
  }
