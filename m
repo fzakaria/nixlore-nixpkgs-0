@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "moeleak" <moeleak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: 2.5.0 -> 2.5.1
-Date: Tue, 07 Jul 2026 21:44:23 +0000
-Message-ID: <519114.c4909324260@nixpkgs.nixlore.dev>
-In-Reply-To: <519114@nixpkgs.nixlore.dev>
-References: <519114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gcc: clean up Darwin patches
+Date: Wed, 08 Jul 2026 07:28:58 +0000
+Message-ID: <519065.c4912411245@nixpkgs.nixlore.dev>
+In-Reply-To: <519065@nixpkgs.nixlore.dev>
+References: <519065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519114#issuecomment-4909324260
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519065#issuecomment-4912411245
+X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bump by `r-ryantm` has already been merged in #512786, but it has targeted `staging` (for some reason) so the release is only going to come later this week / month. Version `2.6.0` is out by now. Would be good if we'd target it instead now :)
+Thank you for your work!
