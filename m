@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gtfs-realtime-bindings: 2.0.0 -> 2.1.0
-Date: Wed, 08 Jul 2026 13:53:27 +0000
-Message-ID: <539618.patch.aa7ce95967d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.py-nymta: unpin gtfs-realtime-bindings
+Date: Wed, 08 Jul 2026 13:53:28 +0000
+Message-ID: <539618.patch.3f877fce06dc@nixpkgs.nixlore.dev>
 In-Reply-To: <539618@nixpkgs.nixlore.dev>
 References: <539618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539618/commits/aa7ce95967d7df93525989d4b525ff1d60cd642a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539618/commits/3f877fce06dc8638f3e5bbdfb35d472df2f72499
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gtfs-realtime-bindings/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/py-nymta/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix b/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix
-index 011fac611106..d28ce282cfd0 100644
---- a/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix
-+++ b/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "gtfs-realtime-bindings";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "gtfs_realtime_bindings";
-     inherit version;
--    hash = "sha256-hhqdz0xA+aWVIARNhw4zawCJStVji88sSpuZiSNUO0I=";
-+    hash = "sha256-FQfKOWKO6N8tOq44+e7YgdSoKqgkaTDWCLpkKNXKOlY=";
-   };
+diff --git a/pkgs/development/python-modules/py-nymta/default.nix b/pkgs/development/python-modules/py-nymta/default.nix
+index e7c1e7de1f0e..add160580ec8 100644
+--- a/pkgs/development/python-modules/py-nymta/default.nix
++++ b/pkgs/development/python-modules/py-nymta/default.nix
+@@ -25,6 +25,10 @@ buildPythonPackage (finalAttrs: {
  
    build-system = [ setuptools ];
+ 
++  pythonRelaxDeps = [
++    "gtfs-realtime-bindings"
++  ];
++
+   dependencies = [
+     aiofiles
+     aiohttp
