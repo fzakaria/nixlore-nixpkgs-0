@@ -1,13 +1,13 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] leetcode-cli: bump, modernize, adopt
-Date: Wed, 08 Jul 2026 18:52:05 +0000
-Message-ID: <538915.rc3546515359@nixpkgs.nixlore.dev>
-In-Reply-To: <538915.patch.7ce5d9fd35e4@nixpkgs.nixlore.dev>
-References: <538915@nixpkgs.nixlore.dev> <538915.patch.7ce5d9fd35e4@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 18:56:50 +0000
+Message-ID: <538915.rc3546541800@nixpkgs.nixlore.dev>
+In-Reply-To: <538915.rc3546515359@nixpkgs.nixlore.dev>
+References: <538915@nixpkgs.nixlore.dev> <538915.rc3546515359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538915#discussion_r3546515359
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538915#discussion_r3546541800
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-EafEz5MhY9f56N1LCPaW+ktYrV01r9vHCbublDnfAKg=";
 > +  src = fetchFromGitHub {
 
-can you explain why switching from package registry to github?
+GitHub is more common and fetching directly from source is encouraged in Nixpkgs these days
