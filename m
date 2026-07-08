@@ -1,47 +1,38 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] pinocchio: use jrl-cmakemodules docs helper
-Date: Wed, 08 Jul 2026 09:35:31 +0000
-Message-ID: <539525.patch.88b3b32f4972@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] example-robot-data: use jrl-cmakemodules docs helper
+Date: Wed, 08 Jul 2026 09:35:32 +0000
+Message-ID: <539525.patch.ed012f795c53@nixpkgs.nixlore.dev>
 In-Reply-To: <539525@nixpkgs.nixlore.dev>
 References: <539525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/88b3b32f4972b3227114da1c4c44c168c4fab0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539525/commits/ed012f795c53ca7282b408310939cdf084892fa2
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pinocchio/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/by-name/ex/example-robot-data/package.nix      | 13 +++----------
+ .../python-modules/example-robot-data/default.nix   |  1 -
+ 2 files changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
-index 66de2a0d5466..842951d1f6a5 100644
---- a/pkgs/by-name/pi/pinocchio/package.nix
-+++ b/pkgs/by-name/pi/pinocchio/package.nix
-@@ -5,10 +5,8 @@
-   nix-update-script,
-   stdenv,
- 
--  # nativeBuildInputs
+diff --git a/pkgs/by-name/ex/example-robot-data/package.nix b/pkgs/by-name/ex/example-robot-data/package.nix
+index d9a84112c608..c88c990dd961 100644
+--- a/pkgs/by-name/ex/example-robot-data/package.nix
++++ b/pkgs/by-name/ex/example-robot-data/package.nix
+@@ -1,10 +1,7 @@
+ {
 -  cmake,
 -  doxygen,
+   fetchFromGitHub,
+   lib,
+   jrl-cmakemodules,
 -  pkg-config,
-+  # buildInputs
-+  jrl-cmakemodules,
+   stdenv,
+ }:
  
-   # propagatedBuildInputs
-   boost,
-@@ -16,7 +14,6 @@
-   coal,
-   console-bridge,
-   eigen,
--  jrl-cmakemodules,
-   urdfdom,
- 
-   # nativeCheckInputs
-@@ -52,10 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -26,17 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
  
    strictDeps = true;
  
@@ -49,27 +40,28 @@ index 66de2a0d5466..842951d1f6a5 100644
 -    cmake
 -    doxygen
 -    pkg-config
+-  ];
 +  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
-+
+ 
+-  propagatedBuildInputs = [
 +  buildInputs = [
-+    jrl-cmakemodules
+     jrl-cmakemodules
    ];
  
-   propagatedBuildInputs = [
-@@ -63,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
-     coal
-     console-bridge
-     eigen
--    jrl-cmakemodules
-     urdfdom
-   ]
-   ++ lib.optionals collisionSupport [ coal ]
-@@ -88,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "test-cpp-algorithm-utils-force"
-     ];
+-  cmakeFlags = [ (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false) ];
++  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [ (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false) ];
  
--  cmakeFlags = [
-+  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
-     (lib.cmakeBool "BUILD_WITH_CASADI_SUPPORT" casadiSupport)
-     (lib.cmakeBool "BUILD_WITH_COLLISION_SUPPORT" collisionSupport)
+   doCheck = true;
+ 
+diff --git a/pkgs/development/python-modules/example-robot-data/default.nix b/pkgs/development/python-modules/example-robot-data/default.nix
+index fe452c73b439..f8ba30e176e9 100644
+--- a/pkgs/development/python-modules/example-robot-data/default.nix
++++ b/pkgs/development/python-modules/example-robot-data/default.nix
+@@ -27,7 +27,6 @@ toPythonModule (
+     propagatedBuildInputs = [
+       pinocchio
+     ]
+-    ++ super.propagatedBuildInputs
+     ++ lib.optional buildStandalone example-robot-data;
+ 
+     nativeCheckInputs = [
