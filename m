@@ -1,10 +1,12 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/locate: remove bash wrapper from systemd
-Date: Wed, 08 Jul 2026 13:30:50 +0000
-Message-ID: <539609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/locate: remove bash wrapper from systemd
+Date: Wed, 08 Jul 2026 13:30:51 +0000
+Message-ID: <539609.patch.cf0972207717@nixpkgs.nixlore.dev>
+In-Reply-To: <539609@nixpkgs.nixlore.dev>
+References: <539609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539609/commits/cf097220771785a613471b8a1e167a1ccbcdb863
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,38 +31,81 @@ rewrite the database when running as a systemd unit.  We could revert
 this if we somehow find a way and a use case for having the database
 created while building a NixOS image, but that seems unlikely to me.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux *specifically, built `config.system.build.etc` with the tip of this branch as nixpkgs for one of my systems, and verified the unit looks as I expected*
-  - ~[ ] aarch64-darwin~ *not applicable*
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests] *specifically, `nixosTests.locate`*
-  - ~[ ] [Package tests] at `passthru.tests`~ *not applicable*
-  - ~[ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality~ *not applicable*
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- ~[ ] Tested basic functionality of all binary files, usually in `./result/bin/`~ *not applicable*
-- Nixpkgs Release Notes
-  - ~[ ] Package update: when the change is major or breaking~ *not applicable*
-- NixOS Release Notes
-  - ~[ ] Module addition: when adding a new NixOS module~ *not applicable*
-  - ~[ ] Module update: when the change is significant~ *not applicable*
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs
-- [x] Follows the [automation/AI policy]
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: SandaruKasa <SandaruKasa@ya.ru>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539609
-base-commit: f499ec3e1b118a9d3eae650d58e3ca13cc08310f
+ nixos/modules/misc/locate.nix | 43 +++++++++++++++++++++--------------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+index 1affb234e418..f12ca95d6ea0 100644
+--- a/nixos/modules/misc/locate.nix
++++ b/nixos/modules/misc/locate.nix
+@@ -1,6 +1,7 @@
+ {
+   config,
+   lib,
++  utils,
+   pkgs,
+   ...
+ }:
+@@ -59,7 +60,7 @@ in
+     };
+ 
+     output = lib.mkOption {
+-      type = lib.types.path;
++      type = lib.types.externalPath;
+       default = "/var/cache/locatedb";
+       description = ''
+         The database file to build.
+@@ -249,27 +250,35 @@ in
+     systemd.services.update-locatedb = {
+       description = "Update Locate Database";
+ 
+-      # mlocate's updatedb takes flags via a configuration file or
+-      # on the command line, but not by environment variable.
+-      script =
+-        let
+-          toFlags =
+-            x: lib.optional (cfg.${x} != [ ]) "--${lib.toLower x} '${lib.concatStringsSep " " cfg.${x}}'";
+-          args = lib.concatLists (
+-            map toFlags [
++      serviceConfig = {
++        # mlocate's updatedb takes flags via a configuration file or
++        # on the command line, but not by environment variable.
++        ExecStart =
++          let
++            toFlags =
++              x:
++              lib.optionals (cfg.${x} != [ ]) [
++                "--${lib.toLower x}"
++                (lib.concatStringsSep " " cfg.${x})
++              ];
++            args = lib.concatMap toFlags [
+               "pruneFS"
+               "pruneNames"
+               "prunePaths"
++            ];
++          in
++          utils.escapeSystemdExecArgs (
++            [
++              (lib.getExe' cfg.package "updatedb")
++              "--output"
++              cfg.output
++              "--prune-bind-mounts"
++              (lib.boolToYesNo cfg.pruneBindMounts)
+             ]
++            ++ args
++            ++ cfg.extraFlags
+           );
+-        in
+-        ''
+-          exec ${cfg.package}/bin/updatedb \
+-            --output ${toString cfg.output} ${lib.concatStringsSep " " args} \
+-            --prune-bind-mounts ${lib.boolToYesNo cfg.pruneBindMounts} \
+-            ${lib.concatStringsSep " " cfg.extraFlags}
+-        '';
+-      serviceConfig = {
++
+         CapabilityBoundingSet = "CAP_DAC_READ_SEARCH CAP_CHOWN";
+         Nice = 19;
+         IOSchedulingClass = "idle";
