@@ -1,50 +1,93 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-verge-rev: stop adding `x-scheme-handler/clash{,-verge}=clash-verge.desktop` to `~/.config/mimeapps.list` while launching
-Date: Wed, 08 Jul 2026 14:51:08 +0000
-Message-ID: <539637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-verge-rev: stop adding `x-scheme-handler/clash{,-verge}=clash-verge.desktop` to `~/.config/mimeapps.list` while launching
+Date: Wed, 08 Jul 2026 14:51:09 +0000
+Message-ID: <539637.patch.afd285057762@nixpkgs.nixlore.dev>
+In-Reply-To: <539637@nixpkgs.nixlore.dev>
+References: <539637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539637/commits/afd28505776294e4517ea315c53528445210a119
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that cause home-manager option [`xdg.mimeApps`](https://home-manager-options.extranix.com/?query=xdg.mimeApps) being clobbered
+that cause home-manager option `xdg.mimeApps` being clobbered
+
 Upstream introduced this in https://github.com/clash-verge-rev/clash-verge-rev/pull/5154
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539637
-base-commit: fff443222a5cfc06e84db1736a4bdc456fac82db
+ .../manual/release-notes/rl-2705.section.md   |  2 ++
+ .../prevent-writing-mimeapps.patch            | 29 +++++++++++++++++++
+ pkgs/by-name/cl/clash-verge-rev/unwrapped.nix |  3 +-
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/cl/clash-verge-rev/prevent-writing-mimeapps.patch
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index da0144922374..132bc4a86d6d 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -21,6 +21,8 @@
+   - Values other than booleans, ints, strings, paths or packages will be rejected.
+   - `null` values now unset the value instead of producing an empty string.
+ 
++- The package `clash-verge-rev` now no longer adding `x-scheme-handler/clash{,-verge}=clash-verge.desktop` to `~/.config/mimeapps.list` while launching. You may use home-manager option `xdg.mimeApps` to restore them.
++
+ ## Other Notable Changes {#sec-release-27.05-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/by-name/cl/clash-verge-rev/prevent-writing-mimeapps.patch b/pkgs/by-name/cl/clash-verge-rev/prevent-writing-mimeapps.patch
+new file mode 100644
+index 000000000000..14e496c4d82e
+--- /dev/null
++++ b/pkgs/by-name/cl/clash-verge-rev/prevent-writing-mimeapps.patch
+@@ -0,0 +1,29 @@
++diff --git a/src-tauri/src/utils/init.rs b/src-tauri/src/utils/init.rs
++index 2fffed66..a885d953 100644
++--- a/src-tauri/src/utils/init.rs
+++++ b/src-tauri/src/utils/init.rs
++@@ -536,24 +536,6 @@ pub fn init_scheme() -> Result<()> {
++ }
++ #[cfg(target_os = "linux")]
++ pub fn init_scheme() -> Result<()> {
++-    const DESKTOP_FILE: &str = "clash-verge.desktop";
++-
++-    for scheme in DEEP_LINK_SCHEMES {
++-        let handler = format!("x-scheme-handler/{scheme}");
++-        let output = std::process::Command::new("xdg-mime")
++-            .arg("default")
++-            .arg(DESKTOP_FILE)
++-            .arg(&handler)
++-            .output()?;
++-        if !output.status.success() {
++-            return Err(anyhow::anyhow!(
++-                "failed to set {handler}, {}",
++-                String::from_utf8_lossy(&output.stderr)
++-            ));
++-        }
++-    }
++-
++-    crate::utils::linux::mime::ensure_mimeapps_entries(DESKTOP_FILE, DEEP_LINK_SCHEMES)?;
++     Ok(())
++ }
++ #[cfg(target_os = "macos")]
+diff --git a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+index 6959e7394111..36b0ac03b7a2 100644
+--- a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
++++ b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+@@ -22,7 +22,6 @@
+   glib,
+   kdePackages,
+   libayatana-appindicator,
+-  libsForQt5,
+   libsoup_3,
+   openssl,
+   webkitgtk_4_1,
+@@ -53,6 +52,8 @@ rustPlatform.buildRustPackage {
+     OPENSSL_NO_VENDOR = 1;
+   };
+ 
++  patches = [ ./prevent-writing-mimeapps.patch ];
++
+   postPatch = ''
+     # We disable the option to try to use the bleeding-edge version of mihomo
+     # If you need a newer version, you can override the mihomo input of the wrapped package
