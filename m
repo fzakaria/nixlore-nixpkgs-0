@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja-desktop: pnpm_10_29_2 -> pnpm_10
-Date: Wed, 08 Jul 2026 16:36:20 +0000
-Message-ID: <537731.c4917033421@nixpkgs.nixlore.dev>
-In-Reply-To: <537731@nixpkgs.nixlore.dev>
-References: <537731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.4.7 -> 3.4.8
+Date: Wed, 08 Jul 2026 16:47:21 +0000
+Message-ID: <537992.closed.1783529241@nixpkgs.nixlore.dev>
+In-Reply-To: <537992@nixpkgs.nixlore.dev>
+References: <537992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537731#issuecomment-4917033421
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537992
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: https://github.com/NixOS/nixpkgs/pull/539665
+Closed without merging.
