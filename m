@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.5.5 -> 6.5.6
-Date: Wed, 08 Jul 2026 15:51:30 +0000
-Message-ID: <539507.c4916641934@nixpkgs.nixlore.dev>
-In-Reply-To: <539507@nixpkgs.nixlore.dev>
-References: <539507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: fix riscv64-linux build
+Date: Wed, 08 Jul 2026 16:01:53 +0000
+Message-ID: <539503.merged.1783526513@nixpkgs.nixlore.dev>
+In-Reply-To: <539503@nixpkgs.nixlore.dev>
+References: <539503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539507#issuecomment-4916641934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539503
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539653
+Merged into master as 31220fd4944162ff520c72e25a2e2b897e6bdbb9.
