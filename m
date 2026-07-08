@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql18Packages.plpython3: ModuleNotFoundError when trying to use any python module
-Date: Wed, 08 Jul 2026 20:56:48 +0000
-Message-ID: <539578.c4919134019@nixpkgs.nixlore.dev>
-In-Reply-To: <539578@nixpkgs.nixlore.dev>
-References: <539578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.309.1 -> 0.311.1
+Date: Wed, 08 Jul 2026 20:56:49 +0000
+Message-ID: <539623.c4919134050@nixpkgs.nixlore.dev>
+In-Reply-To: <539623@nixpkgs.nixlore.dev>
+References: <539623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539578#issuecomment-4919134019
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539623#issuecomment-4919134050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`postgresqlPackages.plr.tests` and `postgresqlPackages.plperl.tests` fail the same way.
+sigh … https://github.com/NixOS/nixpkgs/pull/538271
 
-https://github.com/NixOS/nixpkgs/pull/533324 seems to be the change that introduced the failure.
+Anyway, the package tests fail, not the nixos test.
