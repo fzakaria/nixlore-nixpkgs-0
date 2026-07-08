@@ -1,34 +1,52 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fnox: add Br1ght0ne to maintainers
-Date: Wed, 08 Jul 2026 14:52:09 +0000
-Message-ID: <539638.patch.ccb60b25d59f@nixpkgs.nixlore.dev>
-In-Reply-To: <539638@nixpkgs.nixlore.dev>
-References: <539638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.persim: migrate to pyproject, enable __structuredAttrs, use finalAttrs, reenable disabled tests
+Date: Wed, 08 Jul 2026 14:53:11 +0000
+Message-ID: <539639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539638/commits/ccb60b25d59fe420ff5bf191ddb836cbfe8c46fe
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539639
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fn/fnox/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+- https://github.com/NixOS/nixpkgs/issues/515974
+- enable `__structuredAttrs`
+- use finalAttrs
+- reenable disabled tests
 
-diff --git a/pkgs/by-name/fn/fnox/package.nix b/pkgs/by-name/fn/fnox/package.nix
-index 8097b7c9be09..35440e77bc14 100644
---- a/pkgs/by-name/fn/fnox/package.nix
-+++ b/pkgs/by-name/fn/fnox/package.nix
-@@ -50,7 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/jdx/fnox";
-     changelog = "https://github.com/jdx/fnox/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ tiptenbrink ];
-+    maintainers = with lib.maintainers; [
-+      tiptenbrink
-+      Br1ght0ne
-+    ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539639
+base-commit: 1e94a0307f544377e2f2332daa7fca2833a1adc3
