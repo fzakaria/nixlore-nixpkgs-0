@@ -1,24 +1,23 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/image/repart: add option for passing env
-Date: Wed, 08 Jul 2026 04:03:19 +0000
-Message-ID: <538774.rc3541128251@nixpkgs.nixlore.dev>
-In-Reply-To: <538774.rc3527406959@nixpkgs.nixlore.dev>
-References: <538774@nixpkgs.nixlore.dev> <538774.rc3527406959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mango: rename from mangowc
+Date: Wed, 08 Jul 2026 04:14:36 +0000
+Message-ID: <539030.rc3541164038@nixpkgs.nixlore.dev>
+In-Reply-To: <539030.patch.2822a3accefa@nixpkgs.nixlore.dev>
+References: <539030@nixpkgs.nixlore.dev> <539030.patch.2822a3accefa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538774#discussion_r3541128251
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539030#discussion_r3541164038
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-> @@ -390,6 +397,7 @@ in
->                  imageSize
->                  sectorSize
->                  finalPartitions
-> +                env
->                  ;
->                inherit fileSystems definitionsDirectory mkfsEnv;
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -84,7 +84,7 @@
+>  
+>  - [PdfDing](https://www.pdfding.com/), manage, view and edit your PDFs seamlessly on all your devices wherever you are. Available as [services.pdfding](#opt-services.pdfding.enable).
+>  
+> -- [mangowc](https://github.com/DreamMaoMao/mangowc), a lightweight and feature-rich Wayland compositor based on dwl. Available as [programs.mangowc](#opt-programs.mangowc.enable).
+> +- [mango](https://github.com/mangowm/mango), a lightweight and feature-rich Wayland compositor based on dwl. Available as [programs.mango](#opt-programs.mango.enable).
 
-@RadxaYuntian Thanks for being clear! I've updated it now, and so the change is a lot more minimal with your advice.
+Do we plan to backport this? If not, we shouldn't change the release notes.
