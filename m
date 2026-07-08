@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.ron: init
-Date: Wed, 24 Jun 2026 23:41:30 +0000
-Message-ID: <440544.c4794545226@nixpkgs.nixlore.dev>
-In-Reply-To: <440544@nixpkgs.nixlore.dev>
-References: <440544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flux-build: init at 3.0.10
+Date: Wed, 08 Jul 2026 21:34:10 +0000
+Message-ID: <440282.r4658078882@nixpkgs.nixlore.dev>
+In-Reply-To: <440282@nixpkgs.nixlore.dev>
+References: <440282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440544#issuecomment-4794545226
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440282#pullrequestreview-4658078882
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah getting this + #442207 merged would be very nice.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
