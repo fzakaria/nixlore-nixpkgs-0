@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmtiles: 1.30.3 -> 1.31.0
-Date: Wed, 08 Jul 2026 07:57:34 +0000
-Message-ID: <539427.merged.1783497454@nixpkgs.nixlore.dev>
-In-Reply-To: <539427@nixpkgs.nixlore.dev>
-References: <539427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependency-track: 4.14.1 -> 4.14.2; include patch for node 22 support
+Date: Wed, 08 Jul 2026 07:57:43 +0000
+Message-ID: <539270.c4912621045@nixpkgs.nixlore.dev>
+In-Reply-To: <539270@nixpkgs.nixlore.dev>
+References: <539270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539427
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539270#issuecomment-4912621045
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9ac6c058ac7e2994e98d117541e71370a111ba9.
+Fixed the build failure. I mistakenly only tested the frontend derivation 😅
