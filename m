@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 2 - 2026-07-08
-Date: Wed, 08 Jul 2026 07:42:47 +0000
-Message-ID: <538950.c4912511015@nixpkgs.nixlore.dev>
-In-Reply-To: <538950@nixpkgs.nixlore.dev>
-References: <538950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.61.0 -> 2.62.0
+Date: Wed, 08 Jul 2026 08:12:08 +0000
+Message-ID: <538867.c4912731083@nixpkgs.nixlore.dev>
+In-Reply-To: <538867@nixpkgs.nixlore.dev>
+References: <538867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950#issuecomment-4912511015
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538867#issuecomment-4912731083
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.  Quite suitable in this case, I believe.
+@NixOS/nixpkgs-merge-bot merge
