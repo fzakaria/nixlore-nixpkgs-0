@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.hfd-service: 0.2.3 -> 0.2.4
-Date: Mon, 06 Jul 2026 09:13:31 +0000
-Message-ID: <534047.merged.1783329211@nixpkgs.nixlore.dev>
-In-Reply-To: <534047@nixpkgs.nixlore.dev>
-References: <534047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qui: configure via environment variables
+Date: Wed, 08 Jul 2026 07:16:14 +0000
+Message-ID: <533995.rc3541955428@nixpkgs.nixlore.dev>
+In-Reply-To: <533995.rc3524581337@nixpkgs.nixlore.dev>
+References: <533995@nixpkgs.nixlore.dev> <533995.rc3524581337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534047
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533995#discussion_r3541955428
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e97c18addfa8c30e5d5650c3f2e9e1fa5ecf922.
+> diff --git a/nixos/modules/services/torrent/qui.nix b/nixos/modules/services/torrent/qui.nix
+
+Done, but I can modify further if you don't like the new wording.
