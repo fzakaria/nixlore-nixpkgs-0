@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.9.1 -> 4.9.2
-Date: Mon, 06 Jul 2026 13:15:05 +0000
-Message-ID: <529183.c4893213494@nixpkgs.nixlore.dev>
-In-Reply-To: <529183@nixpkgs.nixlore.dev>
-References: <529183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-discord: drop
+Date: Wed, 08 Jul 2026 02:21:36 +0000
+Message-ID: <529299.r4650425410@nixpkgs.nixlore.dev>
+In-Reply-To: <529299@nixpkgs.nixlore.dev>
+References: <529299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529183#issuecomment-4893213494
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529299#pullrequestreview-4650425410
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #538959
+Approved.
+
+No sign of activity received from upstream for a month after raising the issue (https://github.com/matrix-org/matrix-appservice-discord/issues/935).
+All good for dropping this package and module 👍
+
+Reviewed-by: pacien <pacien@users.noreply.github.com>
