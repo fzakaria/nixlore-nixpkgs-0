@@ -1,44 +1,17 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxfont_2: 2.0.7 -> 2.0.8
-Date: Wed, 08 Jul 2026 03:13:39 +0000
-Message-ID: <539450.patch.1e7d467566f5@nixpkgs.nixlore.dev>
-In-Reply-To: <539450@nixpkgs.nixlore.dev>
-References: <539450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.0 -> 4.4.1
+Date: Wed, 08 Jul 2026 03:16:51 +0000
+Message-ID: <539361.r4650625009@nixpkgs.nixlore.dev>
+In-Reply-To: <539361@nixpkgs.nixlore.dev>
+References: <539361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539450/commits/1e7d467566f5640431265feea3c22546009ce26e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539361#pullrequestreview-4650625009
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-announcement: https://lists.x.org/archives/xorg-announce/2026-July/003715.html
-advisory: https://lists.x.org/archives/xorg-announce/2026-July/003714.html
+Approved.
 
-Fixes: CVE-2026-56001, CVE-2026-56002, CVE-2026-56003
----
- pkgs/by-name/li/libxfont_2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libxfont_2/package.nix b/pkgs/by-name/li/libxfont_2/package.nix
-index 9f1dbea7359e..0156515019d1 100644
---- a/pkgs/by-name/li/libxfont_2/package.nix
-+++ b/pkgs/by-name/li/libxfont_2/package.nix
-@@ -15,7 +15,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxfont_2";
--  version = "2.0.7";
-+  version = "2.0.8";
- 
-   outputs = [
-     "out"
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXfont2-${finalAttrs.version}.tar.xz";
--    hash = "sha256-i3uC/eukh2m2lDPo4/u5hKX2vzaLDV9Hq+7EnePljvs=";
-+    hash = "sha256-9VbA4Qk6TmkRzJC8SxBtIBkC7hh/10ryBv8WL35qJNU=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
