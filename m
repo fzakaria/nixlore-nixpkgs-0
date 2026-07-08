@@ -1,163 +1,128 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "zeekisthename" <zeekisthename@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre2: move to by-name
-Date: Wed, 08 Jul 2026 16:55:55 +0000
-Message-ID: <539671.patch.8352894ea463@nixpkgs.nixlore.dev>
-In-Reply-To: <539671@nixpkgs.nixlore.dev>
-References: <539671@nixpkgs.nixlore.dev>
+Subject: Nixos 26.05 mate desktop brightness control rule fails to disable authentication due to path mismatch
+Date: Wed, 08 Jul 2026 17:00:43 +0000
+Message-ID: <539672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539671/commits/8352894ea4631d22e23055012a730686ecb746be
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539672
+X-GitHub-Login: zeekisthename
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcre2/package.nix            | 58 ++++++++++++++++++++
- pkgs/development/libraries/pcre2/default.nix | 58 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 58 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/by-name/pc/pcre2/package.nix
- delete mode 100644 pkgs/development/libraries/pcre2/default.nix
+Desktop freezes, long delay for authentication prompt to appear.
 
-diff --git a/pkgs/by-name/pc/pcre2/package.nix b/pkgs/by-name/pc/pcre2/package.nix
-new file mode 100644
-index 000000000000..72bdfea351c2
---- /dev/null
-+++ b/pkgs/by-name/pc/pcre2/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  updateAutotoolsGnuConfigScriptsHook,
-+  # Causes consistent segfaults on ELFv1 PPC64 when trying to use Perl regex in gnugrep
-+  # https://github.com/PCRE2Project/pcre2/issues/762
-+  withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pcre2";
-+  version = "10.46";
-+
-+  src = fetchurl {
-+    url = "https://github.com/PhilipHazel/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2";
-+    hash = "sha256-FfvFq6a+7gsXrssEYCrjlDI5OroevY45t8q/fbiDKZ8=";
-+  };
-+
-+  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
-+
-+  configureFlags = [
-+    "--enable-pcre2-16"
-+    "--enable-pcre2-32"
-+    # only enable jit on supported platforms which excludes Apple Silicon, see https://github.com/zherczeg/sljit/issues/51
-+    "--enable-jit=${if stdenv.hostPlatform.isS390x then "no" else "auto"}"
-+  ]
-+  # fix pcre jit in systemd units that set MemoryDenyWriteExecute=true like gitea
-+  ++ lib.optional withJitSealloc "--enable-jit-sealloc";
-+
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "out"
-+    "doc"
-+    "man"
-+    "devdoc"
-+  ];
-+
-+  postFixup = ''
-+    moveToOutput bin/pcre2-config "$dev"
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.pcre.org/";
-+    description = "Perl Compatible Regular Expressions";
-+    license = lib.licenses.bsd3;
-+    maintainers = [ ];
-+    platforms = lib.platforms.all;
-+    pkgConfigModules = [
-+      "libpcre2-posix"
-+      "libpcre2-8"
-+      "libpcre2-16"
-+      "libpcre2-32"
-+    ];
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pcre" version;
-+  };
-+}
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-deleted file mode 100644
-index 72bdfea351c2..000000000000
---- a/pkgs/development/libraries/pcre2/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  updateAutotoolsGnuConfigScriptsHook,
--  # Causes consistent segfaults on ELFv1 PPC64 when trying to use Perl regex in gnugrep
--  # https://github.com/PCRE2Project/pcre2/issues/762
--  withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
--}:
--
--stdenv.mkDerivation rec {
--  pname = "pcre2";
--  version = "10.46";
--
--  src = fetchurl {
--    url = "https://github.com/PhilipHazel/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2";
--    hash = "sha256-FfvFq6a+7gsXrssEYCrjlDI5OroevY45t8q/fbiDKZ8=";
--  };
--
--  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
--
--  configureFlags = [
--    "--enable-pcre2-16"
--    "--enable-pcre2-32"
--    # only enable jit on supported platforms which excludes Apple Silicon, see https://github.com/zherczeg/sljit/issues/51
--    "--enable-jit=${if stdenv.hostPlatform.isS390x then "no" else "auto"}"
--  ]
--  # fix pcre jit in systemd units that set MemoryDenyWriteExecute=true like gitea
--  ++ lib.optional withJitSealloc "--enable-jit-sealloc";
--
--  outputs = [
--    "bin"
--    "dev"
--    "out"
--    "doc"
--    "man"
--    "devdoc"
--  ];
--
--  postFixup = ''
--    moveToOutput bin/pcre2-config "$dev"
--  '';
--
--  meta = {
--    homepage = "https://www.pcre.org/";
--    description = "Perl Compatible Regular Expressions";
--    license = lib.licenses.bsd3;
--    maintainers = [ ];
--    platforms = lib.platforms.all;
--    pkgConfigModules = [
--      "libpcre2-posix"
--      "libpcre2-8"
--      "libpcre2-16"
--      "libpcre2-32"
--    ];
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pcre" version;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4cd03901f62a..dfd834aec0c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6508,8 +6508,6 @@ with pkgs;
-   # pcre32 seems unused
-   pcre-cpp = pcre.override { variant = "cpp"; };
- 
--  pcre2 = callPackage ../development/libraries/pcre2 { };
--
-   inherit
-     (callPackage ../development/libraries/physfs {
-     })
+``pidof mate-power-manager
+1068
+
+sudo strace -ff -e trace=execve -p 1068
+strace: Process 1068 attached with 6 threads
+strace: Process 29164 attached
+[pid 29164] execve("/run/wrappers/bin/pkexec", ["pkexec", "/nix/store/fx229f6vl45i0vkf5mn99"..., "--set-brightness", "778"], 0x7ffee02faa48 /* 68 vars */) = 0
+[pid 29164] execve("/nix/store/xs57ypi61nmprdr5xpg4z3cxdzz2j5nr-polkit-127-bin/bin/pkexec", ["/nix/store/xs57ypi61nmprdr5xpg4z"..., "/nix/store/fx229f6vl45i0vkf5mn99"..., "--set-brightness", "778"], 0x7ffdf743fa30 /* 67 vars */) = 0
+strace: Process 29165 attached
+strace: Process 29166 attached
+strace: Process 29167 attached
+[pid 29167] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29166] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29165] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29167] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29166] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29165] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29167] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29166] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29165] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29167] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29166] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29165] --- SIGRT_1 {si_signo=SIGRT_1, si_code=SI_TKILL, si_pid=29164, si_uid=1000} ---
+[pid 29164] execve("/nix/store/fx229f6vl45i0vkf5mn99ixzkwmf943q-mate-power-manager-1.28.1/bin/mate-power-backlight-helper", ["/nix/store/fx229f6vl45i0vkf5mn99"..., "--set-brightness", "778"], 0x57ddc6e75330 /* 33 vars */ <unfinished ...>
+[pid 29167] +++ exited with 0 +++
+[pid 29166] +++ exited with 0 +++
+[pid 29165] +++ exited with 0 +++
+[pid 29164] <... execve resumed>)       = 0
+[pid 29164] +++ exited with 0 +++
+[pid  1068] --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=29164, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=2 /* 0.02 s */} ---
+---------------------------
+the executable path in the trace is:
+
+/nix/store/fx229f6vl45i0vkf5mn99ixzkwmf943q-mate-power-manager-1.28.1/bin/mate-power-backlight-helper
+
+path is /bin/, not the /sbin/ path from the policy file.
+
+policy file has:
+
+org.freedesktop.policykit.exec.path ->
+/nix/store/.../sbin/mate-power-backlight-helper
+----------------------------
+note:
+
+grep -n -A5 -B5 "exec.path" \
+/run/current-system/sw/share/polkit-1/actions/org.mate.power.policy
+19-    <defaults>
+20-      <allow_any>no</allow_any>
+21-      <allow_inactive>no</allow_inactive>
+22-      <allow_active>yes</allow_active>
+23-    </defaults>
+24:    <annotate key="org.freedesktop.policykit.exec.path">/nix/store/fx229f6vl45i0vkf5mn99ixzkwmf943q-mate-power-manager-1.28.1/sbin/mate-power-backlight-helper</annotate>
+25-  </action>
+26-</policyconfig>
+---------------------------
+but MATE is running:
+
+/nix/store/.../bin/mate-power-backlight-helper
+---------------------------
+MATE Power Manager 1.28.1 launches the helper from /bin, while the shipped polkit action references /sbin, so the intended policy action is never used.
+---------------------------
+summary:
+
+The authentication prompt was not caused by the original MATE polkit rule:
+
+action.id == "org.mate.power.backlight-helper"
+
+That rule was correct, but not being used.
+
+sequence of events:
+
+MATE Power Manager received the brightness change request.
+
+It launched:
+
+/run/wrappers/bin/pkexec \
+  /nix/store/...-mate-power-manager-1.28.1/bin/mate-power-backlight-helper \
+  --set-brightness <value>
+
+pkexec requested the generic polkit action:
+
+org.freedesktop.policykit.exec
+
+not
+
+org.mate.power.backlight-helper
+
+org.freedesktop.policykit.exec normally requires authentication, so the desktop seemed frozen while waiting for the authentication agent.
+
+The new rule works because it grants permission only when the generic pkexec action is being used for the MATE backlight helper executable:
+
+program.indexOf("/mate-power-backlight-helper") != -1
+
+It does not broadly allow arbitrary pkexec commands.
+----------------------------
+configuration.nix workaround:
+
+polkit.addRule(function(action, subject) {
+    var program = action.lookup("program");
+
+    if (
+      action.id == "org.freedesktop.policykit.exec" &&
+      program &&
+      program.indexOf("/mate-power-backlight-helper") != -1 &&
+      subject.isInGroup("wheel")
+    ) {
+      return polkit.Result.YES;
+    }
+
+    return polkit.Result.NOT_HANDLED;
+  });
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/539672
