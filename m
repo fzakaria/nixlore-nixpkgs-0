@@ -1,73 +1,137 @@
 From: =?utf-8?q?Oliver_J=C3=B5gar?= <me@treier.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ancient: init at 2.3.0
-Date: Wed, 08 Jul 2026 20:33:29 +0000
-Message-ID: <539709.patch.43dc04bfad5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocp: init at 3.5.0
+Date: Wed, 08 Jul 2026 20:33:30 +0000
+Message-ID: <539709.patch.c220c8709b9f@nixpkgs.nixlore.dev>
 In-Reply-To: <539709@nixpkgs.nixlore.dev>
 References: <539709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709/commits/43dc04bfad5e2fa478afd9bf7fa8821415d7302a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709/commits/c220c8709b9f83543b919097ca5d15edf3e69470
 X-GitHub-Login: treierxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ancient/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/an/ancient/package.nix
+ pkgs/by-name/oc/ocp/package.nix | 112 ++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
+ create mode 100644 pkgs/by-name/oc/ocp/package.nix
 
-diff --git a/pkgs/by-name/an/ancient/package.nix b/pkgs/by-name/an/ancient/package.nix
+diff --git a/pkgs/by-name/oc/ocp/package.nix b/pkgs/by-name/oc/ocp/package.nix
 new file mode 100644
-index 000000000000..e043e433c597
+index 000000000000..aa34b6060202
 --- /dev/null
-+++ b/pkgs/by-name/an/ancient/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/oc/ocp/package.nix
+@@ -0,0 +1,112 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  autoreconfHook,
 +  pkg-config,
-+  autoconf-archive,
++  xa,
++  perl,
++  hexdump,
++  shared-mime-info,
++  desktop-file-utils,
++  ncurses,
++  zlib,
++  bzip2,
++  sdl3,
++  freetype,
++  libdiscid,
++  libpng,
++  libjpeg_turbo,
++  libogg,
++  libvorbis,
++  libopus,
++  game-music-emu,
++  libmad,
++  flac,
++  cjson,
++  alsa-lib,
++  speex,
++  wavpack,
++  ancient,
++  unifont,
++
++  withDefaultSoundfont ? true,
++  timidity,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ancient";
-+  version = "2.3.0";
++  pname = "ocp";
++  version = "3.5.0";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "temisu";
-+    repo = "ancient";
++    owner = "mywave82";
++    repo = "opencubicplayer";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-raRKg4Gm4JFaTGbuBldCOGEAAAQjf92Ud99lyFa/u2w=";
++    hash = "sha256-9LY4yIWdzfy6eHBX0Jkv2814+BBwzGVvY/cZwdV3naA=";
++    fetchSubmodules = true;
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    autoreconfHook
 +    pkg-config
-+    autoconf-archive
++    xa
++    perl
++    hexdump
++    shared-mime-info
++    desktop-file-utils
 +  ];
 +
++  buildInputs = [
++    ncurses
++    zlib
++    bzip2
++    sdl3
++    freetype
++    libdiscid
++    libpng
++    libjpeg_turbo
++    libogg
++    libvorbis
++    libopus
++    game-music-emu
++    libmad
++    flac
++    cjson
++    alsa-lib
++    speex
++    wavpack
++    ancient
++  ];
++
++  configureFlags = [
++    "--with-builtin=core"
++    "--without-update-desktop-database"
++    "--with-unifont-otf=${unifont}/share/fonts/opentype/unifont/unifont.otf"
++    "--with-unifont-csur-otf=${unifont}/share/fonts/opentype/unifont/unifont_csur.otf"
++    "--with-unifont-upper-otf=${unifont}/share/fonts/opentype/unifont/unifont_upper.otf"
++  ]
++  ++ lib.optionals withDefaultSoundfont [
++    "--with-timidity-default-path=${timidity}/share/timidity"
++  ];
++
++  postPatch = ''
++    patchShebangs --build playsndh/psgplay-git/script/tos
++  '';
++
 +  meta = {
-+    description = "Modern decompressor for old data compression formats";
++    description = "Text-based music file player";
 +    longDescription = ''
-+      Collection of decompression routines for old formats
-+      popular in the Amiga, Atari, and some other systems from
-+      the 80's and 90's, as well as some that are currently
-+      used which were used in some specific way in these old systems.
++      Open Cubic Player plays and visualizes various tracked
++      music formats (Amiga modules, S3M, IT), chiptunes and other
++      formats related to the demoscene. Visual output can be done through
++      nCurses, Linux console (VCSA + FrameBuffer) or SDL.
 +    '';
-+    homepage = "https://github.com/temisu/ancient/";
-+    changelog = "https://github.com/temisu/ancient/releases/tag/v${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      bsd2
-+      bzip2
-+    ];
++    homepage = "https://github.com/mywave82/opencubicplayer";
++    changelog = "https://github.com/mywave82/opencubicplayer/blob/v${finalAttrs.src.tag}/Changelog";
++    license = lib.licenses.gpl2Plus;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ treierxyz ];
-+    mainProgram = "ancient";
++    mainProgram = "ocp";
 +  };
 +})
