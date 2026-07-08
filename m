@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.versatile_thermostat: 9.3.3 -> 10.0.2
-Date: Wed, 08 Jul 2026 07:30:33 +0000
-Message-ID: <538043.merged.1783495833@nixpkgs.nixlore.dev>
-In-Reply-To: <538043@nixpkgs.nixlore.dev>
-References: <538043@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_6.4.0_=E2=86=92_?= =?utf-8?q?6.4.1?=
+Date: Wed, 08 Jul 2026 08:57:09 +0000
+Message-ID: <537652.r4652531346@nixpkgs.nixlore.dev>
+In-Reply-To: <537652@nixpkgs.nixlore.dev>
+References: <537652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538043
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537652#pullrequestreview-4652531346
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46174e81d8b8a2e989bcf38018ec411ba516e4d4.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
