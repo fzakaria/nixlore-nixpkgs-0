@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vunnel: 0.61.1 -> 0.62.1
-Date: Thu, 09 Jul 2026 19:22:03 +0000
-Message-ID: <539854.merged.1783624923@nixpkgs.nixlore.dev>
-In-Reply-To: <539854@nixpkgs.nixlore.dev>
-References: <539854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.majutsu: init at 0.6.0-unstable-2026-07-09
+Date: Thu, 09 Jul 2026 19:23:33 +0000
+Message-ID: <540007.r4666097713@nixpkgs.nixlore.dev>
+In-Reply-To: <540007@nixpkgs.nixlore.dev>
+References: <540007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540007#pullrequestreview-4666097713
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f86dd1f076c267cf9300075002e658150becaaa2.
+Approved.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
