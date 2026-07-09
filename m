@@ -1,84 +1,40 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] entangled: init at 2.4.3
-Date: Thu, 09 Jul 2026 16:22:05 +0000
-Message-ID: <540045.patch.577025364eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <540045@nixpkgs.nixlore.dev>
-References: <540045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyenvertechevt800: init at 0.2.4
+Date: Thu, 09 Jul 2026 16:22:38 +0000
+Message-ID: <540044.c4927280940@nixpkgs.nixlore.dev>
+In-Reply-To: <540044@nixpkgs.nixlore.dev>
+References: <540044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540045/commits/577025364eb35b9b992de97dad63d1711dc80831
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540044#issuecomment-4927280940
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/entangled/package.nix | 59 +++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/en/entangled/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/entangled/package.nix b/pkgs/by-name/en/entangled/package.nix
-new file mode 100644
-index 000000000000..a13a89e24f1f
---- /dev/null
-+++ b/pkgs/by-name/en/entangled/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  git,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "entangled";
-+  version = "2.4.3";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "entangled";
-+    repo = "entangled.py";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
-+  };
-+
-+  build-system = [ python3Packages.hatchling ];
-+
-+  dependencies = with python3Packages; [
-+    brei
-+    click
-+    copier
-+    filelock
-+    msgspec
-+    pyyaml
-+    repl-session
-+    rich
-+    rich-argparse
-+    rich-click
-+    tomlkit
-+    typeguard
-+    watchfiles
-+  ];
-+
-+  nativeCheckInputs = [
-+    python3Packages.pytestCheckHook
-+    python3Packages.pytest-timeout
-+    git
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "filelock"
-+    "rich"
-+    "tomlkit"
-+  ];
-+
-+  meta = {
-+    description = "Python port of Entangled";
-+    homepage = "https://github.com/entangled/entangled.py";
-+    changelog = "https://github.com/entangled/entangled.py/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ mjm ];
-+    mainProgram = "entangled";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540044`
+Commit: [`5aeecf3ee6d504eaee3bca895361389c54ba9ede`](https://github.com/NixOS/nixpkgs/commit/5aeecf3ee6d504eaee3bca895361389c54ba9ede) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5aeecf3ee6d504eaee3bca895361389c54ba9ede..pull/540044/head))
+Merge: [`abc8849b34dd99e912a7a462f8d30bc70840ed1d`](https://github.com/NixOS/nixpkgs/commit/abc8849b34dd99e912a7a462f8d30bc70840ed1d)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/29032811382/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pyenvertechevt800
+- python314Packages.pyenvertechevt800
+- tests.home-assistant-components.envertech_evt800
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pyenvertechevt800
+- python314Packages.pyenvertechevt800
+- tests.home-assistant-components.envertech_evt800
