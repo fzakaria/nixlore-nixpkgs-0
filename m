@@ -1,27 +1,15 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.majutsu: init at 0.6.0-unstable-2026-07-09
-Date: Thu, 09 Jul 2026 19:20:16 +0000
-Message-ID: <540007.rc3554227331@nixpkgs.nixlore.dev>
-In-Reply-To: <540007.rc3553638029@nixpkgs.nixlore.dev>
-References: <540007@nixpkgs.nixlore.dev> <540007.rc3553638029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: 0.61.1 -> 0.62.1
+Date: Thu, 09 Jul 2026 19:22:03 +0000
+Message-ID: <539854.merged.1783624923@nixpkgs.nixlore.dev>
+In-Reply-To: <539854@nixpkgs.nixlore.dev>
+References: <539854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540007#discussion_r3554227331
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/majutsu/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/majutsu/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
-> +
-> +  meta = {
-> +    description = "Magit for jujutsu";
-> +    homepage = "https://github.com/0WD0/majutsu";
-> +    maintainers = with lib.maintainers; [ shunueda ];
-> +    license = with lib.licenses; [
-
-I find `with {maintainers,pkgs,licenses} [ ... ]` conventional but I don't mind either. Got rid of `with`, better to be explicit.
+Merged into master as f86dd1f076c267cf9300075002e658150becaaa2.
