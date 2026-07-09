@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ollama-*_0.24.0_=E2=86=92_0.30.5?=
-Date: Thu, 09 Jul 2026 06:32:26 +0000
-Message-ID: <528493.closed.1783578746@nixpkgs.nixlore.dev>
-In-Reply-To: <528493@nixpkgs.nixlore.dev>
-References: <528493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-discord: Don't set WorkingDirectory
+Date: Thu, 09 Jul 2026 17:29:02 +0000
+Message-ID: <528500.closed.1783618142@nixpkgs.nixlore.dev>
+In-Reply-To: <528500@nixpkgs.nixlore.dev>
+References: <528500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528493
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528500
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
