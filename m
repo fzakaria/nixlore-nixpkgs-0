@@ -1,29 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lighttpd: 1.4.84 -> 1.4.85
-Date: Thu, 09 Jul 2026 18:59:02 +0000
-Message-ID: <539987.c4928548172@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 18:59:16 +0000
+Message-ID: <539987.r4665920852@nixpkgs.nixlore.dev>
 In-Reply-To: <539987@nixpkgs.nixlore.dev>
 References: <539987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539987#issuecomment-4928548172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539987#pullrequestreview-4665920852
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539987`
-Commit: `f82fd234874c3acdd8f5cf77787a9780a5f88958`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lighttpd
-- lighttpd.debug
-- nix-binary-cache
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
