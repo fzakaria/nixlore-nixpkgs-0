@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.9.1 -> 1.10.0
-Date: Thu, 09 Jul 2026 09:29:44 +0000
-Message-ID: <539814.c4923618042@nixpkgs.nixlore.dev>
-In-Reply-To: <539814@nixpkgs.nixlore.dev>
-References: <539814@nixpkgs.nixlore.dev>
+Subject: Re: phpPackages.composer: security issues < 2.10.2
+Date: Thu, 09 Jul 2026 09:33:22 +0000
+Message-ID: <539869.c4923645923@nixpkgs.nixlore.dev>
+In-Reply-To: <539869@nixpkgs.nixlore.dev>
+References: <539869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539814#issuecomment-4923618042
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539869#issuecomment-4923645923
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Unstable: https://github.com/NixOS/nixpkgs/pull/537925
