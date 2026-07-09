@@ -1,27 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] checkPhaseThreadLimitHook: rename from openmpCheckPhaseHook, set more thread env vars
-Date: Thu, 09 Jul 2026 15:11:21 +0000
-Message-ID: <539853.rc3552709663@nixpkgs.nixlore.dev>
-In-Reply-To: <539853.patch.8a597f5ae61c@nixpkgs.nixlore.dev>
-References: <539853@nixpkgs.nixlore.dev> <539853.patch.8a597f5ae61c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
+Date: Thu, 09 Jul 2026 15:11:35 +0000
+Message-ID: <540017.rc3552711248@nixpkgs.nixlore.dev>
+In-Reply-To: <540017.patch.aead86a3b854@nixpkgs.nixlore.dev>
+References: <540017@nixpkgs.nixlore.dev> <540017.patch.aead86a3b854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853#discussion_r3552709663
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017#discussion_r3552711248
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/check-phase-thread-limit-hook.section.md b/doc/hooks/check-phase-thread-limit-hook.section.md
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
+> @@ -13,18 +13,14 @@ def system_tempdir(path: Path) -> typing.Generator[None]:
 > [...]
-> +compute capacity of a builder without additional parallelism.
-> +
-> +Currently sets the following environment variables:
-> +- [`OMP_NUM_THREADS`](https://www.openmp.org/spec-html/5.0/openmpse50.html)
-> +- [`OPENBLAS_NUM_THREADS`](https://github.com/OpenMathLib/OpenBLAS/blob/e7b45174355edec1f04de1cabcf5ca6a98ea7fbc/USAGE.md#how-can-i-use-openblas-in-multi-threaded-applications)
-> +- [`MKL_NUM_THREADS`](https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2023-0/mkl-domain-num-threads.html)
-> +- [`BLIS_NUM_THREADS`](https://github.com/flame/blis/blob/b8b75b4e19459f5d618b57aa814ca38b1d82eb82/docs/Multithreading.md#specifying-multithreading)
-> +- `VECLIB_MAXIMUM_THREADS`
+>      tempfile.tempdir = None
+> -
+> -    og_tmpdir = os.environ.get("TMPDIR")
+> +    og_tmpdir = tempfile.gettempdir()
+>  
+>      try:
+> -        os.environ["TMPDIR"] = str(path)
+> +        tempfile.tempdir = path
 
-If anyone finds a good documentation link about `VECLIB_MAXIMUM_THREADS`, please let me know. `joblib` is aware of this env var so i added it to the hook. From what i can tell this is apple stuff, but i don't know enough about darwin (nor do i particularly care) to judge whether this one is actually real. I decided to include it in the hook anyways, because it almost certainly doesn't hurt to have it.
+Now that we're doing this, we can remove line 15 above.
