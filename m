@@ -1,53 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: File Browser: ScopedFs follows a dangling symlink on write, letting a scoped user create files outside their scope
-Date: Thu, 09 Jul 2026 09:17:59 +0000
-Message-ID: <539886@nixpkgs.nixlore.dev>
+Subject: CyberChef: Prototype pollution in Series Chart operation
+Date: Thu, 09 Jul 2026 09:18:02 +0000
+Message-ID: <539887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539887
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2110)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2111)
 
-## [CVE-2026-55668](https://nvd.nist.gov/vuln/detail/CVE-2026-55668)
+## [CVE-2026-57439](https://nvd.nist.gov/vuln/detail/CVE-2026-57439)
 
-**6.3 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:N/I:H/A:N
+**5.0 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Changed (C)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
 - Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
 - Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): Low (L)
 - Modified Availability (MA): None (N)
 
-**File Browser: ScopedFs follows a dangling symlink on write, letting a scoped user create files outside their scope**
-File Browser provides a web file managing interface. Prior to 2.63.16, ScopedFs validates the nearest existing ancestor of a dangling symlink as in scope and then follows the symlink during file creation, allowing an authenticated user with Create and Modify permissions to create attacker-controlled files outside the user's scope. This issue is fixed in version 2.63.16.
+**CyberChef: Prototype pollution in Series Chart operation**
+CyberChef is a web app for encryption, encoding, compression, and data analysis. Prior to 11.2.0, the Series Chart operation accepts __proto__ as a key while parsing user-supplied CSV, allowing prototype pollution that can be chained with operations such as Parse UDP to inject malicious JavaScript into HTML output. This issue is fixed in version 11.2.0.
 
 ### References
 
-- [https://github.com/filebrowser/filebrowser/security/advisories/GHSA-8wc8-hf36-mjh9](https://github.com/filebrowser/filebrowser/security/advisories/GHSA-8wc8-hf36-mjh9) (`x_refsource_CONFIRM`, `exploit`)
-- [https://github.com/filebrowser/filebrowser/commit/64511ce45e3be379e965f7f4fb0929a068d5bb81](https://github.com/filebrowser/filebrowser/commit/64511ce45e3be379e965f7f4fb0929a068d5bb81) (`x_refsource_MISC`)
-- [https://github.com/filebrowser/filebrowser/releases/tag/v2.63.16](https://github.com/filebrowser/filebrowser/releases/tag/v2.63.16) (`x_refsource_MISC`)
+- [https://github.com/gchq/CyberChef/security/advisories/GHSA-fx6f-382r-j72c](https://github.com/gchq/CyberChef/security/advisories/GHSA-fx6f-382r-j72c) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/gchq/CyberChef/issues/2568](https://github.com/gchq/CyberChef/issues/2568) (`x_refsource_MISC`)
+- [https://github.com/gchq/CyberChef/pull/2569](https://github.com/gchq/CyberChef/pull/2569) (`x_refsource_MISC`)
+- [https://github.com/gchq/CyberChef/commit/85db3be5d0096859b810f0e8d3e151d5dc9b948f](https://github.com/gchq/CyberChef/commit/85db3be5d0096859b810f0e8d3e151d5dc9b948f) (`x_refsource_MISC`)
+- [https://github.com/gchq/CyberChef/releases/tag/v11.2.0](https://github.com/gchq/CyberChef/releases/tag/v11.2.0) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `filebrowser` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+filebrowser+in%3Atitle+-%3E+in%3Atitle))
-  - 2.63.3@nixos-26.05
-  - 2.63.14@nixos-unstable
-Affected package maintainers: cc @HritwikSinghal
+- `cyberchef` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cyberchef+in%3Atitle+-%3E+in%3Atitle))
+  - 11.0.0@nixos-26.05
+  - 11.0.0@nixos-unstable
+Affected package maintainers: cc @aldenparker, @sebastianblunt
 
 # Next steps
 
@@ -55,4 +57,4 @@ Affected package maintainers: cc @HritwikSinghal
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/539886
+GitHub: https://github.com/NixOS/nixpkgs/issues/539887
