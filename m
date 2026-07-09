@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpx-retries: 0.5.0 -> 0.6.0
-Date: Thu, 09 Jul 2026 10:39:09 +0000
-Message-ID: <539916.r4662201960@nixpkgs.nixlore.dev>
-In-Reply-To: <539916@nixpkgs.nixlore.dev>
-References: <539916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weatherflow4py: 1.5.4 -> 1.5.8
+Date: Thu, 09 Jul 2026 10:39:30 +0000
+Message-ID: <539906.r4662204478@nixpkgs.nixlore.dev>
+In-Reply-To: <539906@nixpkgs.nixlore.dev>
+References: <539906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539916#pullrequestreview-4662201960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539906#pullrequestreview-4662204478
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
