@@ -1,45 +1,31 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <ces@fem.gg>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eza: 0.23.4 -> 0.23.5
-Date: Thu, 09 Jul 2026 10:31:24 +0000
-Message-ID: <539940.patch.b9b0b4b1e097@nixpkgs.nixlore.dev>
-In-Reply-To: <539940@nixpkgs.nixlore.dev>
-References: <539940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xdg-desktop-portal-cosmic: migrate from make to just
+Date: Thu, 09 Jul 2026 10:35:09 +0000
+Message-ID: <539922.c4924131307@nixpkgs.nixlore.dev>
+In-Reply-To: <539922@nixpkgs.nixlore.dev>
+References: <539922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539940/commits/b9b0b4b1e097c7521dc97d23d56da2096db146e3
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539922#issuecomment-4924131307
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/eza-community/eza/releases/tag/v0.23.5
----
- pkgs/by-name/ez/eza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 2bbc21ac8708..fffd96089b3b 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eza";
--  version = "0.23.4";
-+  version = "0.23.5";
- 
-   __structuredAttrs = true;
- 
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "eza-community";
-     repo = "eza";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zLb2VPfmv9J9UdPAXS+QPHI+hvDRl5UBcvW84J6nUK8=";
-+    hash = "sha256-4XgPePl90mnQxmTUJfOvIsCcTRSYNBuRUNOb/3kmO1k=";
-   };
- 
--  cargoHash = "sha256-3KLjlEZhGEyOcaiBnfIafR509oRbsWllqf1e6Z0M8Sg=";
-+  cargoHash = "sha256-IRG+mVgU8ZZ8PsxZWqmf3ZjW8fGL0RD0CwIrjsL366I=";
- 
-   nativeBuildInputs = [
-     cmake
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539922 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland`
+Commit: `4c7b9f120adb274c478c1f46b4b3c3a520559057`
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+- xdg-desktop-portal-cosmic
