@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beidconnect: 2.11 -> 2.12
-Date: Thu, 09 Jul 2026 19:10:19 +0000
-Message-ID: <539774.c4928645277@nixpkgs.nixlore.dev>
-In-Reply-To: <539774@nixpkgs.nixlore.dev>
-References: <539774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 4.3.11 -> 4.4.2
+Date: Thu, 09 Jul 2026 19:10:22 +0000
+Message-ID: <539968.c4928645666@nixpkgs.nixlore.dev>
+In-Reply-To: <539968@nixpkgs.nixlore.dev>
+References: <539968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539774#issuecomment-4928645277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539968#issuecomment-4928645666
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jovandeginste wants to merge this PR.
+@TheRealGramdalf wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: jovandeginste is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jovandeginste is a maintainer of all touched packages on the master branch.
+- :white_check_mark: TheRealGramdalf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TheRealGramdalf is a maintainer of all touched packages on the master branch.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
