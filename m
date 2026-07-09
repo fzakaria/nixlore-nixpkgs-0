@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "treierxyz" <treierxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vals: 0.44.3 -> 0.44.4
-Date: Thu, 09 Jul 2026 06:15:25 +0000
-Message-ID: <539835.patch.3265367b45f1@nixpkgs.nixlore.dev>
-In-Reply-To: <539835@nixpkgs.nixlore.dev>
-References: <539835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
+Date: Thu, 09 Jul 2026 06:27:43 +0000
+Message-ID: <539709.c4922194882@nixpkgs.nixlore.dev>
+In-Reply-To: <539709@nixpkgs.nixlore.dev>
+References: <539709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539835/commits/3265367b45f1672972999e9dabf5dab16fbe7cf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#issuecomment-4922194882
+X-GitHub-Login: treierxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vals/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vals/package.nix b/pkgs/by-name/va/vals/package.nix
-index b023d755681d..01cd4bac7c33 100644
---- a/pkgs/by-name/va/vals/package.nix
-+++ b/pkgs/by-name/va/vals/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vals";
--  version = "0.44.3";
-+  version = "0.44.4";
- 
-   src = fetchFromGitHub {
-     rev = "v${finalAttrs.version}";
-     owner = "helmfile";
-     repo = "vals";
--    sha256 = "sha256-Ll15CcLxlq72pfZdkC1TH8ajmIWh93oJ+wxUnf+smkk=";
-+    sha256 = "sha256-R9TVsajh/IaXWAwdz2b85GuhNP9G/rP1CAxeMEqApt8=";
-   };
- 
--  vendorHash = "sha256-NiNPD0OISlxb3cJEmtYHejSYNIrPrIfWKAHoFhz576c=";
-+  vendorHash = "sha256-xSeT1QnQBj66n9hexSxFi3NHdR2PArljJQqL9p6pdPc=";
- 
-   proxyVendor = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539709`
+Commit: `3df4120cf59c147ff62908da0a12d4d5c8c01f11`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ancient
+- ocp
