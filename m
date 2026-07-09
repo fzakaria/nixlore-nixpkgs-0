@@ -1,40 +1,39 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "karaolidis" <karaolidis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyhelty: init at 0.2.0
-Date: Thu, 09 Jul 2026 17:14:54 +0000
-Message-ID: <540056.c4927725397@nixpkgs.nixlore.dev>
-In-Reply-To: <540056@nixpkgs.nixlore.dev>
-References: <540056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/rpcbind: declare rpc user unconditionally to break recursion
+Date: Thu, 09 Jul 2026 17:14:55 +0000
+Message-ID: <540058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540056#issuecomment-4927725397
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540058
+X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+rpcbind defined its rpc user inside config = mkIf cfg.enable {...}, making the presence of the rpc key in config.users.users depend on services.rpcbind.enable. Since users.users is an attrsOf submodule, reading one user's attribute forces the whole key set, forcing that guard, which nfs.nix derives from boot.supportedFilesystems <- config.fileSystems. A fileSystems entry referencing a user (home/uid/gid) therefore closed an infinite-recursion loop, i.e. you couldn't write fileSystems."${config.users.users.me.home}/data".
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Fixes #24570, #305643, and many a ticket in other repos such as home-manager.
 
-Command: `nixpkgs-review pr 540056`
-Commit: [`eab755a9f39b4bff671c46873c2dbc18827cc6d7`](https://github.com/NixOS/nixpkgs/commit/eab755a9f39b4bff671c46873c2dbc18827cc6d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eab755a9f39b4bff671c46873c2dbc18827cc6d7..pull/540056/head))
-Merge: [`87d388d22fc0ff8126f871a57d50d66313b3b3c0`](https://github.com/NixOS/nixpkgs/commit/87d388d22fc0ff8126f871a57d50d66313b3b3c0)
+## Things done
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/29036023068/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.pyhelty
-- python314Packages.pyhelty
-- tests.home-assistant-components.helty
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.pyhelty
-- python314Packages.pyhelty
-- tests.home-assistant-components.helty
+GitHub: https://github.com/NixOS/nixpkgs/pull/540058
+base-commit: 572232e00778d853758754a0b4d7732c4e055b0d
