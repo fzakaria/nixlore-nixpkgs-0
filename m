@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.click-threading: drop docs dir before check phase
-Date: Thu, 09 Jul 2026 09:00:24 +0000
-Message-ID: <539806.merged.1783587624@nixpkgs.nixlore.dev>
-In-Reply-To: <539806@nixpkgs.nixlore.dev>
-References: <539806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.adaptive_lighting: 1.30.1 -> 1.31.0
+Date: Thu, 09 Jul 2026 09:00:40 +0000
+Message-ID: <539838.merged.1783587640@nixpkgs.nixlore.dev>
+In-Reply-To: <539838@nixpkgs.nixlore.dev>
+References: <539838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539806
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539838
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8db731ad2710698bd60c24d36678d60b96a9292a.
+Merged into master as 662b9fe1455c9e52f29291d5877f78cb233ffc6d.
