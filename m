@@ -1,37 +1,27 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lx-music-desktop: add long description about Electron's ozone platform selection
-Date: Thu, 09 Jul 2026 15:36:37 +0000
-Message-ID: <540036.patch.cb6cc981057a@nixpkgs.nixlore.dev>
-In-Reply-To: <540036@nixpkgs.nixlore.dev>
-References: <540036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkPhaseThreadLimitHook: rename from openmpCheckPhaseHook, set more thread env vars
+Date: Thu, 09 Jul 2026 15:37:57 +0000
+Message-ID: <539853.rc3552898605@nixpkgs.nixlore.dev>
+In-Reply-To: <539853.rc3552709663@nixpkgs.nixlore.dev>
+References: <539853@nixpkgs.nixlore.dev> <539853.rc3552709663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540036/commits/cb6cc981057a1253c046d0de0baac132d128720f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853#discussion_r3552898605
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0eeb3dd88592d1e68f93b5a8645130e5d7a242d6)
----
- pkgs/by-name/lx/lx-music-desktop/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/doc/hooks/check-phase-thread-limit-hook.section.md b/doc/hooks/check-phase-thread-limit-hook.section.md
+> @@ -0,0 +1,24 @@
+> [...]
+> +compute capacity of a builder without additional parallelism.
+> +
+> +Currently sets the following environment variables:
+> +- [`OMP_NUM_THREADS`](https://www.openmp.org/spec-html/5.0/openmpse50.html)
+> +- [`OPENBLAS_NUM_THREADS`](https://github.com/OpenMathLib/OpenBLAS/blob/e7b45174355edec1f04de1cabcf5ca6a98ea7fbc/USAGE.md#how-can-i-use-openblas-in-multi-threaded-applications)
+> +- [`MKL_NUM_THREADS`](https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2023-0/mkl-domain-num-threads.html)
+> +- [`BLIS_NUM_THREADS`](https://github.com/flame/blis/blob/b8b75b4e19459f5d618b57aa814ca38b1d82eb82/docs/Multithreading.md#specifying-multithreading)
+> +- `VECLIB_MAXIMUM_THREADS`
 
-diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
-index 8da158fba7be..548b4252325a 100644
---- a/pkgs/by-name/lx/lx-music-desktop/package.nix
-+++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
-@@ -125,6 +125,13 @@ buildNpmPackage (finalAttrs: {
-   meta = {
-     broken = stdenv.hostPlatform.isDarwin;
-     description = "Music software based on Electron and Vue";
-+    longDescription = ''
-+      Some functionalities (e.g. lyrics window) are broken when lx-music-desktop
-+      runs using a Wayland ozone platform due to Electron's lack of support
-+      for Wayland. If you do need these features, please consider unsetting
-+      `NIXOS_OZONE_WL` and passing `--ozone-platform=x11` from the command line
-+      to restore the expected behavior.
-+    '';
-     homepage = "https://github.com/lyswhut/lx-music-desktop";
-     changelog = "https://github.com/lyswhut/lx-music-desktop/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
+That's in `Accelerate(7)`; https://manp.gs/mac/7/Accelerate
