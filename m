@@ -1,27 +1,15 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
-Date: Thu, 09 Jul 2026 14:10:47 +0000
-Message-ID: <539946.rc3552263162@nixpkgs.nixlore.dev>
-In-Reply-To: <539946.patch.09009d3835d3@nixpkgs.nixlore.dev>
-References: <539946@nixpkgs.nixlore.dev> <539946.patch.09009d3835d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmpen: 1.1.3 -> 1.1.4
+Date: Thu, 09 Jul 2026 14:14:03 +0000
+Message-ID: <539993.merged.1783606443@nixpkgs.nixlore.dev>
+In-Reply-To: <539993@nixpkgs.nixlore.dev>
+References: <539993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#discussion_r3552263162
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wt/wtp/package.nix b/pkgs/by-name/wt/wtp/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-zsSNo1MQgpvH3ZSd3kmvdIpOCVJgSu1/pYLltx/9dZg=";
-> +
-> +  subPackages = [ "cmd/wtp" ];
-> +  __structuredAttrs = true;
-> +
-> +  checkFlags = [ "-skip=TestAddCommand_Integration" ];
-
-Is there a reason why this test is being skipped ?
+Merged into master as 067e20be702ba98aca03ef16a77af20900327ef8.
