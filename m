@@ -1,17 +1,16 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: pnpm 9 EOL
-Date: Wed, 08 Jul 2026 09:11:21 +0000
-Message-ID: <529285.c4913225683@nixpkgs.nixlore.dev>
-In-Reply-To: <529285@nixpkgs.nixlore.dev>
-References: <529285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-29 -> 0-unstable-2026-06-07
+Date: Thu, 09 Jul 2026 03:00:31 +0000
+Message-ID: <529357.c4921174639@nixpkgs.nixlore.dev>
+In-Reply-To: <529357@nixpkgs.nixlore.dev>
+References: <529357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529285#issuecomment-4913225683
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529357#issuecomment-4921174639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> synchrony hasn't had a commit since late 2023, so that could also be a candidate for removal. Its lockfile seems to have been made with pnpm v8 (lockfile version 6)
-
-Contacted the author with email, leading to its 2.4.6 release. update PR: https://github.com/NixOS/nixpkgs/pull/539518
+Successfully created backport PR for `release-26.05`:
+- #539803
