@@ -1,129 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] taffybar: migrate to by-name
-Date: Thu, 09 Jul 2026 20:49:59 +0000
-Message-ID: <540104.patch.48d69d5b4410@nixpkgs.nixlore.dev>
-In-Reply-To: <540104@nixpkgs.nixlore.dev>
-References: <540104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deadbeef-with-plugins: move to by-name/
+Date: Thu, 09 Jul 2026 20:52:02 +0000
+Message-ID: <540105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540104/commits/48d69d5b4410e1129a20244d695dc2747f5304f5
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540105
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/taffybar/default.nix      | 41 -------------------
- pkgs/by-name/ta/taffybar/package.nix          | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 41 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/taffybar/default.nix
- create mode 100644 pkgs/by-name/ta/taffybar/package.nix
+I'd like to move the plugins too in theory but I need to figure out if we have an acceptable way to do that yet, so separate PR it is.
+## Things done
 
-diff --git a/pkgs/applications/window-managers/taffybar/default.nix b/pkgs/applications/window-managers/taffybar/default.nix
-deleted file mode 100644
-index d1e8b1fdc3da..000000000000
---- a/pkgs/applications/window-managers/taffybar/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  stdenv,
--  haskellPackages,
--  ghcWithPackages ? haskellPackages.ghcWithPackages,
--  taffybar-unwrapped ? haskellPackages.taffybar,
--  makeWrapper,
--  packages ? (x: [ ]),
--}:
--
--let
--  taffybarEnv = ghcWithPackages (
--    self:
--    [
--      self.taffybar
--    ]
--    ++ packages self
--  );
--in
--stdenv.mkDerivation {
--  pname = "taffybar-with-packages";
--  inherit (taffybar-unwrapped) version;
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  buildCommand = ''
--    mkdir -p $out/bin
--    makeWrapper ${taffybarEnv}/bin/taffybar $out/bin/taffybar \
--      --set NIX_GHC "${taffybarEnv}/bin/ghc"
--  '';
--
--  # Trivial derivation
--  preferLocalBuild = true;
--  allowSubstitutes = false;
--
--  # For hacking purposes
--  passthru.env = taffybarEnv;
--  buildInputs = [ taffybarEnv ];
--  shellHook = "eval $(egrep ^export ${taffybarEnv}/bin/ghc)";
--
--  inherit (taffybar-unwrapped) meta;
--}
-diff --git a/pkgs/by-name/ta/taffybar/package.nix b/pkgs/by-name/ta/taffybar/package.nix
-new file mode 100644
-index 000000000000..d1e8b1fdc3da
---- /dev/null
-+++ b/pkgs/by-name/ta/taffybar/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  stdenv,
-+  haskellPackages,
-+  ghcWithPackages ? haskellPackages.ghcWithPackages,
-+  taffybar-unwrapped ? haskellPackages.taffybar,
-+  makeWrapper,
-+  packages ? (x: [ ]),
-+}:
-+
-+let
-+  taffybarEnv = ghcWithPackages (
-+    self:
-+    [
-+      self.taffybar
-+    ]
-+    ++ packages self
-+  );
-+in
-+stdenv.mkDerivation {
-+  pname = "taffybar-with-packages";
-+  inherit (taffybar-unwrapped) version;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    makeWrapper ${taffybarEnv}/bin/taffybar $out/bin/taffybar \
-+      --set NIX_GHC "${taffybarEnv}/bin/ghc"
-+  '';
-+
-+  # Trivial derivation
-+  preferLocalBuild = true;
-+  allowSubstitutes = false;
-+
-+  # For hacking purposes
-+  passthru.env = taffybarEnv;
-+  buildInputs = [ taffybarEnv ];
-+  shellHook = "eval $(egrep ^export ${taffybarEnv}/bin/ghc)";
-+
-+  inherit (taffybar-unwrapped) meta;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca72ccd6ee35..ce38f46710c1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9317,8 +9317,6 @@ with pkgs;
-     # customConfig = builtins.readFile ./tabbed.config.h;
-   };
- 
--  taffybar = callPackage ../applications/window-managers/taffybar { };
--
-   telegram-desktop =
-     kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop
-       {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540105
+base-commit: 4b77b4c3db12efba891221c785d2fc5ddb688b9b
