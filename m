@@ -1,66 +1,99 @@
 From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python3Packages.stable-baselines3-contrib: init at 2.9.0
-Date: Thu, 09 Jul 2026 18:39:07 +0000
-Message-ID: <540082.patch.a5943deec29c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] xgboost: 3.0.5 -> 3.3.0
+Date: Thu, 09 Jul 2026 18:39:08 +0000
+Message-ID: <540082.patch.6612f3b528c4@nixpkgs.nixlore.dev>
 In-Reply-To: <540082@nixpkgs.nixlore.dev>
 References: <540082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/a5943deec29ca0c69bb7fdbe3e94184360248bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/6612f3b528c4803b44846331aae4371a42b006d2
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+disable tests that requires network and reading /sys/devices/system/node/has*
 ---
- .../stable-baselines3-contrib/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/stable-baselines3-contrib/default.nix
+ pkgs/by-name/xg/xgboost/package.nix | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stable-baselines3-contrib/default.nix b/pkgs/development/python-modules/stable-baselines3-contrib/default.nix
-new file mode 100644
-index 000000000000..b52e89ec0310
---- /dev/null
-+++ b/pkgs/development/python-modules/stable-baselines3-contrib/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  stable-baselines3,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "stable-baselines3-contrib";
-+  version = "2.9.0";
-+  src = fetchFromGitHub {
-+    owner = "Stable-Baselines-Team";
-+    repo = "stable-baselines3-contrib";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HAaZKnplXSFfh42zQG1QUsKrMu7JFsWhhpP4r814RA0=";
-+  };
-+  pyproject = true;
-+  dependencies = [ stable-baselines3 ];
-+  dontCheckPythonMetadata = true; # https://github.com/Stable-Baselines-Team/stable-baselines3-contrib/blob/075bd5be8d43848b0f0cd3bc8a32f6892d0d58fb/setup.py#L66
-+  meta = {
-+    description = "Contrib package for Stable-Baselines3 - Experimental reinforcement learning (RL) code";
-+    homepage = "https://sb3-contrib.readthedocs.io";
-+    changelog = "https://stable-baselines3.readthedocs.io/en/master/misc/changelog.html";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ n0099 ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 84ba6d4b3bc5..d2c4b8219677 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20313,6 +20313,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/xg/xgboost/package.nix b/pkgs/by-name/xg/xgboost/package.nix
+index a7ad4b644c32..488f5da548de 100644
+--- a/pkgs/by-name/xg/xgboost/package.nix
++++ b/pkgs/by-name/xg/xgboost/package.nix
+@@ -46,7 +46,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   #   in \
+   #   rWrapper.override{ packages = [ xgb ]; }"
+   pname = lib.optionalString rLibrary "r-" + "xgboost";
+-  version = "3.0.5";
++  version = "3.3.0";
  
-   stable-baselines3 = callPackage ../development/python-modules/stable-baselines3 { };
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -57,7 +57,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     repo = "xgboost";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-khaD9gvKfUyWhkrIZXzGzKw/nfgeTcp9akCi5X3IORo=";
++    hash = "sha256-rQ8mEU3OmGf17owxnsWzTBaUeXke/0bQRAXC9/LQM1I=";
+   };
  
-+  stable-baselines3-contrib = callPackage ../development/python-modules/stable-baselines3-contrib { };
-+
-   stac-valid = callPackage ../development/python-modules/stac-valid { };
- 
-   stack-data = callPackage ../development/python-modules/stack-data { };
+   nativeBuildInputs = [
+@@ -126,17 +126,25 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+           "ThreadGroup.TimerThread"
+           "ThreadGroup.TimerThreadSimple"
+         ];
+-        networkingTest = [
++        networkingTests = [
+           "AllgatherTest.Basic"
+           "AllgatherTest.VAlgo"
+           "AllgatherTest.VBasic"
+           "AllgatherTest.VRing"
+           "AllreduceGlobal.Basic"
+           "AllreduceGlobal.Small"
++          "AllreduceTest.AllreduceV"
+           "AllreduceTest.Basic"
+           "AllreduceTest.BitOr"
+           "AllreduceTest.Restricted"
+           "AllreduceTest.Sum"
++          "Anchors/QuantileDistributedContainerTest.Invariants/empty_numeric_bins16"
++          "Anchors/QuantileDistributedContainerTest.Invariants/dense_numeric_unweighted_bins2"
++          "Anchors/QuantileDistributedContainerTest.Invariants/dense_numeric_unweighted_bins16"
++          "Anchors/QuantileDistributedContainerTest.Invariants/dense_numeric_weighted_bins256"
++          "Anchors/QuantileDistributedContainerTest.Invariants/sparse_numeric_weighted_bins32"
++          "Anchors/QuantileDistributedContainerTest.Invariants/dense_mixed_unweighted_bins16"
++          "Anchors/QuantileDistributedContainerTest.Invariants/sparse_mixed_weighted_bins64"
+           "Approx.PartitionerColumnSplit"
+           "BroadcastTest.Basic"
+           "CPUHistogram.BuildHistColSplit"
+@@ -169,7 +177,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+           "QuantileHist.MultiPartitionerColumnSplit"
+           "QuantileHist.PartitionerColumnSplit"
+           "Stats.SampleMean"
++          "Stats.SampleMeanDist"
+           "Stats.WeightedSampleMean"
++          "Stats.WeightedSampleMeanDist"
+           "SimpleDMatrix.ColumnSplit"
+           "TrackerAPITest.CAPI"
+           "TrackerTest.AfterShutdown"
+@@ -177,8 +187,19 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+           "TrackerTest.GetHostAddress"
+           "TrackerTest.Print"
+           "VectorAllgatherV.Basic"
++          # belows only being tested on `aarch64-macos`
++          "LoopTest.Timeout"
++          "LoopTest.Op"
++          "LoopTest.Block"
++          "SocketTest.Basic"
++          "SocketTest.Bind"
+         ];
+-        excludedTests = xsimdTests ++ networkingTest;
++        numaTests = [
++          "Numa.GetNumNodes"
++          "Numa.GetHasCpuNodes" # https://github.com/dmlc/xgboost/blob/ec5977f38e0cb7853848c4269b77f9c9183dc63b/src/common/numa_topo.cc#L205
++          "Numa.GetHasNormalMemoryNodes" # https://github.com/dmlc/xgboost/blob/ec5977f38e0cb7853848c4269b77f9c9183dc63b/src/common/numa_topo.cc#L194
++        ];
++        excludedTests = xsimdTests ++ networkingTests ++ numaTests;
+       in
+       "-${builtins.concatStringsSep ":" excludedTests}";
+   };
