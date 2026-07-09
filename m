@@ -1,15 +1,19 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl_4_3: 4.3.1 -> 4.3.2
-Date: Thu, 09 Jul 2026 15:45:04 +0000
-Message-ID: <539930.c4926953200@nixpkgs.nixlore.dev>
-In-Reply-To: <539930@nixpkgs.nixlore.dev>
-References: <539930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] ceph: 20.2.1 -> 20.2.2
+Date: Thu, 09 Jul 2026 15:46:34 +0000
+Message-ID: <539972.r4664582678@nixpkgs.nixlore.dev>
+In-Reply-To: <539972@nixpkgs.nixlore.dev>
+References: <539972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539930#issuecomment-4926953200
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539972#pullrequestreview-4664582678
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s already in staging: #533441. That PR targeted staging because it builds on top of something that at the time had not yet landed in master.
+Approved.
+
+Haven't tested on this branch but I approve of the backport.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
