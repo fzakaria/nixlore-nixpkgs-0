@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] typescript-go: 0-unstable-2026-05-20 -> 0-unstable-2026-05-29
-Date: Thu, 09 Jul 2026 02:54:18 +0000
-Message-ID: <539791.merged.1783565658@nixpkgs.nixlore.dev>
-In-Reply-To: <539791@nixpkgs.nixlore.dev>
-References: <539791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.vdirsyncer: fix build
+Date: Thu, 09 Jul 2026 02:54:57 +0000
+Message-ID: <539799.c4921145802@nixpkgs.nixlore.dev>
+In-Reply-To: <539799@nixpkgs.nixlore.dev>
+References: <539799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539791
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539799#issuecomment-4921145802
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 13b340ea7fab0026bcb6e7e8ffcbd74029b5d511.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539799`
+Commit: `fdd954251f4ff5232dadd7e11fe92c1e804cb20c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- khal
+- python313Packages.vdirsyncer
+- python314Packages.vdirsyncer
+- vdirsyncer
