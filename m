@@ -1,32 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: split out modular services options to a separate section
-Date: Wed, 08 Jul 2026 15:03:52 +0000
-Message-ID: <519015.rc3545062258@nixpkgs.nixlore.dev>
-In-Reply-To: <519015.patch.336f623d78a7@nixpkgs.nixlore.dev>
-References: <519015@nixpkgs.nixlore.dev> <519015.patch.336f623d78a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadow: enable upstream system tests
+Date: Thu, 09 Jul 2026 15:10:48 +0000
+Message-ID: <519044.rc3552705801@nixpkgs.nixlore.dev>
+In-Reply-To: <519044.rc3515439781@nixpkgs.nixlore.dev>
+References: <519044@nixpkgs.nixlore.dev> <519044.rc3515439781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519015#discussion_r3545062258
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519044#discussion_r3552705801
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/modular-services-bundled.nix b/pkgs/top-level/modular-services-bundled.nix
+> diff --git a/nixos/tests/shadow/system.nix b/nixos/tests/shadow/system.nix
+> @@ -0,0 +1,242 @@
+> [...]
+> +      pyyaml
+> +    ];
+> +    postInstall = ''
+> +      rm -f $out/lib/python*/site-packages/requirements.txt
+> +    '';
+> +  };
+> +
+> +  pytest-ticket = pkgs.python3Packages.buildPythonPackage {
 
-Doesn't support package sets yet (and `genAttrs` is vaguely a code smell).
+I've created separate PRs to add these packages:
 
-I feel like an attrset literal would be the right kind of boilerplate, because it's easy enough to write, yet flexible with what it can do.
-
-```suggestion
-pkgs:
-# A list of all packages that define service modules, used for documentation rendering.
-# Pairs *attribute path* to package that defines it.
-# E.g. "pythonPackages.foo" = pkgs.pythonPackages.foo;
-{
-  "ghostunnel" = pkgs.ghostunnel;
-  "ktls-utils" = pkgs.ktls-utils;
-  "php" = pkgs.php;
-  "snid" = pkgs.snid;
-}
-```
+- https://github.com/NixOS/nixpkgs/pull/539953
+- https://github.com/NixOS/nixpkgs/pull/539958
