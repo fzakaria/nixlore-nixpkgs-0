@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comigo: 1.3.0 -> 1.3.3
-Date: Thu, 09 Jul 2026 08:12:50 +0000
-Message-ID: <539856.patch.64513caf3b92@nixpkgs.nixlore.dev>
-In-Reply-To: <539856@nixpkgs.nixlore.dev>
-References: <539856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-git: 2026.6.16 -> 2026.7.4
+Date: Thu, 09 Jul 2026 08:14:36 +0000
+Message-ID: <539730.c4923029541@nixpkgs.nixlore.dev>
+In-Reply-To: <539730@nixpkgs.nixlore.dev>
+References: <539730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539856/commits/64513caf3b92fb89bb9c354fb04b1c0823347e96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539730#issuecomment-4923029541
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/comigo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/comigo/package.nix b/pkgs/by-name/co/comigo/package.nix
-index 906571b91b38..1459248f6432 100644
---- a/pkgs/by-name/co/comigo/package.nix
-+++ b/pkgs/by-name/co/comigo/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "comigo";
--  version = "1.3.0";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "yumenaka";
-     repo = "comigo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6EnKIpcGFMNY3NRy/QBVgsSXGwBgxsjr1TgOD0cEW7k=";
-+    hash = "sha256-9pjyhVsJ+MXls0prAbQD+O407PlPS/f4CN79qEyfe08=";
-   };
- 
--  vendorHash = "sha256-ehK1fqHrSy6J6DThBR7s+LA+nP5DHDkwSRsR/NIg4g8=";
-+  vendorHash = "sha256-CEBKcDpGu+oQnezLhhPHgogPHt03yZLPviHtQC+jw9w=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539730`
+Commit: [`e936818e152a90133b22558abc4eb78de5922f1e`](https://github.com/NixOS/nixpkgs/commit/e936818e152a90133b22558abc4eb78de5922f1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e936818e152a90133b22558abc4eb78de5922f1e..pull/539730/head))
+Merge: [`da49893924d9a1af23a1600eacca19ec98723568`](https://github.com/NixOS/nixpkgs/commit/da49893924d9a1af23a1600eacca19ec98723568)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29003580993/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-git
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-git
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-git
