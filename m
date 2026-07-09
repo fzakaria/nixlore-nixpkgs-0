@@ -1,12 +1,12 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/42] rPackages.RGtk2: mostly fix dependencies
-Date: Thu, 09 Jul 2026 14:50:10 +0000
-Message-ID: <540016.patch.d8b9df54a6da@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/42] rPackages.cairoDevice: mostly fix dependencies
+Date: Thu, 09 Jul 2026 14:50:11 +0000
+Message-ID: <540016.patch.ae908002a676@nixpkgs.nixlore.dev>
 In-Reply-To: <540016@nixpkgs.nixlore.dev>
 References: <540016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016/commits/d8b9df54a6da085312bdd3d5b4699038eaf1c1d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016/commits/ae908002a6760f43fb3f26910d969ae2a9c75eb2
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index ac791c4cfd94..ec41c0848036 100644
+index ec41c0848036..d232f96b1dc4 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -732,7 +732,7 @@ let
-       cmake
-       pkg-config
+@@ -476,7 +476,7 @@ let
+       cargo
+       rustc
      ];
--    RGtk2 = [ pkgs.gtk2.dev ];
-+    RGtk2 = [ pkgs.pkg-config ];
-     rhdf5 = [ pkgs.zlib ];
-     Rhdf5lib = with pkgs; [
-       cmake
-@@ -1177,7 +1177,7 @@ let
-       freetype.dev
-       libpng.dev
+-    cairoDevice = [ pkgs.gtk2.dev ];
++    cairoDevice = [ pkgs.pkg-config ];
+     Cairo = [ pkgs.pkg-config ];
+     Cardinal = [ pkgs.which ];
+     chebpol = [ pkgs.fftw.dev ];
+@@ -1192,7 +1192,7 @@ let
+       libxslt
      ];
--    RGtk2 = [ pkgs.pkg-config ];
-+    RGtk2 = [ pkgs.gtk2 ];
-     RProtoBuf = with pkgs; [
-       protobuf
-       abseil-cpp
+     apsimx = [ pkgs.which ];
+-    cairoDevice = [ pkgs.pkg-config ];
++    cairoDevice = [ pkgs.gtk2 ];
+     CBN2Path = [ pkgs.gsl ];
+     chebpol = [ pkgs.pkg-config ];
+     baseline = [ pkgs.lapack ];
