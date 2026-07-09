@@ -1,31 +1,46 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fwupd: clarify efi_app_location comment
-Date: Thu, 09 Jul 2026 08:11:31 +0000
-Message-ID: <539855.patch.c44229527a4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fwupd: fix seal check rejecting files on tmpfs
+Date: Thu, 09 Jul 2026 08:11:32 +0000
+Message-ID: <539855.patch.85fc5a135e84@nixpkgs.nixlore.dev>
 In-Reply-To: <539855@nixpkgs.nixlore.dev>
 References: <539855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539855/commits/c44229527a4e46bb3680b998e9d5a5108ea7a8a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539855/commits/85fc5a135e84136f92c58f1884fe7066fd410db3
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Backport the upstream fix, to be removed when updating to 2.1.7.
 ---
- pkgs/by-name/fw/fwupd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fw/fwupd/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/fw/fwupd/package.nix b/pkgs/by-name/fw/fwupd/package.nix
-index 2db794b344ee..f1b00d478d60 100644
+index f1b00d478d60..734a4f07e844 100644
 --- a/pkgs/by-name/fw/fwupd/package.nix
 +++ b/pkgs/by-name/fw/fwupd/package.nix
-@@ -226,7 +226,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--sysconfdir=/etc"
-     (lib.mesonOption "sysconfdir_install" "${placeholder "out"}/etc")
-     (lib.mesonOption "efi_os_dir" "nixos")
--    # EFI capsule is located in fwupd-efi now.
-+    # Use the EFI app from the separate fwupd-efi package.
-     (lib.mesonOption "efi_app_location" "${fwupd-efi}/libexec/fwupd/efi")
-     # HSI is auto-disabled on non-x86 upstream; auto_features=enabled overrides
-     # that, breaking the fwupdtool installed test which expects rc=1 on non-x86.
+@@ -13,6 +13,7 @@
+   unstableGitUpdater,
+ 
+   # fwupd
++  fetchpatch2,
+   pkg-config,
+   pkgsBuildBuild,
+ 
+@@ -147,6 +148,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0001-Install-fwupdplugin-to-out.patch
+     ./0002-Add-output-for-installed-tests.patch
+     ./0003-Add-option-for-installation-sysconfdir.patch
++
++    # The memfd seal check added in 2.1.6 rejects any file on tmpfs, since
++    # F_GET_SEALS also works on tmpfs files on recent kernels.
++    # Remove when updating to 2.1.7.
++    (fetchpatch2 {
++      url = "https://github.com/fwupd/fwupd/commit/c2ff6e0bf9e3fea5b8502ed12fdc9ab604a51518.patch";
++      hash = "sha256-Y8YbECfUGqvpNTlKCLOXgRSIZYO+MsZYIMcMgIQfkIs=";
++    })
+   ];
+ 
+   postPatch = ''
