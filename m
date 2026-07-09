@@ -1,36 +1,302 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flix: 0.75.0 -> 0.75.1
-Date: Thu, 09 Jul 2026 19:36:11 +0000
-Message-ID: <540096.patch.871cec4b49d3@nixpkgs.nixlore.dev>
-In-Reply-To: <540096@nixpkgs.nixlore.dev>
-References: <540096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerApp: set strictDeps = true
+Date: Thu, 09 Jul 2026 19:45:33 +0000
+Message-ID: <540069.c4928915915@nixpkgs.nixlore.dev>
+In-Reply-To: <540069@nixpkgs.nixlore.dev>
+References: <540069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540096/commits/871cec4b49d3dde19191018983d302c424821937
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540069#issuecomment-4928915915
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 0127f9c34a3b..4599bc7ecf7b 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.75.0";
-+  version = "0.75.1";
- 
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-Zk9CvLQkBe+vRDj2dCfC7sFq3wxbNyNrDev3Q8ZrRXs=";
-+    sha256 = "sha256-4xd3AK6tiiKkLJEOc7+4oyb+/bq04+rq9tVcMopr2Tg=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540069 -p drake -p ceedling -p fpm -p licensee -p haste-client -p t -p redis-dump -p itamae -p neocities -p cadre -p twurl -p cucumber -p zsteg -p one_gadget -p youplot -p wayback_machine_downloader -p waterfurnace_aurora -p pry -p procodile -p pru -p taskjuggler -p scss-lint -p td -p schleuder-cli -p hue-cli -p kamal -p puppet-bolt -p puppet-lint -p puppet -p timetrap -p oxidized -p pdk -p krane -p kramdown-asciidoc -p wpscan -p licensed -p cddlc -p cddl -p sass -p asciidoctor -p asmrepl -p asciidoctor-with-extensions -p sublime_syntax_convertor -p mdl -p xcpretty -p xcode-install -p gemstash -p jekyll -p gollum -p danger-gitlab -p gitlab-triage -p fusuma -p github-changelog-generator -p overcommit -p hexapdf -p image_optim -p vimgolf -p fastlane -p facter -p cbor-diag -p jazzy -p iruby -p riemann-dash -p chef-cli -p riemann-tools -p doing -p rake -p serverspec -p inspec -p rufo -p pt -p terraform-landscape -p terraforming -p brakeman -p _3llo -p r10k -p sqlint -p pgsync -p showoff -p vpsfree-client -p cocoapods -p ledger-web -p coltrane -p completely -p bashly -p colorls -p lolcat -p corundum -p maid -p matter-compiler -p mailcatcher`
+Commit: [`6b7ce5124480002df7e1670978d2f7b5c367ce9b`](https://github.com/NixOS/nixpkgs/commit/6b7ce5124480002df7e1670978d2f7b5c367ce9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b7ce5124480002df7e1670978d2f7b5c367ce9b..pull/540069/head))
+Merge: [`80a4a4f45553f4b49b73d3a08613909f411808bc`](https://github.com/NixOS/nixpkgs/commit/80a4a4f45553f4b49b73d3a08613909f411808bc)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/29038548962/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 89 packages built:
+
+- _3llo
+- asciidoctor
+- asciidoctor-with-extensions
+- asmrepl
+- bashly
+- brakeman
+- cadre
+- cbor-diag
+- cddl
+- cddlc
+- ceedling
+- chef-cli
+- colorls
+- coltrane
+- completely
+- corundum
+- cucumber
+- danger-gitlab
+- doing
+- drake
+- facter
+- fastlane
+- fpm
+- fusuma
+- gemstash
+- github-changelog-generator
+- gitlab-triage
+- gollum
+- haste-client
+- hexapdf
+- hue-cli
+- image_optim
+- inspec
+- iruby
+- itamae
+- jekyll
+- kamal
+- kramdown-asciidoc
+- krane
+- ledger-web
+- licensed
+- licensee
+- lolcat
+- maid
+- mailcatcher
+- matter-compiler
+- mdl
+- neocities
+- one_gadget
+- overcommit
+- oxidized
+- pdk
+- pgsync
+- procodile
+- pru
+- pry
+- pt
+- puppet
+- puppet-bolt
+- puppet-lint
+- r10k
+- rake
+- redis-dump
+- riemann-dash
+- riemann-tools
+- rufo
+- sass
+- schleuder-cli
+- scss-lint
+- serverspec
+- showoff
+- sqlint
+- sublime_syntax_convertor
+- t
+- taskjuggler
+- td
+- terraform-landscape
+- terraforming
+- timetrap
+- twurl
+- vimgolf
+- vpsfree-client
+- waterfurnace_aurora
+- wayback_machine_downloader
+- wpscan
+- xcode-install
+- xcpretty
+- youplot
+- zsteg
+
+---
+### `aarch64-linux`
+:white_check_mark: 88 packages built:
+
+- _3llo
+- asciidoctor
+- asciidoctor-with-extensions
+- bashly
+- brakeman
+- cadre
+- cbor-diag
+- cddl
+- cddlc
+- ceedling
+- chef-cli
+- colorls
+- coltrane
+- completely
+- corundum
+- cucumber
+- danger-gitlab
+- doing
+- drake
+- facter
+- fastlane
+- fpm
+- fusuma
+- gemstash
+- github-changelog-generator
+- gitlab-triage
+- gollum
+- haste-client
+- hexapdf
+- hue-cli
+- image_optim
+- inspec
+- iruby
+- itamae
+- jekyll
+- kamal
+- kramdown-asciidoc
+- krane
+- ledger-web
+- licensed
+- licensee
+- lolcat
+- maid
+- mailcatcher
+- matter-compiler
+- mdl
+- neocities
+- one_gadget
+- overcommit
+- oxidized
+- pdk
+- pgsync
+- procodile
+- pru
+- pry
+- pt
+- puppet
+- puppet-bolt
+- puppet-lint
+- r10k
+- rake
+- redis-dump
+- riemann-dash
+- riemann-tools
+- rufo
+- sass
+- schleuder-cli
+- scss-lint
+- serverspec
+- showoff
+- sqlint
+- sublime_syntax_convertor
+- t
+- taskjuggler
+- td
+- terraform-landscape
+- terraforming
+- timetrap
+- twurl
+- vimgolf
+- vpsfree-client
+- waterfurnace_aurora
+- wayback_machine_downloader
+- wpscan
+- xcode-install
+- xcpretty
+- youplot
+- zsteg
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 86 packages built:
+
+- _3llo
+- asciidoctor
+- asciidoctor-with-extensions
+- bashly
+- brakeman
+- cadre
+- cbor-diag
+- cddl
+- cddlc
+- ceedling
+- chef-cli
+- cocoapods
+- colorls
+- coltrane
+- completely
+- corundum
+- cucumber
+- danger-gitlab
+- doing
+- drake
+- facter
+- fastlane
+- fpm
+- gemstash
+- github-changelog-generator
+- gitlab-triage
+- gollum
+- haste-client
+- hexapdf
+- hue-cli
+- image_optim
+- inspec
+- iruby
+- itamae
+- jazzy
+- jekyll
+- kamal
+- kramdown-asciidoc
+- krane
+- licensee
+- lolcat
+- maid
+- mailcatcher
+- matter-compiler
+- mdl
+- neocities
+- one_gadget
+- overcommit
+- pdk
+- pgsync
+- procodile
+- pru
+- pry
+- pt
+- puppet
+- puppet-bolt
+- puppet-lint
+- r10k
+- rake
+- redis-dump
+- riemann-dash
+- riemann-tools
+- rufo
+- sass
+- schleuder-cli
+- scss-lint
+- serverspec
+- showoff
+- sqlint
+- sublime_syntax_convertor
+- t
+- taskjuggler
+- td
+- terraform-landscape
+- terraforming
+- timetrap
+- twurl
+- vimgolf
+- vpsfree-client
+- waterfurnace_aurora
+- wayback_machine_downloader
+- wpscan
+- xcode-install
+- xcpretty
+- youplot
+- zsteg
