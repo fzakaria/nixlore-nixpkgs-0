@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: 3.7.1 -> 3.7.2
-Date: Thu, 09 Jul 2026 23:07:27 +0000
-Message-ID: <540139.merged.1783638447@nixpkgs.nixlore.dev>
-In-Reply-To: <540139@nixpkgs.nixlore.dev>
-References: <540139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] navidrome: 0.62.0 -> 0.63.1
+Date: Thu, 09 Jul 2026 23:08:56 +0000
+Message-ID: <540137.r4667366193@nixpkgs.nixlore.dev>
+In-Reply-To: <540137@nixpkgs.nixlore.dev>
+References: <540137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540139
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540137#pullrequestreview-4667366193
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 431597148b380c047b36f6bc9beb80702d5875ca.
+Approved.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
