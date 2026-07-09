@@ -1,12 +1,12 @@
-From: "emilylange" <git@emilylange.de>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium,chromedriver: 150.0.7871.100 -> 150.0.7871.114
-Date: Thu, 09 Jul 2026 22:23:52 +0000
-Message-ID: <540132.patch.9168fb05e660@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 150.0.7871.100-1 -> 150.0.7871.114-1
+Date: Thu, 09 Jul 2026 22:23:53 +0000
+Message-ID: <540132.patch.f73f96fed50f@nixpkgs.nixlore.dev>
 In-Reply-To: <540132@nixpkgs.nixlore.dev>
 References: <540132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540132/commits/9168fb05e660109e1502161f23534876b2b17b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540132/commits/f73f96fed50fe0b40e38a22f91344ec99523204c
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,29 +25,33 @@ CVE-2026-15121 CVE-2026-15122 CVE-2026-15123 CVE-2026-15124
 CVE-2026-15125 CVE-2026-15126 CVE-2026-15127 CVE-2026-15128
 CVE-2026-15130 CVE-2026-15107 CVE-2026-15131
 ---
- .../networking/browsers/chromium/info.json    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../networking/browsers/chromium/info.json    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 608038c434bf..f812e9c5be2f 100644
+index f812e9c5be2f..a3bc7a312ec7 100644
 --- a/pkgs/applications/networking/browsers/chromium/info.json
 +++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
+@@ -838,7 +838,7 @@
+     }
+   },
+   "ungoogled-chromium": {
 -    "version": "150.0.7871.100",
 +    "version": "150.0.7871.114",
-     "chromedriver": {
--      "version": "150.0.7871.101",
--      "hash_darwin": "sha256-LJPfzeJjVcEHenRNqKNOGcEZLL/rHRH55yBefLFTlEs=",
--      "hash_darwin_aarch64": "sha256-+WZw22dgaDsDMOQUJTjTuCGyUZT1t1RBjutyqmumX/A="
-+      "version": "150.0.7871.115",
-+      "hash_darwin": "sha256-3QytnwfqPqpYL2TMTMykvT+yAfZqWiRHMbMEK+whe0Q=",
-+      "hash_darwin_aarch64": "sha256-jJ1URVS4led/1rTODm3t8wewJ8oIOzKIrq1utn5JJ3s="
-     },
      "deps": {
        "depot_tools": {
-@@ -21,8 +21,8 @@
+         "rev": "f4fadaf6a5ba1bced9d3d9021060667b563bf583",
+@@ -850,16 +850,16 @@
+         "hash": "sha256-/1A+DkzAQj2zGPe/A/G0Z3VrYJXUxq4Hd/+d/o5p3G8="
+       },
+       "ungoogled-patches": {
+-        "rev": "150.0.7871.100-1",
+-        "hash": "sha256-a+bGt3sROlE9edUBN2/VGn/grN6BqxWX/bsUlAVoAxY="
++        "rev": "150.0.7871.114-1",
++        "hash": "sha256-qvAtrj013U44vU+U3JLuItAPbgtHwm9Kq7hU2NLYDaE="
+       },
+       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
+     },
      "DEPS": {
        "src": {
          "url": "https://chromium.googlesource.com/chromium/src.git",
@@ -58,7 +62,7 @@ index 608038c434bf..f812e9c5be2f 100644
          "recompress": true
        },
        "src/third_party/clang-format/script": {
-@@ -92,8 +92,8 @@
+@@ -929,8 +929,8 @@
        },
        "src/third_party/angle": {
          "url": "https://chromium.googlesource.com/angle/angle.git",
@@ -69,7 +73,7 @@ index 608038c434bf..f812e9c5be2f 100644
        },
        "src/third_party/angle/third_party/glmark2/src": {
          "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-@@ -262,8 +262,8 @@
+@@ -1099,8 +1099,8 @@
        },
        "src/third_party/devtools-frontend/src": {
          "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
@@ -80,7 +84,7 @@ index 608038c434bf..f812e9c5be2f 100644
        },
        "src/third_party/dom_distiller_js/dist": {
          "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
-@@ -827,8 +827,8 @@
+@@ -1664,8 +1664,8 @@
        },
        "src/v8": {
          "url": "https://chromium.googlesource.com/v8/v8.git",
