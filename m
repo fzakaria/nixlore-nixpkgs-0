@@ -1,35 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.beta: 2026.1.2.8 -> 2026.1.2.9
-Date: Thu, 09 Jul 2026 09:10:09 +0000
-Message-ID: <539880.patch.f73c295fb657@nixpkgs.nixlore.dev>
-In-Reply-To: <539880@nixpkgs.nixlore.dev>
-References: <539880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: add shell completions
+Date: Thu, 09 Jul 2026 09:10:14 +0000
+Message-ID: <539871.c4923461541@nixpkgs.nixlore.dev>
+In-Reply-To: <539871@nixpkgs.nixlore.dev>
+References: <539871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539880/commits/f73c295fb6574db4b046647dc4c0ae2c3636be69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539871#issuecomment-4923461541
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 3d0a8f3d6e1f..530acb7debf5 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -21,9 +21,9 @@ let
-     url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.1.10/android-studio-quail1-patch2-linux.tar.gz";
-   };
-   betaVersion = {
--    version = "2026.1.2.8"; # "Android Studio Quail 2 | 2026.1.2 RC 1"
--    sha256Hash = "sha256-tTMD3wgEg0W7WsJb/hWXMdzqNDD04uJ7imAzgWG9Jmc=";
--    url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.2.8/android-studio-quail2-rc1-linux.tar.gz";
-+    version = "2026.1.2.9"; # "Android Studio Quail 2 | 2026.1.2 RC 2"
-+    sha256Hash = "sha256-QzNhbE8Ryv0VGQY/VzhJhqeS0c6rrUpgXXVOoBV+NHE=";
-+    url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.2.9/android-studio-quail2-rc2-linux.tar.gz";
-   };
-   latestVersion = {
-     version = "2026.1.3.3"; # "Android Studio Quail 3 | 2026.1.3 Canary 3"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539871`
+Commit: `8dd70eb32a7ee56e9488871394159fb6999f9d4b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dua
