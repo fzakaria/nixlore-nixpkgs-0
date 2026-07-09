@@ -1,44 +1,32 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] cosmic-monitor: 1.1.0 -> 1.2.0
-Date: Thu, 09 Jul 2026 11:00:14 +0000
-Message-ID: <539947.patch.6dbac19a9363@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] cosmic-workspaces-epoch: 1.1.0 -> 1.2.0
+Date: Thu, 09 Jul 2026 11:00:15 +0000
+Message-ID: <539947.patch.86b74ec88f85@nixpkgs.nixlore.dev>
 In-Reply-To: <539947@nixpkgs.nixlore.dev>
 References: <539947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539947/commits/6dbac19a9363130eeb41e9d7c0d24403bf7c0d66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539947/commits/86b74ec88f85f67c2d3f0f075e08f83c06403aa6
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 874ca99b427b3e0ed2c01e19862728c04a76f2fb)
+(cherry picked from commit c4633ba3bfebdc8c30fbccfe201700c9b9638eca)
 ---
- pkgs/by-name/co/cosmic-monitor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-workspaces-epoch/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-monitor/package.nix b/pkgs/by-name/co/cosmic-monitor/package.nix
-index 9b1bdd228583..f192a0a0264d 100644
---- a/pkgs/by-name/co/cosmic-monitor/package.nix
-+++ b/pkgs/by-name/co/cosmic-monitor/package.nix
-@@ -11,17 +11,17 @@
+diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+index 92fa4090d020..7214a5b407f8 100644
+--- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
++++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+@@ -14,7 +14,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-monitor";
+   pname = "cosmic-workspaces-epoch";
 -  version = "1.1.0";
 +  version = "1.2.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-monitor";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-CiJ9LeNcdOyC8yn0c7hCz0QEecxYK95KGvs1SWr9360=";
-+    hash = "sha256-6Iz2CMcw131GrgSsSk2FgnwAnges1yMeEwblrusCc24=";
-   };
- 
--  cargoHash = "sha256-OMhLPQ3GkV/wdeb9F7lsKY1Uzzg8+UlhOeakGZo6mYk=";
-+  cargoHash = "sha256-INILXUO4637bcq51OV+ENJG306kXOrKN8547/RRSG0k=";
- 
-   separateDebugInfo = true;
-   __structuredAttrs = true;
