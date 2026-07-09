@@ -1,30 +1,26 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] supertuxkart: updates for darwin and app experience
-Date: Thu, 09 Jul 2026 15:10:12 +0000
-Message-ID: <520901.r4664270773@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 16:32:20 +0000
+Message-ID: <520901.c4927363670@nixpkgs.nixlore.dev>
 In-Reply-To: <520901@nixpkgs.nixlore.dev>
 References: <520901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520901#pullrequestreview-4664270773
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520901#issuecomment-4927363670
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I'm very sorry for the late review. I had pretty much to do and forgot about this.
+Yo! Thanks for the review :)
 
-I tried building tinygettext and supertuxkart, but both packages failed to build (x86_64-linux):
-- tinygettext: `patch: **** malformed patch at line 3: --- 1,0 ----`
-- supertuxkart: `install: cannot stat 'data/supertuxkart_16.png': No such file or directory`
+You caught some weird stuff, my fault, made some bad assumptions for linux + tinygetttext was part of a larger refactor I discarded. Should have read this through closer.
 
-The install phase also spams the console with every file it installs, but I don't know, how it behaved before.
+When I checkout before my changes, it still has the line-spam, so that's just a weird build config. Could silence I believe...
 
-I don't have access to any darwin device, so I can't really approve or decline any changes regarding it.
-Changing the platform to "all" and moving "libx11" to linux only makes sense.
-Why do we suddenly need libsquish?
-I don't really understand, why you changed the patch and install scripts to be honest.
-And why did you change things in tinygettext? As far as I know, it's only beingvused by pingus.
+We don't suddenly need libsquish, it had just been bundled. They provide a flag for it, and I think it provides more flexibility when using this package elsewhere (also the reason behind the move to passthru), this way, you can override libsquish if you so please.
 
-I'm sorry if it sounded harsh, I'm still thankful for your contribution and help.
-I just don't really understand the need of some changes and can't speak for darwin.
+Again, terrible communication from my end! I apologize.
+
+Working screenshot:
+https://github.com/user-attachments/assets/d86d66a4-b6d7-44a3-9857-ac9fd74aadd3
