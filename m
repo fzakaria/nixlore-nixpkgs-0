@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verifast: 25.08 -> 26.01
-Date: Sun, 05 Jul 2026 17:29:18 +0000
-Message-ID: <455169.closed.1783272558@nixpkgs.nixlore.dev>
-In-Reply-To: <455169@nixpkgs.nixlore.dev>
-References: <455169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bicep_0.36.177_=E2=86=92_0.38.33?=
+Date: Thu, 09 Jul 2026 06:08:48 +0000
+Message-ID: <455286.c4922077027@nixpkgs.nixlore.dev>
+In-Reply-To: <455286@nixpkgs.nixlore.dev>
+References: <455286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455169
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455286#issuecomment-4922077027
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #469509
