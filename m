@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.hashicorp.terraform: 2.39.3 -> 2.40.0
-Date: Thu, 09 Jul 2026 14:56:33 +0000
-Message-ID: <540019.patch.1a52a66216b1@nixpkgs.nixlore.dev>
-In-Reply-To: <540019@nixpkgs.nixlore.dev>
-References: <540019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jay: 1.13.0 -> 1.14.0
+Date: Thu, 09 Jul 2026 14:56:45 +0000
+Message-ID: <540020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540019/commits/1a52a66216b16990fd0bc3b7ef6872a71ebfc93b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/hashicorp.terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #538980.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix b/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-index d1d0f74562f3..d2d5e0995972 100644
---- a/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/hashicorp.terraform/default.nix
-@@ -11,8 +11,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "terraform";
-     publisher = "hashicorp";
--    version = "2.39.3";
--    hash = "sha256-oU3kAhIsuadjyBvi+gJ6h19A3KueQYCZWLIN0ZUhoOE=";
-+    version = "2.40.0";
-+    hash = "sha256-PXcKAo8YgF3f5If0uNNMEm6nmFQ+7w0IKx6qBmyZA8w=";
-   };
- 
-   postInstall = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540020
+base-commit: 5686d80163cac7e6d1fac256de1add4adcae7ba4
