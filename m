@@ -1,49 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-ci-broker: 0.29.0 -> 0.30.0
-Date: Thu, 09 Jul 2026 15:39:13 +0000
-Message-ID: <540038.patch.7c640aaf5c94@nixpkgs.nixlore.dev>
-In-Reply-To: <540038@nixpkgs.nixlore.dev>
-References: <540038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jay: 1.13.0 -> 1.14.0
+Date: Thu, 09 Jul 2026 15:39:36 +0000
+Message-ID: <540020.c4926902866@nixpkgs.nixlore.dev>
+In-Reply-To: <540020@nixpkgs.nixlore.dev>
+References: <540020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540038/commits/7c640aaf5c949e6dc917f02c84c27591e7e753be
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540020#issuecomment-4926902866
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:zwTxygwuz5LDGBq255RA2CbNGrz8/tree/NEWS.md
----
- pkgs/by-name/ra/radicle-ci-broker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/radicle-ci-broker/package.nix b/pkgs/by-name/ra/radicle-ci-broker/package.nix
-index daf521221751..d74f46f73b55 100644
---- a/pkgs/by-name/ra/radicle-ci-broker/package.nix
-+++ b/pkgs/by-name/ra/radicle-ci-broker/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-ci-broker";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "zwTxygwuz5LDGBq255RA2CbNGrz8";
-     node = "z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QivsYWg88dyS3dxeMvXojRbxFyDAEpKkHZzcY85Lwjo=";
-+    hash = "sha256-30+s//C9uMpGgA976RRduHmnmF6YEYmmG+V5P/1TYhA=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git_head
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-o2h+XDKt7611j8PtTIyio7lJyc2VioFINb69mW/sxEk=";
-+  cargoHash = "sha256-9DzdeJcjl8IpmDR+kXdbEHrGi/5e9P26HsZJ9OPZRSA=";
- 
-   postPatch = ''
-     substituteInPlace build.rs \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540020`
+Commit: `d6c525bd716043571afe31fd4ff69ad8034938cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jay
