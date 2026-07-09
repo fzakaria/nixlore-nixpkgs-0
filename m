@@ -1,49 +1,87 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluesky-pds: 0.4.5006 -> 0.4.5009; use pnpm 10
-Date: Thu, 09 Jul 2026 09:02:34 +0000
-Message-ID: <539873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluesky-pds: 0.4.5006 -> 0.4.5009; use pnpm 10
+Date: Thu, 09 Jul 2026 09:02:35 +0000
+Message-ID: <539873.patch.b7b339a10ebc@nixpkgs.nixlore.dev>
+In-Reply-To: <539873@nixpkgs.nixlore.dev>
+References: <539873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539873/commits/b7b339a10ebc7eda8d36af425564ec06dc4f8209
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/529285
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539873
-base-commit: ed72afe1a8e42c5be085cbca694c23e3260c97b3
+ pkgs/by-name/bl/bluesky-pds/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
+index 3b8b4081ba7d..c9db0432d2d5 100644
+--- a/pkgs/by-name/bl/bluesky-pds/package.nix
++++ b/pkgs/by-name/bl/bluesky-pds/package.nix
+@@ -4,7 +4,7 @@
+   removeReferencesTo,
+   srcOnly,
+   python3,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   fetchFromGitHub,
+@@ -15,6 +15,7 @@
+   lib,
+   nix-update-script,
+   cctools,
++  fetchpatch2,
+ }:
+ 
+ let
+@@ -22,22 +23,30 @@ let
+   nodejs = nodejs_24;
+   nodeSources = srcOnly nodejs;
+   pythonEnv = python3.withPackages (p: [ p.setuptools ]);
+-  pnpm = pnpm_9;
++  pnpm = pnpm_10;
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pds";
+-  version = "0.4.5006";
++  version = "0.4.5009";
+ 
+   src = fetchFromGitHub {
+     owner = "bluesky-social";
+     repo = "pds";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Jb2qAB6P5KlRu4L99fcK/v0/Fspr8IFaFXuYg+PBxhM=";
++    hash = "sha256-3IEbVn7ThiVL7E2fXMHzsRSLT7Tm1eiX8bPQ88rJCvs=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/service";
+ 
++  patchFlags = [ "-p2" ];
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/bluesky-social/pds/commit/f8de5f08900c42023b01a4d10995556f16d05145.patch?full_index=1";
++      hash = "sha256-E0mWvLWQ4lFjkFgqtmMIESpNH7PSAB/QpSqxIwsj6Q8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     nodejs
+@@ -60,10 +69,12 @@ stdenv.mkDerivation (finalAttrs: {
+       version
+       src
+       sourceRoot
++      patchFlags
++      patches
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-YfwoUkTJJ2qANqwtSWKDGfFmahAtIDNyYFwCUE72oB0=";
++    hash = "sha256-BTSMmGhLpQ6KrI7/XfinRwe8ap7btIrPa55f6HB63M8=";
+   };
+ 
+   buildPhase = ''
