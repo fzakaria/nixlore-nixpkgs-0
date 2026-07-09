@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.vdirsyncer: use versionCheckHook
-Date: Thu, 09 Jul 2026 02:47:01 +0000
-Message-ID: <539799.patch.953d6b745f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.vdirsyncer: add NixOS test to passthru.tests
+Date: Thu, 09 Jul 2026 02:47:02 +0000
+Message-ID: <539799.patch.6e3ffc411982@nixpkgs.nixlore.dev>
 In-Reply-To: <539799@nixpkgs.nixlore.dev>
 References: <539799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539799/commits/953d6b745f4e26d9e08034d8ba099e3e72542831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539799/commits/6e3ffc411982b934ca10a637f7682d9d570db1ec
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vdirsyncer/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/vdirsyncer/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-index 21759bfb6a85..c7aeb7d4f1ef 100644
+index c7aeb7d4f1ef..39fc9d66bb54 100644
 --- a/pkgs/development/python-modules/vdirsyncer/default.nix
 +++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -17,8 +17,7 @@
+@@ -17,6 +17,7 @@
    pytest-asyncio,
    trustme,
    aioresponses,
--  vdirsyncer,
--  testers,
-+  versionCheckHook,
++  nixosTests,
+   versionCheckHook,
  }:
  
- buildPythonPackage rec {
-@@ -67,7 +66,9 @@ buildPythonPackage rec {
-     "test_verbosity"
+@@ -70,6 +71,10 @@ buildPythonPackage rec {
+     versionCheckHook
    ];
  
--  passthru.tests.version = testers.testVersion { package = vdirsyncer; };
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
- 
++  passthru.tests = {
++    inherit (nixosTests) vdirsyncer;
++  };
++
    meta = {
      description = "Synchronize calendars and contacts";
+     homepage = "https://github.com/pimutils/vdirsyncer";
