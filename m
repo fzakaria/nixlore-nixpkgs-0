@@ -1,15 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dopamine: drop electron version pin
-Date: Thu, 09 Jul 2026 15:08:43 +0000
-Message-ID: <538332.merged.1783609723@nixpkgs.nixlore.dev>
-In-Reply-To: <538332@nixpkgs.nixlore.dev>
-References: <538332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] capacities: 1.65.13 -> 1.68.2
+Date: Thu, 09 Jul 2026 15:28:21 +0000
+Message-ID: <538246.c4926798599@nixpkgs.nixlore.dev>
+In-Reply-To: <538246@nixpkgs.nixlore.dev>
+References: <538246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538246#issuecomment-4926798599
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1481f5e5e309635043d389e65fee261ea0595f75.
+The prior versions seem to exist on archive.org
+
+https://web.archive.org/web/*/https://2vks4.upcloudobjects.com/capacities-desktop-app/*
+
+Have you instructed archive.org to pull a copy of this version?
