@@ -1,56 +1,222 @@
 From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] scenefx: split into scenefx_0_4 and scenefx_0_5, update mango and swayfx
-Date: Thu, 09 Jul 2026 12:27:00 +0000
-Message-ID: <539969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] scenefx: split into scenefx_0_4 and scenefx_0_5
+Date: Thu, 09 Jul 2026 12:27:01 +0000
+Message-ID: <539969.patch.e69e968e3445@nixpkgs.nixlore.dev>
+In-Reply-To: <539969@nixpkgs.nixlore.dev>
+References: <539969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539969/commits/e69e968e3445c81703ac8896c9629528af6cb9d3
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split `scenefx` into `scenefx_0_4` (0.4.1) and `scenefx_0_5` (0.5), so `swayfx-unwrapped` and `mango` can each use the version they need
- Changelog for 0.5: https://github.com/wlrfx/scenefx/releases/tag/0.5
-
-`scenefx_0_5` switches to `wlroots_0_20` (required by upstream `0.5`), and adds a new build input, `lcms2` (required by upstream for color management support). `scenefx_0_4` keeps `wlroots_0_19` unchanged
-
-`mango` is bumped to `0.15.5` and now uses `scenefx_0_5` (and `wlroots_0_20`). Changelog: https://github.com/mangowm/mango/releases/tag/0.15.5
-
-`swayfx-unwrapped` now uses `scenefx_0_4` instead of the old unversioned `scenefx` attribute
-
-Also adds `swarsel` and `yvnth` (myself) as maintainers of `scenefx`
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539969
-base-commit: 4076bf849505b985686e086c40d59e80fb7d9442
+ pkgs/by-name/sc/scenefx/package.nix           |  72 -------------
+ .../development/libraries/scenefx/default.nix | 100 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   5 +
+ 3 files changed, 105 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/by-name/sc/scenefx/package.nix
+ create mode 100644 pkgs/development/libraries/scenefx/default.nix
+
+diff --git a/pkgs/by-name/sc/scenefx/package.nix b/pkgs/by-name/sc/scenefx/package.nix
+deleted file mode 100644
+index 0b0466ea1f43..000000000000
+--- a/pkgs/by-name/sc/scenefx/package.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  wlroots_0_19,
+-  scdoc,
+-  pkg-config,
+-  wayland,
+-  libdrm,
+-  libxkbcommon,
+-  pixman,
+-  wayland-protocols,
+-  libGL,
+-  libgbm,
+-  libxcb,
+-  libxcb-wm,
+-  validatePkgConfig,
+-  testers,
+-  wayland-scanner,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "scenefx";
+-  version = "0.4.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "wlrfx";
+-    repo = "scenefx";
+-    tag = finalAttrs.version;
+-    hash = "sha256-XD5EcquaHBg5spsN06fPHAjVCb1vOMM7oxmjZZ/PxIE=";
+-  };
+-
+-  strictDeps = true;
+-
+-  depsBuildBuild = [ pkg-config ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    scdoc
+-    validatePkgConfig
+-    wayland-scanner
+-  ];
+-
+-  buildInputs = [
+-    libdrm
+-    libGL
+-    libxkbcommon
+-    libgbm
+-    libxcb
+-    libxcb-wm
+-    pixman
+-    wayland
+-    wayland-protocols
+-    wlroots_0_19
+-  ];
+-
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-
+-  meta = {
+-    description = "Drop-in replacement for the wlroots scene API that allows wayland compositors to render surfaces with eye-candy effects";
+-    homepage = "https://github.com/wlrfx/scenefx";
+-    license = lib.licenses.mit;
+-    maintainers = [ ];
+-    mainProgram = "scenefx";
+-    pkgConfigModules = [ "scenefx" ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/development/libraries/scenefx/default.nix b/pkgs/development/libraries/scenefx/default.nix
+new file mode 100644
+index 000000000000..7a53a97b3baf
+--- /dev/null
++++ b/pkgs/development/libraries/scenefx/default.nix
+@@ -0,0 +1,100 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  wlroots_0_19,
++  wlroots_0_20,
++  scdoc,
++  pkg-config,
++  wayland,
++  libdrm,
++  libxkbcommon,
++  pixman,
++  wayland-protocols,
++  libGL,
++  libgbm,
++  libxcb,
++  libxcb-wm,
++  lcms2,
++  validatePkgConfig,
++  testers,
++  wayland-scanner,
++}:
++
++let
++  generic =
++    {
++      version,
++      hash,
++      wlroots,
++      extraBuildInputs ? [ ],
++    }:
++    stdenv.mkDerivation (finalAttrs: {
++      __structuredAttrs = true;
++      pname = "scenefx";
++      inherit version;
++
++      src = fetchFromGitHub {
++        owner = "wlrfx";
++        repo = "scenefx";
++        tag = finalAttrs.version;
++        inherit hash;
++      };
++
++      strictDeps = true;
++      depsBuildBuild = [ pkg-config ];
++
++      nativeBuildInputs = [
++        meson
++        ninja
++        pkg-config
++        scdoc
++        validatePkgConfig
++        wayland-scanner
++      ];
++
++      buildInputs = [
++        libdrm
++        libGL
++        libxkbcommon
++        libgbm
++        libxcb
++        libxcb-wm
++        pixman
++        wayland
++        wayland-protocols
++        wlroots
++      ]
++      ++ extraBuildInputs;
++
++      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++      meta = {
++        description = "Drop-in replacement for the wlroots scene API that allows wayland compositors to render surfaces with eye-candy effects";
++        homepage = "https://github.com/wlrfx/scenefx";
++        changelog = "https://github.com/wlrfx/scenefx/releases/tag/${finalAttrs.version}";
++        license = lib.licenses.mit;
++        maintainers = [ ];
++        mainProgram = "scenefx";
++        pkgConfigModules = [ "scenefx-${lib.versions.majorMinor finalAttrs.version}" ];
++        platforms = lib.platforms.all;
++      };
++    });
++
++in
++{
++  scenefx_0_4 = generic {
++    version = "0.4.1";
++    hash = "sha256-XD5EcquaHBg5spsN06fPHAjVCb1vOMM7oxmjZZ/PxIE=";
++    wlroots = wlroots_0_19;
++  };
++
++  scenefx_0_5 = generic {
++    version = "0.5";
++    hash = "sha256-vUjLG6eubEhJJVa9LPygIcVmNoHwYbSUTJcWEcbxnU4=";
++    wlroots = wlroots_0_20;
++    extraBuildInputs = [ lcms2 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2df4931b1f0e..44b52319a4d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8859,6 +8859,11 @@ with pkgs;
+     wlroots_0_20
+     ;
+ 
++  inherit (callPackages ../development/libraries/scenefx { })
++    scenefx_0_4
++    scenefx_0_5
++    ;
++
+   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
+ 
+   ikiwiki = callPackage ../applications/misc/ikiwiki {
