@@ -1,49 +1,45 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <ces@fem.gg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eza: 0.23.4 -> 0.23.5
-Date: Thu, 09 Jul 2026 10:31:23 +0000
-Message-ID: <539940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eza: 0.23.4 -> 0.23.5
+Date: Thu, 09 Jul 2026 10:31:24 +0000
+Message-ID: <539940.patch.b9b0b4b1e097@nixpkgs.nixlore.dev>
+In-Reply-To: <539940@nixpkgs.nixlore.dev>
+References: <539940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539940/commits/b9b0b4b1e097c7521dc97d23d56da2096db146e3
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/eza-community/eza/releases/tag/v0.23.5
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539940
-base-commit: 993ebee4b667bebdf91283e62b097ef889d5da45
+ pkgs/by-name/ez/eza/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
+index 2bbc21ac8708..fffd96089b3b 100644
+--- a/pkgs/by-name/ez/eza/package.nix
++++ b/pkgs/by-name/ez/eza/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "eza";
+-  version = "0.23.4";
++  version = "0.23.5";
+ 
+   __structuredAttrs = true;
+ 
+@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "eza-community";
+     repo = "eza";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zLb2VPfmv9J9UdPAXS+QPHI+hvDRl5UBcvW84J6nUK8=";
++    hash = "sha256-4XgPePl90mnQxmTUJfOvIsCcTRSYNBuRUNOb/3kmO1k=";
+   };
+ 
+-  cargoHash = "sha256-3KLjlEZhGEyOcaiBnfIafR509oRbsWllqf1e6Z0M8Sg=";
++  cargoHash = "sha256-IRG+mVgU8ZZ8PsxZWqmf3ZjW8fGL0RD0CwIrjsL366I=";
+ 
+   nativeBuildInputs = [
+     cmake
