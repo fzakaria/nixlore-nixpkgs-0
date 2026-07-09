@@ -1,15 +1,26 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xdg-desktop-portal-cosmic: migrate from make to just
-Date: Thu, 09 Jul 2026 12:43:17 +0000
-Message-ID: <539922.c4925178483@nixpkgs.nixlore.dev>
-In-Reply-To: <539922@nixpkgs.nixlore.dev>
-References: <539922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Thu, 09 Jul 2026 12:44:41 +0000
+Message-ID: <539810.rc3551648953@nixpkgs.nixlore.dev>
+In-Reply-To: <539810.rc3548872119@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev> <539810.rc3548872119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539922#issuecomment-4925178483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3551648953
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, whoops, missed the lack of backport
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -1261,6 +1275,12 @@ let
+>                        control = "optional";
+>                        modulePath = "${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so";
+>                      }
+> +                    {
+> +                      name = "oo7";
+> +                      enable = cfg.oo7.enable;
+> +                      control = "optional";
+> +                      modulePath = "${pkgs.oo7-pam}/lib/security/pam_oo7.so";
+
+https://noogle.dev/f/lib/getLib/
