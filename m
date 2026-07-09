@@ -1,15 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jsqu4re" <jsqu4re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chefiq-ble: init at 1.0.1
-Date: Thu, 09 Jul 2026 14:35:32 +0000
-Message-ID: <540005.merged.1783607732@nixpkgs.nixlore.dev>
-In-Reply-To: <540005@nixpkgs.nixlore.dev>
-References: <540005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
+Date: Thu, 09 Jul 2026 14:35:54 +0000
+Message-ID: <539946.rc3552446406@nixpkgs.nixlore.dev>
+In-Reply-To: <539946.rc3552263162@nixpkgs.nixlore.dev>
+References: <539946@nixpkgs.nixlore.dev> <539946.rc3552263162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540005
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#discussion_r3552446406
+X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b97c0cfa14937be834f100420f14a6af0294b17.
+> diff --git a/pkgs/by-name/wt/wtp/package.nix b/pkgs/by-name/wt/wtp/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-zsSNo1MQgpvH3ZSd3kmvdIpOCVJgSu1/pYLltx/9dZg=";
+> +
+> +  subPackages = [ "cmd/wtp" ];
+> +  __structuredAttrs = true;
+> +
+> +  checkFlags = [ "-skip=TestAddCommand_Integration" ];
+
+``` nix
+  nativeCheckInputs = [ gitMinimal ];
+
+  preCheck = ''
+    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+      git init .
+      git config user.name "nixpkgs"
+      git config user.email "nixpkgs@example.invalid"
+      touch .nixpkgs-wtp-test
+      git add .nixpkgs-wtp-test
+      git commit -m "Init test repo" >/dev/null
+    fi
+  '';
+```
+
+something like this would provide a git repo for the test to be executed in. I can add this to the PR
