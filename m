@@ -1,64 +1,64 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.sunpy: 7.1.2 -> 8.0.0
-Date: Thu, 09 Jul 2026 00:07:30 +0000
-Message-ID: <539760.patch.78df2e6667ce@nixpkgs.nixlore.dev>
-In-Reply-To: <539760@nixpkgs.nixlore.dev>
-References: <539760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] megam: migrate to by-name; switch to ocaml-ng 4.14; modernize derivation
+Date: Thu, 09 Jul 2026 00:12:26 +0000
+Message-ID: <539761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539760/commits/78df2e6667ceebc3b5f5ea652f1f52813763840b
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539761
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sunpy/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+This pull request refactors the packaging for the `megam` OCaml application, updating its dependencies and improving its maintainability. The package definition is moved to a new location, and several build improvements are made to ensure compatibility with newer OCaml versions.
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index be52a3357bf8..23c9cddd7a95 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -55,12 +55,13 @@
-   pytest-astropy,
-   pytest-mock,
-   pytestCheckHook,
-+  responses,
-   writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sunpy";
--  version = "7.1.2";
-+  version = "8.0.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -68,7 +69,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "sunpy";
-     repo = "sunpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-saq3vYJMKogXSBxKn/tqlSnE96K10EM27femC+Qx0Gw=";
-+    hash = "sha256-VR0FvIkskjL1rvc0xOp+DSS+ocTJAAk4NYkO8+kpqmA=";
-   };
- 
-   build-system = [
-@@ -157,6 +158,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-astropy
-     pytest-mock
-     pytestCheckHook
-+    responses
-     writableTmpDirAsHomeHook
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.all;
-@@ -202,7 +204,9 @@ buildPythonPackage (finalAttrs: {
-     "sunpy/net/jsoc/tests/test_jsoc.py"
-     "sunpy/physics/differential_rotation.py"
-     "sunpy/physics/tests/test_differential_rotation.py"
-+    "sunpy/net/soar/tests/test_sunpy_soar.py"
-     "sunpy/visualization"
-+
-     # Requires cdflib
-     "sunpy/io/tests/test_cdf.py"
-     "sunpy/timeseries"
+**Package refactoring and relocation:**
+
+* Renamed and moved `megam` package from `pkgs/applications/science/misc/megam/default.nix` to `pkgs/by-name/me/megam/package.nix` for better organization.
+
+**Dependency and build improvements:**
+
+* Updated OCaml dependency to use `ocaml-ng.ocamlPackages_4_14.ocaml`, and adjusted the code to inherit from the new OCaml package set.
+* Enhanced `substituteInPlace` commands by adding the `--replace-fail` flag to make substitutions more robust and fail if replacements are not found.
+* Added `__structuredAttrs = true;` to the derivation for improved attribute handling.
+* Updated the hash specification for the source tarball to use the `hash` attribute instead of `sha256`.
+
+**Nixpkgs maintenance:**
+
+* Removed the old `megam` package entry from `pkgs/top-level/all-packages.nix` as part of the migration to the new package location.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539761
+base-commit: 9575138579ba0ba559091814116890eaffa32d46
