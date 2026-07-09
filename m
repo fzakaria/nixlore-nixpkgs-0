@@ -1,50 +1,64 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Thu, 09 Jul 2026 03:26:03 +0000
-Message-ID: <539810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Thu, 09 Jul 2026 03:26:04 +0000
+Message-ID: <539810.patch.71dadf01228a@nixpkgs.nixlore.dev>
+In-Reply-To: <539810@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810/commits/71dadf01228ac9d70d8c01c96cf8acd73481cd05
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr depends on from https://github.com/NixOS/nixpkgs/pull/526624
-I would appreciate if I could have a double check on the warning message as english is not my main language, thanks!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539810
-base-commit: d5bf3451a732b5296c5b8cc86dbcb9121c5ea07d
+ .../services/desktop-managers/cosmic.nix      | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+index 98bc4b933500..e9b80ada57d4 100644
+--- a/nixos/modules/services/desktop-managers/cosmic.nix
++++ b/nixos/modules/services/desktop-managers/cosmic.nix
+@@ -165,15 +165,17 @@ in
+     networking.networkmanager.enable = lib.mkDefault true;
+     services.acpid.enable = lib.mkDefault true;
+     services.avahi.enable = lib.mkDefault true;
+-    services.gnome.gnome-keyring.enable = lib.mkDefault true;
++    services.gnome.gnome-keyring.enable = lib.mkDefault (lib.versionOlder lib.version "26.11");
++    services.gnome.gcr-ssh-agent.enable = lib.mkDefault true;
++    services.oo7.enable = lib.mkDefault (lib.versionAtLeast lib.version "26.11");
+     services.gvfs.enable = lib.mkDefault true;
+     services.orca.enable = lib.mkDefault (notExcluded pkgs.orca);
+     services.power-profiles-daemon.enable = lib.mkDefault (
+       !config.hardware.system76.power-daemon.enable
+     );
+ 
+-    warnings = lib.optionals (cfg.showExcludedPkgsWarning && excludedCorePkgs != [ ]) [
+-      ''
++    warnings = [
++      (lib.mkIf (cfg.showExcludedPkgsWarning && excludedCorePkgs != [ ]) ''
+         The `environment.cosmic.excludePackages` option was used to exclude some
+         packages from the environment which also includes some packages that the
+         maintainers of the COSMIC DE deem necessary for the COSMIC DE to start
+@@ -186,7 +188,19 @@ in
+ 
+         You can stop this warning from appearing by setting the option
+         `services.desktopManager.cosmic.showExcludedPkgsWarning` to `false`.
+-      ''
++      '')
++
++      (lib.mkIf (config.services.gnome.gnome-keyring.enable) ''
++        The Secret Service provider used by COSMIC `gnome-keyring` has been
++        replaced by `oo7` starting with 26.11.
++
++        You can migrate to this new service by setting the option
++        `services.gnome.gnome-keyring.enable` to `false` and `services.oo7.enable`
++        to `true`.
++
++        After the migration has been completed (which hapens on first login),
++        `gnome-keyring` will no longer be able to read the current keyring.
++      '')
+     ];
+   };
+ }
