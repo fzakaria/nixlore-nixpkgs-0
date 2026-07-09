@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.9.1 -> 1.10.0
-Date: Thu, 09 Jul 2026 09:49:14 +0000
-Message-ID: <539814.merged.1783590554@nixpkgs.nixlore.dev>
-In-Reply-To: <539814@nixpkgs.nixlore.dev>
-References: <539814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cyberchef: 11.0.0 -> 11.2.0
+Date: Thu, 09 Jul 2026 09:49:21 +0000
+Message-ID: <539918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539918
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc9f7ec6d00e06331c2ed71b27446fedbd13fd16.
+Bot-based backport to `release-26.05`, triggered by a label in #535618.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539918
+base-commit: b121b09d9269abd2da6a3c9bde5a14364e7e0bae
