@@ -1,27 +1,27 @@
 From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
-Date: Thu, 09 Jul 2026 14:10:30 +0000
-Message-ID: <539946.c4925919531@nixpkgs.nixlore.dev>
-In-Reply-To: <539946@nixpkgs.nixlore.dev>
-References: <539946@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 14:10:47 +0000
+Message-ID: <539946.rc3552263162@nixpkgs.nixlore.dev>
+In-Reply-To: <539946.patch.09009d3835d3@nixpkgs.nixlore.dev>
+References: <539946@nixpkgs.nixlore.dev> <539946.patch.09009d3835d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#issuecomment-4925919531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#discussion_r3552263162
 X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wt/wtp/package.nix b/pkgs/by-name/wt/wtp/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-zsSNo1MQgpvH3ZSd3kmvdIpOCVJgSu1/pYLltx/9dZg=";
+> +
+> +  subPackages = [ "cmd/wtp" ];
+> +  __structuredAttrs = true;
+> +
+> +  checkFlags = [ "-skip=TestAddCommand_Integration" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539946`
-Commit: `7beb594cb9fd29f0b20297cc935961a34ffbcf69`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wtp
+Is there a reason why this test is being skipped ?
