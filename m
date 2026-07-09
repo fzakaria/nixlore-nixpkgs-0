@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vfkit: use lld to avoid trap during linking
-Date: Thu, 09 Jul 2026 00:56:23 +0000
-Message-ID: <539768.c4920519685@nixpkgs.nixlore.dev>
-In-Reply-To: <539768@nixpkgs.nixlore.dev>
-References: <539768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 150.0.7871.46 -> 150.0.7871.100
+Date: Thu, 09 Jul 2026 00:57:02 +0000
+Message-ID: <539740.c4920522829@nixpkgs.nixlore.dev>
+In-Reply-To: <539740@nixpkgs.nixlore.dev>
+References: <539740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539768#issuecomment-4920519685
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539740#issuecomment-4920522829
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 539768 --package vfkit`
-Commit: `559ebc0633af55d278e4d7f6730c01d9e6ee27c2`
+Command: `nixpkgs-review pr 539740`
+Commit: `3b91c24b0d9043058c656a239246a4c8939b1548`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- vfkit
+- google-chrome
+- netflix
 
 ---
-### `aarch64-linux`
+### `x86_64-darwin`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- vfkit
+- google-chrome
+- netflix
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vfkit
+- google-chrome
+- netflix
