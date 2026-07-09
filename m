@@ -1,27 +1,19 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: add shell completions
-Date: Thu, 09 Jul 2026 09:10:14 +0000
-Message-ID: <539871.c4923461541@nixpkgs.nixlore.dev>
-In-Reply-To: <539871@nixpkgs.nixlore.dev>
-References: <539871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkPhaseThreadLimitHook: rename from openmpCheckPhaseHook, set more thread env vars
+Date: Thu, 09 Jul 2026 09:11:05 +0000
+Message-ID: <539853.rc3550346659@nixpkgs.nixlore.dev>
+In-Reply-To: <539853@nixpkgs.nixlore.dev>
+References: <539853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539871#issuecomment-4923461541
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853#discussion_r3550346659
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/hooks/check-thread-limit-hook.section.md b/doc/hooks/check-thread-limit-hook.section.md
+> @@ -0,0 +1,20 @@
+> +# checkThreadLimitHook {#setup-hook-check-thread-limit}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539871`
-Commit: `8dd70eb32a7ee56e9488871394159fb6999f9d4b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dua
+This name suggests that the hook checks the thread limit of the build system when it runs - not that it limits the number of threads when it runs :). How about `threadLimitHook`? This doesn't have to be explicitly declared as a hook that belongs only to check phases.
