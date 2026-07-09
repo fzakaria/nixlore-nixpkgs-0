@@ -1,15 +1,30 @@
-From: "codingcoffee" <codingcoffee@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: 3.29.0 -> 3.32.0
-Date: Thu, 09 Jul 2026 04:15:50 +0000
-Message-ID: <539557.c4921511478@nixpkgs.nixlore.dev>
-In-Reply-To: <539557@nixpkgs.nixlore.dev>
-References: <539557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] traefik: 3.7.1 -> 3.7.6
+Date: Thu, 09 Jul 2026 09:11:33 +0000
+Message-ID: <539558.r4661563295@nixpkgs.nixlore.dev>
+In-Reply-To: <539558@nixpkgs.nixlore.dev>
+References: <539558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539557#issuecomment-4921511478
-X-GitHub-Login: codingcoffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539558#pullrequestreview-4661563295
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! What happens now? How do I get the PR merged?
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539558 --additional-package traefik.tests`
+Commit: `c2ff52498c01307b4df5abb65e5ccbd44227e206`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- traefik
+- traefik.tests.traefik
