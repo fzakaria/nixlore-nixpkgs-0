@@ -1,40 +1,32 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] cosmic-settings: 1.1.0 -> 1.2.0
-Date: Thu, 09 Jul 2026 11:00:18 +0000
-Message-ID: <539947.patch.5f0b93615b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/27] cosmic-app-library: 1.1.0 -> 1.2.0
+Date: Thu, 09 Jul 2026 11:00:19 +0000
+Message-ID: <539947.patch.b272866daafd@nixpkgs.nixlore.dev>
 In-Reply-To: <539947@nixpkgs.nixlore.dev>
 References: <539947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539947/commits/5f0b93615b3462148668d9470bbe80ae956d9bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539947/commits/b272866daafd917dd0cc92e8e7e3911b519a8f6a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4d3df1bed3478a352731ed986bd15bc44cb9854)
+(cherry picked from commit f1da53885758b028be4df8b6a9181333ee2cc6cd)
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-applibrary/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index 5320de71ee47..bfdc70e203c6 100644
---- a/pkgs/by-name/co/cosmic-settings/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -27,14 +27,14 @@ let
- in
+diff --git a/pkgs/by-name/co/cosmic-applibrary/package.nix b/pkgs/by-name/co/cosmic-applibrary/package.nix
+index 87e9e75cb8cb..e75829d8b511 100644
+--- a/pkgs/by-name/co/cosmic-applibrary/package.nix
++++ b/pkgs/by-name/co/cosmic-applibrary/package.nix
+@@ -11,7 +11,7 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings";
+   pname = "cosmic-applibrary";
 -  version = "1.1.0";
 +  version = "1.2.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-settings";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-LfhFza0G85+fIuACMdwV50Okh5/46z8tLoJ9IvLqTgw=";
-+    hash = "sha256-zs8QJc8bLbLLj1lqLsxdgkVOLIHqk+fOEyNEEmViv0g=";
-   };
- 
-   cargoPatches = [
