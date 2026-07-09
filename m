@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] typescript-go: 0-unstable-2026-05-20 -> 0-unstable-2026-05-29
-Date: Thu, 09 Jul 2026 02:28:19 +0000
-Message-ID: <539791.c4921011589@nixpkgs.nixlore.dev>
-In-Reply-To: <539791@nixpkgs.nixlore.dev>
-References: <539791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-jsonpath: 2.1.0 -> 2.2.1
+Date: Thu, 09 Jul 2026 02:33:32 +0000
+Message-ID: <539787.merged.1783564412@nixpkgs.nixlore.dev>
+In-Reply-To: <539787@nixpkgs.nixlore.dev>
+References: <539787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539791#issuecomment-4921011589
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539787
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9ab0784f4b4b98a4f100d4cb2245d791cdccf70a.
