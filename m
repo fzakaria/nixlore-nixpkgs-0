@@ -1,32 +1,50 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimp: add adwaita fallback theme
-Date: Thu, 09 Jul 2026 00:34:15 +0000
-Message-ID: <539765.patch.a82428a92e40@nixpkgs.nixlore.dev>
-In-Reply-To: <539765@nixpkgs.nixlore.dev>
-References: <539765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miracle-wm: 0.9.1 -> 0.10.1
+Date: Thu, 09 Jul 2026 00:35:42 +0000
+Message-ID: <539766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539765/commits/a82428a92e40d177b640c2fdcd45e489f5a12aa1
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539766
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gimp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+https://github.com/miracle-wm-org/miracle-wm/releases/tag/v0.10.0
+https://github.com/miracle-wm-org/miracle-wm/releases/tag/v0.10.1
 
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index 59d035b32d97..4a0ef5e72bb8 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -310,7 +310,8 @@ stdenv.mkDerivation (finalAttrs: {
-         # for gimp-script-fu-interpreter-3.0 invoked by shebang of some plug-ins
-         "$out"
-       ]
--    }")
-+    }"
-+    --suffix XDG_DATA_DIRS : "${adwaita-icon-theme}/share")
-   '';
- 
-   postFixup = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539766
+base-commit: 9575138579ba0ba559091814116890eaffa32d46
