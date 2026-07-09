@@ -1,41 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Thu, 09 Jul 2026 16:27:21 +0000
-Message-ID: <540046.patch.ad43266fcade@nixpkgs.nixlore.dev>
-In-Reply-To: <540046@nixpkgs.nixlore.dev>
-References: <540046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.71.2 -> 0.72.1
+Date: Thu, 09 Jul 2026 16:27:46 +0000
+Message-ID: <539859.c4927321568@nixpkgs.nixlore.dev>
+In-Reply-To: <539859@nixpkgs.nixlore.dev>
+References: <539859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540046/commits/ad43266fcade57132d0e74fe724703621299bc72
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539859#issuecomment-4927321568
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index faa30054e360..4423fd3ef691 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2463,8 +2463,9 @@
-     "greencell" =
-       ps: with ps; [
-         aiohasupervisor
-+        greencell-client
-         paho-mqtt
--      ]; # missing inputs: greencell_client
-+      ];
-     "greeneye_monitor" =
-       ps: with ps; [
-         greeneye-monitor
-@@ -8145,6 +8146,7 @@
-     "graphite"
-     "gree"
-     "green_planet_energy"
-+    "greencell"
-     "greeneye_monitor"
-     "group"
-     "growatt_server"
+@NixOS/nixpkgs-merge-bot merge
