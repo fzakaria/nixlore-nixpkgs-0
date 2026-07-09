@@ -2,14 +2,14 @@ From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_carapace_1.6.3_=E2=86=92_1.7.1?=
 Date: Thu, 09 Jul 2026 06:35:20 +0000
-Message-ID: <534497.c4922267856@nixpkgs.nixlore.dev>
+Message-ID: <534497.closed.1783578920@nixpkgs.nixlore.dev>
 In-Reply-To: <534497@nixpkgs.nixlore.dev>
 References: <534497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534497#issuecomment-4922267856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534497
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #501501
+Closed.
