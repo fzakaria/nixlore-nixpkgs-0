@@ -1,13 +1,13 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: 0.4.0 -> 0.5.0
-Date: Thu, 09 Jul 2026 12:45:44 +0000
-Message-ID: <539951.c4925192924@nixpkgs.nixlore.dev>
-In-Reply-To: <539951@nixpkgs.nixlore.dev>
-References: <539951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.{plperl,plpython3,plr}.withPackages: fix
+Date: Thu, 09 Jul 2026 12:46:45 +0000
+Message-ID: <539717.c4925199518@nixpkgs.nixlore.dev>
+In-Reply-To: <539717@nixpkgs.nixlore.dev>
+References: <539717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539951#issuecomment-4925192924
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539717#issuecomment-4925199518
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,298 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 539951`
-Commit: `430c2e2fc49e7a9374d2fd4311498a5af6d3f911`
+Command: `nixpkgs-review pr 539717 --additional-package postgresql_17.passthru.tests --additional-package postgresqlPackages.plr.tests --additional-package postgresql_15.passthru.tests --additional-package postgresql_19.passthru.tests --additional-package postgresql_14.passthru.tests --additional-package postgresqlPackages.plperl.tests --additional-package postgresqlPackages.plpython3.tests --additional-package postgresql_16.passthru.tests --additional-package postgresql_18.passthru.tests`
+Commit: `7d99c6e693fc87d816d4cedcee820e9d5d4c3a8a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 19 packages failed to build:
 
-- packetry
+- discourse
+- discourseAllPlugins
+- froide
+- mlflow-server
+- open-webui
+- postgresql19Packages.omnigres
+- python313Packages.daft
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.txtai
+- python314Packages.daft
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
+- python314Packages.txtai
+- umap
+
+  :white_check_mark: 108 packages built:
+
+- haskellPackages.haskell-pgmq
+- langgraph-cli (python314Packages.langgraph-cli)
+- orioledb
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresql17Packages.omnigres
+- postgresqlPackages.omnigres (postgresql18Packages.omnigres)
+- postgresqlPackages.plperl.tests.extension
+- postgresqlPackages.plpython3.tests.extension
+- postgresqlPackages.plr.tests.extension
+- postgresql_14.passthru.tests.pkg-config
+- postgresql_14.passthru.tests.postgresql-jit
+- postgresql_14.passthru.tests.postgresql-replication
+- postgresql_14.passthru.tests.postgresql-tls-client-cert
+- postgresql_14.passthru.tests.postgresql-wal-receiver
+- postgresql_14.passthru.tests.postgresql.postgresql
+- postgresql_14.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_14.passthru.tests.postgresql.postgresql-clauses
+- postgresql_14_jit
+- postgresql_15.passthru.tests.pkg-config
+- postgresql_15.passthru.tests.postgresql-jit
+- postgresql_15.passthru.tests.postgresql-replication
+- postgresql_15.passthru.tests.postgresql-tls-client-cert
+- postgresql_15.passthru.tests.postgresql-wal-receiver
+- postgresql_15.passthru.tests.postgresql.postgresql
+- postgresql_15.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_15.passthru.tests.postgresql.postgresql-clauses
+- postgresql_15_jit
+- postgresql_16.passthru.tests.pkg-config
+- postgresql_16.passthru.tests.postgresql-jit
+- postgresql_16.passthru.tests.postgresql-replication
+- postgresql_16.passthru.tests.postgresql-tls-client-cert
+- postgresql_16.passthru.tests.postgresql-wal-receiver
+- postgresql_16.passthru.tests.postgresql.postgresql
+- postgresql_16.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_16.passthru.tests.postgresql.postgresql-clauses
+- postgresql_16_jit
+- postgresql_17.passthru.tests.pkg-config
+- postgresql_17.passthru.tests.postgresql-jit
+- postgresql_17.passthru.tests.postgresql-replication
+- postgresql_17.passthru.tests.postgresql-tls-client-cert
+- postgresql_17.passthru.tests.postgresql-wal-receiver
+- postgresql_17.passthru.tests.postgresql.postgresql
+- postgresql_17.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_17.passthru.tests.postgresql.postgresql-clauses
+- postgresql_17_jit
+- postgresql_18.passthru.tests.pkg-config
+- postgresql_18.passthru.tests.postgresql-jit
+- postgresql_18.passthru.tests.postgresql-replication
+- postgresql_18.passthru.tests.postgresql-tls-client-cert
+- postgresql_18.passthru.tests.postgresql-wal-receiver
+- postgresql_18.passthru.tests.postgresql.postgresql
+- postgresql_18.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_18.passthru.tests.postgresql.postgresql-clauses
+- postgresql_jit (postgresql_18_jit)
+- postgresql_19.passthru.tests.pkg-config
+- postgresql_19.passthru.tests.postgresql-jit
+- postgresql_19.passthru.tests.postgresql-replication
+- postgresql_19.passthru.tests.postgresql-tls-client-cert
+- postgresql_19.passthru.tests.postgresql-wal-receiver
+- postgresql_19.passthru.tests.postgresql.postgresql
+- postgresql_19.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_19.passthru.tests.postgresql.postgresql-clauses
+- postgresql_19_jit
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-openai
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-store-mongodb
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.pgvector
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-store-mongodb
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.pgvector
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 127 packages failed to build:
 
-- packetry
+- discourse
+- discourseAllPlugins
+- froide
+- haskellPackages.haskell-pgmq
+- langgraph-cli (python314Packages.langgraph-cli)
+- mlflow-server
+- open-webui
+- orioledb
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresql17Packages.omnigres
+- postgresqlPackages.omnigres (postgresql18Packages.omnigres)
+- postgresql19Packages.omnigres
+- postgresqlPackages.plperl.tests.extension
+- postgresqlPackages.plpython3.tests.extension
+- postgresqlPackages.plr.tests.extension
+- postgresql_14.passthru.tests.pkg-config
+- postgresql_14.passthru.tests.postgresql-jit
+- postgresql_14.passthru.tests.postgresql-replication
+- postgresql_14.passthru.tests.postgresql-tls-client-cert
+- postgresql_14.passthru.tests.postgresql-wal-receiver
+- postgresql_14.passthru.tests.postgresql.postgresql
+- postgresql_14.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_14.passthru.tests.postgresql.postgresql-clauses
+- postgresql_14_jit
+- postgresql_15.passthru.tests.pkg-config
+- postgresql_15.passthru.tests.postgresql-jit
+- postgresql_15.passthru.tests.postgresql-replication
+- postgresql_15.passthru.tests.postgresql-tls-client-cert
+- postgresql_15.passthru.tests.postgresql-wal-receiver
+- postgresql_15.passthru.tests.postgresql.postgresql
+- postgresql_15.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_15.passthru.tests.postgresql.postgresql-clauses
+- postgresql_15_jit
+- postgresql_16.passthru.tests.pkg-config
+- postgresql_16.passthru.tests.postgresql-jit
+- postgresql_16.passthru.tests.postgresql-replication
+- postgresql_16.passthru.tests.postgresql-tls-client-cert
+- postgresql_16.passthru.tests.postgresql-wal-receiver
+- postgresql_16.passthru.tests.postgresql.postgresql
+- postgresql_16.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_16.passthru.tests.postgresql.postgresql-clauses
+- postgresql_16_jit
+- postgresql_17.passthru.tests.pkg-config
+- postgresql_17.passthru.tests.postgresql-jit
+- postgresql_17.passthru.tests.postgresql-replication
+- postgresql_17.passthru.tests.postgresql-tls-client-cert
+- postgresql_17.passthru.tests.postgresql-wal-receiver
+- postgresql_17.passthru.tests.postgresql.postgresql
+- postgresql_17.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_17.passthru.tests.postgresql.postgresql-clauses
+- postgresql_17_jit
+- postgresql_18.passthru.tests.pkg-config
+- postgresql_18.passthru.tests.postgresql-jit
+- postgresql_18.passthru.tests.postgresql-replication
+- postgresql_18.passthru.tests.postgresql-tls-client-cert
+- postgresql_18.passthru.tests.postgresql-wal-receiver
+- postgresql_18.passthru.tests.postgresql.postgresql
+- postgresql_18.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_18.passthru.tests.postgresql.postgresql-clauses
+- postgresql_jit (postgresql_18_jit)
+- postgresql_19.passthru.tests.pkg-config
+- postgresql_19.passthru.tests.postgresql-jit
+- postgresql_19.passthru.tests.postgresql-replication
+- postgresql_19.passthru.tests.postgresql-tls-client-cert
+- postgresql_19.passthru.tests.postgresql-wal-receiver
+- postgresql_19.passthru.tests.postgresql.postgresql
+- postgresql_19.passthru.tests.postgresql.postgresql-backup-all
+- postgresql_19.passthru.tests.postgresql.postgresql-clauses
+- postgresql_19_jit
+- python313Packages.daft
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-openai
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-store-mongodb
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.pgvector
+- python313Packages.sagemaker-mlflow
+- python313Packages.txtai
+- python314Packages.daft
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-store-mongodb
+- python314Packages.llama-index-vector-stores-postgres
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.pgvector
+- python314Packages.sagemaker-mlflow
+- python314Packages.txtai
+- umap
 
 ---
-### `aarch64-darwin`
 
-  :x: 1 package failed to build:
-
-- packetry
+postgresql19Packages.omnigres
+<pre>      |                               ^
+/nix/store/jvnhc1z9c04n4a7b2z2hzbajsa5i6ygd-openssl-3.6.3-dev/include/openssl/macros.h:61:47: note: expanded from macro &#x27;OSSL_DEPRECATED&#x27;
+   61 | #define OSSL_DEPRECATED(since) __attribute__((deprecated))
+      |                                               ^
+/build/source/deps/h2o/src/main.c:2210:13: warning: &#x27;DH_free&#x27; is deprecated [-Wdeprecated-declarations]
+ 2210 |             DH_free(dh);
+      |             ^
+/nix/store/jvnhc1z9c04n4a7b2z2hzbajsa5i6ygd-openssl-3.6.3-dev/include/openssl/dh.h:211:1: note: &#x27;DH_free&#x27; has been explicitly marked deprecated here
+  211 | OSSL_DEPRECATEDIN_3_0 void DH_free(DH *dh);
+      | ^
+/nix/store/jvnhc1z9c04n4a7b2z2hzbajsa5i6ygd-openssl-3.6.3-dev/include/openssl/macros.h:229:31: note: expanded from macro &#x27;OSSL_DEPRECATEDIN_3_0&#x27;
+  229 | #define OSSL_DEPRECATEDIN_3_0 OSSL_DEPRECATED(3.0)
+      |                               ^
+/nix/store/jvnhc1z9c04n4a7b2z2hzbajsa5i6ygd-openssl-3.6.3-dev/include/openssl/macros.h:61:47: note: expanded from macro &#x27;OSSL_DEPRECATED&#x27;
+   61 | #define OSSL_DEPRECATED(since) __attribute__((deprecated))
+      |                                               ^
+2 warnings generated.
+[ 43%] Linking C executable h2o
+[ 43%] Built target h2o
+make: *** [Makefile:146: all] Error 2</pre>
