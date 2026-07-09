@@ -1,62 +1,61 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/42] rPackages.sf: fix dependencies
-Date: Thu, 09 Jul 2026 14:50:04 +0000
-Message-ID: <540016.patch.864e51092d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/42] rPackages.terra: fix dependencies
+Date: Thu, 09 Jul 2026 14:50:05 +0000
+Message-ID: <540016.patch.180b00615552@nixpkgs.nixlore.dev>
 In-Reply-To: <540016@nixpkgs.nixlore.dev>
 References: <540016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016/commits/864e51092d6841183d89974d9b439a2f73f1acc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016/commits/180b00615552cd74239a032cb748a0cb14e8dba4
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ pkgs/development/r-modules/default.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 8a9902741a68..087a8a6be19f 100644
+index 087a8a6be19f..b527cd17c02b 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -872,11 +872,9 @@ let
-       bzip2
-     ];
-     sf = with pkgs; [
+@@ -891,10 +891,9 @@ let
+     strawr = with pkgs; [ curl.dev ];
+     string2path = [ pkgs.cargo ];
+     terra = with pkgs; [
 -      gdal
 -      proj
 -      geos
--      libtiff
--      curl
+-      netcdf
 +      pkg-config
 +      gdal # for gdal-config
 +      geos # for geos-config
      ];
-     fio = with pkgs; [
+     tok = with pkgs; [
        cargo
-@@ -1279,9 +1277,8 @@ let
+@@ -1281,9 +1280,8 @@ let
+       sqlite
      ];
-     saeMSPE = [ pkgs.gsl.dev ];
-     sf = with pkgs; [
+     terra = with pkgs; [
 -      pkg-config
 -      sqlite.dev
 -      proj.dev
 +      proj
 +      sqlite
      ];
-     terra = with pkgs; [
-       pkg-config
-@@ -2168,12 +2165,6 @@ let
+     showtext = with pkgs; [
+       zlib
+@@ -2165,12 +2163,6 @@ let
        '';
      });
  
--    sf = old.sf.overrideAttrs (attrs: {
+-    terra = old.terra.overrideAttrs (attrs: {
 -      configureFlags = [
 -        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
 -      ];
 -    });
 -
-     terra = old.terra.overrideAttrs (attrs: {
-       configureFlags = [
-         "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
+     unsum = old.unsum.overrideAttrs (attrs: {
+       postPatch = "patchShebangs configure";
+     });
