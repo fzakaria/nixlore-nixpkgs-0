@@ -1,47 +1,49 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vfkit: use lld to avoid trap during linking
-Date: Thu, 09 Jul 2026 00:47:11 +0000
-Message-ID: <539768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vfkit: use lld to avoid trap during linking
+Date: Thu, 09 Jul 2026 00:47:12 +0000
+Message-ID: <539768.patch.559ebc0633af@nixpkgs.nixlore.dev>
+In-Reply-To: <539768@nixpkgs.nixlore.dev>
+References: <539768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539768/commits/559ebc0633af55d278e4d7f6730c01d9e6ee27c2
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex gpt-5.5 xhigh
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539768
-base-commit: 9575138579ba0ba559091814116890eaffa32d46
+ pkgs/by-name/vf/vfkit/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/vf/vfkit/package.nix b/pkgs/by-name/vf/vfkit/package.nix
+index 0acbe47ce0cf..dbe208e8b563 100644
+--- a/pkgs/by-name/vf/vfkit/package.nix
++++ b/pkgs/by-name/vf/vfkit/package.nix
+@@ -5,6 +5,7 @@
+   darwin,
+   fetchFromGitHub,
+   fetchpatch2,
++  llvmPackages,
+   nix-update-script,
+   testers,
+   vfkit,
+@@ -33,12 +34,17 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [
+     darwin.sigtool
++    # TODO: Remove this when NixOS/nixpkgs#536365 reaches master.
++    llvmPackages.lld
+   ];
+ 
+   buildInputs = [
+     apple-sdk_15
+   ];
+ 
++  # TODO: Remove this when NixOS/nixpkgs#536365 reaches master.
++  env.NIX_CFLAGS_LINK = "-fuse-ld=${lib.getExe' llvmPackages.lld "ld64.lld"}";
++
+   postFixup = ''
+     codesign --entitlements vf.entitlements -f -s - $out/bin/vfkit
+   '';
