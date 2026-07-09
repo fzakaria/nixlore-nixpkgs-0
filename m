@@ -1,44 +1,27 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megam: migrate to by-name; switch to ocaml-ng 4.14; modernize derivation
-Date: Thu, 09 Jul 2026 00:18:18 +0000
-Message-ID: <539761.c4920337530@nixpkgs.nixlore.dev>
-In-Reply-To: <539761@nixpkgs.nixlore.dev>
-References: <539761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terra: modernize, remove `cudatoolkit`
+Date: Thu, 09 Jul 2026 00:19:47 +0000
+Message-ID: <539759.c4920344187@nixpkgs.nixlore.dev>
+In-Reply-To: <539759@nixpkgs.nixlore.dev>
+References: <539759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539761#issuecomment-4920337530
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539759#issuecomment-4920344187
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 539761`
-Commit: [`03e576ffb97a3ff559e9bed49d3aa54314778e02`](https://github.com/NixOS/nixpkgs/commit/03e576ffb97a3ff559e9bed49d3aa54314778e02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03e576ffb97a3ff559e9bed49d3aa54314778e02..pull/539761/head))
-Merge: [`4488e568813385e820dd805b344d3a5fbaf019dd`](https://github.com/NixOS/nixpkgs/commit/4488e568813385e820dd805b344d3a5fbaf019dd)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/28984658471/attempts/1
+Command: `nixpkgs-review pr 539759 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `0dd197d89733c61a267a2a83c8aa057b87321da3`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- megam
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- megam
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- megam
+- terra
