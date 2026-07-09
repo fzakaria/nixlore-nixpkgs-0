@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mango: rename from mangowc
-Date: Thu, 09 Jul 2026 22:26:41 +0000
-Message-ID: <539030.c4930104543@nixpkgs.nixlore.dev>
-In-Reply-To: <539030@nixpkgs.nixlore.dev>
-References: <539030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-vdagent: add patch for gcc 16
+Date: Thu, 09 Jul 2026 23:01:57 +0000
+Message-ID: <538568.merged.1783638117@nixpkgs.nixlore.dev>
+In-Reply-To: <538568@nixpkgs.nixlore.dev>
+References: <538568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539030#issuecomment-4930104543
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538568
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-right now `pkgs.mangowc` throws an error instead of a warning because of aliases - please add an alias so users can continue to use `pkgs.mangowc` for a single release thank you :bowing_man:
+Merged into master as ad1f035f9f19267a9b3b170e50042e01b28d352e.
