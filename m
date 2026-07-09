@@ -1,22 +1,15 @@
-From: "Nikitf777" <Nikitf777@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: remove runtime dependency on .NET SDK
-Date: Thu, 09 Jul 2026 17:07:37 +0000
-Message-ID: <539798.rc3553446630@nixpkgs.nixlore.dev>
-In-Reply-To: <539798.rc3552019698@nixpkgs.nixlore.dev>
-References: <539798@nixpkgs.nixlore.dev> <539798.rc3552019698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.75.1 -> 2.3.2
+Date: Thu, 09 Jul 2026 17:09:18 +0000
+Message-ID: <540050.merged.1783616958@nixpkgs.nixlore.dev>
+In-Reply-To: <540050@nixpkgs.nixlore.dev>
+References: <540050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539798#discussion_r3553446630
-X-GitHub-Login: Nikitf777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540050
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-> @@ -95,7 +95,6 @@ let
->    arch = stdenv.hostPlatform.linuxArch;
->  
->    dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
-> -  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
-
-Isn't it a Godot responsibility to work properly with different .NET versions and the responsibility of the mainteners of other .NET SDK packages to make them work correctly? And if you want to test with other .NET versions, why specifically 9.0? Why not 10.0? Why not any other version? And what about custom .NET SDK packages, that are not in the official repos? Godot is supposed to work with any. NET SDK above 8.0. Should we test all the existing versions?
+Merged into master as fb4012178a774e435483db3e19e3b73ab0b1c1f7.
