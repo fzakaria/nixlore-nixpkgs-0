@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] xclock: 1.1.1 -> 1.2.0
-Date: Thu, 09 Jul 2026 01:17:00 +0000
-Message-ID: <538571.merged.1783559820@nixpkgs.nixlore.dev>
-In-Reply-To: <538571@nixpkgs.nixlore.dev>
-References: <538571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioimmich: 0.15.1 -> 0.16.1
+Date: Thu, 09 Jul 2026 01:27:08 +0000
+Message-ID: <538908.merged.1783560428@nixpkgs.nixlore.dev>
+In-Reply-To: <538908@nixpkgs.nixlore.dev>
+References: <538908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538571
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538908
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6e3b389b1ed7e8b8267b3877cba249954e532445.
+Merged into master as fa22e461957ad8b489c83127a5296fbef90206d3.
