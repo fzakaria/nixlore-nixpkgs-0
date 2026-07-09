@@ -1,29 +1,52 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
-Date: Thu, 09 Jul 2026 15:53:46 +0000
-Message-ID: <540017.rc3553005415@nixpkgs.nixlore.dev>
-In-Reply-To: <540017.patch.aead86a3b854@nixpkgs.nixlore.dev>
-References: <540017@nixpkgs.nixlore.dev> <540017.patch.aead86a3b854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 15.0.3 -> 15.0.4
+Date: Thu, 09 Jul 2026 15:54:23 +0000
+Message-ID: <539984.c4927034848@nixpkgs.nixlore.dev>
+In-Reply-To: <539984@nixpkgs.nixlore.dev>
+References: <539984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017#discussion_r3553005415
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539984#issuecomment-4927034848
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
-> @@ -8,23 +8,15 @@
-> [...]
->          yield
->      finally:
-> -        if og_tmpdir is None:
-> -            del os.environ["TMPDIR"]
-> -        else:
-> -            os.environ["TMPDIR"] = og_tmpdir
-> +        # `tempfile` caches the tempdir, you must clear it for it to recompute.
-> +        tempfile.tempdir = None
+## :x: `nixpkgs-review` result
 
-I suppose this isn't exactly side effect free, right? If `tempfile.tempdir` was already set to something before we went into this function, we'd be clearing it here.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cc0a0e4`](https://github.com/Defelo/nixpkgs-review-gha/commit/cc0a0e49fab63778efdf1a518b8d80dfa4cafe60))
 
-More academically correct would be to stash the original value and restore it at the end. (I also acknowledge none of this really matters).
+Command: `nixpkgs-review pr 539984 --additional-package nixosTests.forgejo`
+Commit: [`29de2e67926795ab6d025f9071bd37b7fd5bfe13`](https://github.com/NixOS/nixpkgs/commit/29de2e67926795ab6d025f9071bd37b7fd5bfe13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29de2e67926795ab6d025f9071bd37b7fd5bfe13..pull/539984/head))
+Merge: [`b8067ca76e5535a9a82c5f1bb0c15c16089bebdb`](https://github.com/NixOS/nixpkgs/commit/b8067ca76e5535a9a82c5f1bb0c15c16089bebdb)
+
+Triggered by @dtomvan (51440893)
+Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/29029919553/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- nixosTests.forgejo.sqlite3
+:white_check_mark: 2 tests built:
+
+- nixosTests.forgejo.mysql
+- nixosTests.forgejo.postgres
+:white_check_mark: 1 package built:
+
+- forgejo (forgejo-lts)
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- nixosTests.forgejo.mysql
+- nixosTests.forgejo.postgres
+- nixosTests.forgejo.sqlite3
+:white_check_mark: 1 package built:
+
+- forgejo (forgejo-lts)
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
