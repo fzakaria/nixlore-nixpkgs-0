@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcstar: 1.8.0 -> 1.8.1
-Date: Thu, 09 Jul 2026 15:37:19 +0000
-Message-ID: <538428.merged.1783611439@nixpkgs.nixlore.dev>
-In-Reply-To: <538428@nixpkgs.nixlore.dev>
-References: <538428@nixpkgs.nixlore.dev>
+Subject: Re: ace-of-penguins: help triggers segfault
+Date: Thu, 09 Jul 2026 16:42:25 +0000
+Message-ID: <538503.c4927459543@nixpkgs.nixlore.dev>
+In-Reply-To: <538503@nixpkgs.nixlore.dev>
+References: <538503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538428
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538503#issuecomment-4927459543
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b4615e1f97bba615148938bfd2894e2db83df4.
+Actually, there seems to be a better fix with a small patch, with which I opened a PR. Could you also test it to see if it works for you?
