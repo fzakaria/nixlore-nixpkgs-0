@@ -1,40 +1,20 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "kolmodin" <kolmodin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyenvertechevt800: init at 0.2.4
-Date: Thu, 09 Jul 2026 16:22:38 +0000
-Message-ID: <540044.c4927280940@nixpkgs.nixlore.dev>
-In-Reply-To: <540044@nixpkgs.nixlore.dev>
-References: <540044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.309.1 -> 0.311.1
+Date: Thu, 09 Jul 2026 16:23:35 +0000
+Message-ID: <539623.c4927288582@nixpkgs.nixlore.dev>
+In-Reply-To: <539623@nixpkgs.nixlore.dev>
+References: <539623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540044#issuecomment-4927280940
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539623#issuecomment-4927288582
+X-GitHub-Login: kolmodin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I see. These tests are either new or have been updated, and now depend on having a network (see [avahi](https://avahi.org/))). 
+They fail when they try to start a eebus server within the test.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+I see other tests have been skipped due to requiring network https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ev/evcc/package.nix#L85-L91
 
-Command: `nixpkgs-review pr 540044`
-Commit: [`5aeecf3ee6d504eaee3bca895361389c54ba9ede`](https://github.com/NixOS/nixpkgs/commit/5aeecf3ee6d504eaee3bca895361389c54ba9ede) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5aeecf3ee6d504eaee3bca895361389c54ba9ede..pull/540044/head))
-Merge: [`abc8849b34dd99e912a7a462f8d30bc70840ed1d`](https://github.com/NixOS/nixpkgs/commit/abc8849b34dd99e912a7a462f8d30bc70840ed1d)
-
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/29032811382/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.pyenvertechevt800
-- python314Packages.pyenvertechevt800
-- tests.home-assistant-components.envertech_evt800
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.pyenvertechevt800
-- python314Packages.pyenvertechevt800
-- tests.home-assistant-components.envertech_evt800
+Should we skip these three new tests as well? TestEEBus, TestControlBoxGridGuardHeartbeat, TestShipPairing
