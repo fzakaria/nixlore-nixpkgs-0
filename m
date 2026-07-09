@@ -1,32 +1,30 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.142.5 -> 0.144.0
-Date: Thu, 09 Jul 2026 22:39:41 +0000
-Message-ID: <540123.rc3555253287@nixpkgs.nixlore.dev>
-In-Reply-To: <540123.patch.51565cb80f9e@nixpkgs.nixlore.dev>
-References: <540123@nixpkgs.nixlore.dev> <540123.patch.51565cb80f9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime: 3.8.7 -> 3.9.1
+Date: Thu, 09 Jul 2026 22:40:25 +0000
+Message-ID: <540120.c4930195442@nixpkgs.nixlore.dev>
+In-Reply-To: <540120@nixpkgs.nixlore.dev>
+References: <540120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540123#discussion_r3555253287
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540120#issuecomment-4930195442
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-> @@ -26,29 +26,35 @@
-> [...]
-> +  # Match upstream's release build for the codex binary, plus the
-> +  # codex-code-mode-host binary required by models with a `tool_mode` of
-> +  # `code_mode_only`
->    cargoBuildFlags = [
->      "--package"
->      "codex-cli"
-> +    "--package"
-> +    "codex-code-mode-host"
+@thegu5 wants to merge this PR.
 
-https://github.com/openai/codex/commit/77c42a202aa7e89189c1126021dcc054b1795e1d seems to provide some insight and I think possibly confirms this direction.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thegu5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thegu5 is a maintainer of all touched packages on the master branch.
 
-> Not every Codex distribution currently includes the
-`codex-code-mode-host` companion binary. Enabling the process-host
-feature should not make code mode unavailable on those surfaces while
-packaging support is being completed.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
