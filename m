@@ -1,40 +1,40 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jsqu4re" <jsqu4re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.chefiq-ble: init at 1.0.1
-Date: Thu, 09 Jul 2026 14:25:42 +0000
-Message-ID: <540005.c4926074116@nixpkgs.nixlore.dev>
-In-Reply-To: <540005@nixpkgs.nixlore.dev>
-References: <540005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
+Date: Thu, 09 Jul 2026 14:29:00 +0000
+Message-ID: <539946.rc3552397382@nixpkgs.nixlore.dev>
+In-Reply-To: <539946.rc3552263162@nixpkgs.nixlore.dev>
+References: <539946@nixpkgs.nixlore.dev> <539946.rc3552263162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540005#issuecomment-4926074116
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#discussion_r3552397382
+X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wt/wtp/package.nix b/pkgs/by-name/wt/wtp/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-zsSNo1MQgpvH3ZSd3kmvdIpOCVJgSu1/pYLltx/9dZg=";
+> +
+> +  subPackages = [ "cmd/wtp" ];
+> +  __structuredAttrs = true;
+> +
+> +  checkFlags = [ "-skip=TestAddCommand_Integration" ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+```
+      > Running phase: checkPhase
+       > --- FAIL: TestAddCommand_Integration (0.00s)
+       >     --- FAIL: TestAddCommand_Integration/should_coordinate_all_components_successfully (0.00s)
+       >         add_test.go:718:
+       >                 Error Trace:    /build/source/cmd/wtp/add_test.go:718
+       >                   Error:          "not in a git repository\n\nSolutions:\n  • Run 'git init' to create a new repository\n  • Navigate to an existing git repository\n  • Check if you're in the correct directory" does not contain "not found"
+       >                   Test:           TestAddCommand_Integration/should_coordinate_all_components_successfully
+       > FAIL
+       > FAIL      github.com/satococoa/wtp/v2/cmd/wtp     0.011s
+       > FAIL
+```
 
-Command: `nixpkgs-review pr 540005`
-Commit: [`d805b1a21a89460633630dad639aefbbe39f1ca6`](https://github.com/NixOS/nixpkgs/commit/d805b1a21a89460633630dad639aefbbe39f1ca6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d805b1a21a89460633630dad639aefbbe39f1ca6..pull/540005/head))
-Merge: [`b71137eb9b23f079c7e12e6e52aaa739e5850d74`](https://github.com/NixOS/nixpkgs/commit/b71137eb9b23f079c7e12e6e52aaa739e5850d74)
-
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/29024896204/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.chefiq-ble
-- python314Packages.chefiq-ble
-- tests.home-assistant-components.chef_iq
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.chefiq-ble
-- python314Packages.chefiq-ble
-- tests.home-assistant-components.chef_iq
+There is an issue with the test in the sandbox it seems. I could try adding git as a `checkInput` ... let me see
