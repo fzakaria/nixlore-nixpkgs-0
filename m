@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cryptography: 1.1-unstable-2024-02-16 -> 1.1
-Date: Mon, 06 Jul 2026 00:59:22 +0000
-Message-ID: <477046.closed.1783299562@nixpkgs.nixlore.dev>
-In-Reply-To: <477046@nixpkgs.nixlore.dev>
-References: <477046@nixpkgs.nixlore.dev>
+Subject: Re: KiCad: Error loading global library symbols
+Date: Thu, 09 Jul 2026 23:02:07 +0000
+Message-ID: <476677.c4930311027@nixpkgs.nixlore.dev>
+In-Reply-To: <476677@nixpkgs.nixlore.dev>
+References: <476677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477046
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476677#issuecomment-4930311027
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Appears to have been fixed?
