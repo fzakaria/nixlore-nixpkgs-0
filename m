@@ -1,55 +1,65 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taffybar: simplify callPackage arguments and migrate to by-name
-Date: Thu, 09 Jul 2026 20:49:57 +0000
-Message-ID: <540104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taffybar: preserve downstream overrides by setting ? defaults for haskellPackages.taffybar and ghcWithPackages
+Date: Thu, 09 Jul 2026 20:49:58 +0000
+Message-ID: <540104.patch.02baccb66ab5@nixpkgs.nixlore.dev>
+In-Reply-To: <540104@nixpkgs.nixlore.dev>
+References: <540104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540104/commits/02baccb66ab55afa6330bd09f1e43cf24b6dcc9a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `taffybar` by moving its Nix expression to a new location and updating how its dependencies are imported. The main goal is to align with the new package organization and simplify dependency management.
-
-**Package relocation and dependency management:**
-
-* Moved the `taffybar` package definition from `pkgs/applications/window-managers/taffybar/default.nix` to `pkgs/by-name/ta/taffybar/package.nix`, reflecting the new package naming convention.
-* Updated the way dependencies are imported in the `taffybar` package definition to use `haskellPackages` for `ghcWithPackages` and `taffybar`, improving consistency with other Haskell packages. [[1]](diffhunk://#diff-158bd129b941e4aa1a4afb32a280796a102a7d944959858c7d715a111e8638d0L3-R3) [[2]](diffhunk://#diff-158bd129b941e4aa1a4afb32a280796a102a7d944959858c7d715a111e8638d0R16)
-* Removed the previous `taffybar` entry from `pkgs/top-level/all-packages.nix`, as it is now handled by the new package structure.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540104
-base-commit: 3706cba4fafe3eccbb619ca302a380ad00a83094
+ pkgs/applications/window-managers/taffybar/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix                        | 4 +---
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/taffybar/default.nix b/pkgs/applications/window-managers/taffybar/default.nix
+index 97da6cede96e..d1e8b1fdc3da 100644
+--- a/pkgs/applications/window-managers/taffybar/default.nix
++++ b/pkgs/applications/window-managers/taffybar/default.nix
+@@ -1,7 +1,8 @@
+ {
+   stdenv,
+-  ghcWithPackages,
+-  taffybar,
++  haskellPackages,
++  ghcWithPackages ? haskellPackages.ghcWithPackages,
++  taffybar-unwrapped ? haskellPackages.taffybar,
+   makeWrapper,
+   packages ? (x: [ ]),
+ }:
+@@ -17,7 +18,7 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "taffybar-with-packages";
+-  inherit (taffybar) version;
++  inherit (taffybar-unwrapped) version;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -36,5 +37,5 @@ stdenv.mkDerivation {
+   buildInputs = [ taffybarEnv ];
+   shellHook = "eval $(egrep ^export ${taffybarEnv}/bin/ghc)";
+ 
+-  inherit (taffybar) meta;
++  inherit (taffybar-unwrapped) meta;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 00c7d1d8dc99..ca72ccd6ee35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9317,9 +9317,7 @@ with pkgs;
+     # customConfig = builtins.readFile ./tabbed.config.h;
+   };
+ 
+-  taffybar = callPackage ../applications/window-managers/taffybar {
+-    inherit (haskellPackages) ghcWithPackages taffybar;
+-  };
++  taffybar = callPackage ../applications/window-managers/taffybar { };
+ 
+   telegram-desktop =
+     kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop
