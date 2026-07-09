@@ -1,178 +1,194 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] treewide: openmpCheckPhaseHook -> checkPhaseThreadLimitHook
-Date: Thu, 09 Jul 2026 08:00:40 +0000
-Message-ID: <539853.patch.1d0579657427@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] treewide: add checkPhaseThreadLimitHook to more things used in parallel checks
+Date: Thu, 09 Jul 2026 08:00:41 +0000
+Message-ID: <539853.patch.b96ed4d6020e@nixpkgs.nixlore.dev>
 In-Reply-To: <539853@nixpkgs.nixlore.dev>
 References: <539853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853/commits/1d0579657427fb77f57e6f1d57bc5a63b2fd119d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853/commits/b96ed4d6020e57af1bba316256ca71f0399ded01
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blas/package.nix                          | 4 ++--
- pkgs/by-name/mc/mctc-lib/package.nix                      | 4 ++--
- pkgs/by-name/mp/mpiCheckPhaseHook/package.nix             | 4 ++--
- pkgs/by-name/pi/pixman/package.nix                        | 4 ++--
- pkgs/development/compilers/llvm/common/openmp/default.nix | 4 ++--
- pkgs/development/python-modules/numpy/1.nix               | 4 ++--
- pkgs/development/python-modules/numpy/2.nix               | 4 ++--
- 7 files changed, 14 insertions(+), 14 deletions(-)
+ pkgs/by-name/bl/blis/package.nix                 | 10 ++++++++++
+ pkgs/by-name/mk/mkl/package.nix                  |  9 +++++++++
+ .../libraries/science/math/openblas/default.nix  |  9 +++++++++
+ .../python-modules/joblib/default.nix            | 16 ++++++++++++++++
+ .../development/python-modules/numba/default.nix | 10 ++++++++++
+ .../python-modules/numexpr/default.nix           |  9 +++++++++
+ 6 files changed, 63 insertions(+)
 
-diff --git a/pkgs/by-name/bl/blas/package.nix b/pkgs/by-name/bl/blas/package.nix
-index 51deec6c5c64..c0023957bcea 100644
---- a/pkgs/by-name/bl/blas/package.nix
-+++ b/pkgs/by-name/bl/blas/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   lapack-reference,
-   openblas,
--  openmpCheckPhaseHook,
-+  checkPhaseThreadLimitHook,
-   isILP64 ? false,
-   blasProvider ? openblas,
- }:
-@@ -188,7 +188,7 @@ stdenv.mkDerivation {
-   ];
- 
-   propagatedNativeBuildInputs = [
--    openmpCheckPhaseHook
-+    checkPhaseThreadLimitHook
-   ];
- 
-   meta = (blasProvider'.meta or { }) // {
-diff --git a/pkgs/by-name/mc/mctc-lib/package.nix b/pkgs/by-name/mc/mctc-lib/package.nix
-index a2de791d14f0..0363ab2988cf 100644
---- a/pkgs/by-name/mc/mctc-lib/package.nix
-+++ b/pkgs/by-name/mc/mctc-lib/package.nix
-@@ -10,7 +10,7 @@
-   pkg-config,
+diff --git a/pkgs/by-name/bl/blis/package.nix b/pkgs/by-name/bl/blis/package.nix
+index 1edd86ae85c7..43b1e17c59ed 100644
+--- a/pkgs/by-name/bl/blis/package.nix
++++ b/pkgs/by-name/bl/blis/package.nix
+@@ -5,6 +5,12 @@
+   perl,
    python3,
-   jonquil,
--  openmpCheckPhaseHook,
-+  checkPhaseThreadLimitHook,
- }:
  
- assert (
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gfortran
-     pkg-config
++  # sets BLIS_NUM_THREADS and OMP_NUM_THREADS for packages
++  # invoking blis during checkPhase/installCheckPhase to
++  # avoid overloading builders with excessive parallelism
++  # See also: https://github.com/flame/blis/blob/b8b75b4e19459f5d618b57aa814ca38b1d82eb82/docs/Multithreading.md#specifying-multithreading
++  checkPhaseThreadLimitHook,
++
+   # Enable BLAS interface with 64-bit integer width.
+   blas64 ? false,
+ 
+@@ -36,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
      python3
--    openmpCheckPhaseHook
+   ];
+ 
++  propagatedNativeBuildInputs = [
 +    checkPhaseThreadLimitHook
-   ]
-   ++ lib.optionals (buildType == "meson") [
-     meson
-diff --git a/pkgs/by-name/mp/mpiCheckPhaseHook/package.nix b/pkgs/by-name/mp/mpiCheckPhaseHook/package.nix
-index db5832c28a6e..8fc6081e2e14 100644
---- a/pkgs/by-name/mp/mpiCheckPhaseHook/package.nix
-+++ b/pkgs/by-name/mp/mpiCheckPhaseHook/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   makeSetupHook,
++  ];
++
+   doCheck = true;
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/by-name/mk/mkl/package.nix b/pkgs/by-name/mk/mkl/package.nix
+index f9e1dda4e7ab..31b724759e8a 100644
+--- a/pkgs/by-name/mk/mkl/package.nix
++++ b/pkgs/by-name/mk/mkl/package.nix
+@@ -8,6 +8,11 @@
+   _7zz,
+   cctools,
+   validatePkgConfig,
++  # sets MKL_NUM_THREADS for packages
++  # invoking mkl during checkPhase/installCheckPhase to
++  # avoid overloading builders with excessive parallelism
++  # See also: https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2023-0/mkl-domain-num-threads.html
++  checkPhaseThreadLimitHook,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+ }:
+ 
+@@ -86,6 +91,10 @@ stdenvNoCC.mkDerivation (
+         [ rpmextract ]
+     );
+ 
++    propagatedNativeBuildInputs = [
++      checkPhaseThreadLimitHook
++    ];
++
+     buildPhase =
+       if stdenvNoCC.hostPlatform.isDarwin then
+         ''
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 97b7596b937c..ee5e6f12caa8 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -4,6 +4,11 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
++  # sets OPENBLAS_NUM_THREADS and OMP_NUM_THREADS for packages
++  # invoking openblas during checkPhase/installCheckPhase to
++  # avoid overloading builders with excessive parallelism
++  # See also: https://github.com/OpenMathLib/OpenBLAS/blob/e7b45174355edec1f04de1cabcf5ca6a98ea7fbc/USAGE.md#how-can-i-use-openblas-in-multi-threaded-applications
++  checkPhaseThreadLimitHook,
+   # Most packages depending on openblas expect integer width to match
+   # pointer width, but some expect to use 32-bit integers always
+   # (for compatibility with reference BLAS).
+@@ -232,6 +237,10 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+   ];
+ 
++  propagatedNativeBuildInputs = [
++    checkPhaseThreadLimitHook
++  ];
++
+   buildInputs = lib.optional (stdenv.cc.isClang && config.USE_OPENMP) openmp;
+ 
+   depsBuildBuild = [
+diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
+index 2474439fc910..b4b9c7bf2217 100644
+--- a/pkgs/development/python-modules/joblib/default.nix
++++ b/pkgs/development/python-modules/joblib/default.nix
+@@ -5,6 +5,14 @@
+   pythonAtLeast,
    stdenv,
--  openmpCheckPhaseHook,
+ 
++  # sets various thread limit env vars for packages
++  # invoking joblib during checkPhase/installCheckPhase to
++  # avoid overloading builders with excessive parallelism
++  # See also:
++  # https://github.com/joblib/joblib/blob/b030e4e1ed6a227c0e587c31b266c03b3b692372/joblib/_parallel_backends.py#L59-L67
++  # https://github.com/joblib/joblib/blob/b030e4e1ed6a227c0e587c31b266c03b3b692372/joblib/_parallel_backends.py#L221-L248
 +  checkPhaseThreadLimitHook,
- }:
++
+   # build-system
+   setuptools,
  
- makeSetupHook {
-@@ -14,7 +14,7 @@ makeSetupHook {
-   };
- 
-   propagatedNativeBuildInputs = [
--    openmpCheckPhaseHook
-+    checkPhaseThreadLimitHook
+@@ -40,6 +48,14 @@ buildPythonPackage rec {
+     threadpoolctl
    ];
  
-   meta.license = lib.licenses.mit;
-diff --git a/pkgs/by-name/pi/pixman/package.nix b/pkgs/by-name/pi/pixman/package.nix
-index 23755586fe6c..f9e469ede120 100644
---- a/pkgs/by-name/pi/pixman/package.nix
-+++ b/pkgs/by-name/pi/pixman/package.nix
-@@ -6,7 +6,7 @@
-   ninja,
-   pkg-config,
-   libpng,
--  openmpCheckPhaseHook,
++  propagatedNativeBuildInputs = [
++    checkPhaseThreadLimitHook
++  ];
++
++  # joblib expects to set thread limits itself while checking for propagation of thread limit environment variables.
++  # Setting these via checkPhaseThreadLimitHook on joblib itself causes tests to fail, but we do want the hook to propagate.
++  dontLimitCheckPhaseThreads = true;
++
+   enabledTestPaths = [ "joblib/test" ];
+ 
+   disabledTests = [
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index 11c25c98168d..7c215cdb4aaf 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -8,6 +8,12 @@
+   # nativeBuildInputs
+   setuptools,
+ 
++  # sets NUMBA_NUM_THREADS and OMP_NUM_THREADS for packages
++  # invoking numba during checkPhase/installCheckPhase to
++  # avoid overloading builders with excessive parallelism
++  # See also: https://numba.readthedocs.io/en/stable/reference/envvars.html#threading-control
 +  checkPhaseThreadLimitHook,
-   glib, # just passthru
++
+   # dependencies
+   llvmlite,
+   numpy,
+@@ -104,6 +110,10 @@ buildPythonPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
  
-   # for passthru.tests
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
--    openmpCheckPhaseHook
++  propagatedNativeBuildInputs = [
 +    checkPhaseThreadLimitHook
-     __flattenIncludeHackHook
-   ];
- 
-diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
-index 10f9ce154cb4..0b971ea1d0ef 100644
---- a/pkgs/development/compilers/llvm/common/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
-@@ -19,7 +19,7 @@
-   ompdSupport ? true,
-   ompdGdbSupport ? ompdSupport,
-   getVersionFile,
--  openmpCheckPhaseHook,
-+  checkPhaseThreadLimitHook,
- }:
- 
- assert lib.assertMsg (ompdGdbSupport -> ompdSupport) "OMPD GDB support requires OMPD support!";
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   propagatedNativeBuildInputs = [
--    openmpCheckPhaseHook
-+    checkPhaseThreadLimitHook
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/development/python-modules/numpy/1.nix b/pkgs/development/python-modules/numpy/1.nix
-index 7167ff94637e..c1c9cb2bed6e 100644
---- a/pkgs/development/python-modules/numpy/1.nix
-+++ b/pkgs/development/python-modules/numpy/1.nix
-@@ -18,7 +18,7 @@
-   blas,
-   lapack,
- 
--  openmpCheckPhaseHook,
-+  checkPhaseThreadLimitHook,
- 
-   # Reverse dependency
-   sage,
-@@ -112,7 +112,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   propagatedNativeBuildInputs = [
--    openmpCheckPhaseHook
-+    checkPhaseThreadLimitHook
-   ];
- 
++  ];
++
+   # https://github.com/NixOS/nixpkgs/issues/255262
    preCheck = ''
-diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
-index 4af4511fdc81..eadc806b327c 100644
---- a/pkgs/development/python-modules/numpy/2.nix
-+++ b/pkgs/development/python-modules/numpy/2.nix
-@@ -19,7 +19,7 @@
-   coreutils,
-   lapack,
- 
--  openmpCheckPhaseHook,
+     cd $out
+diff --git a/pkgs/development/python-modules/numexpr/default.nix b/pkgs/development/python-modules/numexpr/default.nix
+index f4b552c108ec..426b53e7814d 100644
+--- a/pkgs/development/python-modules/numexpr/default.nix
++++ b/pkgs/development/python-modules/numexpr/default.nix
+@@ -5,6 +5,11 @@
+   numpy,
+   pytestCheckHook,
+   setuptools,
++  # sets NUMEXPR_NUM_THREADS and OMP_NUM_THREADS for packages
++  # invoking numexpr during checkPhase/installCheckPhase to
++  # avoid overloading builders with excessive parallelism
++  # See also: https://numexpr.readthedocs.io/en/latest/user_guide.html#threadpool-configuration
 +  checkPhaseThreadLimitHook,
+ }:
  
-   # Reverse dependency
-   astropy,
-@@ -118,7 +118,7 @@ buildPythonPackage (finalAttrs: {
+ buildPythonPackage rec {
+@@ -31,6 +36,10 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  propagatedNativeBuildInputs = [
++    checkPhaseThreadLimitHook
++  ];
++
+   preCheck = ''
+     pushd $out
    '';
- 
-   propagatedNativeBuildInputs = [
--    openmpCheckPhaseHook
-+    checkPhaseThreadLimitHook
-   ];
- 
-   preCheck = ''
