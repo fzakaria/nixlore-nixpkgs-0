@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nikitf777" <Nikitf777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] lx-music-desktop: update Electron to v42, add long description
-Date: Thu, 09 Jul 2026 17:07:07 +0000
-Message-ID: <540036.c4927660991@nixpkgs.nixlore.dev>
-In-Reply-To: <540036@nixpkgs.nixlore.dev>
-References: <540036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: remove runtime dependency on .NET SDK
+Date: Thu, 09 Jul 2026 17:07:37 +0000
+Message-ID: <539798.rc3553446630@nixpkgs.nixlore.dev>
+In-Reply-To: <539798.rc3552019698@nixpkgs.nixlore.dev>
+References: <539798@nixpkgs.nixlore.dev> <539798.rc3552019698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540036#issuecomment-4927660991
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539798#discussion_r3553446630
+X-GitHub-Login: Nikitf777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@StarryReverie wants to merge this PR.
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+> @@ -95,7 +95,6 @@ let
+>    arch = stdenv.hostPlatform.linuxArch;
+>  
+>    dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
+> -  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: StarryReverie is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: StarryReverie is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Isn't it a Godot responsibility to work properly with different .NET versions and the responsibility of the mainteners of other .NET SDK packages to make them work correctly? And if you want to test with other .NET versions, why specifically 9.0? Why not 10.0? Why not any other version? And what about custom .NET SDK packages, that are not in the official repos? Godot is supposed to work with any. NET SDK above 8.0. Should we test all the existing versions?
