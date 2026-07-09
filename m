@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sddm-astronaut: 0-unstable-2026-06-17 -> 0-unstable-2026-07-06
-Date: Thu, 09 Jul 2026 03:00:10 +0000
-Message-ID: <539802.patch.15beeaf6b0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <539802@nixpkgs.nixlore.dev>
-References: <539802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] typescript-go: 0-unstable-2026-05-29 -> 0-unstable-2026-06-07
+Date: Thu, 09 Jul 2026 03:00:30 +0000
+Message-ID: <539803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539802/commits/15beeaf6b0f46caf0b3bae590f133663c6657593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sddm-astronaut/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #529357.
 
-diff --git a/pkgs/by-name/sd/sddm-astronaut/package.nix b/pkgs/by-name/sd/sddm-astronaut/package.nix
-index 2edd6e5bb093..1e1083934f43 100644
---- a/pkgs/by-name/sd/sddm-astronaut/package.nix
-+++ b/pkgs/by-name/sd/sddm-astronaut/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenvNoCC.mkDerivation {
-   pname = "sddm-astronaut";
--  version = "0-unstable-2026-06-17";
-+  version = "0-unstable-2026-07-06";
- 
-   src = fetchFromGitHub {
-     owner = "Keyitdev";
-     repo = "sddm-astronaut-theme";
--    rev = "cd46736b4135a71700d2225d60eb8e85917585eb";
--    hash = "sha256-5ys3pP5GgkrIua/4II8KiQbWCwK8PZK6Sj3lCMe9q1c=";
-+    rev = "292c87b770ff9eab1903dd2c6ddff466faf87fb0";
-+    hash = "sha256-O/EMJc1j2TRF3W+vuurzA9j5eG1OXSjGFrYxQbp99KU=";
-   };
- 
-   dontWrapQtApps = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539803
+base-commit: 13b340ea7fab0026bcb6e7e8ffcbd74029b5d511
