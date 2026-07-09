@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-arch-lint: 1.15.0 -> 1.16.0
-Date: Thu, 09 Jul 2026 14:44:57 +0000
-Message-ID: <540014.patch.bb144c824fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <540014@nixpkgs.nixlore.dev>
-References: <540014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ncalayer: init at 1.4
+Date: Thu, 09 Jul 2026 14:47:47 +0000
+Message-ID: <540015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540014/commits/bb144c824fe89b19fd307ba4edcd5b4e0844fbfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540015
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-arch-lint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR introduces `ncalayer`, a digital signature client for Kazakhstan's government and banking portals.
 
-diff --git a/pkgs/by-name/go/go-arch-lint/package.nix b/pkgs/by-name/go/go-arch-lint/package.nix
-index 4e183c5bee1b..3641ce73e098 100644
---- a/pkgs/by-name/go/go-arch-lint/package.nix
-+++ b/pkgs/by-name/go/go-arch-lint/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGo125Module (finalAttrs: {
-   pname = "go-arch-lint";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "fe3dback";
-     repo = "go-arch-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RHU7MJAuNcJhdHVzu25Vie6Q8e95ISsJsNB+MVTqAQc=";
-+    hash = "sha256-oEbHuwQOHWglYHDG8gOKndjl6avSwK4+GyQHOj76ojA=";
-   };
- 
-   vendorHash = "sha256-2n7OjF4gl+qq9M5EtU0nmgWwRPZ3YvmLQDAgJ8w9S1M=";
+NCALayer operates as a local HTTP/WebSocket loopback server (on port `13579`), allowing web portals to interact with crypto-tokens and file keys to sign documents.
+
+It is packaged using `buildFHSEnv` because the application is distributed as a pre-compiled bundle with its own JRE 8 and binary helpers, which rely on standard FHS dynamic libraries.
+
+- **Homepage:** [https://ncl.pki.gov.kz/](https://ncl.pki.gov.kz/eng/)
+- **License:** unfree
+
+Tested the GUI launch and verified that the local server executes correctly.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540015
+base-commit: 00117589cc2b5f1c00067918101625aeea33652f
