@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "H3rmt" <H3rmt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross Namespace Access via Batch Operation
-Date: Sun, 05 Jul 2026 17:18:00 +0000
-Message-ID: <505922.closed.1783271880@nixpkgs.nixlore.dev>
-In-Reply-To: <505922@nixpkgs.nixlore.dev>
-References: <505922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshell: add missing libdrm headers
+Date: Thu, 09 Jul 2026 23:51:06 +0000
+Message-ID: <505711.closed.1783641066@nixpkgs.nixlore.dev>
+In-Reply-To: <505711@nixpkgs.nixlore.dev>
+References: <505711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505922
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505711
+X-GitHub-Login: H3rmt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
