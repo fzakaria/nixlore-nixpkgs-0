@@ -1,54 +1,56 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lakefs: 1.79.0 -> 1.83.0
-Date: Thu, 09 Jul 2026 13:50:28 +0000
-Message-ID: <539997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lakefs: 1.79.0 -> 1.83.0
+Date: Thu, 09 Jul 2026 13:50:29 +0000
+Message-ID: <539997.patch.566427f307a9@nixpkgs.nixlore.dev>
+In-Reply-To: <539997@nixpkgs.nixlore.dev>
+References: <539997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539997/commits/566427f307a91422da170a0e85e0ca36b8ac1237
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lakefs: 1.79.0 -> 1.83.0
-Changelog: https://github.com/treeverse/lakeFS/releases#release-v1.83.0
-
-This release includes a security fix introduced upstream in v1.82.0:
-- Vulnerability: CVE-2026-33816 / GHSA-9jj7-4m8r-rfcm
-- Fix version: lakefs v1.82.0+
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539997
-base-commit: 0772c704418d1fb6fa93b6525da47eacafaf7621
+ pkgs/by-name/la/lakefs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/la/lakefs/package.nix b/pkgs/by-name/la/lakefs/package.nix
+index 1ad8c3fbc909..b275e4808f28 100644
+--- a/pkgs/by-name/la/lakefs/package.nix
++++ b/pkgs/by-name/la/lakefs/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lakefs";
+-  version = "1.79.0";
++  version = "1.83.0";
+ 
+   src = fetchFromGitHub {
+     owner = "treeverse";
+     repo = "lakeFS";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UL9JvrNvtHADI0POguLXMDNNvO1oKHXXwfr8tOyvFYc=";
++    hash = "sha256-5/2iI5/87x+VJ1MbYw7zPEDeTm1XVuLmSsI6KssRGRE=";
+   };
+ 
+   webui = buildNpmPackage {
+@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
+ 
+     nodejs = nodejs_22;
+ 
+-    npmDepsHash = "sha256-Z9oOIKK6Hm/Bg3E37f4FqFFL1exMIf0KNEHQXIyox+Q=";
++    npmDepsHash = "sha256-AKCsxBW2ZBQB5fPkS1adAt8z6mHuC/zGMHhRW8pVyYs=";
+ 
+     installPhase = ''
+       runHook preInstall
+@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "cmd/lakefs" ];
+   proxyVendor = true;
+-  vendorHash = "sha256-6XOJBDdAERD6mcneQ7UFqAPGq+pXroNlzQGNvycpVBc=";
++  vendorHash = "sha256-UNDIqP79CG2+M8HKkHT1l7X2/Dt6YDTQzADR5T7klUg=";
+ 
+   ldflags = [
+     "-s"
