@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dap: 1.0.6 -> 1.1.0
-Date: Thu, 09 Jul 2026 04:07:00 +0000
-Message-ID: <539816.patch.04824a6c8709@nixpkgs.nixlore.dev>
-In-Reply-To: <539816@nixpkgs.nixlore.dev>
-References: <539816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] discord: don't strip upstream binaries on darwin
+Date: Thu, 09 Jul 2026 04:10:35 +0000
+Message-ID: <539817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539816/commits/04824a6c8709467e5986d42ea04da1f18f226670
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/dap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528893.
 
-diff --git a/pkgs/development/ocaml-modules/dap/default.nix b/pkgs/development/ocaml-modules/dap/default.nix
-index 3d549e5a7a4f..b248ce128b83 100644
---- a/pkgs/development/ocaml-modules/dap/default.nix
-+++ b/pkgs/development/ocaml-modules/dap/default.nix
-@@ -14,11 +14,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "dap";
--  version = "1.0.6";
-+  version = "1.1.0";
-   duneVersion = "3";
-   src = fetchurl {
-     url = "https://github.com/hackwaly/ocaml-dap/releases/download/${finalAttrs.version}/dap-${finalAttrs.version}.tbz";
--    sha256 = "1zq0f8429m38a4x3h9n3rv7n1vsfjbs72pfi5902a89qwyilkcp0";
-+    sha256 = "sha256-C0ze8uxhuY9ztoamy5zejd4UQECX9SqTZ8VfFmdEFxI=";
-   };
- 
-   minimalOCamlVersion = "4.08";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539817
+base-commit: 13b340ea7fab0026bcb6e7e8ffcbd74029b5d511
