@@ -1,56 +1,47 @@
-From: "Morgan Jones" <me@numin.it>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wsjtx: 3.0.1 -> 3.0.2
-Date: Thu, 09 Jul 2026 09:56:47 +0000
-Message-ID: <539926.patch.eb516b012fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <539926@nixpkgs.nixlore.dev>
-References: <539926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-nextest: 0.9.138 -> 0.9.140
+Date: Thu, 09 Jul 2026 09:57:06 +0000
+Message-ID: <539927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539926/commits/eb516b012fa17933856a325bc9b0c0b987fd397d
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539927
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ws/wsjtx/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ws/wsjtx/package.nix b/pkgs/by-name/ws/wsjtx/package.nix
-index 38c063c47313..d26092866957 100644
---- a/pkgs/by-name/ws/wsjtx/package.nix
-+++ b/pkgs/by-name/ws/wsjtx/package.nix
-@@ -6,8 +6,8 @@
-   asciidoctor,
-   cmake,
-   nix-update-script,
--  gitUpdater,
-   pkg-config,
-+  portaudio,
-   fftw,
-   fftwFloat,
-   gfortran,
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wsjtx";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "WSJTX";
-     repo = "wsjtx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0Agm6lvzH3sgBatOBpYV3/CoyNJsO7Sw9mD/wewJ1DM=";
-+    hash = "sha256-PompKWVxPpF3ie811tqy8bplnULyXdenBrR/pHvtM08=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fftwFloat
-     hamlib_4
-     libusb1
-+    portaudio
-     qt5.qtbase
-     qt5.qtmultimedia
-     qt5.qtserialport
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539927
+base-commit: 05995407f5df6f8259dbb09c789d11abcb22ef5f
