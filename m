@@ -1,51 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] home-assistant-custom-components.homematicip_local: 2.7.3 -> 2.8.2
-Date: Thu, 09 Jul 2026 02:18:24 +0000
-Message-ID: <539795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.openccu-data: 2026.5.0 -> 2026.6.1
+Date: Thu, 09 Jul 2026 02:18:25 +0000
+Message-ID: <539795.patch.3a051152b477@nixpkgs.nixlore.dev>
+In-Reply-To: <539795@nixpkgs.nixlore.dev>
+References: <539795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539795/commits/3a051152b47703891edccb960debf19602102936
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.7.3...2.8.2
+Diff: https://github.com/SukramJ/openccu-data/compare/2026.5.0...2026.6.1
 
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.8.2/changelog.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/SukramJ/openccu-data/blob/2026.6.1/changelog.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539795
-base-commit: cb6e5dce2f37c6a450a70b934d8e09488d2a03d7
+ pkgs/development/python-modules/openccu-data/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openccu-data/default.nix b/pkgs/development/python-modules/openccu-data/default.nix
+index 925e79400eb1..121965f95672 100644
+--- a/pkgs/development/python-modules/openccu-data/default.nix
++++ b/pkgs/development/python-modules/openccu-data/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "openccu-data";
+-  version = "2026.5.0";
++  version = "2026.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SukramJ";
+     repo = "openccu-data";
+     tag = finalAttrs.version;
+-    hash = "sha256-jJNNpBeEQ1CPZP/5ssenXSmvC7FMbUUBhG1Ty/3hGvk=";
++    hash = "sha256-iG9TKQQH8wM9sEHfaSPfWwbledwCSS/OlnTZ059l774=";
+   };
+ 
+   build-system = [ setuptools ];
