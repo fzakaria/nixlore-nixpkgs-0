@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-server-git: 2026.6.16 -> 2026.7.4
-Date: Thu, 09 Jul 2026 08:25:36 +0000
-Message-ID: <539730.merged.1783585536@nixpkgs.nixlore.dev>
-In-Reply-To: <539730@nixpkgs.nixlore.dev>
-References: <539730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] typescript-go: 0-unstable-2026-06-17 -> 0-unstable-2026-06-25
+Date: Thu, 09 Jul 2026 08:26:56 +0000
+Message-ID: <539842.merged.1783585616@nixpkgs.nixlore.dev>
+In-Reply-To: <539842@nixpkgs.nixlore.dev>
+References: <539842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539730
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecd79cb74d3e8c9bc5ae015ccf921d0a8d336963.
+Merged into release-26.05 as 44d86cc19b41df2b896317520052ce2f8df6d063.
