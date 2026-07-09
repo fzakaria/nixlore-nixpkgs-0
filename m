@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.20.16 -> 1.20.17
-Date: Thu, 09 Jul 2026 09:01:26 +0000
-Message-ID: <539067.c4923390528@nixpkgs.nixlore.dev>
-In-Reply-To: <539067@nixpkgs.nixlore.dev>
-References: <539067@nixpkgs.nixlore.dev>
+Subject: Re: traefik: security issues < 3.7.6
+Date: Thu, 09 Jul 2026 09:31:04 +0000
+Message-ID: <539164.closed.1783589464@nixpkgs.nixlore.dev>
+In-Reply-To: <539164@nixpkgs.nixlore.dev>
+References: <539164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539067#issuecomment-4923390528
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539164
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-539067-to-release-26.05 origin/release-26.05
-cd .worktree/backport-539067-to-release-26.05
-git switch --create backport-539067-to-release-26.05
-git cherry-pick -x 58c14b18965ec108cc2f6c50799f90aba4704f77
-```
+Closed.
