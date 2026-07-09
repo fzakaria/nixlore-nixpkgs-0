@@ -1,62 +1,87 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hh-suite: use finalAttrs, strictDeps, and structuredAttrs, migrate to by-name
-Date: Thu, 09 Jul 2026 20:24:01 +0000
-Message-ID: <540101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hh-suite: switch from openmp to llvmPackages.openmp and modernize derivation
+Date: Thu, 09 Jul 2026 20:24:02 +0000
+Message-ID: <540101.patch.c3038ff45d19@nixpkgs.nixlore.dev>
+In-Reply-To: <540101@nixpkgs.nixlore.dev>
+References: <540101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540101/commits/c3038ff45d1991a40e0fab3bf66db234cc71c496
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging of `hh-suite` by moving and updating its Nix expression to improve maintainability and compatibility with the current Nixpkgs structure. The most important changes are:
+This updates hh-suite to use llvmPackages.openmp instead of requiring
+openmp to be passed at the call site. The callPackage override in
+all-packages.nix is removed accordingly.
 
-**Package refactoring and migration:**
-
-* Moved the `hh-suite` package from `pkgs/applications/science/biology/hh-suite/default.nix` to the new location `pkgs/by-name/hh/hh-suite/package.nix`, following the by-name package organization.
-
-**Build system and dependency updates:**
-
-* Replaced the `openmp` dependency with `llvmPackages.openmp` in `buildInputs`, ensuring compatibility with Clang builds and improving dependency handling.
-* Updated the package derivation to use the `tag` attribute instead of `rev` when fetching the source, and added `strictDeps` and `__structuredAttrs` for better derivation structure and reproducibility.
-
-**Top-level package set cleanup:**
-
-* Removed the old `hh-suite` entry from `pkgs/top-level/all-packages.nix`, as the new package location will be picked up automatically.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Additional cleanups:
+- migrate fetchFromGitHub to `tag` + `hash`
+- enable strictDeps and __structuredAttrs
+- adopt finalAttrs form for mkDerivation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540101
-base-commit: 192b1948fb052fc5a8fe7598472a44b0e5b87382
+ .../science/biology/hh-suite/default.nix            | 13 ++++++++-----
+ pkgs/top-level/all-packages.nix                     |  4 +---
+ 2 files changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/hh-suite/default.nix b/pkgs/applications/science/biology/hh-suite/default.nix
+index d5ba108135c6..0cda352af86e 100644
+--- a/pkgs/applications/science/biology/hh-suite/default.nix
++++ b/pkgs/applications/science/biology/hh-suite/default.nix
+@@ -7,19 +7,22 @@
+   xxd,
+   enableMpi ? false,
+   mpi,
+-  openmp,
++  llvmPackages,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "hh-suite";
+   version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "soedinglab";
+     repo = "hh-suite";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-kjNqJddioCZoh/cZL3YNplweIGopWIGzCYQOnKDqZmw=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   patches = [
+     # Should be removable as soon as this upstream PR is merged: https://github.com/soedinglab/hh-suite/pull/357
+     (fetchpatch {
+@@ -39,7 +42,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional stdenv.hostPlatform.avx2Support "-DHAVE_AVX2=1"
+     ++ lib.optional stdenv.hostPlatform.sse4_1Support "-DHAVE_SSE4_1=1";
+ 
+-  buildInputs = lib.optional stdenv.cc.isClang openmp ++ lib.optional enableMpi mpi;
++  buildInputs = lib.optional stdenv.cc.isClang llvmPackages.openmp ++ lib.optional enableMpi mpi;
+ 
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+@@ -55,4 +58,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ natsukium ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dbf846bfadc4..af60b2b5c5dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10322,9 +10322,7 @@ with pkgs;
+ 
+   deep-translator = with python3Packages; toPythonApplication deep-translator;
+ 
+-  hh-suite = callPackage ../applications/science/biology/hh-suite {
+-    inherit (llvmPackages) openmp;
+-  };
++  hh-suite = callPackage ../applications/science/biology/hh-suite { };
+ 
+   nest-mpi = nest.override { withMpi = true; };
+ 
