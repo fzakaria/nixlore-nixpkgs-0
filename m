@@ -1,23 +1,44 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic: use oo7 for Secret portal
-Date: Thu, 09 Jul 2026 12:17:42 +0000
-Message-ID: <539086.c4924977109@nixpkgs.nixlore.dev>
-In-Reply-To: <539086@nixpkgs.nixlore.dev>
-References: <539086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fast: 0-unstable-2026-07-01 -> 0.1.0
+Date: Thu, 09 Jul 2026 13:03:18 +0000
+Message-ID: <539449.c4925317737@nixpkgs.nixlore.dev>
+In-Reply-To: <539449@nixpkgs.nixlore.dev>
+References: <539449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539086#issuecomment-4924977109
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539449#issuecomment-4925317737
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DaRacci, I really want to work with you on this to get my reputation restored.
+## :white_check_mark: `nixpkgs-review` result
 
-I believe there is unfair treatment, and I have the following points I would like to raise:
-- My past work where it may have been interpreted as "blind" use of AI was before I was made aware of the AI policies, getting used to this decorum has taken some time for me, but I believe I have acclimated. Most of my PRs have a positive impact on the community.
-- No communication was made by any maintainer before shutting down this PR, I also partook in every discussion raised in this PR using emojis and text where I saw fit.
-- No real evidence where this PR violates the policy have been produced.
-- #539810 is marked as ready, yet I have already found breaking [bugs](https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4926509250). This PR works on my machine, and another test-flake nixos. I fail to see the discrepancy in quality, and need for transferring to another PR.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-I expect us to produce some level of humanity when shutting down each other's work, I can't see that here.
+Command: `nixpkgs-review pr 539449`
+Commit: [`36e01a3c12394f32fdc94832c81c0885b267e109`](https://github.com/NixOS/nixpkgs/commit/36e01a3c12394f32fdc94832c81c0885b267e109) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36e01a3c12394f32fdc94832c81c0885b267e109..pull/539449/head))
+Merge: [`ee3dec35cff1d4d138b91cc91eabdca0c7cb6953`](https://github.com/NixOS/nixpkgs/commit/ee3dec35cff1d4d138b91cc91eabdca0c7cb6953)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29018752803/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fast
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fast
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- fast
