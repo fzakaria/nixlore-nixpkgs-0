@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wireshark: 4.6.6 -> 4.6.7
-Date: Thu, 09 Jul 2026 19:06:45 +0000
-Message-ID: <539839.merged.1783624005@nixpkgs.nixlore.dev>
-In-Reply-To: <539839@nixpkgs.nixlore.dev>
-References: <539839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.majutsu: init at 0.6.0-unstable-2026-07-09
+Date: Thu, 09 Jul 2026 19:09:03 +0000
+Message-ID: <540007.r4665824876@nixpkgs.nixlore.dev>
+In-Reply-To: <540007@nixpkgs.nixlore.dev>
+References: <540007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539839
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540007#pullrequestreview-4665824876
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b56f7a26718f1cc684e925b2599407bde42ab0ab.
+Changes requested.
+
+Thanks for your contribution!  Nix expression and built result look good!
