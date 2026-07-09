@@ -1,23 +1,22 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix build without PulseAudio support
-Date: Thu, 09 Jul 2026 21:02:56 +0000
-Message-ID: <529290.c4929509069@nixpkgs.nixlore.dev>
-In-Reply-To: <529290@nixpkgs.nixlore.dev>
-References: <529290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-discord: drop
+Date: Thu, 09 Jul 2026 23:00:49 +0000
+Message-ID: <529299.rc3555331003@nixpkgs.nixlore.dev>
+In-Reply-To: <529299.rc3408892745@nixpkgs.nixlore.dev>
+References: <529299@nixpkgs.nixlore.dev> <529299.rc3408892745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529290#issuecomment-4929509069
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529299#discussion_r3555331003
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This dates back to at least [8391241](https://github.com/NixOS/nixpkgs/commit/8391241e0c90c8e5ee90d86d6cc1c9146e575768). Can you elaborate as to why you are opting out of `pulseSupport` in your configuration?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1433,6 +1433,7 @@ mapAliases {
+>    material-kwin-decoration = throw "'material-kwin-decoration' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+>    mathlibtools = throw "mathlibtools has been removed as it was archived upstream in 2023"; # Added 2025-07-09
+>    matomo_5 = throw "'matomo_5' has been renamed to/replaced by 'matomo'"; # Converted to throw 2025-10-27
+> +  matrix-appservice-discord = throw "'matrix-appservice-discord' has been removed as it is no longer actively maintained upstream. Use the actively-maintained puppeting bridge 'mautrix-discord' instead"; # Added 2026-06-08
 
-Nixpkgs provides the `config.pulseaudio` configuration knob. I am using it to get rid of the pulseaudio dependency on systems that have no need for it (e.g. headless machines / servers). It's just additional code that can fail while building, can fail during runtime and also increases the attack surface. So why have it on a headless machine if it has no useful purpose.
-
-> Unless there is a particularly good reason to do so, I'd rather remove support for this more or less user-facing override altogether.
-
-Sure, although personally I don't see the need for that. It doesn't seem to add much complexity to the derivation, it's just a couple of `optional`s and a couple of booleans to set, all very simple and clear. Personally, I'm glad that the knob exists even if it doesn't get regularly tested by the default nixpkgs build. Since I'm exercising this regularly, I'm also happy to fix any issues that arise from it, if I run into them.
-
-Thanks!
+CC @dotlambda woops, I'd almost forgotten about this, saw the emails from this PR... In any case, just went and pushed the MIT license into that repo, hope that works :)
