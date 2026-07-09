@@ -1,43 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firebase-tools: 15.22.3 -> 15.22.4
-Date: Thu, 09 Jul 2026 13:20:12 +0000
-Message-ID: <539990.patch.9c3cecb3e2a3@nixpkgs.nixlore.dev>
-In-Reply-To: <539990@nixpkgs.nixlore.dev>
-References: <539990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komari-agent: 1.2.0 -> 1.2.13
+Date: Thu, 09 Jul 2026 13:20:30 +0000
+Message-ID: <539982.c4925452502@nixpkgs.nixlore.dev>
+In-Reply-To: <539982@nixpkgs.nixlore.dev>
+References: <539982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539990/commits/9c3cecb3e2a3892720ecad9c0ce974ec3f5d3e5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539982#issuecomment-4925452502
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firebase-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firebase-tools/package.nix b/pkgs/by-name/fi/firebase-tools/package.nix
-index 2c2c5d13893a..008f989f61c7 100644
---- a/pkgs/by-name/fi/firebase-tools/package.nix
-+++ b/pkgs/by-name/fi/firebase-tools/package.nix
-@@ -11,17 +11,17 @@
- 
- buildNpmPackage rec {
-   pname = "firebase-tools";
--  version = "15.22.3";
-+  version = "15.22.4";
-   nodejs = nodejs_22;
- 
-   src = fetchFromGitHub {
-     owner = "firebase";
-     repo = "firebase-tools";
-     tag = "v${version}";
--    hash = "sha256-jj1cbJ/AlBDTDhIK/5J0XMn+8opZJ72o3O9JmB35RpE=";
-+    hash = "sha256-0O6/tOd9PNtsTzXvgFMl7bneejMJ4uAGvinWZFjlkUo=";
-   };
- 
--  npmDepsHash = "sha256-31d0VqbM7vnKyKF7GxNr4V4Z3EqfsgdeKzWbXOOIHYU=";
-+  npmDepsHash = "sha256-TlAcsOKmHnXPNdOpgXhr16tMWFjtahT/CG5INBR59fM=";
- 
-   # No more package-lock.json in upstream src
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 539982`
+Commit: [`1231df437eb33c6dc20ac3b5a85a7a65b5d39126`](https://github.com/NixOS/nixpkgs/commit/1231df437eb33c6dc20ac3b5a85a7a65b5d39126) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1231df437eb33c6dc20ac3b5a85a7a65b5d39126..pull/539982/head))
+Merge: [`56c7277832998816ca611a29b683c07ed2141d36`](https://github.com/NixOS/nixpkgs/commit/56c7277832998816ca611a29b683c07ed2141d36)
+
+Logs: https://github.com/mlyxshi/nixpkgs-review-gha/actions/runs/29019862596/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
