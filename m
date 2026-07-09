@@ -1,22 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: 4.2 -> 4.3
-Date: Thu, 09 Jul 2026 10:14:08 +0000
-Message-ID: <539923.r4662038196@nixpkgs.nixlore.dev>
-In-Reply-To: <539923@nixpkgs.nixlore.dev>
-References: <539923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-nixos-26.05] openssh{_gssapi}: 10.3p1 -> 10.4p1
+Date: Thu, 09 Jul 2026 10:14:18 +0000
+Message-ID: <539933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539923#pullrequestreview-4662038196
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 222 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 3bd00e4470fcc0737d01574c1f0e58a37869ab79 84d051dfe8a339f3abf7c080454a65edc3ec359a
-  git push --force-with-lease
-  ```
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #539452.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539933
+base-commit: d504f68a3a8969da9555cce7b9409d1b4e99e3ab
