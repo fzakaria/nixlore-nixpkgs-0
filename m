@@ -1,302 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: set strictDeps = true
-Date: Thu, 09 Jul 2026 19:45:33 +0000
-Message-ID: <540069.c4928915915@nixpkgs.nixlore.dev>
-In-Reply-To: <540069@nixpkgs.nixlore.dev>
-References: <540069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immichframe: add version attribute
+Date: Thu, 09 Jul 2026 19:51:56 +0000
+Message-ID: <540097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540069#issuecomment-4928915915
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540097
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I'm trying to get the nixpkgs update bot working with this package. If anyone knows a better way to test this other than pushing this and praying, please let me know.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+From
+<https://nixpkgs-update-logs.nix-community.org/immichframe/2026-07-05.log>:
 
-Command: `nixpkgs-review pr 540069 -p drake -p ceedling -p fpm -p licensee -p haste-client -p t -p redis-dump -p itamae -p neocities -p cadre -p twurl -p cucumber -p zsteg -p one_gadget -p youplot -p wayback_machine_downloader -p waterfurnace_aurora -p pry -p procodile -p pru -p taskjuggler -p scss-lint -p td -p schleuder-cli -p hue-cli -p kamal -p puppet-bolt -p puppet-lint -p puppet -p timetrap -p oxidized -p pdk -p krane -p kramdown-asciidoc -p wpscan -p licensed -p cddlc -p cddl -p sass -p asciidoctor -p asmrepl -p asciidoctor-with-extensions -p sublime_syntax_convertor -p mdl -p xcpretty -p xcode-install -p gemstash -p jekyll -p gollum -p danger-gitlab -p gitlab-triage -p fusuma -p github-changelog-generator -p overcommit -p hexapdf -p image_optim -p vimgolf -p fastlane -p facter -p cbor-diag -p jazzy -p iruby -p riemann-dash -p chef-cli -p riemann-tools -p doing -p rake -p serverspec -p inspec -p rufo -p pt -p terraform-landscape -p terraforming -p brakeman -p _3llo -p r10k -p sqlint -p pgsync -p showoff -p vpsfree-client -p cocoapods -p ledger-web -p coltrane -p completely -p bashly -p colorls -p lolcat -p corundum -p maid -p matter-compiler -p mailcatcher`
-Commit: [`6b7ce5124480002df7e1670978d2f7b5c367ce9b`](https://github.com/NixOS/nixpkgs/commit/6b7ce5124480002df7e1670978d2f7b5c367ce9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b7ce5124480002df7e1670978d2f7b5c367ce9b..pull/540069/head))
-Merge: [`80a4a4f45553f4b49b73d3a08613909f411808bc`](https://github.com/NixOS/nixpkgs/commit/80a4a4f45553f4b49b73d3a08613909f411808bc)
+> Running nixpkgs-update (https://nix-community.org/update-bot/) with UPDATE_INFO: immichframe 0 -> 1
+> attrpath: immichframe
+> Checking auto update branch...
+> The derivation has no 'version' attribute, so do not know how to figure out the version while doing an updateScript update
 
-Triggered by @ShamrockLee (44064051)
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/29038548962/attempts/1
+## Things done
 
----
-### `x86_64-linux`
-:white_check_mark: 89 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- _3llo
-- asciidoctor
-- asciidoctor-with-extensions
-- asmrepl
-- bashly
-- brakeman
-- cadre
-- cbor-diag
-- cddl
-- cddlc
-- ceedling
-- chef-cli
-- colorls
-- coltrane
-- completely
-- corundum
-- cucumber
-- danger-gitlab
-- doing
-- drake
-- facter
-- fastlane
-- fpm
-- fusuma
-- gemstash
-- github-changelog-generator
-- gitlab-triage
-- gollum
-- haste-client
-- hexapdf
-- hue-cli
-- image_optim
-- inspec
-- iruby
-- itamae
-- jekyll
-- kamal
-- kramdown-asciidoc
-- krane
-- ledger-web
-- licensed
-- licensee
-- lolcat
-- maid
-- mailcatcher
-- matter-compiler
-- mdl
-- neocities
-- one_gadget
-- overcommit
-- oxidized
-- pdk
-- pgsync
-- procodile
-- pru
-- pry
-- pt
-- puppet
-- puppet-bolt
-- puppet-lint
-- r10k
-- rake
-- redis-dump
-- riemann-dash
-- riemann-tools
-- rufo
-- sass
-- schleuder-cli
-- scss-lint
-- serverspec
-- showoff
-- sqlint
-- sublime_syntax_convertor
-- t
-- taskjuggler
-- td
-- terraform-landscape
-- terraforming
-- timetrap
-- twurl
-- vimgolf
-- vpsfree-client
-- waterfurnace_aurora
-- wayback_machine_downloader
-- wpscan
-- xcode-install
-- xcpretty
-- youplot
-- zsteg
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 88 packages built:
-
-- _3llo
-- asciidoctor
-- asciidoctor-with-extensions
-- bashly
-- brakeman
-- cadre
-- cbor-diag
-- cddl
-- cddlc
-- ceedling
-- chef-cli
-- colorls
-- coltrane
-- completely
-- corundum
-- cucumber
-- danger-gitlab
-- doing
-- drake
-- facter
-- fastlane
-- fpm
-- fusuma
-- gemstash
-- github-changelog-generator
-- gitlab-triage
-- gollum
-- haste-client
-- hexapdf
-- hue-cli
-- image_optim
-- inspec
-- iruby
-- itamae
-- jekyll
-- kamal
-- kramdown-asciidoc
-- krane
-- ledger-web
-- licensed
-- licensee
-- lolcat
-- maid
-- mailcatcher
-- matter-compiler
-- mdl
-- neocities
-- one_gadget
-- overcommit
-- oxidized
-- pdk
-- pgsync
-- procodile
-- pru
-- pry
-- pt
-- puppet
-- puppet-bolt
-- puppet-lint
-- r10k
-- rake
-- redis-dump
-- riemann-dash
-- riemann-tools
-- rufo
-- sass
-- schleuder-cli
-- scss-lint
-- serverspec
-- showoff
-- sqlint
-- sublime_syntax_convertor
-- t
-- taskjuggler
-- td
-- terraform-landscape
-- terraforming
-- timetrap
-- twurl
-- vimgolf
-- vpsfree-client
-- waterfurnace_aurora
-- wayback_machine_downloader
-- wpscan
-- xcode-install
-- xcpretty
-- youplot
-- zsteg
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 86 packages built:
-
-- _3llo
-- asciidoctor
-- asciidoctor-with-extensions
-- bashly
-- brakeman
-- cadre
-- cbor-diag
-- cddl
-- cddlc
-- ceedling
-- chef-cli
-- cocoapods
-- colorls
-- coltrane
-- completely
-- corundum
-- cucumber
-- danger-gitlab
-- doing
-- drake
-- facter
-- fastlane
-- fpm
-- gemstash
-- github-changelog-generator
-- gitlab-triage
-- gollum
-- haste-client
-- hexapdf
-- hue-cli
-- image_optim
-- inspec
-- iruby
-- itamae
-- jazzy
-- jekyll
-- kamal
-- kramdown-asciidoc
-- krane
-- licensee
-- lolcat
-- maid
-- mailcatcher
-- matter-compiler
-- mdl
-- neocities
-- one_gadget
-- overcommit
-- pdk
-- pgsync
-- procodile
-- pru
-- pry
-- pt
-- puppet
-- puppet-bolt
-- puppet-lint
-- r10k
-- rake
-- redis-dump
-- riemann-dash
-- riemann-tools
-- rufo
-- sass
-- schleuder-cli
-- scss-lint
-- serverspec
-- showoff
-- sqlint
-- sublime_syntax_convertor
-- t
-- taskjuggler
-- td
-- terraform-landscape
-- terraforming
-- timetrap
-- twurl
-- vimgolf
-- vpsfree-client
-- waterfurnace_aurora
-- wayback_machine_downloader
-- wpscan
-- xcode-install
-- xcpretty
-- youplot
-- zsteg
+GitHub: https://github.com/NixOS/nixpkgs/pull/540097
+base-commit: c3dc298df9a885f26ac314598034fd5c99ebfeae
