@@ -1,35 +1,67 @@
 From: "Johannes Jeising" <jeising@magazino.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jsqu4re
-Date: Thu, 09 Jul 2026 10:45:04 +0000
-Message-ID: <539946.patch.8752d836ffa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wtp: init at 2.10.3
+Date: Thu, 09 Jul 2026 10:45:05 +0000
+Message-ID: <539946.patch.09009d3835d3@nixpkgs.nixlore.dev>
 In-Reply-To: <539946@nixpkgs.nixlore.dev>
 References: <539946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946/commits/8752d836ffa19096b4baa52f27d5eb938ed2530a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946/commits/09009d3835d36a996e3a25576b026534e2cb782f
 X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/wt/wtp/package.nix | 42 +++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/wt/wtp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f5a20c539d5f..5777af906f23 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13757,6 +13757,12 @@
-     name = "John Soo";
-     githubId = 10039785;
-   };
-+  jsqu4re = {
-+    email = "johannes.jeising@gmail.com";
-+    github = "jsqu4re";
-+    githubId = 35706792;
-+    name = "Johannes Jeising";
+diff --git a/pkgs/by-name/wt/wtp/package.nix b/pkgs/by-name/wt/wtp/package.nix
+new file mode 100644
+index 000000000000..fff9d6fe39b8
+--- /dev/null
++++ b/pkgs/by-name/wt/wtp/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  gitMinimal,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "wtp";
++  version = "2.10.3";
++
++  src = fetchFromGitHub {
++    owner = "satococoa";
++    repo = "wtp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KgayKjH4iHi7LgWwk2Laba33bMVZdbiMQgSmqBSTfZ0=";
 +  };
-   jsusk = {
-     email = "joshua@suskalo.org";
-     github = "IGJoshua";
++
++  vendorHash = "sha256-zsSNo1MQgpvH3ZSd3kmvdIpOCVJgSu1/pYLltx/9dZg=";
++
++  subPackages = [ "cmd/wtp" ];
++  __structuredAttrs = true;
++
++  nativeCheckInputs = [ gitMinimal ];
++
++  preCheck = ''
++    git init .
++    git config user.name "nixpkgs"
++    git config user.email "nixpkgs@example.invalid"
++    touch .nixpkgs-wtp-test
++    git add .nixpkgs-wtp-test
++    git commit -m "Init test repo" >/dev/null
++  '';
++
++  meta = {
++    description = "Git worktree CLI with automated setup, branch tracking, and navigation";
++    homepage = "https://github.com/satococoa/wtp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jsqu4re ];
++    mainProgram = "wtp";
++  };
++})
