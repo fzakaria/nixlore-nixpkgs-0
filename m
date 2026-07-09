@@ -1,15 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exegol: 5.1.2 -> 5.1.8
-Date: Mon, 06 Jul 2026 00:59:57 +0000
-Message-ID: <476131.closed.1783299597@nixpkgs.nixlore.dev>
-In-Reply-To: <476131@nixpkgs.nixlore.dev>
-References: <476131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: make xrandr a propagated build input
+Date: Thu, 09 Jul 2026 02:56:16 +0000
+Message-ID: <476233.rc3548606514@nixpkgs.nixlore.dev>
+In-Reply-To: <476233.patch.0b5e7f235efa@nixpkgs.nixlore.dev>
+References: <476233@nixpkgs.nixlore.dev> <476233.patch.0b5e7f235efa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476131
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476233#discussion_r3548606514
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
+> @@ -39,10 +39,13 @@ buildPythonApplication rec {
+>      wrapGAppsHook3
+>    ];
+>  
+> +  propagatedBuildInputs = [
+> +    xrandr
+
+Please use `makeWrapperArgs` instead or, preferably, use a patch to hardcode the patch to the executable.
