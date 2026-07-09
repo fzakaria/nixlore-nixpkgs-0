@@ -1,44 +1,114 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hh-suite: use finalAttrs, strictDeps, and structuredAttrs, migrate to by-name
-Date: Thu, 09 Jul 2026 20:30:36 +0000
-Message-ID: <540101.c4929257440@nixpkgs.nixlore.dev>
-In-Reply-To: <540101@nixpkgs.nixlore.dev>
-References: <540101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luaPackages: update on 2026-07-09
+Date: Thu, 09 Jul 2026 20:31:37 +0000
+Message-ID: <540100.c4929267530@nixpkgs.nixlore.dev>
+In-Reply-To: <540100@nixpkgs.nixlore.dev>
+References: <540100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540101#issuecomment-4929257440
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540100#issuecomment-4929267530
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 540101`
-Commit: [`068f09b80eaa15211e07d7ff61baee3444b133ff`](https://github.com/NixOS/nixpkgs/commit/068f09b80eaa15211e07d7ff61baee3444b133ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/068f09b80eaa15211e07d7ff61baee3444b133ff..pull/540101/head))
-Merge: [`3a4ff110946b389ca3348033d95a15e8ec09a9e6`](https://github.com/NixOS/nixpkgs/commit/3a4ff110946b389ca3348033d95a15e8ec09a9e6)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/29047789269/attempts/1
+Command: `nixpkgs-review pr 540100`
+Commit: `cb5e0c0951d8b9cba6e019385d55a326a61a88e3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- hh-suite
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 39 packages built:
+
+- lua51Packages.kulala-nvim
+- lua51Packages.lua-resty-http
+- lua51Packages.lua-resty-openidc
+- lua51Packages.fzf-lua
+- lua51Packages.tree-sitter-kulala_http
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.kulala-nvim (lua52Packages.kulala-nvim)
+- luaPackages.lua-resty-http (lua52Packages.lua-resty-http)
+- luaPackages.lua-resty-openidc (lua52Packages.lua-resty-openidc)
+- luaPackages.neotest-nix (lua52Packages.neotest-nix)
+- luaPackages.tree-sitter-kulala_http (lua52Packages.tree-sitter-kulala_http)
+- lua53Packages.fzf-lua
+- lua53Packages.kulala-nvim
+- lua53Packages.lua-resty-http
+- lua51Packages.neotest-nix
+- lua53Packages.lua-resty-openidc
+- lua53Packages.tree-sitter-kulala_http
+- lua54Packages.fzf-lua
+- lua54Packages.kulala-nvim
+- lua54Packages.lua-resty-http
+- lua53Packages.neotest-nix
+- lua54Packages.lua-resty-openidc
+- lua54Packages.tree-sitter-kulala_http
+- lua55Packages.fzf-lua
+- lua55Packages.kulala-nvim
+- lua55Packages.lua-resty-http
+- lua54Packages.neotest-nix
+- lua55Packages.lua-resty-openidc
+- lua55Packages.tree-sitter-kulala_http
+- luajitPackages.fzf-lua
+- luajitPackages.kulala-nvim
+- luajitPackages.lua-resty-http
+- luajitPackages.lua-resty-openidc
+- luajitPackages.neotest-nix
+- luajitPackages.tree-sitter-kulala_http
+- lua55Packages.neotest-nix
+- vimPlugins.fzf-lua
+- vimPlugins.neotest-nix
+- vimPlugins.kulala-nvim
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 39 packages built:
 
-- hh-suite
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- hh-suite
+- lua51Packages.kulala-nvim
+- lua51Packages.lua-resty-http
+- lua51Packages.lua-resty-openidc
+- lua51Packages.fzf-lua
+- lua51Packages.tree-sitter-kulala_http
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.kulala-nvim (lua52Packages.kulala-nvim)
+- luaPackages.lua-resty-http (lua52Packages.lua-resty-http)
+- luaPackages.lua-resty-openidc (lua52Packages.lua-resty-openidc)
+- luaPackages.neotest-nix (lua52Packages.neotest-nix)
+- luaPackages.tree-sitter-kulala_http (lua52Packages.tree-sitter-kulala_http)
+- lua53Packages.fzf-lua
+- lua53Packages.kulala-nvim
+- lua53Packages.lua-resty-http
+- lua53Packages.lua-resty-openidc
+- lua53Packages.neotest-nix
+- lua53Packages.tree-sitter-kulala_http
+- lua54Packages.fzf-lua
+- lua54Packages.kulala-nvim
+- lua54Packages.lua-resty-http
+- lua54Packages.lua-resty-openidc
+- lua51Packages.neotest-nix
+- lua54Packages.neotest-nix
+- lua54Packages.tree-sitter-kulala_http
+- lua55Packages.fzf-lua
+- lua55Packages.lua-resty-http
+- lua55Packages.lua-resty-openidc
+- lua55Packages.kulala-nvim
+- lua55Packages.tree-sitter-kulala_http
+- lua55Packages.neotest-nix
+- luajitPackages.fzf-lua
+- luajitPackages.lua-resty-http
+- luajitPackages.kulala-nvim
+- luajitPackages.lua-resty-openidc
+- luajitPackages.neotest-nix
+- luajitPackages.tree-sitter-kulala_http
+- vimPlugins.fzf-lua
+- vimPlugins.neotest-nix
+- vimPlugins.kulala-nvim
