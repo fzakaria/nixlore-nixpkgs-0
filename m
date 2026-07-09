@@ -1,51 +1,92 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aiomelcloudhome: init at 0.1.9
-Date: Thu, 09 Jul 2026 17:50:27 +0000
-Message-ID: <540071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiomelcloudhome: init at 0.1.9
+Date: Thu, 09 Jul 2026 17:50:28 +0000
+Message-ID: <540071.patch.c7d232f65cf3@nixpkgs.nixlore.dev>
+In-Reply-To: <540071@nixpkgs.nixlore.dev>
+References: <540071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540071/commits/c7d232f65cf3f12c10ae3da4f8eb079d25f1bfd7
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/aiomelcloudhome/
-- https://github.com/erwindouna/aiomelcloudhome
-- https://www.home-assistant.io/integrations/melcloud_home/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540071
-base-commit: 59c9303339666f8f38fd20b78b4a6a51c69d4759
+ .../aiomelcloudhome/default.nix               | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiomelcloudhome/default.nix
+
+diff --git a/pkgs/development/python-modules/aiomelcloudhome/default.nix b/pkgs/development/python-modules/aiomelcloudhome/default.nix
+new file mode 100644
+index 000000000000..25675dc9696f
+--- /dev/null
++++ b/pkgs/development/python-modules/aiomelcloudhome/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  aiohttp,
++  pydantic,
++  tenacity,
++  yarl,
++  aresponses,
++  pytest-cov-stub,
++  pytestCheckHook,
++  syrupy,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "aiomelcloudhome";
++  version = "0.1.9";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "erwindouna";
++    repo = "aiomelcloudhome";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aYaV7+Lj7LShO0HqoUjSFAMTOHY5piMdSACOVizGgco=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    pydantic
++    tenacity
++    yarl
++  ];
++
++  nativeCheckInputs = [
++    aresponses
++    pytest-cov-stub
++    pytestCheckHook
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "aiomelcloudhome" ];
++
++  meta = {
++    description = "Asynchronous Python client for the Melcloud Home API";
++    homepage = "https://github.com/erwindouna/aiomelcloudhome";
++    changelog = "https://github.com/erwindouna/aiomelcloudhome/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e3604c024a57..41ffa25c34e6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -422,6 +422,8 @@ self: super: with self; {
+ 
+   aiomealie = callPackage ../development/python-modules/aiomealie { };
+ 
++  aiomelcloudhome = callPackage ../development/python-modules/aiomelcloudhome { };
++
+   aiomisc = callPackage ../development/python-modules/aiomisc { };
+ 
+   aiomisc-pytest = callPackage ../development/python-modules/aiomisc-pytest { };
