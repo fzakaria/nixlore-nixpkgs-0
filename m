@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.msrplib: 0.21.0-unstable-2021-06-01 -> 0.21.0-unstable-2026-07-09
-Date: Thu, 09 Jul 2026 23:10:33 +0000
-Message-ID: <540140.patch.b307ffe220fe@nixpkgs.nixlore.dev>
-In-Reply-To: <540140@nixpkgs.nixlore.dev>
-References: <540140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] navidrome: 0.62.0 -> 0.63.1
+Date: Thu, 09 Jul 2026 23:12:39 +0000
+Message-ID: <540137.c4930367097@nixpkgs.nixlore.dev>
+In-Reply-To: <540137@nixpkgs.nixlore.dev>
+References: <540137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540140/commits/b307ffe220fec523f2d13529d71466d55fbc356f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540137#issuecomment-4930367097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msrplib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@tebriel wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/msrplib/default.nix b/pkgs/development/python-modules/msrplib/default.nix
-index c6d769382825..8baa035a0a2e 100644
---- a/pkgs/development/python-modules/msrplib/default.nix
-+++ b/pkgs/development/python-modules/msrplib/default.nix
-@@ -8,15 +8,15 @@
- 
- buildPythonPackage {
-   pname = "msrplib";
--  version = "0.21.0-unstable-2021-06-01";
-+  version = "0.21.0-unstable-2026-07-09";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AGProjects";
-     repo = "python3-msrplib";
-     # no tag pushed for version 0.21.1 release, and commit title is wrong
--    rev = "5bd069620d436d5a65e1c369e43cc6b88857fb9e";
--    hash = "sha256-z0gF/oQW/h3qiCL1cFWBPK7JYzLCNAD7/dg7HfY4rig=";
-+    rev = "1b50e00b2b242be41287b3e3ae3ef02c5a7b96e6";
-+    hash = "sha256-HmIuJl/H94GX0caT+uKriz8RMkpzuFgsPPyPhwo3kHM=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
