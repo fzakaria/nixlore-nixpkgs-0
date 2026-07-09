@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaylock: 1.8.5 -> 1.8.6
-Date: Thu, 09 Jul 2026 19:25:21 +0000
-Message-ID: <540093.patch.f56a8f7f28d8@nixpkgs.nixlore.dev>
-In-Reply-To: <540093@nixpkgs.nixlore.dev>
-References: <540093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "hdrhistogram_c: 0.11.9 -> 0.11.10"
+Date: Thu, 09 Jul 2026 19:28:48 +0000
+Message-ID: <540091.r4666131275@nixpkgs.nixlore.dev>
+In-Reply-To: <540091@nixpkgs.nixlore.dev>
+References: <540091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540093/commits/f56a8f7f28d8867dffbbb8d5210f76416e4c29cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540091#pullrequestreview-4666131275
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swaylock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sw/swaylock/package.nix b/pkgs/by-name/sw/swaylock/package.nix
-index 276e198f1516..fe09b162eea7 100644
---- a/pkgs/by-name/sw/swaylock/package.nix
-+++ b/pkgs/by-name/sw/swaylock/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swaylock";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "swaylock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bu5ghPZoLdFsgGKv3YEbIEtg0BhHUKegEUxquIPBEi4=";
-+    hash = "sha256-AkH3i9egklFm8z+0M46jFx9VubGWsRGwN1eLkrwkgfs=";
-   };
- 
-   strictDeps = true;
+The PR's base branch is set to `master`, but this PR causes 14420 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
