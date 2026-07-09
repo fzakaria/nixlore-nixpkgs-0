@@ -1,35 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-art-manager: 3.16.1 -> 3.17.0
-Date: Thu, 09 Jul 2026 15:10:32 +0000
-Message-ID: <540024.patch.cfded879f2de@nixpkgs.nixlore.dev>
-In-Reply-To: <540024@nixpkgs.nixlore.dev>
-References: <540024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkPhaseThreadLimitHook: rename from openmpCheckPhaseHook, set more thread env vars
+Date: Thu, 09 Jul 2026 15:11:21 +0000
+Message-ID: <539853.rc3552709663@nixpkgs.nixlore.dev>
+In-Reply-To: <539853.patch.8a597f5ae61c@nixpkgs.nixlore.dev>
+References: <539853@nixpkgs.nixlore.dev> <539853.patch.8a597f5ae61c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540024/commits/cfded879f2deed6ff9ba2ebd45d89fba877c405a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853#discussion_r3552709663
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-art-manager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/hooks/check-phase-thread-limit-hook.section.md b/doc/hooks/check-phase-thread-limit-hook.section.md
+> @@ -0,0 +1,24 @@
+> [...]
+> +compute capacity of a builder without additional parallelism.
+> +
+> +Currently sets the following environment variables:
+> +- [`OMP_NUM_THREADS`](https://www.openmp.org/spec-html/5.0/openmpse50.html)
+> +- [`OPENBLAS_NUM_THREADS`](https://github.com/OpenMathLib/OpenBLAS/blob/e7b45174355edec1f04de1cabcf5ca6a98ea7fbc/USAGE.md#how-can-i-use-openblas-in-multi-threaded-applications)
+> +- [`MKL_NUM_THREADS`](https://www.intel.com/content/www/us/en/docs/onemkl/developer-guide-linux/2023-0/mkl-domain-num-threads.html)
+> +- [`BLIS_NUM_THREADS`](https://github.com/flame/blis/blob/b8b75b4e19459f5d618b57aa814ca38b1d82eb82/docs/Multithreading.md#specifying-multithreading)
+> +- `VECLIB_MAXIMUM_THREADS`
 
-diff --git a/pkgs/by-name/st/steam-art-manager/package.nix b/pkgs/by-name/st/steam-art-manager/package.nix
-index dc9e8eeaf5e4..6d8ffd9a0621 100644
---- a/pkgs/by-name/st/steam-art-manager/package.nix
-+++ b/pkgs/by-name/st/steam-art-manager/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "steam-art-manager";
--  version = "3.16.1";
-+  version = "3.17.0";
-   src = fetchurl {
-     url = "https://github.com/Tormak9970/Steam-Art-Manager/releases/download/v${version}/steam-art-manager.AppImage";
--    hash = "sha256-7Lqcj9Q5P29YFt6biFXLlVdWHdlzF/daLIaA2fGY0+A=";
-+    hash = "sha256-FJeIe4ZoIdmoVQrAfPQe7Lm3K+I7z7ASj5pn3dUeMqM=";
-   };
-   appimageContents = appimageTools.extract { inherit pname version src; };
- in
+If anyone finds a good documentation link about `VECLIB_MAXIMUM_THREADS`, please let me know. `joblib` is aware of this env var so i added it to the hook. From what i can tell this is apple stuff, but i don't know enough about darwin (nor do i particularly care) to judge whether this one is actually real. I decided to include it in the hook anyways, because it almost certainly doesn't hurt to have it.
