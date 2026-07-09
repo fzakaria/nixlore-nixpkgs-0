@@ -1,44 +1,29 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lizzieyzy: init at 2.5.3
-Date: Thu, 09 Jul 2026 13:04:49 +0000
-Message-ID: <537115.c4925328981@nixpkgs.nixlore.dev>
-In-Reply-To: <537115@nixpkgs.nixlore.dev>
-References: <537115@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 13:08:27 +0000
+Message-ID: <537115.rc3551812182@nixpkgs.nixlore.dev>
+In-Reply-To: <537115.patch.4e45d0e051e7@nixpkgs.nixlore.dev>
+References: <537115@nixpkgs.nixlore.dev> <537115.patch.4e45d0e051e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537115#issuecomment-4925328981
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537115#discussion_r3551812182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/lizzieyzy/package.nix b/pkgs/by-name/li/lizzieyzy/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "yzyray";
+> +    repo = "lizzieyzy";
+> +    tag = "${finalAttrs.version}";
+> +    hash = "sha256-CVRJww1wNO9Ofpq7tu1SpcNL0c4WryhbMeLr2vH6IjQ=";
+> +  };
+> +
+> +  mvnHash = "sha256-Lc6JO0c8QCQVjWxNFydyi16JHVnq35B1XGuJ+Qlb3Ck=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
-
-Command: `nixpkgs-review pr 537115`
-Commit: [`b1d5beb4a42ffc05a7297a2122f156a68ee2d779`](https://github.com/NixOS/nixpkgs/commit/b1d5beb4a42ffc05a7297a2122f156a68ee2d779) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b1d5beb4a42ffc05a7297a2122f156a68ee2d779..pull/537115/head))
-Merge: [`dd41aed225e34446964442483bfe8317731776b4`](https://github.com/NixOS/nixpkgs/commit/dd41aed225e34446964442483bfe8317731776b4)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29019216929/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- lizzieyzy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- lizzieyzy
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- lizzieyzy
+```suggestion
+  mvnHash = "sha256-07i0HLG00utWEpOF6F1g3pK0yN0QSzZo5ZNBbQgfuPY=";
+```
