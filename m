@@ -1,27 +1,24 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orjson: fix cross compilation patch
-Date: Thu, 09 Jul 2026 08:28:47 +0000
-Message-ID: <539851.c4923137003@nixpkgs.nixlore.dev>
-In-Reply-To: <539851@nixpkgs.nixlore.dev>
-References: <539851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] typescript-go: 0-unstable-2026-06-25 -> 7.0.2
+Date: Thu, 09 Jul 2026 08:29:05 +0000
+Message-ID: <539858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539851#issuecomment-4923137003
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #539661.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 539851 --pkgs=pkgsCross.aarch64-multiplatform --package python3Packages.orjson`
-Commit: `5a72a8a0ff1a34d67badcb28cc497f12225c59d1`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgsCross.aarch64-multiplatform.python3Packages.orjson
+GitHub: https://github.com/NixOS/nixpkgs/pull/539858
+base-commit: 44d86cc19b41df2b896317520052ce2f8df6d063
