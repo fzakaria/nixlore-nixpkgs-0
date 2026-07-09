@@ -1,27 +1,27 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Thu, 09 Jul 2026 05:06:40 +0000
-Message-ID: <539810.rc3549021388@nixpkgs.nixlore.dev>
-In-Reply-To: <539810.rc3548907877@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev> <539810.rc3548907877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: 25.3.7 -> 25.3.8
+Date: Thu, 09 Jul 2026 05:07:28 +0000
+Message-ID: <539784.c4921753163@nixpkgs.nixlore.dev>
+In-Reply-To: <539784@nixpkgs.nixlore.dev>
+References: <539784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3549021388
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539784#issuecomment-4921753163
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +    security.pam.services.login.oo7.enable = true;
-> +
-> +    security.wrappers.oo7-daemon = {
-> +      owner = "root";
-> +      group = "root";
-> +      capabilities = "cap_ipc_lock=ep";
-> +      source = "${pkgs.oo7-server}/libexec/oo7-daemon";
+## `nixpkgs-review` result
 
-To be honest I was following `gnome-keyring` steps, so I think we need someone more knowledgeable than me to answer this
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539784 --checkout commit`
+Commit: `ff7853379177e4fd3b9b27149cfdef0f6b86943c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dgraph
