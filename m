@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chainsaw: 2.16.0 -> 2.16.2
-Date: Thu, 09 Jul 2026 12:54:25 +0000
-Message-ID: <539977.patch.13f13b319ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <539977@nixpkgs.nixlore.dev>
-References: <539977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scenefx: split into scenefx_0_4 and scenefx_0_5, update mango and swayfx
+Date: Thu, 09 Jul 2026 12:54:42 +0000
+Message-ID: <539969.rc3551716126@nixpkgs.nixlore.dev>
+In-Reply-To: <539969.patch.e69e968e3445@nixpkgs.nixlore.dev>
+References: <539969@nixpkgs.nixlore.dev> <539969.patch.e69e968e3445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539977/commits/13f13b319ecc38f7f589c30e5c40940764e10214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539969#discussion_r3551716126
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chainsaw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sc/scenefx/package.nix b/pkgs/by-name/sc/scenefx/package.nix
+> @@ -64,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Drop-in replacement for the wlroots scene API that allows wayland compositors to render surfaces with eye-candy effects";
+>      homepage = "https://github.com/wlrfx/scenefx";
+>      license = lib.licenses.mit;
+> -    maintainers = [ ];
+> +    maintainers = with lib.maintainers; [ yvnth ];
 
-diff --git a/pkgs/by-name/ch/chainsaw/package.nix b/pkgs/by-name/ch/chainsaw/package.nix
-index 98aa57e383e6..d0a1fafb8a0d 100644
---- a/pkgs/by-name/ch/chainsaw/package.nix
-+++ b/pkgs/by-name/ch/chainsaw/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chainsaw";
--  version = "2.16.0";
-+  version = "2.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "WithSecureLabs";
-     repo = "chainsaw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ywHPDVHpw0TrzeWPzZ3cvQSxCr2Di2YjS0Not1B9vlg=";
-+    hash = "sha256-EKL2MTo5qirpY4TCWwBptpRWJRd6Yp/dLz/5sIsdsbg=";
-   };
- 
--  cargoHash = "sha256-AA8JQiGukh4SRZyciuE2u4OUo7HNeb6+SWej9vlw5z8=";
-+  cargoHash = "sha256-bbgRqp3bNw2U69aVqwvJNWOKgW0YhR8SlqzH9jdrHZU=";
- 
-   ldflags = [
-     "-w"
+Oh, I was under the impression I had already added myself as a maintainer in the past. 
+
+If you would like another maintainer, feel free to add me as well :)
