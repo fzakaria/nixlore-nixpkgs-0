@@ -1,51 +1,77 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.greencell-client: init at 1.0.3
-Date: Thu, 09 Jul 2026 16:27:19 +0000
-Message-ID: <540046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.greencell-client: init at 1.0.3
+Date: Thu, 09 Jul 2026 16:27:20 +0000
+Message-ID: <540046.patch.0941abff3ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <540046@nixpkgs.nixlore.dev>
+References: <540046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540046/commits/0941abff3ca68ff53127b8b776ec9716221fe218
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/greencell-client/
-- https://github.com/csg-sa/greencell-client
-- https://www.home-assistant.io/integrations/greencell
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540046
-base-commit: 7a6b215210de33b1a12c93b90b299a2e9b68218c
+ .../greencell-client/default.nix              | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/greencell-client/default.nix
+
+diff --git a/pkgs/development/python-modules/greencell-client/default.nix b/pkgs/development/python-modules/greencell-client/default.nix
+new file mode 100644
+index 000000000000..0edf06e1da85
+--- /dev/null
++++ b/pkgs/development/python-modules/greencell-client/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "greencell-client";
++  version = "1.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "csg-sa";
++    repo = "greencell-client";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yj2vyAWv1wPsEUZEEc2fUfTLid6xfhZvHZebkIMA778=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "greencell_client" ];
++
++  meta = {
++    description = "Library for communication with Greencell devices used by the Home Assistant integration";
++    homepage = "https://github.com/csg-sa/greencell-client";
++    changelog = "https://github.com/csg-sa/greencell-client/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e3604c024a57..c12b3bf04385 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7169,6 +7169,8 @@ self: super: with self; {
+ 
+   greenback = callPackage ../development/python-modules/greenback { };
+ 
++  greencell-client = callPackage ../development/python-modules/greencell-client { };
++
+   greeneye-monitor = callPackage ../development/python-modules/greeneye-monitor { };
+ 
+   # built-in for pypi
