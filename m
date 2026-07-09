@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] lx-music-desktop: update Electron to v42, add long description
-Date: Thu, 09 Jul 2026 17:13:18 +0000
-Message-ID: <540036.merged.1783617198@nixpkgs.nixlore.dev>
-In-Reply-To: <540036@nixpkgs.nixlore.dev>
-References: <540036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livekit-libwebrtc: link with lld on darwin, fix compiler warnings
+Date: Thu, 09 Jul 2026 17:13:53 +0000
+Message-ID: <539857.r4665207623@nixpkgs.nixlore.dev>
+In-Reply-To: <539857@nixpkgs.nixlore.dev>
+References: <539857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540036
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539857#pullrequestreview-4665207623
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as adc0ede395a5e479fa5be2e9e925ea9bb279400f.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
