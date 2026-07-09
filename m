@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 99.0 -> 100.0
-Date: Thu, 09 Jul 2026 10:25:23 +0000
-Message-ID: <539667.merged.1783592723@nixpkgs.nixlore.dev>
-In-Reply-To: <539667@nixpkgs.nixlore.dev>
-References: <539667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.7.0 -> 2.7.0-hotfix1
+Date: Thu, 09 Jul 2026 10:25:42 +0000
+Message-ID: <539769.r4662114996@nixpkgs.nixlore.dev>
+In-Reply-To: <539769@nixpkgs.nixlore.dev>
+References: <539769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539667
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539769#pullrequestreview-4662114996
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 993ebee4b667bebdf91283e62b097ef889d5da45.
+Approved.
+
+Reviewed-by: akotro <akotro@users.noreply.github.com>
