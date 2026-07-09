@@ -1,76 +1,31 @@
-From: "pflovv" <pflovv@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_codex_0.142.3_=E2=86=92_0.144.0?=
-Date: Thu, 09 Jul 2026 21:21:51 +0000
-Message-ID: <540114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.0.1 -> 3.0.2
+Date: Thu, 09 Jul 2026 21:24:50 +0000
+Message-ID: <540106.c4929669714@nixpkgs.nixlore.dev>
+In-Reply-To: <540106@nixpkgs.nixlore.dev>
+References: <540106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540114
-X-GitHub-Login: pflovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540106#issuecomment-4929669714
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-codex
-
-### Upstream version
-
-0.144.0
-
-### Nixpkgs version
-
-26.11
-
-### Changelog
-
-https://github.com/openai/codex/releases
-
-### Additional context
-
-GPT-5.6 can be selected explicitly with:
-
-codex --model gpt-5.6
-
-However, with Codex 0.142.3, GPT-5.6 does not appear in the TUI /model selector. Upstream releases after 0.142.3 contain model-catalog updates and GPT-5.6-related support.
-
-Updating the Nixpkgs package should provide the current model catalog and other recent fixes.
-
-Current behavior
-$ codex --version
-codex-cli 0.142.3
-codex --model gpt-5.6 works.
-GPT-5.6 is absent from the /model picker.
-Expected behavior
-
-NixOS users should be able to install Codex 0.144.0 and select available GPT-5.6 models through the TUI model picker.
-
-### Notify maintainers
-
-@delafthi @jeafleohj @malo
+Command: `nixpkgs-review pr 540106 --additional-package immich.tests`
+Commit: `97b6eb4a45478a61fa8435f806497ea4b6957cd7`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 5 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/540114
+- immich
+- immich-cli
+- immich-machine-learning
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
