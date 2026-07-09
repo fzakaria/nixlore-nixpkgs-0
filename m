@@ -1,19 +1,20 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 13.27.4 -> 13.28.0
-Date: Thu, 09 Jul 2026 08:05:26 +0000
-Message-ID: <539699.r4661111467@nixpkgs.nixlore.dev>
-In-Reply-To: <539699@nixpkgs.nixlore.dev>
-References: <539699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: remove passthru test specific to x86_64-darwin
+Date: Thu, 09 Jul 2026 08:05:48 +0000
+Message-ID: <539778.c4922959475@nixpkgs.nixlore.dev>
+In-Reply-To: <539778@nixpkgs.nixlore.dev>
+References: <539778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539699#pullrequestreview-4661111467
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539778#issuecomment-4922959475
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Command: `nixpkgs-review pr 539778`
+Commit: `a83c26d937e8e4566107386a77ca72dfbd578ced`
