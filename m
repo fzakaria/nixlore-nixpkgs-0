@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.grafana_grafana: 4.39.0 -> 4.40.1
-Date: Thu, 09 Jul 2026 22:54:25 +0000
-Message-ID: <539955.merged.1783637665@nixpkgs.nixlore.dev>
-In-Reply-To: <539955@nixpkgs.nixlore.dev>
-References: <539955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.51.0 -> 1.52.0
+Date: Thu, 09 Jul 2026 22:56:17 +0000
+Message-ID: <540018.merged.1783637777@nixpkgs.nixlore.dev>
+In-Reply-To: <540018@nixpkgs.nixlore.dev>
+References: <540018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540018
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca46795e66a5235bf0558dcffba0f33c394cdb26.
+Merged into master as 575d21e22fcebdfdead2806cd0433cf608b37e2d.
