@@ -1,51 +1,108 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.heretic-llm: fix build, bump
-Date: Thu, 09 Jul 2026 22:42:20 +0000
-Message-ID: <540135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.heretic-llm: 1.2.0 -> 1.4.0
+Date: Thu, 09 Jul 2026 22:42:21 +0000
+Message-ID: <540135.patch.6100a7c743fc@nixpkgs.nixlore.dev>
+In-Reply-To: <540135@nixpkgs.nixlore.dev>
+References: <540135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540135/commits/6100a7c743fc30c31a931aeae857bae4f8421588
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Changelog: https://github.com/p-e-w/heretic/compare/v1.2.0...v1.4.0
 
-Related: https://github.com/NixOS/nixpkgs/pull/540127
-
-https://github.com/p-e-w/heretic/compare/v1.2.0...v1.4.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540135
-base-commit: c91edb2263ca7fec4d4034dfb1f55c3b279c2fd9
+ .../python-modules/heretic-llm/default.nix    | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/heretic-llm/default.nix b/pkgs/development/python-modules/heretic-llm/default.nix
+index fb7a05c08439..df322e60aca3 100644
+--- a/pkgs/development/python-modules/heretic-llm/default.nix
++++ b/pkgs/development/python-modules/heretic-llm/default.nix
+@@ -1,39 +1,44 @@
+ {
+   lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  uv-build,
+   accelerate,
+   bitsandbytes,
+-  buildPythonPackage,
+   datasets,
+-  fetchFromGitHub,
+-  # geom-median,
+   hf-transfer,
+   huggingface-hub,
+   imageio,
++  immutabledict,
+   kernels,
++  langdetect,
++  lm-eval,
+   matplotlib,
+   numpy,
+   optuna,
+-  # pacmap,
+   peft,
+   psutil,
++  py-cpuinfo,
+   pydantic-settings,
+   questionary,
+   rich,
+   scikit-learn,
++  tomli-w,
+   transformers,
+-  uv-build,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "heretic-llm";
+-  version = "1.2.0";
++  version = "1.4.0";
+   pyproject = true;
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "p-e-w";
+     repo = "heretic";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KmqbOAOII1SP7wpdvGxtzQJt5NmlnF/o99NuZ21vO0s=";
++    hash = "sha256-jIWvHRsRo4wtos+2oNA8n0kz0GPLb03qEFsOQKTuMo8=";
+   };
+ 
+   postPatch = ''
+@@ -42,7 +47,11 @@ buildPythonPackage (finalAttrs: {
+   '';
+ 
+   pythonRelaxDeps = [
++    "datasets"
+     "huggingface-hub"
++    "peft"
++    "pydantic-settings"
++    "rich"
+     "transformers"
+   ];
+ 
+@@ -54,13 +63,18 @@ buildPythonPackage (finalAttrs: {
+     datasets
+     hf-transfer
+     huggingface-hub
++    immutabledict
+     kernels
++    langdetect
++    lm-eval
+     optuna
+     peft
+     psutil
++    py-cpuinfo
+     pydantic-settings
+     questionary
+     rich
++    tomli-w
+     transformers
+   ];
+ 
