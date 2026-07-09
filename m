@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.4.4 -> 0.4.8
-Date: Thu, 09 Jul 2026 08:18:37 +0000
-Message-ID: <539683.c4923059550@nixpkgs.nixlore.dev>
-In-Reply-To: <539683@nixpkgs.nixlore.dev>
-References: <539683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-time: 2026.6.16 -> 2026.7.4
+Date: Thu, 09 Jul 2026 08:20:53 +0000
+Message-ID: <539731.merged.1783585253@nixpkgs.nixlore.dev>
+In-Reply-To: <539731@nixpkgs.nixlore.dev>
+References: <539731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539683#issuecomment-4923059550
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539731
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If @fabaff doesn't object, I'd say it's fine to do it in this PR (separate commit though).
+Merged into master as c0a2d93045a4f173459f15f75e497b44a6d5ccb6.
