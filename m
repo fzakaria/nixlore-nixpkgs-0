@@ -1,42 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Hussainity" <Hussainity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.httplib2: 0.31.1 -> 0.32.0
-Date: Thu, 09 Jul 2026 17:35:47 +0000
-Message-ID: <540067.patch.8cdacbe386eb@nixpkgs.nixlore.dev>
-In-Reply-To: <540067@nixpkgs.nixlore.dev>
-References: <540067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix OP-TEE Test: Adjust kernel + ram offsets, include kernel module
+Date: Thu, 09 Jul 2026 17:39:13 +0000
+Message-ID: <540068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540067/commits/8cdacbe386ebd5c6d95fc05d4a7f8096a15aadf5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540068
+X-GitHub-Login: Hussainity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/httplib2/httplib2/compare/v0.31.1...v0.32.0
+This PR fixes the broken OP-TEE test by adjusting the RAM and Kernel offsets to facilitate a larger NixOS and explicitly includes OP-TEE as a kernel module.
 
-Changelog: https://github.com/httplib2/httplib2/blob/v0.32.0/CHANGELOG
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/httplib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-index 5d5156adb042..bd7d596cecdc 100644
---- a/pkgs/development/python-modules/httplib2/default.nix
-+++ b/pkgs/development/python-modules/httplib2/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "httplib2";
--  version = "0.31.1";
-+  version = "0.32.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "httplib2";
-     repo = "httplib2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1OO3BNtOGJxV9L34C60CHv95LLH9Ih1lY0zQUD4wrnc=";
-+    hash = "sha256-l+E3cADVb81SN3ME8qUqI8dfmT2e7S6p0nWOCu3CQWE=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/540068
+base-commit: 03cc2d5252cb8349270515e8d37b81f096d208e8
