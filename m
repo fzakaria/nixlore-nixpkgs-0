@@ -1,44 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kolmodin" <kolmodin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lakectl: 1.82.0 -> 1.83.0
-Date: Thu, 09 Jul 2026 16:48:58 +0000
-Message-ID: <540053.patch.d635569d6639@nixpkgs.nixlore.dev>
-In-Reply-To: <540053@nixpkgs.nixlore.dev>
-References: <540053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.309.1 -> 0.311.1
+Date: Thu, 09 Jul 2026 16:49:55 +0000
+Message-ID: <539623.c4927520531@nixpkgs.nixlore.dev>
+In-Reply-To: <539623@nixpkgs.nixlore.dev>
+References: <539623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540053/commits/d635569d6639f4f4744fb5cc8a1d70fcb259eceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539623#issuecomment-4927520531
+X-GitHub-Login: kolmodin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lakectl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I guess the build wasn't sandboxed when I didn't have kvm, and the tests must have succeeded?
+Now that I've enabled virtualization again, those three tests fail for me as well (even though, as I understand, the virtualization isn't used).
 
-diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-index f4805328c3d8..379e89bf9e3a 100644
---- a/pkgs/by-name/la/lakectl/package.nix
-+++ b/pkgs/by-name/la/lakectl/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "lakectl";
--  version = "1.82.0";
-+  version = "1.83.0";
- 
-   src = fetchFromGitHub {
-     owner = "treeverse";
-     repo = "lakeFS";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-78M0625BhNPx8q2+x2tVzngmF5OmYa9ACDIeRr0qNrc=";
-+    hash = "sha256-5/2iI5/87x+VJ1MbYw7zPEDeTm1XVuLmSsI6KssRGRE=";
-   };
- 
-   subPackages = [ "cmd/lakectl" ];
-   proxyVendor = true;
--  vendorHash = "sha256-VjFfzVf2cmS+ZYdAnouLejQwwCbkv/mgHAcrTQ6taZE=";
-+  vendorHash = "sha256-UNDIqP79CG2+M8HKkHT1l7X2/Dt6YDTQzADR5T7klUg=";
- 
-   ldflags = [
-     "-s"
+I've added the three tests to the skip list and now the package builds for me again, also the `evcc.tests.evcc`.
