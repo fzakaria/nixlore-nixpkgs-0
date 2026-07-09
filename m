@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jack-passthrough: cleanup, change version to be 0-unstable format, add nix-update-script, add maintainer l1npengtul
-Date: Wed, 01 Jul 2026 13:17:36 +0000
-Message-ID: <454885.merged.1782911856@nixpkgs.nixlore.dev>
-In-Reply-To: <454885@nixpkgs.nixlore.dev>
-References: <454885@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_linuxKernel.packages.linux=5F6=5F16.drbd_9.?= =?utf-8?q?2.12_=E2=86=92_9.2.15?=
+Date: Thu, 09 Jul 2026 06:08:14 +0000
+Message-ID: <454752.c4922073792@nixpkgs.nixlore.dev>
+In-Reply-To: <454752@nixpkgs.nixlore.dev>
+References: <454752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454885
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454752#issuecomment-4922073792
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a6f0fe5442349fc15b6eb956b25d4b2fc21619.
+Done in #436173 and #455346
