@@ -1,29 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lizzieyzy: init at 2.5.3
-Date: Thu, 09 Jul 2026 13:08:27 +0000
-Message-ID: <537115.rc3551812182@nixpkgs.nixlore.dev>
-In-Reply-To: <537115.patch.4e45d0e051e7@nixpkgs.nixlore.dev>
-References: <537115@nixpkgs.nixlore.dev> <537115.patch.4e45d0e051e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
+Date: Thu, 09 Jul 2026 14:55:08 +0000
+Message-ID: <537215.c4926409111@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537115#discussion_r3551812182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-4926409111
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lizzieyzy/package.nix b/pkgs/by-name/li/lizzieyzy/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "yzyray";
-> +    repo = "lizzieyzy";
-> +    tag = "${finalAttrs.version}";
-> +    hash = "sha256-CVRJww1wNO9Ofpq7tu1SpcNL0c4WryhbMeLr2vH6IjQ=";
-> +  };
-> +
-> +  mvnHash = "sha256-Lc6JO0c8QCQVjWxNFydyi16JHVnq35B1XGuJ+Qlb3Ck=";
-
-```suggestion
-  mvnHash = "sha256-07i0HLG00utWEpOF6F1g3pK0yN0QSzZo5ZNBbQgfuPY=";
-```
+The cowork VM is not starting for me:
+https://github.com/user-attachments/assets/6cf2539b-be31-4242-b52c-96c6664c2621
