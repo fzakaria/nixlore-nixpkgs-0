@@ -1,37 +1,50 @@
-From: "mityu" <mityu.mail@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satysfi: fix the ipaexfont is not bundled properly
-Date: Thu, 09 Jul 2026 05:58:11 +0000
-Message-ID: <539832.patch.a171f0f221cf@nixpkgs.nixlore.dev>
-In-Reply-To: <539832@nixpkgs.nixlore.dev>
-References: <539832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.204 -> 2.1.205
+Date: Thu, 09 Jul 2026 05:58:46 +0000
+Message-ID: <539827.c4922017850@nixpkgs.nixlore.dev>
+In-Reply-To: <539827@nixpkgs.nixlore.dev>
+References: <539827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539832/commits/a171f0f221cf4d45c41fb7749aa975f0b3eabfcd
-X-GitHub-Login: mityu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539827#issuecomment-4922017850
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ipaexfont package, which is an runtime depnedency of SATySFi,
-changed their font installation path at this commit:
-https://github.com/NixOS/nixpkgs/commit/af30ee15afe6cdb141d59f4827dba9b074666e93
+## :white_check_mark: `nixpkgs-review` result
 
-This commit catches up with the change and make the ipaexfont be
-bundled with the SATySFi package properly again.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539827`
+Commit: [`d1f5fef2ab751be79b80f6a2324b6ea69ed5cd3a`](https://github.com/NixOS/nixpkgs/commit/d1f5fef2ab751be79b80f6a2324b6ea69ed5cd3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1f5fef2ab751be79b80f6a2324b6ea69ed5cd3a..pull/539827/head))
+Merge: [`118addc05072459ee9dfea1ec7637bdb45c4f464`](https://github.com/NixOS/nixpkgs/commit/118addc05072459ee9dfea1ec7637bdb45c4f464)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/28997281337/attempts/1
+
 ---
- pkgs/by-name/sa/satysfi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sa/satysfi/package.nix b/pkgs/by-name/sa/satysfi/package.nix
-index fe7d71c8b4be..f4887ec115fc 100644
---- a/pkgs/by-name/sa/satysfi/package.nix
-+++ b/pkgs/by-name/sa/satysfi/package.nix
-@@ -79,7 +79,7 @@ ocamlPackages.buildDunePackage {
-     mkdir -p $out/share/satysfi/dist/fonts
-     cp -r lib-satysfi/dist/ $out/share/satysfi/
-     cp -r \
--      ${ipaexfont}/share/fonts/opentype/* \
-+      ${ipaexfont}/share/fonts/truetype/* \
-       ${lmodern}/share/fonts/opentype/public/lm/* \
-       ${lmmath}/share/fonts/opentype/latinmodern-math.otf \
-       ${junicode}/share/fonts/truetype/Junicode-{Bold,BoldItalic,Italic}.ttf \
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
