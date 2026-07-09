@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlcplus: 5.0.0 -> 5.1.0
-Date: Sun, 05 Jul 2026 18:13:38 +0000
-Message-ID: <484227.closed.1783275218@nixpkgs.nixlore.dev>
-In-Reply-To: <484227@nixpkgs.nixlore.dev>
-References: <484227@nixpkgs.nixlore.dev>
+Subject: Re: prefetch-npm-deps: fails with `file:` dependencies
+Date: Thu, 09 Jul 2026 23:47:29 +0000
+Message-ID: <484067.c4930576196@nixpkgs.nixlore.dev>
+In-Reply-To: <484067@nixpkgs.nixlore.dev>
+References: <484067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484227
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484067#issuecomment-4930576196
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed with #484423
