@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xdg-desktop-portal-cosmic: migrate from make to just
-Date: Thu, 09 Jul 2026 10:42:53 +0000
-Message-ID: <539922.c4924195159@nixpkgs.nixlore.dev>
-In-Reply-To: <539922@nixpkgs.nixlore.dev>
-References: <539922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.arwn-client: init at 0.2.1
+Date: Thu, 09 Jul 2026 10:43:44 +0000
+Message-ID: <539746.merged.1783593824@nixpkgs.nixlore.dev>
+In-Reply-To: <539746@nixpkgs.nixlore.dev>
+References: <539746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539922#issuecomment-4924195159
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539746
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, #537256 isn't backported yet.
+Merged into master as 4e120e44e397fb263e25a9731194d5f30fbee193.
