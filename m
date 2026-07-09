@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tsx: update homepage
-Date: Thu, 09 Jul 2026 15:10:58 +0000
-Message-ID: <538881.rc3552707048@nixpkgs.nixlore.dev>
-In-Reply-To: <538881.patch.06081dce2708@nixpkgs.nixlore.dev>
-References: <538881@nixpkgs.nixlore.dev> <538881.patch.06081dce2708@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 15:11:36 +0000
+Message-ID: <538881.rc3552711455@nixpkgs.nixlore.dev>
+In-Reply-To: <538881.rc3552707048@nixpkgs.nixlore.dev>
+References: <538881@nixpkgs.nixlore.dev> <538881.rc3552707048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538881#discussion_r3552707048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538881#discussion_r3552711455
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  doCheck = false;
 > +  checkPhase = ''
 
-please `runHook` the `preCheck` and `postCheck` hooks
+you likely have to set `doCheck=true` as well
