@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lobroc" <lobroc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 12.8.1 -> 12.10.0
-Date: Mon, 06 Jul 2026 01:38:58 +0000
-Message-ID: <489972.merged.1783301938@nixpkgs.nixlore.dev>
-In-Reply-To: <489972@nixpkgs.nixlore.dev>
-References: <489972@nixpkgs.nixlore.dev>
+Subject: Re: Podman 6.0: BoltDB removal and SQLite migration plan
+Date: Thu, 09 Jul 2026 12:52:39 +0000
+Message-ID: <489717.c4925239338@nixpkgs.nixlore.dev>
+In-Reply-To: <489717@nixpkgs.nixlore.dev>
+References: <489717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489972
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489717#issuecomment-4925239338
+X-GitHub-Login: lobroc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95e7ef5ed77baf8e2939ff3770b9eb02632389fe.
+Greetings. The current version mismatch with netavark/aardvark-dns means that all podman networks are currently broken when using the unstable channel (existing or new setups).
