@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fireworks-ai: relax pydantic dependency
-Date: Thu, 09 Jul 2026 14:38:54 +0000
-Message-ID: <539743.r4663982046@nixpkgs.nixlore.dev>
-In-Reply-To: <539743@nixpkgs.nixlore.dev>
-References: <539743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.27.4 -> 2.28.6
+Date: Thu, 09 Jul 2026 14:39:10 +0000
+Message-ID: <539999.merged.1783607950@nixpkgs.nixlore.dev>
+In-Reply-To: <539999@nixpkgs.nixlore.dev>
+References: <539999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539743#pullrequestreview-4663982046
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539999
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into release-26.05 as 5686d80163cac7e6d1fac256de1add4adcae7ba4.
