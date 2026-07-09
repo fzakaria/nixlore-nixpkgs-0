@@ -1,51 +1,39 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_temporal:_1.30.5_=E2=86=92?= =?utf-8?q?_1.30.6?=
-Date: Thu, 09 Jul 2026 09:49:40 +0000
-Message-ID: <539919@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_temporal:_1.30.5_=E2=86=92_1.30.6?=
+Date: Thu, 09 Jul 2026 09:49:41 +0000
+Message-ID: <539919.patch.e173efe4c2ad@nixpkgs.nixlore.dev>
+In-Reply-To: <539919@nixpkgs.nixlore.dev>
+References: <539919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539919/commits/e173efe4c2ad08178a0dffd6de548d03b6012337
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/temporalio/temporal/releases/tag/v1.30.6
-
 Not-cherry-picked-because: minor version bump
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539919
-base-commit: b121b09d9269abd2da6a3c9bde5a14364e7e0bae
+ pkgs/by-name/te/temporal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/te/temporal/package.nix b/pkgs/by-name/te/temporal/package.nix
+index 13f51d2a3278..e19eb4c71187 100644
+--- a/pkgs/by-name/te/temporal/package.nix
++++ b/pkgs/by-name/te/temporal/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "temporal";
+-  version = "1.30.5";
++  version = "1.30.6";
+ 
+   src = fetchFromGitHub {
+     owner = "temporalio";
+     repo = "temporal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Uw1E1GcLtIo1XZea/tb1TnbIk9O4Mf2NaCpDwUIfSak=";
++    hash = "sha256-qCETjbz6FTSb7OB4lUgjPB6lQapX4thUD6JF1oT3+x4=";
+   };
+ 
+   vendorHash = "sha256-5++ETJgWDVveUxb2QZL5AUQG8/8QNVx5iS/NBjoacCY=";
