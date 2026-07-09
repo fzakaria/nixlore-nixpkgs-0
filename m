@@ -1,92 +1,34 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.74.3 -> 1.74.4
-Date: Thu, 09 Jul 2026 15:49:24 +0000
-Message-ID: <539986.c4926992501@nixpkgs.nixlore.dev>
-In-Reply-To: <539986@nixpkgs.nixlore.dev>
-References: <539986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
+Date: Thu, 09 Jul 2026 15:51:46 +0000
+Message-ID: <540017.rc3552992605@nixpkgs.nixlore.dev>
+In-Reply-To: <540017.rc3552711248@nixpkgs.nixlore.dev>
+References: <540017@nixpkgs.nixlore.dev> <540017.rc3552711248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539986#issuecomment-4926992501
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017#discussion_r3552992605
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
+> @@ -13,18 +13,14 @@ def system_tempdir(path: Path) -> typing.Generator[None]:
+> [...]
+>      tempfile.tempdir = None
+> -
+> -    og_tmpdir = os.environ.get("TMPDIR")
+> +    og_tmpdir = tempfile.gettempdir()
+>  
+>      try:
+> -        os.environ["TMPDIR"] = str(path)
+> +        tempfile.tempdir = path
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+Ah, yeah, I must have. Looks good now.
 
-Command: `nixpkgs-review pr 539986`
-Commit: [`8c2f0522931d4c9cd6d206c969fd4cefdbdda73d`](https://github.com/NixOS/nixpkgs/commit/8c2f0522931d4c9cd6d206c969fd4cefdbdda73d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c2f0522931d4c9cd6d206c969fd4cefdbdda73d..pull/539986/head))
-Merge: [`233298540abc5f13d9ffbfcecdba2c0bd9421494`](https://github.com/NixOS/nixpkgs/commit/233298540abc5f13d9ffbfcecdba2c0bd9421494)
+Only note is a possible type inconsistency: we're now setting `tempfile.tempdir` to a `Path`, whereas previously it was a `str`. I personally would prefer not to find out if there are any subtle issues with that. In other words:
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29028124589/attempts/1
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- resticprofile
-
-  :white_check_mark: 14 packages built:
-
-- backrest
-- celeste
-- deja-dup
-- git-annex-remote-rclone
-- librclone
-- ludusavi
-- prometheus-restic-exporter
-- python313Packages.rclone-python
-- python314Packages.rclone-python
-- rclone
-- redu
-- restic
-- restic-browser
-- restique
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- resticprofile
-
-  :white_check_mark: 14 packages built:
-
-- backrest
-- celeste
-- deja-dup
-- git-annex-remote-rclone
-- librclone
-- ludusavi
-- prometheus-restic-exporter
-- python313Packages.rclone-python
-- python314Packages.rclone-python
-- rclone
-- redu
-- restic
-- restic-browser
-- restique
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- celeste
-- resticprofile
-- restique
-
-  :white_check_mark: 9 packages built:
-
-- backrest
-- git-annex-remote-rclone
-- librclone
-- prometheus-restic-exporter
-- python313Packages.rclone-python
-- python314Packages.rclone-python
-- rclone
-- redu
-- restic
+```suggestion
+        tempfile.tempdir = str(path)
+```
