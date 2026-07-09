@@ -1,33 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.91.180 -> 1.92.134
-Date: Thu, 09 Jul 2026 13:44:17 +0000
-Message-ID: <538140.r4663500323@nixpkgs.nixlore.dev>
-In-Reply-To: <538140@nixpkgs.nixlore.dev>
-References: <538140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.27.4 -> 2.28.6
+Date: Thu, 09 Jul 2026 13:48:09 +0000
+Message-ID: <538333.c4925702750@nixpkgs.nixlore.dev>
+In-Reply-To: <538333@nixpkgs.nixlore.dev>
+References: <538333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538140#pullrequestreview-4663500323
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538333#issuecomment-4925702750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@wrbbz wants to merge this PR.
 
-Browsed a few pages, seems fine.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrbbz is a maintainer of all touched packages on the master branch.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538140`
-Commit: `5aad7d5e0b7c0917675eef403a6a8a558bd636a3`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
