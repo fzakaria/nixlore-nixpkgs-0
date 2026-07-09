@@ -1,48 +1,40 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/42] rPackages.R2SWF: mostly fix dependencies
-Date: Thu, 09 Jul 2026 14:50:09 +0000
-Message-ID: <540016.patch.c048f1794e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/42] rPackages.RGtk2: mostly fix dependencies
+Date: Thu, 09 Jul 2026 14:50:10 +0000
+Message-ID: <540016.patch.d8b9df54a6da@nixpkgs.nixlore.dev>
 In-Reply-To: <540016@nixpkgs.nixlore.dev>
 References: <540016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016/commits/c048f1794e92a8b6edec1afa491ed89956c44912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016/commits/d8b9df54a6da085312bdd3d5b4699038eaf1c1d5
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/r-modules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 985b9bb2494b..ac791c4cfd94 100644
+index ac791c4cfd94..ec41c0848036 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -697,11 +697,7 @@ let
-       cargo
-       rustc
+@@ -732,7 +732,7 @@ let
+       cmake
+       pkg-config
      ];
--    R2SWF = with pkgs; [
--      zlib
--      libpng
--      freetype.dev
--    ];
-+    R2SWF = [ pkgs.pkg-config ];
-     RAppArmor = [ pkgs.libapparmor ];
-     rapportools = [ pkgs.which ];
-     rapport = [ pkgs.which ];
-@@ -1168,7 +1164,11 @@ let
-       zstd.dev
+-    RGtk2 = [ pkgs.gtk2.dev ];
++    RGtk2 = [ pkgs.pkg-config ];
+     rhdf5 = [ pkgs.zlib ];
+     Rhdf5lib = with pkgs; [
+       cmake
+@@ -1177,7 +1177,7 @@ let
+       freetype.dev
+       libpng.dev
      ];
-     RCurl = [ pkgs.curl.dev ];
--    R2SWF = [ pkgs.pkg-config ];
-+    R2SWF = with pkgs; [
-+      zlib
-+      libpng
-+      freetype
-+    ];
-     rDEA = [ pkgs.glpk ];
-     rgl = with pkgs; [
-       libGLU
+-    RGtk2 = [ pkgs.pkg-config ];
++    RGtk2 = [ pkgs.gtk2 ];
+     RProtoBuf = with pkgs; [
+       protobuf
+       abseil-cpp
