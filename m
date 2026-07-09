@@ -1,18 +1,27 @@
-From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] surfshark: init
-Date: Thu, 09 Jul 2026 00:23:01 +0000
-Message-ID: <498676.c4920359120@nixpkgs.nixlore.dev>
-In-Reply-To: <498676@nixpkgs.nixlore.dev>
-References: <498676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sift-rs: add package for rupurt/sift
+Date: Thu, 09 Jul 2026 14:42:38 +0000
+Message-ID: <498569.rc3552494499@nixpkgs.nixlore.dev>
+In-Reply-To: <498569.patch.d4e349b17ba7@nixpkgs.nixlore.dev>
+References: <498569@nixpkgs.nixlore.dev> <498569.patch.d4e349b17ba7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498676#issuecomment-4920359120
-X-GitHub-Login: SUBHAM-ROY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498569#discussion_r3552494499
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FazalAAli , thanks for responding. Yeah I have no problems with flatpak too. 
-But I if I have to use a flatpak with all the bloated runtimes while being on NixOS, that's a shame. 
-Right now I am using the openvpn configs for Surfshark directly with the NetworkManager plugin. 
-But if this is actually working fine, would be great if we could get this in.
+> diff --git a/pkgs/by-name/si/sift-rs/package.nix b/pkgs/by-name/si/sift-rs/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    repo = "sift";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-1ngTLt5whz5NT2aklwPnx7PaR9iUfq8niHtMWUXbnSU=";
+> +  };
+> +
+> +  cargoHash = "sha256-/1HbCyTl6uEmzxEqLxzQKyC6zqIx7RkPbewbKBwXTqw=";
+> +
+> +  doCheck = false;
+
+Please add a comment why the tests are not run.
