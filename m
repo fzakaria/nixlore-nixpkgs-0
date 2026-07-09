@@ -1,15 +1,24 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komari-agent: 1.2.13 -> Snapshot-2607081305
-Date: Thu, 09 Jul 2026 13:50:45 +0000
-Message-ID: <539938.closed.1783605045@nixpkgs.nixlore.dev>
-In-Reply-To: <539938@nixpkgs.nixlore.dev>
-References: <539938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] brave: 1.91.180 -> 1.92.134
+Date: Thu, 09 Jul 2026 13:51:00 +0000
+Message-ID: <539998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539938
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-26.05`, triggered by a label in #538140.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/539998
+base-commit: d66ad4ef25bb747914c76eb7978b127391157bc2
