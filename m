@@ -1,49 +1,70 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
-Date: Thu, 09 Jul 2026 14:53:36 +0000
-Message-ID: <540017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
+Date: Thu, 09 Jul 2026 14:53:37 +0000
+Message-ID: <540017.patch.b4be96f0f037@nixpkgs.nixlore.dev>
+In-Reply-To: <540017@nixpkgs.nixlore.dev>
+References: <540017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017/commits/b4be96f0f0374a3f4a37b505f351d03c16c53989
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe fix this issue? https://github.com/NixOS/nixpkgs/issues/539644.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540017
-base-commit: 1f3bd8b7ab5cfbca0ccc303911f6f094aa1b6322
+ .../nixos-rebuild-ng/src/tests/test_tmpdir.py | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
+index 5735e7b979f3..4ade9fd9b34f 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
+@@ -8,23 +8,15 @@ from nixos_rebuild.tmpdir import MAX_TMPDIR_LENGTH, make_tmpdir
+ 
+ 
+ @contextlib.contextmanager
+-def system_tempdir(path: Path) -> typing.Generator[None]:
+-    path.mkdir(exist_ok=True)
+-
+-    # `tempfile` caches the tempdir, you must clear it for it to recompute.
+-    tempfile.tempdir = None
+-
+-    og_tmpdir = os.environ.get("TMPDIR")
+-
++def tempfile_tempdir(path: str) -> typing.Generator[None]:
++    Path(path).mkdir(exist_ok=True)
+     try:
+-        os.environ["TMPDIR"] = str(path)
+-        assert Path(tempfile.gettempdir()) == path
++        og_tmpdir = tempfile.tempdir
++        tempfile.tempdir = path
++        assert tempfile.gettempdir() == path
+         yield
+     finally:
+-        if og_tmpdir is None:
+-            del os.environ["TMPDIR"]
+-        else:
+-            os.environ["TMPDIR"] = og_tmpdir
++        tempfile.tempdir = og_tmpdir
+ 
+ 
+ def test_make_tmpdir() -> None:
+@@ -36,7 +28,7 @@ def test_make_tmpdir() -> None:
+     assert len(os.fsencode(str(tmp))) <= MAX_TMPDIR_LENGTH
+ 
+     # Test with a short system temp dir. We should use it unmodified.
+-    with system_tempdir(Path("/tmp/not-too-long")):
++    with tempfile_tempdir("/tmp/not-too-long"):
+         tmpdir = make_tmpdir()
+         tmp = Path(tmpdir.name)
+ 
+@@ -47,7 +39,7 @@ def test_make_tmpdir() -> None:
+     # Test with a long system temp dir. We should ignore
+     # it and fall back to something short enough for OpenSSH to
+     # create sockets in.
+-    with system_tempdir(Path("/tmp/long" + ("g" * MAX_TMPDIR_LENGTH))):
++    with tempfile_tempdir("/tmp/long" + ("g" * MAX_TMPDIR_LENGTH)):
+         tmpdir = make_tmpdir()
+         tmp = Path(tmpdir.name)
+ 
