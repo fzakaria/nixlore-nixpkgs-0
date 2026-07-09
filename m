@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-20 -> 0-unstable-2026-05-29
-Date: Thu, 09 Jul 2026 02:13:56 +0000
-Message-ID: <525823.c4920940971@nixpkgs.nixlore.dev>
-In-Reply-To: <525823@nixpkgs.nixlore.dev>
-References: <525823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
+Date: Thu, 09 Jul 2026 15:16:53 +0000
+Message-ID: <525702.c4926671478@nixpkgs.nixlore.dev>
+In-Reply-To: <525702@nixpkgs.nixlore.dev>
+References: <525702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525823#issuecomment-4920940971
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#issuecomment-4926671478
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539791
+@SuperSandro2000 Bump just in case you need anything else added here.
