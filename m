@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qrzbing" <qrzbing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pikpaktui: init at 0.0.56
-Date: Thu, 09 Jul 2026 01:06:17 +0000
-Message-ID: <538325.c4920567347@nixpkgs.nixlore.dev>
-In-Reply-To: <538325@nixpkgs.nixlore.dev>
-References: <538325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picgo: 2.5.3 -> 3.0.0
+Date: Thu, 09 Jul 2026 03:32:09 +0000
+Message-ID: <538234.c4921317148@nixpkgs.nixlore.dev>
+In-Reply-To: <538234@nixpkgs.nixlore.dev>
+References: <538234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538325#issuecomment-4920567347
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538234#issuecomment-4921317148
+X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7204
+Close due to #539811
