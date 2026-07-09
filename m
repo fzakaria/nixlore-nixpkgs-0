@@ -1,15 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: fix command sandbox on Linux
-Date: Wed, 08 Jul 2026 01:57:52 +0000
-Message-ID: <526033.r4650305166@nixpkgs.nixlore.dev>
-In-Reply-To: <526033@nixpkgs.nixlore.dev>
-References: <526033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-05-20 -> 0-unstable-2026-05-29
+Date: Thu, 09 Jul 2026 02:13:56 +0000
+Message-ID: <525823.c4920940971@nixpkgs.nixlore.dev>
+In-Reply-To: <525823@nixpkgs.nixlore.dev>
+References: <525823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526033#pullrequestreview-4650305166
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525823#issuecomment-4920940971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly not sure about the logic of the change atm, here's just some code related things though.
+Successfully created backport PR for `release-26.05`:
+- #539791
