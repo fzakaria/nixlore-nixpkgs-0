@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-secp256k1-cardano: 0.2.3 -> 0.2.4
-Date: Mon, 06 Jul 2026 01:16:56 +0000
-Message-ID: <440813.closed.1783300616@nixpkgs.nixlore.dev>
-In-Reply-To: <440813@nixpkgs.nixlore.dev>
-References: <440813@nixpkgs.nixlore.dev>
+Subject: Re: Replace CoreUtils in Stdenv with Uutils-CoreUtils in stdenv and other tools
+Date: Thu, 09 Jul 2026 14:49:47 +0000
+Message-ID: <440833.c4926346494@nixpkgs.nixlore.dev>
+In-Reply-To: <440833@nixpkgs.nixlore.dev>
+References: <440833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440813
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440833#issuecomment-4926346494
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am a uutils user, but I don't think it should be made the default just yet, even if the test suite pass has improved significantly nowadays
+
+However, it can and should be made an option (if not now, it would eventually be anyway)
