@@ -1,32 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{parfive, drms, sunpy}: fixes
-Date: Thu, 09 Jul 2026 19:12:52 +0000
-Message-ID: <539760.c4928665019@nixpkgs.nixlore.dev>
-In-Reply-To: <539760@nixpkgs.nixlore.dev>
-References: <539760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 4.3.11 -> 4.4.2
+Date: Thu, 09 Jul 2026 19:15:51 +0000
+Message-ID: <539968.merged.1783624551@nixpkgs.nixlore.dev>
+In-Reply-To: <539968@nixpkgs.nixlore.dev>
+References: <539968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539760#issuecomment-4928665019
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539760 --checkout commit`
-Commit: `78df2e6667ceebc3b5f5ea652f1f52813763840b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.drms
-- python313Packages.parfive
-- python313Packages.sunpy
-- python314Packages.drms
-- python314Packages.parfive
-- python314Packages.sunpy
+Merged into master as 476cafc7099f3e0f59f9f360b5e831223bf5ade1.
