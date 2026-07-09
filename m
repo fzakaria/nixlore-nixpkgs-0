@@ -1,30 +1,27 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.majutsu: init at 0.6.0-unstable-2026-07-09
-Date: Thu, 09 Jul 2026 17:41:59 +0000
-Message-ID: <540007.rc3553638029@nixpkgs.nixlore.dev>
-In-Reply-To: <540007.patch.23cfb4e2f481@nixpkgs.nixlore.dev>
-References: <540007@nixpkgs.nixlore.dev> <540007.patch.23cfb4e2f481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 15.0.3 -> 15.0.4
+Date: Thu, 09 Jul 2026 17:43:58 +0000
+Message-ID: <539984.c4927952907@nixpkgs.nixlore.dev>
+In-Reply-To: <539984@nixpkgs.nixlore.dev>
+References: <539984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540007#discussion_r3553638029
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539984#issuecomment-4927952907
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/majutsu/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/majutsu/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
-> +
-> +  meta = {
-> +    description = "Magit for jujutsu";
-> +    homepage = "https://github.com/0WD0/majutsu";
-> +    maintainers = with lib.maintainers; [ shunueda ];
-> +    license = with lib.licenses; [
+Found the relevant failure by `nixpkgs-review-gha`:
 
-(non-blocking comment)
+```
+vm-test-run-forgejo-sqlite3> server # [  104.022872] systemd[1]: run-user-998.mount: Deactivated successfully.
+vm-test-run-forgejo-sqlite3> server # [  104.032672] systemd[1]: user-runtime-dir@998.service: Deactivated successfully.
+vm-test-run-forgejo-sqlite3> server # [  104.037843] systemd[1]: Stopped User Runtime Directory /run/user/998.
+vm-test-run-forgejo-sqlite3> server # Error: Failed to get GID for forgejo
+vm-test-run-forgejo-sqlite3> server # 
+vm-test-run-forgejo-sqlite3> server # Caused by:
+vm-test-run-forgejo-sqlite3> server #     Unknown object '/org/freedesktop/login1/user/_998'.
+```
 
-@jian-lin, what’s your take on the usage of `with lib.maintainers` and/or `with lib.licenses` vs.  full prefixes?
-TIA!
+But I agree, it's most likely not a forgejo problem at all...
