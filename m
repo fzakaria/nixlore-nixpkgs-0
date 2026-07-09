@@ -1,50 +1,45 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] livekit-libwebrtc: link with lld on darwin, fix compiler warnings
-Date: Thu, 09 Jul 2026 08:23:03 +0000
-Message-ID: <539857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] livekit-libwebrtc: fix compiler warnings
+Date: Thu, 09 Jul 2026 08:23:04 +0000
+Message-ID: <539857.patch.34923d91a9e2@nixpkgs.nixlore.dev>
+In-Reply-To: <539857@nixpkgs.nixlore.dev>
+References: <539857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539857/commits/34923d91a9e2397e596f8119c4943beb02790979
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently landed changes to ld64 hardening make it unusable for linking livekit-libwebrtc, so we have to switch to lld.
-I also fixed some annoying compiler warnings in a separate commit.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539857
-base-commit: 05995407f5df6f8259dbb09c789d11abcb22ef5f
+ pkgs/by-name/li/livekit-libwebrtc/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
+index 7ea48483a9df..f7e1fd2e88b3 100644
+--- a/pkgs/by-name/li/livekit-libwebrtc/package.nix
++++ b/pkgs/by-name/li/livekit-libwebrtc/package.nix
+@@ -139,6 +139,10 @@ stdenv.mkDerivation {
+       --replace-fail "rtc_static_library" "rtc_shared_library" \
+       --replace-fail "complete_static_lib = true" ""
+ 
++    # Remove the libcxx hardening config to avoid clashes with nixpkgs' own compiler wrapper,
++    # which already defines the hardening macros.
++    sed -i '/config("libcxx_hardening") {/,/^}/c\config("libcxx_hardening") {}' build/config/compiler/BUILD.gn
++
+     substituteInPlace webrtc.gni \
+       --replace-fail "!build_with_chromium && is_component_build" "false"
+ 
+@@ -179,6 +183,11 @@ stdenv.mkDerivation {
+     chmod +x build/toolchain/apple/linker_driver.py
+     patchShebangs build/toolchain/apple/linker_driver.py
+     substituteInPlace build/toolchain/apple/toolchain.gni --replace-fail "/bin/cp -Rc" "cp -a"
++
++    # nixpkgs calls the target "darwin" instead of "macos", and passing a different target
++    # results in warnings by the nixpkgs compiler wrapper
++    substituteInPlace build/config/mac/BUILD.gn \
++      --replace-fail '$clang_arch-apple-macos' '$clang_arch-apple-darwin'
+   '';
+ 
+   outputs = [
