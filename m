@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-nixos-26.05] openssh{_gssapi}: 10.3p1 -> 10.4p1
-Date: Thu, 09 Jul 2026 10:14:18 +0000
-Message-ID: <539933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openssh: 10.3p1 -> 10.4p1
+Date: Thu, 09 Jul 2026 10:14:19 +0000
+Message-ID: <539933.patch.4467e8d78f39@nixpkgs.nixlore.dev>
+In-Reply-To: <539933@nixpkgs.nixlore.dev>
+References: <539933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539933/commits/4467e8d78f39195d1d7b04c881b8febcc3ee2169
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #539452.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fe385d83f2c4d5c5f5a4d7f2c858d6aba585a31d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539933
-base-commit: d504f68a3a8969da9555cce7b9409d1b4e99e3ab
+ pkgs/tools/networking/openssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index f8f82a93a828..25b2bc331b9d 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -14,11 +14,11 @@ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "10.3p1";
++    version = "10.4p1";
+ 
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-VmgqNruS3PS08Bb9jsjnQFm3mo3iXBXWcNcx59GORfQ=";
++      hash = "sha256-72Am3SrqjVYFljjV0yYpAsiSzrqfiDlYNeDQbT+2Mjg=";
+     };
+ 
+     extraPatches = [
