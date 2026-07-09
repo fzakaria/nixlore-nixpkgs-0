@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nothing4You" <Nothing4You@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcx: 0.4.2 -> 0.4.3
-Date: Thu, 09 Jul 2026 07:33:58 +0000
-Message-ID: <539844.patch.7a529b013440@nixpkgs.nixlore.dev>
-In-Reply-To: <539844@nixpkgs.nixlore.dev>
-References: <539844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.4.4 -> 0.4.8
+Date: Thu, 09 Jul 2026 07:36:39 +0000
+Message-ID: <539683.c4922745348@nixpkgs.nixlore.dev>
+In-Reply-To: <539683@nixpkgs.nixlore.dev>
+References: <539683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539844/commits/7a529b013440fa45df22ff1a34deef09079aa861
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539683#issuecomment-4922745348
+X-GitHub-Login: Nothing4You
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+see the outdated comment by nixpkgs-branch-check:
 
-diff --git a/pkgs/by-name/gc/gcx/package.nix b/pkgs/by-name/gc/gcx/package.nix
-index 9cc520404eac..67fd9803b791 100644
---- a/pkgs/by-name/gc/gcx/package.nix
-+++ b/pkgs/by-name/gc/gcx/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gcx";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "gcx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gf05N13ZJLjB55eCcIfXIoJn3CVAAR5mcFyEq8s+RxY=";
-+    hash = "sha256-nSopsew5QMOs/QyJg7TzALokZagIGCjxMCNsairB5PA=";
-   };
- 
-   vendorHash = "sha256-JioNpEqGFxD6Gg84ZZ/9OrETxTGn2V+HMlGGiiZfeIo=";
+> The PR's base branch is set to master, but this PR causes 1159 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably staging).
+
+apparently when doing this against master it causes a ton of rebuilds.
