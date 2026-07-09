@@ -1,15 +1,17 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "kolmodin" <kolmodin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vdirsyncer: add NixOS test
-Date: Thu, 09 Jul 2026 20:17:13 +0000
-Message-ID: <539935.c4929154756@nixpkgs.nixlore.dev>
-In-Reply-To: <539935@nixpkgs.nixlore.dev>
-References: <539935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.309.1 -> 0.311.1
+Date: Thu, 09 Jul 2026 20:25:51 +0000
+Message-ID: <539623.c4929222560@nixpkgs.nixlore.dev>
+In-Reply-To: <539623@nixpkgs.nixlore.dev>
+References: <539623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539935#issuecomment-4929154756
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539623#issuecomment-4929222560
+X-GitHub-Login: kolmodin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/539799? ("Note that for `buildPythonPackage` and `buildPythonApplication`, `doInstallCheck` is enabled by default" (nixpkgs manual), so the changes here are truly a subset of that PR's.)
+My setup had issues with kvm, and also with regular sandboxing due to that it was a single user setup (not NixOS, just nix on another distro). With the sandbox missing, it did a fallback without the sandbox and the tests passed since it used my real network.
+When I switched to multi user setup the sandbox was working and I reproduced the same three failures that you had. By skipping those tests the build once again worked for me.
+With kvm enabled, I could also run the `evcc.tests.evcc` test.
