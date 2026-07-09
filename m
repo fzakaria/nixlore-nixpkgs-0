@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vunnel: 0.61.1 -> 0.62.1
-Date: Thu, 09 Jul 2026 11:55:43 +0000
-Message-ID: <539854.r4662734669@nixpkgs.nixlore.dev>
-In-Reply-To: <539854@nixpkgs.nixlore.dev>
-References: <539854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 10.4.6 -> 10.4.12
+Date: Thu, 09 Jul 2026 11:56:44 +0000
+Message-ID: <539921.c4924783527@nixpkgs.nixlore.dev>
+In-Reply-To: <539921@nixpkgs.nixlore.dev>
+References: <539921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539854#pullrequestreview-4662734669
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539921#issuecomment-4924783527
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Created a PR with the fix for passthrough included: https://github.com/NixOS/nixpkgs/pull/539964
