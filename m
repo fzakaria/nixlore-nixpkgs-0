@@ -1,134 +1,94 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: py7zr: CVE-2026-55195 and CVE-2026-55206 (< 1.1.3)
-Date: Thu, 09 Jul 2026 09:04:36 +0000
-Message-ID: <539875@nixpkgs.nixlore.dev>
+Subject: python3Packages.asyncssh: security issues < 2.23.1
+Date: Thu, 09 Jul 2026 09:05:54 +0000
+Message-ID: <539876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539876
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2102)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2103)
 
-## [CVE-2026-55206](https://nvd.nist.gov/vuln/detail/CVE-2026-55206)
+## [CVE-2026-54591](https://nvd.nist.gov/vuln/detail/CVE-2026-54591)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**py7zr: O(n^2) algorithmic complexity DoS in PackInfo._read()**
-py7zr is a Python-based library and utility to support 7zip archive compression, decompression, encryption and decryption. Prior to 1.1.3, PackInfo._read() in archiveinfo.py used an O(n^2) cumulative sum pattern for attacker-controlled numstreams values parsed from archive headers, allowing a crafted .7z archive to cause excessive CPU consumption during SevenZipFile.init() before extraction. This issue is fixed in version 1.1.3.
+**AsyncSSH: SCP Path Traversal to Arbitrary File Write**
+AsyncSSH is a Python package which provides an asynchronous client and server implementation of the SSHv2 protocol on top of the Python asyncio framework. Prior to 2.23.1, a malicious SSH server can write arbitrary files on the asyncssh SCP client's filesystem by sending filenames containing ../ traversal sequences because _parse_cd_args in scp.py returns server-provided names verbatim and _recv_files joins them to the destination path without enforcing the target directory boundary. This issue is fixed in version 2.23.1.
 
 ### References
 
-- [https://github.com/miurahr/py7zr/security/advisories/GHSA-h4gh-22qq-72r7](https://github.com/miurahr/py7zr/security/advisories/GHSA-h4gh-22qq-72r7) (`x_refsource_CONFIRM`)
-- [https://github.com/miurahr/py7zr/commit/d7aa3a197d15c75a65b24f796d3a69f83806d3f8](https://github.com/miurahr/py7zr/commit/d7aa3a197d15c75a65b24f796d3a69f83806d3f8) (`x_refsource_MISC`)
-- [https://github.com/miurahr/py7zr/releases/tag/v1.1.3](https://github.com/miurahr/py7zr/releases/tag/v1.1.3) (`x_refsource_MISC`)
+- [https://github.com/ronf/asyncssh/security/advisories/GHSA-2wxc-x7rj-hg8f](https://github.com/ronf/asyncssh/security/advisories/GHSA-2wxc-x7rj-hg8f) (`x_refsource_CONFIRM`)
+- [https://github.com/ronf/asyncssh/commit/d730803b8e4e94c20c7580d90f94d1e05f9f58de](https://github.com/ronf/asyncssh/commit/d730803b8e4e94c20c7580d90f94d1e05f9f58de) (`x_refsource_MISC`)
+- [https://github.com/ronf/asyncssh/releases/tag/v2.23.1](https://github.com/ronf/asyncssh/releases/tag/v2.23.1) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+py7zr+in%3Atitle+-%3E+in%3Atitle))
-  - 1.1.0@nixos-26.05
-  - 1.1.0@nixos-unstable
-- `python313Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
-  - 1.1.0@nixos-26.05
-  - 1.1.0@nixos-unstable
-- `python314Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
-  - 1.1.0@nixos-26.05
-  - 1.1.0@nixos-unstable
-Affected package maintainers: cc @pitkling, @poperigby
+- `python313Packages.asyncssh` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.asyncssh+in%3Atitle+-%3E+in%3Atitle))
+  - 2.22.0@nixos-26.05
+  - 2.22.0@nixos-unstable
+- `python314Packages.asyncssh` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.asyncssh+in%3Atitle+-%3E+in%3Atitle))
+  - 2.22.0@nixos-26.05
+  - 2.22.0@nixos-unstable
 
-## [CVE-2026-55195](https://nvd.nist.gov/vuln/detail/CVE-2026-55195)
+## [CVE-2026-54590](https://nvd.nist.gov/vuln/detail/CVE-2026-54590)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**py7zr: Decompression bomb (zip bomb) denial of service via unchecked extraction size**
-py7zr is a Python-based library and utility to support 7zip archive compression, decompression, encryption and decryption. Prior to 1.1.3, py7zr's Worker.decompress() extracted archive entries without tracking total decompressed size, allowing a crafted .7z file such as a 15.6 KB archive that expands to 100 MB to exhaust disk or memory before extraction completes. This issue is fixed in version 1.1.3.
+**AsyncSSH AuthorizedKeysFile username substitution bypass through ~ and environment expansion**
+AsyncSSH is a Python package which provides an asynchronous client and server implementation of the SSHv2 protocol on top of the Python asyncio framework. Version 2.23.0 contains an incomplete fix for CVE-2026-45309 in SSHServerConfig._set_tokens that blocks /, , and .. before %u substitution in AuthorizedKeysFile but does not block a leading ~ or ${ENV}, allowing later expansion in _expand_val and Path(filename).expanduser() to escape the intended authorized-keys directory. This issue is fixed in version 2.23.1.
 
 ### References
 
-- [https://github.com/miurahr/py7zr/security/advisories/GHSA-gjrg-mpp7-g774](https://github.com/miurahr/py7zr/security/advisories/GHSA-gjrg-mpp7-g774) (`x_refsource_CONFIRM`)
-- [https://github.com/miurahr/py7zr/commit/28faf107b64374fa5a02bfb93aa2024e281ca97b](https://github.com/miurahr/py7zr/commit/28faf107b64374fa5a02bfb93aa2024e281ca97b) (`x_refsource_MISC`)
-- [https://github.com/miurahr/py7zr/releases/tag/v1.1.3](https://github.com/miurahr/py7zr/releases/tag/v1.1.3) (`x_refsource_MISC`)
+- [https://github.com/ronf/asyncssh/security/advisories/GHSA-qr67-gv47-xwwh](https://github.com/ronf/asyncssh/security/advisories/GHSA-qr67-gv47-xwwh) (`x_refsource_CONFIRM`)
+- [https://github.com/ronf/asyncssh/commit/3d515ba9ba0cd9990d248bdf62bcf05d51261a88](https://github.com/ronf/asyncssh/commit/3d515ba9ba0cd9990d248bdf62bcf05d51261a88) (`x_refsource_MISC`)
+- [https://github.com/ronf/asyncssh/releases/tag/v2.23.1](https://github.com/ronf/asyncssh/releases/tag/v2.23.1) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+py7zr+in%3Atitle+-%3E+in%3Atitle))
-  - 1.1.0@nixos-26.05
-  - 1.1.0@nixos-unstable
-- `python313Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
-  - 1.1.0@nixos-26.05
-  - 1.1.0@nixos-unstable
-- `python314Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
-  - 1.1.0@nixos-26.05
-  - 1.1.0@nixos-unstable
-Affected package maintainers: cc @pitkling, @poperigby
+- `python313Packages.asyncssh` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.asyncssh+in%3Atitle+-%3E+in%3Atitle))
+  - 2.22.0@nixos-26.05
+  - 2.22.0@nixos-unstable
+- `python314Packages.asyncssh` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.asyncssh+in%3Atitle+-%3E+in%3Atitle))
+  - 2.22.0@nixos-26.05
+  - 2.22.0@nixos-unstable
 
 # Next steps
 
@@ -136,4 +96,4 @@ Affected package maintainers: cc @pitkling, @poperigby
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/539875
+GitHub: https://github.com/NixOS/nixpkgs/issues/539876
