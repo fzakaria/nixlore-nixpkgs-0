@@ -1,27 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] palera1n: init at 2.2.1-unstable-2026-01-17
-Date: Wed, 08 Jul 2026 13:23:09 +0000
-Message-ID: <499940.rc3544292049@nixpkgs.nixlore.dev>
-In-Reply-To: <499940.rc2937572741@nixpkgs.nixlore.dev>
-References: <499940@nixpkgs.nixlore.dev> <499940.rc2937572741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Vulnerability_in_the_OpenSSH_GSSAPI_delta_included_in_vario?= =?utf-8?q?us_Linux_=E2=80=A6?=
+Date: Thu, 09 Jul 2026 22:15:15 +0000
+Message-ID: <499626.c4930035300@nixpkgs.nixlore.dev>
+In-Reply-To: <499626@nixpkgs.nixlore.dev>
+References: <499626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499940#discussion_r3544292049
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/499626#issuecomment-4930035300
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/palera1n/package.nix b/pkgs/by-name/pa/palera1n/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    sha256 = "sha256-UxVNh1lM9nxWZZ8kVH8bW7Uzb4TqWMLULyWnst+BqWQ=";
-> +  };
-> +  kpf = fetchurl {
-> +    url = "https://cdn.nickchan.lol/palera1n/artifacts/kpf/iOS15/checkra1n-kpf-pongo";
-> +    sha256 = "sha256-EWKaBuDXYzED5AcdJglhnenVJTQNvACMps8K10l7wRg=";
-> +  };
-> +  ramdisk = fetchurl {
-> +    url = "https://cdn.nickchan.lol/palera1n/c-rewrite/deps/ramdisk.dmg";
+This issue is resolved, and can be closed.
 
-All of these hashes changed. I suppose the easiest fix would be to replace them by archive.org links.
+The fix is in:
+
+ - https://salsa.debian.org/ssh-team/openssh/-/commit/cd1feaf51f74c576d8dc4cbfe679467f8a0566dc
+
+Found (non-exhaustively) in the tags:
+
+ - `debian/1%10.2p1-6`
+ - `debian/1%10.3p1-1`
+
+The patch [was updated to `debian/1%10.2p1-6`](https://github.com/NixOS/nixpkgs/commit/aa13fbfb81d1819c2665f7c20bd0574c5f2795a1) in #507169.
