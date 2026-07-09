@@ -1,29 +1,37 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 15.0.3 -> 15.0.4
-Date: Thu, 09 Jul 2026 16:46:24 +0000
-Message-ID: <539984.c4927492253@nixpkgs.nixlore.dev>
-In-Reply-To: <539984@nixpkgs.nixlore.dev>
-References: <539984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix building with musl
+Date: Thu, 09 Jul 2026 16:47:16 +0000
+Message-ID: <540039.c4927499010@nixpkgs.nixlore.dev>
+In-Reply-To: <540039@nixpkgs.nixlore.dev>
+References: <540039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539984#issuecomment-4927492253
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540039#issuecomment-4927499010
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Command: `nixpkgs-review pr 539984 --package nixosTests.forgejo-lts.mysql --package nixosTests.forgejo-lts.postgres --package nixosTests.forgejo-lts.sqlite3`
-Commit: `29de2e67926795ab6d025f9071bd37b7fd5bfe13`
+Command: `nixpkgs-review pr 540039 --pkgs=pkgsStatic --package=folly`
+Commit: [`61f2d6113e4b24c7eb7c12fd9680fec5cf4fb71b`](https://github.com/NixOS/nixpkgs/commit/61f2d6113e4b24c7eb7c12fd9680fec5cf4fb71b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61f2d6113e4b24c7eb7c12fd9680fec5cf4fb71b..pull/540039/head))
+Merge: [`a6d5d62c6087894f0fa5fc738a5c826a6e21d262`](https://github.com/NixOS/nixpkgs/commit/a6d5d62c6087894f0fa5fc738a5c826a6e21d262)
+
+Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/29032776866/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 tests built:
+  :white_check_mark: 1 package built:
 
-- nixosTests.forgejo-lts.mysql
-- nixosTests.forgejo-lts.postgres
-- nixosTests.forgejo-lts.sqlite3
+- pkgsStatic.folly
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pkgsStatic.folly
