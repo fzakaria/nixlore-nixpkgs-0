@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspy: init at 1.2.1
-Date: Thu, 09 Jul 2026 12:00:27 +0000
-Message-ID: <539498.merged.1783598427@nixpkgs.nixlore.dev>
-In-Reply-To: <539498@nixpkgs.nixlore.dev>
-References: <539498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gdal: 3.12.4 -> 3.13.1
+Date: Thu, 09 Jul 2026 12:13:06 +0000
+Message-ID: <539532.c4924928094@nixpkgs.nixlore.dev>
+In-Reply-To: <539532@nixpkgs.nixlore.dev>
+References: <539532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539532#issuecomment-4924928094
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8660b1fcd2369df6b82fceb06796f09f785e6af8.
+> @imincik In that case please find another way to address the security issues.
+
+What about trying to apply patches instead:
+
+* https://github.com/OSGeo/gdal/commit/a791f70f8eaec540974ec989ca6fb00266b7646c
+* https://github.com/OSGeo/gdal/commit/9491e794f1757f08063ea2f7a274ad2994afa636
+* https://github.com/OSGeo/gdal/commit/184f77dbcc74118c062c05e464c88161d3c37b9b
+* https://github.com/OSGeo/gdal/commit/a791f70f8eaec540974ec989ca6fb00266b7646c
