@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] buildMozillaMach: enable structuredAttrs and strictDeps
-Date: Thu, 09 Jul 2026 10:18:23 +0000
-Message-ID: <539934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: enable structuredAttrs and strictDeps
+Date: Thu, 09 Jul 2026 10:18:24 +0000
+Message-ID: <539934.patch.5f5ba51711a4@nixpkgs.nixlore.dev>
+In-Reply-To: <539934@nixpkgs.nixlore.dev>
+References: <539934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539934/commits/5f5ba51711a4c520da4e791439e73ac3ae7dc095
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539739.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1eadb818dd32685855fe25d6cf188e42d3170328)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539934
-base-commit: 8583666c77ce9981e670a6bcb5e80d5d81355424
+ pkgs/build-support/build-mozilla-mach/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index 67312aa0e186..963fe1edbe75 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -303,6 +303,9 @@ buildStdenv.mkDerivation {
+ 
+   inherit src unpackPhase;
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   meta =
+     meta
+     // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
