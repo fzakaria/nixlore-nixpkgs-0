@@ -1,33 +1,33 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mysql-shell_8: 8.4.9 -> 8.4.10
-Date: Thu, 09 Jul 2026 05:54:11 +0000
-Message-ID: <539828.patch.f0513967563d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mysql-shell_9: 9.7.0 -> 9.7.1
+Date: Thu, 09 Jul 2026 05:54:12 +0000
+Message-ID: <539828.patch.194e2e5e4665@nixpkgs.nixlore.dev>
 In-Reply-To: <539828@nixpkgs.nixlore.dev>
 References: <539828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539828/commits/f0513967563d72eaead12999cd70634ef5d66e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539828/commits/194e2e5e46652c2f0b553244243298b22c412a07
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/mysql-shell/8.nix | 8 ++++----
+ pkgs/development/tools/mysql-shell/9.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/mysql-shell/8.nix b/pkgs/development/tools/mysql-shell/8.nix
-index 196d6c009d50..238742bd3ebf 100644
---- a/pkgs/development/tools/mysql-shell/8.nix
-+++ b/pkgs/development/tools/mysql-shell/8.nix
+diff --git a/pkgs/development/tools/mysql-shell/9.nix b/pkgs/development/tools/mysql-shell/9.nix
+index 54ec76ca3c3b..14843a23f189 100644
+--- a/pkgs/development/tools/mysql-shell/9.nix
++++ b/pkgs/development/tools/mysql-shell/9.nix
 @@ -38,8 +38,8 @@ let
      pyyaml
    ];
  
--  mysqlShellVersion = "8.4.9";
--  mysqlServerVersion = "8.4.9";
-+  mysqlShellVersion = "8.4.10";
-+  mysqlServerVersion = "8.4.10";
+-  mysqlShellVersion = "9.7.0";
+-  mysqlServerVersion = "9.7.0";
++  mysqlShellVersion = "9.7.1";
++  mysqlServerVersion = "9.7.1";
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "mysql-shell";
@@ -35,13 +35,13 @@ index 196d6c009d50..238742bd3ebf 100644
    srcs = [
      (fetchurl {
        url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor mysqlServerVersion}/mysql-${mysqlServerVersion}.tar.gz";
--      hash = "sha256-5KqLOeQtH+B48zu9c2lfrCtU28e7E38L2+Y/e+GgLWs=";
-+      hash = "sha256-1XpnMLrvFK4Rj39KbgKEW1tQkzdY32H7BuEE8nzMj5Y=";
+-      hash = "sha256-dLV0urxWsOy2MqvTWdITxnlOz0Qq5Ekov8WB+z1iMG0=";
++      hash = "sha256-2r/yYwIr5qCRUcIYEjIoc0N+DXeuyMTMc4GILD6hrq4=";
      })
      (fetchurl {
        url = "https://dev.mysql.com/get/Downloads/MySQL-Shell/mysql-shell-${finalAttrs.version}-src.tar.gz";
--      hash = "sha256-btYUh/akFRCSOXDL1C5xuXLysHS1lm4H74kqY+4zyiQ=";
-+      hash = "sha256-2pOMjkr8y1lCuh5EC34kI9V8vcQpAotJPHWHkMbgET4=";
+-      hash = "sha256-s/omxSFTC/n3B8OtYddDqXzCd4GE4b5O8NUKbLdvwRI=";
++      hash = "sha256-7bRgb3CBu3oQiZm5xe6U6DvX5xd9iWqqeNPDwI+BYRQ=";
      })
    ];
  
