@@ -1,97 +1,84 @@
 From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.brei: init at 0.2.4
-Date: Thu, 09 Jul 2026 16:22:03 +0000
-Message-ID: <540045.patch.7d1387f614e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.repl-session: init at 0.2.0
+Date: Thu, 09 Jul 2026 16:22:04 +0000
+Message-ID: <540045.patch.dd761b1034bc@nixpkgs.nixlore.dev>
 In-Reply-To: <540045@nixpkgs.nixlore.dev>
 References: <540045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540045/commits/7d1387f614e8445c8fff3beeb3d68dd75cbb2386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540045/commits/dd761b1034bc64c6c5c16e4430d8309d654aecb4
 X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/brei/default.nix           | 58 +++++++++++++++++++
+ .../python-modules/repl-session/default.nix   | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/brei/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/repl-session/default.nix
 
-diff --git a/pkgs/development/python-modules/brei/default.nix b/pkgs/development/python-modules/brei/default.nix
+diff --git a/pkgs/development/python-modules/repl-session/default.nix b/pkgs/development/python-modules/repl-session/default.nix
 new file mode 100644
-index 000000000000..b725a689ffdc
+index 000000000000..94f53e7734b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/brei/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/repl-session/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
++  setuptools,
 +  argh,
-+  rich,
-+  rich-argparse,
-+  pytestCheckHook,
-+  hypothesis,
-+  pytest-asyncio,
-+  pytest-timeout,
++  msgspec,
++  pexpect,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "brei";
-+  version = "0.2.4";
++  pname = "repl-session";
++  version = "0.2.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "entangled";
-+    repo = "brei";
++    repo = "repl-session";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6AwveNt+HUc/lRjKhdoxGLee8AqzIUePHfEK46nLuJY=";
++    hash = "sha256-U3BiPyspDG0cSo6/3PvZ7++FNObWYVj/BHoT+f7CNXg=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    argh
-+    rich
-+    rich-argparse
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    hypothesis
-+    pytest-asyncio
-+    pytest-timeout
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "argh"
-+    "rich"
++    msgspec
++    pexpect
 +  ];
 +
 +  pythonImportsCheck = [
-+    "brei"
++    "repl_session"
 +  ];
 +
++  # upstream has no tests
++  doCheck = false;
++
 +  meta = {
-+    description = "Minimal build system";
-+    homepage = "https://github.com/entangled/brei";
++    description = "Runs a session with a Read-Eval-Print-Loop (REPL)";
++    homepage = "https://github.com/entangled/repl-session";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ mjm ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d26ad71ac9f..70a41f9520cb 100644
+index 70a41f9520cb..18fb5f9e3328 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2395,6 +2395,8 @@ self: super: with self; {
+@@ -17262,6 +17262,8 @@ self: super: with self; {
  
-   breezy = callPackage ../development/python-modules/breezy { };
+   repl-python-wakatime = callPackage ../development/python-modules/repl-python-wakatime { };
  
-+  brei = callPackage ../development/python-modules/brei { };
++  repl-session = callPackage ../development/python-modules/repl-session { };
 +
-   brelpy = callPackage ../development/python-modules/brelpy { };
+   replicate = callPackage ../development/python-modules/replicate { };
  
-   brevo-python = callPackage ../development/python-modules/brevo-python { };
+   reportlab = callPackage ../development/python-modules/reportlab { };
