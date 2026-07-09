@@ -1,43 +1,62 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] luaPackages.tree-sitter-kulala_http: 0.2.1-1 -> 0.3.0-1
-Date: Thu, 09 Jul 2026 20:16:10 +0000
-Message-ID: <540100.patch.cb5e0c0951d8@nixpkgs.nixlore.dev>
-In-Reply-To: <540100@nixpkgs.nixlore.dev>
-References: <540100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hh-suite: use finalAttrs, strictDeps, and structuredAttrs, migrate to by-name
+Date: Thu, 09 Jul 2026 20:24:01 +0000
+Message-ID: <540101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540100/commits/cb5e0c0951d8b9cba6e019385d55a326a61a88e3
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540101
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This pull request refactors the packaging of `hh-suite` by moving and updating its Nix expression to improve maintainability and compatibility with the current Nixpkgs structure. The most important changes are:
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 40d55e7948d4..42ef540e3bf9 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6307,15 +6307,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "tree-sitter-kulala_http";
--      version = "0.2.1-1";
-+      version = "0.3.0-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/tree-sitter-kulala_http-0.2.1-1.rockspec";
--          sha256 = "05zrx3sqjdyibfdlm0ycf02s0vpzbaq47gwamg9bizjd5mhhyv22";
-+          url = "mirror://luarocks/tree-sitter-kulala_http-0.3.0-1.rockspec";
-+          sha256 = "15wvlzf7ggr1bli32zi865y4gfsdwiqmrl2kz7vga9c58gqb05pz";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/mistweaverco/tree-sitter-kulala-http/archive/v0.2.1.zip";
--        sha256 = "1xl2qjfdqj13jmqzvh90i9djlqf675br42z6jm3cfkmj14riid1s";
-+        url = "https://github.com/mistweaverco/tree-sitter-kulala-http/archive/v0.3.0.zip";
-+        sha256 = "08f9hx939xpnz772yc5zywkksgp9v0hhbj3xd2bb6xwf52avnfmm";
-       };
- 
-       nativeBuildInputs = [ luarocks-build-treesitter-parser ];
+**Package refactoring and migration:**
+
+* Moved the `hh-suite` package from `pkgs/applications/science/biology/hh-suite/default.nix` to the new location `pkgs/by-name/hh/hh-suite/package.nix`, following the by-name package organization.
+
+**Build system and dependency updates:**
+
+* Replaced the `openmp` dependency with `llvmPackages.openmp` in `buildInputs`, ensuring compatibility with Clang builds and improving dependency handling.
+* Updated the package derivation to use the `tag` attribute instead of `rev` when fetching the source, and added `strictDeps` and `__structuredAttrs` for better derivation structure and reproducibility.
+
+**Top-level package set cleanup:**
+
+* Removed the old `hh-suite` entry from `pkgs/top-level/all-packages.nix`, as the new package location will be picked up automatically.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540101
+base-commit: 192b1948fb052fc5a8fe7598472a44b0e5b87382
