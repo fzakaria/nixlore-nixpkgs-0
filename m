@@ -1,19 +1,17 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.138 -> 0.9.140
-Date: Thu, 09 Jul 2026 17:00:35 +0000
-Message-ID: <539927.r4665112624@nixpkgs.nixlore.dev>
-In-Reply-To: <539927@nixpkgs.nixlore.dev>
-References: <539927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.75.1 -> 2.3.2
+Date: Thu, 09 Jul 2026 17:03:43 +0000
+Message-ID: <540050.r4665132688@nixpkgs.nixlore.dev>
+In-Reply-To: <540050@nixpkgs.nixlore.dev>
+References: <540050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539927#pullrequestreview-4665112624
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540050#pullrequestreview-4665132688
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
