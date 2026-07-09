@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spla: remove `cudatoolkit`, modernize
-Date: Thu, 09 Jul 2026 08:44:43 +0000
-Message-ID: <539793.r4661372479@nixpkgs.nixlore.dev>
-In-Reply-To: <539793@nixpkgs.nixlore.dev>
-References: <539793@nixpkgs.nixlore.dev>
+Subject: Re: openssh: security issues < 10.4
+Date: Thu, 09 Jul 2026 08:45:17 +0000
+Message-ID: <539863.c4923263723@nixpkgs.nixlore.dev>
+In-Reply-To: <539863@nixpkgs.nixlore.dev>
+References: <539863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539793#pullrequestreview-4661372479
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539863#issuecomment-4923263723
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Ought to be fixed once #539452 merges
