@@ -1,56 +1,196 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "zinzilulo" <214774502+zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Thu, 09 Jul 2026 10:25:09 +0000
-Message-ID: <539937@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] gnat{14, 15, 16}: use matching Apple SDK
+Date: Thu, 09 Jul 2026 10:25:10 +0000
+Message-ID: <539937.patch.710869631538@nixpkgs.nixlore.dev>
+In-Reply-To: <539937@nixpkgs.nixlore.dev>
+References: <539937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937/commits/710869631538eef5ce021c031a1a65992133a50b
 X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix gnat and gnat packages build issues on Darwin.
-
-- [x] Patch config.gcc so GNAT uses heap trampolines.
-    - Darwin 20+ disallows executable stack memory, so GNAT must use heap trampolines instead.
-- [x] Remove the gprbuild static linking patch, so executables don’t need to search for adalib at runtime and fail.
-- [x] Patch the gprconfig knowledge base to support the arm64-apple-darwin target triple.
-- [x]  Override `fallback_sdk` for gnat{14, 15, 16}, which are built against apple-sdk_15.
-- [x] Use `stdenvNoCC` where appropriate to avoid SDK-related issues.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These GNAT versions are built with apple-sdk_15 while the default
+wrapper uses apple-sdk_14. Use wrapCCWith to provide the matching SDK.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539937
-base-commit: 2ced6cf94fb98dcdabbd8255668d9c6d0c731648
+ pkgs/top-level/all-packages.nix | 159 +++++++++++++++++---------------
+ 1 file changed, 87 insertions(+), 72 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d5df6224d23..42d05d121f7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3410,84 +3410,99 @@ with pkgs;
+     }
+   );
+ 
+-  gnat14 = wrapCC (
+-    gcc14.cc.override {
+-      name = "gnat";
+-      langC = true;
+-      langCC = false;
+-      langAda = true;
+-      profiledCompiler = false;
+-      # As per upstream instructions building a cross compiler
+-      # should be done with a (native) compiler of the same version.
+-      # If we are cross-compiling GNAT, we may as well do the same.
+-      gnat-bootstrap =
+-        if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
+-          buildPackages.gnat-bootstrap14
+-        else
+-          buildPackages.gnat14;
+-      stdenv =
+-        if
+-          stdenv.hostPlatform == stdenv.targetPlatform
+-          && stdenv.buildPlatform == stdenv.hostPlatform
+-          && stdenv.buildPlatform.isDarwin
+-        then
+-          overrideCC gccStdenv gnat-bootstrap14
+-        else
+-          stdenv;
++  gnat14 = wrapCCWith (
++    {
++      cc = gcc14.cc.override {
++        name = "gnat";
++        langC = true;
++        langCC = false;
++        langAda = true;
++        profiledCompiler = false;
++        # As per upstream instructions building a cross compiler
++        # should be done with a (native) compiler of the same version.
++        # If we are cross-compiling GNAT, we may as well do the same.
++        gnat-bootstrap =
++          if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
++            buildPackages.gnat-bootstrap14
++          else
++            buildPackages.gnat14;
++        stdenv =
++          if
++            stdenv.hostPlatform == stdenv.targetPlatform
++            && stdenv.buildPlatform == stdenv.hostPlatform
++            && stdenv.buildPlatform.isDarwin
++          then
++            overrideCC gccStdenv gnat-bootstrap14
++          else
++            stdenv;
++      };
++    }
++    // lib.optionalAttrs stdenv.targetPlatform.isDarwin {
++      apple-sdk = apple-sdk_15;
+     }
+   );
+ 
+-  gnat15 = wrapCC (
+-    gcc15.cc.override {
+-      name = "gnat";
+-      langC = true;
+-      langCC = false;
+-      langAda = true;
+-      profiledCompiler = false;
+-      # As per upstream instructions building a cross compiler
+-      # should be done with a (native) compiler of the same version.
+-      # If we are cross-compiling GNAT, we may as well do the same.
+-      gnat-bootstrap =
+-        if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
+-          buildPackages.gnat-bootstrap15
+-        else
+-          buildPackages.gnat15;
+-      stdenv =
+-        if
+-          stdenv.hostPlatform == stdenv.targetPlatform
+-          && stdenv.buildPlatform == stdenv.hostPlatform
+-          && stdenv.buildPlatform.isDarwin
+-        then
+-          overrideCC gccStdenv gnat-bootstrap15
+-        else
+-          stdenv;
++  gnat15 = wrapCCWith (
++    {
++      cc = gcc15.cc.override {
++        name = "gnat";
++        langC = true;
++        langCC = false;
++        langAda = true;
++        profiledCompiler = false;
++        # As per upstream instructions building a cross compiler
++        # should be done with a (native) compiler of the same version.
++        # If we are cross-compiling GNAT, we may as well do the same.
++        gnat-bootstrap =
++          if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
++            buildPackages.gnat-bootstrap15
++          else
++            buildPackages.gnat15;
++        stdenv =
++          if
++            stdenv.hostPlatform == stdenv.targetPlatform
++            && stdenv.buildPlatform == stdenv.hostPlatform
++            && stdenv.buildPlatform.isDarwin
++          then
++            overrideCC gccStdenv gnat-bootstrap15
++          else
++            stdenv;
++      };
++    }
++    // lib.optionalAttrs stdenv.targetPlatform.isDarwin {
++      apple-sdk = apple-sdk_15;
+     }
+   );
+ 
+-  gnat16 = wrapCC (
+-    gcc16.cc.override {
+-      name = "gnat";
+-      langC = true;
+-      langCC = false;
+-      langAda = true;
+-      profiledCompiler = false;
+-      # As per upstream instructions building a cross compiler
+-      # should be done with a (native) compiler of the same version.
+-      # If we are cross-compiling GNAT, we may as well do the same.
+-      gnat-bootstrap =
+-        if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
+-          buildPackages.gnat-bootstrap16
+-        else
+-          buildPackages.gnat16;
+-      stdenv =
+-        if
+-          stdenv.hostPlatform == stdenv.targetPlatform
+-          && stdenv.buildPlatform == stdenv.hostPlatform
+-          && stdenv.buildPlatform.isDarwin
+-        then
+-          overrideCC gccStdenv gnat-bootstrap16
+-        else
+-          stdenv;
++  gnat16 = wrapCCWith (
++    {
++      cc = gcc16.cc.override {
++        name = "gnat";
++        langC = true;
++        langCC = false;
++        langAda = true;
++        profiledCompiler = false;
++        # As per upstream instructions building a cross compiler
++        # should be done with a (native) compiler of the same version.
++        # If we are cross-compiling GNAT, we may as well do the same.
++        gnat-bootstrap =
++          if stdenv.hostPlatform == stdenv.targetPlatform && stdenv.buildPlatform == stdenv.hostPlatform then
++            buildPackages.gnat-bootstrap16
++          else
++            buildPackages.gnat16;
++        stdenv =
++          if
++            stdenv.hostPlatform == stdenv.targetPlatform
++            && stdenv.buildPlatform == stdenv.hostPlatform
++            && stdenv.buildPlatform.isDarwin
++          then
++            overrideCC gccStdenv gnat-bootstrap16
++          else
++            stdenv;
++      };
++    }
++    // lib.optionalAttrs stdenv.targetPlatform.isDarwin {
++      apple-sdk = apple-sdk_15;
+     }
+   );
+ 
