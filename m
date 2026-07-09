@@ -1,54 +1,64 @@
 From: "r0chd" <oskarrochowiak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] polkit: use finalAttrs instead of rec, drop unused fetchpatch
-Date: Thu, 09 Jul 2026 10:37:20 +0000
-Message-ID: <539942.patch.e5bbd0e44f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] polkit: add useConsoleKit option for session tracking
+Date: Thu, 09 Jul 2026 10:37:21 +0000
+Message-ID: <539942.patch.6df9f7f335a2@nixpkgs.nixlore.dev>
 In-Reply-To: <539942@nixpkgs.nixlore.dev>
 References: <539942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539942/commits/e5bbd0e44f3e47890bd49cdf49739c65324311c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539942/commits/6df9f7f335a2e4f785537c6152923caa4e1f6664
 X-GitHub-Login: r0chd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/polkit/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/po/polkit/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/po/polkit/package.nix b/pkgs/by-name/po/polkit/package.nix
-index 31231f32d736..b9d106f3380c 100644
+index b9d106f3380c..f0ada9147f68 100644
 --- a/pkgs/by-name/po/polkit/package.nix
 +++ b/pkgs/by-name/po/polkit/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   pkg-config,
-   glib,
-   expat,
-@@ -40,7 +39,7 @@ let
-   system = "/run/current-system/sw";
-   setuid = "/run/wrappers/bin";
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+@@ -21,6 +21,7 @@
+   docbook_xml_dtd_412,
+   gtk-doc,
+   coreutils,
++  useConsoleKit ? false,
+   useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
+   systemdMinimal,
+   elogind,
+@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "polkit";
    version = "127";
  
-@@ -54,7 +53,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "polkit-org";
-     repo = "polkit";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-YTugETy0rqu/bv53jV1UeGqSK79bRXR52EJNcTblvzo=";
-   };
++  disallowedReferences = lib.optional useConsoleKit systemdMinimal;
++
+   outputs = [
+     "bin"
+     "dev"
+@@ -94,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dbus
+     duktape
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && !useConsoleKit) [
+     # On Linux, fall back to elogind when systemd support is off.
+     (if useSystemd then systemdMinimal else elogind)
+   ];
+@@ -145,7 +148,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    "-Dsession_tracking=${if useSystemd then "logind" else "elogind"}"
++    "-Dsession_tracking=${
++      if useSystemd then
++        "logind"
++      else if useConsoleKit then
++        "ConsoleKit"
++      else
++        "elogind"
++    }"
+   ];
  
-@@ -193,4 +192,4 @@ stdenv.mkDerivation rec {
-     ];
-     teams = [ lib.teams.freedesktop ];
-   };
--}
-+})
+   inherit doCheck;
