@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.goharbor_harbor: 3.12.0 -> 3.12.1
-Date: Thu, 09 Jul 2026 18:39:01 +0000
-Message-ID: <540083.patch.f2b17160ce69@nixpkgs.nixlore.dev>
-In-Reply-To: <540083@nixpkgs.nixlore.dev>
-References: <540083@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] ta-lib: 0.7.1 -> 0.8.3
+Date: Thu, 09 Jul 2026 18:39:02 +0000
+Message-ID: <540082.patch.24c03ed1be64@nixpkgs.nixlore.dev>
+In-Reply-To: <540082@nixpkgs.nixlore.dev>
+References: <540082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540083/commits/f2b17160ce69df964c2ef7e5ca5d560d3498dcf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/24c03ed1be641e47d4a09a9cdab581e5eb8730e6
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/ta-lib/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e5f5dc63f7bb..973a11fd3107 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -472,13 +472,13 @@
-     "vendorHash": "sha256-/8h2bmesnFz3tav3+iDelZSjp1Z9lreexwcw0WdYekA="
-   },
-   "goharbor_harbor": {
--    "hash": "sha256-rmMyUekQ5gH9vVjTo3jhvBLqAXVLcrj+n+rMDxirH8o=",
-+    "hash": "sha256-P7xfHqXZAdXIQPzfWh+PU/gx1XgGP+q/YT28PSErZ+I=",
-     "homepage": "https://registry.terraform.io/providers/goharbor/harbor",
-     "owner": "goharbor",
-     "repo": "terraform-provider-harbor",
--    "rev": "v3.12.0",
-+    "rev": "v3.12.1",
-     "spdx": "MIT",
--    "vendorHash": "sha256-v1r/hTVHJeaTsxHU/oDhRQeaWtfND7NplMAj+wFPe6A="
-+    "vendorHash": "sha256-N0AYv7XGmo7D1gcDGsmO9JoBGRiJWj10OZptWgO7NPs="
-   },
-   "grafana_grafana": {
-     "hash": "sha256-O7q3zkBbugikTgP9c4yMvcoxs/0NjuZmv+RmqeoKa0k=",
+diff --git a/pkgs/by-name/ta/ta-lib/package.nix b/pkgs/by-name/ta/ta-lib/package.nix
+index 7250f9dcf79f..11d630add6e5 100644
+--- a/pkgs/by-name/ta/ta-lib/package.nix
++++ b/pkgs/by-name/ta/ta-lib/package.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ta-lib";
+-  version = "0.7.1";
++  version = "0.8.3";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -16,16 +16,16 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "TA-Lib";
+     repo = "ta-lib";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tme5YuTWdf4lCsWXF97kSeka7Vmqte0vTjwtaUNN+kA=";
++    hash = "sha256-mctOWXfnrZT7G6BJhCNVy8KwwsjEkRyohZL0rnvoFIE=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   meta = {
+-    description = "Add technical analysis to your own financial market trading applications";
++    description = "Technical analysis library: indicators and candlestick patterns, batch and streaming, native in C, Rust, Java, C#... and more";
+     mainProgram = "ta-lib-config";
+-    homepage = "https://ta-lib.org/";
+-    changelog = "https://github.com/TA-Lib/ta-lib-python/blob/${finalAttrs.src.rev}/CHANGELOG";
++    homepage = "https://ta-lib.org";
++    changelog = "https://github.com/TA-Lib/ta-lib/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ rafael ];
