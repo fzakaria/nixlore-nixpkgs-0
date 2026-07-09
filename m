@@ -1,469 +1,169 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireshark: security issues < 4.6.7
-Date: Thu, 09 Jul 2026 08:54:10 +0000
-Message-ID: <539868@nixpkgs.nixlore.dev>
+Subject: phpPackages.composer: security issues < 2.10.2
+Date: Thu, 09 Jul 2026 08:56:14 +0000
+Message-ID: <539869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539869
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2098)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2099)
 
-## [CVE-2026-15165](https://nvd.nist.gov/vuln/detail/CVE-2026-15165)
+## [CVE-2026-59947](https://nvd.nist.gov/vuln/detail/CVE-2026-59947)
 
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+**4.7 MEDIUM** | CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Heap-based Buffer Overflow in Wireshark**
-TLS ECH decryptor crash in Wireshark 4.6.0 to 4.6.6 allows denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-56.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21390
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15174](https://nvd.nist.gov/vuln/detail/CVE-2026-15174)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Heap-based Buffer Overflow in Wireshark**
-Catapult DCT2000 protocol dissector crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-52.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21270
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15163](https://nvd.nist.gov/vuln/detail/CVE-2026-15163)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Loop with Unreachable Exit Condition ('Infinite Loop') in Wireshark**
-Multiple protocol dissector infinite loops in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allow denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-61.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21275
-- https://gitlab.com/wireshark/wireshark/-/work_items/21277
-- https://gitlab.com/wireshark/wireshark/-/work_items/21330
-- https://gitlab.com/wireshark/wireshark/-/work_items/21383
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15169](https://nvd.nist.gov/vuln/detail/CVE-2026-15169)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Heap-based Buffer Overflow in Wireshark**
-UMTS FP protocol dissector crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-59.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21398
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15166](https://nvd.nist.gov/vuln/detail/CVE-2026-15166)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Stack-based Buffer Overflow in Wireshark**
-IEEE 802.11 protocol dissector crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-57.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21391
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15172](https://nvd.nist.gov/vuln/detail/CVE-2026-15172)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Unchecked Input for Loop Condition in Wireshark**
-FMP/NOTIFY protocol dissector crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-54.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21347
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15167](https://nvd.nist.gov/vuln/detail/CVE-2026-15167)
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Stack-based Buffer Overflow in Wireshark**
-DBS Etherwatch file parser crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
-
-### References
-
-- https://www.wireshark.org/security/wnpa-sec-2026-62.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21352
-
-### Affected packages
-
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
-
-## [CVE-2026-15170](https://nvd.nist.gov/vuln/detail/CVE-2026-15170)
-
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
 - Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Availability (MA): None (N)
 
-**Heap-based Buffer Overflow in Wireshark**
-Z39.50 protocol dissector crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
+**Composer: URL-embedded HTTP-Basic username leaks to verbose logs (GitHub PAT exposure)**
+Composer is a dependency Manager for the PHP language. Prior to 2.2.29 and 2.10.2, when Composer is run with -vvv debug verbosity, it could print a credential embedded in the username slot of a repository or package URL, such as a GitHub Personal Access Token in https://TOKEN@host/, to debug output because AuthHelper, Url::sanitize, and ProcessExecutor did not sanitize username-only URL credentials. This issue is fixed in versions 2.2.29 and 2.10.2.
 
 ### References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-58.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21397
+- [https://github.com/composer/composer/security/advisories/GHSA-g6xq-892h-64w3](https://github.com/composer/composer/security/advisories/GHSA-g6xq-892h-64w3) (`x_refsource_CONFIRM`)
+- [https://github.com/composer/composer/commit/6bd66874ae523ecb69aca5964487a0cdfda03ef8](https://github.com/composer/composer/commit/6bd66874ae523ecb69aca5964487a0cdfda03ef8) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/commit/8887ad76fbd830cb1861a2b1fd8ead78ed1fa1ec](https://github.com/composer/composer/commit/8887ad76fbd830cb1861a2b1fd8ead78ed1fa1ec) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/releases/tag/2.10.2](https://github.com/composer/composer/releases/tag/2.10.2) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/releases/tag/2.2.29](https://github.com/composer/composer/releases/tag/2.2.29) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
+- `phpPackages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+phpPackages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php82Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php82Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php83Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php83Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php84Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php84Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php85Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php85Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+Affected package maintainers: cc @talyz, @Ma27, @piotrkwiecinski, @aanderse
 
-## [CVE-2026-15168](https://nvd.nist.gov/vuln/detail/CVE-2026-15168)
+## [CVE-2026-59948](https://nvd.nist.gov/vuln/detail/CVE-2026-59948)
 
-**2.5 LOW** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N
+**7.0 HIGH** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**Use of Uninitialized Variable in Wireshark**
-BLF file parser in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows possible information disclosure
+**Composer: Arbitrary file write outside vendor via malicious transitive package name**
+Composer is a dependency Manager for the PHP language. Prior to 2.2.29 and 2.10.2, a maliciously crafted package from an untrusted repository other than Packagist.org or Private Packagist can cause Composer to write attacker-controlled files outside the vendor directory and outside the project during install or update by using an invalid package name that is not correctly validated before dependency-resolution results are written or installed. This issue is fixed in versions 2.2.29 and 2.10.2.
 
 ### References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-60.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21361
+- [https://github.com/composer/composer/security/advisories/GHSA-499r-g7pc-vmp9](https://github.com/composer/composer/security/advisories/GHSA-499r-g7pc-vmp9) (`x_refsource_CONFIRM`)
+- [https://github.com/composer/composer/commit/502c6c4f699802d9cf464728b3e8a95674f919a0](https://github.com/composer/composer/commit/502c6c4f699802d9cf464728b3e8a95674f919a0) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/commit/c50b1efd13ebd73f6dca19b31424c5a02bf93cc1](https://github.com/composer/composer/commit/c50b1efd13ebd73f6dca19b31424c5a02bf93cc1) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/releases/tag/2.10.2](https://github.com/composer/composer/releases/tag/2.10.2) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/releases/tag/2.2.29](https://github.com/composer/composer/releases/tag/2.2.29) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
+- `phpPackages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+phpPackages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php82Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php82Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php83Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php83Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php84Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php84Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php85Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php85Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+Affected package maintainers: cc @talyz, @Ma27, @piotrkwiecinski, @aanderse
 
-## [CVE-2026-15171](https://nvd.nist.gov/vuln/detail/CVE-2026-15171)
+## [CVE-2026-59946](https://nvd.nist.gov/vuln/detail/CVE-2026-59946)
 
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+**6.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Confidentiality (C): High (H)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
 
-**NULL Pointer Dereference in Wireshark**
-SSH protocol dissector crash in Wireshark 4.6.0 to 4.6.6 and 4.4.0 to 4.4.16 allows denial of service
+**Composer: Path traversal in package bin field lets dependencies chmod arbitrary host files**
+Composer is a dependency Manager for the PHP language. Prior to 2.2.29 and 2.10.2, a Composer package bin entry containing .. path segments can resolve outside the package install directory and cause Composer's binary installation flow to chmod an existing host file to a world-readable and world-executable mode during composer install, update, or require. This issue is fixed in versions 2.2.29 and 2.10.2.
 
 ### References
 
-- https://www.wireshark.org/security/wnpa-sec-2026-55.html
-- https://gitlab.com/wireshark/wireshark/-/work_items/21378
+- [https://github.com/composer/composer/security/advisories/GHSA-gjfg-22fp-rrxx](https://github.com/composer/composer/security/advisories/GHSA-gjfg-22fp-rrxx) (`x_refsource_CONFIRM`)
+- [https://github.com/composer/composer/commit/502c6c4f699802d9cf464728b3e8a95674f919a0](https://github.com/composer/composer/commit/502c6c4f699802d9cf464728b3e8a95674f919a0) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/commit/c50b1efd13ebd73f6dca19b31424c5a02bf93cc1](https://github.com/composer/composer/commit/c50b1efd13ebd73f6dca19b31424c5a02bf93cc1) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/releases/tag/2.10.2](https://github.com/composer/composer/releases/tag/2.10.2) (`x_refsource_MISC`)
+- [https://github.com/composer/composer/releases/tag/2.2.29](https://github.com/composer/composer/releases/tag/2.2.29) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `tshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+tshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-qt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-qt+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-- `wireshark-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wireshark-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.6@nixos-26.05
-  - 4.6.6@nixos-unstable
-Affected package maintainers: cc @bjornfor, @fpletz
+- `phpPackages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+phpPackages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php82Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php82Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php83Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php83Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php84Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php84Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+- `php85Packages.composer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+php85Packages.composer+in%3Atitle+-%3E+in%3Atitle))
+  - 2.9.8@nixos-26.05
+  - 2.10.1@nixos-unstable
+Affected package maintainers: cc @talyz, @Ma27, @piotrkwiecinski, @aanderse
 
 # Next steps
 
@@ -471,4 +171,4 @@ Affected package maintainers: cc @bjornfor, @fpletz
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/539868
+GitHub: https://github.com/NixOS/nixpkgs/issues/539869
