@@ -1,36 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suwayomi-server: 2.1.1867 -> 2.3.2243
-Date: Thu, 09 Jul 2026 03:31:36 +0000
-Message-ID: <539813.patch.87c49321772f@nixpkgs.nixlore.dev>
-In-Reply-To: <539813@nixpkgs.nixlore.dev>
-References: <539813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundled-common, bundlerEnv: always use `__structuredAttrs = true`
+Date: Thu, 09 Jul 2026 03:35:30 +0000
+Message-ID: <539805.c4921331597@nixpkgs.nixlore.dev>
+In-Reply-To: <539805@nixpkgs.nixlore.dev>
+References: <539805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539813/commits/87c49321772f27fd8a9a114d4ccca04bfeba4345
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539805#issuecomment-4921331597
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/suwayomi-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
-index 777933a88149..4aac6fb4c384 100644
---- a/pkgs/by-name/su/suwayomi-server/package.nix
-+++ b/pkgs/by-name/su/suwayomi-server/package.nix
-@@ -13,11 +13,11 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "suwayomi-server";
--  version = "2.1.1867";
-+  version = "2.3.2243";
- 
-   src = fetchurl {
-     url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}.jar";
--    hash = "sha256-UeMHwlgeThoAKZGrPjp3UDyLB0xCaVmHqYSnOC0Kxa8=";
-+    hash = "sha256-ghFBsy4XDUoC08vf7Vd+2PB70iOD/19BMuu1rkDpjdU=";
-   };
- 
-   nativeBuildInputs = [
+The first nixpkgs-review result shows whether each `bundlerApp`-directly-dependent packages built.
+ `schleuder` has already been failing on x86_64-linux and aarch64-linux on the `master` branch. This is not a regression of this PR.
