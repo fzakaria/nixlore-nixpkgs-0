@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Nikita-003002" <Nikita-003002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aeron: 1.49.0 -> 1.50.2
-Date: Thu, 09 Jul 2026 14:46:42 +0000
-Message-ID: <495749.rc3552524262@nixpkgs.nixlore.dev>
-In-Reply-To: <495749@nixpkgs.nixlore.dev>
-References: <495749@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 15:50:46 +0000
+Message-ID: <495749.rc3552986048@nixpkgs.nixlore.dev>
+In-Reply-To: <495749.rc3552524262@nixpkgs.nixlore.dev>
+References: <495749@nixpkgs.nixlore.dev> <495749.rc3552524262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495749#discussion_r3552524262
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495749#discussion_r3552986048
+X-GitHub-Login: Nikita-003002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 >    aeronAll_1_49_0 = fetchMavenArtifact {
 
-Why are these old versions kept around? I don't think they're usable outside of this file.
+My bad, I saw the old versions in the original file and assumed they were being kept there on purpose for tracking.
+
+Since they're just dead code, I'll clean them all out and force-push a clean version for 1.50.2 right away.
