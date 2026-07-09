@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kaynetik" <aleksandar@nesovic.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] croc: 10.4.6 -> 10.4.12
-Date: Thu, 09 Jul 2026 11:53:49 +0000
-Message-ID: <539964.patch.865320f255a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] croc: fix passthrough tests
+Date: Thu, 09 Jul 2026 11:53:50 +0000
+Message-ID: <539964.patch.4dd23d9a4a94@nixpkgs.nixlore.dev>
 In-Reply-To: <539964@nixpkgs.nixlore.dev>
 References: <539964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539964/commits/865320f255a4dbba40f5afe135a8b9ab19ec2463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539964/commits/4dd23d9a4a94271f861628a1cf7ae1779fa3d197
 X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/croc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Both tests target a specific relay on purpose, so the local-relay path is
+not what we want to exercise. Passing ``--no-local` on the sender disables
+the ephemeral local relay and LAN discovery, forcing the transfer through
+the relay under test and making the tests deterministic again.
 
-diff --git a/pkgs/by-name/cr/croc/package.nix b/pkgs/by-name/cr/croc/package.nix
-index 6c54f91f9708..24bcc1e1fcaa 100644
---- a/pkgs/by-name/cr/croc/package.nix
-+++ b/pkgs/by-name/cr/croc/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "croc";
--  version = "10.4.6";
-+  version = "10.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = "croc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+KG1PHUymeoAj92UAn/sitQF6xC1xwl+cdisxy2ZtPs=";
-+    hash = "sha256-ThMwPbQcxRBVvL/jxTluBc4gKbEIl1Wm69c/3r976s0=";
+Signed-off-by: kaynetik <aleksandar@nesovic.dev>
+---
+ nixos/tests/croc.nix                      | 4 ++--
+ pkgs/by-name/cr/croc/test-local-relay.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/croc.nix b/nixos/tests/croc.nix
+index f5eec96d6cc3..571a64f736ba 100644
+--- a/nixos/tests/croc.nix
++++ b/nixos/tests/croc.nix
+@@ -12,8 +12,8 @@ in
+   meta = with pkgs.lib.maintainers; {
+     maintainers = [
+       equirosa
+-      SuperSandro2000
+       ryan4yin
++      kaynetik
+     ];
    };
  
-   vendorHash = "sha256-rwGunSDIgetBsk97LxQz0WHpzMDMMESHC1OhBWRuVjI=";
+@@ -45,7 +45,7 @@ in
+     sender.execute("echo Hello World > testfile01.txt")
+     sender.execute("echo Hello Earth > testfile02.txt")
+     sender.execute(
+-        "env CROC_SECRET=topSecret croc --pass ${pass} --relay relay send testfile01.txt testfile02.txt >&2 &"
++        "env CROC_SECRET=topSecret croc --pass ${pass} --relay relay send --no-local testfile01.txt testfile02.txt >&2 &"
+     )
+ 
+     # receive the testfiles and check them
+diff --git a/pkgs/by-name/cr/croc/test-local-relay.nix b/pkgs/by-name/cr/croc/test-local-relay.nix
+index f0a66fcaba82..a9d0b36455db 100644
+--- a/pkgs/by-name/cr/croc/test-local-relay.nix
++++ b/pkgs/by-name/cr/croc/test-local-relay.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+ 
+     # start sender in background
+     MSG="See you later, alligator!"
+-    croc --relay localhost:11111 send --code correct-horse-battery-staple --text "$MSG" &
++    croc --relay localhost:11111 send --no-local --code correct-horse-battery-staple --text "$MSG" &
+ 
+     # wait for things to settle
+     sleep 1
