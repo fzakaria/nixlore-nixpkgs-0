@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.309.1 -> 0.311.1
-Date: Thu, 09 Jul 2026 18:50:48 +0000
-Message-ID: <539623.c4928479473@nixpkgs.nixlore.dev>
-In-Reply-To: <539623@nixpkgs.nixlore.dev>
-References: <539623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: 1.4.84 -> 1.4.85
+Date: Thu, 09 Jul 2026 18:59:02 +0000
+Message-ID: <539987.c4928548172@nixpkgs.nixlore.dev>
+In-Reply-To: <539987@nixpkgs.nixlore.dev>
+References: <539987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539623#issuecomment-4928479473
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539987#issuecomment-4928548172
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build sandbox does not use KVM. The nixos test container currently claims to require KVM, but does not.
+## `nixpkgs-review` result
 
-The former always works and is not related to your KVM issue. My worry is that either you have built this without the sandbox or not at all.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539987`
+Commit: `f82fd234874c3acdd8f5cf77787a9780a5f88958`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- lighttpd
+- lighttpd.debug
+- nix-binary-cache
