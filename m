@@ -1,20 +1,17 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "Nothing4You" <Nothing4You@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: remove passthru test specific to x86_64-darwin
-Date: Thu, 09 Jul 2026 08:05:48 +0000
-Message-ID: <539778.c4922959475@nixpkgs.nixlore.dev>
-In-Reply-To: <539778@nixpkgs.nixlore.dev>
-References: <539778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.4.4 -> 0.4.8
+Date: Thu, 09 Jul 2026 08:06:52 +0000
+Message-ID: <539683.c4922967319@nixpkgs.nixlore.dev>
+In-Reply-To: <539683@nixpkgs.nixlore.dev>
+References: <539683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539778#issuecomment-4922959475
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539683#issuecomment-4922967319
+X-GitHub-Login: Nothing4You
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looks like it's been in there since the package was added to nixpkgs in May by @fabaff in #515182.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539778`
-Commit: `a83c26d937e8e4566107386a77ca72dfbd578ced`
+Should the dependency removal be part of this PR or in a separate one?
