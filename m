@@ -1,51 +1,56 @@
-From: "parth" <parth@mehrotra.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: fix missing libxkbcommon at runtime; build lockbook-desktop crate
-Date: Thu, 09 Jul 2026 11:23:30 +0000
-Message-ID: <539954.patch.d7453cb8eb3d@nixpkgs.nixlore.dev>
-In-Reply-To: <539954@nixpkgs.nixlore.dev>
-References: <539954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 3.0.1 -> 3.0.2
+Date: Thu, 09 Jul 2026 11:25:00 +0000
+Message-ID: <539926.c4924553871@nixpkgs.nixlore.dev>
+In-Reply-To: <539926@nixpkgs.nixlore.dev>
+References: <539926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539954/commits/d7453cb8eb3dc03e27b88b203ab9f99dd5324dff
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539926#issuecomment-4924553871
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5f860d8f288ebbc94d1eb8990a6d30cd10b80e8)
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 7a553d786a10..202438779974 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -40,17 +40,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     glib
-     gobject-introspection
-     gdk-pixbuf
--    libxkbcommon
-   ];
- 
-   runtimeDependencies = [
-     vulkan-loader
-+    libxkbcommon
-   ];
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
-     "--package"
--    "lockbook-linux"
-+    "lockbook-desktop"
-   ];
- 
-   desktopItems = makeDesktopItem {
-@@ -67,7 +67,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
- 
-   postInstall = ''
--    mv $out/bin/lockbook-linux $out/bin/lockbook-desktop
-     install -D docs/graphics/logo.svg $out/share/icons/hicolor/scalable/apps/lockbook.svg
-   '';
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539926`
+Commit: [`eb516b012fa17933856a325bc9b0c0b987fd397d`](https://github.com/NixOS/nixpkgs/commit/eb516b012fa17933856a325bc9b0c0b987fd397d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb516b012fa17933856a325bc9b0c0b987fd397d..pull/539926/head))
+Merge: [`a4b70dd665df92950032edd12d649d7f52b109b5`](https://github.com/NixOS/nixpkgs/commit/a4b70dd665df92950032edd12d649d7f52b109b5)
+
+Triggered by @lukas-sgx (68616614)
+Logs: https://github.com/lukas-sgx/nixpkgs-review-gha/actions/runs/29013866278/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- openwebrx
+:white_check_mark: 3 packages built:
+
+- jtdx
+- wsjtx
+- wsjtz
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- openwebrx
+:white_check_mark: 3 packages built:
+
+- jtdx
+- wsjtx
+- wsjtz
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- jtdx
