@@ -1,52 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] luaPackages.neotest-nix: 2.2.0-1 -> 2.3.0-1
-Date: Thu, 09 Jul 2026 20:16:09 +0000
-Message-ID: <540100.patch.1ba971f038a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] luaPackages.tree-sitter-kulala_http: 0.2.1-1 -> 0.3.0-1
+Date: Thu, 09 Jul 2026 20:16:10 +0000
+Message-ID: <540100.patch.cb5e0c0951d8@nixpkgs.nixlore.dev>
 In-Reply-To: <540100@nixpkgs.nixlore.dev>
 References: <540100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540100/commits/1ba971f038a743131cc247bed521b1504cde49d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540100/commits/cb5e0c0951d8b9cba6e019385d55a326a61a88e3
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index f726450e6cac..40d55e7948d4 100644
+index 40d55e7948d4..42ef540e3bf9 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4916,15 +4916,15 @@ final: prev: {
+@@ -6307,15 +6307,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "neotest-nix";
--      version = "2.2.0-1";
-+      version = "2.3.0-1";
+       pname = "tree-sitter-kulala_http";
+-      version = "0.2.1-1";
++      version = "0.3.0-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/neotest-nix-2.2.0-1.rockspec";
--          sha256 = "07whvs4bwnlf4pf893r5y69246r9s3n1nypqgx5a1vlmmxinhx1v";
-+          url = "mirror://luarocks/neotest-nix-2.3.0-1.rockspec";
-+          sha256 = "0p5vc6nblxc5vqpxwr5a2fy8l14gdbqhvkkdx1zbkba01qph7rll";
+-          url = "mirror://luarocks/tree-sitter-kulala_http-0.2.1-1.rockspec";
+-          sha256 = "05zrx3sqjdyibfdlm0ycf02s0vpzbaq47gwamg9bizjd5mhhyv22";
++          url = "mirror://luarocks/tree-sitter-kulala_http-0.3.0-1.rockspec";
++          sha256 = "15wvlzf7ggr1bli32zi865y4gfsdwiqmrl2kz7vga9c58gqb05pz";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/khaneliman/neotest-nix/archive/61ba4c732ed5d685deb33b7f42963ff765752991.zip";
--        sha256 = "139fiir0q5s3b5vlchm1fyngz4mgz5hnbm1n1h7xk2w6yhrk43mc";
-+        url = "https://github.com/khaneliman/neotest-nix/archive/b61774dcb3e0d93af07c55de608775b8eb013fc7.zip";
-+        sha256 = "1ynq7ywqn9l8dyzf4nzjvywrirjg6nrkijrv1mhasa7cikar567v";
+-        url = "https://github.com/mistweaverco/tree-sitter-kulala-http/archive/v0.2.1.zip";
+-        sha256 = "1xl2qjfdqj13jmqzvh90i9djlqf675br42z6jm3cfkmj14riid1s";
++        url = "https://github.com/mistweaverco/tree-sitter-kulala-http/archive/v0.3.0.zip";
++        sha256 = "08f9hx939xpnz772yc5zywkksgp9v0hhbj3xd2bb6xwf52avnfmm";
        };
  
-       disabled = luaOlder "5.1";
-@@ -4937,7 +4937,7 @@ final: prev: {
-         homepage = "https://github.com/khaneliman/neotest-nix";
-         maintainers = with lib.maintainers; [ khaneliman ];
-         license = lib.licenses.mit;
--        description = "A Neotest adapter for Nix flakes.";
-+        description = "A Neotest adapter for Nix tests.";
-       };
-     }
-   ) { };
+       nativeBuildInputs = [ luarocks-build-treesitter-parser ];
