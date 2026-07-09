@@ -1,248 +1,323 @@
 From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.ccxt: init at 4.5.92
-Date: Thu, 09 Jul 2026 18:39:04 +0000
-Message-ID: <540082.patch.840ff2d55d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] freqtrade: init at 2026.10
+Date: Thu, 09 Jul 2026 18:39:05 +0000
+Message-ID: <540082.patch.7acb7f9f4a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <540082@nixpkgs.nixlore.dev>
 References: <540082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/840ff2d55d13948e9a890fd7783c2a1671003955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/7acb7f9f4a6ccbaf5034771bcc1653be0f9ac7ca
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ccxt/default.nix           |  80 ++++++++++++
- pkgs/development/python-modules/ccxt/deps.nix | 121 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 203 insertions(+)
- create mode 100644 pkgs/development/python-modules/ccxt/default.nix
- create mode 100644 pkgs/development/python-modules/ccxt/deps.nix
+ pkgs/by-name/fr/freqtrade/client.nix       |  36 +++++++
+ pkgs/by-name/fr/freqtrade/frequi.nix       |  48 ++++++++++
+ pkgs/by-name/fr/freqtrade/ft-pandas-ta.nix |  46 +++++++++
+ pkgs/by-name/fr/freqtrade/package.nix      | 104 +++++++++++++++++++++
+ pkgs/by-name/fr/freqtrade/technical.nix    |  32 +++++++
+ 5 files changed, 266 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freqtrade/client.nix
+ create mode 100644 pkgs/by-name/fr/freqtrade/frequi.nix
+ create mode 100644 pkgs/by-name/fr/freqtrade/ft-pandas-ta.nix
+ create mode 100644 pkgs/by-name/fr/freqtrade/package.nix
+ create mode 100644 pkgs/by-name/fr/freqtrade/technical.nix
 
-diff --git a/pkgs/development/python-modules/ccxt/default.nix b/pkgs/development/python-modules/ccxt/default.nix
+diff --git a/pkgs/by-name/fr/freqtrade/client.nix b/pkgs/by-name/fr/freqtrade/client.nix
 new file mode 100644
-index 000000000000..532a590434fa
+index 000000000000..e2257a0c7748
 --- /dev/null
-+++ b/pkgs/development/python-modules/ccxt/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/fr/freqtrade/client.nix
+@@ -0,0 +1,36 @@
 +{
-+  callPackage,
 +  lib,
-+  pythonOlder,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  setuptools,
-+  cryptography,
-+  typing-extensions,
-+  zlib-ng,
-+  uvloop,
-+  orjson,
-+  coincurve,
-+  aiohappyeyeballs,
-+  aiosignal,
-+  attrs,
-+  frozenlist,
-+  propcache,
-+  cffi,
-+  pycparser,
++  wheel,
++  python-rapidjson,
++  ccxt,
 +}:
 +
-+let
-+  pinnedDeps = callPackage ./deps.nix { }; # https://github.com/NixOS/nixpkgs/blob/c7e10647eadb53b7cf3552a53e8bb33c8248c8c3/pkgs/by-name/README.md?plain=1#L187-L205
-+in
 +buildPythonPackage (finalAttrs: {
-+  pname = "ccxt";
-+  version = "4.5.92";
++  pname = "freqtrade-client";
++  version = "2026.10";
 +  src = fetchFromGitHub {
-+    owner = "ccxt";
-+    repo = "ccxt";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3sL6eIYrhMt7hk0IRRRPforDF7WwyKK6O+EZBp2OjqE=";
++    owner = "freqtrade";
++    repo = "freqtrade";
++    tag = finalAttrs.version;
++    hash = "sha256-L/iZC4kKsQjgKw3X3uK7ZeMsjsS/Y9miJfj5dy1jfWA=";
++    rootDir = "ft_client";
 +  };
 +  pyproject = true;
-+  build-system = [ setuptools ];
-+  passthru = { inherit pinnedDeps; };
-+  dependencies = [
++  build-system = [
 +    setuptools
-+    pinnedDeps.certifi
-+    pinnedDeps.requests
-+    cryptography
-+    typing-extensions
-+    pinnedDeps.aiohttp
-+    pinnedDeps.yarl
-+    pinnedDeps.aiohttp-fast-zlib
-+    zlib-ng
-+    uvloop
-+  ]
-+  # https://github.com/ccxt/ccxt/blob/e6fd82900c9f2b71fa0fa7524d95dd788e2803fc/pyproject.toml#L68
-+  ++ lib.optional (pythonOlder "3.15") orjson
-+  ++ lib.optional (pythonOlder "3.14") coincurve
-+  ++ [
-+    aiohappyeyeballs
-+    aiosignal
-+    attrs
-+    frozenlist
-+    pinnedDeps.multidict
-+    propcache
-+    cffi
-+    pycparser
-+    pinnedDeps.charset-normalizer
-+    pinnedDeps.idna
-+    pinnedDeps.urllib3
++    wheel
 +  ];
-+  postPatch = ''
-+    # https://github.com/ccxt/ccxt/blob/e6fd82900c9f2b71fa0fa7524d95dd788e2803fc/pyproject.toml#L88-L90
-+    # too many transitive usages to override
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"cffi==2.0.0"' '"cffi"' \
-+      --replace-fail '"pycparser==3.0"' '"pycparser"'
++  dependencies = [
++    ccxt.pinnedDeps.requests
++    python-rapidjson
++  ];
++  meta = {
++    description = "Provides a minimal rest client for the freqtrade rest api.";
++    homepage = "https://github.com/freqtrade/freqtrade/tree/develop/ft_client";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ n0099 ];
++  };
++})
+diff --git a/pkgs/by-name/fr/freqtrade/frequi.nix b/pkgs/by-name/fr/freqtrade/frequi.nix
+new file mode 100644
+index 000000000000..b5420d08d97e
+--- /dev/null
++++ b/pkgs/by-name/fr/freqtrade/frequi.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  git,
++  nodejs,
++  dart-sass,
++  pnpm_12,
++  pnpmConfigHook,
++  fetchPnpmDeps,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "frequi";
++  version = "3.2.1";
++  src = fetchFromGitHub {
++    owner = "freqtrade";
++    repo = "frequi";
++    tag = finalAttrs.version;
++    hash = "sha256-Z3gW8+rPYM/THdS2jgo44xCW1XUIj5TDAEFqsa31mC4=";
++  };
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_12; # https://github.com/freqtrade/frequi/blob/fc11114c1ba6d6d412137bc4f6f60c7ad7cd1ab7/package.json#L68
++    fetcherVersion = 4;
++    hash = "sha256-ltrRILUNgyBzg5U6RLGq5fZ0K34dnynDFxmpBUPdMiQ=";
++  };
++  nativeBuildInputs = [
++    git # https://github.com/freqtrade/frequi/blob/7d8a81c1022fa39dffbcd69f45a01767259dd4de/vite.config.ts#L12
++    nodejs
++    pnpm_12
++    pnpmConfigHook
++  ];
++  buildPhase = ''
++    # https://github.com/sass/embedded-host-node/issues/334
++    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
++      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
++    mkdir $out
++    pnpm run build --outDir $out
 +  '';
 +  meta = {
-+    description = "A unified trading API with more than 100 crypto exchanges and prediction markets in JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust";
-+    homepage = "https://ccxt.com";
-+    changelog = "https://github.com/ccxt/ccxt/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "Freqtrade UI - Frontend for Freqtrade";
++    homepage = "https://github.com/freqtrade/frequi";
++    changelog = "https://github.com/freqtrade/frequi/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ n0099 ];
++  };
++})
+diff --git a/pkgs/by-name/fr/freqtrade/ft-pandas-ta.nix b/pkgs/by-name/fr/freqtrade/ft-pandas-ta.nix
+new file mode 100644
+index 000000000000..5abec4e12279
+--- /dev/null
++++ b/pkgs/by-name/fr/freqtrade/ft-pandas-ta.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  fetchPypi,
++  wheel,
++  numpy,
++  pandas,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "ft-pandas-ta";
++  version = "0.3.16";
++  src = fetchFromGitHub {
++    owner = "freqtrade";
++    repo = "pandas-ta";
++    tag = finalAttrs.version;
++    hash = "sha256-xT8/42BU27ZEGjQsfXF/5N2N+NrAJZrAQ2MM1hcetvc=";
++  };
++  pyproject = true;
++  build-system = [
++    (setuptools.overridePythonAttrs rec {
++      # https://github.com/freqtrade/pandas-ta/commit/cf1b52b2de85525c299654d8f1e6dd607f4acaa1
++      # https://github.com/freqtrade/pandas-ta/commit/9d7218ed6a120804bd56e3e0381a58a9c2b52720
++      version = "75.6.0";
++      src = fetchPypi {
++        pname = "setuptools";
++        inherit version;
++        hash = "sha256-gZkiJVjffIYhavT4TDDps0ph2LoZNmzJFEJM29KCUvY=";
++      };
++    })
++    wheel
++  ];
++  dependencies = [
++    numpy
++    pandas
++  ];
++  meta = {
++    description = "An easy to use Python 3 Pandas Extension with 130+ Technical Analysis Indicators.";
++    homepage = "https://github.com/freqtrade/pandas-ta";
++    changelog = "https://github.com/freqtrade/pandas-ta/releases/tag/${finalAttrs.src.rev}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ n0099 ];
 +  };
 +})
-diff --git a/pkgs/development/python-modules/ccxt/deps.nix b/pkgs/development/python-modules/ccxt/deps.nix
+diff --git a/pkgs/by-name/fr/freqtrade/package.nix b/pkgs/by-name/fr/freqtrade/package.nix
 new file mode 100644
-index 000000000000..d436718f77a2
+index 000000000000..3bde5935aafa
 --- /dev/null
-+++ b/pkgs/development/python-modules/ccxt/deps.nix
-@@ -0,0 +1,121 @@
++++ b/pkgs/by-name/fr/freqtrade/package.nix
+@@ -0,0 +1,104 @@
 +{
++  lib,
 +  fetchFromGitHub,
-+  certifi,
-+  requests,
-+  aiohttp,
-+  aiodns,
-+  pycares,
-+  yarl,
-+  aiohttp-fast-zlib,
-+  multidict,
-+  coverage,
-+  charset-normalizer,
-+  setuptools,
-+  idna,
-+  urllib3,
++  python3Packages,
++  withFreqUI ? true,
 +}:
 +
-+# https://github.com/ccxt/ccxt/pull/29093
-+# rerun `nix why-depends --derivation .#python3Packages.{ccxt,<drv>}` until no match
 +let
-+  certifi' = certifi.overridePythonAttrs rec {
-+    # https://github.com/NixOS/nixpkgs/pull/554025/changes/f64b15a4f03d3c7715f713934fd91d3d776daa75
-+    version = "2026.07.22";
-+    src = fetchFromGitHub {
-+      owner = "certifi";
-+      repo = "python-certifi";
-+      tag = version;
-+      hash = "sha256-euVWKJiFsx7F8YRMgRrrHswBmDBmrV/guiuvqtSUnSs=";
-+    };
-+  };
-+  aiohttp' = (
-+    aiohttp.override {
-+      multidict = multidict';
-+      yarl = yarl';
-+      aiodns = aiodns.override {
-+        pycares = pycares.override { idna = idna'; };
++  ft-pandas-ta = python3Packages.callPackage ./ft-pandas-ta.nix { };
++  technical = python3Packages.callPackage ./technical.nix { };
++  freqtrade-client = python3Packages.callPackage ./client.nix { };
++  frequi = python3Packages.callPackage ./frequi.nix { };
++  dedupedDeps =
++    with rec {
++      inherit (python3Packages)
++        ccxt
++        httpcore
++        starlette
++        ;
++      inherit (ccxt.pinnedDeps) certifi idna;
++    }; rec {
++      anyio = python3Packages.anyio.override { inherit idna; };
++      httpx = python3Packages.httpx.override {
++        inherit certifi idna anyio;
++        httpcore = httpcore.override { inherit certifi; };
 +      };
-+    }
-+  );
-+  yarl' = yarl.override {
-+    multidict = multidict';
-+    idna = idna';
-+  };
-+  multidict' = multidict.overridePythonAttrs rec {
-+    version = "6.9.1";
-+    src = fetchFromGitHub {
-+      owner = "aio-libs";
-+      repo = "multidict";
-+      tag = "v${version}";
-+      hash = "sha256-Xe8n3Y8x5fOS+xme5pKJuiiU6y+oXosZLoEA1Rkp+Qw=";
++      fastapi = python3Packages.fastapi.override { starlette = starlette.override { inherit anyio; }; };
 +    };
-+    # https://github.com/aio-libs/multidict/commit/ecc83e16512ff380b784294bdddaca169b47b1a4
-+    # or just remove `python -m coverage` like https://github.com/NixOS/nixpkgs/blob/6efd49fd338b7c7947843d5635620d99d017a9b5/pkgs/development/python-modules/typer/default.nix#L36
-+    nativeCheckInputs = [ coverage ];
-+  };
-+  charset-normalizer' =
-+    (charset-normalizer.override {
-+      setuptools = setuptools.overridePythonAttrs rec {
-+        # https://github.com/jawah/charset_normalizer/blob/b66f922bfbdbdd9dd46af18a8964d4fb888756d4/pyproject.toml#L2
-+        version = "82.0.1";
-+        src = fetchFromGitHub {
-+          owner = "pypa";
-+          repo = "setuptools";
-+          tag = "v${version}";
-+          hash = "sha256-M4fB+R4UNla2VlcWNhfDLvExQMpjLkPkgVsU4vg6ImU=";
-+        };
-+      };
-+    }).overridePythonAttrs # https://github.com/NixOS/nixpkgs/issues/370936#issuecomment-6699941196
-+      (
-+        final: prev: {
-+          # https://github.com/NixOS/nixpkgs/pull/541370/changes/59e6f2bdee0589aa705fa9584a5b81ad0c6cc864
-+          version = "3.4.7";
-+          src = fetchFromGitHub {
-+            owner = "jawah";
-+            repo = "charset_normalizer";
-+            tag = final.version;
-+            hash = "sha256-dOdJ4f98smCYdskp3BwtQG6aOyK+2a73+x580FKRWDk=";
-+          };
-+          postPatch = (prev.postPatch or "") + ''
-+            substituteInPlace _mypyc_hook/backend.py \
-+              --replace-fail "mypy>=1.4.1,<=1.20" "mypy"
-+          '';
-+        }
-+      );
-+  idna' = idna.overridePythonAttrs rec {
-+    # https://github.com/NixOS/nixpkgs/pull/531987/changes/71bf5cc8cb35b23e1bc393533a5177898fabbfbd
-+    version = "3.18";
-+    src = fetchFromGitHub {
-+      owner = "kjd";
-+      repo = "idna";
-+      tag = "v${version}";
-+      hash = "sha256-9nLy/9PNuLSQJsf4Jes0uN695+LGjz2LXlfiZxxvGV4=";
-+    };
-+  };
-+  urllib3' = urllib3.overridePythonAttrs rec {
-+    version = "2.8.0";
-+    src = fetchFromGitHub {
-+      owner = "urllib3";
-+      repo = "urllib3";
-+      tag = version;
-+      hash = "sha256-/EABIEAZDr5936K5Utjlx0nsGHWsHoimqC6dGDuOJAo=";
-+    };
-+    postPatch = ""; # https://github.com/NixOS/nixpkgs/pull/523660
-+  };
 +in
-+{
-+  certifi = certifi';
-+  requests = requests.override {
-+    idna = idna';
-+    urllib3 = urllib3';
-+    certifi = certifi';
-+    charset-normalizer = charset-normalizer';
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "freqtrade";
++  version = "2026.10";
++  src = fetchFromGitHub {
++    owner = "freqtrade";
++    repo = "freqtrade";
++    tag = finalAttrs.version;
++    hash = "sha256-APolLFb1GQ+vKsv8fuB91WANRRWftuWQfCZLGTwdacM=";
 +  };
-+  aiohttp = aiohttp';
-+  yarl = yarl';
-+  aiohttp-fast-zlib = aiohttp-fast-zlib.override { aiohttp = aiohttp'; };
-+  multidict = multidict';
-+  charset-normalizer = charset-normalizer';
-+  idna = idna';
-+  urllib3 = urllib3';
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 695777cbabf0..5e615f3d8370 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3028,6 +3028,8 @@ self: super: with self; {
- 
-   cccolutils = callPackage ../development/python-modules/cccolutils { krb5-c = pkgs.krb5; };
- 
-+  ccxt = callPackage ../development/python-modules/ccxt { };
++  pyproject = true;
++  build-system = with python3Packages; [
++    setuptools
++    wheel
++  ];
++  dependencies = with python3Packages; [
++    ccxt
++    sqlalchemy
++    (python-telegram-bot.override { inherit (dedupedDeps) httpx; })
++    humanize
++    cachetools
++    ccxt.pinnedDeps.requests
++    dedupedDeps.httpx
++    ccxt.pinnedDeps.urllib3
++    ccxt.pinnedDeps.certifi
++    jsonschema
++    scipy
++    numpy
++    pandas
++    bottleneck
++    numexpr
++    ta-lib
++    ft-pandas-ta
++    technical
++    tabulate
++    (pycoingecko.override { inherit (ccxt.pinnedDeps) requests; })
++    python-rapidjson
++    orjson
++    jinja2
++    questionary
++    prompt-toolkit
++    joblib
++    cloudpickle
++    rich
++    pyarrow
++    dedupedDeps.fastapi
++    pydantic
++    pyjwt
++    websockets
++    uvicorn
++    psutil
++    schedule
++    janus
++    ast-comments
++    aiofiles
++    ccxt.pinnedDeps.aiohttp
++    cryptography
++    sdnotify
++    python-dateutil
++    pytz
++    packaging
++    freqtrade-client
++  ];
++  postInstall = lib.optionalString withFreqUI ''
++    # https://github.com/freqtrade/freqtrade/blob/064e67c42af3c4026d123990f992ac42f7ee3cde/freqtrade/commands/deploy_commands.py#L117
++    ln -s ${frequi} $out/${python3Packages.python.sitePackages}/freqtrade/rpc/api_server/ui/installed
++  '';
++  meta = {
++    description = "Free, open source crypto trading bot";
++    longDescription = "Freqtrade is a free and open source crypto trading bot written in Python. It is designed to support all major exchanges and be controlled via Telegram or webUI. It contains backtesting, plotting and money management tools as well as strategy optimization by machine learning.";
++    homepage = "https://www.freqtrade.io";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ n0099 ];
++    mainProgram = "freqtrade";
++  };
++})
+diff --git a/pkgs/by-name/fr/freqtrade/technical.nix b/pkgs/by-name/fr/freqtrade/technical.nix
+new file mode 100644
+index 000000000000..0ad71f19fc46
+--- /dev/null
++++ b/pkgs/by-name/fr/freqtrade/technical.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  setuptools,
++  ta-lib,
++  pandas,
++}:
 +
-   cdcs = callPackage ../development/python-modules/cdcs { };
- 
-   cddlparser = callPackage ../development/python-modules/cddlparser { };
++buildPythonPackage (finalAttrs: {
++  pname = "technical";
++  version = "1.7.0";
++  src = fetchFromGitHub {
++    owner = "freqtrade";
++    repo = "technical";
++    tag = finalAttrs.version;
++    hash = "sha256-Ltab9QTiyH3lSCbHTi+MO2F6joMb1CJjQ6hCznCmP1w=";
++  };
++  pyproject = true;
++  build-system = [ setuptools ];
++  dependencies = [
++    ta-lib
++    pandas
++  ];
++  meta = {
++    description = "Various indicators developed or collected for the Freqtrade";
++    homepage = "https://github.com/freqtrade/technical";
++    changelog = "https://github.com/freqtrade/technical/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ n0099 ];
++  };
++})
