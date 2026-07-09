@@ -1,21 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-render-docs: extend admonition support
-Date: Thu, 09 Jul 2026 09:17:24 +0000
-Message-ID: <538502.c4923520499@nixpkgs.nixlore.dev>
-In-Reply-To: <538502@nixpkgs.nixlore.dev>
-References: <538502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpond: init at 0-unstable-2025-11-23
+Date: Thu, 09 Jul 2026 12:47:11 +0000
+Message-ID: <538252.merged.1783601231@nixpkgs.nixlore.dev>
+In-Reply-To: <538252@nixpkgs.nixlore.dev>
+References: <538252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538502#issuecomment-4923520499
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For now i would merge it, keep but the syntax itself out of nixpkgs' manuals.
-
-SGTM. I'll merge shortly then if no other objections.
-
-> We may add a linter later when we get to it.
-
-I have some ideas, but not sure whether I'll get the bandwidth to work on a linting layer.
+Merged into master as 82cb2660567ab3b99d244a7e5f2657f08f8dc2d6.
