@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dashy-ui: 4.3.11 -> 4.4.2
-Date: Thu, 09 Jul 2026 12:09:00 +0000
-Message-ID: <539968.patch.27b37b864169@nixpkgs.nixlore.dev>
-In-Reply-To: <539968@nixpkgs.nixlore.dev>
-References: <539968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-node-unstable: 1.9.1 -> 1.10.0-rc.1
+Date: Thu, 09 Jul 2026 12:10:16 +0000
+Message-ID: <539949.merged.1783599016@nixpkgs.nixlore.dev>
+In-Reply-To: <539949@nixpkgs.nixlore.dev>
+References: <539949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539968/commits/27b37b86416972a5ea4ccd43289f08941334dcda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539949
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dashy-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
-index d56135c080d5..822539b23b6d 100644
---- a/pkgs/by-name/da/dashy-ui/package.nix
-+++ b/pkgs/by-name/da/dashy-ui/package.nix
-@@ -17,16 +17,16 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dashy-ui";
--  version = "4.3.11";
-+  version = "4.4.2";
-   src = fetchFromGitHub {
-     owner = "lissy93";
-     repo = "dashy";
-     tag = finalAttrs.version;
--    hash = "sha256-BAzeS484udZ4Llgyx1pruKsgPOpI3i3XMTWy5cf2I1Q=";
-+    hash = "sha256-4AJx/BoRVYA8dU6HrIvGYWflvppxNsi2PWSpnJLWR0w=";
-   };
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-PCJxn3qXOZBHVJifa6xTYu1quW6zelt162fIgyH9g8g=";
-+    hash = "sha256-oxVxzdap3dWi1ORP+eviFabO+G8GcFd0ZM3/a20Qbog=";
-   };
- 
-   passthru = {
+Merged into master as f83d4aa92a784b15b4db3a7d98d44c0dfc90869f.
