@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvfn: init at 5.1.0
-Date: Tue, 07 Jul 2026 09:30:03 +0000
-Message-ID: <433639.merged.1783416603@nixpkgs.nixlore.dev>
-In-Reply-To: <433639@nixpkgs.nixlore.dev>
-References: <433639@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mystmd_1.3.18_=E2=86=92_1.6.0?=
+Date: Thu, 09 Jul 2026 06:00:15 +0000
+Message-ID: <433696.c4922025558@nixpkgs.nixlore.dev>
+In-Reply-To: <433696@nixpkgs.nixlore.dev>
+References: <433696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433639
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433696#issuecomment-4922025558
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8564b9200a4b2cc5b8723a618c81e89a00f52d3.
+Done in #511992
