@@ -1,56 +1,59 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] ceph: 20.2.1 -> 20.2.2
-Date: Thu, 09 Jul 2026 12:36:12 +0000
-Message-ID: <539972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ceph.tests.ceph-multi-node-deprecated-filestore: Fix lack-of-fsync flakiness
+Date: Thu, 09 Jul 2026 12:36:13 +0000
+Message-ID: <539972.patch.fac3a0cce511@nixpkgs.nixlore.dev>
+In-Reply-To: <539972@nixpkgs.nixlore.dev>
+References: <539972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539972/commits/fac3a0cce511deff3841818aa8716d7ec3885cfe
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of #532516 minus the [unstable exclusive changes](https://github.com/NixOS/nixpkgs/pull/532516#discussion_r3435053446).
-```bash
-git cherry-pick -x 8f8d2796bae36c40ad65ff1f8e9bbe8171da045c 1c167cd5b4b5f29df57b8c53cc24b72c89438e98 d8d39bd436acf52676faaf4803fafa850ba58f9b 6a69534ea0820dae9ce77df2311563e8e881da3b
-```
-This version ±unrelated patches has been running on my infra for a while, so it should be pretty safe to backport.
-However as soon as my Hydra is done building this (again, ±unrelated patches) I'll deploy it onto the two clusters once more and report back on the status.
+With 20.2.2, this flakiness will be more evident (I could only
+make it happen with that version).
 
-*Edit*: version has been deployed, servers are happy.
-
-## Things done
-
-- Built on platform:
-  - [x] [x86_64-linux](https://hydra.cloud.bsocat.net/build/1223300)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8f8d2796bae36c40ad65ff1f8e9bbe8171da045c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/539972
-base-commit: 4b9d06c6fff65e548faa5c3667a13b23138b9879
+ nixos/tests/ceph-multi-node.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index 7aaf31c14d3e..35e6cb73c1c4 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
+@@ -159,6 +159,7 @@ let
+       # Start the ceph-mgr daemon, it has no deps and hardly any setup
+       monA.succeed(
+           "ceph auth get-or-create mgr.${cfg.monA.name} mon 'allow profile mgr' osd 'allow *' mds 'allow *' > /var/lib/ceph/mgr/ceph-${cfg.monA.name}/keyring",
++          "sync",  # to ensure shell redirection above is durable
+           "systemctl start ceph-mgr-${cfg.monA.name}",
+       )
+       monA.wait_for_unit("ceph-mgr-a")
+@@ -194,20 +195,23 @@ let
+           'echo \'{"cephx_secret": "${cfg.osd2.key}"}\' | ceph osd new ${cfg.osd2.uuid} -i -',
+       )
+ 
+-      # Initialize the OSDs with regular filestore
++      # We `sync` so that the config survives the forced crashes below.
+       osd0.succeed(
+           "ceph-osd -i ${cfg.osd0.name} --mkfs --osd-uuid ${cfg.osd0.uuid}",
+           "chown -R ceph:ceph /var/lib/ceph/osd",
++          "sync",
+           "systemctl start ceph-osd-${cfg.osd0.name}",
+       )
+       osd1.succeed(
+           "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
+           "chown -R ceph:ceph /var/lib/ceph/osd",
++          "sync",
+           "systemctl start ceph-osd-${cfg.osd1.name}",
+       )
+       osd2.succeed(
+           "ceph-osd -i ${cfg.osd2.name} --mkfs --osd-uuid ${cfg.osd2.uuid}",
+           "chown -R ceph:ceph /var/lib/ceph/osd",
++          "sync",
+           "systemctl start ceph-osd-${cfg.osd2.name}",
+       )
+       monA.wait_until_succeeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'")
