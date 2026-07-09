@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netgen-vlsi: 1.5.321 -> 1.5.323
-Date: Thu, 09 Jul 2026 16:00:20 +0000
-Message-ID: <540040.patch.74713c87b6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <540040@nixpkgs.nixlore.dev>
-References: <540040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
+Date: Thu, 09 Jul 2026 16:01:32 +0000
+Message-ID: <540017.rc3553057061@nixpkgs.nixlore.dev>
+In-Reply-To: <540017.rc3553005415@nixpkgs.nixlore.dev>
+References: <540017@nixpkgs.nixlore.dev> <540017.rc3553005415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540040/commits/74713c87b6e88a94465493a2b537ab49c4e7f941
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017#discussion_r3553057061
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netgen-vlsi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_tmpdir.py
+> @@ -8,23 +8,15 @@
+> [...]
+>          yield
+>      finally:
+> -        if og_tmpdir is None:
+> -            del os.environ["TMPDIR"]
+> -        else:
+> -            os.environ["TMPDIR"] = og_tmpdir
+> +        # `tempfile` caches the tempdir, you must clear it for it to recompute.
+> +        tempfile.tempdir = None
 
-diff --git a/pkgs/by-name/ne/netgen-vlsi/package.nix b/pkgs/by-name/ne/netgen-vlsi/package.nix
-index 81b7afb448b4..bad98953d464 100644
---- a/pkgs/by-name/ne/netgen-vlsi/package.nix
-+++ b/pkgs/by-name/ne/netgen-vlsi/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "netgen";
--  version = "1.5.321";
-+  version = "1.5.323";
- 
-   src = fetchFromGitHub {
-     owner = "RTimothyEdwards";
-     repo = "netgen";
-     tag = finalAttrs.version;
--    hash = "sha256-jq7JvChnNSeZf7OrV9EIiOPv5nDqs6r8L9TY6k4vGXc=";
-+    hash = "sha256-L8DJdk5lkb/qh5GbZK9eDNq1eZPEQq4ZZsBQPDJcKJ0=";
-   };
- 
-   strictDeps = true;
+We can't really re-assign this value safely anyway (`_gettempdir()` for example does a lock to do this safely, but of course to acquire the lock we would need to use a `tempfile._once_lock` that is an implementation detail). So I think this is fine.
