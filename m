@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_apacheKafka:_4=5F2:_4.?= =?utf-8?q?2.0_=E2=86=92_4.2.1?=
-Date: Thu, 09 Jul 2026 10:32:18 +0000
-Message-ID: <539531.c4924109896@nixpkgs.nixlore.dev>
-In-Reply-To: <539531@nixpkgs.nixlore.dev>
-References: <539531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-exploit-suggester: unstable-2022-04-01 -> 1.2-unstable-2026-03-20
+Date: Thu, 09 Jul 2026 12:00:27 +0000
+Message-ID: <539490.merged.1783598427@nixpkgs.nixlore.dev>
+In-Reply-To: <539490@nixpkgs.nixlore.dev>
+References: <539490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539531#issuecomment-4924109896
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539490
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Side note, super weird that this does not appear [here](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+kafka) but my bump does).
+Merged into master as 7feae71d55f9f05a95ea53721d65617dadfe1cc4.
