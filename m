@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: Fix crash under Rosetta Linux
-Date: Thu, 09 Jul 2026 07:43:30 +0000
-Message-ID: <539724.r4660946865@nixpkgs.nixlore.dev>
-In-Reply-To: <539724@nixpkgs.nixlore.dev>
-References: <539724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.4.4 -> 0.4.8
+Date: Thu, 09 Jul 2026 07:45:55 +0000
+Message-ID: <539683.c4922812290@nixpkgs.nixlore.dev>
+In-Reply-To: <539683@nixpkgs.nixlore.dev>
+References: <539683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539724#pullrequestreview-4660946865
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539683#issuecomment-4922812290
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit hesitant about this. Nix is already a "strange environment" for many programs, and if something breaks this will be yet another source of "Nix is different".
-
-Is it possible to add this code in a local overlay instead? If not we should definitely fix that.
+The rebuilds are because `python3Packages.rf-protocols` depends on prek via `nativeCheckInputs` and home-assistant depends on rf-protocols. That rf-protocols dependency on prek doesn't seem to do anything though (it's not required for tests), so it can probably simply be removed.
