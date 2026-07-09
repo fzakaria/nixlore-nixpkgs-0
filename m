@@ -1,46 +1,51 @@
-From: "Sebastian Blunt" <nix@sebastianblunt.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyberchef: 11.0.0 -> 11.2.0
-Date: Thu, 09 Jul 2026 09:49:22 +0000
-Message-ID: <539918.patch.9e602a778e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <539918@nixpkgs.nixlore.dev>
-References: <539918@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_temporal:_1.30.5_=E2=86=92?= =?utf-8?q?_1.30.6?=
+Date: Thu, 09 Jul 2026 09:49:40 +0000
+Message-ID: <539919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539918/commits/9e602a778e4d1e3323d06c3cc2ba8b075d71fb8e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539919
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They modified their release naming to include the hash of the git commit
-that it's based on, so this adds a commit variable to support that.
+* https://github.com/temporalio/temporal/releases/tag/v1.30.6
 
-(cherry picked from commit 1f3eacd0c6acdc37a5fe8c1f739864979f5768c9)
+Not-cherry-picked-because: minor version bump
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cy/cyberchef/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cy/cyberchef/package.nix b/pkgs/by-name/cy/cyberchef/package.nix
-index 515da83edae1..ecba96cf49f3 100644
---- a/pkgs/by-name/cy/cyberchef/package.nix
-+++ b/pkgs/by-name/cy/cyberchef/package.nix
-@@ -21,15 +21,16 @@ let
-       categories = [ "Development" ];
-     }
-   );
--  version = "11.0.0";
-+  version = "11.2.0";
-+  commit = "d358d82cbcb269d764a2deb598a37043bd054f45";
- in
- stdenv.mkDerivation {
-   pname = "cyberchef";
-   inherit version;
- 
-   src = fetchzip {
--    url = "https://github.com/gchq/CyberChef/releases/download/v${version}/CyberChef_v${version}.zip";
--    hash = "sha256-Hom0YFel1GVdyx/1q7N93se6uLUVutp0Lu31WNhkPPA=";
-+    url = "https://github.com/gchq/CyberChef/releases/download/v${version}/CyberChef_${commit}.zip";
-+    hash = "sha256-3DXIrxCefiEYqZOPs8pO5jWdHFj7cPGgrwZcwE4ESPg=";
-     stripRoot = false;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/539919
+base-commit: b121b09d9269abd2da6a3c9bde5a14364e7e0bae
