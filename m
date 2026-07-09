@@ -1,27 +1,30 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Thu, 09 Jul 2026 10:38:48 +0000
-Message-ID: <538641.c4924158218@nixpkgs.nixlore.dev>
-In-Reply-To: <538641@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 7.1.0 -> 7.1.0-unstable-2026-01-25
+Date: Thu, 09 Jul 2026 10:49:19 +0000
+Message-ID: <538585.c4924258241@nixpkgs.nixlore.dev>
+In-Reply-To: <538585@nixpkgs.nixlore.dev>
+References: <538585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-4924158218
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538585#issuecomment-4924258241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is this actually tested?
-> 
-> Yes, and it was accepted upstream. I have a rockpro64, the patched issue came up during cross compilation work with binfmt usage on my x86 machine.
-> 
-> > Are you using AI to author this PR?
-> 
-> It is in line with the policy.
+@SamLukeYes wants to merge this PR.
 
-You are not inline with the policy, specifically you need to adhere to transparency section.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: SamLukeYes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SamLukeYes is a maintainer of all touched packages on the master branch.
 
-> In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
-
-> Any adequate form of disclosure is permitted for other kinds of tooling and contribution. Pull request summaries and review comments must be disclosed separately to commits.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
