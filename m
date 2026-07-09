@@ -1,50 +1,47 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.204 -> 2.1.205
-Date: Thu, 09 Jul 2026 05:58:46 +0000
-Message-ID: <539827.c4922017850@nixpkgs.nixlore.dev>
-In-Reply-To: <539827@nixpkgs.nixlore.dev>
-References: <539827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] typescript-go: 0-unstable-2026-06-07 -> 0-unstable-2026-06-17
+Date: Thu, 09 Jul 2026 06:00:12 +0000
+Message-ID: <539823.r4660228118@nixpkgs.nixlore.dev>
+In-Reply-To: <539823@nixpkgs.nixlore.dev>
+References: <539823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539827#issuecomment-4922017850
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539823#pullrequestreview-4660228118
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+This PR is needed for https://github.com/NixOS/nixpkgs/pull/539661#issuecomment-4920929009
 
-Command: `nixpkgs-review pr 539827`
-Commit: [`d1f5fef2ab751be79b80f6a2324b6ea69ed5cd3a`](https://github.com/NixOS/nixpkgs/commit/d1f5fef2ab751be79b80f6a2324b6ea69ed5cd3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1f5fef2ab751be79b80f6a2324b6ea69ed5cd3a..pull/539827/head))
-Merge: [`118addc05072459ee9dfea1ec7637bdb45c4f464`](https://github.com/NixOS/nixpkgs/commit/118addc05072459ee9dfea1ec7637bdb45c4f464)
+## `nixpkgs-review` result
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/28997281337/attempts/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539823`
+Commit: `70ca400558c98917cdffdebf8903c2f91b488930`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- typescript-go
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- typescript-go
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
