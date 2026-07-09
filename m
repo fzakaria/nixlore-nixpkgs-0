@@ -1,33 +1,53 @@
 From: "zinzilulo" <214774502+zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gnatprove: fix Darwin source path
-Date: Thu, 09 Jul 2026 10:25:14 +0000
-Message-ID: <539937.patch.b229e0e758c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] gnatprove: avoid stdenv SDK
+Date: Thu, 09 Jul 2026 10:25:15 +0000
+Message-ID: <539937.patch.d1c19500f228@nixpkgs.nixlore.dev>
 In-Reply-To: <539937@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937/commits/b229e0e758c244003378756d2408be7e97786e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937/commits/d1c19500f228cff4cd36ff1bef70d8897984ff37
 X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename the aarch64-darwin source directory to match the arm64-darwin
-target used by nixpkgs.
+Use stdenvNoCC so GNATprove uses the SDK provided by GNAT.
+Add clang as ocamlc invokes it during compilation.
 ---
- pkgs/development/ada-modules/gnatprove/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/ada-modules/gnatprove/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/ada-modules/gnatprove/default.nix b/pkgs/development/ada-modules/gnatprove/default.nix
-index d4e39a3506d1..0f0452aeeb51 100644
+index 0f0452aeeb51..4a20610f7dca 100644
 --- a/pkgs/development/ada-modules/gnatprove/default.nix
 +++ b/pkgs/development/ada-modules/gnatprove/default.nix
-@@ -149,6 +149,8 @@ stdenv.mkDerivation {
-     # gnat2why/gnat_src points to the GNAT sources
-     tar xf ${gnat.cc.src} --wildcards 'gcc-*/gcc/ada'
-     mv gcc-*/gcc/ada gnat2why/gnat_src
-+
-+    mv src/common/aarch64-darwin src/common/arm64-darwin
-   '';
+@@ -1,7 +1,8 @@
+ {
+-  stdenv,
++  stdenvNoCC,
+   lib,
+   fetchFromGitHub,
++  clang,
+   gnat,
+   gnatcoll-core,
+   gprbuild,
+@@ -99,7 +100,7 @@ let
+       or (throw "GNATprove depends on a specific GNAT version and can't be built using GNAT ${gnat_version}.");
  
-   configurePhase = ''
+ in
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   pname = "gnatprove";
+   version = "fsf-${gnat_version}_${thisSpark.commit_date}";
+ 
+@@ -117,7 +118,8 @@ stdenv.mkDerivation {
+     ocaml
+     findlib
+     menhir
+-  ]);
++  ])
++  ++ lib.optional stdenvNoCC.targetPlatform.isDarwin clang;
+ 
+   buildInputs = [
+     gnatcoll-core
