@@ -1,48 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libchewing: 0.12.0 -> 0.13.0
-Date: Thu, 09 Jul 2026 03:28:57 +0000
-Message-ID: <539812.patch.d983ad808a2f@nixpkgs.nixlore.dev>
-In-Reply-To: <539812@nixpkgs.nixlore.dev>
-References: <539812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundled-common, bundlerEnv: always use `__structuredAttrs = true`
+Date: Thu, 09 Jul 2026 03:31:06 +0000
+Message-ID: <539805.c4921313040@nixpkgs.nixlore.dev>
+In-Reply-To: <539805@nixpkgs.nixlore.dev>
+References: <539805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539812/commits/d983ad808a2fd26ce04bb81c2d7a4fa6474bc7e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539805#issuecomment-4921313040
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libchewing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libchewing/package.nix b/pkgs/by-name/li/libchewing/package.nix
-index d0d8b8570a14..1c8ddd95b7b6 100644
---- a/pkgs/by-name/li/libchewing/package.nix
-+++ b/pkgs/by-name/li/libchewing/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libchewing";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromCodeberg {
-     owner = "chewing";
-     repo = "libchewing";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-+oSO1HgLMF5+UcY+2NwQjPmspGqaPYuI7mdvSLrhkNg=";
-+    hash = "sha256-1/aamkc66pjAf/jl4pD2rJ9ipFW0bAWjvKg6KtINWuQ=";
-   };
- 
-   # ld: unknown option: -version-script
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-TcNhoGCN+S/Tt3IdysVnGmXNl+hXQoWMppp8yN9N0NY=";
-+    hash = "sha256-1b8GbZ75jBVmvXquOjG2CEcLXg4AthAwQzdO68CjjPs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 539805 -p watson-ruby -p neovim -p metasploit -p bundler-audit -p uniscribe -p  html-proofer  -p discourse -p discourse.plugins`
+Commit: [`0fe8db35da30f20c0ecd80f65cf0d75b949f92f7`](https://github.com/NixOS/nixpkgs/commit/0fe8db35da30f20c0ecd80f65cf0d75b949f92f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fe8db35da30f20c0ecd80f65cf0d75b949f92f7..pull/539805/head))
+Merge: [`137a59376447d251b89d639d0f70b584924d9a7e`](https://github.com/NixOS/nixpkgs/commit/137a59376447d251b89d639d0f70b584924d9a7e)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/28991879111/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- discourse
+:white_check_mark: 13 packages built:
+
+- bundler-audit
+- discourse.plugins.discourse-bbcode-color
+- discourse.plugins.discourse-docs
+- discourse.plugins.discourse-events
+- discourse.plugins.discourse-ldap-auth
+- discourse.plugins.discourse-prometheus
+- discourse.plugins.discourse-saved-searches
+- discourse.plugins.discourse-yearly-review
+- html-proofer
+- metasploit
+- neovim
+- uniscribe
+- watson-ruby
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- discourse
+:white_check_mark: 13 packages built:
+
+- bundler-audit
+- discourse.plugins.discourse-bbcode-color
+- discourse.plugins.discourse-docs
+- discourse.plugins.discourse-events
+- discourse.plugins.discourse-ldap-auth
+- discourse.plugins.discourse-prometheus
+- discourse.plugins.discourse-saved-searches
+- discourse.plugins.discourse-yearly-review
+- html-proofer
+- metasploit
+- neovim
+- uniscribe
+- watson-ruby
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 13 packages built:
+
+- bundler-audit
+- discourse.plugins.discourse-bbcode-color
+- discourse.plugins.discourse-docs
+- discourse.plugins.discourse-events
+- discourse.plugins.discourse-ldap-auth
+- discourse.plugins.discourse-prometheus
+- discourse.plugins.discourse-saved-searches
+- discourse.plugins.discourse-yearly-review
+- html-proofer
+- metasploit
+- neovim
+- uniscribe
+- watson-ruby
