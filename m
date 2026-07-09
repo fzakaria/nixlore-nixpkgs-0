@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-otcextensions: 0.34.2 -> 0.34.3
-Date: Thu, 09 Jul 2026 04:37:49 +0000
-Message-ID: <539822.patch.00016f5a763e@nixpkgs.nixlore.dev>
-In-Reply-To: <539822@nixpkgs.nixlore.dev>
-References: <539822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Thu, 09 Jul 2026 04:37:59 +0000
+Message-ID: <539810.rc3548916656@nixpkgs.nixlore.dev>
+In-Reply-To: <539810.r4659762450@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev> <539810.r4659762450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539822/commits/00016f5a763ea8823c8679d8522f083e1285b8bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3548916656
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-otcextensions/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  options.services.oo7 = {
+> +    enable = lib.mkEnableOption ''
+> +      oo7, a service providing the Secret Service D-Bus API.
+> +    '';
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [
 
-diff --git a/pkgs/development/python-modules/python-otcextensions/default.nix b/pkgs/development/python-modules/python-otcextensions/default.nix
-index 2eeecc6aa68a..037bd5a6c6b6 100644
---- a/pkgs/development/python-modules/python-otcextensions/default.nix
-+++ b/pkgs/development/python-modules/python-otcextensions/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-otcextensions";
--  version = "0.34.2";
-+  version = "0.34.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "opentelekomcloud";
-     repo = "python-otcextensions";
-     tag = version;
--    hash = "sha256-XfHkKv8KCyUFEw93S7S2LsEDekkMh0kllY/GFB/ta8Y=";
-+    hash = "sha256-Kk1WmyquSZ7H52YNYEMM8woq3mYDuZ/2Ut+w0hESOzw=";
-   };
- 
-   env.PBR_VERSION = version;
+What specifically is accomplished by adding these to `systemPackages`? It seems like the security wrapper, pam module stuff, and including them in `services.dbus.packages`, `systemd.packages`, and `xdg.portal.extraPortals` would be sufficient?
