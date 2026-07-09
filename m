@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lx-music-desktop: update Electron to v42, add long description
-Date: Thu, 09 Jul 2026 15:36:37 +0000
-Message-ID: <538310.c4926876385@nixpkgs.nixlore.dev>
-In-Reply-To: <538310@nixpkgs.nixlore.dev>
-References: <538310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcstar: 1.8.0 -> 1.8.1
+Date: Thu, 09 Jul 2026 15:37:19 +0000
+Message-ID: <538428.merged.1783611439@nixpkgs.nixlore.dev>
+In-Reply-To: <538428@nixpkgs.nixlore.dev>
+References: <538428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538310#issuecomment-4926876385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538428
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540036
+Merged into master as e4b4615e1f97bba615148938bfd2894e2db83df4.
