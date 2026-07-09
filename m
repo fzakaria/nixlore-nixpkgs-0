@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libldac-dec: switch to Sony AOSP source via open-vela
-Date: Thu, 09 Jul 2026 08:48:23 +0000
-Message-ID: <507189.c4923289518@nixpkgs.nixlore.dev>
-In-Reply-To: <507189@nixpkgs.nixlore.dev>
-References: <507189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add grove, tick, pike-md, and wen packages
+Date: Thu, 09 Jul 2026 14:15:12 +0000
+Message-ID: <507161.c4925966115@nixpkgs.nixlore.dev>
+In-Reply-To: <507161@nixpkgs.nixlore.dev>
+References: <507161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507189#issuecomment-4923289518
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507161#issuecomment-4925966115
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be a question for Pipewire upstream.
+I'm not sure these tools have enough users to warrant inclusion in nixpkgs.
