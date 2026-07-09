@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.4_=E2=86=92_2.52.5?=
-Date: Thu, 09 Jul 2026 14:42:50 +0000
-Message-ID: <540011@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.52.4_=E2=86=92_2.52.5?=
+Date: Thu, 09 Jul 2026 14:42:51 +0000
+Message-ID: <540011.patch.58eb0e3d00f8@nixpkgs.nixlore.dev>
+In-Reply-To: <540011@nixpkgs.nixlore.dev>
+References: <540011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540011/commits/58eb0e3d00f8559f0b590e72456b9bc2220bb6ad
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 https://webkitgtk.org/2026/07/09/webkitgtk2.52.5-released.html
 https://github.com/WebKit/WebKit/compare/webkitgtk-2.52.4...webkitgtk-2.52.5
-
-I started a build on build-box.nix-community.org
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540011
-base-commit: fa12e897afeb1cac738d136590359633c011afc2
+ pkgs/development/libraries/webkitgtk/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index e042326ba5ff..eab3b229eda7 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -85,7 +85,7 @@ in
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.52.4";
++  version = "2.52.5";
+   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
+ 
+   outputs = [
+@@ -100,19 +100,10 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-z0B2ocoqZHiO3KjEUtjrto1eKWXliP5Go4igFlE+3OQ=";
++    hash = "sha256-ilMamr0iFZNuioqRTAd7WGwCKLMdZS8gUoao7JDzNks=";
+   };
+ 
+-  patches = [
+-    # Fix build with system malloc
+-    # See: https://bugs.webkit.org/show_bug.cgi?id=316083
+-    (fetchpatch {
+-      url = "https://github.com/WebKit/WebKit/commit/a6bc685a685c8f16c919dc6310a62a26971d396e.patch";
+-      hash = "sha256-X3E9SYykYomoBeAL4vS1Iuw2fPdO8fI7MvAW/kEhTMc=";
+-      name = "fix-build-with-system-malloc.patch";
+-    })
+-  ]
+-  ++ lib.optionals clangStdenv.hostPlatform.isLinux [
++  patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+     (replaceVars ./fix-bubblewrap-paths.patch {
+       inherit (builtins) storeDir;
+       inherit (addDriverRunpath) driverLink;
