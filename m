@@ -1,19 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veryl: 0.20.1 -> 0.20.2
-Date: Thu, 09 Jul 2026 20:37:59 +0000
-Message-ID: <537852.r4666579885@nixpkgs.nixlore.dev>
-In-Reply-To: <537852@nixpkgs.nixlore.dev>
-References: <537852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torlink: init at 1.4.1
+Date: Thu, 09 Jul 2026 20:46:56 +0000
+Message-ID: <537974.c4929378544@nixpkgs.nixlore.dev>
+In-Reply-To: <537974@nixpkgs.nixlore.dev>
+References: <537974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537852#pullrequestreview-4666579885
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537974#issuecomment-4929378544
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7205
