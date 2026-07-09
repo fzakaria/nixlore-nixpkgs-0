@@ -1,44 +1,23 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] esptool: 5.3.0 -> 5.3.1
-Date: Thu, 09 Jul 2026 17:16:25 +0000
-Message-ID: <538833.c4927737495@nixpkgs.nixlore.dev>
-In-Reply-To: <538833@nixpkgs.nixlore.dev>
-References: <538833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fastapi: 0.136.3 -> 0.139.0
+Date: Thu, 09 Jul 2026 17:16:59 +0000
+Message-ID: <538958.rc3553499689@nixpkgs.nixlore.dev>
+In-Reply-To: <538958.patch.22ab7ac180af@nixpkgs.nixlore.dev>
+References: <538958@nixpkgs.nixlore.dev> <538958.patch.22ab7ac180af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538833#issuecomment-4927737495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538958#discussion_r3553499689
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+> @@ -78,7 +80,7 @@ buildPythonPackage rec {
+>      standard = [
+>        fastapi-cli
+>        # FIXME package fastar
+> -      httpx
+> +      httpx2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 538833`
-Commit: `a920d2f1fae56782476df5c0a79d041852b29824`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- sideband
-
-  :white_check_mark: 14 packages built:
-
-- esphome
-- esptool
-- lxmf
-- nomadnet (python314Packages.nomadnet)
-- python313Packages.lxmf
-- python313Packages.lxst
-- python313Packages.nomadnet
-- python313Packages.rns
-- python314Packages.lxmf
-- python314Packages.lxst
-- python314Packages.rns
-- reticulated
-- rnmon
-- rns
+This is wrong! https://github.com/fastapi/fastapi/blob/0.139.0/pyproject.toml#L64
