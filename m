@@ -1,99 +1,166 @@
 From: "n0099" <git@n0099.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] xgboost: 3.0.5 -> 3.3.0
-Date: Thu, 09 Jul 2026 18:39:08 +0000
-Message-ID: <540082.patch.6612f3b528c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] freqtrade: add params for requiring `optional-dependencies` of `pyproject.toml`
+Date: Thu, 09 Jul 2026 18:39:09 +0000
+Message-ID: <540082.patch.0b483fdd1819@nixpkgs.nixlore.dev>
 In-Reply-To: <540082@nixpkgs.nixlore.dev>
 References: <540082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/6612f3b528c4803b44846331aae4371a42b006d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082/commits/0b483fdd1819337810bc340107b5e1b784b0c717
 X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disable tests that requires network and reading /sys/devices/system/node/has*
 ---
- pkgs/by-name/xg/xgboost/package.nix | 29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ pkgs/by-name/fr/freqtrade/package.nix | 130 ++++++++++++++++----------
+ 1 file changed, 82 insertions(+), 48 deletions(-)
 
-diff --git a/pkgs/by-name/xg/xgboost/package.nix b/pkgs/by-name/xg/xgboost/package.nix
-index a7ad4b644c32..488f5da548de 100644
---- a/pkgs/by-name/xg/xgboost/package.nix
-+++ b/pkgs/by-name/xg/xgboost/package.nix
-@@ -46,7 +46,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   #   in \
-   #   rWrapper.override{ packages = [ xgb ]; }"
-   pname = lib.optionalString rLibrary "r-" + "xgboost";
--  version = "3.0.5";
-+  version = "3.3.0";
+diff --git a/pkgs/by-name/fr/freqtrade/package.nix b/pkgs/by-name/fr/freqtrade/package.nix
+index 3bde5935aafa..6f9d7da3a326 100644
+--- a/pkgs/by-name/fr/freqtrade/package.nix
++++ b/pkgs/by-name/fr/freqtrade/package.nix
+@@ -3,6 +3,10 @@
+   fetchFromGitHub,
+   python3Packages,
+   withFreqUI ? true,
++  withPlot ? false,
++  withFreqAI ? false,
++  withFreqAIRL ? false,
++  withHyperopt ? false,
+ }:
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -57,7 +57,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     repo = "xgboost";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-khaD9gvKfUyWhkrIZXzGzKw/nfgeTcp9akCi5X3IORo=";
-+    hash = "sha256-rQ8mEU3OmGf17owxnsWzTBaUeXke/0bQRAXC9/LQM1I=";
-   };
- 
-   nativeBuildInputs = [
-@@ -126,17 +126,25 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-           "ThreadGroup.TimerThread"
-           "ThreadGroup.TimerThreadSimple"
-         ];
--        networkingTest = [
-+        networkingTests = [
-           "AllgatherTest.Basic"
-           "AllgatherTest.VAlgo"
-           "AllgatherTest.VBasic"
-           "AllgatherTest.VRing"
-           "AllreduceGlobal.Basic"
-           "AllreduceGlobal.Small"
-+          "AllreduceTest.AllreduceV"
-           "AllreduceTest.Basic"
-           "AllreduceTest.BitOr"
-           "AllreduceTest.Restricted"
-           "AllreduceTest.Sum"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/empty_numeric_bins16"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/dense_numeric_unweighted_bins2"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/dense_numeric_unweighted_bins16"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/dense_numeric_weighted_bins256"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/sparse_numeric_weighted_bins32"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/dense_mixed_unweighted_bins16"
-+          "Anchors/QuantileDistributedContainerTest.Invariants/sparse_mixed_weighted_bins64"
-           "Approx.PartitionerColumnSplit"
-           "BroadcastTest.Basic"
-           "CPUHistogram.BuildHistColSplit"
-@@ -169,7 +177,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-           "QuantileHist.MultiPartitionerColumnSplit"
-           "QuantileHist.PartitionerColumnSplit"
-           "Stats.SampleMean"
-+          "Stats.SampleMeanDist"
-           "Stats.WeightedSampleMean"
-+          "Stats.WeightedSampleMeanDist"
-           "SimpleDMatrix.ColumnSplit"
-           "TrackerAPITest.CAPI"
-           "TrackerTest.AfterShutdown"
-@@ -177,8 +187,19 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-           "TrackerTest.GetHostAddress"
-           "TrackerTest.Print"
-           "VectorAllgatherV.Basic"
-+          # belows only being tested on `aarch64-macos`
-+          "LoopTest.Timeout"
-+          "LoopTest.Op"
-+          "LoopTest.Block"
-+          "SocketTest.Basic"
-+          "SocketTest.Bind"
-         ];
--        excludedTests = xsimdTests ++ networkingTest;
-+        numaTests = [
-+          "Numa.GetNumNodes"
-+          "Numa.GetHasCpuNodes" # https://github.com/dmlc/xgboost/blob/ec5977f38e0cb7853848c4269b77f9c9183dc63b/src/common/numa_topo.cc#L205
-+          "Numa.GetHasNormalMemoryNodes" # https://github.com/dmlc/xgboost/blob/ec5977f38e0cb7853848c4269b77f9c9183dc63b/src/common/numa_topo.cc#L194
-+        ];
-+        excludedTests = xsimdTests ++ networkingTests ++ numaTests;
-       in
-       "-${builtins.concatStringsSep ":" excludedTests}";
-   };
+ let
+@@ -41,54 +45,84 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     setuptools
+     wheel
+   ];
+-  dependencies = with python3Packages; [
+-    ccxt
+-    sqlalchemy
+-    (python-telegram-bot.override { inherit (dedupedDeps) httpx; })
+-    humanize
+-    cachetools
+-    ccxt.pinnedDeps.requests
+-    dedupedDeps.httpx
+-    ccxt.pinnedDeps.urllib3
+-    ccxt.pinnedDeps.certifi
+-    jsonschema
+-    scipy
+-    numpy
+-    pandas
+-    bottleneck
+-    numexpr
+-    ta-lib
+-    ft-pandas-ta
+-    technical
+-    tabulate
+-    (pycoingecko.override { inherit (ccxt.pinnedDeps) requests; })
+-    python-rapidjson
+-    orjson
+-    jinja2
+-    questionary
+-    prompt-toolkit
+-    joblib
+-    cloudpickle
+-    rich
+-    pyarrow
+-    dedupedDeps.fastapi
+-    pydantic
+-    pyjwt
+-    websockets
+-    uvicorn
+-    psutil
+-    schedule
+-    janus
+-    ast-comments
+-    aiofiles
+-    ccxt.pinnedDeps.aiohttp
+-    cryptography
+-    sdnotify
+-    python-dateutil
+-    pytz
+-    packaging
+-    freqtrade-client
+-  ];
++  dependencies =
++    with python3Packages;
++    [
++      ccxt
++      sqlalchemy
++      (python-telegram-bot.override { inherit (dedupedDeps) httpx; })
++      humanize
++      cachetools
++      ccxt.pinnedDeps.requests
++      dedupedDeps.httpx
++      ccxt.pinnedDeps.urllib3
++      ccxt.pinnedDeps.certifi
++      jsonschema
++      scipy
++      numpy
++      pandas
++      bottleneck
++      numexpr
++      ta-lib
++      ft-pandas-ta
++      technical
++      tabulate
++      (pycoingecko.override { inherit (ccxt.pinnedDeps) requests; })
++      python-rapidjson
++      orjson
++      jinja2
++      questionary
++      prompt-toolkit
++      joblib
++      cloudpickle
++      rich
++      pyarrow
++      dedupedDeps.fastapi
++      pydantic
++      pyjwt
++      websockets
++      uvicorn
++      psutil
++      schedule
++      janus
++      ast-comments
++      aiofiles
++      ccxt.pinnedDeps.aiohttp
++      cryptography
++      sdnotify
++      python-dateutil
++      pytz
++      packaging
++      freqtrade-client
++    ]
++    ++ lib.optionals withPlot finalAttrs.passthru.optional-dependencies.plot
++    ++ lib.optionals withFreqAI finalAttrs.passthru.optional-dependencies.freqAI
++    ++ lib.optionals withFreqAIRL finalAttrs.passthru.optional-dependencies.freqAIRL
++    ++ lib.optionals withHyperopt finalAttrs.passthru.optional-dependencies.hyperopt;
++  optional-dependencies = with python3Packages; {
++    plot = [ plotly ];
++    freqAI = [
++      scikit-learn
++      joblib
++      lightgbm
++      xgboost
++      tensorboard
++      datasieve
++    ];
++    freqAIRL = [
++      torch
++      gymnasium
++      stable-baselines3
++      sb3-contrib
++      tqdm
++    ];
++    hyperopt = [
++      scikit-learn
++      filelock
++      optuna
++      cmaes
++    ];
++  };
+   postInstall = lib.optionalString withFreqUI ''
+     # https://github.com/freqtrade/freqtrade/blob/064e67c42af3c4026d123990f992ac42f7ee3cde/freqtrade/commands/deploy_commands.py#L117
+     ln -s ${frequi} $out/${python3Packages.python.sitePackages}/freqtrade/rpc/api_server/ui/installed
