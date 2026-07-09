@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] python3Packages.mypy-boto3-securityhub: 1.43.5 -> 1.43.42
-Date: Thu, 09 Jul 2026 10:38:30 +0000
-Message-ID: <539944.patch.4fabd9872b6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] python3Packages.mypy-boto3-ssm: 1.43.0 -> 1.43.42
+Date: Thu, 09 Jul 2026 10:38:31 +0000
+Message-ID: <539944.patch.eac163c7093f@nixpkgs.nixlore.dev>
 In-Reply-To: <539944@nixpkgs.nixlore.dev>
 References: <539944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539944/commits/4fabd9872b6e337eceefee00c345ebf0972e5d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539944/commits/eac163c7093f62d31f8feb590108ea2a68d7b496
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 9e56ee43dc4b..4ce96f557622 100644
+index 4ce96f557622..4d81b41666b9 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1218,8 +1218,8 @@ in
-       "sha256-Jl7i/d+dPkKuOWhWJft4YaU5EQ2OMkNyhHwOHL1mayA=";
+@@ -1290,8 +1290,8 @@ in
+       "sha256-Psjh5lHoMK/89/4VGy4wkLjqmNc8sGkFOwnKTH9MhjY=";
  
-   mypy-boto3-securityhub =
--    buildMypyBoto3Package "securityhub" "1.43.5"
--      "sha256-EHkWYodnoUT01mfovLF/+wA4IFy1Sn+H1f4vAitEMJE=";
-+    buildMypyBoto3Package "securityhub" "1.43.42"
-+      "sha256-cSOykgzNlSiXXnwyTF7MRWNhk4v83kabdJJ9FtIq108=";
+   mypy-boto3-ssm =
+-    buildMypyBoto3Package "ssm" "1.43.0"
+-      "sha256-M8tlm2GCFgFB+VmPvfb/kh3JQkeob2IVKr2HCyTk/2I=";
++    buildMypyBoto3Package "ssm" "1.43.42"
++      "sha256-HVyE4b0DZMpnCC0uzAC2HAnFioMgif7aeUZHg3zm05A=";
  
-   mypy-boto3-securitylake =
-     buildMypyBoto3Package "securitylake" "1.43.0"
+   mypy-boto3-ssm-contacts =
+     buildMypyBoto3Package "ssm-contacts" "1.43.0"
