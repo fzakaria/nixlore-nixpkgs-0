@@ -1,24 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: poedit: looking for maintainer
-Date: Thu, 09 Jul 2026 16:40:35 +0000
-Message-ID: <540052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: 2.8.3 -> 2.9.2
+Date: Thu, 09 Jul 2026 16:40:36 +0000
+Message-ID: <539847.c4927444420@nixpkgs.nixlore.dev>
+In-Reply-To: <539847@nixpkgs.nixlore.dev>
+References: <539847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540052
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539847#issuecomment-4927444420
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, as commit history reveals I have not mainained poedit in a while because I no longer use the application.
-Although the latest version of the package is already in nixpkgs, I no longer intend to maintain poedit.
-Therefore I would like to remove my github handle from the maintainers definition for the poedit package.
+> Also: Why should we backport this package update to stable? As long as there is no known security vulnerability, I'd leave stable at 2.8.3 for now.
 
-I ping you because you previously contributed to the poedit updates in the past.
-Would any of you like to take over maintaining poedit further?
-@raphaelr  @nagy @kybe236 @wegank
-
-Thanks
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/540052
+mainly because 2.9.1 adds a major feature, deno desktop. but i'm fine with not backporting it
