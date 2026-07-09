@@ -1,64 +1,31 @@
-From: "Salva" <salva.hg01@gmail.com>
+From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Thu, 09 Jul 2026 03:26:04 +0000
-Message-ID: <539810.patch.71dadf01228a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/cosmic: add oo7 migration to release notes
+Date: Thu, 09 Jul 2026 03:26:05 +0000
+Message-ID: <539810.patch.4dc1e59e52a4@nixpkgs.nixlore.dev>
 In-Reply-To: <539810@nixpkgs.nixlore.dev>
 References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810/commits/71dadf01228ac9d70d8c01c96cf8acd73481cd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810/commits/4dc1e59e52a476a76cd5bd2dd4039c952c5a93a6
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/desktop-managers/cosmic.nix      | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index 98bc4b933500..e9b80ada57d4 100644
---- a/nixos/modules/services/desktop-managers/cosmic.nix
-+++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -165,15 +165,17 @@ in
-     networking.networkmanager.enable = lib.mkDefault true;
-     services.acpid.enable = lib.mkDefault true;
-     services.avahi.enable = lib.mkDefault true;
--    services.gnome.gnome-keyring.enable = lib.mkDefault true;
-+    services.gnome.gnome-keyring.enable = lib.mkDefault (lib.versionOlder lib.version "26.11");
-+    services.gnome.gcr-ssh-agent.enable = lib.mkDefault true;
-+    services.oo7.enable = lib.mkDefault (lib.versionAtLeast lib.version "26.11");
-     services.gvfs.enable = lib.mkDefault true;
-     services.orca.enable = lib.mkDefault (notExcluded pkgs.orca);
-     services.power-profiles-daemon.enable = lib.mkDefault (
-       !config.hardware.system76.power-daemon.enable
-     );
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 0f0c252654b1..04e9eaf2aaf7 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -156,3 +156,8 @@
+   - Please note that Nextcloud prohibits skipping major versions while upgrading. You can upgrade to specific versions by declaring `services.nextcloud.package = pkgs.nextcloud33;`.
  
--    warnings = lib.optionals (cfg.showExcludedPkgsWarning && excludedCorePkgs != [ ]) [
--      ''
-+    warnings = [
-+      (lib.mkIf (cfg.showExcludedPkgsWarning && excludedCorePkgs != [ ]) ''
-         The `environment.cosmic.excludePackages` option was used to exclude some
-         packages from the environment which also includes some packages that the
-         maintainers of the COSMIC DE deem necessary for the COSMIC DE to start
-@@ -186,7 +188,19 @@ in
- 
-         You can stop this warning from appearing by setting the option
-         `services.desktopManager.cosmic.showExcludedPkgsWarning` to `false`.
--      ''
-+      '')
+ - `trilium-desktop` and `trilium-server` have been updated to 0.104.0. This release includes security hardening fixes that may break functionality. [See upstream release note for details](https://github.com/TriliumNext/Trilium/releases/tag/v0.104.0).
 +
-+      (lib.mkIf (config.services.gnome.gnome-keyring.enable) ''
-+        The Secret Service provider used by COSMIC `gnome-keyring` has been
-+        replaced by `oo7` starting with 26.11.
-+
-+        You can migrate to this new service by setting the option
-+        `services.gnome.gnome-keyring.enable` to `false` and `services.oo7.enable`
-+        to `true`.
-+
-+        After the migration has been completed (which hapens on first login),
-+        `gnome-keyring` will no longer be able to read the current keyring.
-+      '')
-     ];
-   };
- }
++- The COSMIC DE module has been updated to use `oo7` instead of `gnome-keyring` as the default Secret Service provider. Current keyrings should be automatically migrated to use oo7's specification. A successfully migrated keyring will leave behind the old keyring under the name `<keyring-name>.stamp`, letting you restore previous functionality by rolling back to `gnome-keyring` or manually delete old user data.
++  Rollback can be done by setting the following options:
++  `services.gnome.gnome-keyring.enable = true`
++  and `services.oo7.enable = false`
