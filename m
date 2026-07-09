@@ -1,76 +1,19 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [Backport release-26.05] Cosmic stable 1.2.0
-Date: Thu, 09 Jul 2026 15:00:26 +0000
-Message-ID: <539947.c4926473953@nixpkgs.nixlore.dev>
-In-Reply-To: <539947@nixpkgs.nixlore.dev>
-References: <539947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkPhaseThreadLimitHook: rename from openmpCheckPhaseHook, set more thread env vars
+Date: Thu, 09 Jul 2026 15:01:50 +0000
+Message-ID: <539853.c4926490254@nixpkgs.nixlore.dev>
+In-Reply-To: <539853@nixpkgs.nixlore.dev>
+References: <539853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539947#issuecomment-4926473953
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539853#issuecomment-4926490254
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think this is ready. I won't build up to `pgmpy` again, that is quite expensive going through torch, but i did that before the suggested rename to `checkPhaseThreadLimitHook` and that worked (`pgmpy` itself was still broken, but i confirmed all the variables are present and set to 1 in the check processes).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I also added an escape hatch, logs about the hook being in use and the values it sets the variables to, as well as a global overwrite-able default, and adjusted the documentation accordingly. I added myself as maintainer to the hook, because this now gained a bit more complexity than my initial (naive) attempt in  #535725.
 
-Command: `nixpkgs-review pr 539947 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic`
-Commit: `bc6a975b8536d5eb3cdd2c138aa03343943684dc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 43 packages built:
-
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-monitor
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
+I expect as we optimize occupancy on hydra we'll find more of these magic variables to limit threads. The hook should be in a decent spot to accommodate additional thread limiting variables without the current API needing to be broken i believe.
