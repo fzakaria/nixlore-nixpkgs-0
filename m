@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-06-25 -> 7.0.2
+Subject: Re: [PATCH 0/1] fastly: 15.3.1 -> 15.4.0
 Date: Thu, 09 Jul 2026 08:29:07 +0000
-Message-ID: <539661.c4923139498@nixpkgs.nixlore.dev>
-In-Reply-To: <539661@nixpkgs.nixlore.dev>
-References: <539661@nixpkgs.nixlore.dev>
+Message-ID: <539782.merged.1783585747@nixpkgs.nixlore.dev>
+In-Reply-To: <539782@nixpkgs.nixlore.dev>
+References: <539782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539661#issuecomment-4923139498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539782
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #539858
+Merged into master as 86377ebc3232c72e14a81a922213369a876206b8.
