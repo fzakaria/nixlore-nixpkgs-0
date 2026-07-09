@@ -1,12 +1,12 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
-Date: Thu, 11 Jun 2026 18:00:21 +0000
-Message-ID: <521762.rc3398053473@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 16:19:40 +0000
+Message-ID: <521762.rc3553165213@nixpkgs.nixlore.dev>
 In-Reply-To: <521762.rc3397732459@nixpkgs.nixlore.dev>
 References: <521762@nixpkgs.nixlore.dev> <521762.rc3397732459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3398053473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3553165213
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
 > +        map lib.getLib [
 
-I did only test it on Darwin! You might have to do more legwork on your end to get it working, because that was the last suggestion I had on my end, and obviously I don't want to just make it darwin-locked. 
-
-Fairly sure the current buildinputs aren't needed at all in Darwin, however.
+Any luck, @marcin-serwin ?
