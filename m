@@ -1,71 +1,68 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gradio: 6.19.0 -> 6.20.0
-Date: Thu, 09 Jul 2026 12:03:35 +0000
-Message-ID: <539967.patch.50ea845fb38d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gradio-client: add sans-reverse-dependencies passthru
+Date: Thu, 09 Jul 2026 12:03:36 +0000
+Message-ID: <539967.patch.590d611f10f5@nixpkgs.nixlore.dev>
 In-Reply-To: <539967@nixpkgs.nixlore.dev>
 References: <539967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539967/commits/50ea845fb38d8626225560583f319288cfd96784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539967/commits/590d611f10f549b4f4796d4c18010acc8149adfb
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gradio-app/gradio/releases/tag/gradio@6.20.0
 ---
- pkgs/development/python-modules/gradio/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../development/python-modules/gradio/client.nix | 16 ++++++++++++++++
+ .../python-modules/gradio/default.nix            |  6 +++---
+ 2 files changed, 19 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+index 6a63952ab6f3..ce360b14f476 100644
+--- a/pkgs/development/python-modules/gradio/client.nix
++++ b/pkgs/development/python-modules/gradio/client.nix
+@@ -120,6 +120,22 @@ buildPythonPackage (finalAttrs: {
+   __darwinAllowLocalNetworking = true;
+ 
+   passthru = {
++    # Cyclic dependencies are fun!
++    # overridePythonAttrs is not available in finalAttrs.finalPackage
++    sans-reverse-dependencies = finalAttrs.finalPackage.overrideAttrs (old: {
++      pname = old.pname + "-sans-reverse-dependencies";
++      # we aggressively remove all checkPhase related attrs
++      # to save on rebuilds during bumps
++      doInstallCheck = false;
++      doCheck = false;
++      preCheck = "";
++      enabledTestPaths = [ ];
++      disabledTestMarks = [ ];
++      disabledTests = [ ];
++      pythonImportsCheck = null;
++      dontCheckRuntimeDeps = true;
++    });
++
+     inherit (gradio) updateScript;
+   };
+ 
 diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index 073163aa7a8b..6dd6c38b9cb3 100644
+index 6dd6c38b9cb3..7e11791b068b 100644
 --- a/pkgs/development/python-modules/gradio/default.nix
 +++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -81,7 +81,7 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "gradio";
--  version = "6.19.0";
-+  version = "6.20.0"; # please always backport gradio changes
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -89,7 +89,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "gradio-app";
-     repo = "gradio";
-     tag = "gradio@${finalAttrs.version}";
--    hash = "sha256-9vO+cuxpXERD/rH8wMuNWBNSH6Mu+yZLQMxLoiUTKtk=";
-+    hash = "sha256-q5OoMguG/f0A3c6X+zotafc3kRRuebxMBPUIlrlcNFI=";
-   };
- 
-   patches = [
-@@ -102,17 +102,16 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   pnpmDeps = fetchPnpmDeps {
--    inherit (finalAttrs)
--      pname
--      version
--      src
--      ;
-+    pname = "gradio"; # to avoid a "sans-reverse-dependencies" duplicate
-+    inherit (finalAttrs) version src;
-     inherit pnpm;
-     fetcherVersion = 4;
-     hash = "sha256-xCxr/jnp9emeB6THGt4cumvApw6fSZQwG2NGOcvR0yQ=";
-   };
- 
-   env = {
-+    # test/test_utils.py
-+    # @settings(derandomize=os.getenv("CI") is not None)
-     CI = "true";
-   };
- 
-@@ -431,6 +430,7 @@ buildPythonPackage (finalAttrs: {
-           disabledTestPaths = [ ];
-           disabledTestMarks = [ ];
-           pytestFlags = [ ];
-+          preBuild = ":"; # skip pnpm build, for speed
-           postInstall = ''
-             shopt -s globstar
-             for f in $out/**/*.py; do
+@@ -414,14 +414,14 @@ buildPythonPackage (finalAttrs: {
+         # gradio.sans-reverse-dependencies, which would create a build cycle.
+         # Break it by giving hf-gradio a checkless gradio-client.
+         hf-gradio = hf-gradio.override {
+-          gradio-client = gradio-client.overridePythonAttrs {
+-            doCheck = false;
+-          };
++          gradio-client = gradio-client.sans-reverse-dependencies;
+         };
+       }).overridePythonAttrs
+         (old: {
+           pname = old.pname + "-sans-reverse-dependencies";
+           pythonRemoveDeps = (old.pythonRemoveDeps or [ ]) ++ [ "gradio-client" ];
++          # we aggressively remove all checkPhase related attrs
++          # to save on rebuilds during bumps
+           doInstallCheck = false;
+           doCheck = false;
+           postPatch = "";
