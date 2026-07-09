@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: 4.3.11 -> 4.4.2
-Date: Thu, 09 Jul 2026 19:10:22 +0000
-Message-ID: <539968.c4928645666@nixpkgs.nixlore.dev>
-In-Reply-To: <539968@nixpkgs.nixlore.dev>
-References: <539968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{parfive, drms, sunpy}: fixes
+Date: Thu, 09 Jul 2026 19:12:52 +0000
+Message-ID: <539760.c4928665019@nixpkgs.nixlore.dev>
+In-Reply-To: <539760@nixpkgs.nixlore.dev>
+References: <539760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539968#issuecomment-4928645666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539760#issuecomment-4928665019
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheRealGramdalf wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: TheRealGramdalf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: TheRealGramdalf is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 539760 --checkout commit`
+Commit: `78df2e6667ceebc3b5f5ea652f1f52813763840b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.drms
+- python313Packages.parfive
+- python313Packages.sunpy
+- python314Packages.drms
+- python314Packages.parfive
+- python314Packages.sunpy
