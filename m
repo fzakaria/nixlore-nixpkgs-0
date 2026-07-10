@@ -1,51 +1,102 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixosTests.pdfding.s3-backup: fix test
-Date: Fri, 10 Jul 2026 17:07:38 +0000
-Message-ID: <540436.patch.8918cbc3ae7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixosTests.pdfding: fix on aarch64-linux
+Date: Fri, 10 Jul 2026 17:07:39 +0000
+Message-ID: <540436.patch.a06848cb8c09@nixpkgs.nixlore.dev>
 In-Reply-To: <540436@nixpkgs.nixlore.dev>
 References: <540436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540436/commits/8918cbc3ae7a259094eafe70e32b36b39e317858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540436/commits/a06848cb8c090599662179f53347e08d186c3beb
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 656f072b88e8f1c82b038265232bfade43ae8e97)
+(cherry picked from commit 543ba03fed5bc945da716bfd816386668386296d)
 ---
- nixos/tests/web-apps/pdfding/s3-backups.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/web-apps/pdfding/basic.nix      |  6 ++++++
+ nixos/tests/web-apps/pdfding/postgres.nix   | 10 ++++++++++
+ nixos/tests/web-apps/pdfding/s3-backups.nix | 10 ++++++++++
+ 3 files changed, 26 insertions(+)
 
+diff --git a/nixos/tests/web-apps/pdfding/basic.nix b/nixos/tests/web-apps/pdfding/basic.nix
+index 3994a4adcf82..b4b6529127db 100644
+--- a/nixos/tests/web-apps/pdfding/basic.nix
++++ b/nixos/tests/web-apps/pdfding/basic.nix
+@@ -17,6 +17,11 @@
+           secretKeyFile = pkgs.writeText "secretKeyFile" "test123";
+         };
+ 
++        # NOTE: on aarch64-linux github actions runer due to lack of kvm, we need to delay pdfding start and give it more time to finish
++        systemd.services.pdfding.wantedBy = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (lib.mkForce [ ]);
++        systemd.services.pdfding.serviceConfig.TimeoutStartSec =
++          lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 "900";
++
+         environment.systemPackages = with pkgs; [
+           sqlite
+         ];
+@@ -60,6 +65,7 @@
+ 
+       # create admin
+       machine.wait_for_unit("multi-user.target")
++      machine.succeed("systemctl start pdfding.service")
+       machine.wait_for_open_port(${toString port})
+       machine.succeed("DJANGO_SUPERUSER_PASSWORD=admin pdfding-manage createsuperuser --no-input --username admin --email admin@localhost")
+ 
+diff --git a/nixos/tests/web-apps/pdfding/postgres.nix b/nixos/tests/web-apps/pdfding/postgres.nix
+index 46159b0e3bd1..ac668bcd48d8 100644
+--- a/nixos/tests/web-apps/pdfding/postgres.nix
++++ b/nixos/tests/web-apps/pdfding/postgres.nix
+@@ -22,6 +22,14 @@
+           installTestHelpers = true;
+         };
+ 
++        # NOTE: on aarch64-linux github actions runer due to lack of kvm, we need to delay pdfding start and give it more time to finish
++        systemd.services.pdfding.wantedBy = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (lib.mkForce [ ]);
++        systemd.services.pdfding.serviceConfig.TimeoutStartSec =
++          lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 "900";
++        systemd.services.pdfding-background.wantedBy = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (
++          lib.mkForce [ ]
++        );
++
+         environment.systemPackages = [
+           config.services.postgresql.finalPackage
+         ];
+@@ -46,6 +54,8 @@
+ 
+       # create admin
+       machine.wait_for_unit("multi-user.target")
++      machine.succeed("systemctl start pdfding.service")
++      machine.succeed("systemctl start pdfding-background.service")
+       machine.wait_for_open_port(${toString port})
+ 
+       machine.succeed("DJANGO_SUPERUSER_PASSWORD=admin pdfding-manage createsuperuser --no-input --username admin --email admin@localhost")
 diff --git a/nixos/tests/web-apps/pdfding/s3-backups.nix b/nixos/tests/web-apps/pdfding/s3-backups.nix
-index bb019681bc1a..df1beb5c7e6b 100644
+index df1beb5c7e6b..d931eebca174 100644
 --- a/nixos/tests/web-apps/pdfding/s3-backups.nix
 +++ b/nixos/tests/web-apps/pdfding/s3-backups.nix
-@@ -31,7 +31,7 @@ in
-           backup.schedule = "*/1 * * * *";
-           backup.endpoint = "[::]:3900";
-           extraEnvironment.BACKUP_BUCKET_NAME = "pdfding-bucket";
--          extraEnvironment.BACKUP_REGION = "garage";
-+          extraEnvironment.BACKUP_REGION = "us-east-1";
- 
-           envFiles = [ pdfding-s3-keys ];
+@@ -37,6 +37,14 @@ in
            installTestHelpers = true;
-@@ -48,7 +48,7 @@ in
-             rpc_secret = "5c1915fa04d0b6739675c61bf5907eb0fe3d9c69850c83820f51b4d25d13868c";
+         };
  
-             s3_api = {
--              s3_region = "garage";
-+              s3_region = "us-east-1";
-               api_bind_addr = "[::]:3900";
-               root_domain = ".s3.garage";
-             };
-@@ -140,7 +140,7 @@ in
-           -F "description=" \
-           -F "collection=1" \
-           -F "use_file_name=on" \
--          -F "name=test-upload" \
-+          -F "name=dummy" \
-           -F "file=@{test_pdf};type=application/pdf" \
-           -F "csrfmiddlewaretoken=$csrf_token" \
-           -H "Referer: {endpoint}/pdf/add" \
++        # NOTE: on aarch64-linux github actions runer due to lack of kvm, we need to delay pdfding start and give it more time to finish
++        systemd.services.pdfding.wantedBy = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (lib.mkForce [ ]);
++        systemd.services.pdfding.serviceConfig.TimeoutStartSec =
++          lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 "900";
++        systemd.services.pdfding-background.wantedBy = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 (
++          lib.mkForce [ ]
++        );
++
+         # Setup a local garage service for the backup feature
+         # taken from garage nixosTest
+         services.garage = {
+@@ -113,6 +121,8 @@ in
+ 
+       # create admin
+       machine.wait_for_unit("multi-user.target")
++      machine.succeed("systemctl start pdfding.service")
++      machine.succeed("systemctl start pdfding-background.service")
+       machine.wait_for_open_port(${toString port})
+       machine.succeed("DJANGO_SUPERUSER_PASSWORD=admin pdfding-manage createsuperuser --no-input --username admin --email admin@localhost")
+ 
