@@ -1,25 +1,54 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Fri, 10 Jul 2026 11:14:29 +0000
-Message-ID: <538641.c4934719361@nixpkgs.nixlore.dev>
-In-Reply-To: <538641@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsx: update homepage
+Date: Fri, 10 Jul 2026 11:20:56 +0000
+Message-ID: <538881.c4934767479@nixpkgs.nixlore.dev>
+In-Reply-To: <538881@nixpkgs.nixlore.dev>
+References: <538881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-4934719361
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538881#issuecomment-4934767479
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whether i like AI or not is is not the reason for my pre-emptive :x:, I'm more than happy to dismiss it when my concerns are addressed.
+## `nixpkgs-review` result
 
-My concerns were about whether the patch is nefarious or not, and whether the motivation behind it was hallucinated. While I have not confirmed whether this behavior with binfmt emulation actually happens or not, I have confirmed that your revised "Reproduction" section was incorrect.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm sorry for not voicing these concerns explicitly and instead going about it in a roundabout way. I opted to do it this way since the PR body struck me as AI authored, and with how LLM responses tend to skew towards appeasement rather than necessarily being truthful.
+Command: `nixpkgs-review pr 538881`
+Commit: `265375fada15ab3e0a7cbd31f0482aa55d8be09d`
 
-How i now understand your SDL patch, it seems like a relaxation of the behavior it tries to test for, with an added slight chance of unwanted side-effects on the host. This is fine if necessary, but if the motivation was hallucinated I intended to raise a concern upstream. I do not think that is now necessary.
+---
+### `x86_64-linux`
 
-> Can we merge the PR if I amend the commit?
+  :x: 4 packages failed to build:
 
-I will dismiss my :x: in this case
+- element-desktop
+- papra
+- session-desktop
+- tsx
+
+---
+
+tsx
+<pre>10:52:15 ✔ tsx › Node 24.18.0 (full suite) › Loaders › Hooks › .ts and .mts (528ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › detected tsconfig › invalid tsconfig should be ignored (687ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › custom tsconfig › allowJs in tsconfig.json (655ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › custom tsconfig › invalid tsconfig should error (666ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › custom tsconfig › custom tsconfig (742ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › custom tsconfig › invalid tsconfig should error (750ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › detected tsconfig › tsconfig (798ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › custom tsconfig › allowJs in tsconfig.json (815ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › custom tsconfig › custom tsconfig (807ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › detected tsconfig › tsconfig paths handle colon aliases and data URLs (839ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › detected tsconfig › invalid tsconfig should be ignored (853ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › detected tsconfig › paths can use ${configDir} without baseUrl (850ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: undefined › detected tsconfig › paths can use ${configDir} without baseUrl (905ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › detected tsconfig › tsconfig paths handle colon aliases and data URLs (911ms)
+10:52:16 ✔ tsx › Node 24.18.0 (full suite) › tsconfig › package type: module › detected tsconfig › tsconfig (920ms)
+
+22.1s
+143 passed
+2 failed
+</pre>
