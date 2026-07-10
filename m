@@ -1,37 +1,34 @@
 From: "reo101" <pavel.atanasov2001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add reo101
-Date: Fri, 10 Jul 2026 18:05:08 +0000
-Message-ID: <540465.patch.541fb6b7493f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] waytator: add reo101 as maintainer
+Date: Fri, 10 Jul 2026 18:05:09 +0000
+Message-ID: <540465.patch.b760c10522d6@nixpkgs.nixlore.dev>
 In-Reply-To: <540465@nixpkgs.nixlore.dev>
 References: <540465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465/commits/541fb6b7493f08a229a3dc4bd574dabf0f739af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465/commits/b760c10522d68f6ddd7d18f86e5fd1f4de881918
 X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/wa/waytator/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b80c106e184c..0157e1d83bec 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24664,6 +24664,14 @@
-     githubId = 3302;
-     name = "Renzo Carbonara";
+diff --git a/pkgs/by-name/wa/waytator/package.nix b/pkgs/by-name/wa/waytator/package.nix
+index 8adeca46bb3e..6a2775c72726 100644
+--- a/pkgs/by-name/wa/waytator/package.nix
++++ b/pkgs/by-name/wa/waytator/package.nix
+@@ -48,7 +48,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Screenshot annotator and lightweight image editor";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "waytator";
+-    maintainers = with lib.maintainers; [ _74k1 ];
++    maintainers = with lib.maintainers; [
++      _74k1
++      reo101
++    ];
+     platforms = lib.platforms.linux;
    };
-+  reo101 = {
-+    name = "Pavel Atanasov";
-+    email = "pavel.atanasov2001@gmail.com";
-+    github = "reo101";
-+    githubId = 37866329;
-+    matrix = "@reo101:matrix.org";
-+    keys = [ { fingerprint = "49B8 3918 36E2 4FEC BC68  7504 7DA9 78E6 383E 5885"; } ];
-+  };
-   replicapra = {
-     name = "replicapra";
-     github = "replicapra";
+ })
