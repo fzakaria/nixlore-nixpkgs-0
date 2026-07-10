@@ -1,33 +1,21 @@
-From: "Franek" <contact@sador.me>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-authentication-service: fix loading of extraConfigFiles
-Date: Fri, 10 Jul 2026 15:18:52 +0000
-Message-ID: <540397.patch.3063968e161c@nixpkgs.nixlore.dev>
-In-Reply-To: <540397@nixpkgs.nixlore.dev>
-References: <540397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swift: 2.37.1 -> 2.38.1
+Date: Fri, 10 Jul 2026 15:20:01 +0000
+Message-ID: <540392.r4672731417@nixpkgs.nixlore.dev>
+In-Reply-To: <540392@nixpkgs.nixlore.dev>
+References: <540392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540397/commits/3063968e161c2d0638147e8d2484833b70df33ea
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540392#pullrequestreview-4672731417
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/matrix/matrix-authentication-service.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
-index 18648d2e3451..4b57643e4090 100644
---- a/nixos/modules/services/matrix/matrix-authentication-service.nix
-+++ b/nixos/modules/services/matrix/matrix-authentication-service.nix
-@@ -45,9 +45,7 @@ let
-       pruned;
-   configFile = format.generate "config.yaml" finalSettings;
- 
--  extraConfigFiles = lib.imap0 (
--    i: _: "$CREDENTIALS_DIRECTORY/config-${toString i}"
--  ) cfg.extraConfigFiles;
-+  extraConfigFiles = lib.imap0 (i: _: "%d/config-${toString i}") cfg.extraConfigFiles;
-   runtimeConfig = "/run/matrix-authentication-service/config.yaml";
- in
- {
+aarch64-darwin fails due to pyeclib failing to build which is true on hydra.
+
+https://hydra.nixos.org/build/337033491/nixlog/1
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
