@@ -1,17 +1,31 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xan: 0.59.0 -> 0.60.0
-Date: Fri, 10 Jul 2026 15:28:59 +0000
-Message-ID: <540319.r4672798728@nixpkgs.nixlore.dev>
-In-Reply-To: <540319@nixpkgs.nixlore.dev>
-References: <540319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.16.1 -> 18.17.0
+Date: Fri, 10 Jul 2026 15:29:11 +0000
+Message-ID: <540396.r4672800088@nixpkgs.nixlore.dev>
+In-Reply-To: <540396@nixpkgs.nixlore.dev>
+References: <540396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540319#pullrequestreview-4672798728
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540396#pullrequestreview-4672800088
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540396`
+Commit: `0538256f8652d326a828d6367122c1ffc31069b4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atuin
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
