@@ -1,31 +1,63 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wire-desktop: fix eval on unsupported systems
-Date: Fri, 10 Jul 2026 08:50:51 +0000
-Message-ID: <540254.patch.5745b73bf2c9@nixpkgs.nixlore.dev>
-In-Reply-To: <540254@nixpkgs.nixlore.dev>
-References: <540254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simple-di: migrate to pyproject
+Date: Fri, 10 Jul 2026 08:51:12 +0000
+Message-ID: <540251.c4933660204@nixpkgs.nixlore.dev>
+In-Reply-To: <540251@nixpkgs.nixlore.dev>
+References: <540251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540254/commits/5745b73bf2c9dbafbe6277f894dc3cd68a0d9cbb
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540251#issuecomment-4933660204
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wire-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wire-desktop/package.nix b/pkgs/by-name/wi/wire-desktop/package.nix
-index 3d6091263bb9..822107c0d8df 100644
---- a/pkgs/by-name/wi/wire-desktop/package.nix
-+++ b/pkgs/by-name/wi/wire-desktop/package.nix
-@@ -58,7 +58,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wire-desktop";
--  inherit (sources.${stdenv.system}) version src;
-+  inherit (sources.${stdenv.system} or sources.x86_64-linux) version src;
- 
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 540251`
+Commit: [`4de824fa95308e331f404c955bef6089abb89225`](https://github.com/NixOS/nixpkgs/commit/4de824fa95308e331f404c955bef6089abb89225) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4de824fa95308e331f404c955bef6089abb89225..pull/540251/head))
+Merge: [`5a66d6c9ae3d4cda6f34db8f988f7b432aa443d1`](https://github.com/NixOS/nixpkgs/commit/5a66d6c9ae3d4cda6f34db8f988f7b432aa443d1)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29080759742/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- python313Packages.bentoml
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.simple-di
+- python314Packages.simple-di
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- python313Packages.bentoml
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.simple-di
+- python314Packages.simple-di
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- python313Packages.bentoml
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.simple-di
+- python314Packages.simple-di
