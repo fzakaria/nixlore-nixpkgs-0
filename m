@@ -1,64 +1,81 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/immichframe: add more systemd hardening
-Date: Fri, 10 Jul 2026 09:01:10 +0000
-Message-ID: <540256.patch.2a28ddd27e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/immichframe: fix potential test failures
+Date: Fri, 10 Jul 2026 09:01:11 +0000
+Message-ID: <540256.patch.cb21f8f187ea@nixpkgs.nixlore.dev>
 In-Reply-To: <540256@nixpkgs.nixlore.dev>
 References: <540256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256/commits/2a28ddd27e834849935748ba387fcdcaa6c28a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256/commits/cb21f8f187ea7c25fffa000c37b97558dab08a95
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on Jellyfin but a little stricter because it doesn't do as much.
 ---
- .../modules/services/web-apps/immichframe.nix | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ nixos/tests/web-apps/immichframe.nix | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/immichframe.nix b/nixos/modules/services/web-apps/immichframe.nix
-index cbe7d57bab7b..fb3257f80594 100644
---- a/nixos/modules/services/web-apps/immichframe.nix
-+++ b/nixos/modules/services/web-apps/immichframe.nix
-@@ -134,6 +134,40 @@ in
-           Type = "simple";
-           Restart = "on-failure";
-           RestartSec = 3;
+diff --git a/nixos/tests/web-apps/immichframe.nix b/nixos/tests/web-apps/immichframe.nix
+index f2f590470163..436965089eab 100644
+--- a/nixos/tests/web-apps/immichframe.nix
++++ b/nixos/tests/web-apps/immichframe.nix
+@@ -1,10 +1,18 @@
++{
++  lib,
++  ...
++}:
 +
-+          # systemd hardening, based on jellyfin (also .NET) but stricter
-+          CapabilityBoundingSet = [ "" ];
-+          DevicePolicy = "closed";
-+          LockPersonality = true;
-+          NoNewPrivileges = true;
-+          PrivateDevices = true;
-+          PrivateUsers = true;
-+          ProcSubset = "pid";
-+          ProtectClock = true;
-+          ProtectControlGroups = !config.boot.isContainer;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = !config.boot.isContainer;
-+          ProtectKernelTunables = !config.boot.isContainer;
-+          ProtectProc = "invisible";
-+          ProtectSystem = "strict";
-+          # no AF_NETLINK here since there's no network connection monitoring
-+          RestrictAddressFamilies = [
-+            "AF_INET"
-+            "AF_INET6"
-+            "AF_UNIX"
-+          ];
-+          RestrictNamespaces = !config.boot.isContainer;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallErrorNumber = "EPERM";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged"
-+          ];
-+          UMask = "0077";
-         };
-       };
-   };
+ let
+   apiKeyFile = "/tmp/immich-api.key";
+   customInterval = 5;
++  user = "alice";
+ in
+ {
+   name = "immichframe";
+ 
++  meta.maintainers = with lib.maintainers; [ numinit ];
++
+   enableOCR = true;
+ 
+   nodes.machine =
+@@ -15,11 +23,17 @@ in
+       ...
+     }:
+     {
+-      imports = [ ../common/x11.nix ];
++      imports = [
++        ../common/user-account.nix
++        ../common/x11.nix
++      ];
+ 
+       # When setting this to 2500 I got "Kernel panic - not syncing: Out of
+       # memory: compulsory panic_on_oom is enabled".
+       virtualisation.memorySize = 3000;
++      hardware.graphics.enable = true;
++      environment.variables.XAUTHORITY = "/home/${user}/.Xauthority";
++      test-support.displayManager.auto.user = user;
+ 
+       environment.systemPackages = with pkgs; [
+         imagemagick
+@@ -69,6 +83,7 @@ in
+ 
+     custom_interval = ${toString customInterval}
+ 
++    machine.wait_for_x()
+     machine.wait_for_unit("immich-server.service")
+     machine.wait_for_open_port(2283)
+ 
+@@ -133,11 +148,7 @@ in
+     assert len(assets) == 2, assets
+ 
+     # Wait for a photo to be displayed.
+-    machine.wait_for_x()
+-    machine.execute("xterm -e 'firefox --kiosk http://localhost:8002' >&2 &")
+-    machine.wait_for_window("immichFrame")
+-    _, active_window = machine.execute("xdotool getactivewindow")
+-    machine.succeed(f"xdotool windowsize {quote(active_window.strip())} 100% 100%")
++    machine.execute("su - ${user} -c 'firefox --kiosk http://localhost:8002' >&2 & disown")
+     machine.wait_for_text('reproduce this moment')
+     machine.wait_for_text('with NixOS tests')
+     machine.screenshot("screen")
