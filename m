@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kin-openapi: 0.140.0 -> 0.141.0
-Date: Fri, 10 Jul 2026 14:23:17 +0000
-Message-ID: <540369.patch.6eba3f4e342e@nixpkgs.nixlore.dev>
-In-Reply-To: <540369@nixpkgs.nixlore.dev>
-References: <540369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-toml: migrate to pyproject
+Date: Fri, 10 Jul 2026 14:23:35 +0000
+Message-ID: <540367.r4672289880@nixpkgs.nixlore.dev>
+In-Reply-To: <540367@nixpkgs.nixlore.dev>
+References: <540367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540369/commits/6eba3f4e342e7a83b2d532b06a15d1e70831406c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540367#pullrequestreview-4672289880
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kin-openapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
-index 7a22e1454880..d9c99a31e882 100644
---- a/pkgs/by-name/ki/kin-openapi/package.nix
-+++ b/pkgs/by-name/ki/kin-openapi/package.nix
-@@ -5,14 +5,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "kin-openapi";
--  version = "0.140.0";
--  vendorHash = "sha256-o6JX0WWT0402VUDz2Y7Clq7txcjvAQhrLJk+8+Xj78k=";
-+  version = "0.141.0";
-+  vendorHash = "sha256-uprdzJnaxd1UyEdZFFPvmo2Xu/QXJdheC1eqkyKY9Zc=";
- 
-   src = fetchFromGitHub {
-     owner = "getkin";
-     repo = "kin-openapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KmESbc9oPlBBTN9Mgx5xlBWcT6/tVXepxqd/uTWVpAk=";
-+    hash = "sha256-1qyOCA5R+OWnPsEX0I5AJf/6ckWGz5dtMiKFCCA3TQY=";
-   };
- 
-   checkFlags =
+The PR's base branch is set to `master`, but 249 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 2e657a0bd8d4a2448dc0ee28155cd3bb5a3dd4b4 05aec69820fa4567224f8561a202f079eb6c7d5d
+  git push --force-with-lease
+  ```
