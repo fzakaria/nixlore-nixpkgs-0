@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiogram: 3.29.0 -> 3.29.1
-Date: Fri, 10 Jul 2026 03:44:20 +0000
-Message-ID: <540197.patch.b90555f16e96@nixpkgs.nixlore.dev>
-In-Reply-To: <540197@nixpkgs.nixlore.dev>
-References: <540197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdfding: 1.9.0 -> 1.10.0
+Date: Fri, 10 Jul 2026 03:44:51 +0000
+Message-ID: <540184.c4931779662@nixpkgs.nixlore.dev>
+In-Reply-To: <540184@nixpkgs.nixlore.dev>
+References: <540184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540197/commits/b90555f16e96acde16dc538d8861ca8af0d8cc2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540184#issuecomment-4931779662
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index 2b272e8f7840..daa66cec2cd4 100644
---- a/pkgs/development/python-modules/aiogram/default.nix
-+++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.29.0";
-+  version = "3.29.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aiogram";
-     repo = "aiogram";
-     tag = "v${version}";
--    hash = "sha256-Mjci8Rki25HOAbD1VZO6fZXIfVKDakDlzNjEmqkn7Gg=";
-+    hash = "sha256-Wn36YvuQ9geCAD0froVq2KulyeRWnc2AKX4FPCCKG8I=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 540184 -p pdfding.passthru.tests.basic`
+Commit: [`94634aac97ef3bc15bc9897190bb17882dadabd5`](https://github.com/NixOS/nixpkgs/commit/94634aac97ef3bc15bc9897190bb17882dadabd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94634aac97ef3bc15bc9897190bb17882dadabd5..pull/540184/head))
+Merge: [`d8cc9243735eec3e0943f1004d3117679704ea3a`](https://github.com/NixOS/nixpkgs/commit/d8cc9243735eec3e0943f1004d3117679704ea3a)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29067163204/attempts/1
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.basic
