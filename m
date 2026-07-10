@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] forgejo: 15.0.3 -> 15.0.4
-Date: Fri, 10 Jul 2026 03:13:11 +0000
-Message-ID: <540186.merged.1783653191@nixpkgs.nixlore.dev>
-In-Reply-To: <540186@nixpkgs.nixlore.dev>
-References: <540186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: deprecate `settings.ephemeral_node_inactivity_timeout`
+Date: Fri, 10 Jul 2026 03:16:23 +0000
+Message-ID: <540175.c4931648921@nixpkgs.nixlore.dev>
+In-Reply-To: <540175@nixpkgs.nixlore.dev>
+References: <540175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540186
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540175#issuecomment-4931648921
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 513cd79cda2324452b49efdd76cf06f8f47109b7.
+very weird evaluation error when using `lib.mkRenamedOptionModule ...` [1]:
+
+```
+...
+       error: evaluation aborted with the following error message: 'cannot find attribute 'services.headscale.settings.ephemeral_node_inactivity_timeout''
+```
+
+which is why it differs from rest of module
+
+[1] https://github.com/NixOS/nixpkgs/actions/runs/29064513166/job/86273174119#step:5:493
