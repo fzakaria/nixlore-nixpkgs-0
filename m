@@ -1,55 +1,62 @@
-From: "mnixry" <mnixry@users.noreply.github.com>
+From: "Mix" <32300164+mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: fix build on Darwin
-Date: Fri, 10 Jul 2026 17:59:38 +0000
-Message-ID: <540463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: fix build on Darwin
+Date: Fri, 10 Jul 2026 17:59:39 +0000
+Message-ID: <540463.patch.883e799eb284@nixpkgs.nixlore.dev>
+In-Reply-To: <540463@nixpkgs.nixlore.dev>
+References: <540463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540463/commits/883e799eb2843d1438a5ce76ed8ac4a924cf6ce5
 X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use LLVM ld64.lld for Darwin builds instead of nixpkgs classic ld64. The classic open-source ld64 currently crashes in its stubs pass when linking the mac-notification-sys Objective-C object pulled in by starship default features.
+Work around the Darwin ld64 libc++ hardening issue by linking starship with LLVM lld on Darwin. This follows the temporary mitigation pattern used by other affected Darwin packages while NixOS/nixpkgs#536365 is pending.
 
 This keeps the default notify feature enabled; only the Darwin linker is changed.
 
 Assisted-by: OpenAI Codex (GPT-5.5)
-
-Fixes #540450
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540463
-base-commit: bbb4df715cb62e53cd329090c2b69eb07f2bddac
+ pkgs/by-name/st/starship/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+index 877f887a9569..d5482bf24114 100644
+--- a/pkgs/by-name/st/starship/package.nix
++++ b/pkgs/by-name/st/starship/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
++  llvmPackages,
+   installShellFiles,
+   writableTmpDirAsHomeHook,
+   gitMinimal,
+@@ -22,13 +23,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-pStNE8SMMVavL3ld6RO+5QQRJPXpqlU3asccS2tUoMQ=";
+   };
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
+ 
+   buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  env.TZDIR = "${tzdata}/share/zoneinfo";
++  env = {
++    TZDIR = "${tzdata}/share/zoneinfo";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # Work around ld64's libc++ hardening issue.
++    #
++    # TODO: Remove once #536365 reaches this branch.
++    NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  };
+ 
+   postInstall = ''
+     presetdir=$out/share/starship/presets/
