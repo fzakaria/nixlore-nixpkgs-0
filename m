@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-rebuild-ng: prevent Man from opening in some cases
-Date: Fri, 10 Jul 2026 18:08:39 +0000
-Message-ID: <539282.closed.1783706919@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 18:08:40 +0000
+Message-ID: <539282.reopened.1783706920@nixpkgs.nixlore.dev>
 In-Reply-To: <539282@nixpkgs.nixlore.dev>
 References: <539282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
