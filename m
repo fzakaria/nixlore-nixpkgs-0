@@ -1,29 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Fri, 10 Jul 2026 04:39:19 +0000
-Message-ID: <538641.c4932042610@nixpkgs.nixlore.dev>
-In-Reply-To: <538641@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev>
+Subject: Re: readest: Images in PDF do not properly render due to outdated dependencies
+Date: Fri, 10 Jul 2026 06:08:37 +0000
+Message-ID: <538807.c4932505075@nixpkgs.nixlore.dev>
+In-Reply-To: <538807@nixpkgs.nixlore.dev>
+References: <538807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-4932042610
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538807#issuecomment-4932505075
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My goal is to follow the AI policy
+At first I thought that I couldn't reproduce the issue because the images were showing up for me:
 
-Please do, that is all you have been asked to.
+https://github.com/user-attachments/assets/54ef2779-763f-4f28-9486-70ab7fa58f78
 
-As for the policy itself, I find it quite explicit, but do let us know if you have suggestions for clarifying it:
+But then I disabled "Scrolled Mode" and they disappeared:
 
-> Any use of automated tools to generate non‐trivial amounts of output as part of a contribution, in whole or in part, verbatim or edited, is covered by this policy, [...] Contributions include *code and documentation in commits, commit messages, pull request summaries* and reviews, issue and vulnerability reports, *GitHub comments,* [...] The covered venues are the *GitHub repositories for Nixpkgs* and related projects [...]
+https://github.com/user-attachments/assets/9321ca61-ca5a-4c32-9ca2-a9744b6527a5
 
-> This policy applies equally to any further discussion of a contribution. Comments and reviews must separately satisfy the same requirements of understanding, review, and disclosure. *Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately,* without simply forwarding messages back and forth to automated tools.
+So I suspected that zooming may have something to do with this, and I was right. With "Scrolled Mode" disabled, if you zoom in the images will appear again (140% in my case):
 
-> Use of AI tools for research, testing, debugging, or private review is out of scope, if no substantial amount of their output is included in the resulting contribution. *However, if these tools had a significant technical influence on your contribution, you are still responsible for it per the Accountability section, and are expected to disclose this where relevant.*
+https://github.com/user-attachments/assets/23eb81ff-3db3-4d29-872d-4836811a017a
 
-Hardly anything to get worked up about. Just answer the original question.
-
-> * Are you using AI to author this PR?
+So perhaps this is an upstream issue after all?
