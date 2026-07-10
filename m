@@ -1,52 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 150.0.7871.100 -> 150.0.7871.114
-Date: Fri, 10 Jul 2026 21:51:12 +0000
-Message-ID: <540524.patch.899d0917f8c1@nixpkgs.nixlore.dev>
-In-Reply-To: <540524@nixpkgs.nixlore.dev>
-References: <540524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fex: use packaging for aarch64_fit_native.py
+Date: Fri, 10 Jul 2026 21:53:26 +0000
+Message-ID: <540511.c4939830764@nixpkgs.nixlore.dev>
+In-Reply-To: <540511@nixpkgs.nixlore.dev>
+References: <540511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540524/commits/899d0917f8c16f9d9715f50cee6a038116c39951
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540511#issuecomment-4939830764
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://chromereleases.googleblog.com/2026/07/stable-channel-update-for-desktop_01162222768.html
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index a9e195ff1848..36e78cd0f4c6 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -179,11 +179,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "150.0.7871.100";
-+    version = "150.0.7871.114";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-SbV/ACzm31CA1fglQtxc8RdBuTeal/HXXXtUFa0IYHk=";
-+      hash = "sha256-DxnmjcpXSEljLiUinxWFPSvqwz+gZJj+7UPzRii8LVM=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -289,11 +289,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "150.0.7871.101";
-+    version = "150.0.7871.115";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/fwvlzsetnpzv5sb7rdxd5a6nke_150.0.7871.101/GoogleChrome-150.0.7871.101.dmg";
--      hash = "sha256-cumG2dMFXZuYCWWdIn6iJT0Bd24hauVMfXZzbDFVvuU=";
-+      url = "http://dl.google.com/release2/chrome/acd57hhfrcygivr2dnxpq2q56zka_150.0.7871.115/GoogleChrome-150.0.7871.115.dmg";
-+      hash = "sha256-AB16I7Tl/E4F4ydXHSLeyoKAWNwP7JSL0wLyrUvn3FE=";
-     };
- 
-     dontPatch = true;
+Thanks for the pointer, andre4ik3 — reworked the description to follow the PR template and added an `Assisted-by:` commit trailer per the automation/AI policy.
