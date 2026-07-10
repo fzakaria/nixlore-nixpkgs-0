@@ -1,27 +1,27 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: workaround the embedded bun - fixes #516857
-Date: Thu, 09 Jul 2026 17:48:03 +0000
-Message-ID: <532447.rc3553672470@nixpkgs.nixlore.dev>
-In-Reply-To: <532447.rc3552807570@nixpkgs.nixlore.dev>
-References: <532447@nixpkgs.nixlore.dev> <532447.rc3552807570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xd: build with webui
+Date: Fri, 10 Jul 2026 16:15:05 +0000
+Message-ID: <532193.c4937282334@nixpkgs.nixlore.dev>
+In-Reply-To: <532193@nixpkgs.nixlore.dev>
+References: <532193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532447#discussion_r3553672470
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532193#issuecomment-4937282334
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kiro-cli/zero-embedded-bun.py b/pkgs/by-name/ki/kiro-cli/zero-embedded-bun.py
-> @@ -0,0 +1,91 @@
-> [...]
-> +and writes the embedded bun.sha256, the embedded bun bytes are never
-> +extracted to disk and are dead weight inside kiro-cli-chat. We zero them
-> +out so they compress to nothing in the binary cache.
-> +
-> +Usage:
-> +  zero-embedded-bun.py <kiro-cli-chat> <extracted_bun> <bun.sha256_file>
-> +
-> +The bun.sha256 string is unique inside kiro-cli-chat, so we use it as a
+## `nixpkgs-review` result
 
-Yeah, no way to guarantee. Seems unlikely but not impossible.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532193`
+Commit: `29798118a9fe2325412c1480faeab616bd19ca36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xd
