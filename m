@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] actions/checkout: retry transient API failures
-Date: Fri, 10 Jul 2026 22:20:38 +0000
-Message-ID: <540531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] actions/checkout: retry transient API failures
+Date: Fri, 10 Jul 2026 22:20:39 +0000
+Message-ID: <540531.patch.31db7972e881@nixpkgs.nixlore.dev>
+In-Reply-To: <540531@nixpkgs.nixlore.dev>
+References: <540531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540531/commits/31db7972e88122e1e9349a2297f6adfc077829b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540255.
+Retry transient GitHub API failures when resolving ci/pinned.json so unrelated PR jobs can continue.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit ea1628f4e77d2b4431cc79f79e98a665e56db63b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540531
-base-commit: 04d11653b8c95ab7f68022b7eaa2a868c96e024a
+ .github/actions/checkout/action.yml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
+index 5b8d2f2d8c65..83995b1cb31c 100644
+--- a/.github/actions/checkout/action.yml
++++ b/.github/actions/checkout/action.yml
+@@ -19,6 +19,7 @@ runs:
+         TARGET_SHA: ${{ inputs.target-as-trusted-at }}
+         PIN_BUMP_SHA: ${{ inputs.untrusted-pin-bump }}
+       with:
++        retries: 3
+         script: |
+           const { rm, writeFile } = require('node:fs/promises')
+           const { spawn } = require('node:child_process')
