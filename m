@@ -1,43 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gcal-sync: 9.0.0 -> 9.1.0
-Date: Fri, 10 Jul 2026 00:30:34 +0000
-Message-ID: <540153.patch.d73fe9a6e76d@nixpkgs.nixlore.dev>
-In-Reply-To: <540153@nixpkgs.nixlore.dev>
-References: <540153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.slixmpp: 1.16.0 -> 1.17.0
+Date: Fri, 10 Jul 2026 00:30:52 +0000
+Message-ID: <540154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540153/commits/d73fe9a6e76d3e32c1a7c904808a2271dffb6d0e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540154
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/gcal_sync/compare/9.0.0...9.1.0
+Upstream release: https://codeberg.org/poezio/slixmpp/releases/tag/slix-1.17.0
 
-Changelog: https://github.com/allenporter/gcal_sync/releases/tag/9.1.0
+I removed `rm -rf slixmpp` in `preCheck` because a test now requires this directory to be present:
+https://codeberg.org/poezio/slixmpp/src/commit/782ddd064ff639ab99e52a3eee4214e181c54812/tests/test_chores.py#L54
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/gcal-sync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
-index f0c86eb783ac..31c5948e6fee 100644
---- a/pkgs/development/python-modules/gcal-sync/default.nix
-+++ b/pkgs/development/python-modules/gcal-sync/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "gcal-sync";
--  version = "9.0.0";
-+  version = "9.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "gcal_sync";
-     tag = version;
--    hash = "sha256-17w9ozdgMEZ9wpypWZtf3AqZDW/9XYb/oiO/7yO1MsM=";
-+    hash = "sha256-9hSe2cHWG1biDQuYTVsvMz5LjUoyTkkwgay8OIlQeco=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/540154
+base-commit: 54888f6a65298371ce04b2656f0ee0e6e27a1046
