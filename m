@@ -1,17 +1,15 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-ipaddress: migrate to pyproject
-Date: Fri, 10 Jul 2026 14:34:31 +0000
-Message-ID: <540361.r4672369901@nixpkgs.nixlore.dev>
-In-Reply-To: <540361@nixpkgs.nixlore.dev>
-References: <540361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hugo: 0.161.1 -> 0.162.1
+Date: Fri, 10 Jul 2026 14:34:57 +0000
+Message-ID: <540373.c4936408187@nixpkgs.nixlore.dev>
+In-Reply-To: <540373@nixpkgs.nixlore.dev>
+References: <540373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540361#pullrequestreview-4672369901
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540373#issuecomment-4936408187
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jpetrucciani <jpetrucciani@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
