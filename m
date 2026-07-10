@@ -1,15 +1,15 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fscan: 2.1.3 -> 2.2.0
-Date: Fri, 10 Jul 2026 14:40:21 +0000
-Message-ID: <540236.c4936456710@nixpkgs.nixlore.dev>
-In-Reply-To: <540236@nixpkgs.nixlore.dev>
-References: <540236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hugo: 0.161.1 -> 0.162.1
+Date: Fri, 10 Jul 2026 14:41:11 +0000
+Message-ID: <540373.merged.1783694471@nixpkgs.nixlore.dev>
+In-Reply-To: <540373@nixpkgs.nixlore.dev>
+References: <540373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540236#issuecomment-4936456710
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as cb105624a52f8bfc441c384397a0d9278ae89e91.
