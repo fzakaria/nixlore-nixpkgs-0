@@ -1,50 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.genai-prices: 0.0.69 -> 0.0.71; python3Packages.pydantic-{graph,-ai-slim}: 2.5.0 -> 28.0
-Date: Fri, 10 Jul 2026 19:44:18 +0000
-Message-ID: <540485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.genai-prices: 0.0.69 -> 0.0.71
+Date: Fri, 10 Jul 2026 19:44:19 +0000
+Message-ID: <540485.patch.a41aa77372cb@nixpkgs.nixlore.dev>
+In-Reply-To: <540485@nixpkgs.nixlore.dev>
+References: <540485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540485/commits/a41aa77372cb691d0d665769681181276e6f43e4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pydantic/genai-prices/compare/v0.0.69...v0.0.71
-https://github.com/pydantic/pydantic-ai/releases/tag/v2.8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540485
-base-commit: c981de056c91f645f9b879d055fa5de93ba82bfe
+ pkgs/development/python-modules/genai-prices/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/genai-prices/default.nix b/pkgs/development/python-modules/genai-prices/default.nix
+index 105f09245c32..2c87e8d7887f 100644
+--- a/pkgs/development/python-modules/genai-prices/default.nix
++++ b/pkgs/development/python-modules/genai-prices/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "genai-prices";
+-  version = "0.0.69";
++  version = "0.0.71";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "genai-prices";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kXS8+GcrcDPGxfIej18wSn/DdBzgf3mjFo/1QIOGwVM=";
++    hash = "sha256-IFBdpXJ0AE3UNNqUlOrYMIgRGeB87BYbNqb4GvtJkl0=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/packages/python";
