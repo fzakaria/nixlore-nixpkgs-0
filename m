@@ -1,19 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "neonvoidx" <neonvoidx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-mistralai: 1.1.5 -> 1.1.6
-Date: Fri, 10 Jul 2026 16:13:39 +0000
-Message-ID: <540377.r4673114304@nixpkgs.nixlore.dev>
-In-Reply-To: <540377@nixpkgs.nixlore.dev>
-References: <540377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli 2.44.0 fix for build artifacts
+Date: Fri, 10 Jul 2026 16:14:11 +0000
+Message-ID: <540416.c4937275348@nixpkgs.nixlore.dev>
+In-Reply-To: <540416@nixpkgs.nixlore.dev>
+References: <540416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540377#pullrequestreview-4673114304
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540416#issuecomment-4937275348
+X-GitHub-Login: neonvoidx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We should build in the build phases, would a `pnpm build:wrapper` work in the `postBuild` as that's the suggested build command by rixri, if not what you're currently doing but in the correct phase would suffice
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Only reason I didnt do pnpm is because that fetches dependencies via network right? I just figured this would be bad for nixpkgs, but I can try that if you want, otherwise ill move part of this into postBuild?
