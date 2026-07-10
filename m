@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-decorator: 5.2.0.20251101 -> 5.2.0.20260519
-Date: Fri, 10 Jul 2026 21:18:54 +0000
-Message-ID: <540006.merged.1783718334@nixpkgs.nixlore.dev>
-In-Reply-To: <540006@nixpkgs.nixlore.dev>
-References: <540006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsync: add ssh to $PATH
+Date: Fri, 10 Jul 2026 21:20:46 +0000
+Message-ID: <540051.rc3562058246@nixpkgs.nixlore.dev>
+In-Reply-To: <540051.patch.369b307ab6a8@nixpkgs.nixlore.dev>
+References: <540051@nixpkgs.nixlore.dev> <540051.patch.369b307ab6a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540006
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540051#discussion_r3562058246
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf6ae5e1180cc763972a9b8a8d336dd90572b367.
+> diff --git a/nixos/modules/services/misc/rsync.nix b/nixos/modules/services/misc/rsync.nix
+> @@ -137,6 +137,7 @@ in
+>  
+>            services.${systemdName} = {
+>              inherit description;
+> +            path = [ pkgs.openssh ];
+
+Maybe something like `config.services.openssh.package` instead?
