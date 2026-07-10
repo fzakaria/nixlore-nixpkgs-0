@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hier-config: 3.6.0 -> 3.6.1
-Date: Fri, 10 Jul 2026 10:10:21 +0000
-Message-ID: <540262.merged.1783678221@nixpkgs.nixlore.dev>
-In-Reply-To: <540262@nixpkgs.nixlore.dev>
-References: <540262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immichframe: refactor into one derivation, 1.0.33.0 -> 1.0.35.0
+Date: Fri, 10 Jul 2026 10:12:25 +0000
+Message-ID: <540204.rc3558099007@nixpkgs.nixlore.dev>
+In-Reply-To: <540204.rc3557681511@nixpkgs.nixlore.dev>
+References: <540204@nixpkgs.nixlore.dev> <540204.rc3557681511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540204#discussion_r3558099007
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88abaf3e3867ebb9a2f46b1b8ec01ef0f2509a3d.
+> diff --git a/pkgs/by-name/im/immichframe/package.nix b/pkgs/by-name/im/immichframe/package.nix
+> @@ -1,78 +1,68 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    cp -r ${finalAttrs.npmRoot}/build/* $out/lib/immichframe/wwwroot
+>    '';
+>  
+> +  makeWrapperArgs = [
+> +    "--chdir ${placeholder "out"}/lib/immichframe/wwwroot"
+
+Ah yes, you're right.
