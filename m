@@ -1,33 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: remove runtime dependency on .NET SDK
-Date: Fri, 10 Jul 2026 15:59:09 +0000
-Message-ID: <539798.c4937148508@nixpkgs.nixlore.dev>
-In-Reply-To: <539798@nixpkgs.nixlore.dev>
-References: <539798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Fri, 10 Jul 2026 16:00:57 +0000
+Message-ID: <539810.rc3560286103@nixpkgs.nixlore.dev>
+In-Reply-To: <539810.rc3548907877@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev> <539810.rc3548907877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539798#issuecomment-4937148508
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3560286103
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The code changes in this PR are minor. It only removes some functionality without adding anything new. So it shouldn't break anything.
+> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +    security.pam.services.login.oo7.enable = true;
+> +
+> +    security.wrappers.oo7-daemon = {
+> +      owner = "root";
+> +      group = "root";
+> +      capabilities = "cap_ipc_lock=ep";
+> +      source = "${pkgs.oo7-server}/libexec/oo7-daemon";
 
-It's definitely a breaking change, as discussed.  I'm not necessarily against that, but we should be clear about it and possibly document it.
-
-> So your have to rebuild the system just to switch to another SDK version? Or what did you mean?
-
-That all depends on how you use nix.  You could also multiple instances of godot in parallel with different SDKs without rebuilding the system.
-
-> NixOS supports installing multiple .NET SDKs at once, visible from a single dotnet CLI. And Godot Mono is a user of that CLI.
-
-How does this work?  Does it expect the project to have a global.json with the SDK version, or is it configured in godot somehow?
-
-> If you really want it to be configurable in Nix, I see only one solution: add the ability to optionally specify the .NET SDK versions that Godot Mono sees. Any if you don't specify them – Godot will see all the globally installed ones. But this can be added in another PR, and I'm not even sure if this is actually needed at all.
-
-IMO this would be a good way to avoid the breaking change and keep the flexibility.
-
-e.g. `godot-mono`, `godot-mono.override { dotnet-sdk = dotnet_sdk_10; }`, `godot-mono.override { dotnet-sdk = null; }`
-
-We'd set this up so that only the wrapper changes, i.e. the underlying godot is still built with sdk 8.
+Actually it seems like every file is poiting to `share/systemd/user/oo7-daemon.service`, so it probably only needs one subsitution
