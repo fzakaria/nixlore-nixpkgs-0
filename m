@@ -1,70 +1,161 @@
-From: "skelettor" <skelettor@users.noreply.github.com>
+From: "skelettor" <skelettor@skcloud.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/openlinkhub: add NixOS module
-Date: Fri, 10 Jul 2026 09:12:06 +0000
-Message-ID: <540259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openlinkhub: add NixOS module
+Date: Fri, 10 Jul 2026 09:12:07 +0000
+Message-ID: <540259.patch.dc3c7fa5129e@nixpkgs.nixlore.dev>
+In-Reply-To: <540259@nixpkgs.nixlore.dev>
+References: <540259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540259/commits/dc3c7fa5129e64fd4501502ba49eed3ab619011e
 X-GitHub-Login: skelettor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a NixOS module `services.hardware.openlinkhub` for [OpenLinkHub](https://github.com/jurkovic-nikola/OpenLinkHub), an open-source controller daemon for Corsair iCUE LINK hubs, AIOs and supported HID/USB peripherals.
-
-The package is already in nixpkgs but the binary alone is not usable: it requires a systemd service, udev rules, and hardware group permissions.
-
-## What this adds
-
-- `nixos/modules/services/hardware/openlinkhub.nix` — NixOS module
-  - `services.hardware.openlinkhub.enable` / `.package`
-  - Dedicated `openlinkhub` system user and group
-  - Patched udev rules: upstream uses `OWNER="openlinkhub"` (requires root); we replace it with `GROUP="openlinkhub"` so the daemon runs unprivileged
-  - `StateDirectory` at `/var/lib/openlinkhub`; `preStart` seeds `database/` from the store on first run (no-clobber, preserves user data)
-  - `WorkingDirectory` pointing at the state dir so the daemon finds `web/`, `static/` and `database/` via symlinks
-  - Tight systemd sandboxing (`NoNewPrivileges`, `ProtectSystem=strict`, `DevicePolicy=closed`, `DeviceAllow` for hidraw/usb/uinput, etc.)
-  - `Restart=always` with 5 s delay to handle the udev-race on first boot
-- `nixos/modules/services/hardware/openlinkhub.md` — module documentation
-- `nixos/tests/openlinkhub.nix` — NixOS integration test (service starts, port 27003 open, HTTP 200, database seeded, correct user)
-
-## Why no Home Manager module
-
-OpenLinkHub's user-space installation still requires system-level udev rules and a system group — both root operations. A pure Home Manager module cannot provide a working setup on its own; this is documented in the Limitations section.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-> **AI disclosure**: This module was developed with AI assistance (Claude Code). The implementation, logic, and NixOS conventions were reviewed and validated manually, including a VM boot test confirming the service starts, the web UI is reachable on port 27003, and hardware access works.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Adds services.hardware.openlinkhub with:
+- dedicated system user/group
+- udev rules (OWNER → GROUP fix for NixOS)
+- systemd service with hardened sandbox settings
+- preStart seeding of database/web/static from the package store path
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540259
-base-commit: f1008eeb1b51a20caa9c62188e41769f04459ce7
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/hardware/openlinkhub.nix | 118 ++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/openlinkhub.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1b7c62d6b643..ae761c763213 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -695,6 +695,7 @@
+   ./services/hardware/monado.nix
+   ./services/hardware/nvidia-container-toolkit
+   ./services/hardware/nvidia-optimus.nix
++  ./services/hardware/openlinkhub.nix
+   ./services/hardware/openrgb.nix
+   ./services/hardware/pcscd.nix
+   ./services/hardware/pdudaemon.nix
+diff --git a/nixos/modules/services/hardware/openlinkhub.nix b/nixos/modules/services/hardware/openlinkhub.nix
+new file mode 100644
+index 000000000000..3c8f5e1efd90
+--- /dev/null
++++ b/nixos/modules/services/hardware/openlinkhub.nix
+@@ -0,0 +1,118 @@
++{ config, lib, pkgs, ... }:
++let
++  cfg = config.services.hardware.openlinkhub;
++
++  udevRulesPkg = pkgs.runCommand "openlinkhub-udev-rules" { } ''
++    install -Dm 644 \
++      ${cfg.package}/etc/udev/rules.d/99-openlinkhub.rules \
++      $out/lib/udev/rules.d/99-openlinkhub.rules
++    substituteInPlace $out/lib/udev/rules.d/99-openlinkhub.rules \
++      --replace-fail 'OWNER="openlinkhub"' 'GROUP="openlinkhub"'
++  '';
++in
++{
++  options.services.hardware.openlinkhub = {
++    enable = lib.mkEnableOption ''
++      OpenLinkHub, an open-source controller daemon for Corsair iCUE LINK
++      hubs, AIOs and other supported HID/USB peripherals.
++
++      The daemon exposes a local web UI on `http://127.0.0.1:27003` by
++      default. Both `listenAddress` and `listenPort` are configurable in
++      `/var/lib/openlinkhub/config.json` via the web UI; if you expose the
++      UI on a non-loopback address, open the corresponding port in
++      `networking.firewall.allowedTCPPorts` yourself.
++
++      All runtime configuration is owned by the daemon and persisted in
++      `/var/lib/openlinkhub/config.json`, which is rewritten whenever
++      settings change in the web UI. No declarative configuration options
++      are provided; edit settings through the UI or by stopping the service
++      and editing the JSON file directly.
++
++      Device presets, LCD images and language files are seeded from the
++      package into `/var/lib/openlinkhub/database/` on first start and are
++      preserved across rebuilds.
++
++      SCUF gamepad emulation requires the `uinput` kernel module, which is
++      normally autoloaded on access via the shipped udev rule. If not, set
++      `boot.kernelModules = [ "uinput" ]`.
++
++      Users who need direct device access outside the daemon (e.g. for
++      debugging) can be added to the `openlinkhub` group
++    '';
++
++    package = lib.mkPackageOption pkgs "openlinkhub" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    users.users.openlinkhub = {
++      isSystemUser = true;
++      group = "openlinkhub";
++      description = "OpenLinkHub daemon user";
++    };
++    users.groups.openlinkhub = { };
++
++    services.udev.packages = [ udevRulesPkg ];
++
++    systemd.services.openlinkhub = {
++      description = "OpenLinkHub — Corsair iCUE LINK / AIO / Hub controller";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      wants = [ "dev-usb.device" ];
++
++      preStart = ''
++        ln -sfnT ${cfg.package}/opt/OpenLinkHub/web web
++        ln -sfnT ${cfg.package}/opt/OpenLinkHub/static static
++        mkdir -p database
++        cp -rn --no-preserve=mode,ownership \
++          ${cfg.package}/opt/OpenLinkHub/database/. database/
++        chmod -R u+w database
++      '';
++
++      serviceConfig = {
++        ExecStart = lib.getExe cfg.package;
++        WorkingDirectory = "/var/lib/openlinkhub";
++        StateDirectory = "openlinkhub";
++        StateDirectoryMode = "0750";
++        User = "openlinkhub";
++        Group = "openlinkhub";
++        SupplementaryGroups = [ "input" ];
++        Restart = "always";
++        RestartSec = "5s";
++
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        ProtectHostname = true;
++        ProtectProc = "invisible";
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        LockPersonality = true;
++        SystemCallArchitectures = "native";
++        MemoryDenyWriteExecute = true;
++        RestrictAddressFamilies = [
++          "AF_UNIX"
++          "AF_INET"
++          "AF_INET6"
++        ];
++        CapabilityBoundingSet = [ "" ];
++        AmbientCapabilities = [ "" ];
++        DevicePolicy = "closed";
++        DeviceAllow = [
++          "char-hidraw rw"
++          "char-usb_device rw"
++          "/dev/uinput rw"
++        ];
++        UMask = "0027";
++      };
++    };
++  };
++
++  meta.maintainers = [ ];
++}
