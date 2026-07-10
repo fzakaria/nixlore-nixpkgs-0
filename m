@@ -1,48 +1,74 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiohttp: writableTmpDirAsHomeHook
-Date: Fri, 10 Jul 2026 20:59:53 +0000
-Message-ID: <540502.patch.0e998d4f97f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiohttp: do not include isa-l in test deps by default
+Date: Fri, 10 Jul 2026 20:59:54 +0000
+Message-ID: <540502.patch.2891a1020662@nixpkgs.nixlore.dev>
 In-Reply-To: <540502@nixpkgs.nixlore.dev>
 References: <540502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540502/commits/0e998d4f97f9d857e43c0a710d906591f059a909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540502/commits/2891a10206626cb23cb21d7b23e1d13b7f097a15
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/aiohttp/default.nix          | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 15ef808fcecf..0302f0d6ac43 100644
+index 0302f0d6ac43..2a37726401d6 100644
 --- a/pkgs/development/python-modules/aiohttp/default.nix
 +++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   isPyPy,
-   pythonOlder,
-+  writableTmpDirAsHomeHook,
- 
-   # build-system
-   cython,
-@@ -103,6 +104,8 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
+@@ -34,7 +34,6 @@
+   blockbuster,
+   freezegun,
+   gunicorn,
+-  isal,
+   proxy-py,
+   pytest-codspeed,
+   pytest-cov-stub,
+@@ -44,6 +43,12 @@
+   re-assert,
+   trustme,
+   zlib-ng,
 +
++  # Tests with ISA-L.
++  # Excluded by default to avoided making thousands of python packages dependant on ISA-L.
++  withIsalTests ? false,
++  isal,
++  aiohttp,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -109,7 +114,6 @@ buildPythonPackage rec {
      blockbuster
      freezegun
      gunicorn
-@@ -150,8 +153,6 @@ buildPythonPackage rec {
-     # aiohttp in current folder shadows installed version
-     rm -r aiohttp
-     touch tests/data.unknown_mime_type # has to be modified after 1 Jan 1990
--
--    export HOME=$(mktemp -d)
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # Work around "OSError: AF_UNIX path too long"
+-    isal
+     proxy-py
+     pytest-codspeed
+     pytest-cov-stub
+@@ -119,6 +123,9 @@ buildPythonPackage rec {
+     re-assert
+     trustme
+     zlib-ng
++  ]
++  ++ lib.optionals withIsalTests [
++    isal
+   ];
+ 
+   disabledTests = [
+@@ -159,6 +166,12 @@ buildPythonPackage rec {
+     export TMPDIR="/tmp"
+   '';
+ 
++  passthru.tests = {
++    with-isal = aiohttp.override {
++      withIsalTests = true;
++    };
++  };
++
+   meta = {
+     changelog = "https://docs.aiohttp.org/en/${src.tag}/changes.html";
+     description = "Asynchronous HTTP Client/Server for Python and asyncio";
