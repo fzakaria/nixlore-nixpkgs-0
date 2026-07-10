@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bambu-studio-open and open-bamboo-networking: init
-Date: Fri, 10 Jul 2026 15:24:25 +0000
-Message-ID: <539750.rc3560050774@nixpkgs.nixlore.dev>
-In-Reply-To: <539750.patch.54e48082744c@nixpkgs.nixlore.dev>
-References: <539750@nixpkgs.nixlore.dev> <539750.patch.54e48082744c@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 15:24:56 +0000
+Message-ID: <539750.rc3560053883@nixpkgs.nixlore.dev>
+In-Reply-To: <539750.rc3560050774@nixpkgs.nixlore.dev>
+References: <539750@nixpkgs.nixlore.dev> <539750.rc3560050774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539750#discussion_r3560050774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539750#discussion_r3560053883
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  pname = "open-bamboo-networking-${client}";
 
-```suggestion
-  pname = "open-bamboo-networking";
-```
+otherwise it would be `open-bamboo-networking-bambu_studio`
