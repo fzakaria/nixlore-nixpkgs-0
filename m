@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-thumbnailer: 3.1.2 -> 3.1.3
-Date: Fri, 10 Jul 2026 06:14:26 +0000
-Message-ID: <540218.patch.15627bffe5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <540218@nixpkgs.nixlore.dev>
-References: <540218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mxnet: replace `cudatoolkit`, modernize
+Date: Fri, 10 Jul 2026 06:17:58 +0000
+Message-ID: <540215.c4932557776@nixpkgs.nixlore.dev>
+In-Reply-To: <540215@nixpkgs.nixlore.dev>
+References: <540215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540218/commits/15627bffe5c2b89e27be758762e37b5173284995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540215#issuecomment-4932557776
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix b/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix
-index 0e6cab178aac..644c34823f11 100644
---- a/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix
-@@ -37,13 +37,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-thumbnailer";
--  version = "3.1.2";
-+  version = "3.1.3";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-thumbnailer";
-     tag = finalAttrs.version;
--    hash = "sha256-6fQonYnOjxzHcM51VgCeL5OfsmThq9tNpGnMvNWrDXI=";
-+    hash = "sha256-bDSqLxYQYCnN5SngoZmYwJTL6qoWpZ9HVUQMiAVQxlE=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540215 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `e841194c9ef5f00696937dcf8c8f797586bfb752`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 11 packages marked as broken and skipped:
+
+- haskellPackages.fei-base
+- haskellPackages.fei-dataiter
+- haskellPackages.fei-datasets
+- haskellPackages.fei-examples
+- haskellPackages.fei-modelzoo
+- haskellPackages.fei-nn
+- haskellPackages.mxnet
+- haskellPackages.mxnet-dataiter
+- haskellPackages.mxnet-examples
+- haskellPackages.mxnet-nn
+- haskellPackages.mxnet-nnvm
+
+  :white_check_mark: 6 packages built:
+
+- immich-machine-learning
+- mxnet
+- python313Packages.insightface
+- python313Packages.mxnet
+- python314Packages.insightface
+- python314Packages.mxnet
