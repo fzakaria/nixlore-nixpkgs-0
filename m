@@ -1,39 +1,49 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] rPackages.png: fix dependencies
-Date: Fri, 10 Jul 2026 20:13:00 +0000
-Message-ID: <540492.patch.7c86734438aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] rPackages.data_table: fix dependencies
+Date: Fri, 10 Jul 2026 20:13:01 +0000
+Message-ID: <540492.patch.37f87038ce95@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/7c86734438aa97ac9d18d4e3818bd5d7917446a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/37f87038ce95c98a60183785c2b4276e5c9d09f3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 127d60d3f87d..e44958909424 100644
+index e44958909424..4561f0be5af3 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -838,7 +838,7 @@ let
+@@ -651,13 +651,13 @@ let
+       pkgs.which
+       pkgs.cmake
      ];
-     pdftools = [ pkgs.pkg-config ];
-     phytools = [ pkgs.which ];
--    png = [ pkgs.libpng.dev ];
-+    png = [ pkgs.libpng ]; # for libpng-config
-     protolite = [ pkgs.protobuf ];
-     prqlr = with pkgs; [
+-    data_table =
+-      with pkgs;
++    data_table = (
++      # added extra parentheses so that `keep-sorted` doesn't get tripped up
+       [
+-        pkg-config
+-        zlib.dev
++        pkgs.pkg-config
+       ]
+-      ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.llvmPackages.openmp;
++      ++ lib.optional stdenv.hostPlatform.isDarwin pkgs.llvmPackages.openmp
++    );
+     datefixR = with pkgs; [
        cargo
-@@ -1425,6 +1425,7 @@ let
-       fftw.dev
-       libpng.dev
+       rustc
+@@ -1282,6 +1282,7 @@ let
+       curl
      ];
-+    png = [ pkgs.libpng ];
-     podkat = with pkgs; [
-       zlib.dev
+     curl = [ pkgs.curl ];
++    data_table = [ pkgs.zlib ];
+     deepSNV = with pkgs; [
        xz.dev
+       bzip2.dev
