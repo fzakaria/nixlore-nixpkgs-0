@@ -1,15 +1,15 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.V8: fixed build
-Date: Fri, 10 Jul 2026 00:03:17 +0000
-Message-ID: <539849.merged.1783641797@nixpkgs.nixlore.dev>
-In-Reply-To: <539849@nixpkgs.nixlore.dev>
-References: <539849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] rPackages: fix dependencies for several when using strictDeps
+Date: Fri, 10 Jul 2026 00:06:21 +0000
+Message-ID: <540016.c4930673931@nixpkgs.nixlore.dev>
+In-Reply-To: <540016@nixpkgs.nixlore.dev>
+References: <540016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540016#issuecomment-4930673931
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 5844e59ad28d6ac2b6a9d4525f3a35b5eb8ff216.
+This is great, it's been messy for a long time and good to start sorting it out.
