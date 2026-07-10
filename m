@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: clean a few elisp pkgs
-Date: Fri, 10 Jul 2026 06:37:47 +0000
-Message-ID: <540214.merged.1783665467@nixpkgs.nixlore.dev>
-In-Reply-To: <540214@nixpkgs.nixlore.dev>
-References: <540214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msrplib: 0.21.0-unstable-2021-06-01 -> 0.21.0-unstable-2026-07-09
+Date: Fri, 10 Jul 2026 06:38:43 +0000
+Message-ID: <540140.c4932684478@nixpkgs.nixlore.dev>
+In-Reply-To: <540140@nixpkgs.nixlore.dev>
+References: <540140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540214
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540140#issuecomment-4932684478
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721b20665efd3a3a02f82692869dd9aa54338960.
+sylkserver failure due to python3Packages.wokkel, fixed at https://github.com/NixOS/nixpkgs/pull/540224
