@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dmizelle" <dmizelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-authentication-service: fix loading of extraConfigFiles
-Date: Fri, 10 Jul 2026 16:37:41 +0000
-Message-ID: <540397.merged.1783701461@nixpkgs.nixlore.dev>
-In-Reply-To: <540397@nixpkgs.nixlore.dev>
-References: <540397@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lima: 2.1.4 (aarch64-darwin) Fails to Build on Tahoe 26.2
+Date: Fri, 10 Jul 2026 16:38:21 +0000
+Message-ID: <540426.c4937473944@nixpkgs.nixlore.dev>
+In-Reply-To: <540426@nixpkgs.nixlore.dev>
+References: <540426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540397
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540426#issuecomment-4937473944
+X-GitHub-Login: dmizelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60e90562b7496d1253b914ea5a9ff9ed6db21071.
+It looks like that these may be related? Similar error message... #540408 #540303 
+
+Might be a sandboxing issue? I'm a little too stupid to debug that though.
