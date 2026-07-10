@@ -1,59 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] immichframe: 1.0.33.0 -> 1.0.35.0
-Date: Fri, 10 Jul 2026 04:23:47 +0000
-Message-ID: <540204.patch.651e439f9d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <540204@nixpkgs.nixlore.dev>
-References: <540204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] blink-qt: 6.0.4 -> 6.0.6
+Date: Fri, 10 Jul 2026 04:26:58 +0000
+Message-ID: <540201.c4931983736@nixpkgs.nixlore.dev>
+In-Reply-To: <540201@nixpkgs.nixlore.dev>
+References: <540201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540204/commits/651e439f9d9efc27afbc43112728943bcb51b5f0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540201#issuecomment-4931983736
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/immichFrame/immichFrame/compare/v1.0.33.0...v1.0.35.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/immichFrame/ImmichFrame/releases/tag/v1.0.34.0
-           https://github.com/immichFrame/ImmichFrame/releases/tag/v1.0.35.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 540201`
+Commit: [`250cbaed995858e223e68d79670ca7554c430767`](https://github.com/NixOS/nixpkgs/commit/250cbaed995858e223e68d79670ca7554c430767) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/250cbaed995858e223e68d79670ca7554c430767..pull/540201/head))
+Merge: [`c971d642833536269c63f07f64430dd1a5e4b4b9`](https://github.com/NixOS/nixpkgs/commit/c971d642833536269c63f07f64430dd1a5e4b4b9)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29068543777/attempts/1
+
 ---
- pkgs/by-name/im/immichframe/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/im/immichframe/package.nix b/pkgs/by-name/im/immichframe/package.nix
-index 1356ef473d74..b519fae3ed94 100644
---- a/pkgs/by-name/im/immichframe/package.nix
-+++ b/pkgs/by-name/im/immichframe/package.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "immichframe";
--  version = "1.0.33.0";
-+  version = "1.0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "immichFrame";
-     repo = "immichFrame";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b8hfzNZJz9XCRO4UfzwK5OsrgqV2F5wnZlRH7h3Eo9Q=";
-+    hash = "sha256-VET0em+CyJzXPlCXjozj6SDhjD26lH94AETFKGG895I=";
-   };
- 
-   projectFile = "ImmichFrame.WebApi/ImmichFrame.WebApi.csproj";
-@@ -34,7 +34,7 @@ buildDotnetModule (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     src = "${finalAttrs.src}/${finalAttrs.npmRoot}";
--    hash = "sha256-PjbbBpYYUHH4oucJuk0FCdJa0LzTlkQnjkZ5MLziqTY=";
-+    hash = "sha256-RyMY5ooC6Q+W+Y24ILv+WCcWLMDToZ52yefFuoAYubY=";
-   };
- 
-   preBuild = ''
-@@ -57,6 +57,7 @@ buildDotnetModule (finalAttrs: {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/immichFrame/ImmichFrame/releases/tag/${finalAttrs.src.tag}";
-     description = "Display your photos from Immich as a digital photo frame";
-     homepage = "https://immichframe.dev";
-     license = lib.licenses.gpl3Only;
+  :white_check_mark: 1 package built:
+
+- blink-qt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blink-qt
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
