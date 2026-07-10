@@ -1,30 +1,81 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kin-openapi: 0.140.0 -> 0.141.0
-Date: Fri, 10 Jul 2026 19:14:54 +0000
-Message-ID: <540369.c4938707392@nixpkgs.nixlore.dev>
-In-Reply-To: <540369@nixpkgs.nixlore.dev>
-References: <540369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] plover_5: 5.3.0 -> 5.4.0
+Date: Fri, 10 Jul 2026 19:16:21 +0000
+Message-ID: <540475.c4938717036@nixpkgs.nixlore.dev>
+In-Reply-To: <540475@nixpkgs.nixlore.dev>
+References: <540475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540369#issuecomment-4938707392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540475#issuecomment-4938717036
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@6543 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: 6543 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: 6543 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 540475`
+Commit: [`78dba10b76e99b1ecd1e4c02a430114a05ac1b57`](https://github.com/NixOS/nixpkgs/commit/78dba10b76e99b1ecd1e4c02a430114a05ac1b57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78dba10b76e99b1ecd1e4c02a430114a05ac1b57..pull/540475/head))
+Merge: [`ca61254d21ab188531550c989813c76689377f0c`](https://github.com/NixOS/nixpkgs/commit/ca61254d21ab188531550c989813c76689377f0c)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/29117136529/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 14 packages built:
+
+- plover (plover_5, python313Packages.plover, python313Packages.plover_5)
+- python313Packages.plover-dict-commands
+- python313Packages.plover-lapwing-aio
+- python313Packages.plover-last-translation
+- python313Packages.plover-modal-dictionary
+- python313Packages.plover-python-dictionary
+- python313Packages.plover-stitching
+- python314Packages.plover (python314Packages.plover_5)
+- python314Packages.plover-dict-commands
+- python314Packages.plover-lapwing-aio
+- python314Packages.plover-last-translation
+- python314Packages.plover-modal-dictionary
+- python314Packages.plover-python-dictionary
+- python314Packages.plover-stitching
+
+---
+### `aarch64-linux`
+:white_check_mark: 14 packages built:
+
+- plover (plover_5, python313Packages.plover, python313Packages.plover_5)
+- python313Packages.plover-dict-commands
+- python313Packages.plover-lapwing-aio
+- python313Packages.plover-last-translation
+- python313Packages.plover-modal-dictionary
+- python313Packages.plover-python-dictionary
+- python313Packages.plover-stitching
+- python314Packages.plover (python314Packages.plover_5)
+- python314Packages.plover-dict-commands
+- python314Packages.plover-lapwing-aio
+- python314Packages.plover-last-translation
+- python314Packages.plover-modal-dictionary
+- python314Packages.plover-python-dictionary
+- python314Packages.plover-stitching
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 14 packages built:
+
+- plover (plover_5, python313Packages.plover, python313Packages.plover_5)
+- python313Packages.plover-dict-commands
+- python313Packages.plover-lapwing-aio
+- python313Packages.plover-last-translation
+- python313Packages.plover-modal-dictionary
+- python313Packages.plover-python-dictionary
+- python313Packages.plover-stitching
+- python314Packages.plover (python314Packages.plover_5)
+- python314Packages.plover-dict-commands
+- python314Packages.plover-lapwing-aio
+- python314Packages.plover-last-translation
+- python314Packages.plover-modal-dictionary
+- python314Packages.plover-python-dictionary
+- python314Packages.plover-stitching
