@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fotowall: 1.1.1 -> 1.1.2
-Date: Fri, 10 Jul 2026 20:31:06 +0000
-Message-ID: <539945.merged.1783715466@nixpkgs.nixlore.dev>
-In-Reply-To: <539945@nixpkgs.nixlore.dev>
-References: <539945@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: Downstream command injection via improper sanitization of yt-dlp --write-link output
+Date: Fri, 10 Jul 2026 20:32:12 +0000
+Message-ID: <539884.c4939313920@nixpkgs.nixlore.dev>
+In-Reply-To: <539884@nixpkgs.nixlore.dev>
+References: <539884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539945
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539884#issuecomment-4939313920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 634c0a1959d8d615826e08ba568400511541bfe6.
+fixed in https://github.com/NixOS/nixpkgs/pull/538528
