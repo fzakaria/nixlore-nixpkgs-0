@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] node-gyp: 13.0.0 -> 13.0.1
-Date: Fri, 10 Jul 2026 12:39:23 +0000
-Message-ID: <540272.closed.1783687163@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 12:39:27 +0000
+Message-ID: <540272.reopened.1783687167@nixpkgs.nixlore.dev>
 In-Reply-To: <540272@nixpkgs.nixlore.dev>
 References: <540272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
