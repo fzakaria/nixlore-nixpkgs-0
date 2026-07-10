@@ -1,50 +1,47 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] rPackages.Rhtslib: fix dependencies
-Date: Fri, 10 Jul 2026 20:12:56 +0000
-Message-ID: <540492.patch.34bb5c2c09fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] rPackages.Rsamtools: fix dependencies
+Date: Fri, 10 Jul 2026 20:12:57 +0000
+Message-ID: <540492.patch.bee6e4deeff0@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/34bb5c2c09fd0e16cecf215e07a6e66035468344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/bee6e4deeff0b7c128ad035474d26998727bb679
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/r-modules/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 10e24afa680a..8c372457454d 100644
+index 8c372457454d..a4321161b0ac 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -519,14 +519,6 @@ let
-       mpi
-       pcre.dev
+@@ -530,12 +530,6 @@ let
+       prrte.dev
      ];
--    Rhtslib = with pkgs; [
+     Rpoppler = [ pkgs.pkg-config ];
+-    Rsamtools = with pkgs; [
 -      zlib.dev
--      automake
--      autoconf
--      bzip2.dev
--      xz.dev
 -      curl.dev
+-      bzip2
+-      xz
 -    ];
-     Rigraphlib = [ pkgs.cmake ];
-     Rlibeemd = [ pkgs.gsl ];
-     Rmpfr = with pkgs; [
-@@ -1184,6 +1176,12 @@ let
-       curl
-       zlib.dev
-     ];
-+    Rhtslib = with pkgs; [
+     Rserve = [ pkgs.openssl ];
+     Rssa = [ pkgs.fftw.dev ];
+     Rsubbotools = [ pkgs.gsl ];
+@@ -1187,6 +1181,11 @@ let
+     RoBMA = [ pkgs.jags ];
+     RoBSA = [ pkgs.jags ];
+     Rpoppler = [ pkgs.poppler ];
++    Rsamtools = with pkgs; [
 +      bzip2
-+      curl
 +      xz
 +      zlib
 +    ];
-     RmecabKo = [ pkgs.mecab ];
-     Rmmquant = [ pkgs.zlib.dev ];
-     RoBMA = [ pkgs.jags ];
+     Rsymphony = with pkgs; [
+       symphony
+       doxygen
