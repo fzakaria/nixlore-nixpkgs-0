@@ -1,65 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python3Packages.weblate-schemas: 2026.4 -> 2026.6
-Date: Fri, 10 Jul 2026 13:54:32 +0000
-Message-ID: <540351.patch.b46f0e19984c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python3Packages.translation-finder: 3.1 -> 3.4.0
+Date: Fri, 10 Jul 2026 13:54:33 +0000
+Message-ID: <540351.patch.88b6821f17ce@nixpkgs.nixlore.dev>
 In-Reply-To: <540351@nixpkgs.nixlore.dev>
 References: <540351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/b46f0e19984c43eacebee83e4a48d756bf87bdaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/88b6821f17ce7ecdbfe1ecac963b231689e36c7e
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/WeblateOrg/weblate_schemas/compare/2026.4...2026.8
+Diff: https://github.com/WeblateOrg/translation-finder/compare/3.1...3.4.0
 
-Changelog: https://github.com/WeblateOrg/weblate_schemas/blob/2026.8/CHANGES.rst
+Changelog: https://github.com/WeblateOrg/translation-finder/blob/3.4.0/CHANGES.rst
 ---
- .../python-modules/weblate-schemas/default.nix         | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/translation-finder/default.nix     | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
-index 90f453231092..a4ad91ae5197 100644
---- a/pkgs/development/python-modules/weblate-schemas/default.nix
-+++ b/pkgs/development/python-modules/weblate-schemas/default.nix
-@@ -3,19 +3,18 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  fqdn,
-   jsonschema,
--  rfc3987,
--  strict-rfc3339,
-   fedora-messaging,
+diff --git a/pkgs/development/python-modules/translation-finder/default.nix b/pkgs/development/python-modules/translation-finder/default.nix
+index 79ee3e701f85..614a1e796649 100644
+--- a/pkgs/development/python-modules/translation-finder/default.nix
++++ b/pkgs/development/python-modules/translation-finder/default.nix
+@@ -7,13 +7,15 @@
+   ruamel-yaml,
+   weblate-language-data,
    pytestCheckHook,
-+  pytest-cov-stub,
++  hypothesis,
  }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "weblate-schemas";
--  version = "2026.4";
-+  version = "2026.8";
+   pname = "translation-finder";
+-  version = "3.1";
++  version = "3.4.0";
  
    pyproject = true;
 +  __structuredAttrs = true;
  
    # nixpkgs-update: no auto update
    # Only weblate uses this and we want to follow its version constraints
-@@ -23,7 +22,7 @@ buildPythonPackage (finalAttrs: {
+@@ -21,7 +23,7 @@ buildPythonPackage (finalAttrs: {
      owner = "WeblateOrg";
-     repo = "weblate_schemas";
+     repo = "translation-finder";
      tag = finalAttrs.version;
--    hash = "sha256-OPuhRsUmVte54UPNna76N5Kbg1Tl7p8OdKbE6VHWcvg=";
-+    hash = "sha256-0RiRD5CGzVSDE+83VYpZBQ4L6axmRrhnNQvQ1VChOLE=";
+-    hash = "sha256-sRqn7K39R4A83USCng5wu14eKq4VqUp9tPzg8Qb8MOU=";
++    hash = "sha256-uPX3jKQoQxvtu01TwSmmFOjxMtiZsAwBja9jilaa5+o=";
    };
  
    build-system = [ setuptools ];
-@@ -34,6 +33,7 @@ buildPythonPackage (finalAttrs: {
+@@ -32,7 +34,10 @@ buildPythonPackage (finalAttrs: {
+     weblate-language-data
+   ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-cov-stub
-     fedora-messaging
-   ]
-   ++ jsonschema.optional-dependencies.format;
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    hypothesis
++  ];
+ 
+   pythonImportsCheck = [ "translation_finder" ];
+ 
