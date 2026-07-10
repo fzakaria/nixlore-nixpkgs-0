@@ -1,17 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.30.3 -> 1.30.4
-Date: Fri, 10 Jul 2026 05:02:01 +0000
-Message-ID: <540198.r4668627084@nixpkgs.nixlore.dev>
-In-Reply-To: <540198@nixpkgs.nixlore.dev>
-References: <540198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: deprecate `settings.ephemeral_node_inactivity_timeout`
+Date: Fri, 10 Jul 2026 05:04:56 +0000
+Message-ID: <540175.rc3556484656@nixpkgs.nixlore.dev>
+In-Reply-To: <540175.patch.88db3956dd19@nixpkgs.nixlore.dev>
+References: <540175@nixpkgs.nixlore.dev> <540175.patch.88db3956dd19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540198#pullrequestreview-4668627084
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540175#discussion_r3556484656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+> @@ -110,6 +110,19 @@ in
+>                example = "https://myheadscale.example.com:443";
+>              };
+>  
+> +            node = {
+> +              ephemeral = {
+> +                inactivity_timeout = lib.mkOption {
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Why not
+```suggestion
+            node.ephemeral.inactivity_timeout = lib.mkOption {
+```
+to make it more concise?
