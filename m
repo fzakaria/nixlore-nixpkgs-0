@@ -1,48 +1,30 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@pyxel.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] azure-cli: add ml extension
-Date: Fri, 10 Jul 2026 15:05:20 +0000
-Message-ID: <540390.patch.73b5a54662a2@nixpkgs.nixlore.dev>
-In-Reply-To: <540390@nixpkgs.nixlore.dev>
-References: <540390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.2151 -> 0.24.2200
+Date: Fri, 10 Jul 2026 15:05:51 +0000
+Message-ID: <540389.c4936684403@nixpkgs.nixlore.dev>
+In-Reply-To: <540389@nixpkgs.nixlore.dev>
+References: <540389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540390/commits/73b5a54662a288a6b68b8278b734bb270f1dc449
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540389#issuecomment-4936684403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code Opus 4.8
----
- .../by-name/az/azure-cli/extensions-manual.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+@nyanloutre wants to merge this PR.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index b19475fac5dd..26e7aa86385f 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -271,6 +271,24 @@
-     meta.maintainers = with lib.maintainers; [ techknowlogick ];
-   };
- 
-+  ml = mkAzExtension rec {
-+    pname = "ml";
-+    version = "2.44.0";
-+    url = "https://github.com/Azure/azure-cli-extensions/releases/download/ml-${version}/ml-${version}-py3-none-any.whl";
-+    hash = "sha256-Aqr208ZKEx4dKFSyS8W0pnU9tI2iJNodIYyE7Y03PMk=";
-+    description = "Microsoft Azure Machine Learning Command-Line Tools";
-+    propagatedBuildInputs = with python3Packages; [
-+      azure-ai-ml
-+      azure-identity
-+      cryptography
-+      docker
-+    ];
-+    # azure-mgmt-resourcegraph only backs a niche subcommand and is not packaged.
-+    pythonRemoveDeps = [ "azure-mgmt-resourcegraph" ];
-+    pythonRelaxDeps = true;
-+    meta.maintainers = with lib.maintainers; [ jfroche ];
-+  };
-+
-   rdbms-connect = mkAzExtension rec {
-     pname = "rdbms-connect";
-     version = "1.0.7";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
