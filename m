@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.majutsu: init at 0.6.0-unstable-2026-07-09
-Date: Fri, 10 Jul 2026 04:11:03 +0000
-Message-ID: <540007.merged.1783656663@nixpkgs.nixlore.dev>
-In-Reply-To: <540007@nixpkgs.nixlore.dev>
-References: <540007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Fri, 10 Jul 2026 04:11:20 +0000
+Message-ID: <539810.c4931907475@nixpkgs.nixlore.dev>
+In-Reply-To: <539810@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540007
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4931907475
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95a733de5cb27ebaf3e8dee8a61e62d273a0f35.
+> Would it be possible for you to add a test for this to `/nixos/tests/cosmic/`?
+
+Sure, I'll try to do it. I haven't done any kind of testing using python, but it doesn't seem that complex as this case can be verified with just logs
