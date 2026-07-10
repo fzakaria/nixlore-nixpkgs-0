@@ -1,17 +1,30 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immichframe: drop
-Date: Fri, 10 Jul 2026 18:44:40 +0000
-Message-ID: <540174.c4938462288@nixpkgs.nixlore.dev>
-In-Reply-To: <540174@nixpkgs.nixlore.dev>
-References: <540174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.59.0 -> 0.60.0
+Date: Fri, 10 Jul 2026 18:48:32 +0000
+Message-ID: <540319.c4938491369@nixpkgs.nixlore.dev>
+In-Reply-To: <540319@nixpkgs.nixlore.dev>
+References: <540319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540174#issuecomment-4938462288
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540319#issuecomment-4938491369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda, I find this PR somewhere between uncharitable and straight up rude. I also wrote up my thoughts on hardening here: https://github.com/NixOS/nixpkgs/pull/463563#issuecomment-4938447965.
+@NotAShelf wants to merge this PR.
 
-Are you OK closing this in favor of https://github.com/NixOS/nixpkgs/pull/540256?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: NotAShelf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: NotAShelf is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
