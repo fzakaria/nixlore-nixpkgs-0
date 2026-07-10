@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edhm-ui: 3.0.67 -> 3.0.69
-Date: Fri, 10 Jul 2026 21:25:57 +0000
-Message-ID: <540514.patch.99e90fc2817d@nixpkgs.nixlore.dev>
-In-Reply-To: <540514@nixpkgs.nixlore.dev>
-References: <540514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.67.3.20260303 -> 4.68.0.20260608
+Date: Fri, 10 Jul 2026 21:26:17 +0000
+Message-ID: <540307.merged.1783718777@nixpkgs.nixlore.dev>
+In-Reply-To: <540307@nixpkgs.nixlore.dev>
+References: <540307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540514/commits/99e90fc2817d3393477baee5144dec5f673ce973
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540307
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
-index b5bd92b4f4e3..c3e9f4aebc30 100644
---- a/pkgs/by-name/ed/edhm-ui/package.nix
-+++ b/pkgs/by-name/ed/edhm-ui/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edhm-ui";
--  version = "3.0.67";
-+  version = "3.0.69";
- 
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
--    hash = "sha256-JhWHub1YmdSJXZcyOK97/5TnBsKVN0dg7nwqg0EP7H8=";
-+    hash = "sha256-t/K8VohJjjP/VgreHZWYtlsMXp1gp9Gme/joHywfeH4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 879abba6862bf29b64f55851e179fb70c9800ce7.
