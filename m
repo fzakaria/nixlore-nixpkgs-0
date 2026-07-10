@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-validation-layers: fix build by disabling UPDATE_DEPS
-Date: Fri, 10 Jul 2026 19:59:26 +0000
-Message-ID: <540072.merged.1783713566@nixpkgs.nixlore.dev>
-In-Reply-To: <540072@nixpkgs.nixlore.dev>
-References: <540072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cage: 0.3.0 -> 0.3.1
+Date: Fri, 10 Jul 2026 20:33:43 +0000
+Message-ID: <540076.r4674831908@nixpkgs.nixlore.dev>
+In-Reply-To: <540076@nixpkgs.nixlore.dev>
+References: <540076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540072
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540076#pullrequestreview-4674831908
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c43423d0ced6e228110f57f4bde18084f560756.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
