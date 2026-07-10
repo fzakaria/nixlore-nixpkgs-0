@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.16.17 -> 3.17.1
-Date: Fri, 10 Jul 2026 18:49:33 +0000
-Message-ID: <540445.c4938499794@nixpkgs.nixlore.dev>
-In-Reply-To: <540445@nixpkgs.nixlore.dev>
-References: <540445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/immichframe: harden and fix tests
+Date: Fri, 10 Jul 2026 18:51:20 +0000
+Message-ID: <540256.rc3561282107@nixpkgs.nixlore.dev>
+In-Reply-To: <540256.rc3557674818@nixpkgs.nixlore.dev>
+References: <540256@nixpkgs.nixlore.dev> <540256.rc3557674818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540445#issuecomment-4938499794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256#discussion_r3561282107
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7karni wants to merge this PR.
+> diff --git a/nixos/tests/web-apps/immichframe.nix b/nixos/tests/web-apps/immichframe.nix
+> @@ -15,11 +23,18 @@ in
+> [...]
+> +        ../common/x11.nix
+> +      ];
+>  
+>        # When setting this to 2500 I got "Kernel panic - not syncing: Out of
+>        # memory: compulsory panic_on_oom is enabled".
+> +      hardware.graphics.enable = true;
+>        virtualisation.memorySize = 3000;
+> +      virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci,xres=1020,yres=768" ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: 7karni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: 7karni is a maintainer of all touched packages on the master branch.
+This is not a blocking comment, just musing about how we can improve things for everyone.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Is there anything worth putting in the nixos test driver defaults? You could imagine some of these qemu options getting set automatically when `hardware.graphics.enable` is turned on.
