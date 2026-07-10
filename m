@@ -1,41 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] home-assistant-custom-components.tuya_local: 2026.6.4 -> 2026.7.1
-Date: Fri, 10 Jul 2026 21:43:14 +0000
-Message-ID: <540519.patch.9f2708788a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] home-assistant-custom-lovelace-modules.weather-forecast-card: 1.0.0 -> 1.1.0
+Date: Fri, 10 Jul 2026 21:43:15 +0000
+Message-ID: <540519.patch.ac1fae6f8a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <540519@nixpkgs.nixlore.dev>
 References: <540519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540519/commits/9f2708788a08a63f18a4101a23169d084159356f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540519/commits/ac1fae6f8a2f2c727ffe249db17482da53008fb2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/make-all/tuya-local/compare/2026.6.4...2026.7.1
-
-Changelog: https://github.com/make-all/tuya-local/releases/tag/2026.7.1
+Diff: https://github.com/troinine/ha-weather-forecast-card/compare/v1.0.0...v1.1.0
 ---
- .../home-assistant/custom-components/tuya_local/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../weather-forecast-card/package.nix                       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-index 26b653c45218..ee2560e06e52 100644
---- a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "make-all";
-   domain = "tuya_local";
--  version = "2026.6.4";
-+  version = "2026.7.1";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-forecast-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-forecast-card/package.nix
+index 797d12b749b7..b673a107ac3a 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-forecast-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-forecast-card/package.nix
+@@ -10,20 +10,20 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "weather-forecast-card";
+-  version = "1.0.0";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "tuya-local";
-     tag = version;
--    hash = "sha256-VJ2c8wegviirCT+hygg9LKPN5ZLqxfkQl6zayaXZRU0=";
-+    hash = "sha256-NljzFG1uEg0J1eSXdPeZqPnA3eBrurUvHaAdnUffjgY=";
+     owner = "troinine";
+     repo = "ha-weather-forecast-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-N3bE6HSXx6Vst6ZiMsJ490XBnlDQJDm+MoEunlLusnQ=";
++    hash = "sha256-/i0BUUmiRvH1ZycS8t7yUFeuO9e5SIHlBvWz98tMAZo=";
    };
  
-   dependencies = [
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-DDJpfkblo3E6YxWThs0rtkMabhRuDW2k5fszTo4Gud8=";
++    hash = "sha256-01AGz1k7I/ENOHhk7ycVFftd6yh/3Y9X1+Bc6lJshhU=";
+   };
+ 
+   nativeBuildInputs = [
