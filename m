@@ -1,299 +1,59 @@
-From: "Juliapixel" <git@juliapixel.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/broadcast-box: refactor service module to work with newest version
-Date: Fri, 10 Jul 2026 01:04:07 +0000
-Message-ID: <540165.patch.4f62edb580e2@nixpkgs.nixlore.dev>
-In-Reply-To: <540165@nixpkgs.nixlore.dev>
-References: <540165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: fix darwin crashes when dealing with unicode filenames
+Date: Fri, 10 Jul 2026 01:05:37 +0000
+Message-ID: <540166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540165/commits/4f62edb580e23ec2baa9058ea1354419d33633c6
-X-GitHub-Login: Juliapixel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540166
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version of broadcast-box requires directories for logs and state.
+The backported patch is accepted in `next`.
 
-Also replaces wrongly named non-functioning UDP mux port environment variables.
+Note: `aarch64-darwin` build was executed on `master`, not `staging` because currently `git` build is blocked by `jemalloc` test suite failures.
+
 ---
- .../modules/services/video/broadcast-box.nix  | 191 +++++++++++++-----
- 1 file changed, 138 insertions(+), 53 deletions(-)
 
-diff --git a/nixos/modules/services/video/broadcast-box.nix b/nixos/modules/services/video/broadcast-box.nix
-index 2038ca02ea37..4551bd1158c9 100644
---- a/nixos/modules/services/video/broadcast-box.nix
-+++ b/nixos/modules/services/video/broadcast-box.nix
-@@ -7,14 +7,17 @@
- let
-   inherit (lib)
-     mkIf
-+    mkMerge
-     mkEnableOption
-     mkPackageOption
-     mkOption
-+    isInt
-+    isString
-     attrNames
-     types
-     match
-     optional
--    optionals
-+    boolToString
-     toInt
-     last
-     splitString
-@@ -33,14 +36,15 @@ let
-   addressToPort = address: toInt (last (splitString ":" address));
-   httpPort = cfg.web.port;
-   tcpMuxPort = addressToPort settings.TCP_MUX_ADDRESS;
--  httpRedirect = settings.ENABLE_HTTP_REDIRECT or (settings.HTTPS_REDIRECT_PORT != null);
-+  httpRedirect = settings.ENABLE_HTTP_REDIRECT;
-+  loggingEnabled = settings.LOGGING_ENABLED != false;
- 
-   udpPorts =
-     optional (settings.UDP_MUX_PORT != null) settings.UDP_MUX_PORT
--    ++ optional (settings.UDP_WHEP_PORT != null) settings.UDP_WHEP_PORT
--    ++ optional (settings.UDP_WHIP_PORT != null) settings.UDP_WHIP_PORT;
-+    ++ optional (settings.UDP_MUX_PORT_WHEP != null) settings.UDP_MUX_PORT_WHEP
-+    ++ optional (settings.UDP_MUX_PORT_WHIP != null) settings.UDP_MUX_PORT_WHIP;
-   tcpPorts = optional (settings.TCP_MUX_ADDRESS != null) tcpMuxPort;
--  webPorts = [ httpPort ] ++ optional httpRedirect settings.HTTPS_REDIRECT_PORT;
-+  webPorts = [ httpPort ] ++ optional httpRedirect (addressToPort settings.HTTPS_REDIRECT_PORT);
- in
- {
-   options.services.broadcast-box = {
-@@ -66,20 +70,21 @@ in
-         '';
-       };
- 
--      openFirewall = mkEnableOption ''
--        opening the HTTP server port and, if enabled, the HTTPS redirect server
--        port in the firewall.
--      '';
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Whether to open the HTTP server port and, if enabled, the HTTPS redirect server
-+        port in the firewall.";
-+      };
-     };
- 
--    openFirewall = mkEnableOption ''
--      opening WebRTC traffic ports in the firewall. Randomly selected ports
--      will not be opened.
--    '';
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Whether to open WebRTC traffic ports in the firewall. Randomly selected ports will not be opened.";
-+    };
- 
-     settings = mkOption {
--      visible = "shallow";
--
-       type = types.submodule {
-         freeformType =
-           with types;
-@@ -90,47 +95,104 @@ in
-               str
-             ])
-           );
--        options = {
--          TCP_MUX_ADDRESS = mkOption {
--            type = with types; nullOr (strMatching ".*:[0-9]+");
--            default = null;
--          };
-+        options =
-+          let
-+            bboxListOption = {
-+              type = with types; nullOr (either str (listOf str));
-+              apply = value: if value == null || isString value then value else concatStringsSep "|" value;
-+            };
-+          in
-+          {
-+            TCP_MUX_ADDRESS = mkOption {
-+              type = with types; nullOr (strMatching ".*:[0-9]+");
-+              description = "Address to serve WebRTC traffic over TCP.";
-+              default = null;
-+            };
- 
--          DISABLE_STATUS = mkOption {
--            type = types.bool;
--            default = true;
--          };
-+            DISABLE_STATUS = mkOption {
-+              type = types.bool;
-+              description = "Disables the status API endpoint.";
-+              default = true;
-+            };
- 
--          UDP_MUX_PORT = mkOption {
--            type = with types; nullOr port;
--            default = null;
--          };
-+            UDP_MUX_PORT = mkOption {
-+              type = with types; nullOr port;
-+              description = "Port to multiplex all UDP traffic. Uses random port by default.";
-+              default = null;
-+            };
- 
--          UDP_WHEP_PORT = mkOption {
--            type = with types; nullOr port;
--            default = null;
--          };
-+            UDP_MUX_PORT_WHEP = mkOption {
-+              type = with types; nullOr port;
-+              description = "Port to multiplex WHEP traffic only.";
-+              default = null;
-+            };
- 
--          UDP_WHIP_PORT = mkOption {
--            type = with types; nullOr port;
--            default = null;
--          };
-+            UDP_MUX_PORT_WHIP = mkOption {
-+              type = with types; nullOr port;
-+              description = "Port to multiplex WHIP traffic only.";
-+              default = null;
-+            };
- 
--          ENABLE_HTTP_REDIRECT = mkOption {
--            type = types.bool;
--            default = false;
--          };
-+            ENABLE_HTTP_REDIRECT = mkOption {
-+              type = types.bool;
-+              description = "Enables automatic redirection from HTTP to HTTPS.";
-+              default = false;
-+            };
-+
-+            HTTPS_REDIRECT_PORT = mkOption {
-+              type =
-+                with types;
-+                nullOr (oneOf [
-+                  port
-+                  str
-+                ]);
-+              apply = value: if isInt value then ":${toString value}" else value;
-+              default = null;
-+              description = ''
-+                Address the HTTPS redirect server binds to.
-+              '';
-+            };
-+
-+            LOGGING_ENABLED = mkOption {
-+              type = with types; nullOr bool;
-+              description = "Enables logging system.";
-+              default = null;
-+            };
-+
-+            STUN_SERVERS =
-+              mkOption {
-+                example = lib.literalExpression ''
-+                  [
-+                    "stun.cloudflare.com:3478"
-+                    "192.168.1.101:3478"
-+                  ]'';
-+                description = "List of STUN servers separated by `|`.";
-+                default = null;
-+              }
-+              // bboxListOption;
- 
--          HTTPS_REDIRECT_PORT = mkOption {
--            type = with types; nullOr port;
--            default = if settings.ENABLE_HTTP_REDIRECT then 80 else null;
-+            NETWORK_TYPES =
-+              mkOption {
-+                example = lib.literalExpression ''
-+                  [
-+                    "udp4"
-+                    "udp6"
-+                  ]'';
-+                description = "List of network types to use delineated by `|`.";
-+                default = null;
-+              }
-+              // bboxListOption;
-+
-+            NAT_1_TO_1_IP =
-+              mkOption {
-+                default = null;
-+                description = "Manually specify IPs (like Public IP) to announce, delineated by `|`.";
-+              }
-+              // bboxListOption;
-           };
--        };
-       };
- 
--      default = {
--        DISABLE_STATUS = true;
--      };
-+      default = { };
- 
-       example = {
-         DISABLE_STATUS = true;
-@@ -203,16 +265,21 @@ in
- 
-       environment =
-         (mapAttrs (
--          _: value:
-+          key: value:
-           if (builtins.typeOf value == "bool") then
--            if !value then null else "true"
-+            # this is the only env variable that checks for "false"
-+            if key == "LOGGING_ENABLED" then
-+              boolToString value
-+            else if !value then
-+              null
-+            else
-+              "true"
-           else if (builtins.typeOf value == "int") then
-             toString value
-           else
-             value
-         ) cfg.settings)
-         // {
--          APP_ENV = "nixos";
-           HTTP_ADDRESS = cfg.web.host + ":" + toString cfg.web.port;
-         };
- 
-@@ -221,10 +288,25 @@ in
-           priviledgedPort = any (p: p > 0 && p < 1024) (udpPorts ++ tcpPorts ++ webPorts);
-         in
-         {
--          ExecStart = "${getExe cfg.package}";
-+          ExecStart =
-+            let
-+              serviceCfg = config.systemd.services.broadcast-box.serviceConfig;
-+              isDefined = opt: serviceCfg ? ${opt} && serviceCfg.${opt} != null;
-+              loggingDirectory = lib.optionalString (isDefined "LogsDirectory") "LOGGING_DIRECTORY=$LOGS_DIRECTORY";
-+              stateDirectory = lib.optionalString (isDefined "StateDirectory") "STREAM_PROFILE_PATH=$STATE_DIRECTORY/profiles";
-+              cmd = concatStringsSep " " [
-+                loggingDirectory
-+                stateDirectory
-+                (getExe cfg.package)
-+              ];
-+            in
-+            lib.mkAfter "${getExe pkgs.bash} -c '${cmd}'";
-           Restart = "always";
-           RestartSec = "10s";
- 
-+          LogsDirectory = mkIf ((!settings ? LOGGING_DIRECTORY) && loggingEnabled) "broadcast-box";
-+          StateDirectory = mkIf (!settings ? STREAM_PROFILE_PATH) "broadcast-box";
-+
-           DynamicUser = true;
-           LockPersonality = true;
-           NoNewPrivileges = true;
-@@ -265,8 +347,11 @@ in
-     };
- 
-     networking.firewall = {
--      allowedTCPPorts = optionals cfg.openFirewall tcpPorts ++ optionals cfg.web.openFirewall webPorts;
--      allowedUDPPorts = optionals cfg.openFirewall udpPorts;
-+      allowedTCPPorts = mkMerge [
-+        (mkIf cfg.openFirewall tcpPorts)
-+        (mkIf cfg.web.openFirewall webPorts)
-+      ];
-+      allowedUDPPorts = mkIf cfg.openFirewall udpPorts;
-     };
-   };
- 
+The gist is that we enabled additional FORTIFY rules recently, which triggered `git` crashes on Darwin because of array size enforcement on an array that is defined as `[NAME_MAX+1]`-sized in (darwin-specific) code but in reality is expanded further with `realloc` as needed by the implementation. The compiler still sees `[NAME_MAX+1]` as the threshold to enforce and makes `git` crash if an attempt to write beyond it is detected.
+
+The specific scenario when `git` may crash is when it encounters a file name that is longer than `NAME_MAX+1` bytes (in NFD UTF-8 encoding) - a real and common scenario on MacOS. (On Linux, it's still possible but `git` code correctly deals with it for this platform. Hence the issue is Darwin specific.) (In case you wonder why NAME_MAX is not the real limit for a file name length... [here](https://lore.kernel.org/git/f35346ce-056f-4add-b071-2703c2455daa@gmail.com/))
+
+The patch does not introduce runtime changes, only helps the compiler to know that it's dealing with a flexible array.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540166
+base-commit: 5029ec8c4b775a559825522e8e282547a735566e
