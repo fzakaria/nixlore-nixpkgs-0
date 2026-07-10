@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lakectl: 1.82.0 -> 1.83.0
-Date: Fri, 10 Jul 2026 04:18:51 +0000
-Message-ID: <540053.c4931943698@nixpkgs.nixlore.dev>
-In-Reply-To: <540053@nixpkgs.nixlore.dev>
-References: <540053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Fri, 10 Jul 2026 04:18:58 +0000
+Message-ID: <539810.c4931944511@nixpkgs.nixlore.dev>
+In-Reply-To: <539810@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540053#issuecomment-4931943698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4931944511
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daspk04 wants to merge this PR.
+@salva09 I recommend the following flow (that's how I did it):
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: daspk04 is a maintainer of all touched packages on the master branch.
+1. Build an ISO using `nix-build ./nixos --arg configuration ./nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-cosmic.nix -A config.system.build.isoImage`.
+2. Boot into it and experiment with how COSMIC behaves (what logs are in journald, etc) when you run the commands to perform your testing.
+3. Reboot and verify your findings.
+4. Add tests.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thank you for working on this and all the best! :)
