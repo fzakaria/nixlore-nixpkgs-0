@@ -1,22 +1,20 @@
-From: "lukaswrz" <lukaswrz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rsync: add ssh to $PATH
-Date: Fri, 10 Jul 2026 21:35:50 +0000
-Message-ID: <540051.rc3562122420@nixpkgs.nixlore.dev>
-In-Reply-To: <540051.rc3562058246@nixpkgs.nixlore.dev>
-References: <540051@nixpkgs.nixlore.dev> <540051.rc3562058246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixl: 1.3.0 -> 1.3.1
+Date: Fri, 10 Jul 2026 21:37:44 +0000
+Message-ID: <539649.c4939735200@nixpkgs.nixlore.dev>
+In-Reply-To: <539649@nixpkgs.nixlore.dev>
+References: <539649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540051#discussion_r3562122420
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539649#issuecomment-4939735200
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rsync.nix b/nixos/modules/services/misc/rsync.nix
-> @@ -137,6 +137,7 @@ in
->  
->            services.${systemdName} = {
->              inherit description;
-> +            path = [ pkgs.openssh ];
+## `nixpkgs-review` result
 
-I went with `programs.ssh.package` instead since `services.openssh.package` is the server rather than the client.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539649`
+Commit: `07ded3cb0d8e6eba24988cb6ee7b8667268249cb`
