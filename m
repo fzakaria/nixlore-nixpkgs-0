@@ -1,19 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chisel: 1.11.7 -> 1.11.8
-Date: Fri, 10 Jul 2026 16:10:35 +0000
-Message-ID: <540410.r4673095063@nixpkgs.nixlore.dev>
-In-Reply-To: <540410@nixpkgs.nixlore.dev>
-References: <540410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-mistralai: 1.1.5 -> 1.1.6
+Date: Fri, 10 Jul 2026 16:13:38 +0000
+Message-ID: <540377.c4937271101@nixpkgs.nixlore.dev>
+In-Reply-To: <540377@nixpkgs.nixlore.dev>
+References: <540377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540410#pullrequestreview-4673095063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540377#issuecomment-4937271101
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 540377 --checkout commit`
+Commit: `37d95596c220e8393f3ea9995ef6ae542f7da942`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.langchain-mistralai
+- python314Packages.langchain-mistralai
