@@ -1,46 +1,31 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus: Fix update script to handle ordering between pnpm and Go deps
-Date: Fri, 10 Jul 2026 18:15:46 +0000
-Message-ID: <540466.patch.dac2015dabc1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_prometheus:_3.13.0_=E2=86=92_3.13.1?=
+Date: Fri, 10 Jul 2026 18:15:47 +0000
+Message-ID: <540466.patch.5fd332a07aa6@nixpkgs.nixlore.dev>
 In-Reply-To: <540466@nixpkgs.nixlore.dev>
 References: <540466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540466/commits/dac2015dabc17c5dc76a60498ed98e47d4dbde60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540466/commits/5fd332a07aa63f5ea19ebbe8fa6c84004cbf835b
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus/update.sh | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/prometheus/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus/update.sh b/pkgs/by-name/pr/prometheus/update.sh
-index 2f3b54b8aed4..489a092aac61 100755
---- a/pkgs/by-name/pr/prometheus/update.sh
-+++ b/pkgs/by-name/pr/prometheus/update.sh
-@@ -49,9 +49,22 @@ cat > "$SOURCE_NIX" <<-EOF
- }
- EOF
- 
--VENDOR_HASH=$(extractHash prometheus.goModules)
-+# Resolve pnpm hash first: the Go integration pulls in the assets, so a fake
-+# pnpmDepsHash makes that stage fail.
- PNPM_DEPS_HASH=$(extractHash prometheus.assets.pnpmDeps)
- 
-+cat > "$SOURCE_NIX" <<-EOF
-+{
-+  version = "$TARGET_VERSION";
-+  hash = "$PREFETCH_HASH";
-+  pnpmDepsHash = "$PNPM_DEPS_HASH";
-+  vendorHash = "$FAKE_HASH";
-+}
-+EOF
-+
-+# Now do the Go module fetch.
-+VENDOR_HASH=$(extractHash prometheus.goModules)
-+
- cat > "$SOURCE_NIX" <<-EOF
+diff --git a/pkgs/by-name/pr/prometheus/source.nix b/pkgs/by-name/pr/prometheus/source.nix
+index 8bc7d9282302..e4d65170f55b 100644
+--- a/pkgs/by-name/pr/prometheus/source.nix
++++ b/pkgs/by-name/pr/prometheus/source.nix
+@@ -1,6 +1,6 @@
  {
-   version = "$TARGET_VERSION";
+-  version = "3.13.0";
+-  hash = "sha256-v6jk4MqoxcfK+yj+T31Ovqj1tyh3mc4aEr8BD0vjBOc=";
++  version = "3.13.1";
++  hash = "sha256-DtUdZp/o/tzLjiOZJ3duGqaLoNvkzulbL+wyLnY0dwA=";
+   pnpmDepsHash = "sha256-Z1TYYZhELi+rIiuleN8xR/WiMn9TF4KotFMTOsR2e6Y=";
+   vendorHash = "sha256-yvzQHfe7yd6Sjh1Vd2VxTp3jK8OWoKTmJ2uMyXX3+xs=";
+ }
