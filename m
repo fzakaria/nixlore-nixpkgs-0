@@ -1,82 +1,51 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] helix: accomodate update script for Steelix
-Date: Fri, 10 Jul 2026 08:49:31 +0000
-Message-ID: <540253.patch.c2828c66d3d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] steelix: use Helix's update script
+Date: Fri, 10 Jul 2026 08:49:32 +0000
+Message-ID: <540253.patch.b551a3bb3b50@nixpkgs.nixlore.dev>
 In-Reply-To: <540253@nixpkgs.nixlore.dev>
 References: <540253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253/commits/c2828c66d3d19cc4ab996e36e3393c7a11ce2965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253/commits/b551a3bb3b501d1d52976ed4c1a49ed341f914da
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helix/package.nix |  6 +++++-
- pkgs/by-name/he/helix/update.sh   | 26 ++++++++++++++++++++------
- 2 files changed, 25 insertions(+), 7 deletions(-)
+ pkgs/by-name/st/steelix/package.nix | 5 ++++-
+ pkgs/by-name/st/steelix/update.sh   | 9 ---------
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+ delete mode 100755 pkgs/by-name/st/steelix/update.sh
 
-diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-index e301693489f6..3dee4ad41745 100644
---- a/pkgs/by-name/he/helix/package.nix
-+++ b/pkgs/by-name/he/helix/package.nix
-@@ -107,7 +107,11 @@ symlinkJoin {
-   '';
+diff --git a/pkgs/by-name/st/steelix/package.nix b/pkgs/by-name/st/steelix/package.nix
+index 3c939e4f01b5..23bdb77dee3f 100644
+--- a/pkgs/by-name/st/steelix/package.nix
++++ b/pkgs/by-name/st/steelix/package.nix
+@@ -74,7 +74,10 @@ in
+       };
  
-   passthru = {
--    updateScript = ./update.sh;
-+    updateSh = ./update.sh;
-+    updateScript = [
-+      ./update.sh
-+      "helix"
-+    ];
-     runtime = runtimeDir;
-     tree-sitter-grammars = helixTreeSitterGrammars;
-   };
-diff --git a/pkgs/by-name/he/helix/update.sh b/pkgs/by-name/he/helix/update.sh
-index c143f5d1fde5..e1b67381d08f 100755
---- a/pkgs/by-name/he/helix/update.sh
-+++ b/pkgs/by-name/he/helix/update.sh
-@@ -4,21 +4,35 @@
- set -euo pipefail
- 
- SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-+PACKAGE="${1:-helix}"
- 
--echo "Updating helix source to the latest stable..."
--nix-update helix-unwrapped
-+case "$PACKAGE" in
-+  helix)
-+    nix-update helix-unwrapped
-+    SOURCE_ATTR="helix-unwrapped.src.outPath"
-+    GRAMMARS_JSON="pkgs/by-name/he/helix/grammars.json"
-+    ;;
-+  steelix)
-+    nix-update steelix.unwrapped --version=branch=steel-event-system
-+    SOURCE_ATTR="steelix.unwrapped.src.outPath"
-+    GRAMMARS_JSON="pkgs/by-name/st/steelix/grammars.json"
-+    ;;
-+  *)
-+    exit 1
-+    ;;
-+esac
- 
--echo "Fetching updated helixSource..."
--HELIX_SRC=$(nix-instantiate --eval -A "helix-unwrapped.src.outPath" --raw)
-+echo "Fetching updated $PACKAGE source..."
-+HELIX_SRC=$(nix-instantiate --eval -A "$SOURCE_ATTR" --raw)
- 
- echo "Generating grammars.json..."
- "$SCRIPT_DIR/generate_grammars.py" \
-   "$HELIX_SRC/languages.toml" \
--  -o "$SCRIPT_DIR/grammars.json"
-+  -o "$GRAMMARS_JSON"
- 
- if [ $? -ne 0 ]; then
-   echo "Error: Failed to generate grammars.json" >&2
-   exit 1
- fi
- 
--echo "Done! Updated grammars.json"
-+echo "Done! Updated $GRAMMARS_JSON"
+       passthru = previousAttrs.passthru // {
+-        updateScript = ./update.sh;
++        updateScript = [
++          previousAttrs.passthru.updateSh
++          "steelix"
++        ];
+         unwrapped = steelix-unwrapped;
+       };
+     }
+diff --git a/pkgs/by-name/st/steelix/update.sh b/pkgs/by-name/st/steelix/update.sh
+deleted file mode 100755
+index fe5bbef15cd9..000000000000
+--- a/pkgs/by-name/st/steelix/update.sh
++++ /dev/null
+@@ -1,9 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p nix-update
+-
+-set -euo pipefail
+-
+-echo "Updating steelix source to the latest commit from steel-event-system branch..."
+-nix-update steelix --version=branch=steel-event-system
+-
+-echo "Done!"
