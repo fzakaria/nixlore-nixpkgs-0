@@ -1,43 +1,30 @@
-From: "Lin Jian" <me@linj.tech>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacs.pkgs.session-management-for-emacs: 2.2a -> 2.4b
-Date: Fri, 10 Jul 2026 05:44:28 +0000
-Message-ID: <540214.patch.a12b4bcd86ab@nixpkgs.nixlore.dev>
-In-Reply-To: <540214@nixpkgs.nixlore.dev>
-References: <540214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1782851652-gfd0e56 -> 0.0.1783629102-g8185a2
+Date: Fri, 10 Jul 2026 05:48:29 +0000
+Message-ID: <540130.c4932388117@nixpkgs.nixlore.dev>
+In-Reply-To: <540130@nixpkgs.nixlore.dev>
+References: <540130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540214/commits/a12b4bcd86ab62a9e857aa07cf2b9f1626691813
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540130#issuecomment-4932388117
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../session-management-for-emacs/package.nix             | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+@keegancsmith wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/session-management-for-emacs/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/session-management-for-emacs/package.nix
-index f66bf92548bd..d0198a8adbaf 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/session-management-for-emacs/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/session-management-for-emacs/package.nix
-@@ -7,17 +7,14 @@
- melpaBuild (finalAttrs: {
-   pname = "session-management-for-emacs";
-   ename = "session";
--  version = "2.2a";
--  melpaVersion = "2.2"; # default value derived from version is not valid for Emacs
-+  version = "2.4b";
-+  melpaVersion = "2.4"; # default value derived from version is not valid for Emacs
- 
-   src = fetchzip {
-     url = "mirror://sourceforge/emacs-session/session-${finalAttrs.version}.tar.gz";
--    hash = "sha256-lc6NIX+lx97qCs5JqG7x0iVE6ki09Gy7DEQuPW2c+7s=";
-+    hash = "sha256-xF/hyUyerZPXgklOn2DElJtbyPZqSG/6S2PPxh971F0=";
-   };
- 
--  # https://github.com/NixOS/nixpkgs/issues/335421
--  ignoreCompilationError = true;
--
-   meta = {
-     /*
-       installation: add to your ~/.emacs
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
