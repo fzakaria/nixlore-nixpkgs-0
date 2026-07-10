@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalamine: adopt
-Date: Fri, 10 Jul 2026 21:16:41 +0000
-Message-ID: <540298.r4675040620@nixpkgs.nixlore.dev>
-In-Reply-To: <540298@nixpkgs.nixlore.dev>
-References: <540298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: enable __structuredAttrs + strictDeps, cleanup
+Date: Fri, 10 Jul 2026 21:16:47 +0000
+Message-ID: <540340.rc3562042057@nixpkgs.nixlore.dev>
+In-Reply-To: <540340.patch.b2df76a3ec45@nixpkgs.nixlore.dev>
+References: <540340@nixpkgs.nixlore.dev> <540340.patch.b2df76a3ec45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540298#pullrequestreview-4675040620
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540340#discussion_r3562042057
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Maybe `writableTmpDirAsHomeHook` instead of `HOME=.`?
