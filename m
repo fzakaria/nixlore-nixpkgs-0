@@ -1,17 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] actions/checkout: retry transient API failures
-Date: Fri, 10 Jul 2026 22:33:30 +0000
-Message-ID: <540531.r4675375306@nixpkgs.nixlore.dev>
-In-Reply-To: <540531@nixpkgs.nixlore.dev>
-References: <540531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: set strictDeps to test rebuilds (don't merge!)
+Date: Fri, 10 Jul 2026 22:34:03 +0000
+Message-ID: <540533.closed.1783722843@nixpkgs.nixlore.dev>
+In-Reply-To: <540533@nixpkgs.nixlore.dev>
+References: <540533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540531#pullrequestreview-4675375306
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540533
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
+Closed without merging.
