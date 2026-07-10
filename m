@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylacus: 1.24.4 -> 1.25.0
-Date: Fri, 10 Jul 2026 10:06:41 +0000
-Message-ID: <540138.r4670471748@nixpkgs.nixlore.dev>
-In-Reply-To: <540138@nixpkgs.nixlore.dev>
-References: <540138@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Pkgs.pyogrio
+Date: Fri, 10 Jul 2026 10:06:44 +0000
+Message-ID: <540233.c4934232898@nixpkgs.nixlore.dev>
+In-Reply-To: <540233@nixpkgs.nixlore.dev>
+References: <540233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540138#pullrequestreview-4670471748
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540233#issuecomment-4934232898
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Cannot reproduce on `master`. There has been an update roughly an hour ago: https://github.com/NixOS/nixpkgs/pull/539704.
