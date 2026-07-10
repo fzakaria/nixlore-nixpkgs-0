@@ -1,38 +1,40 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] rPackages.Rssa: fix dependencies
-Date: Fri, 10 Jul 2026 20:13:49 +0000
-Message-ID: <540492.patch.d90bd9edca1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] rPackages.Rsubread: fix dependencies
+Date: Fri, 10 Jul 2026 20:13:50 +0000
+Message-ID: <540492.patch.aa14df8eb5a8@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/d90bd9edca1c4d8d742a9e7d35879dba7a4f1f04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/aa14df8eb5a8e89df97a513d44215514cb8f09dc
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index db945705e467..8949d97fe258 100644
+index 8949d97fe258..e38e53eb8abe 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -481,7 +481,6 @@ let
+@@ -481,8 +481,7 @@ let
      Rlibeemd = [ pkgs.gsl ]; # for gsl-config
      Rmpi = [ pkgs.prrte ];
      Rpoppler = [ pkgs.pkg-config ];
--    Rssa = [ pkgs.fftw.dev ];
-     Rsubbotools = [ pkgs.gsl ];
-     Rsubread = [ pkgs.zlib.dev ];
+-    Rsubbotools = [ pkgs.gsl ];
+-    Rsubread = [ pkgs.zlib.dev ];
++    Rsubbotools = [ pkgs.gsl ]; # for gsl-config
      Rsymphony = [ pkgs.pkg-config ];
-@@ -1158,6 +1157,7 @@ let
+     SAVE = with pkgs; [
        zlib
+@@ -1158,6 +1157,7 @@ let
      ];
      Rserve = [ pkgs.openssl ];
-+    Rssa = [ pkgs.fftw ];
+     Rssa = [ pkgs.fftw ];
++    Rsubread = [ pkgs.zlib ];
      Rsymphony = with pkgs; [
        symphony
        doxygen
