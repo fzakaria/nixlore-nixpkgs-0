@@ -1,57 +1,50 @@
-From: "Zahid Kizmaz" <tech@zahid.rocks>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.droidcam-obs: 2.4.1 -> 2.5.0
-Date: Fri, 10 Jul 2026 06:24:28 +0000
-Message-ID: <540222.patch.5e187cd01b50@nixpkgs.nixlore.dev>
-In-Reply-To: <540222@nixpkgs.nixlore.dev>
-References: <540222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.205 -> 2.1.206
+Date: Fri, 10 Jul 2026 06:30:56 +0000
+Message-ID: <540220.c4932637158@nixpkgs.nixlore.dev>
+In-Reply-To: <540220@nixpkgs.nixlore.dev>
+References: <540220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540222/commits/5e187cd01b50bab7a59256feb9e5535355089102
-X-GitHub-Login: zahidkizmaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540220#issuecomment-4932637158
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../obs-studio/plugins/droidcam-obs/default.nix    | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
-index d296352940d5..0f5090b0bed9 100644
---- a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   obs-studio,
-   ffmpeg,
-   libjpeg,
-@@ -13,24 +12,15 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "droidcam-obs";
--  version = "2.4.1";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "dev47apps";
-     repo = "droidcam-obs-plugin";
-     tag = finalAttrs.version;
--    sha256 = "sha256-hxG/v15Q4D+6LU4BNV6ErSa1WvPk4kMPl07pIqiMcc4=";
-+    hash = "sha256-JPAQoGZFzTIdBQ7GpCPaYUVPkkcBdCRFkVPU+nyRa7Q=";
-   };
- 
--  patches = [
--    # Fix build with ffmpeg 8 / libavcodec 62
--    # TODO: Drop this once v2.4.3+ is released
--    (fetchpatch {
--      url = "https://github.com/dev47apps/droidcam-obs-plugin/commit/73ec2a01e234e6b2287866c25b4242dca6d9d2f6.patch";
--      hash = "sha256-AI2Z9i3+KfvmpyVX9WwX3jcA1hyUZiFO7kWRsb+8/10=";
--    })
--  ];
--
-   preBuild = ''
-     mkdir ./build
-   '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540220`
+Commit: [`c5fedb244cd738555d8af8ac1bd9e2bd86704d20`](https://github.com/NixOS/nixpkgs/commit/c5fedb244cd738555d8af8ac1bd9e2bd86704d20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5fedb244cd738555d8af8ac1bd9e2bd86704d20..pull/540220/head))
+Merge: [`8784ccd5381148b7288ab56b17302f89d4f1d622`](https://github.com/NixOS/nixpkgs/commit/8784ccd5381148b7288ab56b17302f89d4f1d622)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/29073834799/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
