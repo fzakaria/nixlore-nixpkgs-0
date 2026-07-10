@@ -1,13 +1,13 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/oo7-service: init
-Date: Fri, 10 Jul 2026 06:34:41 +0000
-Message-ID: <526624.rc3556853191@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 09:56:04 +0000
+Message-ID: <526624.rc3558000005@nixpkgs.nixlore.dev>
 In-Reply-To: <526624.rc3556726759@nixpkgs.nixlore.dev>
 References: <526624@nixpkgs.nixlore.dev> <526624.rc3556726759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#discussion_r3556853191
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#discussion_r3558000005
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  postFixup = lib.optionalString useWrappedDaemon ''
 
-If its fully functional without the wrapper then I think its fine to leave the option, My assumption was it would run into issues without the correct capabilities.
+consumers of nixpkgs exist that don't use nixos. so i think its fine
