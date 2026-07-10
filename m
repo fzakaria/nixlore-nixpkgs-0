@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.8.0 -> 1.8.1
-Date: Fri, 10 Jul 2026 03:57:08 +0000
-Message-ID: <540199.patch.56cdf6d9a5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <540199@nixpkgs.nixlore.dev>
-References: <540199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdfding: 1.9.0 -> 1.10.0
+Date: Fri, 10 Jul 2026 03:59:35 +0000
+Message-ID: <540184.c4931853566@nixpkgs.nixlore.dev>
+In-Reply-To: <540184@nixpkgs.nixlore.dev>
+References: <540184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540199/commits/56cdf6d9a5a299af46d789a9e4f033c24fe3a9ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540184#issuecomment-4931853566
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index 18aa76fa911c..99a6617c9351 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-LVsNCf0rvgWuyKEzt5b2AcwK6JdDe3ghiSOUXg7nSaA=";
-+    hash = "sha256-jLktsUza5cEPIry+LyP8lB4A0ivxdGtE5y1i6UHap30=";
-   };
- 
--  npmDepsHash = "sha256-hbSN5I3LG4+y0Ggkv5C1zsaLYbrFjGXiwURfc51d0Kk=";
-+  npmDepsHash = "sha256-Q/E+Rc9CuaN2cN6AKKT3EHiR97sdLAAnks5DYBQK24I=";
-   makeCacheWritable = true;
- 
-   env = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 540184 -p pdfding.passthru.tests.e2e`
+Commit: [`94634aac97ef3bc15bc9897190bb17882dadabd5`](https://github.com/NixOS/nixpkgs/commit/94634aac97ef3bc15bc9897190bb17882dadabd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94634aac97ef3bc15bc9897190bb17882dadabd5..pull/540184/head))
+Merge: [`d8cc9243735eec3e0943f1004d3117679704ea3a`](https://github.com/NixOS/nixpkgs/commit/d8cc9243735eec3e0943f1004d3117679704ea3a)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29065915227/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding.passthru.tests.e2e
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.e2e
