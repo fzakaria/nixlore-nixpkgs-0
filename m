@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.epaper-dithering: 5.0.7 -> 5.0.9
-Date: Fri, 10 Jul 2026 20:24:05 +0000
-Message-ID: <540191.merged.1783715045@nixpkgs.nixlore.dev>
-In-Reply-To: <540191@nixpkgs.nixlore.dev>
-References: <540191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] winbox4: 4.1 -> 4.2
+Date: Fri, 10 Jul 2026 20:24:52 +0000
+Message-ID: <540495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540191
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7010d3d23b17e77bb458ad36d8f313dd4ec144c.
+Bot-based backport to `release-26.05`, triggered by a label in #539909.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540495
+base-commit: 6c5a460a43100df6a9bf155db724b29fafb61dd6
