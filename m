@@ -1,44 +1,21 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: fix qtWrapperArgs
-Date: Fri, 10 Jul 2026 12:31:45 +0000
-Message-ID: <540304.c4935272536@nixpkgs.nixlore.dev>
-In-Reply-To: <540304@nixpkgs.nixlore.dev>
-References: <540304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steelix: build grammars from source
+Date: Fri, 10 Jul 2026 12:32:12 +0000
+Message-ID: <540253.c4935276089@nixpkgs.nixlore.dev>
+In-Reply-To: <540253@nixpkgs.nixlore.dev>
+References: <540253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540304#issuecomment-4935272536
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253#issuecomment-4935276089
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> However I'm not sure how to approach this, since the number of new grammars is too big. Any guidance on how I can approach this would be appreciated.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+I know my opinion will be divisive in this community but I would use an LLM asking to add every grammar from your list using the same urls as the ones from `steelix`'s upstream `languages.toml` (but with the latest version obviously) double checking that there are no duplicate grammars with different names and then both steelix locked versions and the default ones in nixpkgs build. I would also ask to double check that the licenses are correct. Then I would manually check the built derivations by opening at source file in at least one of the new languages to see if it's highlighted.
 
-Command: `nixpkgs-review pr 540304`
-Commit: [`aacc9b65bb3cecde961fd0a2869e785a1cd0e044`](https://github.com/NixOS/nixpkgs/commit/aacc9b65bb3cecde961fd0a2869e785a1cd0e044) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aacc9b65bb3cecde961fd0a2869e785a1cd0e044..pull/540304/head))
-Merge: [`5b81c453ecbfebd20c81aede8df8f6a08783aac7`](https://github.com/NixOS/nixpkgs/commit/5b81c453ecbfebd20c81aede8df8f6a08783aac7)
+Probably the agent will produce a script to do this which is what I would have done before LLMs, even if honestly with ~40 grammars perhaps I would have done this manually (yes it would have been a pain).
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/29091200921/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- musescore
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- musescore
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- musescore
+Also since these packages will be needed only by steelix I think that doing everything in this PR is not bad, it may speedup the review/merge process.
