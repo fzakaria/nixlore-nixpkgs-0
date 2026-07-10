@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envconsul: 0.13.4 -> 0.14.0
-Date: Fri, 10 Jul 2026 20:29:57 +0000
-Message-ID: <540023.merged.1783715397@nixpkgs.nixlore.dev>
-In-Reply-To: <540023@nixpkgs.nixlore.dev>
-References: <540023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotowall: 1.1.1 -> 1.1.2
+Date: Fri, 10 Jul 2026 20:31:06 +0000
+Message-ID: <539945.merged.1783715466@nixpkgs.nixlore.dev>
+In-Reply-To: <539945@nixpkgs.nixlore.dev>
+References: <539945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539945
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23e7ab9e7fc36e6fc16b7fd72a3f8d06078d46b3.
+Merged into master as 634c0a1959d8d615826e08ba568400511541bfe6.
