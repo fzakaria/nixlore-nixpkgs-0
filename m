@@ -1,15 +1,19 @@
-From: "treierxyz" <treierxyz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
-Date: Fri, 10 Jul 2026 10:04:39 +0000
-Message-ID: <539709.c4934217209@nixpkgs.nixlore.dev>
-In-Reply-To: <539709@nixpkgs.nixlore.dev>
-References: <539709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 23.7.0 -> 23.8.0
+Date: Fri, 10 Jul 2026 10:07:32 +0000
+Message-ID: <540009.r4670479063@nixpkgs.nixlore.dev>
+In-Reply-To: <540009@nixpkgs.nixlore.dev>
+References: <540009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#issuecomment-4934217209
-X-GitHub-Login: treierxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540009#pullrequestreview-4670479063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ended up using [timidity.cfg](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ti/timidity/timidity.cfg) from the timidity package and including it by default, so there is MIDI playback out of the box.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
