@@ -1,8 +1,8 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.lists: remove fold
-Date: Fri, 10 Jul 2026 18:08:25 +0000
-Message-ID: <531845.closed.1783706905@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 18:08:29 +0000
+Message-ID: <531845.reopened.1783706909@nixpkgs.nixlore.dev>
 In-Reply-To: <531845@nixpkgs.nixlore.dev>
 References: <531845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
