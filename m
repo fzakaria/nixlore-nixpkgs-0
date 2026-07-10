@@ -1,45 +1,47 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] rPackages.rtracklayer: fix dependencies
-Date: Fri, 10 Jul 2026 20:13:08 +0000
-Message-ID: <540492.patch.6939bb5636f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] rPackages.DiffBind: fix dependencies
+Date: Fri, 10 Jul 2026 20:13:09 +0000
+Message-ID: <540492.patch.130b6d5a3722@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/6939bb5636f50db7bafa2c8e53314e346763c8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/130b6d5a372226a1c8d2d972867830045e312af3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/r-modules/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f0cd42a005da..c4aeb057fc22 100644
+index c4aeb057fc22..194c58d19b36 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -912,10 +912,7 @@ let
-       cmake
-       pkg-config
-     ];
--    rtracklayer = with pkgs; [
+@@ -423,11 +423,6 @@ let
+     Cardinal = [ pkgs.which ];
+     ChemmineOB = [ pkgs.pkg-config ];
+     CytoML = [ pkgs.libxml2 ]; # for xml2-config
+-    DiffBind = with pkgs; [
 -      zlib.dev
--      curl.dev
+-      xz.dev
+-      bzip2.dev
 -    ];
-+    rtracklayer = [ pkgs.pkg-config ];
-     runjags = [ pkgs.jags ];
-     rvg = [ pkgs.libpng.dev ];
-     rzmq = [ pkgs.pkg-config ];
-@@ -1516,6 +1513,10 @@ let
+     EMCluster = [ pkgs.lapack ];
+     Formula = [ pkgs.gmp ];
+     GLAD = [ pkgs.gsl ];
+@@ -1075,7 +1070,11 @@ let
+       pkgs.lapack
+       pkgs.blas
      ];
-     rtk = [ pkgs.zlib.dev ];
-     rtmpt = [ pkgs.gsl ];
-+    rtracklayer = with pkgs; [
+-    DiffBind = with pkgs; [ zlib.dev ];
++    DiffBind = with pkgs; [
 +      zlib
-+      curl
++      xz
++      bzip2
 +    ];
-     rzmq = [ pkgs.zeromq ];
-     s2 = with pkgs; [
-       abseil-cpp
+     DirichletMultinomial = with pkgs; [ gsl ];
+     DropletUtils = [ pkgs.zlib.dev ];
+     EHRmuse = [ pkgs.gsl.dev ];
