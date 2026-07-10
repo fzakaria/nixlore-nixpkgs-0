@@ -1,40 +1,45 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openvox: init at 8.26.2
-Date: Thu, 09 Jul 2026 18:00:49 +0000
-Message-ID: <496295.rc3553750811@nixpkgs.nixlore.dev>
-In-Reply-To: <496295.patch.5778a66cc796@nixpkgs.nixlore.dev>
-References: <496295@nixpkgs.nixlore.dev> <496295.patch.5778a66cc796@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 19:11:48 +0000
+Message-ID: <496295.c4938683900@nixpkgs.nixlore.dev>
+In-Reply-To: <496295@nixpkgs.nixlore.dev>
+References: <496295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496295#discussion_r3553750811
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496295#issuecomment-4938683900
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvox/package.nix b/pkgs/by-name/op/openvox/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    mainProgram = "puppet";
-> +    maintainers = with lib.maintainers; [ skyethepinkcat ];
-> +  };
-> +  # Workaround `bundlerApp` not specifying `__structuredAttrs = true` for its result package.
-> +  # TODO(@skyethepinkcat): Revert/remove after PR #539303 lands on the master branch.
-> +}).overrideAttrs
-> +  {
-> +    __structuredAttrs = true;
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-  # Workaround `bundlerApp` not specifying `__structuredAttrs = true` and `strictDeps = true` for its result package.
-}).overrideAttrs
-  {
-    # TODO(@ShamrockLee, @skyethepinkcat): Revert/remove after PR #539303 lands on the master branch.
-    __structuredAttrs = true;
-    # TODO(@ShamrockLee, @skyethepinkcat): Revert/remove after PR #540069 lands on the master branch.
-    strictDeps = true;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-I opened PR #540069
-- #540069
+Command: `nixpkgs-review pr 496295 -a openvox.tests`
+Commit: [`5778a66cc7961a5471712f9b812bcd265485150f`](https://github.com/NixOS/nixpkgs/commit/5778a66cc7961a5471712f9b812bcd265485150f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5778a66cc7961a5471712f9b812bcd265485150f..pull/496295/head))
+Merge: [`25a07f2cb977306248ea0bc24909ec9a875b5023`](https://github.com/NixOS/nixpkgs/commit/25a07f2cb977306248ea0bc24909ec9a875b5023)
 
-Hope it will pass then.
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/29116974680/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- openvox
+- openvox.tests.version
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- openvox
+- openvox.tests.version
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- openvox
+- openvox.tests.version
