@@ -1,30 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moz-idb-edit: init at unstable-2025-10-13
-Date: Thu, 09 Jul 2026 09:28:25 +0000
-Message-ID: <501762.c4923607413@nixpkgs.nixlore.dev>
-In-Reply-To: <501762@nixpkgs.nixlore.dev>
-References: <501762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
+Date: Fri, 10 Jul 2026 09:49:56 +0000
+Message-ID: <502031.rc3557962496@nixpkgs.nixlore.dev>
+In-Reply-To: <502031.patch.59337f5954a1@nixpkgs.nixlore.dev>
+References: <502031@nixpkgs.nixlore.dev> <502031.patch.59337f5954a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501762#issuecomment-4923607413
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r3557962496
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the latest Firefox versions are not supported yet. I get this error when using `list-extensions`:
-```
-Traceback (most recent call last):
-  File "/nix/store/f8j43slzc9209m1d9qw801vcvyf6kn3b-moz-idb-edit-0-unstable-2025-10-13/bin/.moz-idb-edit-wrapped", line 9, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/nix/store/f8j43slzc9209m1d9qw801vcvyf6kn3b-moz-idb-edit-0-unstable-2025-10-13/lib/python3.14/site-packages/mozidbedit/__init__.py", line 605, in main
-    return args.handler(parser, args)
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/nix/store/f8j43slzc9209m1d9qw801vcvyf6kn3b-moz-idb-edit-0-unstable-2025-10-13/lib/python3.14/site-packages/mozidbedit/__init__.py", line 393, in handle_list_extensions
-    ext_infos = sorted(find_ext_info(profile_path))
-  File "/nix/store/f8j43slzc9209m1d9qw801vcvyf6kn3b-moz-idb-edit-0-unstable-2025-10-13/lib/python3.14/site-packages/mozidbedit/__init__.py", line 111, in find_ext_info
-    assert ext_data.get("schemaVersion") == 36
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
-```
+> diff --git a/pkgs/development/python-modules/prometrix/default.nix b/pkgs/development/python-modules/prometrix/default.nix
+> @@ -3,44 +3,46 @@
+> [...]
+> +
+>    src = fetchFromGitHub {
+>      owner = "robusta-dev";
+>      repo = "prometrix";
+> -    # https://github.com/robusta-dev/prometrix/issues/19
+> -    rev = "35128847d46016b88455e0a98f0eeec08d042107";
+> -    hash = "sha256-g8ZqgL9ETVwpKLMQS7s7A4GpSGfaFEDLOr8JBvFl2C4=";
+> +    rev = "e84d6639226aea5f9ef1ea565d1932bf29807344";
+
+What's the reason now to use an unstable tag? A comment like that above upstream issue would be nice.
