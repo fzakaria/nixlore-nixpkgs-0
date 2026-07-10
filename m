@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plover_5: 5.3.0 -> 5.4.0
-Date: Fri, 10 Jul 2026 12:38:07 +0000
-Message-ID: <540257.closed.1783687087@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 12:38:10 +0000
+Message-ID: <540257.reopened.1783687090@nixpkgs.nixlore.dev>
 In-Reply-To: <540257@nixpkgs.nixlore.dev>
 References: <540257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
