@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elpa: 2026.02.001 -> 2026.02.002
-Date: Fri, 10 Jul 2026 12:58:57 +0000
-Message-ID: <540336.patch.359dd19dc32a@nixpkgs.nixlore.dev>
-In-Reply-To: <540336@nixpkgs.nixlore.dev>
-References: <540336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: Add deep options merging to deferredModule
+Date: Fri, 10 Jul 2026 12:59:10 +0000
+Message-ID: <540333.rc3559063474@nixpkgs.nixlore.dev>
+In-Reply-To: <540333.patch.7cef6c8e2ca3@nixpkgs.nixlore.dev>
+References: <540333@nixpkgs.nixlore.dev> <540333.patch.7cef6c8e2ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540336/commits/359dd19dc32a15034ccd86892366b6a4486af373
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540333#discussion_r3559063474
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elpa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+> @@ -475,6 +476,14 @@ checkConfigOutput '"beta"' config.nodes.foo.settingsDict.c ./deferred-module.nix
+> [...]
+> +# deep options
+> +checkConfigOutput '^"merged-default"$' config.final.merged ./declare-deferred-module.nix ./declare-deferred-module-merged-option.nix
+> +checkConfigOutput '^"nested-default"$' config.final.nested ./declare-deferred-module.nix ./declare-deferred-module-nested-option.nix
+> +checkConfigOutput '^"deep-default"$' config.final.deep ./declare-deferred-module.nix ./declare-deferred-module-deep-option.nix
+> +checkConfigOutput '^"merged"$' config.final.merged ./declare-deferred-module.nix ./declare-deferred-module-merged-option.nix ./declare-deferred-module-nested-option.nix ./declare-deferred-module-deep-option.nix ./define-deferred-module-values.nix
+> +checkConfigOutput '^"nested"$' config.final.nested ./declare-deferred-module.nix ./declare-deferred-module-merged-option.nix ./declare-deferred-module-nested-option.nix ./declare-deferred-module-deep-option.nix ./define-deferred-module-values.nix
+> +checkConfigOutput '^"deep"$' config.final.deep ./declare-deferred-module.nix ./declare-deferred-module-merged-option.nix ./declare-deferred-module-nested-option.nix ./declare-deferred-module-deep-option.nix ./define-deferred-module-values.nix
+> +checkConfigError 'The option .deep. in .*/declare-deferred-module-deep-option.nix. is already declared in .*/declare-deferred-module-deep-option-duplicate.nix' config.final.deep ./declare-deferred-module.nix ./declare-deferred-module-deep-option.nix  ./declare-deferred-module-deep-option-duplicate.nix
 
-diff --git a/pkgs/by-name/el/elpa/package.nix b/pkgs/by-name/el/elpa/package.nix
-index 650d59f93de4..0a8e5366a971 100644
---- a/pkgs/by-name/el/elpa/package.nix
-+++ b/pkgs/by-name/el/elpa/package.nix
-@@ -28,13 +28,13 @@ assert blas.isILP64 == scalapack.isILP64;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elpa";
--  version = "2026.02.001";
-+  version = "2026.02.002";
- 
-   passthru = { inherit (blas) isILP64; };
- 
-   src = fetchurl {
-     url = "https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/${finalAttrs.version}/elpa-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-o3nyf029J7LuRQF6/sZW0GQwHpcVDIdGSb39ZJV7de0=";
-+    sha256 = "sha256-AuPFn+xTzY62akzBX6T78ZDPllQiciP7itVXE+lCeTI=";
-   };
- 
-   patches = [
+It would be nice to display the option location as `deferred-module.deep`, instead of `deep`, like with submodules. But that's out of scope for this PR.
