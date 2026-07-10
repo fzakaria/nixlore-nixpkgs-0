@@ -1,27 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: use packaging for aarch64_fit_native.py
-Date: Fri, 10 Jul 2026 22:34:32 +0000
-Message-ID: <540511.c4940072356@nixpkgs.nixlore.dev>
-In-Reply-To: <540511@nixpkgs.nixlore.dev>
-References: <540511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mdns-scanner: 0.27.3 -> 0.27.4
+Date: Fri, 10 Jul 2026 22:35:31 +0000
+Message-ID: <540522.merged.1783722931@nixpkgs.nixlore.dev>
+In-Reply-To: <540522@nixpkgs.nixlore.dev>
+References: <540522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540511#issuecomment-4940072356
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540511 --package fex`
-Commit: `97e158205dd824f7c15c1e69119afe1afb71112a`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fex
+Merged into release-26.05 as 41004a5e17af77c1660f79d4928a5b473ec2942b.
