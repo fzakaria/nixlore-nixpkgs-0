@@ -1,15 +1,15 @@
-From: "cowboycodr" <cowboycodr@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.142.5 -> 0.144.0
-Date: Thu, 09 Jul 2026 23:25:21 +0000
-Message-ID: <540123.c4930460592@nixpkgs.nixlore.dev>
-In-Reply-To: <540123@nixpkgs.nixlore.dev>
-References: <540123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jasp-desktop: 0.97.1 -> 0.98.1
+Date: Fri, 10 Jul 2026 00:05:08 +0000
+Message-ID: <540095.c4930667077@nixpkgs.nixlore.dev>
+In-Reply-To: <540095@nixpkgs.nixlore.dev>
+References: <540095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540123#issuecomment-4930460592
-X-GitHub-Login: cowboycodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540095#issuecomment-4930667077
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this makes more sense to merge than the other v143 PR.
+Yeah, this always exhausts my ram too.
