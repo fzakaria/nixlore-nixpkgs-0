@@ -2,26 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Janet: Prototype setup hooks and bundles
 Date: Fri, 10 Jul 2026 05:11:03 +0000
-Message-ID: <540208.rc3556506481@nixpkgs.nixlore.dev>
+Message-ID: <540208.rc3556506499@nixpkgs.nixlore.dev>
 In-Reply-To: <540208.patch.396e717498a5@nixpkgs.nixlore.dev>
 References: <540208@nixpkgs.nixlore.dev> <540208.patch.396e717498a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540208#discussion_r3556506481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540208#discussion_r3556506499
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/janet/hooks/bundle-shim-jpm-hook.sh b/pkgs/development/interpreters/janet/hooks/bundle-shim-jpm-hook.sh
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/development/interpreters/janet/hooks/bundle-install-hook.sh b/pkgs/development/interpreters/janet/hooks/bundle-install-hook.sh
+> @@ -0,0 +1,38 @@
 > [...]
-> +    mkdir bundle
 > +
-> +    cat << EOF > bundle/info.jdn
-> +{:name "$pname"}
-> +EOF
+> +    if [ -d "$target/bin" ]; then
+> +        ln -s $target/bin $out
+> +    fi
 > +
-> +    cat << EOF > bundle/init.janet
-> +(use @@spork@/lib/janet/spork/declare-cc)
+> +    if [ -d "$target/man" ]; then
+> +        ln -s $target/man $out
+> +    fi
 
-The placeholder here is `@@spork@...`, but `makeSetupHook` substitutions are keyed on `@spork@`. As written, the substitution will likely leave an extra leading `@` (e.g. `@/nix/store/...`), producing an invalid module/path in the generated `bundle/init.janet`.
+This links man pages into `$out/man`, but Nixpkgs conventions expect manpages under `$out/share/man` so that standard manpath handling works. Linking into `$out/share/man` (and creating `$out/share`) avoids producing a non-standard output layout.
