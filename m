@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.161.1 -> 0.162.1
-Date: Fri, 10 Jul 2026 14:29:59 +0000
-Message-ID: <525922.c4936365216@nixpkgs.nixlore.dev>
-In-Reply-To: <525922@nixpkgs.nixlore.dev>
-References: <525922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azimuth: 1.0.3 -> 1.0.4
+Date: Fri, 10 Jul 2026 14:59:52 +0000
+Message-ID: <525664.rc3559884622@nixpkgs.nixlore.dev>
+In-Reply-To: <525664.rc3528004127@nixpkgs.nixlore.dev>
+References: <525664@nixpkgs.nixlore.dev> <525664.rc3528004127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525922#issuecomment-4936365216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525664#discussion_r3559884622
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540373
+> diff --git a/pkgs/by-name/az/azimuth/package.nix b/pkgs/by-name/az/azimuth/package.nix
+> @@ -3,44 +3,51 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-N5Ahetw/zOXDrEiR1umQNF6i3yeawavoLceiU+xD//g=";
+>    };
+>  
+> -  nativeBuildInputs = [ which ];
+> +  postPatch = ''
+> +    substituteInPlace Makefile --replace-fail "-Werror" ""
+> +  '';
+
+I think `-Werror` should be generally disabled when packaging software, it's better suited for development/CI, but I don't have a strong opinion on that, reverted.
