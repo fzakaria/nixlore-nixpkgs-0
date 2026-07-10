@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermostLatest: 11.8.2 -> 11.8.3
-Date: Fri, 10 Jul 2026 04:27:34 +0000
-Message-ID: <539707.c4931986587@nixpkgs.nixlore.dev>
-In-Reply-To: <539707@nixpkgs.nixlore.dev>
-References: <539707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: 2.8.3 -> 2.9.2
+Date: Fri, 10 Jul 2026 04:34:21 +0000
+Message-ID: <539847.merged.1783658061@nixpkgs.nixlore.dev>
+In-Reply-To: <539847@nixpkgs.nixlore.dev>
+References: <539847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539707#issuecomment-4931986587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539847
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540205
+Merged into master as a55048a53c27e59309d0c641d8acd72b5651920e.
