@@ -1,35 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/music-assistant: document that openFirewall might open A LOT of ports
-Date: Fri, 10 Jul 2026 17:55:58 +0000
-Message-ID: <540462.patch.2cb360de2322@nixpkgs.nixlore.dev>
-In-Reply-To: <540462@nixpkgs.nixlore.dev>
-References: <540462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.10 -> 26.6.1
+Date: Fri, 10 Jul 2026 17:57:37 +0000
+Message-ID: <540449.r4673837398@nixpkgs.nixlore.dev>
+In-Reply-To: <540449@nixpkgs.nixlore.dev>
+References: <540449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462/commits/2cb360de23222548a561235d0fece0b7a9e0cfbd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540449#pullrequestreview-4673837398
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/music-assistant.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-index 071fe24f6476..2855bffdac80 100644
---- a/nixos/modules/services/audio/music-assistant.nix
-+++ b/nixos/modules/services/audio/music-assistant.nix
-@@ -57,7 +57,11 @@ in
-       default = false;
-       description = ''
-         Whether to open required ports for the configured providers.
--        Currently airplay and sendspin need port to be opened to function.
-+        Currently AirPlay, Sendspin, Snapcast, Squeezelite and Spotify Connect need port(s) to be opened to properly function.
-+
-+        ::: {.note}
-+        AirPlay and Spotify Connect must open all random high UDP or TCP ports respectively to function.
-+        :::
-       '';
-     };
- 
+LGTM
+
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
