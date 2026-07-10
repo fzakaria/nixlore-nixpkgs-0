@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-fontconfig: 0.6.1 -> 0.6.2.post1
-Date: Sun, 05 Jul 2026 18:58:51 +0000
-Message-ID: <465744.closed.1783277931@nixpkgs.nixlore.dev>
-In-Reply-To: <465744@nixpkgs.nixlore.dev>
-References: <465744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kani: init at 0.67.0
+Date: Fri, 10 Jul 2026 23:20:14 +0000
+Message-ID: <465718.c4940302591@nixpkgs.nixlore.dev>
+In-Reply-To: <465718@nixpkgs.nixlore.dev>
+References: <465718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465744
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465718#issuecomment-4940302591
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Builds fine; I'm however also wondering how this can be used without downloading artifacts.
