@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhomee: 1.4.1 -> 1.4.2
-Date: Fri, 10 Jul 2026 22:37:06 +0000
-Message-ID: <540534.merged.1783723026@nixpkgs.nixlore.dev>
-In-Reply-To: <540534@nixpkgs.nixlore.dev>
-References: <540534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] edhm-ui: 3.0.67 -> 3.0.69
+Date: Fri, 10 Jul 2026 22:37:39 +0000
+Message-ID: <540527.merged.1783723059@nixpkgs.nixlore.dev>
+In-Reply-To: <540527@nixpkgs.nixlore.dev>
+References: <540527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540534
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0e06f547c4034afe615da4e10d8e1988bd4a4e7.
+Merged into release-26.05 as 5c08fb03dcb303cd7ad9883cc8b99545d36549b3.
