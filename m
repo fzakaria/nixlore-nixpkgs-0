@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-google-genai: 4.2.6 -> 4.2.7
-Date: Fri, 10 Jul 2026 02:09:42 +0000
-Message-ID: <540181.patch.3ba262e95b67@nixpkgs.nixlore.dev>
-In-Reply-To: <540181@nixpkgs.nixlore.dev>
-References: <540181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pi-coding-agent: 0.80.3 -> 0.80.6
+Date: Fri, 10 Jul 2026 02:21:40 +0000
+Message-ID: <540182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540181/commits/3ba262e95b67b073e0fb63de72dc4354bb7ad356
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540182
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-google-genai/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/earendil-works/pi/blob/main/packages/coding-agent/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
-index 3e395ed5e37d..c95a5411f292 100644
---- a/pkgs/development/python-modules/langchain-google-genai/default.nix
-+++ b/pkgs/development/python-modules/langchain-google-genai/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-google-genai";
--  version = "4.2.6";
-+  version = "4.2.7";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "langchain-ai";
-     repo = "langchain-google";
-     tag = "libs/genai/v${finalAttrs.version}";
--    hash = "sha256-D+G9+8YlkJy0uI3BK4muTf95/inzeyxAOE4KqTIf9Gc=";
-+    hash = "sha256-pfjnXbUr8lkztcNZ8JImi+NiMF0DHOS3qtFsv5fKDiU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/genai";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540182
+base-commit: 29d0a13d829f6785842445f600ced0bb199ace23
