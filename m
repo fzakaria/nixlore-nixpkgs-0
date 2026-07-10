@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: prevent Man from opening in some cases
-Date: Fri, 10 Jul 2026 18:08:40 +0000
-Message-ID: <539282.reopened.1783706920@nixpkgs.nixlore.dev>
-In-Reply-To: <539282@nixpkgs.nixlore.dev>
-References: <539282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sail: 0.6.5 -> 0.6.6
+Date: Fri, 10 Jul 2026 18:08:48 +0000
+Message-ID: <539480.r4673921802@nixpkgs.nixlore.dev>
+In-Reply-To: <539480@nixpkgs.nixlore.dev>
+References: <539480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539480#pullrequestreview-4673921802
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
