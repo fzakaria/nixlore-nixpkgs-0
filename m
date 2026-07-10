@@ -1,53 +1,38 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.galene.stream: fix test
-Date: Fri, 10 Jul 2026 09:49:41 +0000
-Message-ID: <540266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] galene-stream: fix asyncio crash on python 3.14
+Date: Fri, 10 Jul 2026 09:49:42 +0000
+Message-ID: <540266.patch.5309dddc9152@nixpkgs.nixlore.dev>
+In-Reply-To: <540266@nixpkgs.nixlore.dev>
+References: <540266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540266/commits/5309dddc9152cfc2a2f9c03c34df6bc7ee6ac6ee
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been failing for a while https://hydra.nixos.org/job/nixos/unstable/nixos.tests.galene.stream.x86_64-linux
+Python 3.14 drops support for get_event_loop() outside of an active
+event loop, which caused galene-stream to crash on startup with a
+RuntimeError.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in
-      `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-  - I've used google gemini via antigravity-cli (model Gemini 3.1 Pro (High)) to help debug the ffmpeg issue.
-  - Added assisted by field in the commit messages.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-By: Google Gemini/Gemini 3.1 Pro (High)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540266
-base-commit: 662915d4bd5fffbb417cdad45598c870264f84e4
+ pkgs/by-name/ga/galene-stream/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ga/galene-stream/package.nix b/pkgs/by-name/ga/galene-stream/package.nix
+index 245b87ff310b..04f636885ecd 100644
+--- a/pkgs/by-name/ga/galene-stream/package.nix
++++ b/pkgs/by-name/ga/galene-stream/package.nix
+@@ -29,6 +29,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   postPatch = ''
+     substituteInPlace galene_stream/galene.py \
+       --replace-fail 'await websockets.connect(status["endpoint"], ssl=ssl_context)' 'await websockets.connect(status["endpoint"], ssl=None if self.insecure else ssl_context)'
++
++    # NOTE: python 3.14 disallows get_event_loop without an active loop, set one
++    substituteInPlace galene_stream/cli.py \
++      --replace-fail 'event_loop = asyncio.get_event_loop()' 'event_loop = asyncio.new_event_loop(); asyncio.set_event_loop(event_loop)'
+   '';
+ 
+   strictDeps = true;
