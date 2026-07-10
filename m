@@ -1,82 +1,59 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] python3Packages.social-auth-core: 4.9.1 -> 5.1.0
-Date: Fri, 10 Jul 2026 13:54:38 +0000
-Message-ID: <540351.patch.52ee227ac711@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] python3Packages.social-auth-app-django: 5.9.0 -> 6.0.1
+Date: Fri, 10 Jul 2026 13:54:39 +0000
+Message-ID: <540351.patch.9c48b5d069c3@nixpkgs.nixlore.dev>
 In-Reply-To: <540351@nixpkgs.nixlore.dev>
 References: <540351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/52ee227ac711198668935866230cb24b035958be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/9c48b5d069c33b9b84652ceab2ed63f1e69a2fd3
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-social-auth/social-core/compare/4.9.1...5.1.0
+Diff: https://github.com/python-social-auth/social-app-django/compare/5.9.0...6.0.1
 
-Changelog: https://github.com/python-social-auth/social-core/blob/5.1.0/CHANGELOG.md
+Changelog: https://github.com/python-social-auth/social-app-django/blob/6.0.1/CHANGELOG.md
 ---
- .../social-auth-core/default.nix              | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../social-auth-app-django/default.nix             | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
-index a4b893b5e62c..b63471608479 100644
---- a/pkgs/development/python-modules/social-auth-core/default.nix
-+++ b/pkgs/development/python-modules/social-auth-core/default.nix
-@@ -21,21 +21,22 @@
-   typing-extensions,
+diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
+index b825aa5fcd14..e9143c991a24 100644
+--- a/pkgs/development/python-modules/social-auth-app-django/default.nix
++++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
+@@ -9,16 +9,17 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "social-auth-core";
--  version = "4.9.1";
-+  version = "5.1.0";
+   pname = "social-auth-app-django";
+-  version = "5.9.0";
++  version = "6.0.1";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "python-social-auth";
-     repo = "social-core";
+     repo = "social-app-django";
 -    tag = version;
--    hash = "sha256-HIRqueDoT5MiK5wYto1/MhZOJVBGUdsHma/klOyVHtM=";
+-    hash = "sha256-kyiN7HblqN66Slrub2IphCXBBy6UKxd7PbVHkjuHzkI=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-1cpVyKi/MLaABzWZiCW5yNEq49Md0NCZ+0zWUvbjlss=";
++    hash = "sha256-5aZQcGPX93XITzJCgL+s5Jxep+qqVbYGvzMXDRpZXdY=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
+@@ -40,11 +41,10 @@ buildPythonPackage rec {
+   '';
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     cryptography
-     defusedxml
-     oauthlib
-@@ -62,7 +63,7 @@ buildPythonPackage rec {
-     responses
-     typing-extensions
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   disabledTestPaths = [
-     # missing google-auth-stubs
-@@ -71,6 +72,9 @@ buildPythonPackage rec {
-     # network access
-     "social_core/tests/backends/test_steam.py::SteamOpenIdMissingSteamIdTest::test_login"
-     "social_core/tests/backends/test_steam.py::SteamOpenIdMissingSteamIdTest::test_partial_pipeline"
-+
-+    # shopify is not packaged
-+    "social_core/tests/backends/test_shopify.py"
-   ];
- 
-   pythonImportsCheck = [ "social_core" ];
-@@ -78,8 +82,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Module for social authentication/registration mechanisms";
-     homepage = "https://github.com/python-social-auth/social-core";
--    changelog = "https://github.com/python-social-auth/social-core/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/python-social-auth/social-core/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    broken = lib.versionOlder django.version "5.1";
+     description = "Module for social authentication/registration mechanism";
+     homepage = "https://github.com/python-social-auth/social-app-django";
+-    changelog = "https://github.com/python-social-auth/social-app-django/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/python-social-auth/social-app-django/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.bsd3;
      maintainers = [ ];
    };
