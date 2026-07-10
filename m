@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "djmaxus" <djmaxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenwallet: use wrapGAppsHook3
-Date: Fri, 10 Jul 2026 16:29:21 +0000
-Message-ID: <538121.merged.1783700961@nixpkgs.nixlore.dev>
-In-Reply-To: <538121@nixpkgs.nixlore.dev>
-References: <538121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: hdiutil -> back to _7zz
+Date: Fri, 10 Jul 2026 16:46:53 +0000
+Message-ID: <538530.c4937542191@nixpkgs.nixlore.dev>
+In-Reply-To: <538530@nixpkgs.nixlore.dev>
+References: <538530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538121
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538530#issuecomment-4937542191
+X-GitHub-Login: djmaxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd5db52a82b189e43a0debbd983faddc7c9527d6.
+> Confirmed that master fails with the hdiutil sandbox error on Darwin.
+> 
+> Tested your change via GitHub Actions. Build successfully
+
+Many thanks @Holiu618 !
