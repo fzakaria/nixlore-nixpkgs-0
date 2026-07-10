@@ -1,68 +1,82 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.django-filter: add optional-dependencies for drf
-Date: Fri, 10 Jul 2026 13:54:37 +0000
-Message-ID: <540351.patch.d1d238c52f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.social-auth-core: 4.9.1 -> 5.1.0
+Date: Fri, 10 Jul 2026 13:54:38 +0000
+Message-ID: <540351.patch.52ee227ac711@nixpkgs.nixlore.dev>
 In-Reply-To: <540351@nixpkgs.nixlore.dev>
 References: <540351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/d1d238c52f5c1f7ea9cb42562e66b524ef095816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/52ee227ac711198668935866230cb24b035958be
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-filter/default.nix      | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Diff: https://github.com/python-social-auth/social-core/compare/4.9.1...5.1.0
 
-diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
-index f64d8b5b2080..c75a0002571a 100644
---- a/pkgs/development/python-modules/django-filter/default.nix
-+++ b/pkgs/development/python-modules/django-filter/default.nix
-@@ -10,15 +10,16 @@
-   pytz,
+Changelog: https://github.com/python-social-auth/social-core/blob/5.1.0/CHANGELOG.md
+---
+ .../social-auth-core/default.nix              | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
+index a4b893b5e62c..b63471608479 100644
+--- a/pkgs/development/python-modules/social-auth-core/default.nix
++++ b/pkgs/development/python-modules/social-auth-core/default.nix
+@@ -21,21 +21,22 @@
+   typing-extensions,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "django-filter";
-   version = "26.1";
+   pname = "social-auth-core";
+-  version = "4.9.1";
++  version = "5.1.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "carltongibson";
-     repo = "django-filter";
+     owner = "python-social-auth";
+     repo = "social-core";
 -    tag = version;
+-    hash = "sha256-HIRqueDoT5MiK5wYto1/MhZOJVBGUdsHma/klOyVHtM=";
 +    tag = finalAttrs.version;
-     hash = "sha256-Sls/imzl2dzUfVcJTUqpCQTDRH9H09uxx27TnU0R0WI=";
++    hash = "sha256-1cpVyKi/MLaABzWZiCW5yNEq49Md0NCZ+0zWUvbjlss=";
    };
  
-@@ -26,22 +27,24 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-   dependencies = [ django ];
- 
-+  optional-dependencies.drf = [ djangorestframework ];
-+
-   pythonImportsCheck = [ "django_filters" ];
- 
-   nativeCheckInputs = [
--    djangorestframework
-     pytestCheckHook
-     pytest-django
-     pytz
--  ];
-+  ]
+-  propagatedBuildInputs = [
++  dependencies = [
+     cryptography
+     defusedxml
+     oauthlib
+@@ -62,7 +63,7 @@ buildPythonPackage rec {
+     responses
+     typing-extensions
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
 +  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-   env.DJANGO_SETTINGS_MODULE = "tests.settings";
+   disabledTestPaths = [
+     # missing google-auth-stubs
+@@ -71,6 +72,9 @@ buildPythonPackage rec {
+     # network access
+     "social_core/tests/backends/test_steam.py::SteamOpenIdMissingSteamIdTest::test_login"
+     "social_core/tests/backends/test_steam.py::SteamOpenIdMissingSteamIdTest::test_partial_pipeline"
++
++    # shopify is not packaged
++    "social_core/tests/backends/test_shopify.py"
+   ];
  
+   pythonImportsCheck = [ "social_core" ];
+@@ -78,8 +82,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Reusable Django application for allowing users to filter querysets dynamically";
-     homepage = "https://github.com/carltongibson/django-filter";
--    changelog = "https://github.com/carltongibson/django-filter/blob/${version}/CHANGES.rst";
-+    changelog = "https://github.com/carltongibson/django-filter/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     description = "Module for social authentication/registration mechanisms";
+     homepage = "https://github.com/python-social-auth/social-core";
+-    changelog = "https://github.com/python-social-auth/social-core/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/python-social-auth/social-core/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.bsd3;
      maintainers = [ ];
    };
