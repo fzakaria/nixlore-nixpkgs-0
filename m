@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infracost: 0.10.44 -> 0.10.45
-Date: Fri, 10 Jul 2026 18:16:21 +0000
-Message-ID: <539648.r4673965431@nixpkgs.nixlore.dev>
-In-Reply-To: <539648@nixpkgs.nixlore.dev>
-References: <539648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.1 -> 1.36.2
+Date: Fri, 10 Jul 2026 18:16:54 +0000
+Message-ID: <539716.merged.1783707414@nixpkgs.nixlore.dev>
+In-Reply-To: <539716@nixpkgs.nixlore.dev>
+References: <539716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539648#pullrequestreview-4673965431
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539716
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 84af14649a3f84ac24d742fb5c06ea5bf62d7bcc.
