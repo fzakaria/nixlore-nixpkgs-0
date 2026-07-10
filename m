@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaml-language-server: 1.23.0 -> 1.24.0
-Date: Fri, 10 Jul 2026 01:00:58 +0000
-Message-ID: <539779.c4930990120@nixpkgs.nixlore.dev>
-In-Reply-To: <539779@nixpkgs.nixlore.dev>
-References: <539779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Fri, 10 Jul 2026 01:03:56 +0000
+Message-ID: <539810.rc3555751730@nixpkgs.nixlore.dev>
+In-Reply-To: <539810.rc3548907877@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev> <539810.rc3548907877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539779#issuecomment-4930990120
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3555751730
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nick-linux8 wants to merge this PR.
+> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +    security.pam.services.login.oo7.enable = true;
+> +
+> +    security.wrappers.oo7-daemon = {
+> +      owner = "root";
+> +      group = "root";
+> +      capabilities = "cap_ipc_lock=ep";
+> +      source = "${pkgs.oo7-server}/libexec/oo7-daemon";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nick-linux8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nick-linux8 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It needs root to not use insecure memory, see [oo7 server/src/capability.rs](https://github.com/linux-credentials/oo7/blob/b1122103da8edc5dcce0243b80e7ff40cc9ca360/server/src/capability.rs)
