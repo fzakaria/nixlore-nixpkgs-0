@@ -1,28 +1,29 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qxmpp: 1.15.1 -> 1.16.1
-Date: Fri, 10 Jul 2026 04:20:35 +0000
-Message-ID: <538732.c4931952633@nixpkgs.nixlore.dev>
-In-Reply-To: <538732@nixpkgs.nixlore.dev>
-References: <538732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
+Date: Fri, 10 Jul 2026 04:39:19 +0000
+Message-ID: <538641.c4932042610@nixpkgs.nixlore.dev>
+In-Reply-To: <538641@nixpkgs.nixlore.dev>
+References: <538641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538732#issuecomment-4931952633
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-4932042610
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> My goal is to follow the AI policy
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please do, that is all you have been asked to.
 
-Command: `nixpkgs-review pr 538732`
-Commit: `d9f3fd4d31c561b86dd6a393719e0b116389a4f3`
+As for the policy itself, I find it quite explicit, but do let us know if you have suggestions for clarifying it:
 
----
-### `x86_64-linux`
+> Any use of automated tools to generate non‐trivial amounts of output as part of a contribution, in whole or in part, verbatim or edited, is covered by this policy, [...] Contributions include *code and documentation in commits, commit messages, pull request summaries* and reviews, issue and vulnerability reports, *GitHub comments,* [...] The covered venues are the *GitHub repositories for Nixpkgs* and related projects [...]
 
-  :white_check_mark: 2 packages built:
+> This policy applies equally to any further discussion of a contribution. Comments and reviews must separately satisfy the same requirements of understanding, review, and disclosure. *Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately,* without simply forwarding messages back and forth to automated tools.
 
-- kaidan
-- qxmpp
+> Use of AI tools for research, testing, debugging, or private review is out of scope, if no substantial amount of their output is included in the resulting contribution. *However, if these tools had a significant technical influence on your contribution, you are still responsible for it per the Accountability section, and are expected to disclose this where relevant.*
+
+Hardly anything to get worked up about. Just answer the original question.
+
+> * Are you using AI to author this PR?
