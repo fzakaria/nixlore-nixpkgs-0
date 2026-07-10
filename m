@@ -1,19 +1,16 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Frostlefog" <Frostlefog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-enterprise: 0.15.5 -> 0.16.14
-Date: Fri, 10 Jul 2026 00:02:02 +0000
-Message-ID: <539523.r4667582330@nixpkgs.nixlore.dev>
-In-Reply-To: <539523@nixpkgs.nixlore.dev>
-References: <539523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.6.4-qt6 -> 1.7.6-qt6
+Date: Fri, 10 Jul 2026 03:03:26 +0000
+Message-ID: <539526.c4931588088@nixpkgs.nixlore.dev>
+In-Reply-To: <539526@nixpkgs.nixlore.dev>
+References: <539526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539523#pullrequestreview-4667582330
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539526#issuecomment-4931588088
+X-GitHub-Login: Frostlefog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is not needed since `stalwart_0_16` is up to date. 
-
-currently pinning both `stalwart` and `stalwart-enterprise` to `stalwart_0_15`
+The 1.6.4 version presents the same issues
+I can now confirm that xbox live multiplayer doesn't work, at least the invite system
