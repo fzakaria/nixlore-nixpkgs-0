@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actions/checkout: retry transient API failures
-Date: Fri, 10 Jul 2026 22:20:40 +0000
-Message-ID: <540255.c4939995488@nixpkgs.nixlore.dev>
-In-Reply-To: <540255@nixpkgs.nixlore.dev>
-References: <540255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: enable __structuredAttrs + strictDeps, cleanup
+Date: Fri, 10 Jul 2026 22:21:34 +0000
+Message-ID: <540340.rc3562301198@nixpkgs.nixlore.dev>
+In-Reply-To: <540340.patch.b2df76a3ec45@nixpkgs.nixlore.dev>
+References: <540340@nixpkgs.nixlore.dev> <540340.patch.b2df76a3ec45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540255#issuecomment-4939995488
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540340#discussion_r3562301198
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540531
+> diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+
+Sorry, haven't noticed before, but this could probably be `installBin` from `installShellFiles`, but I guess it's fine either way
