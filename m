@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/29] lomiri-qt6: init
-Date: Fri, 10 Jul 2026 11:50:56 +0000
-Message-ID: <467662.rc3558661090@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 11:59:06 +0000
+Message-ID: <467662.rc3558704544@nixpkgs.nixlore.dev>
 In-Reply-To: <467662.rc3556792885@nixpkgs.nixlore.dev>
 References: <467662@nixpkgs.nixlore.dev> <467662.rc3556792885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662#discussion_r3558661090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662#discussion_r3558704544
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  libqtdbusmock = warnAlias "'libqtdbusmock' has been renamed to 'libsForQt5.libqtdbusmock'"; # Added 2026-03-10
 > +  libqtdbustest = warnAlias "'libqtdbustest' has been renamed to 'libsForQt5.libqtdbustest'"; # Added 2026-03-10
 
-Ah oops, I was treating them like `throw`s… Will fix + backport ASAP.
+#540308
