@@ -1,15 +1,21 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-06-15 -> 0-unstable-2026-07-03
-Date: Fri, 10 Jul 2026 15:16:44 +0000
-Message-ID: <538914.merged.1783696604@nixpkgs.nixlore.dev>
-In-Reply-To: <538914@nixpkgs.nixlore.dev>
-References: <538914@nixpkgs.nixlore.dev>
+Subject: Re: readest: Images in PDF do not properly render due to outdated dependencies
+Date: Fri, 10 Jul 2026 15:24:03 +0000
+Message-ID: <538807.c4936844527@nixpkgs.nixlore.dev>
+In-Reply-To: <538807@nixpkgs.nixlore.dev>
+References: <538807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538914
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538807#issuecomment-4936844527
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28d9377f04398dcccf8468627e54bc8b99fdb5e7.
+However, when the maintainer tried to replicate this issue with scrolled mode turned off and zoom at 100%, he could not. Apparently the flatpak version works just fine, but we seem to be the only ones with the issue?
+
+Also, yes, turning on scrolled mode does fix the issue for me. But zooming in does not.
+
+Edit: I also haven't updated in a week if that explains anything.
+
+Edit 2: Never mind, zooming in does fix the issue.
