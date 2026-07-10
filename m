@@ -1,38 +1,56 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] rPackages.HiCseg: fix dependencies
-Date: Fri, 10 Jul 2026 20:13:16 +0000
-Message-ID: <540492.patch.fb61b12923f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] rPackages.rJava: fix dependencies
+Date: Fri, 10 Jul 2026 20:13:17 +0000
+Message-ID: <540492.patch.3017f6474f36@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/fb61b12923f9685e26ef54e859983758603e9fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/3017f6474f36617bf1b42344fc4ce638adb85227
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 6f424d472f71..f46317a6eaa9 100644
+index f46317a6eaa9..b4e76f729b18 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -425,7 +425,6 @@ let
-     CytoML = [ pkgs.libxml2 ]; # for xml2-config
-     GLAD = [ pkgs.gsl ]; # for gsl-config
-     GPBayes = [ pkgs.gsl ]; # for gsl-config
--    HiCseg = [ pkgs.gsl ];
-     HilbertVisGUI = with pkgs; [
-       pkg-config
-       which
-@@ -1094,6 +1093,7 @@ let
-     HDF5Array = [ pkgs.zlib.dev ];
-     HiCDCPlus = [ pkgs.zlib.dev ];
-     HiCParser = [ pkgs.zlib ];
-+    HiCseg = [ pkgs.gsl ];
-     HilbertVisGUI = [ pkgs.gtkmm2.dev ];
-     JMcmprsk = [ pkgs.gsl ];
-     KSgeneral = [ pkgs.fftw.dev ];
+@@ -834,18 +834,7 @@ let
+     qqconf = [ pkgs.pkg-config ];
+     qspray = [ pkgs.pkg-config ];
+     rGEDI = [ pkgs.gsl ];
+-    rJava = with pkgs; [
+-      stripJavaArchivesHook
+-      zlib
+-      bzip2.dev
+-      icu
+-      xz.dev
+-      zstd.dev
+-      pcre.dev
+-      jdk
+-      libzip
+-      libdeflate
+-    ];
++    rJava = [ pkgs.stripJavaArchivesHook ];
+     ragg = [ pkgs.pkg-config ];
+     rapport = [ pkgs.which ];
+     rapportools = [ pkgs.which ];
+@@ -1449,6 +1438,13 @@ let
+       hdf5.dev
+     ];
+     rJPSGCS = [ pkgs.zlib.dev ];
++    rJava = with pkgs; [
++      zlib
++      bzip2
++      xz
++      zstd
++      icu
++    ];
+     raer = with pkgs; [
+       zlib.dev
+       xz.dev
