@@ -1,15 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.0.1 -> 3.0.2
-Date: Fri, 10 Jul 2026 02:24:56 +0000
-Message-ID: <540106.merged.1783650296@nixpkgs.nixlore.dev>
-In-Reply-To: <540106@nixpkgs.nixlore.dev>
-References: <540106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immichframe: add version attribute
+Date: Fri, 10 Jul 2026 02:28:30 +0000
+Message-ID: <540097.c4931420720@nixpkgs.nixlore.dev>
+In-Reply-To: <540097@nixpkgs.nixlore.dev>
+References: <540097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540106
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540097#issuecomment-4931420720
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b2364ef8f396aa7b5480bb38060eab36305bfd1.
+> Ask more nicely, and treat the people you're around as if they're worth something.
+
+I agree, saying
+
+> I don't have time to argue.
+
+was too brusque and I'm sorry for that!
+I hope the diff above shows why I think it's a cleaner solution but I actually think that putting everything in one derivation using `npmConfigHook` and `npmRoot` would be best.
