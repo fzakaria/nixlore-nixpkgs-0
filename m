@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_framac_31.0_(Gallium)_=E2=86=92_32.0_(Germa?= =?utf-8?q?nium)?=
-Date: Thu, 09 Jul 2026 06:22:21 +0000
-Message-ID: <480470.closed.1783578141@nixpkgs.nixlore.dev>
-In-Reply-To: <480470@nixpkgs.nixlore.dev>
-References: <480470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: use absolute path in thumbnailer files
+Date: Fri, 10 Jul 2026 14:58:28 +0000
+Message-ID: <480060.closed.1783695508@nixpkgs.nixlore.dev>
+In-Reply-To: <480060@nixpkgs.nixlore.dev>
+References: <480060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480470
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480060
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
