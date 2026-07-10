@@ -1,22 +1,17 @@
-From: "secufoe" <secufoe@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.websockets: use pytestCheckHook to actually disable tests
-Date: Fri, 10 Jul 2026 13:32:54 +0000
-Message-ID: <540345.c4935866020@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 13:34:17 +0000
+Message-ID: <540345.r4671906938@nixpkgs.nixlore.dev>
 In-Reply-To: <540345@nixpkgs.nixlore.dev>
 References: <540345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540345#issuecomment-4935866020
-X-GitHub-Login: secufoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540345#pullrequestreview-4671906938
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with pytest i now see a difference between `python312Packages` and `python313Packages` since `"test_writing_in_send_context_fails"` is deselected correctly now:
-```
-collected 1959 items / 20 deselected / 1939 selected
-```
-
-```
-collected 1959 items / 16 deselected / 1943 selected
-```
+The PR's base branch is set to `master`, but this PR causes 3316 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
