@@ -1,21 +1,27 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rsync: add ssh to $PATH
-Date: Fri, 10 Jul 2026 22:19:27 +0000
-Message-ID: <540051.r4675320076@nixpkgs.nixlore.dev>
-In-Reply-To: <540051@nixpkgs.nixlore.dev>
-References: <540051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bambu-studio-open and open-bamboo-networking: init
+Date: Fri, 10 Jul 2026 23:01:48 +0000
+Message-ID: <539750.rc3562432890@nixpkgs.nixlore.dev>
+In-Reply-To: <539750.rc3560036624@nixpkgs.nixlore.dev>
+References: <539750@nixpkgs.nixlore.dev> <539750.rc3560036624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540051#pullrequestreview-4675320076
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539750#discussion_r3562432890
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/open-bamboo-networking/package.nix b/pkgs/by-name/op/open-bamboo-networking/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    chmod -R u+w $TMPDIR/source/mosquitto-src
+> +
+> +    cmakeFlagsArray+=(
+> +      "-DFETCHCONTENT_SOURCE_DIR_ECLIPSE_MOSQUITTO=$TMPDIR/source/mosquitto-src"
+> +    )
+> +  '';
+> +
+> +  meta = {
 
-IDK if lib.getBin would be needed here
-
-LGTM
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+changelog added
