@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nextcloud34 & package updates
-Date: Fri, 10 Jul 2026 08:44:39 +0000
-Message-ID: <536719.c4933613667@nixpkgs.nixlore.dev>
-In-Reply-To: <536719@nixpkgs.nixlore.dev>
-References: <536719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyogrio: 0.12.1 -> 0.13.0
+Date: Fri, 10 Jul 2026 10:03:29 +0000
+Message-ID: <536793.c4934208429@nixpkgs.nixlore.dev>
+In-Reply-To: <536793@nixpkgs.nixlore.dev>
+References: <536793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536719#issuecomment-4933613667
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536793#issuecomment-4934208429
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 @dotlambda can you please review and merge?
+Handled in https://github.com/NixOS/nixpkgs/pull/539704
