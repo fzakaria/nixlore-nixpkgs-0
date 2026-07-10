@@ -1,17 +1,27 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Fri, 10 Jul 2026 04:11:20 +0000
-Message-ID: <539810.c4931907475@nixpkgs.nixlore.dev>
-In-Reply-To: <539810@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-build: 0.2.82 -> 0.2.93
+Date: Fri, 10 Jul 2026 04:12:23 +0000
+Message-ID: <539866.c4931912476@nixpkgs.nixlore.dev>
+In-Reply-To: <539866@nixpkgs.nixlore.dev>
+References: <539866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4931907475
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539866#issuecomment-4931912476
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be possible for you to add a test for this to `/nixos/tests/cosmic/`?
+## `nixpkgs-review` result
 
-Sure, I'll try to do it. I haven't done any kind of testing using python, but it doesn't seem that complex as this case can be verified with just logs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539866`
+Commit: `6ea5ad24535fa63062c54a0f208eae260997a545`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grok-build
