@@ -1,39 +1,42 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] rPackages.rjags: fix dependencies
-Date: Fri, 10 Jul 2026 20:13:57 +0000
-Message-ID: <540492.patch.dc8c3136e0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] rPackages.abn: fix dependencies
+Date: Fri, 10 Jul 2026 20:13:58 +0000
+Message-ID: <540492.patch.df32dfe2d4e6@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/dc8c3136e0be34c30ed060e4ff9422633352be1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/df32dfe2d4e6412ae430128b4c3ebc6ac378db91
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 07fa91f70574..248819790af5 100644
+index 248819790af5..a53951b2235d 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -815,7 +815,7 @@ let
-     rgeos = [ pkgs.geos ];
-     rhdf5 = [ pkgs.zlib ];
-     ridge = [ pkgs.gsl ];
--    rjags = [ pkgs.jags ];
-+    rjags = [ pkgs.pkg-config ];
-     rlas = [ pkgs.pkg-config ];
-     rmatio = [
-       pkgs.zlib.dev
-@@ -1479,6 +1479,7 @@ let
-       zlib.dev
-       bzip2.dev
+@@ -504,7 +504,10 @@ let
+       pkg-config
+       libxml2 # for xml2-config
      ];
-+    rjags = [ pkgs.jags ];
-     rlas = with pkgs; [
-       boost
-       gdal
+-    abn = [ pkgs.gsl ];
++    abn = with pkgs; [
++      gsl # for gsl-config
++      jags
++    ];
+     adimpro = [ pkgs.imagemagick ];
+     affyPLM = [ pkgs.zlib.dev ];
+     affyio = [ pkgs.zlib.dev ];
+@@ -1197,7 +1200,6 @@ let
+     ];
+     XVector = [ pkgs.zlib ];
+     XYomics = [ pkgs.boost ];
+-    abn = [ pkgs.jags ];
+     adbcpostgresql = with pkgs; [
+       readline.dev
+       zlib.dev
