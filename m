@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "mfenniak" <mfenniak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1305.2 -> 1.1306.0
-Date: Fri, 10 Jul 2026 02:23:03 +0000
-Message-ID: <539989.c4931394872@nixpkgs.nixlore.dev>
-In-Reply-To: <539989@nixpkgs.nixlore.dev>
-References: <539989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 15.0.3 -> 15.0.4
+Date: Fri, 10 Jul 2026 02:24:32 +0000
+Message-ID: <539984.c4931401537@nixpkgs.nixlore.dev>
+In-Reply-To: <539984@nixpkgs.nixlore.dev>
+References: <539984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539989#issuecomment-4931394872
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539984#issuecomment-4931401537
+X-GitHub-Login: mfenniak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+`TestWorkerPoolQueueActiveWorkers` is a known flaky test (as a Forgejo dev).
