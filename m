@@ -1,52 +1,39 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [release-26.05] python3Packages.gradio: 6.9.0 -> 6.20.0
-Date: Fri, 10 Jul 2026 13:19:47 +0000
-Message-ID: <540334.c4935749324@nixpkgs.nixlore.dev>
-In-Reply-To: <540334@nixpkgs.nixlore.dev>
-References: <540334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tests/problems: adjust test code for oldestSupportedRelease=26.05 & fix `maintainerless` kind error in the same domain
+Date: Fri, 10 Jul 2026 13:22:10 +0000
+Message-ID: <540341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540334#issuecomment-4935749324
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540341
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In 53cd6f2 the oldestSupportedRelease version was bumped to 26.05 which caused the meta/problems tests to fail because the `config.allowBrokenPredicate` is now deprecated and the code is warning about it.  The same is true for the invalid kind test which was missing the new `maintainerless` kind.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+While at it, I also added a changelog entry to document the behaviour.
 
-Command: `nixpkgs-review pr 540334 --extra-nixpkgs-config '{  }'`
-Commit: `5c49d5ba690f5cfd12e52e6d434ee51bb97466e2`
+## Things done
+
+- Tested, as applicable:
+  -  [x] `nix build -A tests.problems`
+- Nixpkgs Release Notes
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- python313Packages.gradio
-- python313Packages.gradio-client
-- python313Packages.gradio-client.dist
-- python313Packages.gradio-pdf
-- python313Packages.gradio-pdf.dist
-- python313Packages.gradio.dist
-- python313Packages.hf-gradio
-- python313Packages.hf-gradio.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.gradio
-- python314Packages.gradio-client
-- python314Packages.gradio-client.dist
-- python314Packages.gradio-pdf
-- python314Packages.gradio-pdf.dist
-- python314Packages.gradio.dist
-- python314Packages.hf-gradio
-- python314Packages.hf-gradio.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
-- rembg
-- rembg.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/540341
+base-commit: c557d0d0a657fe0c03322326c80b11df65e6a48b
