@@ -1,15 +1,19 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-gyp: 13.0.0 -> 13.0.1
-Date: Fri, 10 Jul 2026 12:39:27 +0000
-Message-ID: <540272.reopened.1783687167@nixpkgs.nixlore.dev>
-In-Reply-To: <540272@nixpkgs.nixlore.dev>
-References: <540272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pdfding: 1.9.0 -> 1.10.0
+Date: Fri, 10 Jul 2026 12:41:45 +0000
+Message-ID: <540184.r4671462107@nixpkgs.nixlore.dev>
+In-Reply-To: <540184@nixpkgs.nixlore.dev>
+References: <540184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540272
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540184#pullrequestreview-4671462107
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Looks good. Thanks.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
