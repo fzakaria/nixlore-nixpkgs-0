@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: set Version variable in build
-Date: Fri, 10 Jul 2026 17:22:18 +0000
-Message-ID: <536025.merged.1783704138@nixpkgs.nixlore.dev>
-In-Reply-To: <536025@nixpkgs.nixlore.dev>
-References: <536025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_unifi_10.4.57_=E2=86=92_10.5.54?=
+Date: Fri, 10 Jul 2026 19:14:31 +0000
+Message-ID: <536042.closed.1783710871@nixpkgs.nixlore.dev>
+In-Reply-To: <536042@nixpkgs.nixlore.dev>
+References: <536042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536025
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536042
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dbf9acb21fefa43118274404f32fc0f851a8702.
+Closed.
