@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/29] python3Packages.dsmr-parser: 1.11.0 -> 1.11.1
-Date: Fri, 10 Jul 2026 21:42:53 +0000
-Message-ID: <540519.patch.229d39dfd0a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/29] python3Packages.onvif-zeep-async: 4.2.0 -> 4.2.1
+Date: Fri, 10 Jul 2026 21:42:54 +0000
+Message-ID: <540519.patch.a1bb26f84af5@nixpkgs.nixlore.dev>
 In-Reply-To: <540519@nixpkgs.nixlore.dev>
 References: <540519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540519/commits/229d39dfd0a1deb03a9c786cfd8cdd64a718e5f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540519/commits/a1bb26f84af5bd730f0560fe635f96a09ac6d010
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ndokter/dsmr_parser/compare/v1.11.0...v1.11.1
+Diff: https://github.com/openvideolibs/python-onvif-zeep-async/compare/v4.2.0...v4.2.1
 
-Changelog: https://github.com/ndokter/dsmr_parser/releases/tag/v1.11.1
+Changelog: https://github.com/openvideolibs/python-onvif-zeep-async/releases/tag/v4.2.1
 ---
- pkgs/development/python-modules/dsmr-parser/default.nix | 4 ++--
+ pkgs/development/python-modules/onvif-zeep-async/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index a5013edf7e7a..db6368ea97ee 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/onvif-zeep-async/default.nix b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+index 48e38d8e160d..b2c8ae47f452 100644
+--- a/pkgs/development/python-modules/onvif-zeep-async/default.nix
++++ b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "dsmr-parser";
--  version = "1.11.0";
-+  version = "1.11.1";
+   pname = "onvif-zeep-async";
+-  version = "4.2.0";
++  version = "4.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ndokter";
-     repo = "dsmr_parser";
+     owner = "openvideolibs";
+     repo = "python-onvif-zeep-async";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-utpirGJ9M+2HAOcTAE325hIHOHgHrsBYisDGGQ1PKWY=";
-+    hash = "sha256-2q2e1/xt8a24QmACZUc9zWOnAiFhEYMg+44kOlx1JAk=";
+-    hash = "sha256-GmrXU+aGjllrZ6MEaACTEXBQTd0UU45eD0yoMIn1dUI=";
++    hash = "sha256-7o9rzpXLNX5Ibaj74bNbFZ6v55SMDyzYjutvimOxbYk=";
    };
  
-   pythonRelaxDeps = [ "dlms_cosem" ];
+   postPatch = ''
