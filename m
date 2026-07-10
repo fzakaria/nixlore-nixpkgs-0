@@ -1,49 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.17.15 -> 1.17.18
-Date: Fri, 10 Jul 2026 12:23:01 +0000
-Message-ID: <540311.c4935206841@nixpkgs.nixlore.dev>
-In-Reply-To: <540311@nixpkgs.nixlore.dev>
-References: <540311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.7.0 -> 1.7.1
+Date: Fri, 10 Jul 2026 12:23:40 +0000
+Message-ID: <540305.c4935211575@nixpkgs.nixlore.dev>
+In-Reply-To: <540305@nixpkgs.nixlore.dev>
+References: <540305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540311#issuecomment-4935206841
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540305#issuecomment-4935211575
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 540311`
-Commit: [`07346794fbd2b086901a5a113142683f6b225a8c`](https://github.com/NixOS/nixpkgs/commit/07346794fbd2b086901a5a113142683f6b225a8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07346794fbd2b086901a5a113142683f6b225a8c..pull/540311/head))
-Merge: [`6b38c2e44b16dbd5c5e187c1fd25978686cefec4`](https://github.com/NixOS/nixpkgs/commit/6b38c2e44b16dbd5c5e187c1fd25978686cefec4)
-
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/29091712993/attempts/1
+Command: `nixpkgs-review pr 540305`
+Commit: `b6807437b8c622dc56a8db4415a5471a46c0711e`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- opencode
-- opencode-desktop
+  :white_check_mark: 1 package built:
+
+- nvitop
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- opencode
-- opencode-desktop
+  :white_check_mark: 1 package built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+- nvitop
