@@ -1,49 +1,59 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pandas-stubs: 2.3.3.260113 -> 3.0.3.260530
-Date: Fri, 10 Jul 2026 16:05:14 +0000
-Message-ID: <540420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pandas-stubs: 2.3.3.260113 -> 3.0.3.260530
+Date: Fri, 10 Jul 2026 16:05:15 +0000
+Message-ID: <540420.patch.b20b6d4a1ea8@nixpkgs.nixlore.dev>
+In-Reply-To: <540420@nixpkgs.nixlore.dev>
+References: <540420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540420/commits/b20b6d4a1ea871c3f98057cdd9c7c6a1ada759c9
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump to match current pandas. I had to disable some tests as well in order to get it to build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540420
-base-commit: ebdb19cd4663fb96b1d9d03f0fbac026de9fd136
+ .../python-modules/pandas-stubs/default.nix           | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
+index c4003e943cac..e77851a61808 100644
+--- a/pkgs/development/python-modules/pandas-stubs/default.nix
++++ b/pkgs/development/python-modules/pandas-stubs/default.nix
+@@ -35,14 +35,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pandas-stubs";
+-  version = "2.3.3.260113";
++  version = "3.0.3.260530";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pandas-dev";
+     repo = "pandas-stubs";
+     tag = "v${version}";
+-    hash = "sha256-DJS3aG79IZowiTqHeOEgDdlH9Z1SXrbZ7yplCrFTtzw=";
++    hash = "sha256-vPXz4ibNbFE2B14pkGPN5EDAwhA92VgFXzMLR9da6WQ=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -78,12 +78,19 @@ buildPythonPackage rec {
+     # Missing dependencies, error and warning checks
+     "test_all_read_without_lxml_dtype_backend" # pyarrow.orc
+     "test_orc" # pyarrow.orc
++    "test_iceberg" # pyiceberg
+     "test_plotting" # UserWarning: No artists with labels found to put in legend.
+     "test_spss" # FutureWarning: ChainedAssignmentError: behaviour will change in pandas 3.0!
+     "test_show_version"
+     # FutureWarning: In the future `np.bool` will be defined as the corresponding...
+     "test_timedelta_cmp"
+     "test_timestamp_cmp"
++    # DeprecationWarning: The 'generic' unit for NumPy timedelta is deprecated
++    "test_timedelta_properties_methods"
++    "test_sparse_dtype"
++    "test_sparse_dtype_fill_value_subtype_compatibility"
++    "test_isna"
++    "test_timedelta_range"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "test_clipboard" # FileNotFoundError: [Errno 2] No such file or directory: 'pbcopy'
