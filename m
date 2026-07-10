@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-ansible: 26.4.0 -> 26.6.0
-Date: Fri, 10 Jul 2026 17:57:42 +0000
-Message-ID: <538680.merged.1783706262@nixpkgs.nixlore.dev>
-In-Reply-To: <538680@nixpkgs.nixlore.dev>
-References: <538680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.531 -> 0.0.550
+Date: Fri, 10 Jul 2026 18:54:09 +0000
+Message-ID: <538948.r4674192641@nixpkgs.nixlore.dev>
+In-Reply-To: <538948@nixpkgs.nixlore.dev>
+References: <538948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538680
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538948#pullrequestreview-4674192641
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 865bef9e2d55d926227af38417010ac89be5bd9a.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
