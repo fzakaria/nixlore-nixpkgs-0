@@ -1,47 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.18.1 -> 1.18.2
-Date: Fri, 10 Jul 2026 08:13:34 +0000
-Message-ID: <540242.patch.b4b5e36e1b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <540242@nixpkgs.nixlore.dev>
-References: <540242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.signedjson: migrate to pyproject
+Date: Fri, 10 Jul 2026 08:14:46 +0000
+Message-ID: <540239.c4933370190@nixpkgs.nixlore.dev>
+In-Reply-To: <540239@nixpkgs.nixlore.dev>
+References: <540239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540242/commits/b4b5e36e1b8df5f504f6866ad5b76ce1ae477c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540239#issuecomment-4933370190
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index 05edb054143b..2202a1305ad1 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kyverno";
--  version = "1.18.1";
-+  version = "1.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zo02ABieJ+CykuqGJlnthXibgBzNGB3t3UdlKMTIkFo=";
-+    hash = "sha256-vcZdrvtM9SnjR9MJOGZ892fXtsMDY7V/1gNqvZmB6To=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-z6kqFBWDWxJB/V+lhcCgataJCQ7NNh08yutdPDgBdkc=";
-+  vendorHash = "sha256-xGGpK53FennS28Kw3ZEasr+sN7ZUuL98Bh4KIkr0OOs=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 540239`
+Commit: [`8924cb6489963cf61fbedd82c080b9c2ec1e0295`](https://github.com/NixOS/nixpkgs/commit/8924cb6489963cf61fbedd82c080b9c2ec1e0295) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8924cb6489963cf61fbedd82c080b9c2ec1e0295..pull/540239/head))
+Merge: [`6ad21d168a7a87b801e9030f884b671e1328dde8`](https://github.com/NixOS/nixpkgs/commit/6ad21d168a7a87b801e9030f884b671e1328dde8)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29078332759/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-unwrapped
+- python313Packages.signedjson
+- python314Packages.signedjson
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-unwrapped
+- python313Packages.signedjson
+- python314Packages.signedjson
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.signedjson
+- python314Packages.signedjson
