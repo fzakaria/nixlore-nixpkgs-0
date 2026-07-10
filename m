@@ -1,43 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] dashy-ui: 4.3.11 -> 4.4.2
-Date: Fri, 10 Jul 2026 05:42:48 +0000
-Message-ID: <540213.patch.39c6d66dcab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixosTests.dashy: use systemd-nspawn instead of qemu
+Date: Fri, 10 Jul 2026 05:42:49 +0000
+Message-ID: <540213.patch.b3ed7a1359ba@nixpkgs.nixlore.dev>
 In-Reply-To: <540213@nixpkgs.nixlore.dev>
 References: <540213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540213/commits/39c6d66dcab5c8defc857138f3b37ca118868142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540213/commits/b3ed7a1359ba286c1ce4458d346a03280a8a0bcd
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27b37b86416972a5ea4ccd43289f08941334dcda)
+(cherry picked from commit b1cc7d80cac16698e7ffc166b331ddeea7420bab)
 ---
- pkgs/by-name/da/dashy-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/web-apps/dashy.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
-index d56135c080d5..822539b23b6d 100644
---- a/pkgs/by-name/da/dashy-ui/package.nix
-+++ b/pkgs/by-name/da/dashy-ui/package.nix
-@@ -17,16 +17,16 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dashy-ui";
--  version = "4.3.11";
-+  version = "4.4.2";
-   src = fetchFromGitHub {
-     owner = "lissy93";
-     repo = "dashy";
-     tag = finalAttrs.version;
--    hash = "sha256-BAzeS484udZ4Llgyx1pruKsgPOpI3i3XMTWy5cf2I1Q=";
-+    hash = "sha256-4AJx/BoRVYA8dU6HrIvGYWflvppxNsi2PWSpnJLWR0w=";
-   };
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-PCJxn3qXOZBHVJifa6xTYu1quW6zelt162fIgyH9g8g=";
-+    hash = "sha256-oxVxzdap3dWi1ORP+eviFabO+G8GcFd0ZM3/a20Qbog=";
+diff --git a/nixos/tests/web-apps/dashy.nix b/nixos/tests/web-apps/dashy.nix
+index 39454b5b8d8a..d83c14d3294f 100644
+--- a/nixos/tests/web-apps/dashy.nix
++++ b/nixos/tests/web-apps/dashy.nix
+@@ -1,6 +1,5 @@
+ { pkgs, lib, ... }:
+ let
+-
+   customSettings = {
+     pageInfo = {
+       title = "My Custom Dashy Title";
+@@ -45,29 +44,29 @@ in
+         }
+       ];
+     };
+-  nodes = {
+-    machine = { };
++  containers = {
++    container = { };
+ 
+-    machine-custom = {
++    custom = {
+       services.dashy.settings = customSettings;
+     };
    };
  
-   passthru = {
+   testScript = ''
+     start_all()
+-    machine.wait_for_unit("nginx.service")
+-    machine.wait_for_open_port(80)
++    container.wait_for_unit("nginx.service")
++    container.wait_for_open_port(80)
+ 
+-    actual = machine.succeed("curl -v --stderr - http://dashy.local/", timeout=10)
++    actual = container.succeed("curl -v --stderr - http://dashy.local/", timeout=10)
+     expected = "<title>Dashy</title>"
+     assert expected in actual, \
+       f"unexpected reply from Dashy, expected: '{expected}' got: '{actual}'"
+ 
+-    machine_custom.wait_for_unit("nginx.service")
+-    machine_custom.wait_for_open_port(80)
++    custom.wait_for_unit("nginx.service")
++    custom.wait_for_open_port(80)
+ 
+-    actual_custom = machine_custom.succeed("curl -s --stderr - http://dashy.local/conf.yml", timeout=10).strip()
+-    expected_custom = machine_custom.succeed("cat ${customSettingsYaml}").strip()
++    actual_custom = custom.succeed("curl -s --stderr - http://dashy.local/conf.yml", timeout=10).strip()
++    expected_custom = custom.succeed("cat ${customSettingsYaml}").strip()
+ 
+     assert expected_custom == actual_custom, \
+       f"unexpected reply from Dashy, expected: '{expected_custom}' got: '{actual_custom}'"
