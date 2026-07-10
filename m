@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-klipper-exporter: 0.15.0 -> 0.16.0
-Date: Fri, 10 Jul 2026 09:41:37 +0000
-Message-ID: <540264.patch.3cd74142fbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <540264@nixpkgs.nixlore.dev>
-References: <540264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.27.1 -> 3.28.0
+Date: Fri, 10 Jul 2026 09:42:40 +0000
+Message-ID: <540200.c4934049703@nixpkgs.nixlore.dev>
+In-Reply-To: <540200@nixpkgs.nixlore.dev>
+References: <540200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540264/commits/3cd74142fbf0f65b98ac96309e59d9608c4a9368
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540200#issuecomment-4934049703
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-klipper-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@cizra wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix b/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix
-index f29317d050d8..3f8b371e0b24 100644
---- a/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "prometheus-klipper-exporter";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "scross01";
-     repo = "prometheus-klipper-exporter";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-TcGD7WjExo1/rgwVUSPmKFJEQZhttSgBIY3gKyfcwtQ=";
-+    sha256 = "sha256-gKI39j4YGWRbKAD79QzhLyueDK0yrDviffifQkpeZio=";
-   };
- 
-   vendorHash = "sha256-VebaCzdPGl0hOHRXvwZb4aDzXlDZ57v/QVYzuagvvOM=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cizra is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cizra is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
