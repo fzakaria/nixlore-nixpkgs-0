@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.9.0 -> 1.10.0
-Date: Fri, 10 Jul 2026 10:17:58 +0000
-Message-ID: <540112.merged.1783678678@nixpkgs.nixlore.dev>
-In-Reply-To: <540112@nixpkgs.nixlore.dev>
-References: <540112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x2010: 0-unstable-2026-06-29 -> 0-unstable-2026-07-07
+Date: Fri, 10 Jul 2026 10:35:12 +0000
+Message-ID: <540115.r4670667283@nixpkgs.nixlore.dev>
+In-Reply-To: <540115@nixpkgs.nixlore.dev>
+References: <540115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540115#pullrequestreview-4670667283
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c8c6f969995105052dfea8fe03435a5c5b33e4a.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
