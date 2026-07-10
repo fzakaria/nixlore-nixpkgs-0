@@ -1,17 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfuse3: Fix cross-compilation
-Date: Thu, 09 Jul 2026 12:53:43 +0000
-Message-ID: <524083.c4925246568@nixpkgs.nixlore.dev>
-In-Reply-To: <524083@nixpkgs.nixlore.dev>
-References: <524083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
+Date: Fri, 10 Jul 2026 14:47:25 +0000
+Message-ID: <524225.c4936521475@nixpkgs.nixlore.dev>
+In-Reply-To: <524225@nixpkgs.nixlore.dev>
+References: <524225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524083#issuecomment-4925246568
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-4936521475
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think we can get this upstreamed?
+@BohdanTkachenko you might wanna reach https://discourse.nixos.org/t/prs-in-distress/3604
 
-done
+But before that, please deeply review your PR beforehand
+
+Nix reviewers are particularly not merciful for AI slop, if there are some remaining
