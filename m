@@ -1,32 +1,35 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/music-assistant: add doc links to sendspin and snapcast
-Date: Fri, 10 Jul 2026 17:55:57 +0000
-Message-ID: <540462.patch.d02798485166@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/music-assistant: document that openFirewall might open A LOT of ports
+Date: Fri, 10 Jul 2026 17:55:58 +0000
+Message-ID: <540462.patch.2cb360de2322@nixpkgs.nixlore.dev>
 In-Reply-To: <540462@nixpkgs.nixlore.dev>
 References: <540462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462/commits/d0279848516693a7673993987691320af04f126a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462/commits/2cb360de23222548a561235d0fece0b7a9e0cfbd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/music-assistant.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/audio/music-assistant.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-index e1601b1c9431..071fe24f6476 100644
+index 071fe24f6476..2855bffdac80 100644
 --- a/nixos/modules/services/audio/music-assistant.nix
 +++ b/nixos/modules/services/audio/music-assistant.nix
-@@ -109,7 +109,9 @@ in
-           5000 # AirPlay 1/RAOP
-           7000 # AirPlay 2
-         ]
-+        # https://www.music-assistant.io/player-support/sendspin/#connecting-external-sendspin-clients
-         ++ lib.optional (lib.elem "sendspin" cfg.providers) 8927
-+        # https://www.music-assistant.io/player-support/snapcast/#known-issues--notes
-         ++ lib.optional (lib.elem "snapcast" cfg.providers) 1780
-         ++ lib.optionals (lib.elem "squeezelite" cfg.providers) [
-           # https://lyrion.org/reference/slimproto-protocol/
+@@ -57,7 +57,11 @@ in
+       default = false;
+       description = ''
+         Whether to open required ports for the configured providers.
+-        Currently airplay and sendspin need port to be opened to function.
++        Currently AirPlay, Sendspin, Snapcast, Squeezelite and Spotify Connect need port(s) to be opened to properly function.
++
++        ::: {.note}
++        AirPlay and Spotify Connect must open all random high UDP or TCP ports respectively to function.
++        :::
+       '';
+     };
+ 
