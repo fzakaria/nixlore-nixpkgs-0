@@ -1,62 +1,55 @@
-From: "Mix" <32300164+mnixry@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: fix build on Darwin
-Date: Fri, 10 Jul 2026 17:59:39 +0000
-Message-ID: <540463.patch.883e799eb284@nixpkgs.nixlore.dev>
-In-Reply-To: <540463@nixpkgs.nixlore.dev>
-References: <540463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wokkel: fix build
+Date: Fri, 10 Jul 2026 17:59:49 +0000
+Message-ID: <540224.c4938119513@nixpkgs.nixlore.dev>
+In-Reply-To: <540224@nixpkgs.nixlore.dev>
+References: <540224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540463/commits/883e799eb2843d1438a5ce76ed8ac4a924cf6ce5
-X-GitHub-Login: mnixry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540224#issuecomment-4938119513
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Work around the Darwin ld64 libc++ hardening issue by linking starship with LLVM lld on Darwin. This follows the temporary mitigation pattern used by other affected Darwin packages while NixOS/nixpkgs#536365 is pending.
+## `nixpkgs-review` result
 
-This keeps the default notify feature enabled; only the Darwin linker is changed.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Assisted-by: OpenAI Codex (GPT-5.5)
+Command: `nixpkgs-review pr 540224`
+Commit: [`bd630414b131db548ed9d1e6772d1ee98a6f3b92`](https://github.com/NixOS/nixpkgs/commit/bd630414b131db548ed9d1e6772d1ee98a6f3b92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd630414b131db548ed9d1e6772d1ee98a6f3b92..pull/540224/head))
+Merge: [`f7a6ecc40ce3ba8eeb653d0ef4169077f358468b`](https://github.com/NixOS/nixpkgs/commit/f7a6ecc40ce3ba8eeb653d0ef4169077f358468b)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29112527347/attempts/1
+
 ---
- pkgs/by-name/st/starship/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
-index 877f887a9569..d5482bf24114 100644
---- a/pkgs/by-name/st/starship/package.nix
-+++ b/pkgs/by-name/st/starship/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-+  llvmPackages,
-   installShellFiles,
-   writableTmpDirAsHomeHook,
-   gitMinimal,
-@@ -22,13 +23,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-pStNE8SMMVavL3ld6RO+5QQRJPXpqlU3asccS2tUoMQ=";
-   };
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
- 
-   buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-     writableTmpDirAsHomeHook
-   ];
- 
--  env.TZDIR = "${tzdata}/share/zoneinfo";
-+  env = {
-+    TZDIR = "${tzdata}/share/zoneinfo";
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Work around ld64's libc++ hardening issue.
-+    #
-+    # TODO: Remove once #536365 reaches this branch.
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
- 
-   postInstall = ''
-     presetdir=$out/share/starship/presets/
+  :white_check_mark: 5 packages built:
+
+- python313Packages.sat-tmp
+- python313Packages.wokkel
+- python314Packages.sat-tmp
+- python314Packages.wokkel
+- sylkserver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.sat-tmp
+- python313Packages.wokkel
+- python314Packages.sat-tmp
+- python314Packages.wokkel
+- sylkserver
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.sat-tmp
+- python313Packages.wokkel
+- python314Packages.sat-tmp
+- python314Packages.wokkel
