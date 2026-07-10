@@ -1,69 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kivy-garden: unbreak
-Date: Fri, 10 Jul 2026 21:57:08 +0000
-Message-ID: <540521.c4939852207@nixpkgs.nixlore.dev>
-In-Reply-To: <540521@nixpkgs.nixlore.dev>
-References: <540521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: 5.2.2 -> 5.3.0
+Date: Fri, 10 Jul 2026 21:58:45 +0000
+Message-ID: <540493.c4939861582@nixpkgs.nixlore.dev>
+In-Reply-To: <540493@nixpkgs.nixlore.dev>
+References: <540493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540521#issuecomment-4939852207
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540493#issuecomment-4939861582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@dtomvan wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 540521`
-Commit: [`6afe145494e34b222281b14de32705d849efd0a5`](https://github.com/NixOS/nixpkgs/commit/6afe145494e34b222281b14de32705d849efd0a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6afe145494e34b222281b14de32705d849efd0a5..pull/540521/head))
-Merge: [`40546958a78aff517891750568032ba3ac9dfd18`](https://github.com/NixOS/nixpkgs/commit/40546958a78aff517891750568032ba3ac9dfd18)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29125797949/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- nsz (python314Packages.nsz)
-- python313Packages.kivy
-- python313Packages.kivy-garden
-- python313Packages.nsz
-- python314Packages.kivy
-- python314Packages.kivy-garden
-- sideband
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- nsz (python314Packages.nsz)
-- python313Packages.kivy
-- python313Packages.kivy-garden
-- python313Packages.nsz
-- python314Packages.kivy
-- python314Packages.kivy-garden
-- sideband
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 5 packages failed to build:
-
-- nsz (python314Packages.nsz)
-- python313Packages.kivy
-- python313Packages.nsz
-- python314Packages.kivy
-- sideband
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.kivy-garden
-- python314Packages.kivy-garden
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
