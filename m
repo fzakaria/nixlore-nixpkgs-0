@@ -1,60 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] {,ungoogled-}chromium,chromedriver: 150.0.7871.100 -> 150.0.7871.114
-Date: Fri, 10 Jul 2026 17:07:45 +0000
-Message-ID: <540136.r4673462550@nixpkgs.nixlore.dev>
-In-Reply-To: <540136@nixpkgs.nixlore.dev>
-References: <540136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kyverno: 1.18.1 -> 1.18.2
+Date: Fri, 10 Jul 2026 17:07:47 +0000
+Message-ID: <540437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540136#pullrequestreview-4673462550
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #540242.
 
-~~~shellSession
-$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix
-/nix/store/m7yl0v3f3ggjmmhvd1vs678caikp6sbm-vm-test-run-chromium-stable
-/nix/store/1w6qz9z2fc66hqf2kmw7xnqwcjlddwhi-vm-test-run-chromium-ungoogled
-~~~
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540136 --skip-package sitespeed-io`
-Commit: `e6a7921c8b4096c88828454bb6dbb8b5e71e3d0e`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- decktape
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- percollate
-- puppeteer-cli
-- repath-studio
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- undetected-chromedriver
-- ungoogled-chromium
-- vhs
-- vscode-extensions.yzane.markdown-pdf
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/540437
+base-commit: fa12df69467cf4842e9f9e7451d3b802e40446a2
