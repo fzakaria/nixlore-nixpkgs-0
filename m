@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.teslemetry-stream: 0.9.0 -> 0.9.1
-Date: Fri, 10 Jul 2026 21:05:44 +0000
-Message-ID: <540273.merged.1783717544@nixpkgs.nixlore.dev>
-In-Reply-To: <540273@nixpkgs.nixlore.dev>
-References: <540273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.7.0 -> 1.7.1
+Date: Fri, 10 Jul 2026 21:09:11 +0000
+Message-ID: <540305.merged.1783717751@nixpkgs.nixlore.dev>
+In-Reply-To: <540305@nixpkgs.nixlore.dev>
+References: <540305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540305
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca0dda25a583b465f5c19cb214e155c97a7c11c0.
+Merged into master as 1c69b55edf0d75fa961e576f16c30ea5e082b02a.
