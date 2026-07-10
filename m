@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.mistune_2: init at 2.0.5
-Date: Fri, 10 Jul 2026 20:43:12 +0000
-Message-ID: <540491.merged.1783716192@nixpkgs.nixlore.dev>
-In-Reply-To: <540491@nixpkgs.nixlore.dev>
-References: <540491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pueblo: 0.0.18 -> 0.0.19
+Date: Fri, 10 Jul 2026 20:44:23 +0000
+Message-ID: <540306.r4674883819@nixpkgs.nixlore.dev>
+In-Reply-To: <540306@nixpkgs.nixlore.dev>
+References: <540306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540491
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540306#pullrequestreview-4674883819
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1e06d4576100ce78d4587b257227577d9520c588.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
