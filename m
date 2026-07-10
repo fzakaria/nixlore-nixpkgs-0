@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 3.16.17 -> 3.17.1
-Date: Fri, 10 Jul 2026 17:20:58 +0000
-Message-ID: <540445.patch.25da7bc76170@nixpkgs.nixlore.dev>
-In-Reply-To: <540445@nixpkgs.nixlore.dev>
-References: <540445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kbd-ergol: 0-unstable-2026-07-03 -> 0-unstable-2026-07-07
+Date: Fri, 10 Jul 2026 17:21:30 +0000
+Message-ID: <540446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540445/commits/25da7bc761700d53fc353f248085d87ae6fd04b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #539594.
 
-diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
-index 3ed050fcaa34..73a111e974a9 100644
---- a/pkgs/by-name/ru/runme/package.nix
-+++ b/pkgs/by-name/ru/runme/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runme";
--  version = "3.16.17";
-+  version = "3.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "runmedev";
-     repo = "runme";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1N1VQT+VJd+Pd9rltyEiF6s45GjB/ORqpbzzy9/ABGs=";
-+    hash = "sha256-RnbyVVXxPw6w55ulhK3XIB/RPAsZqDLUXY4x/BLeAi8=";
-   };
- 
--  vendorHash = "sha256-51Hp00t/FlOL99uEe5R6ehTkLUfjrR8rw2LE8ERB1og=";
-+  vendorHash = "sha256-bTXLDu2oF2HcPSPeEMyLvSm2SHjfWUMfkltMUnSwxIc=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540446
+base-commit: 65e416a7a7b3eae16ee99b59928116722b3c7c26
