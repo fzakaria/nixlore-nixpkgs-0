@@ -1,89 +1,65 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] weblate: don't auto-update core dependencies
-Date: Fri, 10 Jul 2026 13:54:31 +0000
-Message-ID: <540351.patch.d924fa9bd0f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python3Packages.weblate-schemas: 2026.4 -> 2026.6
+Date: Fri, 10 Jul 2026 13:54:32 +0000
+Message-ID: <540351.patch.b46f0e19984c@nixpkgs.nixlore.dev>
 In-Reply-To: <540351@nixpkgs.nixlore.dev>
 References: <540351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/d924fa9bd0f79c113baf5d7da4a450aee3e43aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/b46f0e19984c43eacebee83e4a48d756bf87bdaf
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/translate-toolkit/default.nix  | 2 ++
- pkgs/development/python-modules/translation-finder/default.nix | 2 ++
- pkgs/development/python-modules/weblate-fonts/default.nix      | 3 +++
- .../python-modules/weblate-language-data/default.nix           | 2 ++
- pkgs/development/python-modules/weblate-schemas/default.nix    | 2 ++
- 5 files changed, 11 insertions(+)
+Diff: https://github.com/WeblateOrg/weblate_schemas/compare/2026.4...2026.8
 
-diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index de0e669b4cca..e7b5a3ce55a3 100644
---- a/pkgs/development/python-modules/translate-toolkit/default.nix
-+++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -37,6 +37,8 @@ buildPythonPackage (finalAttrs: {
-   version = "3.19.11";
-   pyproject = true;
+Changelog: https://github.com/WeblateOrg/weblate_schemas/blob/2026.8/CHANGES.rst
+---
+ .../python-modules/weblate-schemas/default.nix         | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
+index 90f453231092..a4ad91ae5197 100644
+--- a/pkgs/development/python-modules/weblate-schemas/default.nix
++++ b/pkgs/development/python-modules/weblate-schemas/default.nix
+@@ -3,19 +3,18 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+-  fqdn,
+   jsonschema,
+-  rfc3987,
+-  strict-rfc3339,
+   fedora-messaging,
+   pytestCheckHook,
++  pytest-cov-stub,
+ }:
  
-+  # nixpkgs-update: no auto update
-+  # Only weblate uses this and we want to follow its version constraints
-   src = fetchFromGitHub {
-     owner = "translate";
-     repo = "translate";
-diff --git a/pkgs/development/python-modules/translation-finder/default.nix b/pkgs/development/python-modules/translation-finder/default.nix
-index f7bf943da299..79ee3e701f85 100644
---- a/pkgs/development/python-modules/translation-finder/default.nix
-+++ b/pkgs/development/python-modules/translation-finder/default.nix
-@@ -15,6 +15,8 @@ buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
+   pname = "weblate-schemas";
+-  version = "2026.4";
++  version = "2026.8";
  
-   pyproject = true;
- 
-+  # nixpkgs-update: no auto update
-+  # Only weblate uses this and we want to follow its version constraints
-   src = fetchFromGitHub {
-     owner = "WeblateOrg";
-     repo = "translation-finder";
-diff --git a/pkgs/development/python-modules/weblate-fonts/default.nix b/pkgs/development/python-modules/weblate-fonts/default.nix
-index f2285cde663e..e75d360f74bf 100644
---- a/pkgs/development/python-modules/weblate-fonts/default.nix
-+++ b/pkgs/development/python-modules/weblate-fonts/default.nix
-@@ -9,7 +9,10 @@ buildPythonPackage (finalAttrs: {
-   pname = "weblate-fonts";
-   version = "2026.1";
    pyproject = true;
 +  __structuredAttrs = true;
  
-+  # nixpkgs-update: no auto update
-+  # Only weblate uses this and we want to follow its version constraints
-   src = fetchFromGitHub {
-     owner = "WeblateOrg";
-     repo = "fonts";
-diff --git a/pkgs/development/python-modules/weblate-language-data/default.nix b/pkgs/development/python-modules/weblate-language-data/default.nix
-index 2b21cc849073..188f07bdef91 100644
---- a/pkgs/development/python-modules/weblate-language-data/default.nix
-+++ b/pkgs/development/python-modules/weblate-language-data/default.nix
-@@ -11,6 +11,8 @@ buildPythonPackage (finalAttrs: {
-   version = "2026.8";
-   pyproject = true;
- 
-+  # nixpkgs-update: no auto update
-+  # Only weblate uses this and we want to follow its version constraints
-   src = fetchFromGitHub {
-     owner = "WeblateOrg";
-     repo = "language-data";
-diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
-index 5de6969fd76b..90f453231092 100644
---- a/pkgs/development/python-modules/weblate-schemas/default.nix
-+++ b/pkgs/development/python-modules/weblate-schemas/default.nix
-@@ -17,6 +17,8 @@ buildPythonPackage (finalAttrs: {
- 
-   pyproject = true;
- 
-+  # nixpkgs-update: no auto update
-+  # Only weblate uses this and we want to follow its version constraints
-   src = fetchFromGitHub {
+   # nixpkgs-update: no auto update
+   # Only weblate uses this and we want to follow its version constraints
+@@ -23,7 +22,7 @@ buildPythonPackage (finalAttrs: {
      owner = "WeblateOrg";
      repo = "weblate_schemas";
+     tag = finalAttrs.version;
+-    hash = "sha256-OPuhRsUmVte54UPNna76N5Kbg1Tl7p8OdKbE6VHWcvg=";
++    hash = "sha256-0RiRD5CGzVSDE+83VYpZBQ4L6axmRrhnNQvQ1VChOLE=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -34,6 +33,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-cov-stub
+     fedora-messaging
+   ]
+   ++ jsonschema.optional-dependencies.format;
