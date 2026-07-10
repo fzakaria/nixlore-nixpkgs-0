@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/aliases.nix: Fix aliases introduced with lomiri-qt6
-Date: Fri, 10 Jul 2026 13:15:57 +0000
-Message-ID: <540308.c4935711026@nixpkgs.nixlore.dev>
-In-Reply-To: <540308@nixpkgs.nixlore.dev>
-References: <540308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rclone: 1.74.3 -> 1.74.4
+Date: Fri, 10 Jul 2026 13:16:46 +0000
+Message-ID: <540150.merged.1783689406@nixpkgs.nixlore.dev>
+In-Reply-To: <540150@nixpkgs.nixlore.dev>
+References: <540150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540308#issuecomment-4935711026
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540339
+Merged into release-26.05 as a0bb0d2228add78c615155c8bbb6b89fb5375d25.
