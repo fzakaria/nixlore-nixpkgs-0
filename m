@@ -1,66 +1,50 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] config.system.build.toplevel: Make assertions lazier
-Date: Fri, 10 Jul 2026 15:27:05 +0000
-Message-ID: <540403.patch.50e162966289@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/top-level: keep nix flake check catching failed assertions
+Date: Fri, 10 Jul 2026 15:27:06 +0000
+Message-ID: <540403.patch.cdecdcd37301@nixpkgs.nixlore.dev>
 In-Reply-To: <540403@nixpkgs.nixlore.dev>
 References: <540403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540403/commits/50e1629662890d4ba921f4a718ed093f4c89c869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540403/commits/cdecdcd3730147928afd1a8037c5ea8d847bc098
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evaluating the name attribute (e.g. in `nix flake show`) shouldn't
-trigger the instantiation of thousands of derivations, but checking
-the module system assertions as a dependency of the WHNF of `toplevel`
-causes that to happen. So move those assertions under an arbitrary
-non-name, non-meta attribute (obviously they will still be checked
-when actually instantiating the system).
+If we make toplevel its own type, we can make `nix flake check` continue
+to check and `nix flake show` fast.
 ---
- nixos/modules/system/activation/top-level.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/system/activation/top-level.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 7ada1c4ae29f..c374e45a66b0 100644
+index c374e45a66b0..e28154ef4849 100644
 --- a/nixos/modules/system/activation/top-level.nix
 +++ b/nixos/modules/system/activation/top-level.nix
-@@ -60,7 +60,8 @@ let
-       name = "nixos-system-${config.system.name}-${config.system.nixos.label}";
-       preferLocalBuild = true;
-       allowSubstitutes = false;
--      buildCommand = systemBuilder;
-+      # We handle assertions here so that merely evaluating the name attribute (e.g. in `nix flake show`) doesn't trigger heavy instantiations.
-+      buildCommand = lib.asserts.checkAssertWarn config.assertions config.warnings systemBuilder;
+@@ -156,7 +156,24 @@ in
  
-       systemd = config.systemd.package;
- 
-@@ -74,9 +75,6 @@ let
-     }
-   );
- 
--  # Handle assertions and warnings
--  baseSystemAssertWarn = lib.asserts.checkAssertWarn config.assertions config.warnings baseSystem;
--
-   # Replace runtime dependencies
-   system =
-     let
-@@ -84,7 +82,7 @@ let
-     in
-     if replacements == [ ] then
-       # Avoid IFD if possible, by sidestepping replaceDependencies if no replacements are specified.
--      baseSystemAssertWarn
-+      baseSystem
-     else
-       (pkgs.replaceDependencies.override {
-         replaceDirectDependencies = pkgs.replaceDirectDependencies.override {
-@@ -92,7 +90,7 @@ let
-         };
-       })
-         {
--          drv = baseSystemAssertWarn;
-+          drv = baseSystem;
-           inherit replacements cutoffPackages;
-         };
- 
+     system.build = {
+       toplevel = mkOption {
+-        type = types.package;
++        type = lib.mkOptionType {
++          name = "nixosToplevel";
++          description = "package";
++          descriptionClass = "noun";
++          # Only check for the existence of `drvPath` and `outPath` so that `nix flake show` is fast
++          check = x: x ? drvPath && x ? outPath;
++          merge =
++            loc: defs:
++            let
++              toplevel = lib.mergeOneOption loc defs;
++            in
++            toplevel
++            // {
++              # Check assertions when something asks about the type (e.g. `nix flake check`),
++              # leaving `name` cheap so that `nix flake show` is fast.
++              type = lib.asserts.checkAssertWarn config.assertions [ ] toplevel.type;
++            };
++        };
+         readOnly = true;
+         description = ''
+           This option contains the store path that typically represents a NixOS system.
