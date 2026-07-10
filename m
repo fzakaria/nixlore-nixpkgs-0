@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzx: 0.10.3 -> 0.10.4
-Date: Fri, 10 Jul 2026 20:20:37 +0000
-Message-ID: <540168.merged.1783714837@nixpkgs.nixlore.dev>
-In-Reply-To: <540168@nixpkgs.nixlore.dev>
-References: <540168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 3.5.3 -> 3.5.4
+Date: Fri, 10 Jul 2026 20:21:03 +0000
+Message-ID: <540277.merged.1783714863@nixpkgs.nixlore.dev>
+In-Reply-To: <540277@nixpkgs.nixlore.dev>
+References: <540277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540277
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 903f67aa0307ce0f08ab313a180947db4caeb66a.
+Merged into master as fcab9d93c028ff04e90ccf06f35648acaf9c4f46.
