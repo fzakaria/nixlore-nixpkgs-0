@@ -1,126 +1,111 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3: enable __structuredAttrs + strictDeps, cleanup
-Date: Fri, 10 Jul 2026 23:43:45 +0000
-Message-ID: <540340.c4940435794@nixpkgs.nixlore.dev>
-In-Reply-To: <540340@nixpkgs.nixlore.dev>
-References: <540340@nixpkgs.nixlore.dev>
+Subject: deluge: No module named pkg_resources
+Date: Fri, 10 Jul 2026 23:48:12 +0000
+Message-ID: <540545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540340#issuecomment-4940435794
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540545
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 540340`
-Commit: `b2df76a3ec458c4d4ded15ee9b9b0d7b4b83a9be`
+### Describe the bug
 
----
-### `x86_64-linux`
+`deluged` fails to start due to missing `pkg_resources`.
 
-  :fast_forward: 4 packages marked as broken and skipped:
+### Steps to reproduce
+```
+$ cat flake.nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/0bb7ec54c8483066ec9d7720e780a5caa71f8612";
 
-- firezone-server
-- firezone-server-api
-- firezone-server-domain
-- firezone-server-web
+  outputs = { self, nixpkgs }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      packages.${system} = {
+        default = pkgs.deluge;
+        deluge = pkgs.deluge;
+        setuptools = pkgs.python3Packages.setuptools;
+      };
 
-  :x: 1 package failed to build:
+      apps.${system}.deluged = {
+        type = "app";
+        program = "${pkgs.deluge}/bin/deluged";
+      };
+    };
+}
+$ nix run '.#deluge'
+Traceback (most recent call last):
+  File "/nix/store/jdjbrycfw9azf0a75hqxh500nn2hchvr-python3.14-deluge-gtk-2.2.0/bin/..deluge-gtk-wrapped-wrapped", line 9, in <module>
+    sys.exit(start())
+             ~~~~~^^
+  File "/nix/store/jdjbrycfw9azf0a75hqxh500nn2hchvr-python3.14-deluge-gtk-2.2.0/lib/python3.14/site-packages/deluge/ui/gtk3/__init__.py", line 63, in start
+    Gtk().start()
+    ~~~~~~~~~~~^^
+  File "/nix/store/jdjbrycfw9azf0a75hqxh500nn2hchvr-python3.14-deluge-gtk-2.2.0/lib/python3.14/site-packages/deluge/ui/gtk3/__init__.py", line 44, in start
+    from .gtkui import GtkUI
+  File "/nix/store/jdjbrycfw9azf0a75hqxh500nn2hchvr-python3.14-deluge-gtk-2.2.0/lib/python3.14/site-packages/deluge/ui/gtk3/gtkui.py", line 61, in <module>
+    from .pluginmanager import PluginManager
+  File "/nix/store/jdjbrycfw9azf0a75hqxh500nn2hchvr-python3.14-deluge-gtk-2.2.0/lib/python3.14/site-packages/deluge/ui/gtk3/pluginmanager.py", line 12, in <module>
+    import deluge.pluginmanagerbase
+  File "/nix/store/jdjbrycfw9azf0a75hqxh500nn2hchvr-python3.14-deluge-gtk-2.2.0/lib/python3.14/site-packages/deluge/pluginmanagerbase.py", line 16, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+Claude Opus 4.8 was used to build POC.
 
-- sonic-pi
+### Expected behaviour
 
-  :white_check_mark: 65 packages built:
+not crash
 
-- akkoma
-- beam27Packages.elvis-erlang
-- beam27Packages.erlfmt
-- beam27Packages.ex_doc
-- beam27Packages.expert
-- beam27Packages.lfe
-- beam27Packages.livebook
-- beam27Packages.pc
-- beam27Packages.rebar3
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- elvis-erlang (beam28Packages.elvis-erlang)
-- erlfmt (beam28Packages.erlfmt)
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.livebook
-- beam28Packages.pc
-- rebar3 (beam28Packages.rebar3)
-- beam28Packages.rebar3-nix
-- beam28Packages.rebar3-proper
-- beam29Packages.elvis-erlang
-- beam29Packages.erlfmt
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.livebook
-- beam29Packages.pc
-- beam29Packages.rebar3
-- beam29Packages.rebar3-nix
-- beam29Packages.rebar3-proper
-- beamMinimal27Packages.elvis-erlang
-- beamMinimal27Packages.erlfmt
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.lfe
-- beamMinimal27Packages.livebook
-- beamMinimal27Packages.pc
-- beamMinimal27Packages.rebar3
-- beamMinimal27Packages.rebar3-nix
-- beamMinimal27Packages.rebar3-proper
-- beamMinimal28Packages.elvis-erlang
-- beamMinimal28Packages.erlfmt
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal28Packages.pc
-- beamMinimal28Packages.rebar3
-- beamMinimal28Packages.rebar3-nix
-- beamMinimal28Packages.rebar3-proper
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- cl
-- ejabberd
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
-- wings
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.37, NixOS, 26.11 (Zokor), 26.11.20260629.b5aa0fb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Determinate Nix 3.21.1) 2.34.7`
+ - nixpkgs: `/nix/store/w8w3fia26p35xays42lixahnzigsl8dv-source`
+
+### Notify maintainers
 
 ---
 
-sonic-pi
-<pre>self-connect-mode is &quot;Don&#x27;t restrict self connect requests&quot;
-Cannot create RT messagebuffer thread: Operation not permitted (1)
-Retrying messagebuffer thread without RT scheduling
-Cannot create messagebuffer thread: Operation not permitted (1)
-Cannot create RT messagebuffer thread: Operation not permitted (1)
-Retrying messagebuffer thread without RT scheduling
-Cannot create messagebuffer thread: Operation not permitted (1)
-Cannot create RT messagebuffer thread: Operation not permitted (1)
-Retrying messagebuffer thread without RT scheduling
-Cannot create messagebuffer thread: Operation not permitted (1)
-Cannot lock down 107341340 byte memory area (Cannot allocate memory)
-Cannot create thread res = 1
-JackMessageBuffer::Create cannot start thread
-Cannot create message buffer
-Cannot create thread res = 1
-Cannot start thread
-JackServer::Start() failed with -1
-Failed to start server
-parallel: This job finished:
-jackd -rd dummy</pre>
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/540545
