@@ -1,27 +1,24 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vscode-extensions new: fuzzy-search,prettier-sql-vscode,vscode-thunder-client,vscode-versionlens
-Date: Fri, 10 Jul 2026 18:25:18 +0000
-Message-ID: <540448.c4938325234@nixpkgs.nixlore.dev>
-In-Reply-To: <540448@nixpkgs.nixlore.dev>
-References: <540448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/wivrn: Don't run service for system users
+Date: Fri, 10 Jul 2026 18:27:20 +0000
+Message-ID: <540470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540448#issuecomment-4938325234
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #538341.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 540448`
-Commit: `d77054469f468460ad0a8fb38b1a04805d061372`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.jacobdufault.fuzzy-search
+GitHub: https://github.com/NixOS/nixpkgs/pull/540470
+base-commit: 2b35450a66cf6ee8492099a6eb1903796965d32d
