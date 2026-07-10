@@ -1,21 +1,17 @@
-From: "fred-drake" <fred-drake@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] traceway-cli: init at 1.8.14
-Date: Thu, 09 Jul 2026 15:36:26 +0000
-Message-ID: <528966.c4926874660@nixpkgs.nixlore.dev>
-In-Reply-To: <528966@nixpkgs.nixlore.dev>
-References: <528966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: order tailscaled after network-online.target
+Date: Fri, 10 Jul 2026 02:39:26 +0000
+Message-ID: <529035.r4668155847@nixpkgs.nixlore.dev>
+In-Reply-To: <529035@nixpkgs.nixlore.dev>
+References: <529035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528966#issuecomment-4926874660
-X-GitHub-Login: fred-drake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529035#pullrequestreview-4668155847
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @SuperSandro2000 for taking the time to review this!
+Approved.
 
-- Cleaned up comments
-- Added `postInstall` gate with `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`
-- Squashed commits for upstream repo cleanliness
-
-Let me know if you have any questions!
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
