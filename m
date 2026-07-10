@@ -1,10 +1,12 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hyprland: allow root wrapper to be disabled
-Date: Fri, 10 Jul 2026 19:48:04 +0000
-Message-ID: <540487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hyprland: allow root wrapper to be disabled
+Date: Fri, 10 Jul 2026 19:48:05 +0000
+Message-ID: <540487.patch.7339f58dc43c@nixpkgs.nixlore.dev>
+In-Reply-To: <540487@nixpkgs.nixlore.dev>
+References: <540487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540487/commits/7339f58dc43c54bc46544d495605b4d5c6612514
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Closes https://github.com/NixOS/nixpkgs/issues/526193
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Users that do not want the wrapper should be able to opt out of it
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540487
-base-commit: 997d810af26dfd22cf1ec94133b104dff843d1eb
+ nixos/modules/programs/wayland/hyprland.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index cd041ad85f91..291fa744eca0 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -76,6 +76,16 @@ in
+         Enabled by default for Hyprland versions older than 0.41.2.
+       '';
+     };
++
++    rootWrapper.enable = lib.mkEnableOption null // {
++      description = ''
++        Whether to wrap the `Hyprland` binary and make it owned by the `root` user, and grant CAP_SYS_NICE.
++
++        Disable this option if you need environment variables like `TZDIR` to be preserved as the musl
++        wrapper automatically strips some of these variables.
++      '';
++      default = true;
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable (
+@@ -91,6 +101,7 @@ in
+         # Hyprland needs permissions to give itself SCHED_RR on startup:
+         # https://github.com/hyprwm/Hyprland/blob/main/src/init/initHelpers.cpp
+         security.wrappers.Hyprland = {
++          inherit (cfg.rootWrapper) enable;
+           owner = "root";
+           group = "root";
+           capabilities = "cap_sys_nice+ep";
