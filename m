@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "neonvoidx" <neonvoidx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.12.0 -> 12.13.0
-Date: Fri, 10 Jul 2026 15:52:16 +0000
-Message-ID: <540378.merged.1783698736@nixpkgs.nixlore.dev>
-In-Reply-To: <540378@nixpkgs.nixlore.dev>
-References: <540378@nixpkgs.nixlore.dev>
+Subject: Re: spicetify-cli: Issue with 2.44+ with spicetifyWrapper.js
+Date: Fri, 10 Jul 2026 15:52:36 +0000
+Message-ID: <540406.c4937092992@nixpkgs.nixlore.dev>
+In-Reply-To: <540406@nixpkgs.nixlore.dev>
+References: <540406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540378
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540406#issuecomment-4937092992
+X-GitHub-Login: neonvoidx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34c6ff9b4166f8dae0844db7f89d634894f16252.
+https://github.com/NixOS/nixpkgs/pull/540416
