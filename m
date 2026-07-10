@@ -1,63 +1,123 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] matrix-continuwuity: 0.5.10 -> 26.6.1
-Date: Fri, 10 Jul 2026 17:30:38 +0000
-Message-ID: <540449.patch.ad3d97426255@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/matrix-continuwuity: refactor to mautrix library
+Date: Fri, 10 Jul 2026 17:30:39 +0000
+Message-ID: <540449.patch.fe3454e664e7@nixpkgs.nixlore.dev>
 In-Reply-To: <540449@nixpkgs.nixlore.dev>
 References: <540449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540449/commits/ad3d97426255abeb146261dbf423c1ff3a21b6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540449/commits/fe3454e664e7c550ad7eecbd51a34cc0b0195f0c
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.6.1 and https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.6.0
-Changelog: https://forgejo.ellis.link/continuwuation/continuwuity/src/commit/v26.6.1/CHANGELOG.md
-Diff: https://forgejo.ellis.link/continuwuation/continuwuity/compare/v0.5.10...v26.6.1
+This is because [matrix-nio](https://github.com/matrix-nio/matrix-nio) is pretty dead, and does not seem to like the new continuwuity version with the new default v12 rooms.
+Mautrix is actively maintained and a good fit for basic testing of the client-server connection on NixOS.
 ---
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/tests/matrix/continuwuity.nix | 69 ++++++++++++++++-------------
+ 1 file changed, 37 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index 57ee2cd74ca2..6e7e99fcc997 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -23,13 +23,13 @@ let
-     }).overrideAttrs
-       (
-         final: old: {
--          version = "10.10.1";
-+          version = "11.1.1";
-           src = fetchFromGitea {
-             domain = "forgejo.ellis.link";
-             owner = "continuwuation";
-             repo = "rocksdb";
--            rev = "10.10.fb";
--            hash = "sha256-1ef75IDMs5Hba4VWEyXPJb02JyShy5k4gJfzGDhopRk=";
-+            rev = "3756b2b905e13216d8b56bcc783d814e7b073aff";
-+            hash = "sha256-rSv4fr2bf9JJwdodgeuPCuceeh7k97KVxrAOC0wyPQY=";
-           };
+diff --git a/nixos/tests/matrix/continuwuity.nix b/nixos/tests/matrix/continuwuity.nix
+index cf07293b1ab0..91571301661a 100644
+--- a/nixos/tests/matrix/continuwuity.nix
++++ b/nixos/tests/matrix/continuwuity.nix
+@@ -20,61 +20,66 @@ in
+       };
+       networking.firewall.allowedTCPPorts = [ 6167 ];
+     };
++
+     client =
+       { pkgs, ... }:
+       {
+         environment.systemPackages = [
+-          (pkgs.writers.writePython3Bin "do_test" { libraries = [ pkgs.python3Packages.matrix-nio ]; } ''
++          (pkgs.writers.writePython3Bin "do_test" { libraries = [ pkgs.python3Packages.mautrix ]; } ''
+             import asyncio
+-            import nio
++
++            from mautrix.client import Client
++            from mautrix.types import EventType, RoomFilter
  
-           patches = [ ];
-@@ -38,17 +38,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "0.5.10";
-+  version = "26.6.1";
  
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oevEGYlAK/rMJhm200CkwerT5oVak8sJj0Fa6r6+J/Q=";
-+    hash = "sha256-sfUxhBPf0P46Xf0lcZFDj23cuZ9apJDyTQPa97jlcSY=";
-   };
+             async def main() -> None:
+                 # Connect to continuwuity
+-                client = nio.AsyncClient("http://continuwuity:6167", "${user}")
++                client = Client(
++                    mxid="@${user}:${name}",
++                    base_url="http://continuwuity:6167",
++                )
  
--  cargoHash = "sha256-uvMiFURXxkLbbbwq4pG5hevsLZHQ1wVfTNvzQRTQWxE=";
-+  cargoHash = "sha256-Qmw9Xum+Osu/4kbVqJP79gbtimpV2P7SkCMuQWyBYxg=";
+                 # Log in as user alice
+-                response = await client.login("${pass}")
++                await client.login(password="${pass}")
  
-   nativeBuildInputs = [
-     pkg-config
+                 # Create a new room
+-                response = await client.room_create(federate=False)
+-                print("Matrix room create response:", response)
+-                assert isinstance(response, nio.RoomCreateResponse)
+-                room_id = response.room_id
++                room_id = await client.create_room()
++                print("Created room:", room_id)
+ 
+                 # Join the room
+-                response = await client.join(room_id)
+-                print("Matrix join response:", response)
+-                assert isinstance(response, nio.JoinResponse)
++                await client.join_room_by_id(room_id)
++                print("Joined room")
+ 
+                 # Send a message to the room
+-                response = await client.room_send(
+-                    room_id=room_id,
+-                    message_type="m.room.message",
+-                    content={
+-                        "msgtype": "m.text",
+-                        "body": "Hello continuwuity!"
+-                    }
+-                )
+-                print("Matrix room send response:", response)
+-                assert isinstance(response, nio.RoomSendResponse)
++                received = asyncio.Event()
++                msg = "Hello continuwuity!"
++
++                async def on_message(evt):
++                    if (
++                        evt.room_id != room_id
++                        or evt.sender != client.mxid
++                        or evt.type != EventType.ROOM_MESSAGE
++                    ):
++                        return
++
++                    assert evt.content.body == msg
++                    received.set()
++
++                client.add_event_handler(EventType.ROOM_MESSAGE, on_message)
++                sync_task = client.start(RoomFilter(rooms=[room_id]))
+ 
+-                # Sync responses
+-                response = await client.sync(timeout=30000)
+-                print("Matrix sync response:", response)
+-                assert isinstance(response, nio.SyncResponse)
++                await client.send_text(room_id, msg)
+ 
+-                # Check the message was received by continuwuity
+-                last_message = response.rooms.join[room_id].timeline.events[-1].body
+-                assert last_message == "Hello continuwuity!"
++                # Sync until message is received
++                await asyncio.wait_for(received.wait(), timeout=30)
+ 
+                 # Leave the room
+-                response = await client.room_leave(room_id)
+-                print("Matrix room leave response:", response)
+-                assert isinstance(response, nio.RoomLeaveResponse)
++                await client.leave_room(room_id)
++                print("Left room")
+ 
+                 # Close the client
+-                await client.close()
++                client.stop()
++                await sync_task
+ 
+ 
+             if __name__ == "__main__":
