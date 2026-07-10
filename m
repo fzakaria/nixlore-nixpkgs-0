@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cef-binary: 147.0.10 -> 149.0.5
-Date: Thu, 09 Jul 2026 11:22:47 +0000
-Message-ID: <522930.merged.1783596167@nixpkgs.nixlore.dev>
-In-Reply-To: <522930@nixpkgs.nixlore.dev>
-References: <522930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-gsl: 4.2.1 -> 4.2.2
+Date: Fri, 10 Jul 2026 11:01:16 +0000
+Message-ID: <522618.r4670814843@nixpkgs.nixlore.dev>
+In-Reply-To: <522618@nixpkgs.nixlore.dev>
+References: <522618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522930
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522618#pullrequestreview-4670814843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44dd7e2c67b8f0945ee5c9eb6ad200fa21ab9e9c.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
