@@ -1,61 +1,66 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] python3Packages.social-auth-app-django: 5.9.0 -> 6.0.1
-Date: Fri, 10 Jul 2026 13:54:39 +0000
-Message-ID: <540351.patch.9c48b5d069c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] python3Packages.drf-standardized-errors: 0.15.0 -> 0.16.0
+Date: Fri, 10 Jul 2026 13:54:40 +0000
+Message-ID: <540351.patch.82ab69a7c0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <540351@nixpkgs.nixlore.dev>
 References: <540351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/9c48b5d069c33b9b84652ceab2ed63f1e69a2fd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/82ab69a7c0f0f7f0fddf38084b2618f9aa673185
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-social-auth/social-app-django/compare/5.9.0...6.0.1
+Diff: https://github.com/ghazi-git/drf-standardized-errors/compare/v0.15.0...v0.16.0
 
-Changelog: https://github.com/python-social-auth/social-app-django/blob/6.0.1/CHANGELOG.md
+Changelog: https://github.com/ghazi-git/drf-standardized-errors/releases/tag/v0.16.0
 ---
- .../social-auth-app-django/default.nix             | 14 +++++++-------
+ .../drf-standardized-errors/default.nix            | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
-index b825aa5fcd14..e9143c991a24 100644
---- a/pkgs/development/python-modules/social-auth-app-django/default.nix
-+++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
-@@ -9,16 +9,17 @@
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/drf-standardized-errors/default.nix b/pkgs/development/python-modules/drf-standardized-errors/default.nix
+index e1b116229d15..689f17b01d94 100644
+--- a/pkgs/development/python-modules/drf-standardized-errors/default.nix
++++ b/pkgs/development/python-modules/drf-standardized-errors/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   flit-core,
+   django,
+   djangorestframework,
+@@ -13,16 +12,17 @@
+   django-filter,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "social-auth-app-django";
--  version = "5.9.0";
-+  version = "6.0.1";
+   pname = "drf-standardized-errors";
+-  version = "0.15.0";
++  version = "0.16.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-app-django";
--    tag = version;
--    hash = "sha256-kyiN7HblqN66Slrub2IphCXBBy6UKxd7PbVHkjuHzkI=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-5aZQcGPX93XITzJCgL+s5Jxep+qqVbYGvzMXDRpZXdY=";
+     owner = "ghazi-git";
+     repo = "drf-standardized-errors";
+-    tag = "v${version}";
+-    hash = "sha256-OM1bTqM3yQSPuerTrq5FKTf5eKpZsF6/QgupMtnnT4Q=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-M1wJIsrs4cimtG3bJloIycHnogEPFpvDRD+3u7Th9uQ=";
    };
  
-   build-system = [ setuptools ];
-@@ -40,11 +41,10 @@ buildPythonPackage rec {
-   '';
- 
+   build-system = [ flit-core ];
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
    meta = {
--    broken = lib.versionOlder django.version "5.1";
-     description = "Module for social authentication/registration mechanism";
-     homepage = "https://github.com/python-social-auth/social-app-django";
--    changelog = "https://github.com/python-social-auth/social-app-django/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/python-social-auth/social-app-django/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
+     description = "Standardize your DRF API error responses";
+     homepage = "https://github.com/ghazi-git/drf-standardized-errors";
+-    changelog = "https://github.com/ghazi-git/drf-standardized-errors/releases/tag/${src.tag}";
++    changelog = "https://github.com/ghazi-git/drf-standardized-errors/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ erictapen ];
    };
 -}
 +})
