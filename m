@@ -1,28 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.heretic-llm: fix build, bump
-Date: Fri, 10 Jul 2026 00:14:16 +0000
-Message-ID: <540135.c4930718154@nixpkgs.nixlore.dev>
-In-Reply-To: <540135@nixpkgs.nixlore.dev>
-References: <540135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: fix parenthesis in patch
+Date: Fri, 10 Jul 2026 00:19:50 +0000
+Message-ID: <540129.r4667643552@nixpkgs.nixlore.dev>
+In-Reply-To: <540129@nixpkgs.nixlore.dev>
+References: <540129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540135#issuecomment-4930718154
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540129#pullrequestreview-4667643552
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540135`
-Commit: `6100a7c743fc30c31a931aeae857bae4f8421588`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- heretic (python314Packages.heretic-llm)
-- python313Packages.heretic-llm
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
