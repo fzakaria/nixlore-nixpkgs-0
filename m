@@ -1,18 +1,24 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: fix eval on unsupported systems
-Date: Fri, 10 Jul 2026 10:20:17 +0000
-Message-ID: <540254.c4934337225@nixpkgs.nixlore.dev>
-In-Reply-To: <540254@nixpkgs.nixlore.dev>
-References: <540254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
+Date: Fri, 10 Jul 2026 10:22:59 +0000
+Message-ID: <540274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540254#issuecomment-4934337225
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540274
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not knowledgeable on platforms other than the main three, nor do I know what would be the right way to add support for them in nixpkgs.
-However, I feel like platforms than are known to work should at least be in `meta.platforms`.
+Bot-based backport to `release-26.05`, triggered by a label in #531569.
 
-If you have built it successfully on a `riscv64-linux` system I'm open to adding it, but I will not be able to provide any support for it. If you are willing, you can add yourself as a maintainer.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540274
+base-commit: e18a34406ccde52dbabcd51c221ea7675896e98a
