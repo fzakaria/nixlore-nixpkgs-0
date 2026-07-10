@@ -1,28 +1,51 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-regex: 2026.2.28.20260301 -> 2026.6.28.20260630
-Date: Fri, 10 Jul 2026 14:50:45 +0000
-Message-ID: <540212.r4672507076@nixpkgs.nixlore.dev>
-In-Reply-To: <540212@nixpkgs.nixlore.dev>
-References: <540212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.libmobility: 1.1.2 -> 1.2.0
+Date: Fri, 10 Jul 2026 14:50:47 +0000
+Message-ID: <540385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540212#pullrequestreview-4672507076
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540385
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Oh cool, this got unblocked! https://github.com/python/typeshed/issues/15517
+## Things done
 
-My previous attempt to bump setuptools:
-https://github.com/NixOS/nixpkgs/pull/512903
+Diff: https://github.com/stochasticHydroTools/libMobility/compare/v1.1.2...v1.2.0
+Changelog: https://github.com/stochasticHydroTools/libMobility/releases/tag/v1.2.0
 
-It finally happened: 
-https://github.com/NixOS/nixpkgs/commit/a0d82aa87667d55a44560f9f8e5e20d0660bf32e
-https://github.com/NixOS/nixpkgs/pull/521373
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-@NixOS/nixpkgs-merge-bot merge
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540385
+base-commit: dc29ee8fa098c86053cc8ef25594738f28be5b6b
