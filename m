@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ical: 13.3.0 -> 14.0.1, python3Packages.gcal-sync: 9.0.0 -> 9.1.0
-Date: Fri, 10 Jul 2026 00:30:32 +0000
-Message-ID: <540153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ical: 13.3.0 -> 14.0.1
+Date: Fri, 10 Jul 2026 00:30:33 +0000
+Message-ID: <540153.patch.081a12ac18b0@nixpkgs.nixlore.dev>
+In-Reply-To: <540153@nixpkgs.nixlore.dev>
+References: <540153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540153/commits/081a12ac18b09678b8bfc3572276e9ed1e4972d0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/allenporter/ical/compare/13.3.0...14.0.1
 
-Changelog:
-https://github.com/allenporter/ical/releases/tag/14.0.0
-https://github.com/allenporter/ical/releases/tag/14.0.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/allenporter/ical/releases/tag/14.0.0
+           https://github.com/allenporter/ical/releases/tag/14.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540153
-base-commit: fe8f441d40a73543a8f4203cc3b8eefc96342d97
+ pkgs/development/python-modules/ical/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+index 248514e869e9..584a9235ae6f 100644
+--- a/pkgs/development/python-modules/ical/default.nix
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   freezegun,
+   tzdata,
++  pdoc,
+   pydantic,
+   pytest-benchmark,
+   pytestCheckHook,
+@@ -15,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ical";
+-  version = "13.3.0";
++  version = "14.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "allenporter";
+     repo = "ical";
+     tag = finalAttrs.version;
+-    hash = "sha256-tyPD0z2wWND6b6TKe/uXH2N5HcaJifhV4gQS9GEAQxs=";
++    hash = "sha256-y+YKHSVPd1Lkkjty2xA1O4YKmXvE4c0yIASEhjV82xo=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     emoji
+     freezegun
++    pdoc
+     pytest-benchmark
+     pytestCheckHook
+     syrupy
