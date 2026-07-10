@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inxi: 3.3.40-1 -> 3.3.41-1
-Date: Fri, 10 Jul 2026 16:12:00 +0000
-Message-ID: <538586.merged.1783699920@nixpkgs.nixlore.dev>
-In-Reply-To: <538586@nixpkgs.nixlore.dev>
-References: <538586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lms: 3.74.0 -> 3.78.0
+Date: Fri, 10 Jul 2026 16:15:04 +0000
+Message-ID: <538749.merged.1783700104@nixpkgs.nixlore.dev>
+In-Reply-To: <538749@nixpkgs.nixlore.dev>
+References: <538749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538749
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619650e634def5c4b169e7693e6db04cea8dbfa5.
+Merged into master as ec0ca1678fb001785ea0ab2f849b0c382e8c81fe.
