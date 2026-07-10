@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] softmaker-{office,nx}: 1230 -> 1234
-Date: Fri, 10 Jul 2026 22:15:12 +0000
-Message-ID: <539915.merged.1783721712@nixpkgs.nixlore.dev>
-In-Reply-To: <539915@nixpkgs.nixlore.dev>
-References: <539915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsync: add ssh to $PATH
+Date: Fri, 10 Jul 2026 22:18:05 +0000
+Message-ID: <540051.rc3562288502@nixpkgs.nixlore.dev>
+In-Reply-To: <540051.rc3562058246@nixpkgs.nixlore.dev>
+References: <540051@nixpkgs.nixlore.dev> <540051.rc3562058246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539915
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540051#discussion_r3562288502
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 04d11653b8c95ab7f68022b7eaa2a868c96e024a.
+> diff --git a/nixos/modules/services/misc/rsync.nix b/nixos/modules/services/misc/rsync.nix
+> @@ -137,6 +137,7 @@ in
+>  
+>            services.${systemdName} = {
+>              inherit description;
+> +            path = [ pkgs.openssh ];
+
+Oh, yeah, that makes sense. Related:
+- #114824
