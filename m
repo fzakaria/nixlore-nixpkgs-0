@@ -1,17 +1,15 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.23.4 -> 0.23.5
-Date: Fri, 10 Jul 2026 10:56:50 +0000
-Message-ID: <539940.r4670790832@nixpkgs.nixlore.dev>
-In-Reply-To: <539940@nixpkgs.nixlore.dev>
-References: <539940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.142.5 -> 0.144.1
+Date: Fri, 10 Jul 2026 11:09:56 +0000
+Message-ID: <539632.c4934686593@nixpkgs.nixlore.dev>
+In-Reply-To: <539632@nixpkgs.nixlore.dev>
+References: <539632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539940#pullrequestreview-4670790832
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539632#issuecomment-4934686593
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JonasFranke <JonasFranke@users.noreply.github.com>
+I don't seem to have permission to link it from the Development sidebar, but I added a reference to the PR description
