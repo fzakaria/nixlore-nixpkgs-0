@@ -1,107 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-docs{,-frontend,-collaboration-server}: 5.3.0 -> 5.4.1
-Date: Fri, 10 Jul 2026 16:26:56 +0000
-Message-ID: <540424.patch.aec70e19631c@nixpkgs.nixlore.dev>
-In-Reply-To: <540424@nixpkgs.nixlore.dev>
-References: <540424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-authentication-service: fix loading of extraConfigFiles
+Date: Fri, 10 Jul 2026 16:27:48 +0000
+Message-ID: <540397.r4673206872@nixpkgs.nixlore.dev>
+In-Reply-To: <540397@nixpkgs.nixlore.dev>
+References: <540397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540424/commits/aec70e19631c8203d255eca0105900cbb8105b17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540397#pullrequestreview-4673206872
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/suitenumerique/docs/releases/tag/v5.4.0
-* https://github.com/suitenumerique/docs/releases/tag/v5.4.1
----
- .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
- pkgs/by-name/la/lasuite-docs-frontend/package.nix           | 6 +++---
- pkgs/by-name/la/lasuite-docs/package.nix                    | 6 +++---
- 3 files changed, 9 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index 1ad982520822..b93fe9205ce9 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -13,20 +13,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lasuite-docs-collaboration-server";
--  version = "5.3.0";
-+  version = "5.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GQAhCwtcp/9rSk1B1/EWL2jnfd46w1vikEMJeucD1bA=";
-+    hash = "sha256-Xomq2i1t1POgggcAR8FAWf+Lr0y6YOKGvANFOv/BH20=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/frontend";
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/src/frontend/yarn.lock";
--    hash = "sha256-6uZF4op81QzYCAogvlcyZAkJsCqs72scyLKc1bc2QBU=";
-+    hash = "sha256-r4uROroadFHALG8uHFPcvs8tCEdObx2rSVmxISxyyS8=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-index c14ae1a7986e..722711dd1bd4 100644
---- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-@@ -12,20 +12,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lasuite-docs-frontend";
--  version = "5.3.0";
-+  version = "5.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GQAhCwtcp/9rSk1B1/EWL2jnfd46w1vikEMJeucD1bA=";
-+    hash = "sha256-Xomq2i1t1POgggcAR8FAWf+Lr0y6YOKGvANFOv/BH20=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/frontend";
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/src/frontend/yarn.lock";
--    hash = "sha256-6uZF4op81QzYCAogvlcyZAkJsCqs72scyLKc1bc2QBU=";
-+    hash = "sha256-r4uROroadFHALG8uHFPcvs8tCEdObx2rSVmxISxyyS8=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index 98f84e289624..6584ead2daa5 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -11,12 +11,12 @@
-   yarnConfigHook,
- }:
- let
--  version = "5.3.0";
-+  version = "5.4.1";
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${version}";
--    hash = "sha256-GQAhCwtcp/9rSk1B1/EWL2jnfd46w1vikEMJeucD1bA=";
-+    hash = "sha256-Xomq2i1t1POgggcAR8FAWf+Lr0y6YOKGvANFOv/BH20=";
-   };
- 
-   mail-templates = stdenv.mkDerivation {
-@@ -29,7 +29,7 @@ let
- 
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${src}/src/mail/yarn.lock";
--      hash = "sha256-MYzADDcXHGieGkygmlbZQbYcS68NdKWyHYGgoSaqDO8=";
-+      hash = "sha256-miA1ysqNSaBZSb2B2uqTx1rea9R5/AgRfuCPr5X0bx8=";
-     };
- 
-     nativeBuildInputs = [
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
