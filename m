@@ -1,53 +1,81 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bundlerApp: use stdenvNoCC.mkDerivation + buildCommand
-Date: Fri, 10 Jul 2026 07:45:41 +0000
-Message-ID: <540237.patch.71b9cdf99076@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bundlerApp: format after transitioning to stdenvNoCC.mkDerivation
+Date: Fri, 10 Jul 2026 07:45:42 +0000
+Message-ID: <540237.patch.c69407ef642e@nixpkgs.nixlore.dev>
 In-Reply-To: <540237@nixpkgs.nixlore.dev>
 References: <540237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540237/commits/71b9cdf990766666b23a0d036f2328fafb1b8b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540237/commits/c69407ef642e4f1de51e3bedef8ae677dbe27767
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ruby-modules/bundler-app/default.nix            | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../ruby-modules/bundler-app/default.nix      | 50 +++++++++----------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/development/ruby-modules/bundler-app/default.nix b/pkgs/development/ruby-modules/bundler-app/default.nix
-index b4cde70bdce2..78e5eccd8005 100644
+index 78e5eccd8005..79465f09153c 100644
 --- a/pkgs/development/ruby-modules/bundler-app/default.nix
 +++ b/pkgs/development/ruby-modules/bundler-app/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-+  stdenvNoCC,
-   callPackage,
--  runCommand,
-   makeWrapper,
-   ruby,
- }@defs:
-@@ -77,7 +77,12 @@ let
-         // passthru;
-     };
- in
--runCommand basicEnv.name cmdArgs ''
-+stdenvNoCC.mkDerivation (
-+  finalAttrs:
-+  cmdArgs
-+  // {
-+    inherit (basicEnv) name;
-+    buildCommand = ''
-   mkdir -p $out/bin
-   ${(lib.concatMapStrings (x: "ln -s '${basicEnv}/bin/${x}' $out/bin/${x};\n") exes)}
-   ${
-@@ -105,4 +110,6 @@ runCommand basicEnv.name cmdArgs ''
-     done
-     compressManPages "''${!outputMan}"
-   ''}
--''
-+    '';
-+  }
-+)
+@@ -83,33 +83,33 @@ stdenvNoCC.mkDerivation (
+   // {
+     inherit (basicEnv) name;
+     buildCommand = ''
+-  mkdir -p $out/bin
+-  ${(lib.concatMapStrings (x: "ln -s '${basicEnv}/bin/${x}' $out/bin/${x};\n") exes)}
+-  ${
+-    (lib.concatMapStrings (
+-      s:
+-      "makeWrapper $out/bin/$(basename ${s}) $srcdir/${s} "
+-      + "--set BUNDLE_GEMFILE ${basicEnv.confFiles}/Gemfile "
+-      + "--unset BUNDLE_PATH "
+-      + "--set BUNDLE_FROZEN 1 "
+-      + "--set GEM_HOME ${basicEnv}/${ruby.gemPath} "
+-      + "--set GEM_PATH ${basicEnv}/${ruby.gemPath} "
+-      + "--chdir \"$srcdir\";\n"
+-    ) scripts)
+-  }
++      mkdir -p $out/bin
++      ${(lib.concatMapStrings (x: "ln -s '${basicEnv}/bin/${x}' $out/bin/${x};\n") exes)}
++      ${
++        (lib.concatMapStrings (
++          s:
++          "makeWrapper $out/bin/$(basename ${s}) $srcdir/${s} "
++          + "--set BUNDLE_GEMFILE ${basicEnv.confFiles}/Gemfile "
++          + "--unset BUNDLE_PATH "
++          + "--set BUNDLE_FROZEN 1 "
++          + "--set GEM_HOME ${basicEnv}/${ruby.gemPath} "
++          + "--set GEM_PATH ${basicEnv}/${ruby.gemPath} "
++          + "--chdir \"$srcdir\";\n"
++        ) scripts)
++      }
+ 
+-  ${lib.optionalString installManpages ''
+-    for section in {1..9}; do
+-      mandir="$out/share/man/man$section"
++      ${lib.optionalString installManpages ''
++        for section in {1..9}; do
++          mandir="$out/share/man/man$section"
+ 
+-      # See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ruby-modules/gem/default.nix#L184-L200
+-      # See: https://github.com/rubygems/rubygems/blob/7a7b234721c375874b7e22b1c5b14925b943f04e/bundler/lib/bundler.rb#L285-L291
+-      find -L ${basicEnv}/${ruby.gemPath}/${
+-        lib.optionalString (basicEnv.gemType == "git" || basicEnv.gemType == "url") "bundler/"
+-      }gems/${basicEnv.name} \( -wholename "*/man/*.$section" -o -wholename "*/man/man$section/*.$section" \) -print -execdir mkdir -p $mandir \; -execdir cp '{}' $mandir \;
+-    done
+-    compressManPages "''${!outputMan}"
+-  ''}
++          # See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ruby-modules/gem/default.nix#L184-L200
++          # See: https://github.com/rubygems/rubygems/blob/7a7b234721c375874b7e22b1c5b14925b943f04e/bundler/lib/bundler.rb#L285-L291
++          find -L ${basicEnv}/${ruby.gemPath}/${
++            lib.optionalString (basicEnv.gemType == "git" || basicEnv.gemType == "url") "bundler/"
++          }gems/${basicEnv.name} \( -wholename "*/man/*.$section" -o -wholename "*/man/man$section/*.$section" \) -print -execdir mkdir -p $mandir \; -execdir cp '{}' $mandir \;
++        done
++        compressManPages "''${!outputMan}"
++      ''}
+     '';
+   }
+ )
