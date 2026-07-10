@@ -1,17 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bambu-studio-open and open-bamboo-networking: init
-Date: Fri, 10 Jul 2026 15:28:34 +0000
-Message-ID: <539750.r4672651992@nixpkgs.nixlore.dev>
-In-Reply-To: <539750@nixpkgs.nixlore.dev>
-References: <539750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
+Date: Fri, 10 Jul 2026 15:38:35 +0000
+Message-ID: <540017.c4936972404@nixpkgs.nixlore.dev>
+In-Reply-To: <540017@nixpkgs.nixlore.dev>
+References: <540017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539750#pullrequestreview-4672651992
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017#issuecomment-4936972404
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+```
+E               PermissionError: [Errno 13] Permission denied: '/tmp/not-too-long/nixos-rebuild.trmrtzz5'
+```
 
-I also saw 84448cc42330ee767defb0bced659e6a2d3a7c76 in this PR, which is duplicated work of #539738. I would recommended closing another PR and update this PR title instead. (Dependency can be init in the same pr as their dependant :D)
+Huh, interesting, this definitely seems to be a sandbox issue. For some reason it seems that the sandbox in macOS doesn't allow writing in `/tmp`?
