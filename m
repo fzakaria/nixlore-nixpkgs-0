@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: add Darwin app bundle support
-Date: Thu, 09 Jul 2026 16:44:14 +0000
-Message-ID: <521962.c4927474586@nixpkgs.nixlore.dev>
-In-Reply-To: <521962@nixpkgs.nixlore.dev>
-References: <521962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.95 -> 0.11.106
+Date: Fri, 10 Jul 2026 18:55:31 +0000
+Message-ID: <522014.c4938545811@nixpkgs.nixlore.dev>
+In-Reply-To: <522014@nixpkgs.nixlore.dev>
+References: <522014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521962#issuecomment-4927474586
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522014#issuecomment-4938545811
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is everyone happy? I just fixed the conflicts, so it should be good to go!
+@NixOS/nixpkgs-merge-bot merge
