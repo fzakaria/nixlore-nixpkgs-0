@@ -1,15 +1,15 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Fri, 10 Jul 2026 22:10:51 +0000
-Message-ID: <539810.c4939930724@nixpkgs.nixlore.dev>
-In-Reply-To: <539810@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixl: 1.3.0 -> 1.3.1
+Date: Fri, 10 Jul 2026 22:10:55 +0000
+Message-ID: <539649.merged.1783721455@nixpkgs.nixlore.dev>
+In-Reply-To: <539649@nixpkgs.nixlore.dev>
+References: <539649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4939930724
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539649
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, I'll see if I'm able to write a cosmic test for this change
+Merged into master as 36d1474b8742e7400aafe97603e21288869b3be7.
