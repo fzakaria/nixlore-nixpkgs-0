@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] freqtrade: init at 2026.10, init module
-Date: Fri, 10 Jul 2026 01:53:23 +0000
-Message-ID: <540082.c4931247306@nixpkgs.nixlore.dev>
-In-Reply-To: <540082@nixpkgs.nixlore.dev>
-References: <540082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immichframe: add version attribute
+Date: Fri, 10 Jul 2026 02:04:36 +0000
+Message-ID: <540097.rc3555934942@nixpkgs.nixlore.dev>
+In-Reply-To: <540097.rc3554752516@nixpkgs.nixlore.dev>
+References: <540097@nixpkgs.nixlore.dev> <540097.rc3554752516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540082#issuecomment-4931247306
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540097#discussion_r3555934942
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/im/immichframe/package.nix b/pkgs/by-name/im/immichframe/package.nix
+> @@ -50,6 +50,9 @@ let
+> [...]
+>  writeShellApplication {
+>    name = "ImmichFrame";
+> +  derivationArgs = {
+> +    inherit version;
+> +  };
+>  
+>    text = ''
+>      cd ${frontend}
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7207
+Let's discuss that in the relevant PR instead.
