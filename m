@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sadorowo" <sadorowo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isa-l: 2.32.0 -> 2.32.1
-Date: Fri, 10 Jul 2026 15:18:19 +0000
-Message-ID: <537327.merged.1783696699@nixpkgs.nixlore.dev>
-In-Reply-To: <537327@nixpkgs.nixlore.dev>
-References: <537327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/matrix-authentication-service: fix extra config file loading
+Date: Fri, 10 Jul 2026 15:24:10 +0000
+Message-ID: <537261.c4936845500@nixpkgs.nixlore.dev>
+In-Reply-To: <537261@nixpkgs.nixlore.dev>
+References: <537261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537327
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537261#issuecomment-4936845500
+X-GitHub-Login: sadorowo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c02559f1f077d8889c8af001560e7f5ac581a70f.
+> So just replacing `$CREDENTIALS_DIRECTORY` by `%d` would be enough ?
+
+Yeah it's enough, I just tested it on my hardware. PR is here
