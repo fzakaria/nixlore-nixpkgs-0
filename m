@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/immichframe: harden and fix tests
-Date: Fri, 10 Jul 2026 19:23:38 +0000
-Message-ID: <540256.c4938766621@nixpkgs.nixlore.dev>
-In-Reply-To: <540256@nixpkgs.nixlore.dev>
-References: <540256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dashy-ui: 4.0.7 -> 4.4.2
+Date: Fri, 10 Jul 2026 19:24:40 +0000
+Message-ID: <540213.merged.1783711480@nixpkgs.nixlore.dev>
+In-Reply-To: <540213@nixpkgs.nixlore.dev>
+References: <540213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256#issuecomment-4938766621
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540213
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS test actually worked for me at 651e439f9d9efc27afbc43112728943bcb51b5f0.
+Merged into release-26.05 as 6c5a460a43100df6a9bf155db724b29fafb61dd6.
