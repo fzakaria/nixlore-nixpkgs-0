@@ -1,68 +1,50 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pdfding: 1.9.0 -> 1.10.0
-Date: Fri, 10 Jul 2026 02:27:32 +0000
-Message-ID: <540184.patch.7694f305d4d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.pdfding.s3-backup: fix test
+Date: Fri, 10 Jul 2026 02:27:33 +0000
+Message-ID: <540184.patch.656f072b88e8@nixpkgs.nixlore.dev>
 In-Reply-To: <540184@nixpkgs.nixlore.dev>
 References: <540184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540184/commits/7694f305d4d9f0263961b00ccec6ed86859ee369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540184/commits/656f072b88e8f1c82b038265232bfade43ae8e97
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mrmn2/PdfDing/compare/v1.9.0...v1.10.0
-Changelog: https://github.com/mrmn2/PdfDing/releases/tag/v1.10.0
-
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/pd/pdfding/frontend.nix | 2 +-
- pkgs/by-name/pd/pdfding/package.nix  | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/web-apps/pdfding/s3-backups.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
-index 2f561bf59dd6..5a1c5566b523 100644
---- a/pkgs/by-name/pd/pdfding/frontend.nix
-+++ b/pkgs/by-name/pd/pdfding/frontend.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "pdfding-${finalAttrs.version}-npm-deps";
--    hash = "sha256-fxhDP/kyDfL1uiZCUNr2Cd6vDnyb9V+gTSNPyjSIm18=";
-+    hash = "sha256-TDX2xoHj07aUeuLPt/TlgkdRdTiv3fNbriChzEB4EXk=";
-   };
+diff --git a/nixos/tests/web-apps/pdfding/s3-backups.nix b/nixos/tests/web-apps/pdfding/s3-backups.nix
+index a3955c968b0d..5a1184b1aea4 100644
+--- a/nixos/tests/web-apps/pdfding/s3-backups.nix
++++ b/nixos/tests/web-apps/pdfding/s3-backups.nix
+@@ -31,7 +31,7 @@ in
+           backup.schedule = "*/1 * * * *";
+           backup.endpoint = "[::]:3900";
+           extraEnvironment.BACKUP_BUCKET_NAME = "pdfding-bucket";
+-          extraEnvironment.BACKUP_REGION = "garage";
++          extraEnvironment.BACKUP_REGION = "us-east-1";
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index 76dbeefde5a5..c5657c801ce9 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -12,12 +12,12 @@ let
- in
- python.pkgs.buildPythonPackage (finalAttrs: {
-   pname = "pdfding";
--  version = "1.9.0";
-+  version = "1.10.0";
-   src = fetchFromGitHub {
-     owner = "mrmn2";
-     repo = "PdfDing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r3hO92iriQ/0KDl+D/0j5RoneTTCDmt8m4e7ugzyOPs=";
-+    hash = "sha256-C1osj8V9+z3ahl4+zUtyI22GMtSgNLzfdGttL7gPDvY=";
-   };
-   pyproject = true;
+           envFiles = [ pdfding-s3-keys ];
+           installTestHelpers = true;
+@@ -48,7 +48,7 @@ in
+             rpc_secret = "5c1915fa04d0b6739675c61bf5907eb0fe3d9c69850c83820f51b4d25d13868c";
  
-@@ -132,11 +132,11 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-   '';
- 
-   pythonRelaxDeps = [
-+    "django"
-     "gunicorn"
-     "huey"
-     "nh3"
-     "psycopg2-binary"
--    "pypdf"
-     "pypdfium2"
-   ];
- 
+             s3_api = {
+-              s3_region = "garage";
++              s3_region = "us-east-1";
+               api_bind_addr = "[::]:3900";
+               root_domain = ".s3.garage";
+             };
+@@ -140,7 +140,7 @@ in
+           -F "description=" \
+           -F "collection=1" \
+           -F "use_file_name=on" \
+-          -F "name=test-upload" \
++          -F "name=dummy" \
+           -F "file=@{test_pdf};type=application/pdf" \
+           -F "csrfmiddlewaretoken=$csrf_token" \
+           -H "Referer: {endpoint}/pdf/add" \
