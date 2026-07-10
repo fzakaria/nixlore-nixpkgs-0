@@ -1,51 +1,49 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.simanneal: migrate to pyproject
-Date: Fri, 10 Jul 2026 08:08:18 +0000
-Message-ID: <540240.c4933320049@nixpkgs.nixlore.dev>
-In-Reply-To: <540240@nixpkgs.nixlore.dev>
-References: <540240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qlmarkdown: init at 1.5.2
+Date: Fri, 10 Jul 2026 08:09:52 +0000
+Message-ID: <540241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540240#issuecomment-4933320049
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540241
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This PR adds [QLMarkdown](https://github.com/sbarex/QLMarkdown), a macOS Quick Look extension and CLI for Markdown previews, packaged from the upstream signed binary release.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 540240`
-Commit: [`eaa544a9f93bbc1433ce230d83cb41d452ef9fe3`](https://github.com/NixOS/nixpkgs/commit/eaa544a9f93bbc1433ce230d83cb41d452ef9fe3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eaa544a9f93bbc1433ce230d83cb41d452ef9fe3..pull/540240/head))
-Merge: [`96ef6cb16d9627c246250e9c14ec7dcdc341e601`](https://github.com/NixOS/nixpkgs/commit/96ef6cb16d9627c246250e9c14ec7dcdc341e601)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29078349177/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.simanneal
-- python314Packages.simanneal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.simanneal
-- python314Packages.simanneal
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.simanneal
-- python314Packages.simanneal
+GitHub: https://github.com/NixOS/nixpkgs/pull/540241
+base-commit: 273fe07ad0a4c6a1163fed6ff08ee1d0b11def2f
