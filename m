@@ -1,17 +1,17 @@
-From: "Nikitf777" <Nikitf777@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: remove runtime dependency on .NET SDK
-Date: Fri, 10 Jul 2026 18:12:32 +0000
-Message-ID: <539798.c4938225303@nixpkgs.nixlore.dev>
-In-Reply-To: <539798@nixpkgs.nixlore.dev>
-References: <539798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.3.20 -> 0.3.21
+Date: Fri, 10 Jul 2026 18:14:25 +0000
+Message-ID: <539614.r4673954264@nixpkgs.nixlore.dev>
+In-Reply-To: <539614@nixpkgs.nixlore.dev>
+References: <539614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539798#issuecomment-4938225303
-X-GitHub-Login: Nikitf777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539614#pullrequestreview-4673954264
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does this work? Does it expect the project to have a global.json with the SDK version, or is it configured in godot somehow?
+Approved.
 
-Yes, it uses global.json. Godot creates a normal .NET project and builds it with the `dotnet` CLI.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
