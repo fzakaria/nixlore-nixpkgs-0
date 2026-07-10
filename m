@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "alexeyabel" <alexeyabel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_carapace_1.6.3_=E2=86=92_1.7.1?=
-Date: Thu, 09 Jul 2026 06:35:20 +0000
-Message-ID: <534497.closed.1783578920@nixpkgs.nixlore.dev>
-In-Reply-To: <534497@nixpkgs.nixlore.dev>
-References: <534497@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: stops decrypting local volumes after only 2 tries
+Date: Fri, 10 Jul 2026 15:19:50 +0000
+Message-ID: <534360.c4936807699@nixpkgs.nixlore.dev>
+In-Reply-To: <534360@nixpkgs.nixlore.dev>
+References: <534360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534497
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534360#issuecomment-4936807699
+X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the info @Pulsar33550336. I think regardless of what package is causing this, NixOS as an operating system should change the default values to avoid very frustrating experiences for their users.
