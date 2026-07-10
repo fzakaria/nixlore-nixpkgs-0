@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 1.29.0 -> 1.43.0
-Date: Fri, 10 Jul 2026 09:21:15 +0000
-Message-ID: <540226.reopened.1783675275@nixpkgs.nixlore.dev>
-In-Reply-To: <540226@nixpkgs.nixlore.dev>
-References: <540226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steelix: build grammars from source
+Date: Fri, 10 Jul 2026 09:23:18 +0000
+Message-ID: <540253.c4933901834@nixpkgs.nixlore.dev>
+In-Reply-To: <540253@nixpkgs.nixlore.dev>
+References: <540253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540226
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253#issuecomment-4933901834
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The build failure is expected, as I said in the description.
