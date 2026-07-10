@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dashy-ui: 4.0.7 -> 4.4.2
-Date: Fri, 10 Jul 2026 19:19:27 +0000
-Message-ID: <540213.c4938737392@nixpkgs.nixlore.dev>
-In-Reply-To: <540213@nixpkgs.nixlore.dev>
-References: <540213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.55.1 -> 1.56.0
+Date: Fri, 10 Jul 2026 19:20:00 +0000
+Message-ID: <540268.c4938741130@nixpkgs.nixlore.dev>
+In-Reply-To: <540268@nixpkgs.nixlore.dev>
+References: <540268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540213#issuecomment-4938737392
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540268#issuecomment-4938741130
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you
+It may take several hours because it has to rebuild between 10 and 100 packages on Linux
