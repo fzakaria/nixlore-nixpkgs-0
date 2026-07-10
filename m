@@ -1,21 +1,38 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immichframe: refactor into one derivation, 1.0.33.0 -> 1.0.35.0
-Date: Fri, 10 Jul 2026 18:31:45 +0000
-Message-ID: <540204.r4674061635@nixpkgs.nixlore.dev>
-In-Reply-To: <540204@nixpkgs.nixlore.dev>
-References: <540204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: fix build on Darwin
+Date: Fri, 10 Jul 2026 18:33:39 +0000
+Message-ID: <540463.c4938384392@nixpkgs.nixlore.dev>
+In-Reply-To: <540463@nixpkgs.nixlore.dev>
+References: <540463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540204#pullrequestreview-4674061635
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540463#issuecomment-4938384392
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR, @dotlambda!
+## :white_check_mark: `nixpkgs-review` result
 
-This is not a blocking comment. You've already got a shipit, and I'm not trying to hold that up.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Could someone explain to me why this is preferable? I'm of the opinion that smaller, more targeted derivations is preferable. With this change, we're now putting both the dotnet tooling and the nodejs derivation in a single build sandbox: increasing the changes of them fighting over something, and making iteration slower if you're just tweaking the backend or the frontend. I know this isn't a multiple-output derivation, but I interpret [this part of the nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#chap-multiple-output) as saying the same thing ("smaller, more targeted derivations are preferable if it's not too much work"):
+Command: `nixpkgs-review pr 540463`
+Commit: [`fe2b4ffcda4b9af1092d37845d074ce1faa713fd`](https://github.com/NixOS/nixpkgs/commit/fe2b4ffcda4b9af1092d37845d074ce1faa713fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe2b4ffcda4b9af1092d37845d074ce1faa713fd..pull/540463/head))
+Merge: [`12875c28ca1cbbd0a597722f016e9a197e73989f`](https://github.com/NixOS/nixpkgs/commit/12875c28ca1cbbd0a597722f016e9a197e73989f)
 
-> The reduction effects could be instead achieved by building the parts in completely separate derivations. That would often additionally reduce build-time closures, but it tends to be much harder to write such derivations, as build systems typically assume all parts are being built at once. This compromise approach of single source package producing multiple binary packages is also utilized often by rpm and deb.
+Triggered by @mnixry (32300164)
+Logs: https://github.com/mnixry/nixpkgs-review-gha/actions/runs/29113019682/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- starship
