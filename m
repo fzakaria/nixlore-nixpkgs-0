@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.138 -> 0.9.140
-Date: Fri, 10 Jul 2026 07:04:44 +0000
-Message-ID: <539927.c4932845169@nixpkgs.nixlore.dev>
-In-Reply-To: <539927@nixpkgs.nixlore.dev>
-References: <539927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espflash: 4.4.0 -> 4.5.0
+Date: Fri, 10 Jul 2026 07:04:52 +0000
+Message-ID: <540027.c4932846131@nixpkgs.nixlore.dev>
+In-Reply-To: <540027@nixpkgs.nixlore.dev>
+References: <540027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539927#issuecomment-4932845169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540027#issuecomment-4932846131
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
