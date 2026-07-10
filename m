@@ -1,15 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noctalia-greeter: init at 1.0.0
-Date: Fri, 10 Jul 2026 21:02:47 +0000
-Message-ID: <529623.c4939516116@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 22:10:24 +0000
+Message-ID: <529623.c4939928225@nixpkgs.nixlore.dev>
 In-Reply-To: <529623@nixpkgs.nixlore.dev>
 References: <529623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529623#issuecomment-4939516116
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529623#issuecomment-4939928225
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using the noctalia-greeter Nix flake, along with the included NixOS module. Are there any issues porting that module to Nixpkgs?
+No, just haven't included it directly in this PR yet. I've made a TODO PR: https://github.com/NixOS/nixpkgs/pull/540530
