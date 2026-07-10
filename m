@@ -1,17 +1,18 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: 0.10.2 -> 0.11.0
-Date: Fri, 10 Jul 2026 10:18:45 +0000
-Message-ID: <540228.r4670561796@nixpkgs.nixlore.dev>
-In-Reply-To: <540228@nixpkgs.nixlore.dev>
-References: <540228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: fix eval on unsupported systems
+Date: Fri, 10 Jul 2026 10:20:17 +0000
+Message-ID: <540254.c4934337225@nixpkgs.nixlore.dev>
+In-Reply-To: <540254@nixpkgs.nixlore.dev>
+References: <540254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540228#pullrequestreview-4670561796
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540254#issuecomment-4934337225
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm not knowledgeable on platforms other than the main three, nor do I know what would be the right way to add support for them in nixpkgs.
+However, I feel like platforms than are known to work should at least be in `meta.platforms`.
 
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+If you have built it successfully on a `riscv64-linux` system I'm open to adding it, but I will not be able to provide any support for it. If you are willing, you can add yourself as a maintainer.
