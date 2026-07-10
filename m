@@ -1,12 +1,12 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] rPackages.TDA: fix dependencies
-Date: Fri, 10 Jul 2026 20:13:54 +0000
-Message-ID: <540492.patch.902a40cd5e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] rPackages.VBLPCM: add comment
+Date: Fri, 10 Jul 2026 20:13:55 +0000
+Message-ID: <540492.patch.35f9801575ad@nixpkgs.nixlore.dev>
 In-Reply-To: <540492@nixpkgs.nixlore.dev>
 References: <540492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/902a40cd5e6bb7b9de10368ac73b0fe490f7fdea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540492/commits/35f9801575ad7195f67af2c6699adea679526dbc
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 5a513dfbeee9..6f2d69416855 100644
+index 6f2d69416855..0fd61270e1a3 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -497,7 +497,6 @@ let
-     SimInf = [ pkgs.gsl ]; # for gsl-config
+@@ -498,7 +498,7 @@ let
      SuperGauss = [ pkgs.pkg-config ];
      SymTS = [ pkgs.gsl ]; # for gsl-config
--    TDA = [ pkgs.gmp ];
      V8 = [ pkgs.pkg-config ];
-     VBLPCM = [ pkgs.gsl ];
+-    VBLPCM = [ pkgs.gsl ];
++    VBLPCM = [ pkgs.gsl ]; # for gsl-config
      XBRL = with pkgs; [
-@@ -1177,6 +1176,7 @@ let
-     SuperGauss = [ pkgs.fftw ];
-     SynExtend = [ pkgs.zlib.dev ];
-     TAQMNGR = [ pkgs.zlib ];
-+    TDA = [ pkgs.gmp ];
-     TransView = with pkgs; [
-       xz.dev
-       bzip2.dev
+       zlib
+       libxml2.dev
