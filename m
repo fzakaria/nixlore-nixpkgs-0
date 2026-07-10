@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] watt: init at 1.2.0
-Date: Thu, 09 Jul 2026 22:38:39 +0000
-Message-ID: <530895.c4930185333@nixpkgs.nixlore.dev>
-In-Reply-To: <530895@nixpkgs.nixlore.dev>
-References: <530895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 1.2.1 -> 1.7.0
+Date: Fri, 10 Jul 2026 12:33:10 +0000
+Message-ID: <530725.c4935283619@nixpkgs.nixlore.dev>
+In-Reply-To: <530725@nixpkgs.nixlore.dev>
+References: <530725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895#issuecomment-4930185333
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530725#issuecomment-4935283619
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7206
+@mdaniels5757 can you maybe take a look? The PR is a month old, I bumped the version manually twice and the last one seems to have a CVE fix.
