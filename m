@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mdns-scanner: 0.27.3 -> 0.27.4
-Date: Fri, 10 Jul 2026 21:47:16 +0000
-Message-ID: <540522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdns-scanner: 0.27.3 -> 0.27.4
+Date: Fri, 10 Jul 2026 21:47:17 +0000
+Message-ID: <540522.patch.8f67afe320d4@nixpkgs.nixlore.dev>
+In-Reply-To: <540522@nixpkgs.nixlore.dev>
+References: <540522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540522/commits/8f67afe320d416ef8d310aedd92c7999bfc1fd21
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539860.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 06c16ebab7a65da8cb19b082c4474ab706dfcaae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540522
-base-commit: 1e06d4576100ce78d4587b257227577d9520c588
+ pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
+index 34ab0e9b72ab..583cce0b15a5 100644
+--- a/pkgs/by-name/md/mdns-scanner/package.nix
++++ b/pkgs/by-name/md/mdns-scanner/package.nix
+@@ -7,7 +7,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdns-scanner";
+-  version = "0.27.3";
++  version = "0.27.4";
+ 
+   __structuredAttrs = true;
+ 
+@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "CramBL";
+     repo = "mdns-scanner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-daJEiYOF1N2m4zVbsBuRl8KGrDs62GGDP9lCok9r/3w=";
++    hash = "sha256-oEXqaatURQxLnWY1086Gf6AJDpc6q+4Yreffsw2egEI=";
+   };
+ 
+-  cargoHash = "sha256-eCB5nVEucMFX/wz9zrAKO9d3yI7BK/URpjlU39Y4g4I=";
++  cargoHash = "sha256-lRxGqNIctckQZioP2jjMEjSyLUlI0wN9nIv0ym3YCrI=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
