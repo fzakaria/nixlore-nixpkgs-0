@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyhomee: 1.4.1 -> 1.4.2
-Date: Fri, 10 Jul 2026 22:26:41 +0000
-Message-ID: <540534.patch.32b6e195a6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <540534@nixpkgs.nixlore.dev>
-References: <540534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: set strictDeps to test rebuilds (don't merge!)
+Date: Fri, 10 Jul 2026 22:30:04 +0000
+Message-ID: <540533.r4675361634@nixpkgs.nixlore.dev>
+In-Reply-To: <540533@nixpkgs.nixlore.dev>
+References: <540533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540534/commits/32b6e195a6d6e2c0558c231a8565466f8afffa4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540533#pullrequestreview-4675361634
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhomee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/pyhomee/default.nix b/pkgs/development/python-modules/pyhomee/default.nix
-index 89393645b849..e445ca1c52b2 100644
---- a/pkgs/development/python-modules/pyhomee/default.nix
-+++ b/pkgs/development/python-modules/pyhomee/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyhomee";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Taraman17";
-     repo = "pyHomee";
-     tag = "v${version}";
--    hash = "sha256-SH31V/9Z1fw63K7SLQeBQcpQ0DnDVOrngggBNsG5Kk4=";
-+    hash = "sha256-9oXMDvYN43qNbzNlbkEjBekmmRyHIOKgYUXpI2W3jdo=";
-   };
- 
-   build-system = [ setuptools ];
+The PR's base branch is set to `master`, but this PR causes 77369 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
