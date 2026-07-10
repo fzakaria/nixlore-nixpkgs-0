@@ -1,65 +1,15 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slint-viewer: add required runtime dependencies
-Date: Fri, 10 Jul 2026 18:44:07 +0000
-Message-ID: <540474.patch.84c6bf6777aa@nixpkgs.nixlore.dev>
-In-Reply-To: <540474@nixpkgs.nixlore.dev>
-References: <540474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immichframe: refactor into one derivation, 1.0.33.0 -> 1.0.35.0
+Date: Fri, 10 Jul 2026 18:44:17 +0000
+Message-ID: <540204.c4938459658@nixpkgs.nixlore.dev>
+In-Reply-To: <540204@nixpkgs.nixlore.dev>
+References: <540204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540474/commits/84c6bf6777aaab66a60d8e3d2cb3dc5fba598aa2
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540204#issuecomment-4938459658
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slint-viewer/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/pkgs/by-name/sl/slint-viewer/package.nix b/pkgs/by-name/sl/slint-viewer/package.nix
-index a9a19355bdc4..7b4a4940d7ad 100644
---- a/pkgs/by-name/sl/slint-viewer/package.nix
-+++ b/pkgs/by-name/sl/slint-viewer/package.nix
-@@ -1,13 +1,20 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchCrate,
- 
-   fontconfig,
-   libGL,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-   pkg-config,
-   qt6,
-+  wayland,
- 
-+  autoPatchelfHook,
-   nix-update-script,
-   versionCheckHook,
- }:
-@@ -30,10 +37,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
-+    autoPatchelfHook
-     pkg-config
-     qt6.wrapQtAppsHook
-   ];
- 
-+  # stolen from the surfer package
-+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
-+    libGL
-+    libx11
-+    libxcursor
-+    libxi
-+    libxkbcommon
-+    wayland
-+  ];
-+
-   # There are no tests
-   doCheck = false;
-   doInstallCheck = true;
+IMO, there's still a relatively clean version of this that's multiple derivations and uses makeWrapper instead. You just have to inherit all the things the update script picks up in the outer derivation like npmDeps [this way](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ma/mattermost/package.nix#L61). At the end of the day, I'd personally go for multiple derivations here like you're suggesting and expose all the attributes for update script compatibility.
