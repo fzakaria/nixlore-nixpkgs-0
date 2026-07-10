@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-regex: 2026.2.28.20260301 -> 2026.6.28.20260630
-Date: Fri, 10 Jul 2026 17:40:35 +0000
-Message-ID: <540212.merged.1783705235@nixpkgs.nixlore.dev>
-In-Reply-To: <540212@nixpkgs.nixlore.dev>
-References: <540212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk-ciel: 2.6.0 -> 2.6.1
+Date: Fri, 10 Jul 2026 17:40:42 +0000
+Message-ID: <540276.c4937969749@nixpkgs.nixlore.dev>
+In-Reply-To: <540276@nixpkgs.nixlore.dev>
+References: <540276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540212
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540276#issuecomment-4937969749
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd19fff06fcf1bf47db24486aff0c8f21a49aa14.
+Thanks @pbsds! :tada:
