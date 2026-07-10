@@ -1,46 +1,31 @@
 From: "FKouhai" <frandres00@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ecspresso: 2.8.4 -> 2.8.5
-Date: Fri, 10 Jul 2026 21:23:56 +0000
-Message-ID: <540513.patch.28999cb6b0b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ecspresso: update ldflags for version embedding
+Date: Fri, 10 Jul 2026 21:23:57 +0000
+Message-ID: <540513.patch.47a73ac4c3cc@nixpkgs.nixlore.dev>
 In-Reply-To: <540513@nixpkgs.nixlore.dev>
 References: <540513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540513/commits/28999cb6b0b3c64874df7f26a9d9eda63a0316d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540513/commits/47a73ac4c3ccd7bf246efcdbe8ca779cbacae55d
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ec/ecspresso/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ec/ecspresso/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ec/ecspresso/package.nix b/pkgs/by-name/ec/ecspresso/package.nix
-index 9efb948daa02..83e5b75dceab 100644
+index 83e5b75dceab..cf152f85c578 100644
 --- a/pkgs/by-name/ec/ecspresso/package.nix
 +++ b/pkgs/by-name/ec/ecspresso/package.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ecspresso";
--  version = "2.8.4";
-+  version = "2.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "kayac";
-     repo = "ecspresso";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Mt4jXMPav82267lUlyI8MZ1g2LFsAylgoHo7QV4N0CQ=";
-+    hash = "sha256-IXvCWuE1KJFCckZjGP9LvEY0S9WzrKPqPx759YIYe4A=";
-   };
- 
-   subPackages = [
-     "cmd/ecspresso"
+@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
+     "-s"
+     "-w"
+     "-X main.buildDate=none"
+-    "-X main.Version=${finalAttrs.version}"
++    "-X github.com/kayac/ecspresso/v2.Version=${finalAttrs.version}"
    ];
  
--  vendorHash = "sha256-xdj1wPg8YpcLW3QoDe/lBNkoMQR41oca1KI3sptXi9w=";
-+  vendorHash = "sha256-bvmGvJwjh1tZcKiwIBAveN0Js61/+sh+X6lrJfUYPZ0=";
- 
-   ldflags = [
-     "-s"
+   doInstallCheck = true;
