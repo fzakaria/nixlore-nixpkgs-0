@@ -1,56 +1,41 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.simanneal: modernize
-Date: Fri, 10 Jul 2026 07:59:33 +0000
-Message-ID: <540240.patch.eaa544a9f93b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.simanneal: use pytestCheckHook
+Date: Fri, 10 Jul 2026 07:59:34 +0000
+Message-ID: <540240.patch.c69eb2e658d4@nixpkgs.nixlore.dev>
 In-Reply-To: <540240@nixpkgs.nixlore.dev>
 References: <540240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540240/commits/eaa544a9f93bbc1433ce230d83cb41d452ef9fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540240/commits/c69eb2e658d4858160e56832443c8ce1a43ed0c2
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simanneal/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/simanneal/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/simanneal/default.nix b/pkgs/development/python-modules/simanneal/default.nix
-index c12584a3d02f..ff553295916a 100644
+index ff553295916a..2cdbf44c10d5 100644
 --- a/pkgs/development/python-modules/simanneal/default.nix
 +++ b/pkgs/development/python-modules/simanneal/default.nix
-@@ -6,15 +6,17 @@
-   pytest,
+@@ -3,7 +3,7 @@
+   fetchFromGitHub,
+   buildPythonPackage,
+   setuptools,
+-  pytest,
++  pytestCheckHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "simanneal";
-   version = "0.5.0";
-   pyproject = true;
+ buildPythonPackage (finalAttrs: {
+@@ -22,8 +22,7 @@ buildPythonPackage (finalAttrs: {
  
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "perrygeo";
-     repo = "simanneal";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-yKZHkrf6fM0WsHczIEK5Kxusz5dSBgydK3fLu1nDyvk=";
-   };
+   build-system = [ setuptools ];
  
-@@ -23,10 +25,12 @@ buildPythonPackage rec {
-   nativeCheckInputs = [ pytest ];
-   checkPhase = "pytest tests";
+-  nativeCheckInputs = [ pytest ];
+-  checkPhase = "pytest tests";
++  nativeCheckInputs = [ pytestCheckHook ];
  
-+  pythonImportsCheck = [ "simanneal" ];
-+
-   meta = {
-     description = "Python implementation of the simulated annealing optimization technique";
-     homepage = "https://github.com/perrygeo/simanneal";
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
--}
-+})
+   pythonImportsCheck = [ "simanneal" ];
+ 
