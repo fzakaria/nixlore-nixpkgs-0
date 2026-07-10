@@ -1,28 +1,17 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlp: 1.9.1 -> 1.10.2
-Date: Fri, 10 Jul 2026 23:00:36 +0000
-Message-ID: <537098.c4940201662@nixpkgs.nixlore.dev>
-In-Reply-To: <537098@nixpkgs.nixlore.dev>
-References: <537098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xeus-cpp: init at 0.10.0
+Date: Fri, 10 Jul 2026 23:02:22 +0000
+Message-ID: <537184.c4940212850@nixpkgs.nixlore.dev>
+In-Reply-To: <537184@nixpkgs.nixlore.dev>
+References: <537184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537098#issuecomment-4940201662
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537184#issuecomment-4940212850
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Oh I was hoping to finish the discussion on this idea:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537098`
-Commit: `cab0078c256d1bf79d15881c157036d177573fc2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tlp
-- tlp-pd
+https://github.com/NixOS/nixpkgs/pull/537184#discussion_r3524693301
