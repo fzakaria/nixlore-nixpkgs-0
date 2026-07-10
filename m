@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tilelang: 0.1.11 -> 0.1.12
+Subject: [PATCH 1/1] trufflehog: 3.95.8 -> 3.95.9
 Date: Fri, 10 Jul 2026 03:32:32 +0000
-Message-ID: <540195.patch.4296437f6a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <540195@nixpkgs.nixlore.dev>
-References: <540195@nixpkgs.nixlore.dev>
+Message-ID: <540196.patch.7540845f5f8b@nixpkgs.nixlore.dev>
+In-Reply-To: <540196@nixpkgs.nixlore.dev>
+References: <540196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540195/commits/4296437f6a8d581c4f169dc75cabef9d32809429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540196/commits/7540845f5f8b1a6ade12bbf0245cb67809c29e81
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tilelang/default.nix | 4 ++--
+ pkgs/by-name/tr/trufflehog/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tilelang/default.nix b/pkgs/development/python-modules/tilelang/default.nix
-index b08b91d7bf40..4652f432f049 100644
---- a/pkgs/development/python-modules/tilelang/default.nix
-+++ b/pkgs/development/python-modules/tilelang/default.nix
-@@ -43,7 +43,7 @@
- }:
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "tilelang";
--  version = "0.1.11";
-+  version = "0.1.12";
-   pyproject = true;
-   __structuredAttrs = true;
+diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
+index ecfeb8ddae8b..72f1b6263a66 100644
+--- a/pkgs/by-name/tr/trufflehog/package.nix
++++ b/pkgs/by-name/tr/trufflehog/package.nix
+@@ -8,13 +8,13 @@
  
-@@ -52,7 +52,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     repo = "tilelang";
+ buildGoModule (finalAttrs: {
+   pname = "trufflehog";
+-  version = "3.95.8";
++  version = "3.95.9";
+ 
+   src = fetchFromGitHub {
+     owner = "trufflesecurity";
+     repo = "trufflehog";
      tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-C/c99/26/dBnQJYGrZ+NXl1Rqk3bjM2kpkgP/hWkTGE=";
-+    hash = "sha256-qmn34YMwLU6j2cpUUh9ms1OqzVI+wIzZtZITNBLQp3k=";
+-    hash = "sha256-STrdxRwo3Q5dE9TmQRzMPtNPBatEWYffO3+cXsAzykI=";
++    hash = "sha256-CeKZA7d11Kdecjv2aInrK4NQ+C7c/ae8qQmircemTb4=";
    };
  
-   postPatch =
+   vendorHash = "sha256-KVocEbpKYN/PE1Dnx4KO4V8AGEfYoNMKWZsAtXhLXv4=";
