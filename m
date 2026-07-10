@@ -1,51 +1,47 @@
-From: =?utf-8?q?Galder_Zamarre=C3=B1o?= <galder@ibm.com>
+From: "zahidkizmaz" <zahidkizmaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-spawn: 0.2.7 -> 0.2.14
-Date: Fri, 10 Jul 2026 06:23:20 +0000
-Message-ID: <540221.patch.53a0bec9b0bf@nixpkgs.nixlore.dev>
-In-Reply-To: <540221@nixpkgs.nixlore.dev>
-References: <540221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.droidcam-obs: 2.4.1 -> 2.5.0
+Date: Fri, 10 Jul 2026 06:24:27 +0000
+Message-ID: <540222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540221/commits/53a0bec9b0bf19c7c7de1c6244bcca04f437d2f8
-X-GitHub-Login: galderz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540222
+X-GitHub-Login: zahidkizmaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Sonnet 4.6 <noreply@anthropic.com>
----
- pkgs/by-name/in/incus-spawn/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/in/incus-spawn/package.nix b/pkgs/by-name/in/incus-spawn/package.nix
-index f3700fba7c9a..98d44b2c3944 100644
---- a/pkgs/by-name/in/incus-spawn/package.nix
-+++ b/pkgs/by-name/in/incus-spawn/package.nix
-@@ -14,7 +14,7 @@
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
--  version = "0.2.7";
-+  version = "0.2.14";
-   pname = "incus-spawn";
- 
-   src =
-@@ -66,15 +66,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-linux-amd64";
--        hash = "sha256-jgdNuVfVshbg8piAGGpIy4cnJj5glbsGqOENDBoqpzI=";
-+        hash = "sha256-eyz54Ej1NJaTgVJuOPJTZb7zUHpHf5/yJa9RUkEjozs=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-linux-aarch64";
--        hash = "sha256-Y7OaNgQKAN/HVt75+tawrCtkyZdAHfAiUxx2a0eD5P8=";
-+        hash = "sha256-9qDDWimLb/sDtEbJrV4LbtTiWmbRI2jws0lreECbWp8=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/Sanne/incus-spawn/releases/download/v${finalAttrs.version}/incus-spawn-macos-aarch64";
--        hash = "sha256-Uv0v7LxIcB0oNEnW1vK9Iy6MOwxoUeqtszGfsS5wt6k=";
-+        hash = "sha256-ILGO6CGBWAeyVrkVVOnYZQOqoIYTzogfhk4NMkeY/a4=";
-       };
-     };
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540222
+base-commit: e66339ff06a90cf845f4f67beb246e30a2c25c00
