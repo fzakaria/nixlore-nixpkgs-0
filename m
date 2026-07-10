@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postsrsd: 2.0.11 -> 2.2.3
-Date: Fri, 10 Jul 2026 11:14:03 +0000
-Message-ID: <529230.c4934716153@nixpkgs.nixlore.dev>
-In-Reply-To: <529230@nixpkgs.nixlore.dev>
-References: <529230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lizard: 1.22.2 -> 1.23.0
+Date: Fri, 10 Jul 2026 17:51:18 +0000
+Message-ID: <529486.merged.1783705878@nixpkgs.nixlore.dev>
+In-Reply-To: <529486@nixpkgs.nixlore.dev>
+References: <529486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529230#issuecomment-4934716153
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529486
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs a thorough review, and 2.2.7 is out.
+Merged into master as 8e0b30160d68192a277efe1da0d9481ea7fdfc06.
