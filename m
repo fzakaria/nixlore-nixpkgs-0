@@ -1,20 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.155.0 -> 1.156.0
-Date: Fri, 10 Jul 2026 15:49:41 +0000
-Message-ID: <539581.r4672949458@nixpkgs.nixlore.dev>
-In-Reply-To: <539581@nixpkgs.nixlore.dev>
-References: <539581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pgmpy: update source to actually build 1.1.2
+Date: Fri, 10 Jul 2026 15:49:44 +0000
+Message-ID: <539767.c4937067550@nixpkgs.nixlore.dev>
+In-Reply-To: <539767@nixpkgs.nixlore.dev>
+References: <539767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539581#pullrequestreview-4672949458
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539767#issuecomment-4937067550
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me.
-Will merge in a few hours if everything remains OK.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Command: `nixpkgs-review pr 539767 --checkout commit`
+Commit: `954b29c219e8bf8b526ad3536ea06112991135cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.flyingsquid
+- python313Packages.pgmpy
+- python314Packages.flyingsquid
+- python314Packages.pgmpy
