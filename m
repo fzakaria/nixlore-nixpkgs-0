@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.15.20 -> 0.15.21
-Date: Fri, 10 Jul 2026 11:10:11 +0000
-Message-ID: <540107.merged.1783681811@nixpkgs.nixlore.dev>
-In-Reply-To: <540107@nixpkgs.nixlore.dev>
-References: <540107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immichframe: add version attribute
+Date: Fri, 10 Jul 2026 11:10:44 +0000
+Message-ID: <540097.c4934692217@nixpkgs.nixlore.dev>
+In-Reply-To: <540097@nixpkgs.nixlore.dev>
+References: <540097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540107
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540097#issuecomment-4934692217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 32a12cff4b5e79ed2cb11b670ae0137695e33a75.
+Let's do #540204 to make the entire package cleaner. Thanks for bringing this up.
