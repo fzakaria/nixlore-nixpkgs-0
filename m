@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
-Date: Fri, 10 Jul 2026 09:49:56 +0000
-Message-ID: <502031.rc3557962496@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 09:51:16 +0000
+Message-ID: <502031.rc3557969971@nixpkgs.nixlore.dev>
 In-Reply-To: <502031.patch.59337f5954a1@nixpkgs.nixlore.dev>
 References: <502031@nixpkgs.nixlore.dev> <502031.patch.59337f5954a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r3557962496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r3557969971
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/prometrix/default.nix b/pkgs/development/python-modules/prometrix/default.nix
 > @@ -3,44 +3,46 @@
 > [...]
+> +  pythonRelaxDeps = true;
 > +
->    src = fetchFromGitHub {
->      owner = "robusta-dev";
->      repo = "prometrix";
-> -    # https://github.com/robusta-dev/prometrix/issues/19
-> -    rev = "35128847d46016b88455e0a98f0eeec08d042107";
-> -    hash = "sha256-g8ZqgL9ETVwpKLMQS7s7A4GpSGfaFEDLOr8JBvFl2C4=";
-> +    rev = "e84d6639226aea5f9ef1ea565d1932bf29807344";
+> +  pythonRemoveDeps = [
+> +    # Transitive dependency version pins for CVE patches, not direct imports
+> +    "fonttools"
+> +    "idna"
+> +    "pillow"
+> +    "zipp"
 
-What's the reason now to use an unstable tag? A comment like that above upstream issue would be nice.
+I don't like how all python deps are relaxed - it it too excessive to relax them one by one? In general we should have good reasons to relax and remove each of these dependencies and a comment should explain that well.
