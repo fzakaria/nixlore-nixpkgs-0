@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usage: 3.5.3 -> 3.5.4
-Date: Fri, 10 Jul 2026 20:15:20 +0000
-Message-ID: <540277.closed.1783714520@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 20:15:22 +0000
+Message-ID: <540277.reopened.1783714522@nixpkgs.nixlore.dev>
 In-Reply-To: <540277@nixpkgs.nixlore.dev>
 References: <540277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
