@@ -1,19 +1,47 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steelix: build grammars from source
-Date: Fri, 10 Jul 2026 09:59:11 +0000
-Message-ID: <540253.r4670417264@nixpkgs.nixlore.dev>
-In-Reply-To: <540253@nixpkgs.nixlore.dev>
-References: <540253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.55.1 -> 1.56.0
+Date: Fri, 10 Jul 2026 09:59:19 +0000
+Message-ID: <540268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253#pullrequestreview-4670417264
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540268
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I can't read apparently 🙏 
-Mark it as draft if it's not ready to be merged, do you plan to add the grammars in this PR?
-By the way great job, thanks for taking care of this. I've tried manually downgrading the versions and running the two update scripts:
-- steelix's derivation is correctly updated and the lockfile is generated exactly as the one from this PR
-- for helix it fails because of the `gotmpl` grammar whose repo doesn't exist anymore apparently, the derivation as in nixpkgs still builds because the FOD has been cached, and I'm confident that the changes here are good. This is a pre-existing issue but feel free to address it here by changing the nixpkgs' grammar's owner from `dannylongeuay` to `ngalaiko`, it's basically a fork so the commit locked by the current helix overlay should work as intended. This is useful if we want to guarantee the the helix derivation can be built without https://cache.nixos.org
+Bump `just` from 1.55.1 to 1.56.0. Changelog: https://github.com/casey/just/releases/tag/1.56.0
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540268
+base-commit: 6c8c6f969995105052dfea8fe03435a5c5b33e4a
