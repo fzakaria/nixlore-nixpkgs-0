@@ -1,18 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mindustry: 155.4 -> 159.3
-Date: Fri, 10 Jul 2026 14:54:37 +0000
-Message-ID: <529629.c4936582352@nixpkgs.nixlore.dev>
-In-Reply-To: <529629@nixpkgs.nixlore.dev>
-References: <529629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charm-freeze: exclude test/input package
+Date: Fri, 10 Jul 2026 15:34:32 +0000
+Message-ID: <529984.c4936935040@nixpkgs.nixlore.dev>
+In-Reply-To: <529984@nixpkgs.nixlore.dev>
+References: <529984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529629#issuecomment-4936582352
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529984#issuecomment-4936935040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> shall we upgrade to 159.2 now
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I have a local branch doing exactly that.  ~~It's currently building, and I can push the change to this PR once I confirm it works~~
-PS: confirmed working
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7210
