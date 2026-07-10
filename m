@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-ipaddress: migrate to pyproject
-Date: Fri, 10 Jul 2026 20:19:57 +0000
-Message-ID: <540361.merged.1783714797@nixpkgs.nixlore.dev>
-In-Reply-To: <540361@nixpkgs.nixlore.dev>
-References: <540361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzx: 0.10.3 -> 0.10.4
+Date: Fri, 10 Jul 2026 20:20:37 +0000
+Message-ID: <540168.merged.1783714837@nixpkgs.nixlore.dev>
+In-Reply-To: <540168@nixpkgs.nixlore.dev>
+References: <540168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540168
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a5c98c0a1a4eca9057611b6a7656373f7579f3.
+Merged into master as 903f67aa0307ce0f08ab313a180947db4caeb66a.
