@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-otcextensions: 0.34.2 -> 0.34.3
-Date: Fri, 10 Jul 2026 20:25:31 +0000
-Message-ID: <539822.merged.1783715131@nixpkgs.nixlore.dev>
-In-Reply-To: <539822@nixpkgs.nixlore.dev>
-References: <539822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotowall: 1.1.1 -> 1.1.2
+Date: Fri, 10 Jul 2026 20:25:41 +0000
+Message-ID: <539945.r4674778769@nixpkgs.nixlore.dev>
+In-Reply-To: <539945@nixpkgs.nixlore.dev>
+References: <539945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539945#pullrequestreview-4674778769
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as febc8db8322e46734e2227c58eadee9e3f7581c7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
