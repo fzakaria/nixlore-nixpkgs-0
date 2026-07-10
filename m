@@ -1,20 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Frostlefog" <Frostlefog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify Security Support Status of Different Architectures
-Date: Fri, 10 Jul 2026 17:52:53 +0000
-Message-ID: <539504.r4673793711@nixpkgs.nixlore.dev>
-In-Reply-To: <539504@nixpkgs.nixlore.dev>
-References: <539504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.6.4-qt6 -> 1.7.6-qt6
+Date: Fri, 10 Jul 2026 19:23:02 +0000
+Message-ID: <539526.c4938762656@nixpkgs.nixlore.dev>
+In-Reply-To: <539526@nixpkgs.nixlore.dev>
+References: <539526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539504#pullrequestreview-4673793711
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539526#issuecomment-4938762656
+X-GitHub-Login: Frostlefog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just quick question since you're touching this table.
-
-Currently this table is the very first thing people get welcomed with the docs, which is kind of confusing
-
-I'm planning to move this table to an appendix in the docs. 
-Does this sound good to you?
+The Invites work now, I couldn't check if you can join a world that way because of versions mismatch but the are showing now
