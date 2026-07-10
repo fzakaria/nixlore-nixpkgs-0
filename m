@@ -1,27 +1,27 @@
 From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Fri, 10 Jul 2026 06:02:32 +0000
-Message-ID: <539810.rc3556709341@nixpkgs.nixlore.dev>
-In-Reply-To: <539810.rc3556186429@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev> <539810.rc3556186429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
+Date: Fri, 10 Jul 2026 06:09:53 +0000
+Message-ID: <539946.c4932511972@nixpkgs.nixlore.dev>
+In-Reply-To: <539946@nixpkgs.nixlore.dev>
+References: <539946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3556709341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#issuecomment-4932511972
 X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -186,7 +186,16 @@ in
-> [...]
->          You can stop this warning from appearing by setting the option
->          `services.desktopManager.cosmic.showExcludedPkgsWarning` to `false`.
-> -      ''
-> +      '')
-> +
-> +      (lib.mkIf (lib.versionOlder lib.version "26.11") ''
-> +        The Secret Service provider used by COSMIC `gnome-keyring` is going
-> +        to be replaced by `oo7` starting 26.11.
+## `nixpkgs-review` result
 
-Looks good now
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539946`
+Commit: `136af2785a31c1cee838b152de331e65d0ff7987`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wtp
