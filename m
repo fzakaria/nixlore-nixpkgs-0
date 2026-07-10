@@ -1,39 +1,16 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lektor: use mistune_2
-Date: Fri, 10 Jul 2026 20:00:22 +0000
-Message-ID: <540491.patch.cace96c2a419@nixpkgs.nixlore.dev>
-In-Reply-To: <540491@nixpkgs.nixlore.dev>
-References: <540491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mistune_2: init at 2.0.5
+Date: Fri, 10 Jul 2026 20:00:23 +0000
+Message-ID: <540131.c4939045748@nixpkgs.nixlore.dev>
+In-Reply-To: <540131@nixpkgs.nixlore.dev>
+References: <540131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540491/commits/cace96c2a419c937f8c2cea7ef5bfc7f745c7105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540131#issuecomment-4939045748
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc50ff406feece7d76ad9c4d5e0e6a8a273a84df)
----
- pkgs/by-name/le/lektor/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/le/lektor/package.nix b/pkgs/by-name/le/lektor/package.nix
-index bf2d4b7c17ea..943e3cbc1bfc 100644
---- a/pkgs/by-name/le/lektor/package.nix
-+++ b/pkgs/by-name/le/lektor/package.nix
-@@ -13,14 +13,7 @@ let
-   python = python3.override {
-     self = python;
-     packageOverrides = self: super: {
--      mistune = super.mistune.overridePythonAttrs (old: rec {
--        version = "2.0.5";
--        src = fetchPypi {
--          inherit (old) pname;
--          inherit version;
--          hash = "sha256-AkYRPLJJLbh1xr5Wl0p8iTMzvybNkokchfYxUc7gnTQ=";
--        };
--      });
-+      mistune = self.mistune_2;
-     };
-   };
- in
+Successfully created backport PR for `release-26.05`:
+- #540491
