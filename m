@@ -1,105 +1,76 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python3Packages.django-otp-webauthn: 0.8.0 -> 0.10.3
-Date: Fri, 10 Jul 2026 13:54:41 +0000
-Message-ID: <540351.patch.d977d4ce8d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python3Packages.webauthn: 2.7.0 -> 3.0.0
+Date: Fri, 10 Jul 2026 13:54:42 +0000
+Message-ID: <540351.patch.6de7d465387e@nixpkgs.nixlore.dev>
 In-Reply-To: <540351@nixpkgs.nixlore.dev>
 References: <540351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/d977d4ce8d284ee987810220b8d96d35a806ed1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540351/commits/6de7d465387e6095c4f2eb16fcba3622f25ce7bb
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Stormbase/django-otp-webauthn/blob/v0.10.3/CHANGELOG.md
----
- .../django-otp-webauthn/default.nix           | 51 ++++++++++++++-----
- 1 file changed, 37 insertions(+), 14 deletions(-)
+Diff: https://github.com/duo-labs/py_webauthn/compare/v2.7.0...v3.0.0
 
-diff --git a/pkgs/development/python-modules/django-otp-webauthn/default.nix b/pkgs/development/python-modules/django-otp-webauthn/default.nix
-index 821fd95575b0..780945f11ac1 100644
---- a/pkgs/development/python-modules/django-otp-webauthn/default.nix
-+++ b/pkgs/development/python-modules/django-otp-webauthn/default.nix
-@@ -1,44 +1,67 @@
- {
-   lib,
+Changelog: https://github.com/duo-labs/py_webauthn/blob/v3.0.0/CHANGELOG.md
+---
+ .../python-modules/webauthn/default.nix       | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/webauthn/default.nix b/pkgs/development/python-modules/webauthn/default.nix
+index b5e6cb3a4947..39db5447c2bf 100644
+--- a/pkgs/development/python-modules/webauthn/default.nix
++++ b/pkgs/development/python-modules/webauthn/default.nix
+@@ -3,29 +3,32 @@
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  hatch-vcs,
-   hatchling,
-   django,
-   django-otp,
--  djangorestframework,
-   webauthn,
-+  pytestCheckHook,
-+  beautifulsoup4,
-+  dj-database-url,
-+  django-csp,
-+  django-debug-toolbar,
-+  jsonschema,
-+  pytest-django,
-+  pytest-factoryboy,
-+  pytest-mock,
+   fetchFromGitHub,
+   setuptools,
+-  asn1crypto,
++  pyasn1,
++  pyasn1-modules,
+   cbor2,
+   cryptography,
+   pyopenssl,
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "django-otp-webauthn";
--  version = "0.8.0";
-+  version = "0.10.3";
+   pname = "webauthn";
+-  version = "2.7.0";
++  version = "3.0.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
--  src = fetchPypi {
--    inherit version;
--    pname = "django_otp_webauthn";
--    hash = "sha256-GMkKL+U7CPfw3WaSlsnoi0VmEPF/wbb86phfl01NM6I=";
-+  src = fetchFromGitHub {
-+    owner = "Stormbase";
-+    repo = "django-otp-webauthn";
+   src = fetchFromGitHub {
+     owner = "duo-labs";
+     repo = "py_webauthn";
+-    tag = "v${version}";
+-    hash = "sha256-aZDptKJPFU6Oo4vKkIWkqkJ5ogDe5x3v7PAQRixWFe4=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BmbCC0Tf4Ghp/bjRc2q5efRx3MWR8tARiT4iMq51jP0=";
++    hash = "sha256-rT/B95ILb2cI/HH01IC5b4319zdKnrf4ZLUIpAeC3fM=";
    };
  
--  build-system = [ hatchling ];
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
+   build-system = [ setuptools ];
  
-   dependencies = [
-     django
-     django-otp
--    djangorestframework
-     webauthn
-   ];
- 
--  # Tests are on the roadmap, but not yet implemented
--
-   pythonImportsCheck = [ "django_otp_webauthn" ];
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    beautifulsoup4
-+    dj-database-url
-+    django-csp
-+    django-debug-toolbar
-+    jsonschema
-+    pytest-django
-+    pytest-factoryboy
-+    pytest-mock
-+  ];
-+
+-  propagatedBuildInputs = [
+-    asn1crypto
++  dependencies = [
++    pyasn1
++    pyasn1-modules
+     cbor2
+     cryptography
+     pyopenssl
+@@ -38,8 +41,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Passkey support for Django";
-     homepage = "https://github.com/Stormbase/django-otp-webauthn";
--    changelog = "https://github.com/Stormbase/django-otp-webauthn/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/Stormbase/django-otp-webauthn/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Implementation of the WebAuthn API";
+     homepage = "https://github.com/duo-labs/py_webauthn";
+-    changelog = "https://github.com/duo-labs/py_webauthn/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/duo-labs/py_webauthn/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ erictapen ];
+     maintainers = [ ];
    };
- 
 -}
 +})
