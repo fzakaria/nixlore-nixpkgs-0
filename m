@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: set strictDeps = true
-Date: Fri, 10 Jul 2026 19:01:33 +0000
-Message-ID: <540069.merged.1783710093@nixpkgs.nixlore.dev>
-In-Reply-To: <540069@nixpkgs.nixlore.dev>
-References: <540069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: fix build by disabling UPDATE_DEPS
+Date: Fri, 10 Jul 2026 19:53:32 +0000
+Message-ID: <540072.r4674541034@nixpkgs.nixlore.dev>
+In-Reply-To: <540072@nixpkgs.nixlore.dev>
+References: <540072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540069
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540072#pullrequestreview-4674541034
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3433cdf53334abaac113608df3e1da679d5907c8.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
