@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_122: init at 0.2.122
-Date: Thu, 09 Jul 2026 21:39:24 +0000
-Message-ID: <525751.closed.1783633164@nixpkgs.nixlore.dev>
-In-Reply-To: <525751@nixpkgs.nixlore.dev>
-References: <525751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.161.1 -> 0.162.1
+Date: Fri, 10 Jul 2026 14:29:59 +0000
+Message-ID: <525922.c4936365216@nixpkgs.nixlore.dev>
+In-Reply-To: <525922@nixpkgs.nixlore.dev>
+References: <525922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525751
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525922#issuecomment-4936365216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #540373
