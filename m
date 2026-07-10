@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gpsd gpsprof Command Injection via gnuplot plot title subtype field
-Date: Fri, 10 Jul 2026 12:42:40 +0000
-Message-ID: <540325@nixpkgs.nixlore.dev>
+Subject: GPAC MP4Box vobsub.c vobsub_read_idx out-of-bounds
+Date: Fri, 10 Jul 2026 12:42:43 +0000
+Message-ID: <540326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540326
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2139)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2140)
 
-## [CVE-2026-58459](https://nvd.nist.gov/vuln/detail/CVE-2026-58459)
+## [CVE-2026-15185](https://nvd.nist.gov/vuln/detail/CVE-2026-15185)
 
-**8.4 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,25 +48,26 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**gpsd gpsprof Command Injection via gnuplot plot title subtype field**
-gpsd through release-3.27.5, fixed at commit 4c06658, contains a command injection vulnerability in gpsprof that allows attackers who control the GPS device subtype value to execute arbitrary shell commands by embedding backtick payloads in the gnuplot plot title without proper escaping. The subtype field sourced from a DEVICES JSON log entry or NMEA PGRMT sentence is written into a generated gnuplot program via a set title statement with only double-quote characters escaped, enabling arbitrary shell command execution as the user running gnuplot when the victim renders the generated plot through the gpsprof and gnuplot workflow.
+**GPAC MP4Box vobsub.c vobsub_read_idx out-of-bounds**
+A vulnerability was determined in GPAC 26.03-DEV. This affects the function vobsub_read_idx of the file /src/media_tools/vobsub.c of the component MP4Box. Executing a manipulation of the argument num_langs can lead to out-of-bounds read. The attack needs to be launched locally. The exploit has been publicly disclosed and may be utilized. This patch is called 532097084729a936bcdf6a27c41003f3bd7dc3ff. It is best practice to apply a patch to resolve this issue. Two different commits were applied to fix this issue.
 
 ### References
 
-- https://gitlab.com/gpsd/gpsd/-/work_items/404#note_3534119267 (`issue-tracking`)
-- [Patch Commit (1)](https://github.com/ntpsec/gpsd/commit/5581ba196d826a984fbfaf792b7d58535f9911ce) (`patch`)
-- [Patch Commit (2)](https://github.com/ntpsec/gpsd/commit/1a6bb7bcbdf58aa940132e630870af061dc88537) (`patch`)
-- [Patch Commit (3)](https://github.com/ntpsec/gpsd/commit/4c06658e988f4ced1a7a574ce082a22ef625df56) (`patch`)
-- https://www.vulncheck.com/advisories/gpsd-gpsprof-command-injection-via-gnuplot-plot-title-subtype-field (`third-party-advisory`)
+- [VDB-377111 | GPAC MP4Box vobsub.c vobsub_read_idx out-of-bounds](https://vuldb.com/vuln/377111) (`vdb-entry`, `technical-description`)
+- https://github.com/gpac/gpac/issues/3611 (`exploit`, `issue-tracking`)
+- https://github.com/gpac/gpac/commit/aa0fb77b82e51b159a2024c440cdf6b571b14d81 (`patch`)
+- https://github.com/gpac/gpac/commit/532097084729a936bcdf6a27c41003f3bd7dc3ff (`patch`)
 
 ### Affected packages
 
-- `gpsd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpsd+in%3Atitle+-%3E+in%3Atitle))
-  - 3.27.5@nixos-26.05
-  - 3.27.5@nixos-unstable
-Affected package maintainers: cc @bjornfor
+- `gpac` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac+in%3Atitle+-%3E+in%3Atitle))
+  - 26.02.0@nixos-26.05
+  - 26.02.0@nixos-unstable
+- `gpac-unstable` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gpac-unstable+in%3Atitle+-%3E+in%3Atitle))
+  - 26.02.0-unstable-2026-04-29@nixos-26.05
+  - 26.02.0-unstable-2026-04-29@nixos-unstable
+Affected package maintainers: cc @thesn10, @mgdelacroix
 
 # Next steps
 
@@ -73,4 +75,4 @@ Affected package maintainers: cc @bjornfor
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/540325
+GitHub: https://github.com/NixOS/nixpkgs/issues/540326
