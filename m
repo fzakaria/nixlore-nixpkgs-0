@@ -1,30 +1,17 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Fri, 10 Jul 2026 03:26:51 +0000
-Message-ID: <539810.rc3556186429@nixpkgs.nixlore.dev>
-In-Reply-To: <539810.patch.71dadf01228a@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev> <539810.patch.71dadf01228a@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 03:31:46 +0000
+Message-ID: <539810.c4931717879@nixpkgs.nixlore.dev>
+In-Reply-To: <539810@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3556186429
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4931717879
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -186,7 +186,16 @@ in
-> [...]
->          You can stop this warning from appearing by setting the option
->          `services.desktopManager.cosmic.showExcludedPkgsWarning` to `false`.
-> -      ''
-> +      '')
-> +
-> +      (lib.mkIf (lib.versionOlder lib.version "26.11") ''
-> +        The Secret Service provider used by COSMIC `gnome-keyring` is going
-> +        to be replaced by `oo7` starting 26.11.
+> Thanks @caniko for your testing! I did some tests to and noticed the same issue where the keyring was not unlocked upon login (although I couldn't replicate the electron apps issue). I'm working on this already
 
-```suggestion
-        The Secret Service provider used by COSMIC `gnome-keyring` has been
-        replaced by `oo7` starting with 26.11.
-```
+Would it be possible for you to add a test for this to `/nixos/tests/cosmic/`?
