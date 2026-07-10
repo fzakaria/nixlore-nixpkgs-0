@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goimapnotify: 2.5.5 -> 2.5.6
-Date: Thu, 09 Jul 2026 17:40:55 +0000
-Message-ID: <536165.merged.1783618855@nixpkgs.nixlore.dev>
-In-Reply-To: <536165@nixpkgs.nixlore.dev>
-References: <536165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/chrony: restart service
+Date: Fri, 10 Jul 2026 00:36:17 +0000
+Message-ID: <536362.c4930848773@nixpkgs.nixlore.dev>
+In-Reply-To: <536362@nixpkgs.nixlore.dev>
+References: <536362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536165
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536362#issuecomment-4930848773
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaa19ec5d983f1c69cf7ed135b0c589553faaf40.
+@NixOS/nixpkgs-merge-bot merge
