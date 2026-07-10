@@ -1,45 +1,27 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdns-scanner: 0.27.3 -> 0.27.4
-Date: Fri, 10 Jul 2026 21:47:17 +0000
-Message-ID: <540522.patch.8f67afe320d4@nixpkgs.nixlore.dev>
-In-Reply-To: <540522@nixpkgs.nixlore.dev>
-References: <540522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts-mod-vault: 2.0.0 -> 2.1.0
+Date: Fri, 10 Jul 2026 21:47:43 +0000
+Message-ID: <540510.c4939797346@nixpkgs.nixlore.dev>
+In-Reply-To: <540510@nixpkgs.nixlore.dev>
+References: <540510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540522/commits/8f67afe320d416ef8d310aedd92c7999bfc1fd21
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540510#issuecomment-4939797346
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 06c16ebab7a65da8cb19b082c4474ab706dfcaae)
----
- pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index 34ab0e9b72ab..583cce0b15a5 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -7,7 +7,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "0.27.3";
-+  version = "0.27.4";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-daJEiYOF1N2m4zVbsBuRl8KGrDs62GGDP9lCok9r/3w=";
-+    hash = "sha256-oEXqaatURQxLnWY1086Gf6AJDpc6q+4Yreffsw2egEI=";
-   };
- 
--  cargoHash = "sha256-eCB5nVEucMFX/wz9zrAKO9d3yI7BK/URpjlU39Y4g4I=";
-+  cargoHash = "sha256-lRxGqNIctckQZioP2jjMEjSyLUlI0wN9nIv0ym3YCrI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540510`
+Commit: `90d4d0b7cf883923db990f79c6f6ae2b08dcd732`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tts-mod-vault
