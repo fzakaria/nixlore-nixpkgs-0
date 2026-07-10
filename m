@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 26.6.22 -> 26.7.4
-Date: Fri, 10 Jul 2026 15:16:55 +0000
-Message-ID: <540394.patch.9bf7f6da486d@nixpkgs.nixlore.dev>
-In-Reply-To: <540394@nixpkgs.nixlore.dev>
-References: <540394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libmobility: 1.1.2 -> 1.2.0
+Date: Fri, 10 Jul 2026 15:17:30 +0000
+Message-ID: <540385.c4936787000@nixpkgs.nixlore.dev>
+In-Reply-To: <540385@nixpkgs.nixlore.dev>
+References: <540385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540394/commits/9bf7f6da486d9bdffe5e11427d46a2f30e5924e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540385#issuecomment-4936787000
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 202438779974..977b507059fa 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lockbook-desktop";
--  version = "26.6.22";
-+  version = "26.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = finalAttrs.version;
--    hash = "sha256-OgNscshw445uf2PtiYVlyCfx/l2BNZyZK5QwQSunCQ0=";
-+    hash = "sha256-gwpobBTugTTTtd/mWVoyiU0E/NjWCTfMnMF0reWLKrA=";
-   };
- 
--  cargoHash = "sha256-USdDHcWexjAllH/kOZVc4XMehESoIozkvvOw47ZeBD8=";
-+  cargoHash = "sha256-EH3uIjz2M+Ytkx/gD0gwslUrDVPvm5+hwOGoDtAdblg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540385 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python314Packages.libmobility.gpuCheck --package python313Packages.libmobility.gpuCheck`
+Commit: `c045eb888beaac7d024773b755329cc1e28007e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.libmobility.gpuCheck
+- python314Packages.libmobility.gpuCheck
