@@ -1,27 +1,19 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.6.4-qt6 -> 1.7.6-qt6
-Date: Thu, 09 Jul 2026 19:50:08 +0000
-Message-ID: <539526.c4928950930@nixpkgs.nixlore.dev>
-In-Reply-To: <539526@nixpkgs.nixlore.dev>
-References: <539526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-enterprise: 0.15.5 -> 0.16.14
+Date: Fri, 10 Jul 2026 00:00:24 +0000
+Message-ID: <539523.c4930643009@nixpkgs.nixlore.dev>
+In-Reply-To: <539523@nixpkgs.nixlore.dev>
+References: <539523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539526#issuecomment-4928950930
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539523#issuecomment-4930643009
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm having 2 issues with this update
-> 
-> The first one is that the cursor gets smaller, I have to manually set XCURSOR_SIZE to fix it The second one is that the cursor doesn't behave properly in the menus if my monitor is scaled
-> 
-> This is on Hyprland 0.55.4
-> 
-> I still haven't tested the Xbox Live multiplayer but Lan works
+> Do not merge; it seems we forgot to make separate stalwart-enterprise_0_15 and _0_16 versions
 
-Thanks for testing. Both versions use identical windowing dependencies, and upstream's `game-window` revision is unchanged.
+I agree on the merge bit. But I do not think `stalwart-enterprise_0_15` and `stalwart-enterprise_0_16` are needed.
 
-Could you confirm that 1.6.4 does not show either issue in the same session, with the same monitor scale and Minecraft version? This would establish whether 1.7.6 introduced a regression.
-
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+On the bright side, at least we know builds are passing in hydra ;)
