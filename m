@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-gsl: 4.2.1 -> 4.2.2
-Date: Fri, 10 Jul 2026 13:01:41 +0000
-Message-ID: <522618.merged.1783688501@nixpkgs.nixlore.dev>
-In-Reply-To: <522618@nixpkgs.nixlore.dev>
-References: <522618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.64.1 -> 1.66.0
+Date: Fri, 10 Jul 2026 18:57:23 +0000
+Message-ID: <522754.c4938559865@nixpkgs.nixlore.dev>
+In-Reply-To: <522754@nixpkgs.nixlore.dev>
+References: <522754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522754#issuecomment-4938559865
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60d1f6e2ab4da90c94f4f24692f5e28404b84578.
+@NixOS/nixpkgs-merge-bot merge
