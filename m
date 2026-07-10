@@ -1,13 +1,13 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
-Date: Fri, 10 Jul 2026 15:05:54 +0000
-Message-ID: <521762.rc3559925838@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 15:21:13 +0000
+Message-ID: <521762.rc3560029334@nixpkgs.nixlore.dev>
 In-Reply-To: <521762.rc3397732459@nixpkgs.nixlore.dev>
 References: <521762@nixpkgs.nixlore.dev> <521762.rc3397732459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3559925838
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3560029334
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
 > +        map lib.getLib [
 
-I haven't had time to look into it, sorry. You can restrict the supported platforms to darwin for the time being and leave fixing the linux build for a follow up PR.
+No need to apologize. I think I'll do that. Anything else about the diff you would recommend fixing?
