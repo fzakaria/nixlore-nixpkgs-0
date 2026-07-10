@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hcom: init at 0.7.23
-Date: Fri, 10 Jul 2026 18:24:46 +0000
-Message-ID: <537455.merged.1783707886@nixpkgs.nixlore.dev>
-In-Reply-To: <537455@nixpkgs.nixlore.dev>
-References: <537455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.54.0 -> 2.55.0
+Date: Fri, 10 Jul 2026 18:34:07 +0000
+Message-ID: <537119.c4938387746@nixpkgs.nixlore.dev>
+In-Reply-To: <537119@nixpkgs.nixlore.dev>
+References: <537119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537455
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537119#issuecomment-4938387746
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282bfac0eb7b09543e7a7085a40ef13b54869bd4.
+From playing around with `nix-shell` and `nix develop`, I'm now pretty sure the failures are to do with how we're doing the build, so not likely something the upstream Git project would be interested in helping with until/unless we can characterise what's causing the failures.  I'm working on that...
