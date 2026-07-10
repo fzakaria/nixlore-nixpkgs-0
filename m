@@ -1,54 +1,69 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mockoon: Path traversal in templated `filePath` lets a request escape the served directory (prefix-only base check)
-Date: Fri, 10 Jul 2026 12:42:36 +0000
-Message-ID: <540323@nixpkgs.nixlore.dev>
+Subject: Open5GS AMF context.c amf_context_final use after free
+Date: Fri, 10 Jul 2026 12:42:38 +0000
+Message-ID: <540324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540324
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2137)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2138)
 
-## [CVE-2026-59149](https://nvd.nist.gov/vuln/detail/CVE-2026-59149)
+## [CVE-2026-15194](https://nvd.nist.gov/vuln/detail/CVE-2026-15194)
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
-**Mockoon: Path traversal in templated `filePath` lets a request escape the served directory (prefix-only base check)**
-Mockoon provides way to design and run mock APIs. Prior to 9.7.0, a FILE response whose filePath embeds request data is confined by getSafeFilePath in packages/commons-server/src/libs/server/server.ts with resolvedPath.startsWith(staticBaseDir). That prefix test has no path-separator boundary, so a ../-escaped path whose absolute form string-prefixes the base directory passes, allowing an unauthenticated client to read files from sibling paths outside the served directory through HTTP sendFile, WebSocket, or callbacks. This issue is fixed in version 9.7.0.
+**Open5GS AMF context.c amf_context_final use after free**
+A security flaw has been discovered in Open5GS 2.7.7. This affects the function amf_context_final of the file src/amf/context.c of the component AMF. Performing a manipulation results in use after free. The attack is only possible with local access. The exploit has been released to the public and may be used for attacks.
 
 ### References
 
-- [https://github.com/mockoon/mockoon/security/advisories/GHSA-8wqc-v2q8-vff2](https://github.com/mockoon/mockoon/security/advisories/GHSA-8wqc-v2q8-vff2) (`exploit`, `x_refsource_CONFIRM`)
-- [https://github.com/mockoon/mockoon/pull/2255](https://github.com/mockoon/mockoon/pull/2255) (`x_refsource_MISC`)
-- [https://github.com/mockoon/mockoon/commit/b42bdfb7f82e83f0e81bea8e6fe41adf5ec82585](https://github.com/mockoon/mockoon/commit/b42bdfb7f82e83f0e81bea8e6fe41adf5ec82585) (`x_refsource_MISC`)
-- [https://github.com/mockoon/mockoon/releases/tag/v9.7.0](https://github.com/mockoon/mockoon/releases/tag/v9.7.0) (`x_refsource_MISC`)
-- [https://mockoon.com/releases/9.7.0](https://mockoon.com/releases/9.7.0) (`x_refsource_MISC`)
+- [VDB-377122 | Open5GS AMF context.c amf_context_final use after free](https://vuldb.com/vuln/377122) (`vdb-entry`, `technical-description`)
+- [Submit #851630 | Open5GS Project Open5GS 2.7.7 Use After Free](https://vuldb.com/submit/851630) (`third-party-advisory`)
+- https://github.com/open5gs/open5gs/security/advisories/GHSA-88pq-hpwv-2vjw (`exploit`)
 
 ### Affected packages
 
-- `mockoon` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mockoon+in%3Atitle+-%3E+in%3Atitle))
-  - 9.6.1@nixos-26.05
-  - 9.6.1@nixos-unstable
+- `open5gs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open5gs+in%3Atitle+-%3E+in%3Atitle))
+  - 2.7.7@nixos-26.05
+  - 2.7.7@nixos-unstable
+Affected package maintainers: cc @Bot-wxt1221, @xddxdd
 
 # Next steps
 
@@ -56,4 +71,4 @@ Mockoon provides way to design and run mock APIs. Prior to 9.7.0, a FILE respons
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/540323
+GitHub: https://github.com/NixOS/nixpkgs/issues/540324
