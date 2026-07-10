@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Juliapixel" <Juliapixel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-dynamic-dns: 4.5.0 -> 4.5.1
-Date: Fri, 10 Jul 2026 01:02:40 +0000
-Message-ID: <540164.patch.b9ffe81b919d@nixpkgs.nixlore.dev>
-In-Reply-To: <540164@nixpkgs.nixlore.dev>
-References: <540164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] broadcast-box: 0-unstable-2025-06-04 -> 2.0.2-unstable-2026-06-25
+Date: Fri, 10 Jul 2026 01:04:05 +0000
+Message-ID: <540165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540164/commits/b9ffe81b919d376f2b379977ef49fc7ecc563b12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540165
+X-GitHub-Login: Juliapixel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates broadcast-box to the latest commit as of the date of this PR, refactors its NixOS service module to work with this new version and removes the non-existent (even at the time when they were created) options `UDP_WHEP_PORT` and `UDP_WHIP_PORT` from said module.
 
-diff --git a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-index a7f751921b0e..473ce4ae0ed9 100644
---- a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cloudflare-dynamic-dns";
--  version = "4.5.0";
-+  version = "4.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "zebradil";
-     repo = "cloudflare-dynamic-dns";
-     tag = finalAttrs.version;
--    hash = "sha256-4QbgtzzPUzDQqPTiKMnA0/MNovDTJD+sm3u3Zorn6f4=";
-+    hash = "sha256-EMT4vFm1EJxHFfnjh4ExfWOqaA+s9bJbI71wj//oRv0=";
-   };
- 
--  vendorHash = "sha256-qcJZp86ZBYrL3bWO94H2yba95oAqyYp57eRcC8U1Xog=";
-+  vendorHash = "sha256-1x1Hw343ylhGsbNcj4hwweYnACoVZSdycwBbGUVuu+k=";
- 
-   subPackages = ".";
- 
+I've decided to use an unreleased version for this due to [this commit](https://github.com/Glimesh/broadcast-box/commit/2d1eb5678be11cd23d0a74bc91992ee6620211e8) being missing from the latest release
+
+@JManch
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540165
+base-commit: 6a347de9ccd04ad37e32ff03961c06373cb6d58b
