@@ -1,30 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: 0.2.82 -> 0.2.93
-Date: Fri, 10 Jul 2026 02:48:42 +0000
-Message-ID: <539866.c4931514309@nixpkgs.nixlore.dev>
-In-Reply-To: <539866@nixpkgs.nixlore.dev>
-References: <539866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-nixos-26.05] openssh{_gssapi}: 10.3p1 -> 10.4p1
+Date: Fri, 10 Jul 2026 03:01:35 +0000
+Message-ID: <539933.c4931579233@nixpkgs.nixlore.dev>
+In-Reply-To: <539933@nixpkgs.nixlore.dev>
+References: <539933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539866#issuecomment-4931514309
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539933#issuecomment-4931579233
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@crertel wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: crertel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: crertel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 539933 --package openssh_gssapi --package openssh_gssapi.tests --package openssh --package openssh.tests`
+Commit: `716b19304e9252a7857acca3ec73d4ad8bde65a9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- openssh
+- openssh.tests.borgbackup-integration
+- openssh.tests.initrd-network-openssh
+- openssh.tests.nixosTest
+- openssh.tests.openssh
+- openssh_gssapi
+- openssh_gssapi.tests.borgbackup-integration
+- openssh_gssapi.tests.nixosTest
+- openssh_gssapi.tests.openssh
