@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fn-cli: 0.6.61 -> 0.6.63
-Date: Fri, 10 Jul 2026 21:13:18 +0000
-Message-ID: <540509.patch.75624bc514ea@nixpkgs.nixlore.dev>
-In-Reply-To: <540509@nixpkgs.nixlore.dev>
-References: <540509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k8sgpt: 0.4.35 -> 0.4.36
+Date: Fri, 10 Jul 2026 21:13:55 +0000
+Message-ID: <540395.merged.1783718035@nixpkgs.nixlore.dev>
+In-Reply-To: <540395@nixpkgs.nixlore.dev>
+References: <540395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540509/commits/75624bc514eab155eb4bb8c4319c3c7fec391c7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540395
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fn/fn-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fn/fn-cli/package.nix b/pkgs/by-name/fn/fn-cli/package.nix
-index 70c410d93ba3..39b33ba17e2b 100644
---- a/pkgs/by-name/fn/fn-cli/package.nix
-+++ b/pkgs/by-name/fn/fn-cli/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fn";
--  version = "0.6.61";
-+  version = "0.6.63";
- 
-   src = fetchFromGitHub {
-     owner = "fnproject";
-     repo = "cli";
-     rev = finalAttrs.version;
--    hash = "sha256-uw4fH3PyuAnNEhrvw0dl2jJxP4jau3tVuAjzSgeu1Lw=";
-+    hash = "sha256-KBLssIJ8s8wPIg7kOo1hiFnWB44vO9uMVHLdCGuFnY8=";
-   };
- 
-   vendorHash = null;
+Merged into master as 40a23cef30ab6f013260d11dfb37b5b57b754318.
