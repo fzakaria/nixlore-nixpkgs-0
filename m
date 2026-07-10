@@ -1,19 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luaPackages: update on 2026-07-09
-Date: Fri, 10 Jul 2026 08:07:28 +0000
-Message-ID: <540100.r4669660634@nixpkgs.nixlore.dev>
-In-Reply-To: <540100@nixpkgs.nixlore.dev>
-References: <540100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aeron: 1.49.0 -> 1.50.2 and clean up legacy versions
+Date: Fri, 10 Jul 2026 08:10:08 +0000
+Message-ID: <540078.merged.1783671008@nixpkgs.nixlore.dev>
+In-Reply-To: <540078@nixpkgs.nixlore.dev>
+References: <540078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540100#pullrequestreview-4669660634
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540078
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I guess `vectorcode-nvim` is flaky...
-
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Merged into master as 5b966e1365994f1a104c8afa86e0d1e5583d4d4f.
