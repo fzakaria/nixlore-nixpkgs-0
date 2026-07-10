@@ -1,15 +1,28 @@
 From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tlp: 1.9.1 -> 1.10.2
-Date: Fri, 10 Jul 2026 22:52:59 +0000
-Message-ID: <537098.c4940164643@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 23:00:36 +0000
+Message-ID: <537098.c4940201662@nixpkgs.nixlore.dev>
 In-Reply-To: <537098@nixpkgs.nixlore.dev>
 References: <537098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537098#issuecomment-4940164643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537098#issuecomment-4940201662
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, thank you.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537098`
+Commit: `cab0078c256d1bf79d15881c157036d177573fc2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tlp
+- tlp-pd
