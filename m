@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ory: 1.3.0 -> 1.3.1
-Date: Fri, 10 Jul 2026 20:00:07 +0000
-Message-ID: <540490.patch.9f13e45303c8@nixpkgs.nixlore.dev>
-In-Reply-To: <540490@nixpkgs.nixlore.dev>
-References: <540490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] python3Packages.mistune_2: init at 2.0.5
+Date: Fri, 10 Jul 2026 20:00:20 +0000
+Message-ID: <540491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540490/commits/9f13e45303c8465b156155ca7e306dcb9ce56f30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/ory/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #540131.
 
-diff --git a/pkgs/by-name/or/ory/package.nix b/pkgs/by-name/or/ory/package.nix
-index 9e080c70361c..c2822b87fd1d 100644
---- a/pkgs/by-name/or/ory/package.nix
-+++ b/pkgs/by-name/or/ory/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ory";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "ory";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NO4F9QE0wMsHDDcmJWx+1QVg/RI7ZsqkLJDbgigZIjs=";
-+    hash = "sha256-MhqUg0rQigCfvbFEGrm+mBsO8ARDCxQztzK+05/4cvc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
-     "sqlite"
-   ];
- 
--  vendorHash = "sha256-YoEM/dhBWLzpx2J0/uQrUhfMdRRH++9/MzycHTnHlRQ=";
-+  vendorHash = "sha256-CbiFE/kq0w8lFJKlJt3e/ONv3ucLYHec6dWoqAJ3yuk=";
-   postInstall = ''
-     mv $out/bin/cli $out/bin/ory
-   ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540491
+base-commit: 6c5a460a43100df6a9bf155db724b29fafb61dd6
