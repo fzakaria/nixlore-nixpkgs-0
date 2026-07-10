@@ -1,51 +1,64 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/immichframe: harden and fix tests
-Date: Fri, 10 Jul 2026 09:01:09 +0000
-Message-ID: <540256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/immichframe: add more systemd hardening
+Date: Fri, 10 Jul 2026 09:01:10 +0000
+Message-ID: <540256.patch.2a28ddd27e83@nixpkgs.nixlore.dev>
+In-Reply-To: <540256@nixpkgs.nixlore.dev>
+References: <540256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256/commits/2a28ddd27e834849935748ba387fcdcaa6c28a09
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add systemd hardening options based on jellyfin and fix tests. Will need #540204 first, this was tested on top of it.
-
-closes https://github.com/NixOS/nixpkgs/pull/540174
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Based on Jellyfin but a little stricter because it doesn't do as much.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540256
-base-commit: 091e08b2b8e507eed83baf947d340914b933061a
+ .../modules/services/web-apps/immichframe.nix | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/immichframe.nix b/nixos/modules/services/web-apps/immichframe.nix
+index cbe7d57bab7b..fb3257f80594 100644
+--- a/nixos/modules/services/web-apps/immichframe.nix
++++ b/nixos/modules/services/web-apps/immichframe.nix
+@@ -134,6 +134,40 @@ in
+           Type = "simple";
+           Restart = "on-failure";
+           RestartSec = 3;
++
++          # systemd hardening, based on jellyfin (also .NET) but stricter
++          CapabilityBoundingSet = [ "" ];
++          DevicePolicy = "closed";
++          LockPersonality = true;
++          NoNewPrivileges = true;
++          PrivateDevices = true;
++          PrivateUsers = true;
++          ProcSubset = "pid";
++          ProtectClock = true;
++          ProtectControlGroups = !config.boot.isContainer;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = !config.boot.isContainer;
++          ProtectKernelTunables = !config.boot.isContainer;
++          ProtectProc = "invisible";
++          ProtectSystem = "strict";
++          # no AF_NETLINK here since there's no network connection monitoring
++          RestrictAddressFamilies = [
++            "AF_INET"
++            "AF_INET6"
++            "AF_UNIX"
++          ];
++          RestrictNamespaces = !config.boot.isContainer;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          SystemCallArchitectures = "native";
++          SystemCallErrorNumber = "EPERM";
++          SystemCallFilter = [
++            "@system-service"
++            "~@privileged"
++          ];
++          UMask = "0077";
+         };
+       };
+   };
