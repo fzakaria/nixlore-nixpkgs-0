@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fence: 0.1.61 -> 0.1.62
-Date: Fri, 10 Jul 2026 14:33:33 +0000
-Message-ID: <540171.merged.1783694013@nixpkgs.nixlore.dev>
-In-Reply-To: <540171@nixpkgs.nixlore.dev>
-References: <540171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-ipaddress: migrate to pyproject
+Date: Fri, 10 Jul 2026 14:34:31 +0000
+Message-ID: <540361.r4672369901@nixpkgs.nixlore.dev>
+In-Reply-To: <540361@nixpkgs.nixlore.dev>
+References: <540361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540171
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540361#pullrequestreview-4672369901
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc29ee8fa098c86053cc8ef25594738f28be5b6b.
+Approved.
+
+Reviewed-by: jpetrucciani <jpetrucciani@users.noreply.github.com>
