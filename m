@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.162.1 -> 0.163.2
-Date: Fri, 10 Jul 2026 14:42:08 +0000
-Message-ID: <532746.c4936472685@nixpkgs.nixlore.dev>
-In-Reply-To: <532746@nixpkgs.nixlore.dev>
-References: <532746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: copy skills
+Date: Fri, 10 Jul 2026 16:52:05 +0000
+Message-ID: <532939.c4937580769@nixpkgs.nixlore.dev>
+In-Reply-To: <532939@nixpkgs.nixlore.dev>
+References: <532939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532746#issuecomment-4936472685
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532939#issuecomment-4937580769
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540379
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532939`
+Commit: `be458e56e85c6f0af95427490f11de3ae814399d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
