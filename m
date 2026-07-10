@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.24.4 -> 1.25.0
-Date: Thu, 09 Jul 2026 22:45:32 +0000
-Message-ID: <536965.merged.1783637132@nixpkgs.nixlore.dev>
-In-Reply-To: <536965@nixpkgs.nixlore.dev>
-References: <536965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xedit: 1.2.4 -> 1.2.5
+Date: Fri, 10 Jul 2026 02:44:36 +0000
+Message-ID: <536640.merged.1783651476@nixpkgs.nixlore.dev>
+In-Reply-To: <536640@nixpkgs.nixlore.dev>
+References: <536640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536965
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536640
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3217f71120d966d50750e9ad842448323f0c1be6.
+Merged into master as 1f67b2542cd28cacf647a01bad01c3ea762f5c62.
