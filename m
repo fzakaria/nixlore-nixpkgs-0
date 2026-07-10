@@ -1,17 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: fix parenthesis in patch
-Date: Fri, 10 Jul 2026 00:19:50 +0000
-Message-ID: <540129.r4667643552@nixpkgs.nixlore.dev>
-In-Reply-To: <540129@nixpkgs.nixlore.dev>
-References: <540129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rclone: 1.74.3 -> 1.74.4
+Date: Fri, 10 Jul 2026 00:28:11 +0000
+Message-ID: <540150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540129#pullrequestreview-4667643552
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540150
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #539986.
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540150
+base-commit: 596844625ff940ab341d42576304835528e59c5a
