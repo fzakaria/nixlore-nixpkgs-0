@@ -1,17 +1,44 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 2.2.2 -> 2.2.3
-Date: Fri, 10 Jul 2026 13:06:27 +0000
-Message-ID: <540309.r4671678744@nixpkgs.nixlore.dev>
-In-Reply-To: <540309@nixpkgs.nixlore.dev>
-References: <540309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.67.3.20260303 -> 4.68.0.20260608
+Date: Fri, 10 Jul 2026 13:06:48 +0000
+Message-ID: <540307.c4935620836@nixpkgs.nixlore.dev>
+In-Reply-To: <540307@nixpkgs.nixlore.dev>
+References: <540307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540309#pullrequestreview-4671678744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540307#issuecomment-4935620836
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540307`
+Commit: `ea53524f8f0e0be6dd2083bb790e47bf6fe0f95a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.types-tqdm
+- python314Packages.types-tqdm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.types-tqdm
+- python314Packages.types-tqdm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.types-tqdm
+- python314Packages.types-tqdm
