@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.163.2 -> 0.163.3
-Date: Fri, 10 Jul 2026 14:54:19 +0000
-Message-ID: <535597.c4936579572@nixpkgs.nixlore.dev>
-In-Reply-To: <535597@nixpkgs.nixlore.dev>
-References: <535597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: add some generalization options
+Date: Fri, 10 Jul 2026 16:05:04 +0000
+Message-ID: <535695.rc3560313458@nixpkgs.nixlore.dev>
+In-Reply-To: <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
+References: <535695@nixpkgs.nixlore.dev> <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535597#issuecomment-4936579572
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#discussion_r3560313458
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540386
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -49,6 +50,51 @@ in
+> [...]
+> +      };
+>      };
+> +
+> +    notificationProtocol = mkOption {
+> +      type = types.enum [
+> +        "none"
+> +        "systemd"
+> +        "s6"
+
+To address @KiaraGrouwstra's concern, we could remove `"s6"` and move the declaration of `"systemd"` being valid to the systemd module.
+
+An s6 integration can similarly extend the enum on its own using type merging
