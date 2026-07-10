@@ -1,27 +1,30 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Fri, 10 Jul 2026 00:48:13 +0000
-Message-ID: <539810.rc3555706089@nixpkgs.nixlore.dev>
-In-Reply-To: <539810.rc3548916656@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev> <539810.rc3548916656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaml-language-server: 1.23.0 -> 1.24.0
+Date: Fri, 10 Jul 2026 01:00:58 +0000
+Message-ID: <539779.c4930990120@nixpkgs.nixlore.dev>
+In-Reply-To: <539779@nixpkgs.nixlore.dev>
+References: <539779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#discussion_r3555706089
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539779#issuecomment-4930990120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  options.services.oo7 = {
-> +    enable = lib.mkEnableOption ''
-> +      oo7, a service providing the Secret Service D-Bus API.
-> +    '';
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = [
+@nick-linux8 wants to merge this PR.
 
-`systemPackages` is necessary to have these packages available in the system, the `services.dbus.packages`, `systemd.packages`, and `xdg.portal.extraPortals` do other stuff
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nick-linux8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nick-linux8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
