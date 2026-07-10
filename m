@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlsatoms: 1.1.4 -> 1.1.5
-Date: Fri, 10 Jul 2026 04:44:17 +0000
-Message-ID: <540207.patch.bdbd0eb062ba@nixpkgs.nixlore.dev>
-In-Reply-To: <540207@nixpkgs.nixlore.dev>
-References: <540207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 4.38 -> 4.39
+Date: Fri, 10 Jul 2026 04:57:32 +0000
+Message-ID: <540206.c4932133529@nixpkgs.nixlore.dev>
+In-Reply-To: <540206@nixpkgs.nixlore.dev>
+References: <540206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540207/commits/bdbd0eb062bac58d5ad4046527f55197fc538a2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540206#issuecomment-4932133529
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlsatoms/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#540206](https://github.com/NixOS/nixpkgs/pull/540206)
 
-diff --git a/pkgs/by-name/xl/xlsatoms/package.nix b/pkgs/by-name/xl/xlsatoms/package.nix
-index 708710b177cd..fcdf61a2bba6 100644
---- a/pkgs/by-name/xl/xlsatoms/package.nix
-+++ b/pkgs/by-name/xl/xlsatoms/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xlsatoms";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/app/xlsatoms-${finalAttrs.version}.tar.xz";
--    hash = "sha256-9L+hX1bAZtMmpdWykmRnCPJbkkdQaEC5BHzSaH3Mcbc=";
-+    hash = "sha256-mslAAyj77/4VydlKkN7bkNCdyqnVFILvq8VbM6c24xc=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`699d705`](https://github.com/Defelo/nixpkgs-review-gha/commit/699d70530eff9948f00b4b7528f38a365bd0a32f))
+
+Command: `nixpkgs-review pr 540206`
+Commit: [`ea4d8fcc4ac4f5aaccfd2fde4a9f15c6f0e6478a`](https://github.com/NixOS/nixpkgs/commit/ea4d8fcc4ac4f5aaccfd2fde4a9f15c6f0e6478a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea4d8fcc4ac4f5aaccfd2fde4a9f15c6f0e6478a..pull/540206/head))
+Merge: [`d99fdf4fe5f1a2f9e2f6b8162f297008506faac8`](https://github.com/NixOS/nixpkgs/commit/d99fdf4fe5f1a2f9e2f6b8162f297008506faac8)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/29069481415/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seaweedfs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seaweedfs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- seaweedfs
