@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edhm-ui: 3.0.67 -> 3.0.69
-Date: Fri, 10 Jul 2026 21:58:46 +0000
-Message-ID: <540514.c4939861664@nixpkgs.nixlore.dev>
-In-Reply-To: <540514@nixpkgs.nixlore.dev>
-References: <540514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 150.0.7871.100 -> 150.0.7871.114
+Date: Fri, 10 Jul 2026 22:00:08 +0000
+Message-ID: <540524.c4939869084@nixpkgs.nixlore.dev>
+In-Reply-To: <540524@nixpkgs.nixlore.dev>
+References: <540524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540514#issuecomment-4939861664
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540524#issuecomment-4939869084
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GraysonTinker wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: GraysonTinker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: GraysonTinker is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 540524`
+Commit: `899d0917f8c16f9d9715f50cee6a038116c39951`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
