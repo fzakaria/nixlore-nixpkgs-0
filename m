@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fence: 0.1.61 -> 0.1.62
-Date: Fri, 10 Jul 2026 13:56:04 +0000
-Message-ID: <540171.c4936070774@nixpkgs.nixlore.dev>
-In-Reply-To: <540171@nixpkgs.nixlore.dev>
-References: <540171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.modules: Add deep options merging to deferredModule
+Date: Fri, 10 Jul 2026 13:56:54 +0000
+Message-ID: <540333.c4936077833@nixpkgs.nixlore.dev>
+In-Reply-To: <540333@nixpkgs.nixlore.dev>
+References: <540333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540171#issuecomment-4936070774
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540333#issuecomment-4936077833
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Do you have a concrete use-case where one would need this?
