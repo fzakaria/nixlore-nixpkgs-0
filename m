@@ -1,46 +1,50 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] system.systemBuilderArgs: Use lazyAttrsOf
-Date: Fri, 10 Jul 2026 15:24:56 +0000
-Message-ID: <540402.patch.c2e3aede16e3@nixpkgs.nixlore.dev>
-In-Reply-To: <540402@nixpkgs.nixlore.dev>
-References: <540402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] config.system.build.toplevel: Make assertions lazier
+Date: Fri, 10 Jul 2026 15:27:04 +0000
+Message-ID: <540403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540402/commits/c2e3aede16e3bbbcada1070b9ef3c91b9d2c80b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540403
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to make `baseSystem` (i.e. config.system.build.toplevel) more
-lazy: evaluating the `name` attribute (e.g. by `nix flake show`)
-shouldn't cause thousands of derivations to be instantiated.
 
-Unset value from disabled modules are now passed as null attributes,
-but those are filtered out by `mkDerivation` (due to `__ignoreNulls`)
-anyway, so this shouldn't change evaluation results.
+## Things done
 
-Assisted-by: Claude Fable 5 <noreply@anthropic.com>
+Evaluating the name attribute of a NixOS system derivation (e.g. in `nix flake show`) shouldn't trigger the instantiation of thousands of derivations, but checking the module system assertions as a dependency of the WHNF of `toplevel` causes that to happen. So move those assertions under an arbitrary non-name, non-meta attribute (obviously they will still be checked when actually instantiating the system).
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/system/activation/top-level.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 7ada1c4ae29f..da99061c9940 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -191,7 +191,13 @@ in
-     };
- 
-     system.systemBuilderArgs = mkOption {
--      type = types.attrsOf types.unspecified;
-+      # The laziness of this type is required to keep the WHNF of
-+      # `system.build.toplevel` (e.g. its `name` attribute) from forcing
-+      # the attribute values, which typically reference store paths.
-+      # Attributes whose definitions are disabled by `mkIf` evaluate to
-+      # `null` (via the `emptyValue` of `nullOr`) instead of being
-+      # removed from the attribute set as `attrsOf` would do.
-+      type = types.lazyAttrsOf (types.nullOr types.unspecified);
-       internal = true;
-       default = { };
-       description = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/540403
+base-commit: 8d37fa1462a1d85d552fb26aded252f18062698f
