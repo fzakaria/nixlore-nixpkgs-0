@@ -1,17 +1,22 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: refactor tempdir context manager in test_tmpdir.py
-Date: Fri, 10 Jul 2026 15:53:25 +0000
-Message-ID: <540017.c4937100593@nixpkgs.nixlore.dev>
-In-Reply-To: <540017@nixpkgs.nixlore.dev>
-References: <540017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: remove runtime dependency on .NET SDK
+Date: Fri, 10 Jul 2026 15:58:08 +0000
+Message-ID: <539798.rc3560267266@nixpkgs.nixlore.dev>
+In-Reply-To: <539798.patch.75f18644bf49@nixpkgs.nixlore.dev>
+References: <539798@nixpkgs.nixlore.dev> <539798.patch.75f18644bf49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540017#issuecomment-4937100593
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539798#discussion_r3560267266
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also commented in the issue, some macos issue seems to be responsible for the most recent failure; after a reboot it went away (no other changes).
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+> @@ -845,12 +839,6 @@ let
+>                  --replace-fail "Exec=$unwrapped/bin/godot${suffix}" "Exec=$out/bin/godot${suffix}"
+>                ln -s "$unwrapped"/share/icons $out/share/
+>  
+> -              # ensure dotnet hooks get run
 
-The original issue / failure is still reproducible on my end (and hydra), so I think it was real, but this PR seems to fix it. Thank you!
+I would like to understand why we needed these hooks to run.
