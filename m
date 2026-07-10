@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{parfive, drms, sunpy}: fixes
-Date: Fri, 10 Jul 2026 07:50:29 +0000
-Message-ID: <539760.merged.1783669829@nixpkgs.nixlore.dev>
-In-Reply-To: <539760@nixpkgs.nixlore.dev>
-References: <539760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: 2.8.3 -> 2.9.2
+Date: Fri, 10 Jul 2026 07:51:55 +0000
+Message-ID: <539847.rc3557252901@nixpkgs.nixlore.dev>
+In-Reply-To: <539847.rc3557237987@nixpkgs.nixlore.dev>
+References: <539847@nixpkgs.nixlore.dev> <539847.rc3557237987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539847#discussion_r3557252901
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87acdb881e50fcb32c3518964fa66410111bca67.
+> diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+> @@ -159,6 +159,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "--skip=node_unit_tests::net_test"
+>      "--skip=node_unit_tests::tls_test"
+>      "--skip=npm::lock_file_lock_write"
+> +    "--skip=happy_eyeballs::tests::test_parallel_second_wins"
+
+https://en.wikipedia.org/wiki/Happy_Eyeballs :D
