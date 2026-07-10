@@ -1,15 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: 1.67 -> 1.68
-Date: Fri, 10 Jul 2026 01:48:48 +0000
-Message-ID: <538284.merged.1783648128@nixpkgs.nixlore.dev>
-In-Reply-To: <538284@nixpkgs.nixlore.dev>
-References: <538284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl/mirrors: add mirrors for https://kernel.org/pub
+Date: Fri, 10 Jul 2026 01:53:10 +0000
+Message-ID: <538298.c4931246323@nixpkgs.nixlore.dev>
+In-Reply-To: <538298@nixpkgs.nixlore.dev>
+References: <538298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538284
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538298#issuecomment-4931246323
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 156ad8ee8a520c64ccb8960f93dc7d79961520d1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7207
