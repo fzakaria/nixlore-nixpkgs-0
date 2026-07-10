@@ -1,47 +1,36 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] daisydisk: 4.33.3 -> 4.34.2
-Date: Fri, 10 Jul 2026 01:20:13 +0000
-Message-ID: <540170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] daisydisk: 4.33.3 -> 4.34.2
+Date: Fri, 10 Jul 2026 01:20:14 +0000
+Message-ID: <540170.patch.bbc5f642aa59@nixpkgs.nixlore.dev>
+In-Reply-To: <540170@nixpkgs.nixlore.dev>
+References: <540170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540170/commits/bbc5f642aa59b59866ff131ac4fd0985ec27d13a
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540170
-base-commit: d909428e22139876d67cebcd0334a7102335d189
+ pkgs/by-name/da/daisydisk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/da/daisydisk/package.nix b/pkgs/by-name/da/daisydisk/package.nix
+index e6d6676a0852..784b352b8d82 100644
+--- a/pkgs/by-name/da/daisydisk/package.nix
++++ b/pkgs/by-name/da/daisydisk/package.nix
+@@ -10,11 +10,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "daisydisk";
+-  version = "4.33.3";
++  version = "4.34.2";
+ 
+   src = fetchzip {
+     url = "https://daisydiskapp.com/download/DaisyDisk.zip";
+-    hash = "sha256-2QhaY4oQV+bkvcyC88Zsk7eZJ6dySsb5G2+juH8HNjI=";
++    hash = "sha256-lSV367twsKDp0e5TsVYfjYO5GPcjtteBCxmUIOrz+0E=";
+     stripRoot = false;
+   };
+ 
