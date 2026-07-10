@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] softmaker-{office,nx}: 1230 -> 1234
-Date: Fri, 10 Jul 2026 22:09:18 +0000
-Message-ID: <539915.r4675277551@nixpkgs.nixlore.dev>
-In-Reply-To: <539915@nixpkgs.nixlore.dev>
-References: <539915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Fri, 10 Jul 2026 22:10:51 +0000
+Message-ID: <539810.c4939930724@nixpkgs.nixlore.dev>
+In-Reply-To: <539810@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539915#pullrequestreview-4675277551
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-4939930724
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+In the meantime, I'll see if I'm able to write a cosmic test for this change
