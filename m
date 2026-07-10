@@ -1,8 +1,8 @@
 From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mago: 1.29.0 -> 1.43.0
-Date: Fri, 10 Jul 2026 12:03:28 +0000
-Message-ID: <540226.closed.1783685008@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 12:03:33 +0000
+Message-ID: <540226.reopened.1783685013@nixpkgs.nixlore.dev>
 In-Reply-To: <540226@nixpkgs.nixlore.dev>
 References: <540226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
