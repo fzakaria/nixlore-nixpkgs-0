@@ -1,43 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: fix building with musl
-Date: Fri, 10 Jul 2026 09:30:17 +0000
-Message-ID: <540039.c4933954800@nixpkgs.nixlore.dev>
-In-Reply-To: <540039@nixpkgs.nixlore.dev>
-References: <540039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regexplain: init at 1.0.0
+Date: Fri, 10 Jul 2026 09:40:49 +0000
+Message-ID: <539929.r4670288961@nixpkgs.nixlore.dev>
+In-Reply-To: <539929@nixpkgs.nixlore.dev>
+References: <539929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540039#issuecomment-4933954800
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539929#pullrequestreview-4670288961
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 540039 --pkgs=pkgsStatic --package=folly`
-Commit: [`319fb99e3283a92440a7c717599b7653b9abc133`](https://github.com/NixOS/nixpkgs/commit/319fb99e3283a92440a7c717599b7653b9abc133) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/319fb99e3283a92440a7c717599b7653b9abc133..pull/540039/head))
-Merge: [`7cac7f2b4416cfb638ff0267c5b246895ebb0096`](https://github.com/NixOS/nixpkgs/commit/7cac7f2b4416cfb638ff0267c5b246895ebb0096)
-
-Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/29081302546/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
-  ' \
-  /nix/store/i5s17zgibiw3708sdcafcfgwd2yijw21-folly-static-x86_64-unknown-linux-musl-2026.01.19.00-dev \
-  /nix/store/fya9i2x0bq3b52lsvjby6hakyd3lamqd-folly-static-x86_64-unknown-linux-musl-2026.01.19.00
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgsStatic.folly
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
