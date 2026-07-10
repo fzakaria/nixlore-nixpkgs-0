@@ -1,19 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ddev: 1.25.2 -> 1.25.3
-Date: Fri, 10 Jul 2026 20:52:15 +0000
-Message-ID: <540498.r4674921939@nixpkgs.nixlore.dev>
-In-Reply-To: <540498@nixpkgs.nixlore.dev>
-References: <540498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 4.2.2 -> 4.2.3
+Date: Fri, 10 Jul 2026 20:53:25 +0000
+Message-ID: <540179.merged.1783716805@nixpkgs.nixlore.dev>
+In-Reply-To: <540179@nixpkgs.nixlore.dev>
+References: <540179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540498#pullrequestreview-4674921939
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540179
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+Merged into master as 67dc9d5500c0afa949d43f76652eefd121d71dfe.
