@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.10 -> 26.6.1
-Date: Sat, 11 Jul 2026 12:01:52 +0000
-Message-ID: <540449.c4945534668@nixpkgs.nixlore.dev>
-In-Reply-To: <540449@nixpkgs.nixlore.dev>
-References: <540449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: 5.2.2 -> 5.3.0
+Date: Sat, 11 Jul 2026 12:01:53 +0000
+Message-ID: <540493.c4945534875@nixpkgs.nixlore.dev>
+In-Reply-To: <540493@nixpkgs.nixlore.dev>
+References: <540493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540449#issuecomment-4945534668
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540493#issuecomment-4945534875
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if we should backport this @ShyAssassin, given the breaking changes and the irreversible database migrations. As far as I know there is no security reason to do so, so I do not think this is acceptable for the release channel. If we do end up backporting we should at least add some release notes.
+Right, my bad. I'll let you test darwin next time before we merge 😅
