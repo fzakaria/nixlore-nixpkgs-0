@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_*: add additional CVEs to vulnerable versions
-Date: Sat, 11 Jul 2026 17:57:14 +0000
-Message-ID: <540440.c4948178890@nixpkgs.nixlore.dev>
-In-Reply-To: <540440@nixpkgs.nixlore.dev>
-References: <540440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: fix qtWrapperArgs
+Date: Sat, 11 Jul 2026 17:58:32 +0000
+Message-ID: <540304.merged.1783792712@nixpkgs.nixlore.dev>
+In-Reply-To: <540304@nixpkgs.nixlore.dev>
+References: <540304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540440#issuecomment-4948178890
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540304
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-540440-to-release-26.05 origin/release-26.05
-cd .worktree/backport-540440-to-release-26.05
-git switch --create backport-540440-to-release-26.05
-git cherry-pick -x 3e34104ae27798116650cf0f20e98d2b44a83336
-```
+Merged into master as 62177c3b5d91203fc6dc8d00e2ed066c393f2bf1.
