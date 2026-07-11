@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MfCrizz" <MfCrizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gimp: gimp: integer overflow in read_rle_channel()
-Date: Fri, 10 Jul 2026 21:11:52 +0000
-Message-ID: <539512.closed.1783717912@nixpkgs.nixlore.dev>
-In-Reply-To: <539512@nixpkgs.nixlore.dev>
-References: <539512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.sddm: define with callPackage without kdePackages
+Date: Sat, 11 Jul 2026 09:39:09 +0000
+Message-ID: <539551.c4944438996@nixpkgs.nixlore.dev>
+In-Reply-To: <539551@nixpkgs.nixlore.dev>
+References: <539551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539512
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539551#issuecomment-4944438996
+X-GitHub-Login: MfCrizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think this causes an issue with localization. e.g. `de_AT` is no longer propagated from `i18n.defaultLocale`.  Since my last `nix flake update`, sddm has English as locale, had to revert to a prev generation. :thinking:
