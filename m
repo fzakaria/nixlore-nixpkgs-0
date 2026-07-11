@@ -1,37 +1,53 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "Geobert" <Geobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: sandbox profile no longer required on darwin
-Date: Sat, 11 Jul 2026 20:09:16 +0000
-Message-ID: <540844.patch.c839a2fcf97b@nixpkgs.nixlore.dev>
-In-Reply-To: <540844@nixpkgs.nixlore.dev>
-References: <540844@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: input-remapper
+Date: Sat, 11 Jul 2026 20:16:53 +0000
+Message-ID: <540703.c4948616691@nixpkgs.nixlore.dev>
+In-Reply-To: <540703@nixpkgs.nixlore.dev>
+References: <540703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540844/commits/c839a2fcf97b5815f3111805fbd567f627ce999c
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540703#issuecomment-4948616691
+X-GitHub-Login: Geobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unclear what the upstream change was, but my local build no longer fails
-with the special sandbox profile removed. Removing this will be a
-convenience for sandboxed darwin users who will no longer have to specify
-`--option sandbox relaxed` to build the package.
----
- pkgs/by-name/mp/mpv-unwrapped/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> I made these changes to the derivation file and it seems to build. I'm not sure what else could be missing though, maybe someone who knows more about the package and Python could take it to a PR
+> 
+> --- /tmp/.psub.K7r8oz   2026-07-11 17:06:45.119363054 +0200
+> +++ packages/common/input-remapper.nix  2026-07-11 17:06:37.120412641 +0200
+> @@ -32,14 +32,15 @@
+>  in
+>  (python3Packages.buildPythonApplication rec {
+>    pname = "input-remapper";
+> -  version = "2.2.0";
+> -  format = "setuptools";
+> +  version = "2.2.1";
+> +  pyproject = true;
+> +  # format = "setuptools";
+> 
+>    src = fetchFromGitHub {
+>      owner = "sezanzeb";
+>      repo = "input-remapper";
+>      tag = version;
+> -    hash = "sha256-MZO40Y8ym/lwHB8PETdtByAJb/UMMM6pRAAgAYao8UI=";
+> +    hash = "sha256-CFg/AvmZseU1f9bWI4CtYp9blvAhCgGzVWE8csVDbyE=";
+>    };
+> 
+>    postPatch = ''
+> @@ -65,6 +66,7 @@
+> 
+>    dependencies = with python3Packages; [
+>      setuptools # needs pkg_resources
+> +    packaging
+>      pygobject3
+>      evdev
+>      pkgconfig
+> @@ -72,6 +74,7 @@
+>      pydbus
+>      gtksourceview4
+>      psutil
+> +    dasbus
+>    ];
 
-diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-index 924f515fff27..c89aa3c3feda 100644
---- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
-+++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-@@ -247,10 +247,6 @@ stdenv.mkDerivation (finalAttrs: {
-     popd
-   '';
- 
--  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    (allow mach-lookup (global-name "com.apple.coreservices.launchservicesd"))
--  '';
--
-   postInstall = ''
-     # Use a standard font
-     mkdir -p $out/share/mpv
+How can I test that on my system?
