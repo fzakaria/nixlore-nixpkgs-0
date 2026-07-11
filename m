@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-discovery: 2.1.1 -> 2.1.2
-Date: Sat, 11 Jul 2026 17:52:33 +0000
-Message-ID: <540813.patch.29841f943a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <540813@nixpkgs.nixlore.dev>
-References: <540813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: Set meta.mainProgram
+Date: Sat, 11 Jul 2026 18:01:15 +0000
+Message-ID: <540748.c4948200526@nixpkgs.nixlore.dev>
+In-Reply-To: <540748@nixpkgs.nixlore.dev>
+References: <540748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540813/commits/29841f943a1ec9e8f99b7e8392b3f46f71aee3f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540748#issuecomment-4948200526
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncthing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yeah, we should probably try to get the `meta.mainProgram` property set on all derivations that only have one program, since the evaluation warning:
+```
+warning: getExe: Package "lagrange-1.20.9" does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo "bar".
+```
 
-diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
-index 4bbd0bed0b2a..20238288794d 100644
---- a/pkgs/by-name/sy/syncthing/package.nix
-+++ b/pkgs/by-name/sy/syncthing/package.nix
-@@ -22,16 +22,16 @@ assert builtins.elem target [
- 
- buildGoModule (finalAttrs: {
-   pname = "syncthing";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "syncthing";
-     repo = "syncthing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OwR1OiwtlJSRnFXFEyyHcL3q6NdDUQd4JEy0YSQ18fg=";
-+    hash = "sha256-tR4yXoEYbCi8Uh3wCyATc+J4+cGvD7k0d9egjHS5H4k=";
-   };
- 
--  vendorHash = "sha256-gfGuXBvGdQr+o8zV4MM1FYnOy2fpytIIEdQ9waGNSW4=";
-+  vendorHash = "sha256-t2wjl4eWvcUHMaBS7KEPzZejqrlI+7c5fRqWqxuCZy8=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     # Recent versions of macOS seem to require binaries to be signed when
+Seems to indicate this fallback should not be preferred.
