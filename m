@@ -1,34 +1,91 @@
 From: "Jacob Winters" <jacobwinters@jacobwinters.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jacobwinters
-Date: Sat, 11 Jul 2026 21:19:39 +0000
-Message-ID: <540858.patch.eaf7d9461519@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] evolvotron: init at 0.8.2
+Date: Sat, 11 Jul 2026 21:19:40 +0000
+Message-ID: <540858.patch.2c441cbcc2cd@nixpkgs.nixlore.dev>
 In-Reply-To: <540858@nixpkgs.nixlore.dev>
 References: <540858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540858/commits/eaf7d94615190344fe0eed8016e7898d33674c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540858/commits/2c441cbcc2cd49720a967270a6c3a6c1fd0d6101
 X-GitHub-Login: jacobwinters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ev/evolvotron/package.nix | 66 ++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ev/evolvotron/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1c547d958410..50028ec80998 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12235,6 +12235,11 @@
-     githubId = 45084216;
-     keys = [ { fingerprint = "1BF9 8D10 E0D0 0B41 5723  5836 4C13 3A84 E646 9228"; } ];
-   };
-+  jacobwinters = {
-+    name = "Jacob Winters";
-+    github = "jacobwinters";
-+    githubId = 28678931;
+diff --git a/pkgs/by-name/ev/evolvotron/package.nix b/pkgs/by-name/ev/evolvotron/package.nix
+new file mode 100644
+index 000000000000..a8ff025a1502
+--- /dev/null
++++ b/pkgs/by-name/ev/evolvotron/package.nix
+@@ -0,0 +1,66 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  qt6,
++  boost,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "evolvotron";
++  version = "0.8.2";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "WickedSmoke";
++    repo = "evolvotron";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Kbo1YIdq2tEDsB8zQBZ/DCcJEaTZ6qpdBd3EtaMb9eU=";
 +  };
-   JacoMalan1 = {
-     name = "Jaco Malan";
-     email = "jacom@codelog.co.za";
++
++  buildInputs = [
++    qt6.qtbase
++    boost
++  ];
++
++  nativeBuildInputs = [
++    qt6.qmake
++    qt6.wrapQtAppsHook
++  ];
++
++  qmakeFlags = [
++    "VERSION_NUMBER=${finalAttrs.version}"
++    "main.pro"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/man/man1
++    install -m 755 evolvotron/evolvotron $out/bin
++    install -m 755 evolvotron_mutate/evolvotron_mutate $out/bin
++    install -m 755 evolvotron_render/evolvotron_render $out/bin
++    install -m 644 man/man1/evolvotron.1 $out/share/man/man1
++    install -m 644 man/man1/evolvotron_mutate.1 $out/share/man/man1
++    install -m 644 man/man1/evolvotron_render.1 $out/share/man/man1
++    install -D -m 644 dist/icon-48.png $out/share/icons/hicolor/48x48/apps/evolvotron.png
++    install -D -m 644 dist/icon-128.png $out/share/icons/hicolor/128x128/apps/evolvotron.png
++    install -D -m 644 dist/evolvotron.desktop $out/share/applications/evolvotron.desktop
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Interactive generative art program";
++    homepage = "https://www.timday.com/share/evolvotron/";
++    changelog = "https://github.com/WickedSmoke/evolvotron/blob/v${finalAttrs.version}/NEWS";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [
++      jacobwinters
++    ];
++    platforms = lib.platforms.linux;
++    mainProgram = "evolvotron";
++  };
++})
