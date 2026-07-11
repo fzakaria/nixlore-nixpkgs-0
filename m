@@ -1,19 +1,35 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.92.134 -> 1.92.139
-Date: Sat, 11 Jul 2026 17:24:58 +0000
-Message-ID: <540192.r4678433409@nixpkgs.nixlore.dev>
-In-Reply-To: <540192@nixpkgs.nixlore.dev>
-References: <540192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.3 -> 1.30.4
+Date: Sat, 11 Jul 2026 17:37:37 +0000
+Message-ID: <540217.r4678452712@nixpkgs.nixlore.dev>
+In-Reply-To: <540217@nixpkgs.nixlore.dev>
+References: <540217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540192#pullrequestreview-4678433409
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540217#pullrequestreview-4678452712
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on unstable
+Works fine.
 
-Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540217 --additional-package mailpit.tests`
+Commit: `8f8f97aac4b0d2ffa7bec836730bd202d166b554`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.tests.mailpit
+- mailpit.tests.version
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
