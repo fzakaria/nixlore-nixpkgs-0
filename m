@@ -1,47 +1,89 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picocrypt{,-ng}: fix build on darwin
-Date: Sat, 11 Jul 2026 20:53:58 +0000
-Message-ID: <540852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picocrypt{,-ng}: fix build on darwin
+Date: Sat, 11 Jul 2026 20:53:59 +0000
+Message-ID: <540852.patch.53bd18aca0a7@nixpkgs.nixlore.dev>
+In-Reply-To: <540852@nixpkgs.nixlore.dev>
+References: <540852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540852/commits/53bd18aca0a74eae9553c36ecccb84211d75a206
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540852
-base-commit: ff2456dea8bfc4ede5f10b71c120f31af8909c2e
+ pkgs/by-name/pi/picocrypt-ng/package.nix | 13 +++++++++++--
+ pkgs/by-name/pi/picocrypt/package.nix    | 13 +++++++++++--
+ 2 files changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
+index 026dbbad8989..f3535dfa8f22 100644
+--- a/pkgs/by-name/pi/picocrypt-ng/package.nix
++++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
+@@ -12,6 +12,7 @@
+   pkg-config,
+   wrapGAppsHook3,
+   writableTmpDirAsHomeHook,
++  llvmPackages,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -49,7 +50,9 @@ buildGoModule (finalAttrs: {
+     pkg-config
+     wrapGAppsHook3
+     writableTmpDirAsHomeHook
+-  ];
++  ]
++  # TODO: Remove once #536365 reaches this branch
++  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
+ 
+   # git ls-files doesn't work as source is not a git repo
+   checkFlags =
+@@ -61,7 +64,13 @@ buildGoModule (finalAttrs: {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
+-  env.CGO_ENABLED = 1;
++  env = {
++    CGO_ENABLED = 1;
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # TODO: Remove once #536365 reaches this branch
++    NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  };
+ 
+   postInstall = ''
+     mv $out/bin/picocrypt $out/bin/picocrypt-ng-gui
+diff --git a/pkgs/by-name/pi/picocrypt/package.nix b/pkgs/by-name/pi/picocrypt/package.nix
+index cfa8906fdd91..4728d400dc5c 100644
+--- a/pkgs/by-name/pi/picocrypt/package.nix
++++ b/pkgs/by-name/pi/picocrypt/package.nix
+@@ -11,6 +11,7 @@
+   gtk3,
+   pkg-config,
+   wrapGAppsHook3,
++  llvmPackages,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -46,9 +47,17 @@ buildGoModule (finalAttrs: {
+     copyDesktopItems
+     pkg-config
+     wrapGAppsHook3
+-  ];
++  ]
++  # TODO: Remove once #536365 reaches this branch
++  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
+ 
+-  env.CGO_ENABLED = 1;
++  env = {
++    CGO_ENABLED = 1;
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # TODO: Remove once #536365 reaches this branch
++    NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  };
+ 
+   postInstall = ''
+     mv $out/bin/Picocrypt $out/bin/picocrypt-gui
