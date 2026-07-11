@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport 26.05] feishin: add override for web version
-Date: Sat, 11 Jul 2026 21:57:22 +0000
-Message-ID: <540860.merged.1783807042@nixpkgs.nixlore.dev>
-In-Reply-To: <540860@nixpkgs.nixlore.dev>
-References: <540860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomni: init at 1.1.1
+Date: Sat, 11 Jul 2026 21:59:13 +0000
+Message-ID: <540862.c4948906694@nixpkgs.nixlore.dev>
+In-Reply-To: <540862@nixpkgs.nixlore.dev>
+References: <540862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540860
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540862#issuecomment-4948906694
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4eaf4fb6953efc90c60470ade7de5da9e7ebbaa6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540862`
+Commit: `98df0aa8134cee0c2fd954b95dcb8db6e574e4eb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pomni
