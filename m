@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.0.4033.54 -> 8.1.4087.48
-Date: Sat, 11 Jul 2026 22:29:31 +0000
-Message-ID: <540876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 8.0.4033.54 -> 8.1.4087.48
+Date: Sat, 11 Jul 2026 22:29:32 +0000
+Message-ID: <540876.patch.85f167237ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <540876@nixpkgs.nixlore.dev>
+References: <540876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540876/commits/85f167237ed455d7fbeb8e2533750f8bcc2a5b06
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540169.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fd79cfd13ce0898ef732916a46780f0087b43cc3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540876
-base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
+ pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index f1f08fc50e47..66f5ac76805c 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -67,7 +67,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "8.0.4033.54";
++  version = "8.1.4087.48";
+ 
+   suffix =
+     {
+@@ -80,8 +80,8 @@ stdenv.mkDerivation rec {
+     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
+     hash =
+       {
+-        aarch64-linux = "sha256-i2FAMp3MFsnXTjQoF4Y/BuB6j+x3ugfsu0ePGI/h5Po=";
+-        x86_64-linux = "sha256-a4ZLX/DpygZgPPjt4BQxTuRbFoPmNuRgdZFiI6UclQI=";
++        aarch64-linux = "sha256-T6mBi4FpHz2iGXeF91giTbuVp4KjFG1DUnPNpKEV06c=";
++        x86_64-linux = "sha256-/Bgh+Y6DHWe7al9vLsWWH1HM5JQGwv91KUxQ9TNkqjs=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
