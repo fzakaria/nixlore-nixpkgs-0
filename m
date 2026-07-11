@@ -1,38 +1,24 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] codexbar: 0.42.1 -> 0.43.0
-Date: Sat, 11 Jul 2026 13:18:08 +0000
-Message-ID: <540745.patch.b815be4125f9@nixpkgs.nixlore.dev>
-In-Reply-To: <540745@nixpkgs.nixlore.dev>
-References: <540745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-bin-unwrapped: 152.0.4-1 -> 152.0.5-1
+Date: Sat, 11 Jul 2026 13:18:41 +0000
+Message-ID: <540746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540745/commits/b815be4125f96f44f73ae64691e77fbbb39887af
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codexbar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #540601.
 
-diff --git a/pkgs/by-name/co/codexbar/package.nix b/pkgs/by-name/co/codexbar/package.nix
-index ad9647c26197..62684d7c3540 100644
---- a/pkgs/by-name/co/codexbar/package.nix
-+++ b/pkgs/by-name/co/codexbar/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "codexbar";
--  version = "0.42.1";
-+  version = "0.43.0";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/steipete/CodexBar/releases/download/v${finalAttrs.version}/CodexBar-macos-universal-${finalAttrs.version}.zip";
--    hash = "sha256-PXzuRhlQUwqc6ftC8UKpnNY6EK8r9DKPeVbItiGnL64=";
-+    hash = "sha256-dKr5/7HzgqDXUwkHGj1z534ekTajyUFNSrpg+vK/4Yw=";
-   };
- 
-   sourceRoot = ".";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540746
+base-commit: e072e4b41bdaec055afa500a54d0a60ad679f119
