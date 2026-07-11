@@ -1,47 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mate-power-manager: Fix backlight-helper polkit popup
-Date: Sat, 11 Jul 2026 12:14:27 +0000
-Message-ID: <540734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mate: Opt into pkexec
+Date: Sat, 11 Jul 2026 12:14:28 +0000
+Message-ID: <540734.patch.168bc6f69915@nixpkgs.nixlore.dev>
+In-Reply-To: <540734@nixpkgs.nixlore.dev>
+References: <540734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540734/commits/168bc6f699151c900471c75b4267e4edbba4527b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/mate-desktop/mate-power-manager/blob/v1.28.1/src/gpm-brightness.c#L162
+Same as 29e29c39b151f037.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540734
-base-commit: 83b85e6a2cd72f850fd747095bf4d32d77c0a9dd
+ nixos/modules/services/x11/desktop-managers/mate.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 764e903cc2c5..be5ed185e68d 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -141,6 +141,10 @@ in
+       services.libinput.enable = mkDefault true;
+ 
+       security.pam.services.mate-screensaver.unixAuth = true;
++      security.polkit = {
++        enable = true;
++        enablePkexecWrapper = mkDefault true;
++      };
+ 
+       xdg.portal.configPackages = mkDefault [ pkgs.mate-desktop ];
+ 
