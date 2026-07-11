@@ -1,44 +1,15 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mona-sans: 2.0.23 -> 2.0.27
-Date: Sat, 11 Jul 2026 18:37:21 +0000
-Message-ID: <540821.patch.b190770adaf5@nixpkgs.nixlore.dev>
-In-Reply-To: <540821@nixpkgs.nixlore.dev>
-References: <540821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] archon-lite: 9.3.85 -> 9.3.172
+Date: Sat, 11 Jul 2026 18:38:05 +0000
+Message-ID: <540819.c4948319852@nixpkgs.nixlore.dev>
+In-Reply-To: <540819@nixpkgs.nixlore.dev>
+References: <540819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540821/commits/b190770adaf5871c9fd46fc96c7cec56af0614ca
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540819#issuecomment-4948319852
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mona-sans/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/mona-sans/package.nix b/pkgs/by-name/mo/mona-sans/package.nix
-index d8cd9f825040..409276105da9 100644
---- a/pkgs/by-name/mo/mona-sans/package.nix
-+++ b/pkgs/by-name/mo/mona-sans/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mona-sans";
--  version = "2.0.23";
-+  version = "2.0.27";
- 
-   outputs = [
-     "out"
-@@ -15,10 +15,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   ];
- 
-   src = fetchFromGitHub {
--    rev = finalAttrs.version;
-     owner = "github";
-     repo = "mona-sans";
--    sha256 = "sha256-VBbn59v1EqP2cEDqna5vSz/uSgFHmF97bsAHyOBbRt0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-P5Dy38iS0Cly+Rcjg3EQSZozvdfsXwa6yz+IdgrSq4M=";
-   };
- 
-   nativeBuildInputs = [ installFonts ];
+@NixOS/nixpkgs-merge-bot merge
