@@ -1,15 +1,24 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: noti (aarch64-darwin)
-Date: Sat, 11 Jul 2026 17:56:57 +0000
-Message-ID: <540408.c4948178069@nixpkgs.nixlore.dev>
-In-Reply-To: <540408@nixpkgs.nixlore.dev>
-References: <540408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_*: add additional CVEs to vulnerable versions
+Date: Sat, 11 Jul 2026 17:57:14 +0000
+Message-ID: <540440.c4948178890@nixpkgs.nixlore.dev>
+In-Reply-To: <540440@nixpkgs.nixlore.dev>
+References: <540440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540408#issuecomment-4948178069
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540440#issuecomment-4948178890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't any see recent commits to the package that seem likely to be the culprit, so likely something else in the ecosystem (similar error at <https://github.com/NixOS/nixpkgs/issues/540426>).
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-540440-to-release-26.05 origin/release-26.05
+cd .worktree/backport-540440-to-release-26.05
+git switch --create backport-540440-to-release-26.05
+git cherry-pick -x 3e34104ae27798116650cf0f20e98d2b44a83336
+```
