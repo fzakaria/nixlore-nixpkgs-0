@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.yattag: migrate to pyproject
-Date: Fri, 10 Jul 2026 20:16:40 +0000
-Message-ID: <534976.merged.1783714600@nixpkgs.nixlore.dev>
-In-Reply-To: <534976@nixpkgs.nixlore.dev>
-References: <534976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oven-media-engine: 0.17.1-> 0.20.5
+Date: Sat, 11 Jul 2026 00:17:31 +0000
+Message-ID: <534977.c4940674148@nixpkgs.nixlore.dev>
+In-Reply-To: <534977@nixpkgs.nixlore.dev>
+References: <534977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534976
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534977#issuecomment-4940674148
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4030502ca06741cecd5bd3b69aedec5abf962055.
+Presumably closes #368978 (haven't checked)
