@@ -1,17 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: can't open "New score" window
-Date: Sat, 11 Jul 2026 22:36:39 +0000
-Message-ID: <540783.c4949008515@nixpkgs.nixlore.dev>
-In-Reply-To: <540783@nixpkgs.nixlore.dev>
-References: <540783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycaption: 2.2.26 -> 2.2.28
+Date: Sat, 11 Jul 2026 22:38:28 +0000
+Message-ID: <540848.r4678870501@nixpkgs.nixlore.dev>
+In-Reply-To: <540848@nixpkgs.nixlore.dev>
+References: <540848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540783#issuecomment-4949008515
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540848#pullrequestreview-4678870501
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh Just found out this issue was already reported here, also by a NixOS user:
+Approved.
 
-- https://github.com/musescore/MuseScore/issues/34091
+> ❌ 1 package failed to build:
+> 
+> * gnomecast
+
+also fails on master
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
