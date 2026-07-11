@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffyml: init at 1.7.0
-Date: Sat, 11 Jul 2026 15:58:55 +0000
-Message-ID: <535583.merged.1783785535@nixpkgs.nixlore.dev>
-In-Reply-To: <535583@nixpkgs.nixlore.dev>
-References: <535583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: avoid using singleton lists for licenses
+Date: Sat, 11 Jul 2026 19:35:40 +0000
+Message-ID: <535754.r4678629357@nixpkgs.nixlore.dev>
+In-Reply-To: <535754@nixpkgs.nixlore.dev>
+References: <535754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535583
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535754#pullrequestreview-4678629357
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9f93c7ba1d3a13535279a8bcbaca5a5f6334687.
+Approved.
+
+Changes look good, but needs a rebase.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
