@@ -1,19 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpsig: Fix build with setuptools 82
-Date: Sat, 11 Jul 2026 23:03:38 +0000
-Message-ID: <540800.r4678903039@nixpkgs.nixlore.dev>
-In-Reply-To: <540800@nixpkgs.nixlore.dev>
-References: <540800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] autoprefixer: migrate to pnpm 10 and fetcherVersion 4
+Date: Sat, 11 Jul 2026 23:03:46 +0000
+Message-ID: <540881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540800#pullrequestreview-4678903039
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #531039.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540881
+base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
