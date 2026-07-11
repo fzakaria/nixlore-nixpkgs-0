@@ -1,15 +1,15 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bbot: security issues < 2.8.6
-Date: Sat, 11 Jul 2026 20:14:28 +0000
-Message-ID: <539879.c4948609238@nixpkgs.nixlore.dev>
-In-Reply-To: <539879@nixpkgs.nixlore.dev>
-References: <539879@nixpkgs.nixlore.dev>
+Subject: Re: nixos/{etc-overlay, avahi}: avahi does not start under immutable /etc
+Date: Sat, 11 Jul 2026 20:39:26 +0000
+Message-ID: <539763.c4948683061@nixpkgs.nixlore.dev>
+In-Reply-To: <539763@nixpkgs.nixlore.dev>
+References: <539763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539879#issuecomment-4948609238
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539763#issuecomment-4948683061
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/533082
+I don't now much about avahi but the way to go for this would be to use a tool like [preservation](https://github.com/nix-community/preservation) to bind-mount (or symlink) the paths avahi wants to/needs to write to to some writable location.
