@@ -1,43 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pikepdf: 10.8.0 -> 10.10.0
-Date: Sat, 11 Jul 2026 04:38:11 +0000
-Message-ID: <540621.patch.46df23cb09b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pikepdf: use finalAttrs
+Date: Sat, 11 Jul 2026 04:38:12 +0000
+Message-ID: <540621.patch.ff9eb359ed9f@nixpkgs.nixlore.dev>
 In-Reply-To: <540621@nixpkgs.nixlore.dev>
 References: <540621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540621/commits/46df23cb09b2bfb122fe78c9c5d8b15ce78a55a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540621/commits/ff9eb359ed9f145af9ebde84a0d12760b942b499
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.8.0...v10.10.0
-
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.10.0/docs/releasenotes/version10.md
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pikepdf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 3dc5a8698748..063a3830fdb9 100644
+index 063a3830fdb9..0dad049fcd08 100644
 --- a/pkgs/development/python-modules/pikepdf/default.nix
 +++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -29,7 +29,7 @@
+@@ -27,7 +27,7 @@
+   scikit-build-core,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pikepdf";
--  version = "10.8.0";
-+  version = "10.10.0";
+   version = "10.10.0";
    pyproject = true;
- 
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-ih5QC6VVl7dGvamp3FRzahnpEDjdO8gGFNVX19Bu8LE=";
-+    hash = "sha256-ZNynqKNmUO8wGoT3Ml2sS2kOGJD37JRaHzBV9igvoHw=";
+     owner = "pikepdf";
+     repo = "pikepdf";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     # The content of .git_archival.txt is substituted upon tarball creation,
+     # which creates indeterminism if master no longer points to the tag.
+     # See https://github.com/jbarlow83/OCRmyPDF/issues/841
+@@ -101,6 +101,6 @@ buildPythonPackage rec {
+     description = "Read and write PDFs with Python, powered by qpdf";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ dotlambda ];
+-    changelog = "https://github.com/pikepdf/pikepdf/blob/${src.tag}/docs/releasenotes/version${lib.versions.major version}.md";
++    changelog = "https://github.com/pikepdf/pikepdf/blob/${finalAttrs.src.tag}/docs/releasenotes/version${lib.versions.major finalAttrs.version}.md";
    };
- 
-   patches = [
+-}
++})
