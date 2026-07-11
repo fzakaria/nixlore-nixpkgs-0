@@ -1,52 +1,24 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-ping-exporter: 1.1.4 -> 1.2.1
-Date: Sat, 11 Jul 2026 15:01:10 +0000
-Message-ID: <540776.patch.1c4212fe519f@nixpkgs.nixlore.dev>
-In-Reply-To: <540776@nixpkgs.nixlore.dev>
-References: <540776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] glibc: fix CVE-2026-5435 and CVE-2026-6238
+Date: Sat, 11 Jul 2026 15:01:44 +0000
+Message-ID: <540777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540776/commits/1c4212fe519fa5c57fa35cd9044125f1bfaeddf9
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-ping-exporter/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #537324.
 
-diff --git a/pkgs/by-name/pr/prometheus-ping-exporter/package.nix b/pkgs/by-name/pr/prometheus-ping-exporter/package.nix
-index e02fc586d156..f260837f5504 100644
---- a/pkgs/by-name/pr/prometheus-ping-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-ping-exporter/package.nix
-@@ -4,18 +4,18 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "ping-exporter";
--  version = "1.1.4";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "czerwonk";
-     repo = "ping_exporter";
--    rev = version;
--    hash = "sha256-H+HcwDMnRgvEnbaI/tcS457Ir2Xtq30g44EYo4UPCE0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YbdODBKXvBNtIt+Hqu/xA52p5TZGhcVbqZfTcmyyV+Y=";
-   };
- 
--  vendorHash = "sha256-bEJstamu0+EfHL2cduWb/iDeYCp8tzGCS2Lvc7Onp48=";
-+  vendorHash = "sha256-mZ29jH1572VDLOJb/x3FCI2Q6xVjJ3Ghy/ay343kA3Y=";
- 
-   meta = {
-     description = "Prometheus exporter for ICMP echo requests";
-@@ -24,4 +24,4 @@ buildGoModule rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ nudelsalat ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540777
+base-commit: a56d23c83c4af2ffb2eb6932ef080e080ae641e4
