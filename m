@@ -1,41 +1,24 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lima: 2.1.4 (aarch64-darwin) Fails to Build on Tahoe 26.2
-Date: Sat, 11 Jul 2026 18:06:52 +0000
-Message-ID: <540426.c4948218317@nixpkgs.nixlore.dev>
-In-Reply-To: <540426@nixpkgs.nixlore.dev>
-References: <540426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_*: add additional CVEs to vulnerable versions
+Date: Sat, 11 Jul 2026 18:10:19 +0000
+Message-ID: <540440.c4948228459@nixpkgs.nixlore.dev>
+In-Reply-To: <540440@nixpkgs.nixlore.dev>
+References: <540440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540426#issuecomment-4948218317
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540440#issuecomment-4948228459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the future please make sure to follow the issue template, which is designed to help our volunteer maintainer team diagnose and resolve issues as efficiently as possible.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-In particular, please rename this issue like so: `Build failure: lima` (or I often do something like `Build failure: lima (aarch64-darwin)` if it seems likely to be a darwin issue, as is the case here, since the majority of nixpkgs' contributors do not have access to a darwin machine, so hopefully helps save them a click).
-
-Additionally, the issue template would have prompted you to include the important context that this failure is reproducible on hydra: <https://hydra.nixos.org/build/336935387>. This lets others know that it's not just a local configuration problem (a "you" problem). You can find this build by searching the relevant jobs on hydra, e.g. <https://hydra.nixos.org/job/nixpkgs/unstable/lima.aarch64-darwin/all>.
-
-> It looks like that these may be related?
-
-Agreed.
-
-> Might be a sandboxing issue? I'm a little too stupid to debug that though.
-
-Thankfully this is very easy to test, particularly if you're using flakes. Above you specify nixpkgs commit `a62e6edd6d5e1fa0329b8653c801147986f8d446`, we can try to reproduce the failure with:
-```console
-$ nix build github:nixos/nixpkgs/a62e6edd6d5e1fa0329b8653c801147986f8d446#lima
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-540440-to-release-26.05 origin/release-26.05
+cd .worktree/backport-540440-to-release-26.05
+git switch --create backport-540440-to-release-26.05
+git cherry-pick -x 3e34104ae27798116650cf0f20e98d2b44a83336
 ```
-As expected, this fails with the same error message that you (and hydra) get.
-
-To test for a sandbox issue, we'll turn off the sandbox for this specific build:
-```console
-$ nix build --option sandbox false github:nixos/nixpkgs/a62e6edd6d5e1fa0329b8653c801147986f8d446#lima
-```
-In this case that command instantly succeeds, which suggests that it's a cached build. Because the failure is in the `checkPhase`, which isn't re-executed on rebuilds, we'll need to re-run with the `--rebuild` flag:
-```console
-$ nix build --rebuild --option sandbox false github:nixos/nixpkgs/a62e6edd6d5e1fa0329b8653c801147986f8d446#lima
-```
-Sure enough that fails with the same error, proving that this is *not* a sandbox issue.
