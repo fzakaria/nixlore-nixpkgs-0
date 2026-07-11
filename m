@@ -1,55 +1,45 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "Flaviu Tamas" <me@flaviutamas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdalMinimal: skip test_zarr_read_simple_sharding
-Date: Sat, 11 Jul 2026 18:56:42 +0000
-Message-ID: <540826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdalMinimal: skip test_zarr_read_simple_sharding
+Date: Sat, 11 Jul 2026 18:56:43 +0000
+Message-ID: <540826.patch.a846cde45365@nixpkgs.nixlore.dev>
+In-Reply-To: <540826@nixpkgs.nixlore.dev>
+References: <540826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540826/commits/a846cde45365799b1fd83eafaee57c03a92d89bc
 X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test saves a cache that is serialized via the netCDF driver, which is disabled in the minimal build, so the file is never created and the test fails.
+This test asserts that a Zarr tile-presence cache (zarr.json.gmac) is
+written when opening a sharded array with CACHE_TILE_PRESENCE=YES. That
+cache is serialized via the netCDF driver, which is disabled in the
+minimal build, so the file is never created and the test fails.
 
-The sibling test_zarr_cache_tile_presence is already gated on netCDF upstream; this one was missed.
+The sibling test_zarr_cache_tile_presence is already gated on netCDF
+upstream; this one was missed.
 
 Fixes #540609
 
-Upstream patch: https://github.com/OSGeo/gdal/pull/14940
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 4.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540826
-base-commit: 42ad2b8d99365163e9518ba7c549caf90f090fd8
+ pkgs/by-name/gd/gdal/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+index 7f9c9f1684d1..5e537209a2a7 100644
+--- a/pkgs/by-name/gd/gdal/package.nix
++++ b/pkgs/by-name/gd/gdal/package.nix
+@@ -309,6 +309,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!usePoppler) [
+     "test_pdf_jpx_compression"
++  ]
++  ++ lib.optionals (!useNetCDF) [
++    # writes the Zarr tile-presence cache (.gmac) via the netCDF driver, which
++    # is absent in the minimal build
++    "test_zarr_read_simple_sharding"
+   ];
+   postCheck = ''
+     popd # autotest
