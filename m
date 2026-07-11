@@ -1,47 +1,38 @@
 From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] codexbar: 0.42.0 -> 0.42.1
-Date: Sat, 11 Jul 2026 13:18:07 +0000
-Message-ID: <540745.patch.8ae443a994b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] codexbar: 0.42.1 -> 0.43.0
+Date: Sat, 11 Jul 2026 13:18:08 +0000
+Message-ID: <540745.patch.b815be4125f9@nixpkgs.nixlore.dev>
 In-Reply-To: <540745@nixpkgs.nixlore.dev>
 References: <540745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540745/commits/8ae443a994b2a83cc06b2250d5c4d22aaaaac2cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540745/commits/b815be4125f96f44f73ae64691e77fbbb39887af
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codexbar/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/codexbar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/codexbar/package.nix b/pkgs/by-name/co/codexbar/package.nix
-index e6c441f2a2b4..ad9647c26197 100644
+index ad9647c26197..62684d7c3540 100644
 --- a/pkgs/by-name/co/codexbar/package.nix
 +++ b/pkgs/by-name/co/codexbar/package.nix
-@@ -9,18 +9,21 @@
+@@ -9,13 +9,13 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "codexbar";
--  version = "0.42.0";
-+  version = "0.42.1";
+-  version = "0.42.1";
++  version = "0.43.0";
    __structuredAttrs = true;
    strictDeps = true;
  
    src = fetchurl {
      url = "https://github.com/steipete/CodexBar/releases/download/v${finalAttrs.version}/CodexBar-macos-universal-${finalAttrs.version}.zip";
--    hash = "sha256-R5l4R9E564p9ILFV5A5ZyoQceLhEc1kL2h6eB7hImOU=";
-+    hash = "sha256-PXzuRhlQUwqc6ftC8UKpnNY6EK8r9DKPeVbItiGnL64=";
+-    hash = "sha256-PXzuRhlQUwqc6ftC8UKpnNY6EK8r9DKPeVbItiGnL64=";
++    hash = "sha256-dKr5/7HzgqDXUwkHGj1z534ekTajyUFNSrpg+vK/4Yw=";
    };
  
    sourceRoot = ".";
- 
--  nativeBuildInputs = [ makeWrapper unzip ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    unzip
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
