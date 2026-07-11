@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python3Packages.{langchain,langgraph}: updates
-Date: Sat, 11 Jul 2026 23:36:11 +0000
-Message-ID: <540836.c4949176629@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 23:36:38 +0000
+Message-ID: <540836.c4949178310@nixpkgs.nixlore.dev>
 In-Reply-To: <540836@nixpkgs.nixlore.dev>
 References: <540836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540836#issuecomment-4949176629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540836#issuecomment-4949178310
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,21 +20,26 @@ Command: `nixpkgs-review pr 540836 --checkout commit`
 Commit: `efd67b27a5ae01bfafa99f9c84a1a5584c5ec173`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 7 packages failed to build:
+  :x: 11 packages failed to build:
 
 - mlflow-server
+- python313Packages.daft
 - python313Packages.mlflow
 - python313Packages.mmcv
 - python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python314Packages.daft
 - python314Packages.mlflow
 - python314Packages.mmcv
 - python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
 
-  :white_check_mark: 72 packages built:
+  :white_check_mark: 73 packages built:
 
 - langgraph-cli (python314Packages.langgraph-cli)
+- open-webui
 - python313Packages.databricks-sdk
 - python313Packages.great-tables
 - python313Packages.langchain
@@ -49,6 +54,7 @@ Commit: `efd67b27a5ae01bfafa99f9c84a1a5584c5ec173`
 - python313Packages.langchain-fireworks
 - python313Packages.langchain-google-genai
 - python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
 - python313Packages.langchain-mistralai
 - python313Packages.langchain-mongodb
 - python313Packages.langchain-ollama
@@ -69,7 +75,6 @@ Commit: `efd67b27a5ae01bfafa99f9c84a1a5584c5ec173`
 - python313Packages.langgraph-store-mongodb
 - python313Packages.mlflow-skinny
 - python313Packages.mlflow-tracing
-- python313Packages.sagemaker-mlflow
 - python313Packages.shiny
 - python314Packages.databricks-sdk
 - python314Packages.great-tables
@@ -85,6 +90,7 @@ Commit: `efd67b27a5ae01bfafa99f9c84a1a5584c5ec173`
 - python314Packages.langchain-fireworks
 - python314Packages.langchain-google-genai
 - python314Packages.langchain-groq
+- python314Packages.langchain-huggingface
 - python314Packages.langchain-mistralai
 - python314Packages.langchain-mongodb
 - python314Packages.langchain-ollama
@@ -104,75 +110,4 @@ Commit: `efd67b27a5ae01bfafa99f9c84a1a5584c5ec173`
 - python314Packages.langgraph-store-mongodb
 - python314Packages.mlflow-skinny
 - python314Packages.mlflow-tracing
-- python314Packages.sagemaker-mlflow
 - python314Packages.shiny
-
----
-
-Error logs: `aarch64-darwin`
-
-mlflow-server
-<pre>Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-/nix/var/nix/b/7biqsknndy6d43gr9cdhkk6il1/dist /nix/var/nix/b/7biqsknndy6d43gr9cdhkk6il1
-Unpacking to: unpacked/mlflow-3.14.0...OK
-Repacking wheel as ./mlflow-3.14.0-py3-none-any.whl...OK
-/nix/var/nix/b/7biqsknndy6d43gr9cdhkk6il1
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for mlflow-3.14.0-py3-none-any.whl
-  - pandas&lt;3 not satisfied by version 3.0.4</pre>
-
-python313Packages.mlflow
-<pre>Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-/nix/var/nix/b/46nig88shlg5sg3l4lyvssdx54/dist /nix/var/nix/b/46nig88shlg5sg3l4lyvssdx54
-Unpacking to: unpacked/mlflow-3.14.0...OK
-Repacking wheel as ./mlflow-3.14.0-py3-none-any.whl...OK
-/nix/var/nix/b/46nig88shlg5sg3l4lyvssdx54
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for mlflow-3.14.0-py3-none-any.whl
-  - pandas&lt;3 not satisfied by version 3.0.4</pre>
-
-python314Packages.mlflow
-<pre>Finished executing wheelUnpackPhase
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-no Makefile or custom buildPhase, doing nothing
-/nix/var/nix/b/0rjavyk5v3047dpra5m21kn0h7/dist /nix/var/nix/b/0rjavyk5v3047dpra5m21kn0h7
-Unpacking to: unpacked/mlflow-3.14.0...OK
-Repacking wheel as ./mlflow-3.14.0-py3-none-any.whl...OK
-/nix/var/nix/b/0rjavyk5v3047dpra5m21kn0h7
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for mlflow-3.14.0-py3-none-any.whl
-  - pandas&lt;3 not satisfied by version 3.0.4</pre>
