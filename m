@@ -1,19 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
-Date: Fri, 10 Jul 2026 14:47:25 +0000
-Message-ID: <524225.c4936521475@nixpkgs.nixlore.dev>
-In-Reply-To: <524225@nixpkgs.nixlore.dev>
-References: <524225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Sat, 11 Jul 2026 12:24:58 +0000
+Message-ID: <524420.c4945782663@nixpkgs.nixlore.dev>
+In-Reply-To: <524420@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-4936521475
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-4945782663
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BohdanTkachenko you might wanna reach https://discourse.nixos.org/t/prs-in-distress/3604
+So I've kind of accidentally deleted the progress I made on this locally (full test suite booting up wings and connecting it to the panel) so this PR might take a bit longer
 
-But before that, please deeply review your PR beforehand
-
-Nix reviewers are particularly not merciful for AI slop, if there are some remaining
+@Hythera: as for that package, I'll take a look and integrate it, thanks!
