@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vomba" <vomba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.13.1 -> 0.14.0
-Date: Sat, 11 Jul 2026 13:28:15 +0000
-Message-ID: <540749.patch.e974fec01ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <540749@nixpkgs.nixlore.dev>
-References: <540749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-cursor: 3.9.16 -> 3.11.13
+Date: Sat, 11 Jul 2026 13:29:48 +0000
+Message-ID: <540750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540749/commits/e974fec01ecca9a3beee45fc97853c730059399f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540750
+X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Summary
+- Update code-cursor from 3.9.16 to 3.11.13
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 8e58c6e13df2..fa9b1c5e931e 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -10,16 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.13.1";
-+  version = "0.14.0";
-+  __darwinAllowLocalNetworking = true;
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DNwxQq2QKPQ6gzIxBJUhdMNbmHNYnt+MSFJ28PLzunQ=";
-+    hash = "sha256-V0gd4qFs3mRhajhBbtVO835HLAwLKswFQDaURENNTOM=";
-   };
- 
--  cargoHash = "sha256-bIbDohCkSlV7uBi+lyylLE/gSqjzlp+xwxQRS9zBiio=";
-+  cargoHash = "sha256-HJeN9xv1U6l1ailE+8L+wlZSCKiCZyhfsh7uT+zebE0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+https://cursor.com/changelog
+
+Cap build-time `vscodeVersion` for ripgrep path selection so the notarized macOS app bundle is not modified during the build.
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests
+  - [ ] Package tests at `passthru.tests`
+- [x] Ran `nixpkgs-review` on this PR
+- [x] Tested basic functionality of all binary files (verified app bundle version and notarized signature via `spctl`)
+- [x] Fits CONTRIBUTING.md, pkgs/README.md
+- [x] Follows the automation/AI policy
+
+## Test plan
+- [x] `nix build .#code-cursor --impure` on aarch64-darwin
+- [x] `spctl -a -vv ./result/Applications/Cursor.app` reports accepted / Notarized Developer ID
+- [x] `nixpkgs-review rev HEAD` — 1 package built (code-cursor)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540750
+base-commit: 9bcbb522223fbaf3c3d6e246017bd4a41d84468b
