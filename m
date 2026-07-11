@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twingate: 2026.160.6555 -> 2026.188.6692
-Date: Sat, 11 Jul 2026 22:01:20 +0000
-Message-ID: <540873.patch.eb0cfed8db66@nixpkgs.nixlore.dev>
-In-Reply-To: <540873@nixpkgs.nixlore.dev>
-References: <540873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shoko-webui: 2.4.1 -> 2.5.9; shoko: 5.3.1 -> 5.3.3
+Date: Sat, 11 Jul 2026 22:02:36 +0000
+Message-ID: <540872.r4678830150@nixpkgs.nixlore.dev>
+In-Reply-To: <540872@nixpkgs.nixlore.dev>
+References: <540872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540873/commits/eb0cfed8db6633e8f0b39129d22f62951e304cd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540872#pullrequestreview-4678830150
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twingate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/tw/twingate/package.nix b/pkgs/by-name/tw/twingate/package.nix
-index b0abdad761ed..2be9b8d73e3f 100644
---- a/pkgs/by-name/tw/twingate/package.nix
-+++ b/pkgs/by-name/tw/twingate/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "twingate";
--  version = "2026.160.6555";
-+  version = "2026.188.6692";
- 
-   src = fetchurl {
-     url = "https://binaries.twingate.com/client/linux/DEB/x86_64/${version}/twingate-amd64.deb";
--    hash = "sha256-Sk2pALZtcraNpca6wkDiPCvWgU0hYlSeiwwszfZeKeM=";
-+    hash = "sha256-aIrN85iLnOw8L9ijEPPMlajyZgd9t+37oq7QqkAg8pE=";
-   };
- 
-   buildInputs = [
+Updates the Shoko ecosystem packages in nixpkgs to newer upstream stable releases, keeping the server and its WebUI in sync with upstream’s stated minimum server requirement.
+
+**Changes:**
+- Bumped `shoko` (ShokoServer) from `5.3.1` to `5.3.3` and updated the source hash accordingly.
+- Bumped `shoko-webui` (Shoko-WebUI) from `2.4.1` to `2.5.9`, updating both the source hash and the `fetchPnpmDeps` hash.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/sh/shoko/package.nix | Updates ShokoServer version and fetch hash to 5.3.3. |
+| pkgs/by-name/sh/shoko-webui/package.nix | Updates Shoko-WebUI version, source hash, and pnpm dependency hash to 2.5.9. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
