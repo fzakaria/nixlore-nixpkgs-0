@@ -1,8 +1,8 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/types: reduce attrset merges in type constructors
-Date: Sat, 11 Jul 2026 03:40:22 +0000
-Message-ID: <510111.closed.1783741222@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 06:13:54 +0000
+Message-ID: <510111.reopened.1783750434@nixpkgs.nixlore.dev>
 In-Reply-To: <510111@nixpkgs.nixlore.dev>
 References: <510111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
