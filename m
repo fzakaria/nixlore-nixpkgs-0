@@ -1,19 +1,24 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: Fix path to find_program('clang', ...) replacement; substituteInPlace --replace-fail everywhere
-Date: Sat, 11 Jul 2026 23:10:58 +0000
-Message-ID: <540766.r4678911594@nixpkgs.nixlore.dev>
-In-Reply-To: <540766@nixpkgs.nixlore.dev>
-References: <540766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] piped: use pnpm 10
+Date: Sat, 11 Jul 2026 23:11:13 +0000
+Message-ID: <540890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540766#pullrequestreview-4678911594
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #529330.
 
-Ran the tests for this according to our [readme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/systemd/README.md)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540890
+base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
