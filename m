@@ -1,49 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xrdb: 1.2.2 -> 1.2.3
-Date: Sat, 11 Jul 2026 07:04:33 +0000
-Message-ID: <540647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrdb: 1.2.2 -> 1.2.3
+Date: Sat, 11 Jul 2026 07:04:34 +0000
+Message-ID: <540647.patch.fcd9d5b20b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <540647@nixpkgs.nixlore.dev>
+References: <540647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540647/commits/fcd9d5b20b8b027c258722b1d4805149583eeb2c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://lists.x.org/archives/xorg/2026-July/062258.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540647
-base-commit: 4e26cb74893e8a1f186252dfb73100760b4e768c
+ pkgs/by-name/xr/xrdb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xr/xrdb/package.nix b/pkgs/by-name/xr/xrdb/package.nix
+index fe508438601f..807bfd17fbef 100644
+--- a/pkgs/by-name/xr/xrdb/package.nix
++++ b/pkgs/by-name/xr/xrdb/package.nix
+@@ -13,7 +13,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xrdb";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "app";
+     repo = "xrdb";
+     tag = "xrdb-${finalAttrs.version}";
+-    hash = "sha256-XCi/E6tVaLYGRsMWJalCl1J8VIT4xV6KFuo+K//LQGY=";
++    hash = "sha256-dD9gYceg9RDfTIXBtMT/QFjoByu0cH/imBKAmSMM+7A=";
+   };
+ 
+   strictDeps = true;
