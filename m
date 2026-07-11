@@ -1,57 +1,24 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: migrate to pnpm_11
-Date: Sat, 11 Jul 2026 23:20:04 +0000
-Message-ID: <540895.patch.4678bf612e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <540895@nixpkgs.nixlore.dev>
-References: <540895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] slimevr: use pnpm 10 and `fetcherVersion` 4
+Date: Sat, 11 Jul 2026 23:20:27 +0000
+Message-ID: <540896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540895/commits/4678bf612e5a32386c6133d74e5aee8594972be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540896
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pnpm 9 reached EOL on 2026-04-30. Migrate to pnpm_11 and bump
-fetchPnpmDeps to fetcherVersion 4.
+Bot-based backport to `release-26.05`, triggered by a label in #529567.
 
-Related #529285
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-(cherry picked from commit 620e770acf0f35915d3ee219fb6f31ff13d254a5)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index b51e5117680f..c76bbb6647c3 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -1,7 +1,7 @@
- {
-   fetchFromGitHub,
-   lib,
--  pnpm_9,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   stdenvNoCC,
-@@ -21,15 +21,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-/nYH3ZgfNv9krvH/ZjCJ2F3aanLZzlkNwOizgTRtqXE=";
-+    pnpm = pnpm_11;
-+    fetcherVersion = 4;
-+    hash = "sha256-zFheFcVSCZWDrThn5PnxhJscRhLG/psSI8Q8g48nXNU=";
-   };
- 
-   nativeBuildInputs = [
-     nodejs
-     pnpmConfigHook
--    pnpm_9
-+    pnpm_11
-   ];
- 
-   buildPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/540896
+base-commit: 29212a2ba8447e2ab34c45a6547e3e57460d7ca7
