@@ -1,49 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.restrictedpython: 8.1 -> 8.4
-Date: Sat, 11 Jul 2026 01:21:13 +0000
-Message-ID: <540571.patch.9a1741ac48eb@nixpkgs.nixlore.dev>
-In-Reply-To: <540571@nixpkgs.nixlore.dev>
-References: <540571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bs-manager.depotdownloader: 2.7.4-unstable-2024-12-01 -> 3.4.0-unstable-2026-05-14
+Date: Sat, 11 Jul 2026 01:22:58 +0000
+Message-ID: <540572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540571/commits/9a1741ac48eb4c3513f876de08361e5d4214739c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540572
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zopefoundation/RestrictedPython/compare/8.1...8.4
+Bot-based backport to `release-26.05`, triggered by a label in #540552.
 
-Changelog: https://github.com/zopefoundation/RestrictedPython/blob/8.4/CHANGES.rst
-(cherry picked from commit 80d63dc5743a047cf3c07a725bce92bba55f5118)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../development/python-modules/restrictedpython/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/restrictedpython/default.nix b/pkgs/development/python-modules/restrictedpython/default.nix
-index 043c8047a3dc..9ca7e05e56c0 100644
---- a/pkgs/development/python-modules/restrictedpython/default.nix
-+++ b/pkgs/development/python-modules/restrictedpython/default.nix
-@@ -9,19 +9,19 @@
- 
- buildPythonPackage rec {
-   pname = "restrictedpython";
--  version = "8.1";
-+  version = "8.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zopefoundation";
-     repo = "RestrictedPython";
-     tag = version;
--    hash = "sha256-UcmH1I2p+XmQm4Y5M+Ms/LMSchor6GD6V9dxippa4HI=";
-+    hash = "sha256-Ck5YDtjYs7rZk+MC+eKrQVCQX1EYlxC6m4kD5+QjfjE=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools >= 78.1.1,< 81" setuptools
-+      --replace-fail "setuptools >= 78.1.1,< 82" setuptools
-   '';
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/540572
+base-commit: 4c9b6640ee75d0d69b713a117ab76d348fb4a88b
