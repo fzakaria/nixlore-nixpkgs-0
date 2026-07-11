@@ -1,95 +1,30 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/doc: generate modular service docs from the variant registry
-Date: Sat, 11 Jul 2026 21:34:59 +0000
-Message-ID: <540863.patch.75e40eff5f11@nixpkgs.nixlore.dev>
-In-Reply-To: <540863@nixpkgs.nixlore.dev>
-References: <540863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openlinkhub: 0.8.8 -> 0.8.9
+Date: Sat, 11 Jul 2026 21:35:38 +0000
+Message-ID: <540859.c4948841351@nixpkgs.nixlore.dev>
+In-Reply-To: <540859@nixpkgs.nixlore.dev>
+References: <540859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863/commits/75e40eff5f11166ba589e56ac74348cde7ef081f
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540859#issuecomment-4948841351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The list of documented modular services was maintained by hand and had already
-drifted: `holo-daemon` was missing. Deriving it from
-`nixos/modules/system/service/modular/default.nix` keeps it in step with the
-services that exist.
+@mikaeladev wants to merge this PR.
 
-The rendered modules are now the NixOS variants rather than the pure
-`pkgs.<pkg>.services.<svc>` halves, so the documentation covers the half a NixOS
-configuration actually gets.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mikaeladev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mikaeladev is a maintainer of all touched packages on the release-26.05 branch.
 
-Assisted-by: Claude:claude-opus-5
----
- .../misc/documentation/modular-services.nix   | 43 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 11 deletions(-)
-
-diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
-index 102fa396a758..9774f685cacd 100644
---- a/nixos/modules/misc/documentation/modular-services.nix
-+++ b/nixos/modules/misc/documentation/modular-services.nix
-@@ -2,7 +2,12 @@
-   Renders documentation for modular services.
-   For inclusion into documentation.nixos.extraModules.
- */
--{ lib, pkgs, ... }:
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
- let
-   /**
-     Causes a modular service's docs to be rendered.
-@@ -12,22 +17,38 @@ let
-     module:
-     lib.mkOption {
-       type = lib.types.submoduleWith {
-+        # The variants are ordinary service modules, so they expect the same
-+        # arguments `system.services` provides. `pkgs` has to be a special
-+        # argument: the variants reach the pure half through
-+        # `imports = [ pkgs.<pkg>.services.<svc> ]`, and an argument that comes
-+        # from `_module.args` is not available that early.
-+        specialArgs = { inherit pkgs; };
-         modules = [ module ];
-       };
-       description = "This is a [modular service](https://nixos.org/manual/nixos/unstable/#modular-services), which can be imported into a NixOS configuration using the [`system.services`](https://search.nixos.org/options?channel=unstable&show=system.services&query=modular+service) option.";
-     };
- 
-+  # `python-http-server` is a fixture for nixos/tests/modular-service-etc rather
-+  # than a service anyone would import, so it stays out of the manual.
-+  undocumented = [ "python-http-server" ];
-+
-+  # Derived from the variant registry
-+  # (nixos/modules/system/service/modular/default.nix) rather than listed by
-+  # hand, so a newly registered service is documented without a second edit.
-+  #
-+  # Documenting the variants rather than the pure `pkgs.<pkg>.services.<svc>`
-+  # modules also covers the NixOS-specific half of each service, which is the
-+  # half a NixOS configuration gets.
-   modularServicesModule = {
--    options = {
--      "<imports = [ pkgs.autopush-rs.services.autoconnect ]>" =
--        fakeSubmodule pkgs.autopush-rs.services.autoconnect;
--      "<imports = [ pkgs.autopush-rs.services.autoendpoint ]>" =
--        fakeSubmodule pkgs.autopush-rs.services.autoendpoint;
--      "<imports = [ pkgs.ghostunnel.services.default ]>" = fakeSubmodule pkgs.ghostunnel.services.default;
--      "<imports = [ pkgs.ktls-utils.services.default ]>" = fakeSubmodule pkgs.ktls-utils.services.default;
--      "<imports = [ pkgs.php.services.default ]>" = fakeSubmodule pkgs.php.services.default;
--      "<imports = [ pkgs.snid.services.default ]>" = fakeSubmodule pkgs.snid.services.default;
--    };
-+    options = lib.concatMapAttrs (
-+      package:
-+      lib.mapAttrs' (
-+        service: module:
-+        lib.nameValuePair "<imports = [ config.modularServices.${package}.${service} ]>" (
-+          fakeSubmodule module
-+        )
-+      )
-+    ) (lib.removeAttrs config.modularServices undocumented);
-   };
- in
- {
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
