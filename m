@@ -1,42 +1,67 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: input-remapper
+Subject: [PATCH 1/1] python3Packages.httpsig: Fix build with setuptools 82
 Date: Sat, 11 Jul 2026 16:41:20 +0000
-Message-ID: <540703.c4947789158@nixpkgs.nixlore.dev>
-In-Reply-To: <540703@nixpkgs.nixlore.dev>
-References: <540703@nixpkgs.nixlore.dev>
+Message-ID: <540800.patch.8c343a106461@nixpkgs.nixlore.dev>
+In-Reply-To: <540800@nixpkgs.nixlore.dev>
+References: <540800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540703#issuecomment-4947789158
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540800/commits/8c343a1064617802f01492391abeeb34351411a3
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is relevant, this is for sure unrelated with the initial topic of this issue, but there seems to have been changes (in the last few days) regarding Python packages that broke a lot of packages.
+---
+ .../python-modules/httpsig/default.nix          |  6 +++++-
+ .../httpsig/no-pkg-resources.patch              | 17 +++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/httpsig/no-pkg-resources.patch
 
-I'm getting a lot of failures across a lot of Python packages, for instance:
-```
-mopidy-soundcloud> Running phase: pythonRemoveBinBytecodePhase
-mopidy-soundcloud> Running phase: pythonImportsCheckPhase
-mopidy-soundcloud> Executing pythonImportsCheckPhase
-mopidy-soundcloud> Check whether the following modules can be imported: mopidy_soundcloud
-mopidy-soundcloud> Traceback (most recent call last):
-mopidy-soundcloud>   File "<string>", line 1, in <module>
-mopidy-soundcloud>     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
-mopidy-soundcloud>                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mopidy-soundcloud>   File "<string>", line 1, in <lambda>
-mopidy-soundcloud>     import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
-mopidy-soundcloud>                                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-mopidy-soundcloud>   File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/importlib/__init__.py", line 88, in import_module
-mopidy-soundcloud>     return _bootstrap._gcd_import(name[level:], package, level)
-mopidy-soundcloud>            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-mopidy-soundcloud>   File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
-mopidy-soundcloud>   File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
-mopidy-soundcloud>   File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
-mopidy-soundcloud>   File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
-mopidy-soundcloud>   File "<frozen importlib._bootstrap_external>", line 759, in exec_module
-mopidy-soundcloud>   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
-mopidy-soundcloud>   File "/nix/store/g7zi4vq05q8krdgimps18xsz54p4qq0s-mopidy-soundcloud-3.0.2/lib/python3.14/site-packages/mopidy_soundcloud/__init__.py", line 3, in <module>
-mopidy-soundcloud>     import pkg_resources
-mopidy-soundcloud> ModuleNotFoundError: No module named 'pkg_resources'
-```
+diff --git a/pkgs/development/python-modules/httpsig/default.nix b/pkgs/development/python-modules/httpsig/default.nix
+index dd7034304f25..a2e96ec2caa9 100644
+--- a/pkgs/development/python-modules/httpsig/default.nix
++++ b/pkgs/development/python-modules/httpsig/default.nix
+@@ -20,6 +20,11 @@ buildPythonPackage rec {
+     hash = "sha256-cdbVAkYSnE98/sIPXlfjUdK4SS1jHMKqlnkUrPkfbOY=";
+   };
+ 
++  patches = [
++    # pkg_resources is gone in setuptools 82
++    ./no-pkg-resources.patch
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -29,7 +34,6 @@ buildPythonPackage rec {
+     pycryptodome
+     requests
+     six
+-    setuptools
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+diff --git a/pkgs/development/python-modules/httpsig/no-pkg-resources.patch b/pkgs/development/python-modules/httpsig/no-pkg-resources.patch
+new file mode 100644
+index 000000000000..2ef147d088cd
+--- /dev/null
++++ b/pkgs/development/python-modules/httpsig/no-pkg-resources.patch
+@@ -0,0 +1,17 @@
++--- a/httpsig/__init__.py
+++++ b/httpsig/__init__.py
++@@ -1,11 +1,11 @@
++-from pkg_resources import get_distribution, DistributionNotFound
+++from importlib.metadata import PackageNotFoundError, version
++ 
++ from .sign import Signer, HeaderSigner
++ from .verify import Verifier, HeaderVerifier
++ 
++ try:
++-    __version__ = get_distribution(__name__).version
++-except DistributionNotFound:
+++    __version__ = version(__name__)
+++except PackageNotFoundError:
++     # package is not installed
++     pass
++ 
