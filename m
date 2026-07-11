@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worktrunk: copy skills
-Date: Fri, 10 Jul 2026 16:58:10 +0000
-Message-ID: <532939.merged.1783702690@nixpkgs.nixlore.dev>
-In-Reply-To: <532939@nixpkgs.nixlore.dev>
-References: <532939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.11.3 -> 3.11.4
+Date: Sat, 11 Jul 2026 02:49:18 +0000
+Message-ID: <532813.c4941851875@nixpkgs.nixlore.dev>
+In-Reply-To: <532813@nixpkgs.nixlore.dev>
+References: <532813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532939
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532813#issuecomment-4941851875
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5cc2d5e0175e532b4ecaf36dc02ee7ed48531a3.
+Successfully created backport PR for `release-26.05`:
+- #540593
