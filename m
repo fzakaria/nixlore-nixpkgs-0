@@ -1,29 +1,29 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/28] python3Packages.langchain-xai: disable alpha, beta, dev, and rc versions for updates
-Date: Sat, 11 Jul 2026 18:41:36 +0000
-Message-ID: <540822.patch.47a8b13fe993@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/28] python3Packages.langchain: disable alpha, beta, dev, and rc versions for updates
+Date: Sat, 11 Jul 2026 18:41:37 +0000
+Message-ID: <540822.patch.e91b38dd8625@nixpkgs.nixlore.dev>
 In-Reply-To: <540822@nixpkgs.nixlore.dev>
 References: <540822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540822/commits/47a8b13fe99338d44b49054a86a9806fb3173e5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540822/commits/e91b38dd862560ad693b23686a59f3070755e28a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-xai/default.nix | 1 +
+ pkgs/development/python-modules/langchain/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/langchain-xai/default.nix b/pkgs/development/python-modules/langchain-xai/default.nix
-index 36fc76d6557f..905ad7dbf3cb 100644
---- a/pkgs/development/python-modules/langchain-xai/default.nix
-+++ b/pkgs/development/python-modules/langchain-xai/default.nix
-@@ -67,6 +67,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index ada34e3ea9c7..4ddce4e5a348 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -144,6 +144,7 @@ buildPythonPackage (finalAttrs: {
      skipBulkUpdate = true;
      updateScript = gitUpdater {
-       rev-prefix = "langchain-xai==";
+       rev-prefix = "langchain==";
 +      ignoredVersions = "a|b|dev|rc";
      };
    };
