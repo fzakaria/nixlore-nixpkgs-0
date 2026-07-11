@@ -1,50 +1,19 @@
-From: "lehtlau" <lehtlau@users.noreply.github.com>
+From: "Lauri Lehtinen" <Lauri.Lehtinen21@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unityhub: add missing unzip dependency to fix module installation
-Date: Sat, 11 Jul 2026 02:23:57 +0000
-Message-ID: <540589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unityhub: add missing dependency unzip
+Date: Sat, 11 Jul 2026 02:23:58 +0000
+Message-ID: <540589.patch.7b16fb26b526@nixpkgs.nixlore.dev>
+In-Reply-To: <540589@nixpkgs.nixlore.dev>
+References: <540589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540589/commits/7b16fb26b5267f158c0d81c6eb748162ce6dcd34
 X-GitHub-Login: lehtlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix [#540573](https://github.com/NixOS/nixpkgs/issues/540573): 
-Add unzip to dependencies. Installing modules for Unity editor fails without this dependency.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540589
-base-commit: 75ba6155c8e1f033d095623276fd1671528041ab
+[nixlore: this commit changes 53375 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7b16fb26b5267f158c0d81c6eb748162ce6dcd34.patch
