@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.CryptOpenSSLRSA: 0.35 -> 0.41
-Date: Sat, 11 Jul 2026 19:23:44 +0000
-Message-ID: <540832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.CryptOpenSSLRSA: 0.35 -> 0.41
+Date: Sat, 11 Jul 2026 19:23:45 +0000
+Message-ID: <540832.patch.a112a05000a6@nixpkgs.nixlore.dev>
+In-Reply-To: <540832@nixpkgs.nixlore.dev>
+References: <540832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540832/commits/a112a05000a624b42bd31c55c827508acc50b24f
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,37 @@ Among other things, it restores PKCS#1 v1.5 padding for sign()/verify()
 in 0.38 which broke proxmox api if deployed on NixOS [1].
 
 [1] https://github.com/SaumonNet/proxmox-nixos/issues/217
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540832
-base-commit: 3035ece35cb85e8c4b9a8d5d71408c4dc6b0b17b
+ pkgs/top-level/perl-packages.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8eae59960bba..e9b89d18ae56 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7771,17 +7771,21 @@ with self;
+ 
+   CryptOpenSSLRSA = buildPerlPackage {
+     pname = "Crypt-OpenSSL-RSA";
+-    version = "0.35";
++    version = "0.41";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/Crypt-OpenSSL-RSA-0.35.tar.gz";
+-      hash = "sha256-XuvVWsBxY0yGSo549c+vuq9Dz4TAQyOgm3Hddr8CXMI=";
++      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Crypt-OpenSSL-RSA-0.41.tar.gz";
++      hash = "sha256-gvqDmJe4jpwkW2Jl874m07yHnK5MeoFR+tSjB8M2aCI=";
+     };
+-    propagatedBuildInputs = [ CryptOpenSSLRandom ];
++    propagatedBuildInputs = [
++      CryptOpenSSLBignum
++      CryptOpenSSLRandom
++    ];
+     env.NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include";
+     env.NIX_CFLAGS_LINK = "-L${lib.getLib pkgs.openssl}/lib -lcrypto";
+     env.OPENSSL_PREFIX = pkgs.openssl;
+     buildInputs = [ CryptOpenSSLGuess ];
+     meta = {
++      homepage = "https://github.com/cpan-authors/Crypt-OpenSSL-RSA";
+       description = "RSA encoding and decoding, using the openSSL libraries";
+       license = with lib.licenses; [
+         artistic1
