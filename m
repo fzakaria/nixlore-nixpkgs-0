@@ -1,54 +1,30 @@
-From: "Merrkry" <merrkry@tsubasa.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sing-box: support immutable /etc
-Date: Sat, 11 Jul 2026 15:27:02 +0000
-Message-ID: <540786.patch.e2d5ca966a89@nixpkgs.nixlore.dev>
-In-Reply-To: <540786@nixpkgs.nixlore.dev>
-References: <540786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.18.0 -> 3.22.0
+Date: Sat, 11 Jul 2026 15:29:08 +0000
+Message-ID: <540610.c4947116653@nixpkgs.nixlore.dev>
+In-Reply-To: <540610@nixpkgs.nixlore.dev>
+References: <540610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540786/commits/e2d5ca966a89c1cbf0cfd2e63b71b86b9ce85e37
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540610#issuecomment-4947116653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid setting ConfigurationDirectory when /etc is provided by an immutable overlay. Use the explicit /etc/sing-box path so the service does not depend on CONFIGURATION_DIRECTORY being set.
----
- nixos/modules/services/networking/sing-box.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/nixos/modules/services/networking/sing-box.nix b/nixos/modules/services/networking/sing-box.nix
-index 3076d94e83b9..0808d7b2df2e 100644
---- a/nixos/modules/services/networking/sing-box.nix
-+++ b/nixos/modules/services/networking/sing-box.nix
-@@ -7,6 +7,7 @@
- }:
- let
-   cfg = config.services.sing-box;
-+  immutableEtc = config.system.etc.overlay.enable && !config.system.etc.overlay.mutable;
-   settingsFormat = pkgs.formats.json { };
- in
- {
-@@ -50,7 +51,7 @@ in
-       serviceConfig = {
-         User = "sing-box";
-         Group = "sing-box";
--        ConfigurationDirectory = "sing-box";
-+        ConfigurationDirectory = lib.mkIf (!immutableEtc) "sing-box";
-         StateDirectory = "sing-box";
-         StateDirectoryMode = "0700";
-         RuntimeDirectory = "sing-box";
-@@ -66,11 +67,11 @@ in
-           lib.mkIf (cfg.settings != { }) "+${script}";
-         ExecStart =
-           let
--            configDir = if cfg.settings != { } then "RUNTIME_DIRECTORY" else "CONFIGURATION_DIRECTORY";
-+            configDir = if cfg.settings != { } then "\${RUNTIME_DIRECTORY}" else "/etc/sing-box";
-           in
-           [
-             ""
--            "${lib.getExe cfg.package} -D \${STATE_DIRECTORY} -C \${${configDir}} run"
-+            "${lib.getExe cfg.package} -D \${STATE_DIRECTORY} -C ${configDir} run"
-           ];
-       };
-       # After= is specified by upstream
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
