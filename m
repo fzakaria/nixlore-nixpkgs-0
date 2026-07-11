@@ -1,34 +1,43 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycastr: 0.10.3 -> 0.10.5
-Date: Sat, 11 Jul 2026 04:43:53 +0000
-Message-ID: <540622.c4942478862@nixpkgs.nixlore.dev>
-In-Reply-To: <540622@nixpkgs.nixlore.dev>
-References: <540622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: fix build on darwin
+Date: Sat, 11 Jul 2026 04:48:17 +0000
+Message-ID: <540619.c4942500820@nixpkgs.nixlore.dev>
+In-Reply-To: <540619@nixpkgs.nixlore.dev>
+References: <540619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540622#issuecomment-4942478862
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540619#issuecomment-4942500820
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 540622`
-Commit: [`38f5bea0ea237f10b274ee590468ae4e88891a6d`](https://github.com/NixOS/nixpkgs/commit/38f5bea0ea237f10b274ee590468ae4e88891a6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38f5bea0ea237f10b274ee590468ae4e88891a6d..pull/540622/head))
-Merge: [`f1a9711b8d63fa79bd02fe2b9b52771e218117fc`](https://github.com/NixOS/nixpkgs/commit/f1a9711b8d63fa79bd02fe2b9b52771e218117fc)
+Command: `nixpkgs-review pr 540619 -p pdfding -p pdfding.passthru.tests.basic -p pdfding.passthru.tests.s3-backups -p pdfding.passthru.tests.postgres`
+Commit: [`14be8178d92f3bb9ec2d0735d42c62293fa7ef37`](https://github.com/NixOS/nixpkgs/commit/14be8178d92f3bb9ec2d0735d42c62293fa7ef37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14be8178d92f3bb9ec2d0735d42c62293fa7ef37..pull/540619/head))
+Merge: [`87e14a41a78e931f250d3199f0ef3adef910d3be`](https://github.com/NixOS/nixpkgs/commit/87e14a41a78e931f250d3199f0ef3adef910d3be)
 
-Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/29139956413/attempts/1
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29139725688/attempts/1
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- keycastr
+- pdfding
+- pdfding.passthru.tests.basic
+- pdfding.passthru.tests.postgres
+- pdfding.passthru.tests.s3-backups
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- pdfding
+- pdfding.passthru.tests.basic
+- pdfding.passthru.tests.postgres
+- pdfding.passthru.tests.s3-backups
