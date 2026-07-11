@@ -1,68 +1,72 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stax: 0.37.0 -> 0.74.0
-Date: Sat, 11 Jul 2026 15:54:21 +0000
-Message-ID: <540790.c4947345485@nixpkgs.nixlore.dev>
-In-Reply-To: <540790@nixpkgs.nixlore.dev>
-References: <540790@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Package.pygraphviz (aarch64-darwin)
+Date: Sat, 11 Jul 2026 15:56:50 +0000
+Message-ID: <540792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540790#issuecomment-4947345485
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540792
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 540790`
-Commit: [`48e01d234c9ae86aa982f5655bac062581fa9f67`](https://github.com/NixOS/nixpkgs/commit/48e01d234c9ae86aa982f5655bac062581fa9f67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48e01d234c9ae86aa982f5655bac062581fa9f67..pull/540790/head))
-Merge: [`846e01fda5ea7d3e68f07804d91580ba24af697a`](https://github.com/NixOS/nixpkgs/commit/846e01fda5ea7d3e68f07804d91580ba24af697a)
+### Steps to reproduce
 
-Triggered by @tbutter (1336537)
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/29158420438/attempts/1
+`nix-build -A python3Packages.pygraphviz` on `aarch64-darwin`, at commit 90d51156fa26dfc0a586ce5938697d6be22225d9
 
-Download packages from cache:
+### Can Hydra reproduce this build failure?
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/851jik0g4dxl4r7awjsnzs0zz5dqrwlm-stax-0.74.0
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/337033818
+
+### Relevant log output
+
+```console
+ld: library not found for -lgvplugin_quartz
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/qw11phk9f8rkqckvdp03njy5rn1n2nka-stax-0.74.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- stax
+### Additional context
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+_No response_
 
-- stax
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.7.7`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/k4p433jgycprmllg0zhqrgmf7p6w5m5p-source`
+
+### Notify maintainers
+
+@matthiasbeyer @dotlambda
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- stax
+GitHub: https://github.com/NixOS/nixpkgs/issues/540792
