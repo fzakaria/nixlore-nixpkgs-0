@@ -1,56 +1,30 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imhex: fix build on darwin
-Date: Sat, 11 Jul 2026 20:22:59 +0000
-Message-ID: <540849.patch.1f6f094ec0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <540849@nixpkgs.nixlore.dev>
-References: <540849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.15.11 -> 0.15.12
+Date: Sat, 11 Jul 2026 20:25:59 +0000
+Message-ID: <540707.c4948643494@nixpkgs.nixlore.dev>
+In-Reply-To: <540707@nixpkgs.nixlore.dev>
+References: <540707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540849/commits/1f6f094ec0e18408b25b9487d34b402e79cdebc7
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540707#issuecomment-4948643494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imhex/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+@shyim wants to merge this PR.
 
-diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-index 7b9f98853290..0ce61eea2f86 100644
---- a/pkgs/by-name/im/imhex/package.nix
-+++ b/pkgs/by-name/im/imhex/package.nix
-@@ -23,6 +23,7 @@
-   nix-update-script,
-   autoPatchelfHook,
-   makeWrapper,
-+  llvmPackages,
- }:
- 
- let
-@@ -61,7 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     makeWrapper
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+  ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
-+  # TODO: Remove once #536365 reaches this branch
-+  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
- 
-   buildInputs = [
-     capstone
-@@ -103,7 +106,13 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "@executable_path/../Frameworks")
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # TODO: Remove once #536365 reaches this branch
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
- 
-   # Comment out fixup_bundle in PostprocessBundle.cmake as we are not building a standalone application
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shyim is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
