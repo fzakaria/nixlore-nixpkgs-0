@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msgraph-sdk: 1.58.0 -> 1.59.0
-Date: Sat, 11 Jul 2026 06:43:26 +0000
-Message-ID: <518731.merged.1783752206@nixpkgs.nixlore.dev>
-In-Reply-To: <518731@nixpkgs.nixlore.dev>
-References: <518731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tipidee: 0.0.7.1 -> 0.0.7.2
+Date: Sat, 11 Jul 2026 18:19:48 +0000
+Message-ID: <518692.closed.1783793988@nixpkgs.nixlore.dev>
+In-Reply-To: <518692@nixpkgs.nixlore.dev>
+References: <518692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518692
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dd36a23d7c6a75b81f9d3912ddb0a86b016fc5e.
+Closed without merging.
