@@ -1,47 +1,54 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPackages: normelize more licenses
-Date: Sat, 11 Jul 2026 09:29:44 +0000
-Message-ID: <540690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luarocks-packages-updater: parse more licenses
+Date: Sat, 11 Jul 2026 09:29:45 +0000
+Message-ID: <540690.patch.42822c45e71b@nixpkgs.nixlore.dev>
+In-Reply-To: <540690@nixpkgs.nixlore.dev>
+References: <540690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540690/commits/42822c45e71b5de80777af04ee89e7f2aa55a36d
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540690
-base-commit: bbb4df715cb62e53cd329090c2b69eb07f2bddac
+ pkgs/by-name/lu/luarocks-packages-updater/updater.py | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+index 951d5fddf4dd..80221bc6c75a 100755
+--- a/pkgs/by-name/lu/luarocks-packages-updater/updater.py
++++ b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+@@ -72,6 +72,7 @@ LICENSE_NORMALIZATION = {
+     "Apache 2.0": "lib.licenses.asl20",
+     "Apache-2.0": "lib.licenses.asl20",
+     "Apache License Version 2": "lib.licenses.asl20",
++    "BSD": "lib.licenses.free", # Too unspecific
+     "BSD-2-Clause": "lib.licenses.bsd2",
+     "BSD-3-Clause": "lib.licenses.bsd3",
+     "GPL-2+": "lib.licenses.gpl2Plus",
+@@ -82,16 +83,23 @@ LICENSE_NORMALIZATION = {
+     "GPL-3.0": "lib.licenses.gpl3Only",
+     "GPL-3.0-only": "lib.licenses.gpl3Only",
+     "GPL-3.0-or-later": "lib.licenses.gpl3Plus",
++    "GPLv3+ and other free licenses": "lib.licenses.AND [ lib.licenses.gpl3Plus lib.licenses.free ]",
+     "ISC": "lib.licenses.isc",
++    "LGPL": "lib.licenses.free", # Too unspecific
+     "LGPL-2.0": "lib.licenses.lgpl2Only",
+     "LGPL-2.1": "lib.licenses.lgpl21Only",
+     "LGPL-3.0": "lib.licenses.lgpl3Only",
+     "MIT": "lib.licenses.mit",
+     "MIT <http://opensource.org/licenses/MIT>": "lib.licenses.mit",
++    "MIT/X11": "lib.licenses.AND [ lib.licenses.mit lib.licenses.x11 ]",
++    "MIT/X license": "lib.licenses.AND [ lib.licenses.mit lib.licenses.x11 ]",
++    "MIT/ICU": "lib.licenses.AND [ lib.licenses.mit lib.licenses.unicode-30 ]",
+     "MPL-2.0": "lib.licenses.mpl20",
+     "Unlicense": "lib.licenses.unlicense",
+     "2-clause BSD": "lib.licenses.bsd2",
+     "Two-clause BSD": "lib.licenses.bsd2",
++    "Public domain": "lib.licenses.publicDomain",
++    "UNKNOWN": "lib.licenses.unfree"
+ }
+ 
+ LICENSE_FULL_NAME_RE = re.compile(r'(?P<indent>\s*)license\.fullName = "(?P<license>[^"]+)";')
