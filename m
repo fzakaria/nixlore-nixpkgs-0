@@ -1,15 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypmml: init at 1.5.8
-Date: Sat, 11 Jul 2026 16:35:28 +0000
-Message-ID: <507209.c4947733028@nixpkgs.nixlore.dev>
-In-Reply-To: <507209@nixpkgs.nixlore.dev>
-References: <507209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpmml-evaluator: init at 1.7.7
+Date: Sat, 11 Jul 2026 16:38:54 +0000
+Message-ID: <507555.c4947769757@nixpkgs.nixlore.dev>
+In-Reply-To: <507555@nixpkgs.nixlore.dev>
+References: <507555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507209#issuecomment-4947733028
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507555#issuecomment-4947769757
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium if you could check this out I'd be grateful :pray:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3158
