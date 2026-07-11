@@ -1,51 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] python3Packages.aio-geojson-usgs-earthquakes: migrate to finalAttrs
-Date: Sat, 11 Jul 2026 07:05:55 +0000
-Message-ID: <540649.patch.3597324a1f0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] python3Packages.aio-geojson-nsw-rfs-incidents: 0.8 -> 2026.6.0
+Date: Sat, 11 Jul 2026 07:05:56 +0000
+Message-ID: <540649.patch.c348d152afab@nixpkgs.nixlore.dev>
 In-Reply-To: <540649@nixpkgs.nixlore.dev>
 References: <540649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540649/commits/3597324a1f0e249c533aaae169d7d76fc33bf865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540649/commits/c348d152afab31d5fb43dbc4a32eeb880e3235ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/exxamalte/python-aio-geojson-geonetnz-quakes/blob/v2026.6.0/CHANGELOG.md
 ---
- .../aio-geojson-usgs-earthquakes/default.nix              | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../aio-geojson-nsw-rfs-incidents/default.nix               | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix b/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix
-index affb74b73b38..0781a8b2c45d 100644
---- a/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix
-@@ -11,7 +11,7 @@
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
+index 1c179671de5f..5146bca9956c 100644
+--- a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
++++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   aio-geojson-client,
+   aiohttp,
++  aiointercept,
+   aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -13,14 +14,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aio-geojson-usgs-earthquakes";
-   version = "2026.6.0";
+ buildPythonPackage rec {
+   pname = "aio-geojson-nsw-rfs-incidents";
+-  version = "0.8";
++  version = "2026.6.0";
    pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-geojson-usgs-earthquakes";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-UzLnctft/D38bqClqyyJ4b5GvVXM4CFSd6TypuLo0Y4=";
+     repo = "python-aio-geojson-nsw-rfs-incidents";
+     tag = "v${version}";
+-    hash = "sha256-JOvmUWrmYQt2hJ9u08Aliv9ImI3AOTk4uBx3Pv8/7/c=";
++    hash = "sha256-oZLpmEqsZewPVCKo1HwKK1vzAF0Vr+Vw0bhWV5c0uCw=";
    };
  
-@@ -44,8 +44,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for accessing the U.S. Geological Survey Earthquake Hazards Program feeds";
-     homepage = "https://github.com/exxamalte/python-aio-geojson-usgs-earthquakes";
--    changelog = "https://github.com/exxamalte/python-aio-geojson-usgs-earthquakes/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/exxamalte/python-aio-geojson-usgs-earthquakes/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ setuptools ];
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    aiointercept
+     aioresponses
+     pytest-asyncio
+     pytestCheckHook
