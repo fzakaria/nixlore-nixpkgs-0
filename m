@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.backports-zstd: 1.5.0 -> 1.6.0
-Date: Sat, 11 Jul 2026 02:59:18 +0000
-Message-ID: <540597.patch.e2b2429b6ce3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.backports-zstd: 1.5.0 -> 1.6.0
+Date: Sat, 11 Jul 2026 02:59:39 +0000
+Message-ID: <540597.closed.1783738779@nixpkgs.nixlore.dev>
 In-Reply-To: <540597@nixpkgs.nixlore.dev>
 References: <540597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540597/commits/e2b2429b6ce3fa107e217ba21f81dbd3103e7388
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540597
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rogdham/backports.zstd/compare/v1.5.0...v1.6.0
-
-Changelog: https://github.com/rogdham/backports.zstd/blob/v1.6.0/CHANGELOG.md
----
- pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
-index db294f3527d7..0655b8d52181 100644
---- a/pkgs/development/python-modules/backports-zstd/default.nix
-+++ b/pkgs/development/python-modules/backports-zstd/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "backports-zstd";
--  version = "1.5.0";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm -r "$out/src/c/zstd"
-     '';
--    hash = "sha256-0FGYh6o26oeovZ23VYKmmY2nNzDHXIKU8/lBqUxuGQw=";
-+    hash = "sha256-UvQbyBROWRT7KfiYLPd7e/P98AaRqvJm/u17HeoOHnE=";
-   };
- 
-   postPatch = ''
+Closed without merging.
