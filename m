@@ -1,81 +1,243 @@
-From: "nelind3" <nelind3@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/kmscon: default kmscon config causes pam_systemd to not start a user session
-Date: Sat, 11 Jul 2026 21:05:45 +0000
-Message-ID: <540854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] wget: add patches for several CVEs
+Date: Sat, 11 Jul 2026 21:06:05 +0000
+Message-ID: <540833.r4678758576@nixpkgs.nixlore.dev>
+In-Reply-To: <540833@nixpkgs.nixlore.dev>
+References: <540833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540854
-X-GitHub-Login: nelind3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540833#pullrequestreview-4678758576
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Looks fine, build failures are unrelated.
 
-- Unstable (26.11)
+## `nixpkgs-review` result
 
-### Describe the bug
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Since #520693 kmscon by default is configured to claim a seat with libseat. However this (at least with the logind backend to libseat that gets used on NixOS) also causes kmscon to start a logind session as root. When `login` then ends up calling `pam_systemd` during the `login` PAM stack this module refuses to start a new session for the user that is logging in because it has been launched under an existing logind session (the one kmscon created). This means that users end up logging into a logind session that is a session for root and not a session for them. This causes a variety of issues (like the kmscon-launch-gui issues the docs already mention) but most importantly it means that systemd will *not* start a user manager and will not start the users user services (pipewire, some ssh-agent setups, user specific systemd-tmpfile, some file indexing services, etc) which can be both surprising and problematic for many users use case.
+Command: `nixpkgs-review pr 540833`
+Commit: `a26dae7e713a856387f3be40b2be06abc99c44ca`
 
-### Steps to reproduce
+---
+### `aarch64-linux`
 
-1. Set `services.kmscon.enable = true;`
-2. Log in to a TTY running kmscon
-3. Run `loginctl session-status` which will show that the active session is for root
-4. Run `systemctl --user status` which will fail with an error about not being able to get the user managers socket since the user manager isn't started
+  :x: 8 packages failed to build:
 
-### Expected behaviour
+- openrussian-cli
+- python313Packages.gradio
+- python313Packages.smolagents
+- python313Packages.txtai
+- python314Packages.gradio
+- python314Packages.smolagents
+- python314Packages.txtai
+- rembg
 
-The libseat support of kmscon should probably be disabled by default. It goes against quite a few of the ecosystems general assumptions of what part of the login process is responsible for what. I would not be surprised if other things end up having issues with this down the line. Having it enabled by default matches upstream but I'd argue upstreams decision here is bad and in the equivalent issue upstream changing to having libseat disabled by default has also been floated https://github.com/kmscon/kmscon/issues/403.
+  :white_check_mark: 134 packages built:
 
-Alternatively we could spend some time trying to making the `login` we use for kmscon work around some of these issues which has also been mentioned in the upstream issue, however that seems to be a bit of an involved process and also seems to require the use of `seatd` instead of `logind` which is a non-starter for NixOS in my eyes. 
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-Equivalent issue on upstream https://github.com/kmscon/kmscon/issues/403
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.38, NixOS, 26.11 (Zokor), 26.11.20260708.0bb7ec5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/gdsajkamj68va7gl12sdqj4q562jg6rm-source`
-
-### Notify maintainers
-
-@hustlerone @ccicnce113424 
+- abcde
+- aider-chat
+- aider-chat-full
+- aider-chat-with-bedrock
+- aider-chat-with-browser
+- aider-chat-with-help
+- aider-chat-with-playwright
+- airgeddon
+- alpaca
+- alpine-make-rootfs
+- apt-mirror
+- apx
+- apx-gui
+- argus
+- asterisk (asterisk-lts, asterisk_22)
+- asterisk-ldap
+- asterisk_20 (asterisk-stable)
+- asterisk_23
+- audiobookshelf
+- auto-editor
+- bochs
+- boxbuddy
+- bozohttpd
+- bozohttpd-minimal
+- cloud-init
+- cloud-utils
+- convertx
+- dasht
+- datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- debootstrap
+- dillo-plus
+- distrobox
+- distrobuilder
+- eggnog-mapper
+- escrotum
+- ffcast
+- ffmpeg-full (ffmpeg_8-full)
+- ffsubsync
+- fwknop
+- git-annex (haskellPackages.git-annex)
+- git-annex-metadata-gui
+- git-sim
+- gruut (python313Packages.gruut)
+- gtk-pipe-viewer
+- hedgedoc-cli
+- hyprwhspr-rs
+- imagination
+- imsprog
+- ipfetch
+- junest
+- justbuild
+- kdePackages.kdenlive
+- kontainer
+- lacus
+- liquidsoap
+- manim (python313Packages.manim)
+- manim-slides
+- markitdown-mcp
+- midivisualizer
+- mpvScripts.autosubsync-mpv
+- navi
+- newelle
+- nextflow
+- nf-test
+- noctalia-shell
+- open-webui
+- pcsc-tools
+- peek
+- pipe-viewer
+- pleroma
+- podget
+- pokemmo-installer
+- printrun
+- python313Packages.aigpy
+- python313Packages.auditok
+- python313Packages.datalad-next
+- python313Packages.gdsfactory
+- python313Packages.git-annex-adapter
+- python313Packages.gradio-client
+- python313Packages.gradio-pdf
+- python313Packages.heudiconv
+- python313Packages.lacuscore
+- python313Packages.manimgl
+- python313Packages.markitdown
+- python313Packages.moderngl-window
+- python313Packages.pydub
+- python313Packages.pyglet
+- python313Packages.pypasser
+- python313Packages.pyrender
+- python313Packages.pytmx
+- python313Packages.tami4edgeapi
+- python313Packages.vmas
+- python314Packages.aigpy
+- python314Packages.auditok
+- python314Packages.datalad
+- python314Packages.datalad-gooey
+- python314Packages.datalad-next
+- python314Packages.git-annex-adapter
+- python314Packages.gradio-client
+- python314Packages.gradio-pdf
+- python314Packages.gruut
+- python314Packages.heudiconv
+- python314Packages.lacuscore
+- python314Packages.manim
+- python314Packages.manimgl
+- python314Packages.markitdown
+- python314Packages.moderngl-window
+- python314Packages.pydub
+- python314Packages.pyglet
+- python314Packages.pypasser
+- python314Packages.pyrender
+- python314Packages.pytmx
+- python314Packages.tami4edgeapi
+- restream
+- rofi-screenshot
+- seconlay
+- simple-dlna-browser
+- steamtinkerlaunch
+- stylish
+- tests.home-assistant-components.tami4
+- tidal-dl
+- tlaps
+- tone
+- ubports-pdk
+- vmctl
+- wget
+- wgetpaste
+- whisper-cpp
+- whisper-cpp-vulkan
+- wlr-layout-ui
+- wsl-vpnkit
+- yle-dl
+- zpool-auto-expand-partitions
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `aarch64-linux`
 
+openrussian-cli
+<pre>applying patch /nix/store/akx533abb7j5pfm67nzs3043klv4wxdz-984e555acbadbd1aed7df17ab53e2c586a2f8f68.patch
+patching file postprocess.sql
+applying patch /nix/store/pxwvdsknzlnq97v7z51y1c9wcb8pn6yh-use-mawk.patch
+patching file Makefile
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+build flags: SHELL=/nix/store/vdi1l5bd0cl7x0aj10j1wvw53yy3jy2d-bash-5.3p9/bin/bash LUA=/nix/store/za2cix7wyq76ga247f0zwd3gmyy4a13y-lua-5.3.6-env/bin/lua LUAC=/nix/store/za2cix7wyq76ga247f0zwd3gmyy4a13y-lua-5.3.6-env/bin/luac
+echo &quot;#!/nix/store/za2cix7wyq76ga247f0zwd3gmyy4a13y-lua-5.3.6-env/bin/lua&quot; &gt;openrussian
+/nix/store/za2cix7wyq76ga247f0zwd3gmyy4a13y-lua-5.3.6-env/bin/luac -o - openrussian.lua &gt;&gt;openrussian
+chmod a+x openrussian
+rm -f openrussian-sqlite3.db
+unzip -p openrussian-sql.zip openrussian.sql | mawk -f ./mysql2sqlite - | sqlite3 openrussian-sqlite3.db
+*** buffer overflow detected ***: terminated
+sqlite3 openrussian-sqlite3.db -batch &lt;postprocess.sql
+Parse error near line 3: no such table: expressions_words
+Parse error near line 5: no such table: categories_words2
+Parse error near line 21: no such table: conjugations
+make: *** [Makefile:29: openrussian-sqlite3.db] Error 1</pre>
 
-### I assert that this issue is relevant for Nixpkgs
+python313Packages.gradio
+<pre>js/multimodaltextbox -&gt; dist
+js/core -&gt; dist
+js/navbar -&gt; dist
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built gradio-6.9.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/gradio-6.9.0...OK
+Repacking wheel as ./gradio-6.9.0-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+buildPhase completed in 5 minutes 39 seconds
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for gradio-6.9.0-py3-none-any.whl
+  - starlette&lt;1.0,&gt;=0.40.0 not satisfied by version 1.1.0</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/540854
+python314Packages.gradio
+<pre>js/multimodaltextbox -&gt; dist
+js/core -&gt; dist
+js/navbar -&gt; dist
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built gradio-6.9.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/gradio-6.9.0...OK
+Repacking wheel as ./gradio-6.9.0-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+buildPhase completed in 5 minutes 29 seconds
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for gradio-6.9.0-py3-none-any.whl
+  - starlette&lt;1.0,&gt;=0.40.0 not satisfied by version 1.1.0</pre>
