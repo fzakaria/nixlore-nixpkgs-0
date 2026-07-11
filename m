@@ -1,45 +1,30 @@
-From: "Flaviu Tamas" <me@flaviutamas.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdalMinimal: skip test_zarr_read_simple_sharding
-Date: Sat, 11 Jul 2026 18:56:43 +0000
-Message-ID: <540826.patch.a846cde45365@nixpkgs.nixlore.dev>
-In-Reply-To: <540826@nixpkgs.nixlore.dev>
-References: <540826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] archon-lite: 9.3.85 -> 9.3.172
+Date: Sat, 11 Jul 2026 18:57:49 +0000
+Message-ID: <540819.c4948378622@nixpkgs.nixlore.dev>
+In-Reply-To: <540819@nixpkgs.nixlore.dev>
+References: <540819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540826/commits/a846cde45365799b1fd83eafaee57c03a92d89bc
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540819#issuecomment-4948378622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test asserts that a Zarr tile-presence cache (zarr.json.gmac) is
-written when opening a sharded array with CACHE_TILE_PRESENCE=YES. That
-cache is serialized via the netCDF driver, which is disabled in the
-minimal build, so the file is never created and the test fails.
+@hekazu wants to merge this PR.
 
-The sibling test_zarr_cache_tile_presence is already gated on netCDF
-upstream; this one was missed.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hekazu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hekazu is a maintainer of all touched packages on the release-26.05 branch.
 
-Fixes #540609
-
-Assisted-by: Claude Opus 4.8
----
- pkgs/by-name/gd/gdal/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
-index 7f9c9f1684d1..5e537209a2a7 100644
---- a/pkgs/by-name/gd/gdal/package.nix
-+++ b/pkgs/by-name/gd/gdal/package.nix
-@@ -309,6 +309,11 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (!usePoppler) [
-     "test_pdf_jpx_compression"
-+  ]
-+  ++ lib.optionals (!useNetCDF) [
-+    # writes the Zarr tile-presence cache (.gmac) via the netCDF driver, which
-+    # is absent in the minimal build
-+    "test_zarr_read_simple_sharding"
-   ];
-   postCheck = ''
-     popd # autotest
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
