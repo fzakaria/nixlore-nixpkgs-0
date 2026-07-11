@@ -1,106 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.blackfire: 2026.5.0 -> 2026.7.0
-Date: Sat, 11 Jul 2026 07:44:32 +0000
-Message-ID: <540656.patch.7fd92fce335b@nixpkgs.nixlore.dev>
-In-Reply-To: <540656@nixpkgs.nixlore.dev>
-References: <540656@nixpkgs.nixlore.dev>
+Subject: Build failure: caffeine
+Date: Sat, 11 Jul 2026 07:45:03 +0000
+Message-ID: <540657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540656/commits/7fd92fce335b4fe8092a4735249d6032c310acdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540657
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackfire/php-probe.nix | 52 ++++++++++++-------------
- 1 file changed, 26 insertions(+), 26 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bl/blackfire/php-probe.nix b/pkgs/by-name/bl/blackfire/php-probe.nix
-index d6eedd99df7a..51181437257b 100644
---- a/pkgs/by-name/bl/blackfire/php-probe.nix
-+++ b/pkgs/by-name/bl/blackfire/php-probe.nix
-@@ -16,57 +16,57 @@ let
-   phpMajor = lib.versions.majorMinor php.version;
-   inherit (stdenv.hostPlatform) system;
- 
--  version = "2026.5.0";
-+  version = "2026.7.0";
- 
-   hashes = {
-     "x86_64-linux" = {
-       system = "amd64";
-       hash = {
--        "8.1" = "sha256-FQzmRL1Dk4HBnrfbfOclDWGvqflFXTUMK8b1NLIb880=";
--        "8.2" = "sha256-e2+hVsoBXt8gURRvGC4bgAkLpB1GriefokAjFFUuO8c=";
--        "8.3" = "sha256-C/NsbJ8XlkBPlZ0lPeNL4SWxfVWSLxvQYDxTVf2PfyA=";
--        "8.4" = "sha256-gqEV9thI/oe38/dyrGZxhPtv4+ufzMDXJL0zgt8IbOA=";
--        "8.5" = "sha256-kw57CBFOcRpaToXD/V2veXjcQnVaM3uTLC3tgrKyNzc=";
-+        "8.1" = "sha256-fs1zJkObPMoG6hta2fCOO6UI79nkqoKGNN7S92NSf0c=";
-+        "8.2" = "sha256-UITSNAWSQfo2CNldoXOEETqk1sDEhExp0bLDHR8GNQo=";
-+        "8.3" = "sha256-MPg6lGEt1t5y+fiXDATHeutgaSH0o0boTjTLGqliyTQ=";
-+        "8.4" = "sha256-yIYdl+IZzk1sJTg5Z5KU8o1MNFwUK46DNUPkdGWPmpM=";
-+        "8.5" = "sha256-Zrr1Rk4dcRTxUNowmWAWxxwhBaCXCxXMOGYrJfp6HHA=";
-       };
-     };
-     "i686-linux" = {
-       system = "i386";
-       hash = {
--        "8.1" = "sha256-Cccapa4s6Wvo/MOjReCbbJY4H1HNe5uF8Fe4UX8ftFs=";
--        "8.2" = "sha256-1k8m4Mram806XIbR4x0Kf6IH7rvhbLbaqPgM9v1SHS4=";
--        "8.3" = "sha256-Si0boOO5BRDKARZbAbPPrxRIaUjwViQLepZ5tNvkjGk=";
--        "8.4" = "sha256-BOjlJy48fS2SWK28Lcd9/MVhciDEaBJe6mRIhTa9JhI=";
--        "8.5" = "sha256-OBySA7eGI+YqvMnsOlr7p6RznqYq7DJptnYjhMfqk2Q=";
-+        "8.1" = "sha256-akPwQdmUplIG0o7uNXuPBrv1QTG4ulXMD+E9FFf8cdc=";
-+        "8.2" = "sha256-o2T8WLXk5N21Z2kLZnHiyoy/A3I9cqwY/ezlEpD3LOo=";
-+        "8.3" = "sha256-FqWzbE8o9IsmTfeS46ZLawdq8I+ttRU2bUIeruzDNO8=";
-+        "8.4" = "sha256-x8zmKWdffLPL1FIpEtnK1pio6Pdj2gacwTjhm5FUASQ=";
-+        "8.5" = "sha256-l3Sb3ONIURDikQhfhxbAABwVFZtSQf+R8z3z82Dwz7Q=";
-       };
-     };
-     "aarch64-linux" = {
-       system = "arm64";
-       hash = {
--        "8.1" = "sha256-Od+c9X4yg4xW9aAI0x1CacUNp7PdJl1KRIi++m4DLY8=";
--        "8.2" = "sha256-ZI2n0lXkwUg8BvpjdhqHz1F3Z7dlX+oGv6IsjRVzzWA=";
--        "8.3" = "sha256-6NMvylxdwPpbmIN5EDVcBuplP2kEQDyY+fD23k89k48=";
--        "8.4" = "sha256-356ECFSrqu5kJX/qP+SNtKl7bsGGD/ROJd9vgEX5wSM=";
--        "8.5" = "sha256-z7GMQ9wqIr2/BKi3G2Wf3cZBtU/ZC+uKMcbnmYfmm8w=";
-+        "8.1" = "sha256-rBKmlBuI7Wj4HbcaBEgB21OFmPgYKiLapswcuxGVWp4=";
-+        "8.2" = "sha256-H3B3e4zP+DSL8XkpaMZ6yhp18TJJrE38SQlc9N7QaKo=";
-+        "8.3" = "sha256-Cwm69608MEkmqgJMJCTEY4+1DHCMkawjDYb1eZD2U4c=";
-+        "8.4" = "sha256-M8y5VoaIHTsJEcYA61oK7Ks6oFCqlCzvo/uQbJM12pU=";
-+        "8.5" = "sha256-rNsy+IPEnxqH9pP99sM9mMX7K1ZzhRJQx9BuJkEvUD0=";
-       };
-     };
-     "aarch64-darwin" = {
-       system = "arm64";
-       hash = {
--        "8.1" = "sha256-vlb6HCz9KqSL+bSuVixiHVgVVkEAuCaoR7ww0/ZSdR8=";
--        "8.2" = "sha256-3XVHonZ7UW3LENuKgywyZ5q3Mo/6XBhnbiuARRGqPAg=";
--        "8.3" = "sha256-Dw+L0Bo/6BeFi+w3sm5kekR0mXoMUcsCuEksCdFpVA0=";
--        "8.4" = "sha256-i5R+vUn08yNWvPaJGRRHBPAbpxdqDmvPq3l9NPCuqxg=";
--        "8.5" = "sha256-vyBbyS8Y1mD+zFO01bMbim8Riq45+ns9YA4k41KQup8=";
-+        "8.1" = "sha256-Ou54kb3vhRK9ZP35ixc3cuXC0s9B6yOMoxS8QWn8GH4=";
-+        "8.2" = "sha256-Xx9h61zzDI4dA7G6nqJA7lgd1TzmhQmvuFVhVRVFHz8=";
-+        "8.3" = "sha256-/EM1fAYaEHtBnN4ElnCaA6RvcYMjhx5nhsmA/Lxx3jI=";
-+        "8.4" = "sha256-W5A+WAJ9MNX4Zkmhu0v5k1KQvVtSJn60JpRvVuFD98Q=";
-+        "8.5" = "sha256-GpvF7cgcTXLguwQCj0vOwtn7EbUQYqolzt7JPr8RtCM=";
-       };
-     };
-     "x86_64-darwin" = {
-       system = "amd64";
-       hash = {
--        "8.1" = "sha256-0xf09E58+kOGZbfpUeaCNdeeJx/Sv4QazfgcdV3Fqho=";
--        "8.2" = "sha256-BU3INTjuVXJ+WB16Q/6I1I5y0k+7sR158vKOiuh6H4w=";
--        "8.3" = "sha256-TBTuabrEpQR7ff+ULjZCD99a1xX4KNjTWlMQTJ1l6NU=";
--        "8.4" = "sha256-45R0CrE6MZ4RU4HslaF5/jbMOz32fCMnzj8R1F9tu34=";
--        "8.5" = "sha256-40+kki7h6DLQemLyoKOSdd8hmQXJE+Yt4rcC4V706vs=";
-+        "8.1" = "sha256-bRoTC959irVHSTbMmBEQPw2O5ecoMj4zJK+a5AT1i7M=";
-+        "8.2" = "sha256-6DGh0Ajlxt6L7acen3171gfyUajmb9k6fAY+h56BZCI=";
-+        "8.3" = "sha256-KhZ5KD+9lCC+4bSVZPfkvWpWgRmOZ9iL87NfQ/YMWzw=";
-+        "8.4" = "sha256-DRU0I60T9ZvIHYU82qbHFmEQwn3Vrp/MGmhiKzOm3og=";
-+        "8.5" = "sha256-LrGek8mg9tBhccLGBKeokKsiYSxitxE+MP9sya3H4aY=";
-       };
-     };
-   };
+- Unstable (26.11)
+
+### Steps to reproduce
+
+-
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/336878296
+
+### Relevant log output
+
+```console
+CompileC /nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/Objects-normal/arm64/main.o main.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler
+    cd /nix/var/nix/builds/nix-38936-1638341974/source
+    export DEVELOPER_DIR=/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4
+    export PATH=/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/usr/local/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/usr/local/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Toolchains/XcodeDefault.xctoolchain/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/usr/local/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Tools:/nix/store/m1lf08cbjkwlra3bmz5rikkxs0520mgx-xcbuild-0.1.1-unstable-2019-11-20/bin:/nix/store/2wks0pigy47kr2hldrrmsin2fv8famn2-xcbuild-0.1.1-unstable-2019-11-20-xcrun/bin:/nix/store/yn81qpksaxk576qb807fsck5ch7zmj6c-clang-wrapper-21.1.8/bin:/nix/store/by209pw85kb3x9wq1dd70fbizx2rzw2x-clang-21.1.8/bin:/nix/store/64afbf35abi9z311mzkfykg2x8mhr362-coreutils-9.11/bin:/nix/store/pnd38c1w69ajjfmpsajbz7i72jd2i62v-cctools-binutils-darwin-wrapper-1010.6/bin:/nix/store/zhb8xrwn0mp0xk3argfbh8w73c4cipqs-cctools-binutils-darwin-1010.6/bin:/nix/store/wl602np9yz9kw3a9ydpn68nqd63g0xda-libiconv-115.100.1/bin:/nix/store/xn9rf7a8dpg0ff071ygv6jnd0qsprz0w-findutils-4.10.0/bin:/nix/store/adn8ag24sb8v4hzgzcpi3hv30ipvc2w4-diffutils-3.12/bin:/nix/store/yk5dl6gw8dcxa0cs8h46apnnyny6wc5a-gnused-4.10/bin:/nix/store/zgyaq3h73xfpbxh6v4bpy2y3xmw12mf7-gnugrep-3.12/bin:/nix/store/bl1xscq29p6k0l3pbzm4xqh9z051ya59-gawk-5.4.0/bin:/nix/store/zhgs28gv8wsl5pi51r5mbr3vka78knla-gnutar-1.35/bin:/nix/store/x3ilvhq614k15ahwxpmbj4xyf0b8llmx-gzip-1.14/bin:/nix/store/xv27n6b9mm5qnfzsaqr6sszcv2vxfab3-bzip2-1.0.8-bin/bin:/nix/store/kr71adf93rs30izqrsskc8mn0rw4xdsw-gnumake-4.4.1/bin:/nix/store/5vmd3cqj6skjajg0yj9jl8dsddwp0700-bash-5.3p9/bin:/nix/store/fipja65lkrhghslqa1nmx8axw3w68x22-patch-2.8/bin:/nix/store/790slmv9ax5sj4r1fgs7gfavjkh35qc6-xz-5.8.3-bin/bin:/nix/store/m1pg42infbv28xria3w8dl4z7aa2j5vj-file-5.48/bin
+    /nix/store/yn81qpksaxk576qb807fsck5ch7zmj6c-clang-wrapper-21.1.8/bin/clang -x objective-c -arch arm64 -isysroot /nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.4.sdk -mmacosx-version-min=11.5 -fmessage-length=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit=0 -DNS_BLOCK_ASSERTIONS=1 -fstrict-aliasing -fpascal-strings -Os -Wno-trigraphs -Wno-empty-body -Winfinite-recursion -Wdeprecated-declarations -Wno-missing-field-initializers -Wno-newline-eof -Wno-missing-prototypes -Wpointer-sign -Wswitch -Wno-four-char-constants -Wno-conversion -Wno-bool-conversion -Wno-constant-conversion -Wno-enum-conversion -Wno-int-conversion -Wno-sign-conversion -Wno-shorten-64-to-32 -Wno-missing-braces -Wparentheses -Wno-shadow -Wno-uninitialized -Wno-unknown-pragmas -Wno-unused-function -Wno-unused-label -Wno-unused-parameter -Wunused-value -Wunused-variable -Wno-deprecated-implementations -Wno-arc-repeated-use-of-weak -Wno-implicit-atomic-properties -Wprotocol -Wno-selector -Wno-strict-selector-match -Wno-undeclared-selector -I/nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/Caffeine.hmap -I/nix/var/nix/builds/nix-38936-1638341974/source/Products/Release/include -I/nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/DerivedSources/arm64 -I/nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/DerivedSources -F/nix/var/nix/builds/nix-38936-1638341974/source/Products/Release -MMD -MT dependencies -MF /nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/Objects-normal/arm64/main.d -c /nix/var/nix/builds/nix-38936-1638341974/source/main.m -o /nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/Objects-normal/arm64/main.o
+
+Ld /nix/var/nix/builds/nix-38936-1638341974/source/Products/Release/Caffeine.app/Contents/MacOS/Caffeine normal arm64
+    cd /nix/var/nix/builds/nix-38936-1638341974/source
+    export DEVELOPER_DIR=/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4
+    export MACOSX_DEPLOYMENT_TARGET=11.5
+    export PATH=/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/usr/local/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/usr/local/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Toolchains/XcodeDefault.xctoolchain/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Toolchains/XcodeDefault.xctoolchain/usr/libexec:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/usr/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/usr/local/bin:/nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Tools:/nix/store/m1lf08cbjkwlra3bmz5rikkxs0520mgx-xcbuild-0.1.1-unstable-2019-11-20/bin:/nix/store/2wks0pigy47kr2hldrrmsin2fv8famn2-xcbuild-0.1.1-unstable-2019-11-20-xcrun/bin:/nix/store/yn81qpksaxk576qb807fsck5ch7zmj6c-clang-wrapper-21.1.8/bin:/nix/store/by209pw85kb3x9wq1dd70fbizx2rzw2x-clang-21.1.8/bin:/nix/store/64afbf35abi9z311mzkfykg2x8mhr362-coreutils-9.11/bin:/nix/store/pnd38c1w69ajjfmpsajbz7i72jd2i62v-cctools-binutils-darwin-wrapper-1010.6/bin:/nix/store/zhb8xrwn0mp0xk3argfbh8w73c4cipqs-cctools-binutils-darwin-1010.6/bin:/nix/store/wl602np9yz9kw3a9ydpn68nqd63g0xda-libiconv-115.100.1/bin:/nix/store/xn9rf7a8dpg0ff071ygv6jnd0qsprz0w-findutils-4.10.0/bin:/nix/store/adn8ag24sb8v4hzgzcpi3hv30ipvc2w4-diffutils-3.12/bin:/nix/store/yk5dl6gw8dcxa0cs8h46apnnyny6wc5a-gnused-4.10/bin:/nix/store/zgyaq3h73xfpbxh6v4bpy2y3xmw12mf7-gnugrep-3.12/bin:/nix/store/bl1xscq29p6k0l3pbzm4xqh9z051ya59-gawk-5.4.0/bin:/nix/store/zhgs28gv8wsl5pi51r5mbr3vka78knla-gnutar-1.35/bin:/nix/store/x3ilvhq614k15ahwxpmbj4xyf0b8llmx-gzip-1.14/bin:/nix/store/xv27n6b9mm5qnfzsaqr6sszcv2vxfab3-bzip2-1.0.8-bin/bin:/nix/store/kr71adf93rs30izqrsskc8mn0rw4xdsw-gnumake-4.4.1/bin:/nix/store/5vmd3cqj6skjajg0yj9jl8dsddwp0700-bash-5.3p9/bin:/nix/store/fipja65lkrhghslqa1nmx8axw3w68x22-patch-2.8/bin:/nix/store/790slmv9ax5sj4r1fgs7gfavjkh35qc6-xz-5.8.3-bin/bin:/nix/store/m1pg42infbv28xria3w8dl4z7aa2j5vj-file-5.48/bin
+    /nix/store/yn81qpksaxk576qb807fsck5ch7zmj6c-clang-wrapper-21.1.8/bin/clang -arch arm64 -filelist /nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/Objects-normal/arm64/Caffeine.LinkFileList -mmacosx-version-min=11.5 -isysroot /nix/store/mxzgf8zlr2mbxrqp1ami2ixqsqpskv0w-apple-sdk-14.4/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.4.sdk -Xlinker -rpath -Xlinker @executable_path/../Frameworks -fobjc-link-runtime -F/nix/var/nix/builds/nix-38936-1638341974/source/Products/Release -framework WebKit -framework ApplicationServices -framework Cocoa -framework IOKit -framework CoreServices -Xlinker -dependency_info -Xlinker /nix/var/nix/builds/nix-38936-1638341974/source/Intermediates/Caffeine.build/Release/Caffeine.build/Objects-normal/arm64/Caffeine_dependency_info.dat -o /nix/var/nix/builds/nix-38936-1638341974/source/Products/Release/Caffeine.app/Contents/MacOS/Caffeine
+/nix/store/pnd38c1w69ajjfmpsajbz7i72jd2i62v-cctools-binutils-darwin-wrapper-1010.6/bin/ld: line 292: 40913 Trace/BPT trap: 5          /nix/store/zhb8xrwn0mp0xk3argfbh8w73c4cipqs-cctools-binutils-darwin-1010.6/bin/ld "@$responseFile"
+clang: error: linker command failed with exit code 133 (use -v to see invocation)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+aarch64-darwin
+
+### Notify maintainers
+
+@emilytrau
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/540657
