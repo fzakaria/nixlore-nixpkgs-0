@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2151 -> 0.24.2200
-Date: Sat, 11 Jul 2026 11:25:32 +0000
-Message-ID: <540713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: 0.24.2151 -> 0.24.2200
+Date: Sat, 11 Jul 2026 11:25:33 +0000
+Message-ID: <540713.patch.909d3cca2b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <540713@nixpkgs.nixlore.dev>
+References: <540713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540713/commits/909d3cca2b5a7fb5d8963e39f196a5ace3561c42
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540389.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0882535f660ad2785840b9fcdfcd6f9869fbe1a9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540713
-base-commit: fd6d3193ec9c19c922229b357923ea693c812a8b
+ pkgs/by-name/ja/jackett/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jackett/package.nix b/pkgs/by-name/ja/jackett/package.nix
+index d94c61242a64..1bf8590d5df0 100644
+--- a/pkgs/by-name/ja/jackett/package.nix
++++ b/pkgs/by-name/ja/jackett/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildDotnetModule (finalAttrs: {
+   pname = "jackett";
+-  version = "0.24.2151";
++  version = "0.24.2200";
+ 
+   src = fetchFromGitHub {
+     owner = "jackett";
+     repo = "jackett";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V4oBku723EWLTBBjFVkAJTBdhXYTs3Vx98YDinTr5Kc=";
++    hash = "sha256-hmgv17zju1BnT6eapTUhY+3Do/lr2+Cu/ejlU0/vF/I=";
+   };
+ 
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
