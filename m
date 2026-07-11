@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-config-inspect: 0-unstable-2026-02-24 -> 0-unstable-2026-07-09
-Date: Sat, 11 Jul 2026 17:44:04 +0000
-Message-ID: <540811.patch.4fb7d5e459a5@nixpkgs.nixlore.dev>
-In-Reply-To: <540811@nixpkgs.nixlore.dev>
-References: <540811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] objdiff: init at 3.7.3
+Date: Sat, 11 Jul 2026 17:45:18 +0000
+Message-ID: <540778.merged.1783791918@nixpkgs.nixlore.dev>
+In-Reply-To: <540778@nixpkgs.nixlore.dev>
+References: <540778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540811/commits/4fb7d5e459a5de43fd9674a9a498aa4375aff91d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540778
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-config-inspect/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/terraform-config-inspect/package.nix b/pkgs/by-name/te/terraform-config-inspect/package.nix
-index 302b1d434ae5..073b95d91a27 100644
---- a/pkgs/by-name/te/terraform-config-inspect/package.nix
-+++ b/pkgs/by-name/te/terraform-config-inspect/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule {
-   pname = "terraform-config-inspect";
--  version = "0-unstable-2026-02-24";
-+  version = "0-unstable-2026-07-09";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-config-inspect";
--    rev = "813a9753022088a8e29290e3ba8806131a3329c2";
--    hash = "sha256-kjX7tSU5p5kssqIDnxuLyfmUul8UH83Aeq7ftN0HJCM=";
-+    rev = "2fb54c236733ee65ee877105d595c124c993c64d";
-+    hash = "sha256-f8DyPP0XhOlgVdp0yjjFVyjaO2+ypfMfEEv6lwA8u3M=";
-   };
- 
-   vendorHash = "sha256-iYrSk9JqxvhYSJuSv/nhZep41gRr644ZzGFWXMGQgyc=";
+Merged into master as 4fe27a069cbf5fd86c051e313a67d9493a92661c.
