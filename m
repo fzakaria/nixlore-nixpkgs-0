@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: skip extent test with profiling enabled
-Date: Sat, 11 Jul 2026 16:20:00 +0000
-Message-ID: <540203.c4947557575@nixpkgs.nixlore.dev>
-In-Reply-To: <540203@nixpkgs.nixlore.dev>
-References: <540203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.10 -> 26.6.1
+Date: Sat, 11 Jul 2026 16:33:50 +0000
+Message-ID: <540449.c4947712101@nixpkgs.nixlore.dev>
+In-Reply-To: <540449@nixpkgs.nixlore.dev>
+References: <540449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540203#issuecomment-4947557575
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540449#issuecomment-4947712101
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for confirming Linux is affected. I _did_ craft a LD_PRELOAD hack over `open` to catch the `/sys` file reads for overcommit status that _kinda_ confirmed it, but having it validated on a _real_ Linux with the _right_ knob settles it.
+The breaking change of LDAP removal seems like a blocker for backporting. If users want the benefits of stability they can pull from unstable, but such breaking changes violate the spirit of stable.
