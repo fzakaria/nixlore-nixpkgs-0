@@ -1,17 +1,18 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [26.05] nextcloud: init at 34.0.1
-Date: Sat, 11 Jul 2026 19:56:14 +0000
-Message-ID: <540806.r4678669905@nixpkgs.nixlore.dev>
-In-Reply-To: <540806@nixpkgs.nixlore.dev>
-References: <540806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.{langchain,langgraph}: updates
+Date: Sat, 11 Jul 2026 19:57:05 +0000
+Message-ID: <540836.r4678670851@nixpkgs.nixlore.dev>
+In-Reply-To: <540836@nixpkgs.nixlore.dev>
+References: <540836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540806#pullrequestreview-4678669905
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540836#pullrequestreview-4678670851
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM, but the strictDeps and structuredAttrs changes also need to be cherry-picked.
+The PR's base branch is set to `master`, and this PR causes 744 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
