@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: Only the first subPackage is built when __structuredAttrs is enabled
-Date: Fri, 10 Jul 2026 21:17:06 +0000
-Message-ID: <519801.closed.1783718226@nixpkgs.nixlore.dev>
-In-Reply-To: <519801@nixpkgs.nixlore.dev>
-References: <519801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s6-linux-utils: 2.6.4.0 -> 2.6.4.1
+Date: Sat, 11 Jul 2026 18:19:47 +0000
+Message-ID: <519996.closed.1783793987@nixpkgs.nixlore.dev>
+In-Reply-To: <519996@nixpkgs.nixlore.dev>
+References: <519996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519801
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519996
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
