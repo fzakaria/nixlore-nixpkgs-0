@@ -1,17 +1,30 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/oo7: install oo7-cli and refactor module layout
-Date: Sat, 11 Jul 2026 15:56:39 +0000
-Message-ID: <540535.c4947359759@nixpkgs.nixlore.dev>
-In-Reply-To: <540535@nixpkgs.nixlore.dev>
-References: <540535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.3.34 -> 0.3.43
+Date: Sat, 11 Jul 2026 15:57:48 +0000
+Message-ID: <540471.c4947367543@nixpkgs.nixlore.dev>
+In-Reply-To: <540471@nixpkgs.nixlore.dev>
+References: <540471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540535#issuecomment-4947359759
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540471#issuecomment-4947367543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a standard of using attribute nesting instead of the full dot path declarations, or is that normally left more up to the maintainer?
+@AkosSeres wants to merge this PR.
 
-I don't think there is, I personally find it more readable
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AkosSeres is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AkosSeres is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
