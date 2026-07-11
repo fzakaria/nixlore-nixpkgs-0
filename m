@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 2026.5.2 -> 2026.7.0
-Date: Sat, 11 Jul 2026 15:54:39 +0000
-Message-ID: <540422.merged.1783785279@nixpkgs.nixlore.dev>
-In-Reply-To: <540422@nixpkgs.nixlore.dev>
-References: <540422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/oo7: install oo7-cli and refactor module layout
+Date: Sat, 11 Jul 2026 15:56:39 +0000
+Message-ID: <540535.c4947359759@nixpkgs.nixlore.dev>
+In-Reply-To: <540535@nixpkgs.nixlore.dev>
+References: <540535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540422
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540535#issuecomment-4947359759
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9658b921fa4afa9caa845a53d4d7f317ab2beeee.
+> Is there a standard of using attribute nesting instead of the full dot path declarations, or is that normally left more up to the maintainer?
+
+I don't think there is, I personally find it more readable
