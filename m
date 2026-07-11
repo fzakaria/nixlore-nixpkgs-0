@@ -1,24 +1,91 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "3L0C" <141392286+3L0C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] deadlock-mod-manager: 0.18.0 -> 1.0.0
-Date: Sat, 11 Jul 2026 23:05:18 +0000
-Message-ID: <540882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deadlock-mod-manager: 0.18.0 -> 1.0.0
+Date: Sat, 11 Jul 2026 23:05:19 +0000
+Message-ID: <540882.patch.80b76e2f2944@nixpkgs.nixlore.dev>
+In-Reply-To: <540882@nixpkgs.nixlore.dev>
+References: <540882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540882/commits/80b76e2f294441cbd13124429dfb54a151c06449
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527745.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 62d06da64d5d8ee7945eea973f7225db056891c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540882
-base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
+ .../de/deadlock-mod-manager/package.nix       | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/de/deadlock-mod-manager/package.nix b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+index ef4317966003..f7484213e01b 100644
+--- a/pkgs/by-name/de/deadlock-mod-manager/package.nix
++++ b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+@@ -4,7 +4,7 @@
+   rustPlatform,
+   cargo-tauri,
+   nodejs,
+-  pnpm_9,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pkg-config,
+@@ -27,26 +27,26 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "deadlock-mod-manager";
+-  version = "0.18.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "deadlock-mod-manager";
+     repo = "deadlock-mod-manager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+64Y6BFwgQIQhmFzZXOeJ/IGFn+OXV58I/ZdARVFt4w=";
++    hash = "sha256-tSOSjapAlAd63Xkc+MNFVKn1k4+AtW3w3GhicRTV9Pg=";
+   };
+ 
+   cargoRoot = "apps/desktop";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  cargoHash = "sha256-6ljyPdobcoBaYyarc7Iin5N24y1YXPafrYAk2xvBtvY=";
++  cargoHash = "sha256-x0lhn8nAV9xTgWbRAabJscATSCNpkKpzWvdnuZ4BEvw=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+     cargo-tauri.hook
+     nodejs
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_11
+     pkg-config
+     wrapGAppsHook3
+   ];
+@@ -76,10 +76,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       version
+       src
+       ;
+-    pnpm = pnpm_9;
++    pnpm = pnpm_11;
+     fetcherVersion = 3;
+     sourceRoot = "source";
+-    hash = "sha256-6lMTvlkIeM9kkbFhHzS9jJsHk2bVZWZs6GPgn+X3Rss=";
++    hash = "sha256-zl+ZrI21EnMBeMInKvEkUObiZ0OA5SJLJjnHwu/Dagc=";
+   };
+ 
+   patches = [
+@@ -88,9 +88,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   env.VITE_API_URL = "https://api.deadlockmods.app";
+ 
+-  # Skip tests that require network access
+   checkFlags = [
++    # Requires network access
+     "--skip=download_manager::downloader::tests::test_download_file"
++    # Asserts that set_steam_dir rejects a non-Steam directory, but steamlocate
++    # 2.1.0's SteamDir::from_dir only checks that the path is a directory
++    # (further validation is an upstream TODO), so this fails in any environment.
++    "--skip=mod_manager::steam_manager::tests::set_steam_dir_rejects_invalid_directory"
+   ];
+ 
+   preFixup = ''
