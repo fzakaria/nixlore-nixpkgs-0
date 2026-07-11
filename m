@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pkg-about: 2.3.0 -> 2.4.3
-Date: Sat, 11 Jul 2026 19:50:03 +0000
-Message-ID: <540840.patch.c7d8a702c815@nixpkgs.nixlore.dev>
-In-Reply-To: <540840@nixpkgs.nixlore.dev>
-References: <540840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] terraform-config-inspect: 0-unstable-2026-02-24 -> 0-unstable-2026-07-09
+Date: Sat, 11 Jul 2026 19:50:21 +0000
+Message-ID: <540837.c4948536679@nixpkgs.nixlore.dev>
+In-Reply-To: <540837@nixpkgs.nixlore.dev>
+References: <540837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540840/commits/c7d8a702c815b3220a73bd0be978dbc997b965c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540837#issuecomment-4948536679
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pkg-about/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pkg-about/default.nix b/pkgs/development/python-modules/pkg-about/default.nix
-index ea1c6fde8441..fb467c644f83 100644
---- a/pkgs/development/python-modules/pkg-about/default.nix
-+++ b/pkgs/development/python-modules/pkg-about/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "pkg-about";
--  version = "2.3.0";
-+  version = "2.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "pkg_about";
-     inherit version;
--    hash = "sha256-g+RduU/aLD+UwZVexONXa8+rQznVmybC5G4ZnIugPqI=";
-+    hash = "sha256-CqO4k49pEhjYKPtKC088wdT77WjEc8QH23uKBtfBR0g=";
-   };
- 
-   # Unnecessarily requires the newest versions available for these
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540837`
+Commit: `d97c3cd4ab8739b80b633ac2ef0e19c0e7b68ad7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- terraform-config-inspect
