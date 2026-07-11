@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glibc: fix CVE-2026-5435 and CVE-2026-6238
-Date: Sat, 11 Jul 2026 15:00:02 +0000
-Message-ID: <537324.merged.1783782002@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 15:01:47 +0000
+Message-ID: <537324.c4946973666@nixpkgs.nixlore.dev>
 In-Reply-To: <537324@nixpkgs.nixlore.dev>
 References: <537324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537324
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537324#issuecomment-4946973666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2078e1491409a2f94927804da89ee16ecb8e3ac9.
+Successfully created backport PR for `staging-26.05`:
+- #540777
