@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: 0.2.7 -> 0.2.14
-Date: Sat, 11 Jul 2026 10:59:29 +0000
-Message-ID: <540221.c4945104316@nixpkgs.nixlore.dev>
-In-Reply-To: <540221@nixpkgs.nixlore.dev>
-References: <540221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions new: fuzzy-search,prettier-sql-vscode,vscode-thunder-client,vscode-versionlens
+Date: Sat, 11 Jul 2026 11:07:50 +0000
+Message-ID: <540448.c4945163596@nixpkgs.nixlore.dev>
+In-Reply-To: <540448@nixpkgs.nixlore.dev>
+References: <540448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540221#issuecomment-4945104316
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540448#issuecomment-4945163596
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that x86_64-darwin unsupported since https://github.com/NixOS/nixpkgs/pull/535511
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7213
