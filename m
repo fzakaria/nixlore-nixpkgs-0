@@ -1,25 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: fix darwin build
-Date: Sat, 11 Jul 2026 14:55:26 +0000
-Message-ID: <540744.rc3564418046@nixpkgs.nixlore.dev>
-In-Reply-To: <540744.patch.64387acfe4e6@nixpkgs.nixlore.dev>
-References: <540744@nixpkgs.nixlore.dev> <540744.patch.64387acfe4e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fut: 3.3.4 -> 3.3.5
+Date: Sat, 11 Jul 2026 14:56:56 +0000
+Message-ID: <540759.c4946955262@nixpkgs.nixlore.dev>
+In-Reply-To: <540759@nixpkgs.nixlore.dev>
+References: <540759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540744#discussion_r3564418046
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540759#issuecomment-4946955262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cliamp/package.nix b/pkgs/by-name/cl/cliamp/package.nix
-> @@ -60,6 +65,7 @@ buildGoModule (finalAttrs: {
->      description = "Terminal Winamp - a retro terminal music player inspired by Winamp 2.x";
->      homepage = "https://github.com/bjarneo/cliamp";
->      license = lib.licenses.mit;
-> +    platform = with lib.platforms; darwin + linux;
+@chillcicada wants to merge this PR.
 
-```suggestion
-    platforms = with lib.platforms; darwin ++ linux;
-```
-Otherwise it does not eval
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
