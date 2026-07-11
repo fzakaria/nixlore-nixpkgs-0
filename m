@@ -1,41 +1,42 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: fix flaky dylib check due to SIGPIPE race
-Date: Sat, 11 Jul 2026 13:36:17 +0000
-Message-ID: <540753.patch.c0cc2fda7040@nixpkgs.nixlore.dev>
-In-Reply-To: <540753@nixpkgs.nixlore.dev>
-References: <540753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elogind: fix build failure
+Date: Sat, 11 Jul 2026 13:38:25 +0000
+Message-ID: <540751.c4946232259@nixpkgs.nixlore.dev>
+In-Reply-To: <540751@nixpkgs.nixlore.dev>
+References: <540751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540753/commits/c0cc2fda7040bc5d3e36121123efb2125a8c6c13
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540751#issuecomment-4946232259
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `otool ... | grep -q ...` pipeline sometimes fails with
-PIPESTATUS=141 because of SIGPIPE race.
+## :white_check_mark: `nixpkgs-review` result
 
-It happens because `grep -q` doesn't drain the pipe but exits on first
-match. If it exists before `otool` writes its last line to stdout,
-`otool` fails on write. It makes the whole dylib check fail. This
-results in a symlink left pointing to a dylib file instead of copying
-it, which may break the app.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-The solution is to drain the pipeline with `grep -F`.
+Command: `nixpkgs-review pr 540751`
+Commit: [`ddd7720cc351111b47fa618dd1e7afebf0c8e661`](https://github.com/NixOS/nixpkgs/commit/ddd7720cc351111b47fa618dd1e7afebf0c8e661) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ddd7720cc351111b47fa618dd1e7afebf0c8e661..pull/540751/head))
+Merge: [`d1cd9dd6689a918735687c88fe878dfadf4b8ccc`](https://github.com/NixOS/nixpkgs/commit/d1cd9dd6689a918735687c88fe878dfadf4b8ccc)
+
+Triggered by @chocoblocko9 (91826251)
+Logs: https://github.com/chocoblocko9/nixpkgs-review-gha/actions/runs/29154553846/attempts/1
+
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 149a3f13e54d..e46fb7b8fc12 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -434,7 +434,7 @@ let
-                 ;;
-               *)
-                 # Copy if the symlink resolves to a Mach-O dylib
--                otool -l "$file" 2>/dev/null | grep -q 'LC_ID_DYLIB' || continue
-+                otool -l "$file" 2>/dev/null | grep -F 'LC_ID_DYLIB' >/dev/null || continue
-                 ;;
-             esac
- 
+- elogind
+- gardendevd
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- elogind
+- gardendevd
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
