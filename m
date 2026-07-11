@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.24.2151 -> 0.24.2200
-Date: Sat, 11 Jul 2026 11:12:00 +0000
-Message-ID: <540389.c4945192245@nixpkgs.nixlore.dev>
-In-Reply-To: <540389@nixpkgs.nixlore.dev>
-References: <540389@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: draupnir
+Date: Sat, 11 Jul 2026 11:15:47 +0000
+Message-ID: <540414.c4945206517@nixpkgs.nixlore.dev>
+In-Reply-To: <540414@nixpkgs.nixlore.dev>
+References: <540414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540389#issuecomment-4945192245
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540414#issuecomment-4945206517
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+No clue what's going on here, couldn't even tell you why it's broken given it was working earlier last month...
