@@ -1,13 +1,13 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iortcw: 1.51c -> 1.51d
-Date: Sat, 11 Jul 2026 15:14:15 +0000
-Message-ID: <518405.rc3564451229@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 15:42:25 +0000
+Message-ID: <518405.rc3564498194@nixpkgs.nixlore.dev>
 In-Reply-To: <518405.rc3222981658@nixpkgs.nixlore.dev>
 References: <518405@nixpkgs.nixlore.dev> <518405.rc3222981658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518405#discussion_r3564451229
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518405#discussion_r3564498194
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "gcc" "cc"
 > +  ''
 
-That won't help, `Makefile` is just broken
+I see.
