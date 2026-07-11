@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: fix riscv64-linux build
-Date: Sat, 11 Jul 2026 21:47:37 +0000
-Message-ID: <540672.c4948875965@nixpkgs.nixlore.dev>
-In-Reply-To: <540672@nixpkgs.nixlore.dev>
-References: <540672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.catppuccin: fix build with matplotlib 3.11+
+Date: Sat, 11 Jul 2026 21:48:44 +0000
+Message-ID: <540569.r4678813000@nixpkgs.nixlore.dev>
+In-Reply-To: <540569@nixpkgs.nixlore.dev>
+References: <540569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540672#issuecomment-4948875965
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540569#pullrequestreview-4678813000
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540870
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
