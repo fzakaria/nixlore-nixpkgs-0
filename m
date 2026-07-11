@@ -1,61 +1,42 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test/systemd-localed: services.xserver.xkb.layout should be respected
-Date: Sat, 11 Jul 2026 13:50:15 +0000
-Message-ID: <540754.patch.5d9a7fbe7fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <540754@nixpkgs.nixlore.dev>
-References: <540754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.12.0 -> 2.13.1
+Date: Sat, 11 Jul 2026 13:52:24 +0000
+Message-ID: <540752.c4946358300@nixpkgs.nixlore.dev>
+In-Reply-To: <540752@nixpkgs.nixlore.dev>
+References: <540752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540754/commits/5d9a7fbe7fdb491df2b4c93da813f959773b5d62
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540752#issuecomment-4946358300
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix       |  1 +
- nixos/tests/systemd-localed.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/tests/systemd-localed.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 5e7a1a12a29c..c2e373ce0fca 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1684,6 +1684,7 @@ in
-   systemd-journal = runTest ./systemd-journal.nix;
-   systemd-journal-gateway = runTest ./systemd-journal-gateway.nix;
-   systemd-journal-upload = runTest ./systemd-journal-upload.nix;
-+  systemd-localed = runTest ./systemd-localed.nix;
-   systemd-lock-handler = runTestOn [ "aarch64-linux" "x86_64-linux" ] ./systemd-lock-handler.nix;
-   systemd-machinectl = runTest ./systemd-machinectl.nix;
-   systemd-misc = runTest ./systemd-misc.nix;
-diff --git a/nixos/tests/systemd-localed.nix b/nixos/tests/systemd-localed.nix
-new file mode 100644
-index 000000000000..308d90122868
---- /dev/null
-+++ b/nixos/tests/systemd-localed.nix
-@@ -0,0 +1,23 @@
-+{ lib, ... }:
-+{
-+  name = "systemd-localed";
-+  meta.maintainers = [ lib.maintainers.haansn08 ];
-+
-+  nodes.machine = { ... }: {
-+    # we don't use services.xserver.enable because some window managers like
-+    # niri rely on systemd-localed for the keyboard layout:
-+    # https://niri-wm.github.io/niri/Configuration%3A-Input.html#layout
-+    services.graphical-desktop.enable = true;
-+
-+    services.xserver.xkb.layout = "jp";
-+  };
-+
-+  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("default.target")
-+    machine.wait_for_unit("dbus.socket")
-+
-+    status, stdout = machine.execute("localectl")
-+    t.assertIn("X11 Layout: jp", stdout)
-+  '';
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8edbb88`](https://github.com/Defelo/nixpkgs-review-gha/commit/8edbb886bee84e2771f1a6de42bcc059e058fdcb))
+
+Command: `nixpkgs-review pr 540752`
+Commit: [`1c2d88b72443a31257d8676ed87903787c37936e`](https://github.com/NixOS/nixpkgs/commit/1c2d88b72443a31257d8676ed87903787c37936e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c2d88b72443a31257d8676ed87903787c37936e..pull/540752/head))
+Merge: [`cf08ccc960dd4abb92f7ffae504dbde2af52aa34`](https://github.com/NixOS/nixpkgs/commit/cf08ccc960dd4abb92f7ffae504dbde2af52aa34)
+
+Triggered by @Br1ght0ne (12615679)
+Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/29154906299/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zennotes-desktop
