@@ -1,15 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: can't open "New score" window
-Date: Sat, 11 Jul 2026 18:11:34 +0000
-Message-ID: <540783.c4948232369@nixpkgs.nixlore.dev>
-In-Reply-To: <540783@nixpkgs.nixlore.dev>
-References: <540783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pnpm: 11.10.0 -> 11.11.0
+Date: Sat, 11 Jul 2026 18:11:56 +0000
+Message-ID: <540815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540783#issuecomment-4948232369
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to reproduce the issue, and noticed also the `ASSERT FAILED` in the log - both on d407951447dcd00442e97087bf374aad70c04cea (from your system metadata) and on https://github.com/NixOS/nixpkgs/commit/62177c3b5d91203fc6dc8d00e2ed066c393f2bf1 (see https://github.com/NixOS/nixpkgs/pull/540304 ). I think this is an upstream issue - could you search there and if this is not reported open an issue there? Also, note that if you open a previous score, from there it _is_ possible to open a new score.
+Bot-based backport to `release-26.05`, triggered by a label in #540433.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540815
+base-commit: b6b323afbd9708fa0e78c5bd58b6ff86d9edb4db
