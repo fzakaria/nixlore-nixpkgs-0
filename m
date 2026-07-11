@@ -1,61 +1,154 @@
-From: "tgi74" <tgi74@users.noreply.github.com>
+From: "tgi74000" <tgi74@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crg-scoreboard: init at 2027.0
-Date: Sat, 11 Jul 2026 18:05:01 +0000
-Message-ID: <540814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crg-scoreboard: init at 2027.0
+Date: Sat, 11 Jul 2026 18:05:02 +0000
+Message-ID: <540814.patch.22607bf70f94@nixpkgs.nixlore.dev>
+In-Reply-To: <540814@nixpkgs.nixlore.dev>
+References: <540814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540814/commits/22607bf70f94271aef3859af9052f8e8d1859fce
 X-GitHub-Login: tgi74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello hello, this PR adds the package CRG-scoreboard (Carolina Roller Girl: refereeing derby scoreboard), the standard open-source scoreboard used in Roller Derby tournaments all over the world.
-
-`The CRG (Carolina Roller Girls) ScoreBoard is a browser-based scoreboard solution that also provides overlays for video production and the ability to track full game data and export it to a WFTDA statsbook.`
-
-You can check their repo [over on Github](https://github.com/rollerderby/scoreboard).
-
-This package provides the `crg-scoreboard` command for running the software.
-It also wraps it as a desktop item for ease of use.
-
-This stores its configurations, backups & UI in writable space, defined by `dataDirectory` (defaults to `$HOME/.local/share/crg-scoreboard`).
-
-(you should try playing roller derby, it's a pretty cool sport!)
-(or, you can participate as a non-skating-official to use this scoreboard in actual tournaments :slightly_smiling_face:)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540814
-base-commit: 38d17cafdd30d3202a3582d1f94d577616db93fc
+ pkgs/by-name/cr/crg-scoreboard/package.nix | 129 +++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crg-scoreboard/package.nix
+
+diff --git a/pkgs/by-name/cr/crg-scoreboard/package.nix b/pkgs/by-name/cr/crg-scoreboard/package.nix
+new file mode 100644
+index 000000000000..649065deff16
+--- /dev/null
++++ b/pkgs/by-name/cr/crg-scoreboard/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  stdenv,
++  nix-update-script,
++  fetchFromGitHub,
++  copyDesktopItems,
++  imagemagick,
++  makeDesktopItem,
++  jdk,
++  ant,
++  stripJavaArchivesHook,
++  bash,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "crg-scoreboard";
++  version = "2027.0";
++  # CRG requires its data to be writable
++  dataDirectory = "\\$HOME/.local/share/crg-scoreboard";
++
++  src = fetchFromGitHub {
++    owner = "rollerderby";
++    repo = "scoreboard";
++    tag = finalAttrs.version;
++    sha256 = "sha256-SroUEBPBQS1tIya9YfIKReXb9Rmo9eSjLZZ8NbsMp5w=";
++  };
++
++  nativeBuildInputs = [
++    ant
++    jdk
++    stripJavaArchivesHook
++    copyDesktopItems
++    imagemagick
++  ];
++
++  buildInputs = [
++    jdk
++    bash
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # Patch version instead of relying on git
++  # Also patch for output to be reproducible
++  postPatch = ''
++    substituteInPlace ./build.xml \
++      --replace-fail "executable=\"git\"" "executable=\"echo\"" \
++      --replace-fail "describe --tags --always --dirty" "${finalAttrs.version}" \
++      --replace-fail "describe --exclude * --always --abbrev=100" "" \
++      --replace-fail "<hostinfo prefix=\"host\"/>" "" \
++      --replace-fail "\''${user.name}" "" \
++      --replace-fail "\''${host.NAME}" "" \
++      --replace-fail "</propertyfile>" "</propertyfile><replaceregexp file=\"\''${version.dest.dir}/\''${version.release.file}\" match=\"^#.*\n\" replace=\"\"/>"
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    ant clean compile
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    # Install runtime files to $out
++    mkdir -p $out/bin $out/share/crg-scoreboard $out/share/crg-scoreboard/data/
++    install -Dm644 ./lib/crg-scoreboard.jar $out/share/crg-scoreboard
++    cp -rv ./config $out/share/crg-scoreboard/data/config
++    cp -rv ./html $out/share/crg-scoreboard/data/html
++    cp -v ./start.html $out/share/crg-scoreboard/data/start.html
++
++    # Generate desktop icon
++    for RES in 16 24 32 48 64 128 256; do
++      mkdir -p $out/share/icons/hicolor/"$RES"x"$RES"/apps
++      magick ./html/favicon.ico -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/crg-scoreboard.png
++    done
++    magick ./html/favicon.ico -resize 128x128 $out/share/icons/crg-scoreboard.png
++
++    # Bash script sourced from scoreboard.sh
++    cat << EOS > $out/bin/crg-scoreboard
++    #!${bash}/bin/bash
++    DATA="${finalAttrs.dataDirectory}"
++    if [ ! -d \$DATA ]; then
++      mkdir -p \$DATA
++      cp -rv --no-preserve=mode,ownership $out/share/crg-scoreboard/data/* \$DATA
++    fi
++    cd \$DATA
++    echo Data will be saved in \$DATA.
++    GUI="--gui"
++    test -t "0" && GUI=""
++    exec ${jdk}/bin/java -Done-jar.silent=true -Dorg.eclipse.jetty.server.LEVEL=WARN -jar $out/share/crg-scoreboard/crg-scoreboard.jar "\$GUI" "\$@"
++    EOS
++
++    chmod +x $out/bin/crg-scoreboard
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "crg-scoreboard";
++      exec = "crg-scoreboard %U";
++      icon = "crg-scoreboard";
++      desktopName = "CRG Derby Scoreboard";
++      genericName = "Roller Derby Scoreboard";
++      comment = "Carolina Roller Girls - Derby Scoreboard";
++      categories = [ "Utility" ];
++      keywords = [
++        "Carolina"
++      ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "The CRG (Carolina Roller Girls) ScoreBoard is a browser-based scoreboard solution that also provides overlays for video production and the ability to track full game data and export it to a WFTDA statsbook.";
++    homepage = "https://github.com/rollerderby/scoreboard/";
++    changelog = "https://github.com/rollerderby/scoreboard/releases/tag/${finalAttrs.version}";
++    license =
++      with lib.licenses;
++      OR [
++        gpl3Plus
++        asl20
++      ];
++    maintainers = with lib.maintainers; [ tgi74 ];
++    platforms = lib.platforms.linux;
++    mainProgram = "crg-scoreboard";
++  };
++})
