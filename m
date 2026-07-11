@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lintspec: 0.17.0 -> 0.18.0
-Date: Sat, 11 Jul 2026 09:12:53 +0000
-Message-ID: <540500.merged.1783761173@nixpkgs.nixlore.dev>
-In-Reply-To: <540500@nixpkgs.nixlore.dev>
-References: <540500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.8.0 -> 1.8.1
+Date: Sat, 11 Jul 2026 09:17:22 +0000
+Message-ID: <540199.c4944276643@nixpkgs.nixlore.dev>
+In-Reply-To: <540199@nixpkgs.nixlore.dev>
+References: <540199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540199#issuecomment-4944276643
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbb4df715cb62e53cd329090c2b69eb07f2bddac.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540199`
+Commit: `56cdf6d9a5a299af46d789a9e4f033c24fe3a9ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-tube
