@@ -1,16 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine-full: 12.4.0 -> 12.4.1
+Subject: [PATCH 1/1] limine-full: 12.4.0 -> 12.4.1
 Date: Sat, 11 Jul 2026 06:52:20 +0000
-Message-ID: <540557.c4943235538@nixpkgs.nixlore.dev>
-In-Reply-To: <540557@nixpkgs.nixlore.dev>
-References: <540557@nixpkgs.nixlore.dev>
+Message-ID: <540643.patch.caa7b7c19ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <540643@nixpkgs.nixlore.dev>
+References: <540643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540557#issuecomment-4943235538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540643/commits/caa7b7c19ac40d53a479f8b59416fce99f99852a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540643
+(cherry picked from commit 2d39918345fb02dc2095957242bc6cf61c74df55)
+---
+ pkgs/by-name/li/limine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+index 92f2cddca229..7d96af03f96f 100644
+--- a/pkgs/by-name/li/limine/package.nix
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -47,14 +47,14 @@ in
+ # as bootloader for various platforms and corresponding binary and helper files.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "limine";
+-  version = "12.4.0";
++  version = "12.4.1";
+ 
+   # We don't use the Git source but the release tarball, as the source has a
+   # `./bootstrap` script performing network access to download resources.
+   # Packaging that in Nix is very cumbersome.
+   src = fetchurl {
+     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-fDTQuY+WYhyJl5AqP4ZoJ1T7WXgCca35pXHAv/8CjlA=";
++    hash = "sha256-LcpQkn1WTYCiRvLEmk31ii1KN62jHINb0oAoiF9t5V8=";
+   };
+ 
+   enableParallelBuilding = true;
