@@ -1,51 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] python3Packages.aio-geojson-nsw-rfs-incidents: migrate to finalAttrs
-Date: Sat, 11 Jul 2026 07:05:57 +0000
-Message-ID: <540649.patch.d44c24932f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] python3Packages.aio-geojson-geonetnz-volcano: 0.10 -> 2026.6.0
+Date: Sat, 11 Jul 2026 07:05:58 +0000
+Message-ID: <540649.patch.118b34d3ac6f@nixpkgs.nixlore.dev>
 In-Reply-To: <540649@nixpkgs.nixlore.dev>
 References: <540649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540649/commits/d44c24932f295a33a630743f733372aabe0f83b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540649/commits/118b34d3ac6f6431a6c44c1606093fa926f5e5cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/exxamalte/python-aio-geojson-geonetnz-volcano/blob/v2026.6.0/CHANGELOG.md
 ---
- .../aio-geojson-nsw-rfs-incidents/default.nix             | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/aio-geojson-geonetnz-volcano/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-index 5146bca9956c..3715d341d964 100644
---- a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-@@ -12,7 +12,7 @@
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
+index 589098a0bfb1..e662a45f3fb2 100644
+--- a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
++++ b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   aio-geojson-client,
+   aiohttp,
++  aiointercept,
+   aioresponses,
+   mock,
+   buildPythonPackage,
+@@ -15,14 +16,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aio-geojson-nsw-rfs-incidents";
-   version = "2026.6.0";
+ buildPythonPackage rec {
+   pname = "aio-geojson-geonetnz-volcano";
+-  version = "0.10";
++  version = "2026.6.0";
    pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-geojson-nsw-rfs-incidents";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-oZLpmEqsZewPVCKo1HwKK1vzAF0Vr+Vw0bhWV5c0uCw=";
+     repo = "python-aio-geojson-geonetnz-volcano";
+     tag = "v${version}";
+-    hash = "sha256-B+jULYeel7efk7fB26zXQyS1ZCsmFVKlOkfnKWFQFJ4=";
++    hash = "sha256-BA8ejjzwonIYsLrBP3MGBfZ3bKoj2h/Qe4TcjL16FOA=";
    };
  
-@@ -46,8 +46,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module for accessing the NSW Rural Fire Service incidents feeds";
-     homepage = "https://github.com/exxamalte/python-aio-geojson-nsw-rfs-incidents";
--    changelog = "https://github.com/exxamalte/python-aio-geojson-geonetnz-quakes/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/exxamalte/python-aio-geojson-nsw-rfs-incidents/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ setuptools ];
+@@ -34,6 +35,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    aiointercept
+     aioresponses
+     mock
+     pytest-asyncio
