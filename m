@@ -1,69 +1,51 @@
-From: "lelgenio" <lelgenio@lelgenio.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lessc: 4.6.3 -> 4.6.6
-Date: Sat, 11 Jul 2026 23:07:53 +0000
-Message-ID: <540886.patch.c06272c31e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <540886@nixpkgs.nixlore.dev>
-References: <540886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/{check,lint}: prevent git timeouts
+Date: Sat, 11 Jul 2026 23:07:55 +0000
+Message-ID: <540887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540886/commits/c06272c31e5d5af00faa68dd06542977832d0c18
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540887
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a2d77db044a5b03d0d3982efbc1aebb04cc2eb52)
----
- pkgs/by-name/le/lessc/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+E.g. #539315
 
-diff --git a/pkgs/by-name/le/lessc/package.nix b/pkgs/by-name/le/lessc/package.nix
-index 494657523c3d..85f1be5795e5 100644
---- a/pkgs/by-name/le/lessc/package.nix
-+++ b/pkgs/by-name/le/lessc/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fetchPnpmDeps,
-   nodejs,
--  pnpm_9,
-+  pnpm_11,
-   pnpmConfigHook,
-   callPackage,
-   testers,
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lessc";
--  version = "4.6.3";
-+  version = "4.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "less";
-     repo = "less.js";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-udfqfjdIhQ6UGAeXCT5FbI+iXNqfkbQMqZnnIDUrQaQ=";
-+    hash = "sha256-onTaVj69LYeYnywYXSC0I3ewF4rT0LAlRI61NEroLvc=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -32,16 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       pnpmWorkspaces
-       ;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-ZdADm6WKPP48DK+ezk/jdzXVEBX161SqgYgU5fsCW2k=";
-+    pnpm = pnpm_11;
-+    fetcherVersion = 4;
-+    hash = "sha256-tlms2b0aodWkI+btdmCnwSDgsURekaBdiI8IZ/iMVnI=";
-   };
- 
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     pnpmConfigHook
--    pnpm_9
-+    pnpm_11
-     nodejs
-   ];
- 
+Tested with https://github.com/mdaniels5757/unconnected-nixpkgs/pull/139
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540887
+base-commit: 0917fdd5f2cceacad8066bad944ca51388bfc39c
