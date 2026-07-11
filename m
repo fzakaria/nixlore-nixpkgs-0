@@ -1,54 +1,24 @@
-From: "gale" <git@galewebsite.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slimevr: use `pnpm_10` and `fetcherVersion` 4
-Date: Sat, 11 Jul 2026 23:20:29 +0000
-Message-ID: <540896.patch.22069358720c@nixpkgs.nixlore.dev>
-In-Reply-To: <540896@nixpkgs.nixlore.dev>
-References: <540896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] syncyomi: migrate to pnpm 10 and fetcherVersion 4
+Date: Sat, 11 Jul 2026 23:21:17 +0000
+Message-ID: <540897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540896/commits/22069358720caa46578de59b20f31cf4c59cfad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540897
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51195a0271426124a088189f8174f820cfedca66)
----
- pkgs/by-name/sl/slimevr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #529525.
 
-diff --git a/pkgs/by-name/sl/slimevr/package.nix b/pkgs/by-name/sl/slimevr/package.nix
-index c6777363588b..8a19904fad5b 100644
---- a/pkgs/by-name/sl/slimevr/package.nix
-+++ b/pkgs/by-name/sl/slimevr/package.nix
-@@ -6,7 +6,7 @@
-   replaceVars,
-   nodejs,
-   pnpmConfigHook,
--  pnpm_9,
-+  pnpm_10,
-   electron,
-   makeWrapper,
-   slimevr-server,
-@@ -30,9 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     pname = "${finalAttrs.pname}-pnpm-deps";
-     inherit (finalAttrs) version src;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-gGBwE6QxJsbVmQc1e390SSXAjs/T992ju8y9wz1H1QQ=";
-+    pnpm = pnpm_10;
-+    fetcherVersion = 4;
-+    hash = "sha256-Y8TSsoXqRxexar9uFKHiIuogAuLSTMqK9blFbMVTwOE=";
-   };
- 
-   patches = [
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     nodejs
-     pnpmConfigHook
--    pnpm_9
-+    pnpm_10
-     makeWrapper
-     copyDesktopItems
-     udevCheckHook
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540897
+base-commit: 29212a2ba8447e2ab34c45a6547e3e57460d7ca7
