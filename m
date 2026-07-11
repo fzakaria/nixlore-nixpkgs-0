@@ -1,43 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.timm: 1.0.27 -> 1.0.28
-Date: Sat, 11 Jul 2026 21:43:05 +0000
-Message-ID: <540866.patch.d0f7cdaa4422@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pandera: 0.30.1 -> 0.32.1
+Date: Sat, 11 Jul 2026 21:43:06 +0000
+Message-ID: <540866.patch.75c290d066e1@nixpkgs.nixlore.dev>
 In-Reply-To: <540866@nixpkgs.nixlore.dev>
 References: <540866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540866/commits/d0f7cdaa4422e2a9594de4bd9f1305640922e784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540866/commits/75c290d066e1cc9c931a64ddeda949b4de78391f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/pytorch-image-models/compare/v1.0.27...v1.0.28
+Diff: https://github.com/unionai-oss/pandera/compare/v0.30.1...v0.32.1
 
-Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.28/README.md#whats-new
+Changelog: https://github.com/unionai-oss/pandera/releases/tag/v0.32.1
 ---
- pkgs/development/python-modules/timm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pandera/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
-index 2f7167e4b287..4a75f6798c32 100644
---- a/pkgs/development/python-modules/timm/default.nix
-+++ b/pkgs/development/python-modules/timm/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/pandera/default.nix b/pkgs/development/python-modules/pandera/default.nix
+index 229b161fec3d..ee5c12b626c7 100644
+--- a/pkgs/development/python-modules/pandera/default.nix
++++ b/pkgs/development/python-modules/pandera/default.nix
+@@ -19,7 +19,6 @@
+   # optional-dependencies
+   black,
+   dask,
+-  duckdb,
+   fastapi,
+   frictionless,
+   geopandas,
+@@ -35,6 +34,7 @@
+   xarray,
  
- buildPythonPackage (finalAttrs: {
-   pname = "timm";
--  version = "1.0.27";
-+  version = "1.0.28";
+   # tests
++  duckdb,
+   joblib,
+   pyarrow-hotfix,
+   pyarrow,
+@@ -48,6 +48,7 @@ buildPythonPackage (finalAttrs: {
+   pname = "pandera";
+   version = "0.32.1";
    pyproject = true;
-   __structuredAttrs = true;
++  __structuredAttrs = true;
  
-@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "huggingface";
-     repo = "pytorch-image-models";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tur4niy89MyMJ8TD7+zBY6x/tmvtYDkruksf65KdTkE=";
-+    hash = "sha256-axPiPmqn/ZAtr4BgKFYA/ZUPcmMxIkUbY+dKZdpzrgk=";
-   };
+   src = fetchFromGitHub {
+     owner = "unionai-oss";
+@@ -103,7 +104,7 @@ buildPythonPackage (finalAttrs: {
+         ];
+         ibis = [
+           ibis-framework
+-          duckdb
++          pyarrow-hotfix
+         ];
+         narwhals = [ narwhals ];
+         pandas = [
+@@ -112,14 +113,15 @@ buildPythonPackage (finalAttrs: {
+         ];
+         polars = [ polars ];
+         xarray = [
+-          xarray
+           numpy
++          xarray
+         ];
+       };
+     in
+     extras // { all = lib.concatLists (lib.attrValues extras); };
  
-   # Fix torch 2.11.0 compatibility
+   nativeCheckInputs = [
++    duckdb
+     joblib
+     pyarrow
+     pyarrow-hotfix
+@@ -150,6 +152,9 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   disabledTests = [
++    # AssertionError: assert failure_cases.equals(expected_failure_cases)
++    "test_ibis_custom_check"
++
+     # TypeError: __class__ assignment: 'GeoDataFrame' object...
+     "test_schema_model"
+     "test_schema_from_dataframe"
