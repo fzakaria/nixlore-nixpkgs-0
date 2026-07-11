@@ -1,28 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 3.5.0 -> 3.5.1
-Date: Sat, 11 Jul 2026 08:29:44 +0000
-Message-ID: <540483.c4943894852@nixpkgs.nixlore.dev>
-In-Reply-To: <540483@nixpkgs.nixlore.dev>
-References: <540483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] pdfding: 1.9.0 -> 1.10.0
+Date: Sat, 11 Jul 2026 08:30:30 +0000
+Message-ID: <540436.c4943900272@nixpkgs.nixlore.dev>
+In-Reply-To: <540436@nixpkgs.nixlore.dev>
+References: <540436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540483#issuecomment-4943894852
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540436#issuecomment-4943900272
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 540483 --package bruno --package bruno-cli.tests`
-Commit: `9ec425bc44f1eecc502522cf822b4bfd47e27c1f`
+Command: `nixpkgs-review pr 540436`
+Commit: [`1e22edf6470f731e6d99a0bdb7a567d26fc846e0`](https://github.com/NixOS/nixpkgs/commit/1e22edf6470f731e6d99a0bdb7a567d26fc846e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e22edf6470f731e6d99a0bdb7a567d26fc846e0..pull/540436/head))
+Merge: [`b2660f4d8a6a6d9853e7d608521c14593cd48900`](https://github.com/NixOS/nixpkgs/commit/b2660f4d8a6a6d9853e7d608521c14593cd48900)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29146067914/attempts/1
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- bruno
-- bruno-cli.tests.help
+- pdfding
