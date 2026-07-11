@@ -1,15 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord: 1.0.144 -> 1.0.146
-Date: Sat, 11 Jul 2026 13:11:57 +0000
-Message-ID: <539139.merged.1783775517@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 13:12:31 +0000
+Message-ID: <539139.c4946131712@nixpkgs.nixlore.dev>
 In-Reply-To: <539139@nixpkgs.nixlore.dev>
 References: <539139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539139
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539139#issuecomment-4946131712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8098344e9d824f5eaced4b77d3b230bcbc68413a.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-539139-to-release-26.05 origin/release-26.05
+cd .worktree/backport-539139-to-release-26.05
+git switch --create backport-539139-to-release-26.05
+git cherry-pick -x 6620a6f892ce7124db36db579f4c1754e66dd296
+```
