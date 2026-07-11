@@ -1,27 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fix flaky dylib check due to SIGPIPE race
-Date: Sat, 11 Jul 2026 13:58:05 +0000
-Message-ID: <540753.c4946426469@nixpkgs.nixlore.dev>
-In-Reply-To: <540753@nixpkgs.nixlore.dev>
-References: <540753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmail-desktop: 1.3.0 -> 1.4.0
+Date: Sat, 11 Jul 2026 13:58:10 +0000
+Message-ID: <540696.merged.1783778290@nixpkgs.nixlore.dev>
+In-Reply-To: <540696@nixpkgs.nixlore.dev>
+References: <540696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540753#issuecomment-4946426469
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540753`
-Commit: `c0cc2fda7040bc5d3e36121123efb2125a8c6c13`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- eyewitness
+Merged into master as b64f6c5f273d9fd94e9a49664bc8d25b00b16b37.
