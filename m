@@ -1,51 +1,72 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elogind: fix build failure
-Date: Sat, 11 Jul 2026 13:31:41 +0000
-Message-ID: <540751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elogind: fix build failure
+Date: Sat, 11 Jul 2026 13:31:42 +0000
+Message-ID: <540751.patch.ddd7720cc351@nixpkgs.nixlore.dev>
+In-Reply-To: <540751@nixpkgs.nixlore.dev>
+References: <540751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540751/commits/ddd7720cc351111b47fa618dd1e7afebf0c8e661
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build failure after #517918 made its way out of staging, uses the patch in the attached issue.
-
-Closes #540473
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540751
-base-commit: fc8f86bff0f4b95d440f613d8a36009f2295ba82
+ ...ilter-out-EFSBADCRC-and-EFSCORRUPTED.patch | 34 +++++++++++++++++++
+ pkgs/by-name/el/elogind/package.nix           |  1 +
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/el/elogind/errno-list-filter-out-EFSBADCRC-and-EFSCORRUPTED.patch
+
+diff --git a/pkgs/by-name/el/elogind/errno-list-filter-out-EFSBADCRC-and-EFSCORRUPTED.patch b/pkgs/by-name/el/elogind/errno-list-filter-out-EFSBADCRC-and-EFSCORRUPTED.patch
+new file mode 100644
+index 000000000000..51a1b6075595
+--- /dev/null
++++ b/pkgs/by-name/el/elogind/errno-list-filter-out-EFSBADCRC-and-EFSCORRUPTED.patch
+@@ -0,0 +1,34 @@
++From: Yu Watanabe <watanabe.yu+github@gmail.com>
++Date: Tue, 24 Feb 2026 20:19:45 +0900
++Subject: errno-list: filter out EFSBADCRC and EFSCORRUPTED
++
++These are introduced in kernel v7.0.
++
++(cherry picked from commit 3cfb16998808a6ec8012a6120d0a82f0e1a0c8bb)
++(cherry picked from commit f870952f69c453aeef0b4022d32bba4769d84238)
++(cherry picked from commit 73e2fa308cfa49f599e104e599e1a479fd3d21e3)
++---
++ src/basic/generate-errno-list.sh | 10 +++++++---
++ 1 file changed, 7 insertions(+), 3 deletions(-)
++
++diff --git a/src/basic/generate-errno-list.sh b/src/basic/generate-errno-list.sh
++index f756b2e..491fa1b 100755
++--- a/src/basic/generate-errno-list.sh
+++++ b/src/basic/generate-errno-list.sh
++@@ -3,9 +3,13 @@
++ set -eu
++ set -o pipefail
++
++-# In kernel's arch/parisc/include/uapi/asm/errno.h, ECANCELLED and EREFUSED are defined as aliases of
++-# ECANCELED and ECONNREFUSED, respectively. Let's drop them.
+++# In kernel's arch/parisc/include/uapi/asm/errno.h, The following aliases are defined:
+++# ECANCELLED → ECANCELED
+++# EREFUSED → ECONNREFUSED
+++# EFSBADCRC → EBADMSG
+++# EFSCORRUPTED → EUCLEAN
+++# Let's drop them.
++
++ ${1:?} -dM -include errno.h - </dev/null | \
++-       grep -Ev '^#define[[:space:]]+(ECANCELLED|EREFUSED)' | \
+++       grep -Ev '^#define[[:space:]]+(ECANCELLED|EREFUSED|EFSBADCRC|EFSCORRUPTED)' | \
++        awk '/^#define[ \t]+E[^ _]+[ \t]+/ { print $2; }'
+diff --git a/pkgs/by-name/el/elogind/package.nix b/pkgs/by-name/el/elogind/package.nix
+index 5861d9926dcf..d424a9e6350f 100644
+--- a/pkgs/by-name/el/elogind/package.nix
++++ b/pkgs/by-name/el/elogind/package.nix
+@@ -136,6 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+     ./Add-missing-musl_missing.h-includes-for-basename.patch
+     ./Remove-outdated-musl-hack-in-rlimit_nofile_safe.patch
++    ./errno-list-filter-out-EFSBADCRC-and-EFSCORRUPTED.patch
+   ];
+ 
+   # Inspired by the systemd `preConfigure`.
