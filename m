@@ -1,38 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20260703 -> 1.0.2.20260710
-Date: Sat, 11 Jul 2026 09:19:27 +0000
-Message-ID: <540688.patch.8090cf34c5dd@nixpkgs.nixlore.dev>
-In-Reply-To: <540688@nixpkgs.nixlore.dev>
-References: <540688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuist: 4.144.0 -> 4.202.1
+Date: Sat, 11 Jul 2026 09:19:55 +0000
+Message-ID: <540685.c4944293782@nixpkgs.nixlore.dev>
+In-Reply-To: <540685@nixpkgs.nixlore.dev>
+References: <540685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540688/commits/8090cf34c5dd893d121ebe8fce6713b58fa14a0f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540685#issuecomment-4944293782
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20260710-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index a22478e601ba..79c84d9eb12d 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20260703";
-+  version = "1.0.2.20260710";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-NTZ4oalz09w74HpiWHRJP95yartWAHc8baWeQPBnZ3Q=";
-+    hash = "sha256-lCJ66oP52KxMfVJ/LIan0qx2tjn09RAD0J9+8foEI6Q=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540685`
+Commit: [`5875c4451ba0c6ee9c5747a54464e1f635f6c04e`](https://github.com/NixOS/nixpkgs/commit/5875c4451ba0c6ee9c5747a54464e1f635f6c04e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5875c4451ba0c6ee9c5747a54464e1f635f6c04e..pull/540685/head))
+Merge: [`de43501683ab2130088b540e4db4e83148f56daa`](https://github.com/NixOS/nixpkgs/commit/de43501683ab2130088b540e4db4e83148f56daa)
+
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/29147459741/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tuist
