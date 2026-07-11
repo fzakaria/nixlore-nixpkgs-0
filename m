@@ -1,15 +1,17 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steelix: build grammars from source
-Date: Sat, 11 Jul 2026 08:51:19 +0000
-Message-ID: <540253.c4944082931@nixpkgs.nixlore.dev>
-In-Reply-To: <540253@nixpkgs.nixlore.dev>
-References: <540253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lintspec: 0.17.0 -> 0.18.0
+Date: Sat, 11 Jul 2026 08:51:56 +0000
+Message-ID: <540500.r4677230172@nixpkgs.nixlore.dev>
+In-Reply-To: <540500@nixpkgs.nixlore.dev>
+References: <540500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253#issuecomment-4944082931
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540500#pullrequestreview-4677230172
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked by #540679.
+Approved.
+
+Reviewed-by: beeb <beeb@users.noreply.github.com>
