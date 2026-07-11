@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nezha-theme-user: 2.3.1 -> 2.4.0
-Date: Sat, 11 Jul 2026 03:56:46 +0000
-Message-ID: <540611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nezha-theme-user: 2.3.1 -> 2.4.0
+Date: Sat, 11 Jul 2026 03:56:47 +0000
+Message-ID: <540611.patch.885ed28bc48c@nixpkgs.nixlore.dev>
+In-Reply-To: <540611@nixpkgs.nixlore.dev>
+References: <540611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540611/commits/885ed28bc48c396b578587f586ce90acf9e8d03e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540459.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 98aa7b619e5017509c6a2902a45036614cda1b49)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540611
-base-commit: e89feff71feaacc2aaf23c2131e11ec49c01debf
+ pkgs/by-name/ne/nezha-theme-user/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
+index e230c6c10b85..ab249772459c 100644
+--- a/pkgs/by-name/ne/nezha-theme-user/package.nix
++++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "nezha-theme-user";
+-  version = "2.3.1";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hamster1963";
+     repo = "nezha-dash-v2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/2G0KhlXIvVM8db4nATJHiwPsvKXh8SNE+9DpllfSTs=";
++    hash = "sha256-ikrRkYrJnTRaBk3u6Ju0csRW9K3Udydh/JFTi/GxVOs=";
+   };
+ 
+   postPatch = ''
+@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-k/05ccqV72kC9E9MX+os8R0wmgIhnDYIwRNmIbedL1I=";
++    hash = "sha256-5lzMFY+PYHSQTWSewfLaspgeRq5PwWnU0ZzHYPzSMwE=";
+   };
+   npmConfigHook = pnpmConfigHook;
+ 
