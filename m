@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] discord: expose stageModules to allow overriding
-Date: Sat, 11 Jul 2026 13:08:33 +0000
-Message-ID: <540743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: expose stageModules to allow overriding
+Date: Sat, 11 Jul 2026 13:08:34 +0000
+Message-ID: <540743.patch.56d953ab53fc@nixpkgs.nixlore.dev>
+In-Reply-To: <540743@nixpkgs.nixlore.dev>
+References: <540743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540743/commits/56d953ab53fc90500a347695eb6f801745abf93f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538735.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 52ecd13b26de7e707b3056b8452ee0743fedf624)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540743
-base-commit: e072e4b41bdaec055afa500a54d0a60ad679f119
+ .../networking/instant-messengers/discord/linux.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index e6f62c4c729f..52a3214577e4 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -221,7 +221,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontUnpack = true;
+ 
+-  inherit libPath;
++  inherit libPath stageModules;
+ 
+   autoPatchelfIgnoreMissingDeps = [
+     "libssl.so.1.1"
+@@ -260,7 +260,7 @@ stdenv.mkDerivation (finalAttrs: {
+         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+         --prefix LD_LIBRARY_PATH : ${finalAttrs.libPath}:$out/opt/${binaryName} \
+         ${lib.strings.optionalString disableUpdates "--run ${lib.getExe disableBreakingUpdates}"} \
+-        --run "${stageModules} $out/opt/${binaryName}/modules" \
++        --run "${finalAttrs.stageModules} $out/opt/${binaryName}/modules" \
+         --add-flags ${lib.escapeShellArg commandLineArgs}
+ 
+     ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
