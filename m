@@ -1,17 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [Backport release-26.05] pdfding: 1.9.0 -> 1.10.0
-Date: Sat, 11 Jul 2026 08:41:44 +0000
-Message-ID: <540436.r4677185205@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 08:44:09 +0000
+Message-ID: <540436.c4944019281@nixpkgs.nixlore.dev>
 In-Reply-To: <540436@nixpkgs.nixlore.dev>
 References: <540436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540436#pullrequestreview-4677185205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540436#issuecomment-4944019281
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 540436 -p pdfding.passthru.tests.e2e`
+Commit: [`1e22edf6470f731e6d99a0bdb7a567d26fc846e0`](https://github.com/NixOS/nixpkgs/commit/1e22edf6470f731e6d99a0bdb7a567d26fc846e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e22edf6470f731e6d99a0bdb7a567d26fc846e0..pull/540436/head))
+Merge: [`b2660f4d8a6a6d9853e7d608521c14593cd48900`](https://github.com/NixOS/nixpkgs/commit/b2660f4d8a6a6d9853e7d608521c14593cd48900)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29145061071/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding.passthru.tests.e2e
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.e2e
