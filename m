@@ -1,64 +1,51 @@
-From: "Anthony Wang" <a@unnamed.website>
+From: "zoharbabin" <zoharbabin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/legit-web: make package easier to customize
-Date: Sat, 11 Jul 2026 04:11:23 +0000
-Message-ID: <540614.patch.7209270d24e0@nixpkgs.nixlore.dev>
-In-Reply-To: <540614@nixpkgs.nixlore.dev>
-References: <540614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] web-researcher-mcp: init at 1.39.0
+Date: Sat, 11 Jul 2026 04:13:54 +0000
+Message-ID: <540615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540614/commits/7209270d24e033a512f5acf60ffe2b3285671f78
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540615
+X-GitHub-Login: zoharbabin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made `services.legit.settings` accept settings other than the ones listed (useful if you're using a legit fork) and added the same default for the `readme` setting that upstream recommends
----
- nixos/modules/services/networking/legit.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+## Description
 
-diff --git a/nixos/modules/services/networking/legit.nix b/nixos/modules/services/networking/legit.nix
-index 2a4024a9fd28..2d11b6682065 100644
---- a/nixos/modules/services/networking/legit.nix
-+++ b/nixos/modules/services/networking/legit.nix
-@@ -52,6 +52,7 @@ in
-         for possible values.
-       '';
-       type = types.submodule {
-+        freeformType = yaml.type;
-         options.repo = {
-           scanPath = mkOption {
-             type = types.path;
-@@ -60,7 +61,12 @@ in
-           };
-           readme = mkOption {
-             type = types.listOf types.str;
--            default = [ ];
-+            default = [
-+              "readme"
-+              "README"
-+              "readme.md"
-+              "README.md"
-+            ];
-             description = "Readme files to look for.";
-           };
-           mainBranch = mkOption {
-@@ -80,14 +86,14 @@ in
-         options.dirs = {
-           templates = mkOption {
-             type = types.path;
--            default = "${pkgs.legit-web}/lib/legit/templates";
--            defaultText = literalExpression ''"''${pkgs.legit-web}/lib/legit/templates"'';
-+            default = "${cfg.package}/lib/legit/templates";
-+            defaultText = literalExpression ''"''${config.services.legit.package}/lib/legit/templates"'';
-             description = "Directories where template files are located.";
-           };
-           static = mkOption {
-             type = types.path;
--            default = "${pkgs.legit-web}/lib/legit/static";
--            defaultText = literalExpression ''"''${pkgs.legit-web}/lib/legit/static"'';
-+            default = "${cfg.package}/lib/legit/static";
-+            defaultText = literalExpression ''"''${config.services.legit.package}/lib/legit/static"'';
-             description = "Directories where static files are located.";
-           };
-         };
+Adds `web-researcher-mcp` to nixpkgs. This is a Model Context Protocol (MCP)
+server that gives AI assistants web search, content extraction, and multi-source
+research with verifiable citations.
+
+- Homepage: https://github.com/zoharbabin/web-researcher-mcp
+- License: MIT
+- Language: Go (pure Go, `CGO_ENABLED=0`, no C deps)
+- Binary name: `web-researcher-mcp`
+
+Note: this replaces #540520, which I accidentally force-closed while fixing the
+commit (a shallow re-clone dropped the branch's shared history with
+`NixOS:master`, and GitHub auto-closes a PR when its head branch no longer
+shares history with the base — see my explanation on that thread). Same
+branch, now with correct shared history restored.
+
+## Verification
+
+- `nix build` succeeds on x86_64-linux and aarch64-darwin
+- `web-researcher-mcp --help` exits 0
+- Lens JSON files installed to `$out/share/web-researcher-mcp/lenses/`
+- `passthru.updateScript = nix-update-script {}` wired for automated future bumps
+
+## Checklist
+
+- [x] `nix build` succeeds
+- [x] Tests pass (browser/network tests skipped — require display + network)
+- [x] `passthru.updateScript` set for automated future version bumps
+- [x] `meta.mainProgram` set
+- [x] `meta.changelog` set
+- [x] Uses `buildGoModule` per nixpkgs packaging guidelines
+- [x] Placed in `pkgs/by-name/we/web-researcher-mcp/package.nix` per by-name convention
+- [x] `zoharbabin` added to `maintainers/maintainer-list.nix`
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) — commit carries an `Assisted-by:` trailer, and I am personally reviewing and responding to this PR myself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540615
+base-commit: 4ce4d2c0cf0a955878482bd0895a7be8c39f3d95
