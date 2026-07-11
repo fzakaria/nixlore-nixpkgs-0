@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nvibrant: 1.1.0 -> 1.2.0-unstable-595.58.03, 1.2.0-unstable-595.58.03 -> 1.2.1-unstable-610.43.02
-Date: Fri, 10 Jul 2026 22:42:11 +0000
-Message-ID: <531579.merged.1783723331@nixpkgs.nixlore.dev>
-In-Reply-To: <531579@nixpkgs.nixlore.dev>
-References: <531579@nixpkgs.nixlore.dev>
+Subject: Re: signal-cli: all versions pre 0.14.5 broken
+Date: Sat, 11 Jul 2026 14:52:47 +0000
+Message-ID: <531775.c4946924489@nixpkgs.nixlore.dev>
+In-Reply-To: <531775@nixpkgs.nixlore.dev>
+References: <531775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531775#issuecomment-4946924489
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5c97a9aaf4cd5257c214776f48d1c55c8cefcc94.
+@notklea any chance the fix could be backported to 26.05?
