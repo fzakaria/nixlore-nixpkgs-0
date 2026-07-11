@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 3.18.0 -> 3.22.0
-Date: Sat, 11 Jul 2026 03:53:53 +0000
-Message-ID: <540271.c4942182548@nixpkgs.nixlore.dev>
-In-Reply-To: <540271@nixpkgs.nixlore.dev>
-References: <540271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-theme-user: 2.3.1 -> 2.4.0
+Date: Sat, 11 Jul 2026 03:56:13 +0000
+Message-ID: <540459.merged.1783742173@nixpkgs.nixlore.dev>
+In-Reply-To: <540459@nixpkgs.nixlore.dev>
+References: <540459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540271#issuecomment-4942182548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540459
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540610
+Merged into master as 49bf4307ebd4207c9288ba74a2e74e348c6cad8e.
