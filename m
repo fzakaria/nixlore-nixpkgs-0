@@ -1,34 +1,34 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.licenses: add buddy
-Date: Sat, 11 Jul 2026 11:57:58 +0000
-Message-ID: <540731.patch.9c089e7a3077@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buddy: change license to lib.licenses.buddy
+Date: Sat, 11 Jul 2026 11:57:59 +0000
+Message-ID: <540731.patch.f28abb7aab71@nixpkgs.nixlore.dev>
 In-Reply-To: <540731@nixpkgs.nixlore.dev>
 References: <540731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540731/commits/9c089e7a30772da51b71a0d6439434b6a71b479b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540731/commits/f28abb7aab71d058758d7bc63fc15a7a16f1528e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/bu/buddy/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 74180367b95a..7faea6b2644c 100644
---- a/lib/licenses/licenses.nix
-+++ b/lib/licenses/licenses.nix
-@@ -310,6 +310,11 @@ lib.mapAttrs mkLicense (
-       redistributable = true;
-     };
+diff --git a/pkgs/by-name/bu/buddy/package.nix b/pkgs/by-name/bu/buddy/package.nix
+index 6abc5dda3439..ac5845e6303b 100644
+--- a/pkgs/by-name/bu/buddy/package.nix
++++ b/pkgs/by-name/bu/buddy/package.nix
+@@ -32,10 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://sourceforge.net/projects/buddy/";
+     description = "Binary decision diagram package";
+-    license = {
+-      url = "https://sourceforge.net/p/buddy/gitcode/ci/master/tree/README";
+-      fullName = "Buddy License";
+-    };
++    license = lib.licenses.buddy;
  
-+    buddy = {
-+      spdxId = "Buddy";
-+      fullName = "Buddy License";
-+    };
-+
-     bzip2 = {
-       spdxId = "bzip2-1.0.6";
-       fullName = "bzip2 and libbzip2 License v1.0.6";
+     platforms = lib.platforms.unix; # Once had cygwin problems
+   };
