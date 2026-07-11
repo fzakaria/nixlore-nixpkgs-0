@@ -1,37 +1,34 @@
-From: "jacobwinters" <jacobwinters@users.noreply.github.com>
+From: "Jacob Winters" <jacobwinters@jacobwinters.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] evolvotron: init at 0.8.2
-Date: Sat, 11 Jul 2026 21:19:38 +0000
-Message-ID: <540858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jacobwinters
+Date: Sat, 11 Jul 2026 21:19:39 +0000
+Message-ID: <540858.patch.eaf7d9461519@nixpkgs.nixlore.dev>
+In-Reply-To: <540858@nixpkgs.nixlore.dev>
+References: <540858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540858/commits/eaf7d94615190344fe0eed8016e7898d33674c5b
 X-GitHub-Login: jacobwinters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evolvotron is an evolutionary texture generator app ([gallery of outputs](https://web.archive.org/web/20231207202423/https://www.timday.com/share/evolvotron/gallery.html)) with a history going back to ~2003. I remember installing it from the Debian repositories when I got my first Linux box back in grade school and it was by far the coolest app on the machine. It's still being maintained and it's not available here, so naturally I had to package it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540858
-base-commit: 25de74a7cf86e4917018e78eea2311f806efc1d2
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1c547d958410..50028ec80998 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12235,6 +12235,11 @@
+     githubId = 45084216;
+     keys = [ { fingerprint = "1BF9 8D10 E0D0 0B41 5723  5836 4C13 3A84 E646 9228"; } ];
+   };
++  jacobwinters = {
++    name = "Jacob Winters";
++    github = "jacobwinters";
++    githubId = 28678931;
++  };
+   JacoMalan1 = {
+     name = "Jaco Malan";
+     email = "jacom@codelog.co.za";
