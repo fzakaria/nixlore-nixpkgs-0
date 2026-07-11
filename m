@@ -1,23 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.virtualenv-clone: fix build
-Date: Sat, 11 Jul 2026 14:03:20 +0000
-Message-ID: <540747.rc3564323877@nixpkgs.nixlore.dev>
-In-Reply-To: <540747.rc3564268654@nixpkgs.nixlore.dev>
-References: <540747@nixpkgs.nixlore.dev> <540747.rc3564268654@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: input-remapper
+Date: Sat, 11 Jul 2026 14:03:21 +0000
+Message-ID: <540703.c4946485371@nixpkgs.nixlore.dev>
+In-Reply-To: <540703@nixpkgs.nixlore.dev>
+References: <540703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540747#discussion_r3564323877
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540703#issuecomment-4946485371
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/virtualenv-clone/default.nix b/pkgs/development/python-modules/virtualenv-clone/default.nix
-> @@ -19,6 +20,14 @@ buildPythonPackage (finalAttrs: {
->      hash = "sha256-qrN74IwLRqiVPxU8gVhdiM34yBmiS/5ot07uroYPDVw=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch2 {
-
-Done, thanks! Vendored the patch and linked.
+Looks like we need to update to [2.2.1](https://github.com/sezanzeb/input-remapper/releases/tag/2.2.1) which comes with a new build process
