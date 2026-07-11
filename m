@@ -1,30 +1,15 @@
-From: "Austin Eschweiler" <8880292+Eschguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] add esch to maintainers
-Date: Sat, 11 Jul 2026 00:23:19 +0000
-Message-ID: <540553.patch.a0901dd9e78e@nixpkgs.nixlore.dev>
-In-Reply-To: <540553@nixpkgs.nixlore.dev>
-References: <540553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufin: 0.7.13 -> 0.8.0
+Date: Sat, 11 Jul 2026 00:25:02 +0000
+Message-ID: <540550.merged.1783729502@nixpkgs.nixlore.dev>
+In-Reply-To: <540550@nixpkgs.nixlore.dev>
+References: <540550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540553/commits/a0901dd9e78eb0c57fc7d0693f8e81a8e63e07b7
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lubelogger/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-index 0e4bb439b082..e5854b5ff613 100644
---- a/pkgs/by-name/lu/lubelogger/package.nix
-+++ b/pkgs/by-name/lu/lubelogger/package.nix
-@@ -40,6 +40,7 @@ buildDotnetModule rec {
-     changelog = "https://github.com/hargata/lubelog/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      esch      
-       lyndeno
-     ];
-     mainProgram = "CarCareTracker";
+Merged into master as 61d9f133f895bdacd43d5d349f18c043ec1b0432.
