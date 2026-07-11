@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs_24: fix riscv64-linux build
-Date: Sat, 11 Jul 2026 07:18:45 +0000
-Message-ID: <539656.merged.1783754325@nixpkgs.nixlore.dev>
-In-Reply-To: <539656@nixpkgs.nixlore.dev>
-References: <539656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: 2.8.3 -> 2.9.2
+Date: Sat, 11 Jul 2026 08:11:21 +0000
+Message-ID: <539847.c4943784670@nixpkgs.nixlore.dev>
+In-Reply-To: <539847@nixpkgs.nixlore.dev>
+References: <539847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539656
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539847#issuecomment-4943784670
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4a72c46af508508b975317921c72d18bf46ebfe0.
+seems problematic on aarch builds
+
+https://github.com/stepbrobd/inc/actions/runs/29131802684/job/86488865892?pr=297
+
+https://github.com/stepbrobd/inc/actions/runs/29131802684/job/86488865904?pr=297
