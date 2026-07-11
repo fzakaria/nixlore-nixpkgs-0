@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gittuf: 0.12.0 -> 0.15.0
-Date: Sat, 11 Jul 2026 22:13:44 +0000
-Message-ID: <540875.patch.a2f18e4e1e9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gittuf: modernize
+Date: Sat, 11 Jul 2026 22:13:45 +0000
+Message-ID: <540875.patch.744b91139e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <540875@nixpkgs.nixlore.dev>
 References: <540875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540875/commits/a2f18e4e1e9f1af82c3ca3ef5dda255140e8d602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540875/commits/744b91139e0b2b3bdd6c9f84bc14d98fd42d31be
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/gi/gittuf/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/gi/gittuf/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gittuf/package.nix b/pkgs/by-name/gi/gittuf/package.nix
-index 2e58fb86b8e7..a78ddb8d614c 100644
+index a78ddb8d614c..147f39266e07 100644
 --- a/pkgs/by-name/gi/gittuf/package.nix
 +++ b/pkgs/by-name/gi/gittuf/package.nix
-@@ -3,26 +3,30 @@
-   fetchFromGitHub,
-   buildGoModule,
-   git,
-+  gnupg,
-+  less,
-   openssh,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "gittuf";
--  version = "0.12.0";
-+  version = "0.15.0";
- 
+@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
    src = fetchFromGitHub {
      owner = "gittuf";
      repo = "gittuf";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/PKbo8LPvU6ZTav9n82mrj2h6z6AyJ225mCH7EfazVU=";
-+    hash = "sha256-VWbM7y9XCs/pANJtPa3MDbDhuEtVQ97X5Cyo6yY0Rd8=";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-VWbM7y9XCs/pANJtPa3MDbDhuEtVQ97X5Cyo6yY0Rd8=";
    };
  
--  vendorHash = "sha256-unj9PpRkfNHWQzeCmcjppMFGAlHNcP0/j9EiGvpRzRc=";
-+  vendorHash = "sha256-VTfS0bLq7B037qmFABO5JDrV98zik5ycR4s6NZr3H4s=";
+@@ -23,21 +23,21 @@ buildGoModule (finalAttrs: {
  
    ldflags = [ "-X github.com/gittuf/gittuf/internal/version.gitVersion=${finalAttrs.version}" ];
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    nativeCheckInputs = [
      git
-+    gnupg
-+    less
+     gnupg
+     less
      openssh
    ];
-   checkFlags = [
+-  checkFlags = [
+-    "-skip=TestLoadRepository"
+-    "-skip=TestSSH"
+-  ];
++  checkFlags = [ "-skip=TestLoadRepository|TestSSH" ];
+ 
+   postInstall = "rm $out/bin/cli $out/bin/sandbox"; # remove gendoc helper binaries
+ 
+   meta = {
+-    changelog = "https://github.com/gittuf/gittuf/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/gittuf/gittuf/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Security layer for Git repositories";
+     homepage = "https://gittuf.dev";
+     license = lib.licenses.asl20;
