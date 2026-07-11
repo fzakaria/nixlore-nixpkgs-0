@@ -1,15 +1,24 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] objdiff: init at 3.7.3
-Date: Sat, 11 Jul 2026 17:45:18 +0000
-Message-ID: <540778.merged.1783791918@nixpkgs.nixlore.dev>
-In-Reply-To: <540778@nixpkgs.nixlore.dev>
-References: <540778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] brave: 1.92.134 -> 1.92.139
+Date: Sat, 11 Jul 2026 17:47:13 +0000
+Message-ID: <540812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540778
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540812
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe27a069cbf5fd86c051e313a67d9493a92661c.
+Bot-based backport to `release-26.05`, triggered by a label in #540192.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540812
+base-commit: 1b4fba0ad4adcf5ee35b42bf3602b0fd580f379e
