@@ -1,35 +1,47 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sl: make use of lib.licenses.sl
-Date: Sat, 11 Jul 2026 11:55:45 +0000
-Message-ID: <540727.patch.66082f5c69ae@nixpkgs.nixlore.dev>
-In-Reply-To: <540727@nixpkgs.nixlore.dev>
-References: <540727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ngrep: make use of lib.licenses
+Date: Sat, 11 Jul 2026 11:56:25 +0000
+Message-ID: <540728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540727/commits/66082f5c69ae029ea0c9e71e9be2b2ab43c0af22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540728
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/sl/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sl/sl/package.nix b/pkgs/by-name/sl/sl/package.nix
-index bf4503495d65..c7258103c21a 100644
---- a/pkgs/by-name/sl/sl/package.nix
-+++ b/pkgs/by-name/sl/sl/package.nix
-@@ -32,11 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Steam Locomotive runs across your terminal when you type 'sl'";
-     homepage = "http://www.tkl.iis.u-tokyo.ac.jp/~toyoda/index_e.html";
--    license = rec {
--      shortName = "Toyoda Masashi's free software license";
--      fullName = shortName;
--      url = "https://github.com/eyJhb/sl/blob/master/LICENSE";
--    };
-+    license = lib.licenses.sl;
-     maintainers = with lib.maintainers; [ eyjhb ];
-     platforms = lib.platforms.unix;
-     mainProgram = "sl";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540728
+base-commit: 12f9fb69e7ac041714c45fe6803a2d37ba547456
