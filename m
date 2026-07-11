@@ -1,37 +1,39 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/47] tree-sitter-grammars.tree-sitter-hdl: init at 0-unstable-2025-09-09
-Date: Sat, 11 Jul 2026 08:50:33 +0000
-Message-ID: <540679.patch.a2a3eb80d197@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/47] tree-sitter-grammars.tree-sitter-jjrevset: init at 0-unstable-2025-07-09
+Date: Sat, 11 Jul 2026 08:50:34 +0000
+Message-ID: <540679.patch.c80c99a3af19@nixpkgs.nixlore.dev>
 In-Reply-To: <540679@nixpkgs.nixlore.dev>
 References: <540679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679/commits/a2a3eb80d197d9c51b8c8e1fc01e5fd51fca5b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679/commits/c80c99a3af19053b4e3b7c2db915125d070810f8
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+jjrevset: fixup
 ---
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 5a08b82b21ab..ffb27f62978d 100644
+index ffb27f62978d..0786798a0094 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -1250,6 +1250,14 @@
+@@ -1475,6 +1475,15 @@
      };
    };
  
-+  hdl = {
-+    version = "0-unstable-2025-09-09";
-+    url = "github:quantonganh/tree-sitter-hdl";
-+    rev = "2199fdf1d302100a53002ea2cf540999119836a0";
-+    hash = "sha256-aurnBP9R03QN1cDTKpZbp1VX3HCYjleRkSQs6m1aCxA=";
++  jjrevset = {
++    version = "0-unstable-2025-07-09";
++    url = "github:bryceberger/tree-sitter-jjrevset";
++    rev = "d9af23944b884ec528b505f41d81923bb3136a51";
++    hash = "sha256-815IDF/V+blItEjW1ljUeV/it/8w532tm4k295z+ago=";
++    excludeBrokenTreeSitterJson = true;
 +    meta.license = lib.licenses.mit;
 +  };
 +
-   heex = {
-     version = "0.9.0";
-     url = "github:phoenixframework/tree-sitter-heex";
+   jq = {
+     version = "0-unstable-2025-05-10";
+     url = "github:flurie/tree-sitter-jq";
