@@ -1,37 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Gernomaly" <Gernomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add x86_64-darwin support
-Date: Sat, 11 Jul 2026 23:00:03 +0000
-Message-ID: <540738.c4949071642@nixpkgs.nixlore.dev>
-In-Reply-To: <540738@nixpkgs.nixlore.dev>
-References: <540738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildi-revenge: 26.06.06 -> 26.07.11
+Date: Sat, 11 Jul 2026 23:01:13 +0000
+Message-ID: <540830.r4678900615@nixpkgs.nixlore.dev>
+In-Reply-To: <540830@nixpkgs.nixlore.dev>
+References: <540830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540738#issuecomment-4949071642
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540830#pullrequestreview-4678900615
+X-GitHub-Login: Gernomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 540738`
-Commit: [`31a0c5721a2c8d43f860b6d639bc6260288f2c68`](https://github.com/NixOS/nixpkgs/commit/31a0c5721a2c8d43f860b6d639bc6260288f2c68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31a0c5721a2c8d43f860b6d639bc6260288f2c68..pull/540738/head))
-Merge: [`6d361e744d6ef8e2064e3b5031546cfa365fd09b`](https://github.com/NixOS/nixpkgs/commit/6d361e744d6ef8e2064e3b5031546cfa365fd09b)
-
-Triggered by @kenis1108 (45393183)
-Logs: https://github.com/kenis1108/nixpkgs-review-gha/actions/runs/29171214537/attempts/1
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- opencode-desktop
+Reviewed-by: Gernomaly <Gernomaly@users.noreply.github.com>
