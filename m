@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg-gvm: 22.6.17 -> 22.6.18
-Date: Sat, 11 Jul 2026 07:56:11 +0000
-Message-ID: <540551.merged.1783756571@nixpkgs.nixlore.dev>
-In-Reply-To: <540551@nixpkgs.nixlore.dev>
-References: <540551@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: starship on aarch64-darwin
+Date: Sat, 11 Jul 2026 08:03:19 +0000
+Message-ID: <540450.c4943745374@nixpkgs.nixlore.dev>
+In-Reply-To: <540450@nixpkgs.nixlore.dev>
+References: <540450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540551
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540450#issuecomment-4943745374
+X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66a721966c6c1b2980bd49110c5529b415243d99.
+Same thing on `nixos-unstable` (non-small)
