@@ -1,45 +1,36 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/47] tree-sitter-grammars.tree-sitter-styx: init at 5.0.0-rc.0
-Date: Sat, 11 Jul 2026 08:50:57 +0000
-Message-ID: <540679.patch.be18307d427f@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/47] tree-sitter-grammars.tree-sitter-systemverilog: init at 0.3.1
+Date: Sat, 11 Jul 2026 08:50:58 +0000
+Message-ID: <540679.patch.54f6e6f7c18e@nixpkgs.nixlore.dev>
 In-Reply-To: <540679@nixpkgs.nixlore.dev>
 References: <540679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679/commits/be18307d427f8c969a2e23e3c42fa96a32f47900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679/commits/54f6e6f7c18e4b64c327a387ca25acbf425db004
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-styx: fixup
 ---
- .../tr/tree-sitter/grammars/grammar-sources.nix   | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index d6653146e376..6a8f6ceba1b5 100644
+index 6a8f6ceba1b5..d1f7e114242c 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2921,6 +2921,21 @@
-     meta.license = lib.licenses.mit;
+@@ -2988,6 +2988,13 @@
+     };
    };
  
-+  styx = rec {
-+    version = "5.0.0-rc.0";
-+    url = "github:bearcove/styx?ref=tree-sitter-styx-v${version}";
-+    hash = "sha256-ogxqiKXdVuWZuMrVObGOLfV0t7snhRXtQhiGggvyvWY=";
-+    location = "crates/tree-sitter-styx";
-+    excludeBrokenTreeSitterJson = true;
-+    meta.license = lib.licenses.OR (
-+      with lib.licenses;
-+      [
-+        mit
-+        asl20
-+      ]
-+    );
++  systemverilog = {
++    version = "0.3.1";
++    url = "github:gmlarumbe/tree-sitter-systemverilog";
++    hash = "sha256-wzsjHDn6ZdGfOlufARurxCTwT8HqMvyfsnIIpXzRUYs=";
++    meta.license = lib.licenses.mit;
 +  };
 +
-   supercollider = {
-     version = "0.3.2";
-     url = "github:madskjeldgaard/tree-sitter-supercollider";
+   t32 = {
+     version = "9.0.1";
+     url = "github:xasc/tree-sitter-t32";
