@@ -1,39 +1,30 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 50.8.0 -> 50.9.0
-Date: Sat, 11 Jul 2026 08:25:52 +0000
-Message-ID: <540667.patch.8f587ed1a8eb@nixpkgs.nixlore.dev>
-In-Reply-To: <540667@nixpkgs.nixlore.dev>
-References: <540667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zashboard: 3.12.0 -> 3.14.0
+Date: Sat, 11 Jul 2026 08:26:13 +0000
+Message-ID: <540580.c4943871745@nixpkgs.nixlore.dev>
+In-Reply-To: <540580@nixpkgs.nixlore.dev>
+References: <540580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540667/commits/8f587ed1a8eb11bcb04d9ee6312c9091169c85e9
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540580#issuecomment-4943871745
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 17e81f3c471d..c91f828342e0 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -24,14 +24,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "komikku";
--  version = "50.8.0";
-+  version = "50.9.0";
-   pyproject = false;
- 
-   src = fetchFromCodeberg {
-     owner = "valos";
-     repo = "Komikku";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u10O0+Ty73ad4vB8BgQPsV1W8NJYvzU3wyAhqHtW9v0=";
-+    hash = "sha256-fjAls3/ikNrQ1AgwUe9hFoQ48zv7UbGCUNB4dlmYM28=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
