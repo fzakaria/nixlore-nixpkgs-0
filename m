@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxytunnel: 1.12.3 -> 1.13.0
-Date: Fri, 10 Jul 2026 18:16:29 +0000
-Message-ID: <526466.merged.1783707389@nixpkgs.nixlore.dev>
-In-Reply-To: <526466@nixpkgs.nixlore.dev>
-References: <526466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
+Date: Sat, 11 Jul 2026 10:52:10 +0000
+Message-ID: <526476.c4945068792@nixpkgs.nixlore.dev>
+In-Reply-To: <526476@nixpkgs.nixlore.dev>
+References: <526476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526466
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526476#issuecomment-4945068792
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae3e4c24aca844fb00790b8a45fd7ee304a4194b.
+Hey, may I kindly ask if there are any plans to backport this to stable/26.05? _#wish_
+
+Thanks in advance + KR
