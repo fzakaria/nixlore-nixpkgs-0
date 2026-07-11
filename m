@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.18.0 -> 3.22.0
-Date: Sat, 11 Jul 2026 15:29:08 +0000
-Message-ID: <540610.c4947116653@nixpkgs.nixlore.dev>
-In-Reply-To: <540610@nixpkgs.nixlore.dev>
-References: <540610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha-theme-user: 2.3.1 -> 2.4.0
+Date: Sat, 11 Jul 2026 15:29:09 +0000
+Message-ID: <540611.c4947116729@nixpkgs.nixlore.dev>
+In-Reply-To: <540611@nixpkgs.nixlore.dev>
+References: <540611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540610#issuecomment-4947116653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540611#issuecomment-4947116729
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
