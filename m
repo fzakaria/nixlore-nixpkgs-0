@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget: add patches for several CVEs
-Date: Sat, 11 Jul 2026 19:28:48 +0000
-Message-ID: <539576.c4948469975@nixpkgs.nixlore.dev>
-In-Reply-To: <539576@nixpkgs.nixlore.dev>
-References: <539576@nixpkgs.nixlore.dev>
+Subject: Re: bbot: security issues < 2.8.6
+Date: Sat, 11 Jul 2026 20:14:28 +0000
+Message-ID: <539879.c4948609238@nixpkgs.nixlore.dev>
+In-Reply-To: <539879@nixpkgs.nixlore.dev>
+References: <539879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539576#issuecomment-4948469975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539879#issuecomment-4948609238
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540833
+See https://github.com/NixOS/nixpkgs/pull/533082
