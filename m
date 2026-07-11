@@ -1,44 +1,45 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firewalld: 2.4.2 -> 2.4.3
-Date: Sat, 11 Jul 2026 11:42:23 +0000
-Message-ID: <535188.c4945363795@nixpkgs.nixlore.dev>
-In-Reply-To: <535188@nixpkgs.nixlore.dev>
-References: <535188@nixpkgs.nixlore.dev>
+Subject: Re: firefox: "Can't open Firefox because a copy of Firefox is already open" error when running on MacOS Golden Gate Developer Beta 2+
+Date: Sat, 11 Jul 2026 14:17:31 +0000
+Message-ID: <535123.c4946651555@nixpkgs.nixlore.dev>
+In-Reply-To: <535123@nixpkgs.nixlore.dev>
+References: <535123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535188#issuecomment-4945363795
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535123#issuecomment-4946651555
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+In the attached log:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+```
+error	23:58:08.057214+0100	kernel	1 duplicate report for System Policy: .firefox-old(6254) deny(1) file-write-create /Users/kittysol/Library/Application Support/Firefox/Profiles/default/.parentlock
+error	23:58:08.242492+0100	kernel	1 duplicate report for System Policy: .firefox-old(6254) deny(1) file-write-create /Users/kittysol/Library/Application Support/Firefox/Profiles/default/.parentlock
+```
 
-Command: `nixpkgs-review pr 535188 -p firewalld -p firewalld-gui -p firewalld.tests`
-Commit: [`2818e459b76b3476b96d0938be0b602313a3efce`](https://github.com/NixOS/nixpkgs/commit/2818e459b76b3476b96d0938be0b602313a3efce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2818e459b76b3476b96d0938be0b602313a3efce..pull/535188/head))
-Merge: [`bb7c6a4987c84b456b1a66ab63e7cc9b4e9e5c4e`](https://github.com/NixOS/nixpkgs/commit/bb7c6a4987c84b456b1a66ab63e7cc9b4e9e5c4e)
+Looks like your Firefox is denied write access to profiles directory.
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/29151290698/attempts/1
+In MacOS 27 [release notes](https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes), I read this:
+
+- Accessing files in other developer teams’ app data containers and app group containers no longer prompts the user for authorization; such accesses are denied by default and can be managed by the user in Privacy & Security settings. (161835690)
+- XProtect may now restrict access to app data that is commonly targeted by malicious software. Accessing files created by other developer teams’ apps may be denied by default but may be managed by the user in Privacy & Security settings. (178668601)
+
+You can try to start Firefox using a temporary directory for its profiles, to confirm if it's the new policy getting in the way.
+
+```
+$ mkdir -p /tmp/firefox-profile
+$ open -n "/nix/store/lakm5js4b7k6qivf7s6vll0fhag82brk-firefox-152.0/Applications/Firefox.app" \
+       --args -no-remote -profile /tmp/firefox-profile
+```
+
+If this works, I'm pretty sure it's the new policy.
 
 ---
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
 
-- firewalld
-- firewalld-gui
-- firewalld.tests.firewall-firewalld
-- firewalld.tests.firewalld
+Please attach screenshot of what you see in Privacy & Security settings. If you see `firefox` or `.firefox-old` there, try to enable it and repeat again.
 
 ---
-### `aarch64-linux`
-:x: 2 packages failed to build:
 
-- firewalld.tests.firewall-firewalld
-- firewalld.tests.firewalld
-:white_check_mark: 2 packages built:
-
-- firewalld
-- firewalld-gui
+If it doesn't help, since you are on the Beta path anyway, I would with latest Beta 3 too.
