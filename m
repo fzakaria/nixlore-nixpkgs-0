@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydocket: 0.22.0 -> 0.23.0
-Date: Sat, 11 Jul 2026 05:08:23 +0000
-Message-ID: <540626.patch.ac0fa2681b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <540626@nixpkgs.nixlore.dev>
-References: <540626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] postfix: 3.11.3 -> 3.11.4
+Date: Sat, 11 Jul 2026 05:08:43 +0000
+Message-ID: <540593.c4942579879@nixpkgs.nixlore.dev>
+In-Reply-To: <540593@nixpkgs.nixlore.dev>
+References: <540593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540626/commits/ac0fa2681b5f32abbf27648e7a852ba62a7c6d2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540593#issuecomment-4942579879
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydocket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pydocket/default.nix b/pkgs/development/python-modules/pydocket/default.nix
-index d2ced9dba1a3..9e365003dfe4 100644
---- a/pkgs/development/python-modules/pydocket/default.nix
-+++ b/pkgs/development/python-modules/pydocket/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pydocket";
--  version = "0.22.0";
-+  version = "0.23.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "chrisguidry";
-     repo = "docket";
-     tag = finalAttrs.version;
--    hash = "sha256-WbOXUB6nYeD248K3pE5s1NIf+73dZcuqchQ/Nfw9AbA=";
-+    hash = "sha256-CmdZiamJmhIVgHzntprcyOyVskSkdDH3kL9Lju7wvKw=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540593`
+Commit: `cf6748ee3d2741be24210bd7aefa7b706d374e7d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailman (mailmanPackages.mailman)
+- mailman-hyperkitty (mailmanPackages.mailman-hyperkitty)
+- postfix
