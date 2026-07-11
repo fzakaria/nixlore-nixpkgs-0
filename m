@@ -1,24 +1,75 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam Thompson-Sharpe" <adamthompsonsharpe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] shadcn: 3.7.0 -> 4.11.0
-Date: Sat, 11 Jul 2026 23:17:08 +0000
-Message-ID: <540893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadcn: 3.7.0 -> 4.11.0
+Date: Sat, 11 Jul 2026 23:17:09 +0000
+Message-ID: <540893.patch.e698176aaa09@nixpkgs.nixlore.dev>
+In-Reply-To: <540893@nixpkgs.nixlore.dev>
+References: <540893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540893/commits/e698176aaa09e078b88065637c77a0b03eb9e80c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531201.
+The upstream repo uses pnpm v10 in this version:
+<https://github.com/shadcn-ui/ui/blob/shadcn%404.11.0/package.json#L45>
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+`fetcherVersion` is also updated since the package needs to be rebuilt
+anyway.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6cc8235b9c79bcb04edc34c1ac772723c72099ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540893
-base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
+ pkgs/by-name/sh/shadcn/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shadcn/package.nix b/pkgs/by-name/sh/shadcn/package.nix
+index 52e60403f530..e45ff7ec2dc1 100644
+--- a/pkgs/by-name/sh/shadcn/package.nix
++++ b/pkgs/by-name/sh/shadcn/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   makeBinaryWrapper,
+   nodejs,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   testers,
+@@ -12,13 +12,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "shadcn";
+-  version = "3.7.0";
++  version = "4.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shadcn-ui";
+     repo = "ui";
+     rev = "shadcn@${finalAttrs.version}";
+-    hash = "sha256-9dlSAEkl6NgZGT2noVEfstt8TbIy0Fz+/s5L+MWpblg=";
++    hash = "sha256-jwZBYQKixm3YAC8uLSeQMwTFoOrw4EgkvgC1FWShxy0=";
+   };
+ 
+   pnpmWorkspaces = [ "shadcn" ];
+@@ -29,16 +29,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       src
+       pnpmWorkspaces
+       ;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-OESxer0YIbWql3NgdhvUhgMW4wc0nIyUYRESjmM1A1s=";
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-XqdSa9ONpJ/QOu7njPMhG0xyTLEN9nt/dm3E0ivDaEs=";
+   };
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     nodejs
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_10
+   ];
+ 
+   buildPhase = ''
