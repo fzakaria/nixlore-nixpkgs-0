@@ -1,30 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] pdfding: 1.9.0 -> 1.10.0
-Date: Sat, 11 Jul 2026 08:30:30 +0000
-Message-ID: <540436.c4943900272@nixpkgs.nixlore.dev>
-In-Reply-To: <540436@nixpkgs.nixlore.dev>
-References: <540436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tui-journal: 0.16.1 -> 0.17.0
+Date: Sat, 11 Jul 2026 08:31:15 +0000
+Message-ID: <540476.merged.1783758675@nixpkgs.nixlore.dev>
+In-Reply-To: <540476@nixpkgs.nixlore.dev>
+References: <540476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540436#issuecomment-4943900272
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
-
-Command: `nixpkgs-review pr 540436`
-Commit: [`1e22edf6470f731e6d99a0bdb7a567d26fc846e0`](https://github.com/NixOS/nixpkgs/commit/1e22edf6470f731e6d99a0bdb7a567d26fc846e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e22edf6470f731e6d99a0bdb7a567d26fc846e0..pull/540436/head))
-Merge: [`b2660f4d8a6a6d9853e7d608521c14593cd48900`](https://github.com/NixOS/nixpkgs/commit/b2660f4d8a6a6d9853e7d608521c14593cd48900)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29146067914/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pdfding
+Merged into master as 089e7bca8beb2081c02e1bb6760ef593f19c654d.
