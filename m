@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kodi
-Date: Sat, 11 Jul 2026 11:34:28 +0000
-Message-ID: <540716.c4945313588@nixpkgs.nixlore.dev>
-In-Reply-To: <540716@nixpkgs.nixlore.dev>
-References: <540716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2151 -> 0.24.2200
+Date: Sat, 11 Jul 2026 11:34:55 +0000
+Message-ID: <540713.c4945317983@nixpkgs.nixlore.dev>
+In-Reply-To: <540713@nixpkgs.nixlore.dev>
+References: <540713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540716#issuecomment-4945313588
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540713#issuecomment-4945317983
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was this fixed by https://github.com/NixOS/nixpkgs/pull/540031
-
-yes kodi is built by hydra
+@NixOS/nixpkgs-merge-bot merge
