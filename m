@@ -1,97 +1,46 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: fix cross compile
-Date: Sat, 11 Jul 2026 12:11:30 +0000
-Message-ID: <537766.c4945630280@nixpkgs.nixlore.dev>
-In-Reply-To: <537766@nixpkgs.nixlore.dev>
-References: <537766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bendsql: init at 0.34.2
+Date: Sat, 11 Jul 2026 13:08:24 +0000
+Message-ID: <537762.c4946113803@nixpkgs.nixlore.dev>
+In-Reply-To: <537762@nixpkgs.nixlore.dev>
+References: <537762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537766#issuecomment-4945630280
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537762#issuecomment-4946113803
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Command: `nixpkgs-review pr 537766`
-Commit: `ca12f956496422789b0b10b3f71ea396d1d10388`
+Command: `nixpkgs-review pr 537762`
+Commit: [`86b25554342e5f71061479d76f1e703f3a476799`](https://github.com/NixOS/nixpkgs/commit/86b25554342e5f71061479d76f1e703f3a476799) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86b25554342e5f71061479d76f1e703f3a476799..pull/537762/head))
+Merge: [`8d73727761434362fa13a53e4cf3f779b9e896a5`](https://github.com/NixOS/nixpkgs/commit/8d73727761434362fa13a53e4cf3f779b9e896a5)
+
+Triggered by @mnixry (32300164)
+Logs: https://github.com/mnixry/nixpkgs-review-gha/actions/runs/29153495563/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :fast_forward: 1 package marked as broken and skipped:
-
-- pulsar
-
-  :x: 1 package failed to build:
-
-- lidarr
-
-  :white_check_mark: 39 packages built:
-
-- bundix
-- cabal2nix
-- crate2nix
-- crystal2nix
-- dub-to-nix
-- git-lfs
-- git-unroll
-- git-xet
-- github-backup
-- github-desktop
-- haskellPackages.cli-nix
-- haskellPackages.nix-thunk
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- lixPackageSets.git.nix-update
-- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_95.nix-update, lixPackageSets.stable.nix-update)
-- lixPackageSets.lix_2_94.nix-update
-- lon
-- luarocks-packages-updater
-- nim_lk
-- nix-prefetch-git
-- nix-prefetch-scripts
-- nix-update
-- nix-update-source
-- nixtamal
-- npins
-- nvfetcher
-- prefetch-yarn-deps
-- prowlarr
-- python313Packages.nixpkgs-updaters-library
-- python314Packages.nixpkgs-updaters-library
-- radarr
-- sonarr
-- tests.fetchgit.cached-prefetch-avoids-fetch
-- tests.fetchgit.prefetch-git-no-add-path
-- typescript-language-server
-- update-nix-fetchgit
-- update-python-libraries
-- vimPluginsUpdater
+- bendsql
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-lidarr
-<pre>
-should_not_be_valid_if_child_of_windows_folder: windows specific test
-12:06:13.4 Info: --- Start: NzbDrone.Core.Test.ValidationTests.SystemFolderValidatorFixture.should_not_be_valid_if_set_to_bin_folder ---
-12:06:13.4 Info: --- End: NzbDrone.Core.Test.ValidationTests.SystemFolderValidatorFixture.should_not_be_valid_if_set_to_bin_folder ---
+- bendsql
 
-12:06:13.4 Info: --- Start: NzbDrone.Core.Test.ValidationTests.SystemFolderValidatorFixture.should_not_be_valid_if_set_to_windows_folder ---
-12:06:13.4 Info: --- End: NzbDrone.Core.Test.ValidationTests.SystemFolderValidatorFixture.should_not_be_valid_if_set_to_windows_folder ---
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-should_not_be_valid_if_set_to_windows_folder: windows specific test
-NUnit Adapter 5.1.0.0: Test execution complete
-  Skipped should_not_be_valid_if_child_of_windows_folder [&lt; 1 ms]
-  Passed should_not_be_valid_if_set_to_bin_folder [&lt; 1 ms]
-  Skipped should_not_be_valid_if_set_to_windows_folder [&lt; 1 ms]
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
 
-Test Run Failed.
-Total tests: 3058
-     Passed: 3014
-     Failed: 1
-    Skipped: 43
- Total time: 5.0219 Minutes</pre>
+- bendsql
