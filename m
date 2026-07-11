@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cliamp: fix darwin build
-Date: Sat, 11 Jul 2026 21:07:13 +0000
-Message-ID: <540855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cliamp: fix darwin build
+Date: Sat, 11 Jul 2026 21:07:14 +0000
+Message-ID: <540855.patch.0e9beea9ac97@nixpkgs.nixlore.dev>
+In-Reply-To: <540855@nixpkgs.nixlore.dev>
+References: <540855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540855/commits/0e9beea9ac97f7126096158a1aebeb3d7916f9d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540744.
+Darwin wasn't building due to the length of the socket paths being
+allowed (104 bytes). This makes a new TMPDIR which is shorter and the
+build succeeds now.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Also, I added the platforms tag which reflects the two platforms I have
+tested cliamp for. Maybe changing it to unix would also be okay, but I
+haven't tested it.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 64387acfe4e6742d9ae6f559b6e83ce324ccb547)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540855
-base-commit: 0b55965de7832535290d2120b83a33373d39e3b5
+ pkgs/by-name/cl/cliamp/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/cl/cliamp/package.nix b/pkgs/by-name/cl/cliamp/package.nix
+index 384f87b16223..bb7fda0ab5d2 100644
+--- a/pkgs/by-name/cl/cliamp/package.nix
++++ b/pkgs/by-name/cl/cliamp/package.nix
+@@ -41,6 +41,11 @@ buildGoModule (finalAttrs: {
+     alsa-lib
+   ];
+ 
++  # macOS limits Unix socket paths to 104 bytes; use a shorter TMPDIR.
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export TMPDIR="$(mktemp -d /tmp/cliamp-XXXXXX)"
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/cliamp \
+       --prefix PATH : ${
+@@ -60,6 +65,7 @@ buildGoModule (finalAttrs: {
+     description = "Terminal Winamp - a retro terminal music player inspired by Winamp 2.x";
+     homepage = "https://github.com/bjarneo/cliamp";
+     license = lib.licenses.mit;
++    platforms = with lib.platforms; darwin ++ linux;
+     maintainers = with lib.maintainers; [ supermarin ];
+     mainProgram = "cliamp";
+   };
