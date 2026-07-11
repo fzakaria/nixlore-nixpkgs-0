@@ -1,15 +1,21 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millennium: init at 3.6.2
-Date: Sat, 11 Jul 2026 18:49:29 +0000
-Message-ID: <538226.c4948353279@nixpkgs.nixlore.dev>
-In-Reply-To: <538226@nixpkgs.nixlore.dev>
-References: <538226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: improve overriding
+Date: Sat, 11 Jul 2026 19:04:55 +0000
+Message-ID: <538272.r4678587661@nixpkgs.nixlore.dev>
+In-Reply-To: <538272@nixpkgs.nixlore.dev>
+References: <538272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#issuecomment-4948353279
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538272#pullrequestreview-4678587661
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a wip commit with a steamWithMillennium package over here https://github.com/DrymarchonShaun/nixpkgs/commit/e2390cd2fc7ffcd80309e0fe11fd88f2c5311757
+Approved.
+
+LGTM, but could you format all commits instead of having the final formatting commit? (Happy to do this if you don't want to :^))
+
+IMO let's give @TomaSajt some time to weigh in.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
