@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openai: 2.41.1 -> 2.45.0
-Date: Sat, 11 Jul 2026 20:06:48 +0000
-Message-ID: <540843.r4678683189@nixpkgs.nixlore.dev>
-In-Reply-To: <540843@nixpkgs.nixlore.dev>
-References: <540843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] terraform-config-inspect: 0-unstable-2026-02-24 -> 0-unstable-2026-07-09
+Date: Sat, 11 Jul 2026 20:07:22 +0000
+Message-ID: <540837.merged.1783800442@nixpkgs.nixlore.dev>
+In-Reply-To: <540837@nixpkgs.nixlore.dev>
+References: <540837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540843#pullrequestreview-4678683189
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 722 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into release-26.05 as 0b55965de7832535290d2120b83a33373d39e3b5.
