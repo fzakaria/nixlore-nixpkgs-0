@@ -1,17 +1,15 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: input-remapper
-Date: Sat, 11 Jul 2026 21:20:24 +0000
-Message-ID: <540703.c4948798815@nixpkgs.nixlore.dev>
-In-Reply-To: <540703@nixpkgs.nixlore.dev>
-References: <540703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protols: 0.14.0 -> 0.14.1
+Date: Sat, 11 Jul 2026 21:20:38 +0000
+Message-ID: <540831.merged.1783804838@nixpkgs.nixlore.dev>
+In-Reply-To: <540831@nixpkgs.nixlore.dev>
+References: <540831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540703#issuecomment-4948798815
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How can I test that on my system?
-
-I copied the [derivation](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/in/input-remapper/package.nix) to a local file, made the changes, and then built it with `:b callPackage path-to-file { }` from a `nix repl -f "<nixpkgs>"`
+Merged into master as 25de74a7cf86e4917018e78eea2311f806efc1d2.
