@@ -1,42 +1,30 @@
-From: "kenis1108" <kenis1108@users.noreply.github.com>
+From: "kenis" <1836362346@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: add x86_64-darwin support
-Date: Sat, 11 Jul 2026 10:50:34 +0000
-Message-ID: <540704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: add x86_64-darwin support
+Date: Sat, 11 Jul 2026 10:50:35 +0000
+Message-ID: <540704.patch.38e97aaeaa54@nixpkgs.nixlore.dev>
+In-Reply-To: <540704@nixpkgs.nixlore.dev>
+References: <540704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540704/commits/38e97aaeaa5428e224cfd35ddcbe94ef5b4cc749
 X-GitHub-Login: kenis1108
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - [x] x86_64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-### Summary
-
-This PR adds `x86_64-darwin` to the supported platforms list for `opencode` in [pkgs/by-name/op/opencode/package.nix](pkgs/by-name/op/opencode/package.nix#L191-L195).
-
-This is a small metadata update to reflect Intel macOS support for the package.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540704
-base-commit: baac43f034577e8ac234f5b56b80c196d2575309
+ pkgs/by-name/op/opencode/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 4704804e5ae8..4dee75709cf5 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -191,6 +191,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       "aarch64-linux"
+       "x86_64-linux"
+       "aarch64-darwin"
++      "x86_64-darwin"
+     ];
+     mainProgram = "opencode";
+   };
