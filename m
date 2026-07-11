@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlinkhub: 0.8.8 -> 0.8.9
-Date: Sat, 11 Jul 2026 21:19:43 +0000
-Message-ID: <540859.patch.a42237acb208@nixpkgs.nixlore.dev>
-In-Reply-To: <540859@nixpkgs.nixlore.dev>
-References: <540859@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: input-remapper
+Date: Sat, 11 Jul 2026 21:20:24 +0000
+Message-ID: <540703.c4948798815@nixpkgs.nixlore.dev>
+In-Reply-To: <540703@nixpkgs.nixlore.dev>
+References: <540703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540859/commits/a42237acb2083f03755840d2cee79435b81ce3de
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540703#issuecomment-4948798815
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c478074234c3a5ca66413c517340491141e412c)
----
- pkgs/by-name/op/openlinkhub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> How can I test that on my system?
 
-diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
-index 067c2d28ddfc..d056564f6c43 100644
---- a/pkgs/by-name/op/openlinkhub/package.nix
-+++ b/pkgs/by-name/op/openlinkhub/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openlinkhub";
--  version = "0.8.8";
-+  version = "0.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "jurkovic-nikola";
-     repo = "OpenLinkHub";
-     tag = finalAttrs.version;
--    hash = "sha256-uYuhmvdHNVs19egakwDOvIJ2IEAeZEAV6qgMYEl+Ie4=";
-+    hash = "sha256-g8ZdiBaEelS+LhnOA23mMR+irN1wKD6Rp66sCnSD2tU=";
-   };
- 
-   proxyVendor = true;
+I copied the [derivation](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/in/input-remapper/package.nix) to a local file, made the changes, and then built it with `:b callPackage path-to-file { }` from a `nix repl -f "<nixpkgs>"`
