@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store-frontend: 2.27.3 -> 2.28.6
-Date: Sat, 11 Jul 2026 10:35:17 +0000
-Message-ID: <540701.patch.2f62b28dadbb@nixpkgs.nixlore.dev>
-In-Reply-To: <540701@nixpkgs.nixlore.dev>
-References: <540701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libressl: Actually utilize custom CA store
+Date: Sat, 11 Jul 2026 10:35:33 +0000
+Message-ID: <540702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540701/commits/2f62b28dadbb962f5010486995083d60ee62a47a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540702
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit backports https://github.com/libressl/portable/pull/1303 to nixpkgs, which fixes a bug in the LibreSSL build systems which lead it to **not honor** our custom CA store.
 
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index d96b66dfccfb..fde12b1c2893 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -14,13 +14,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.27.3";
-+  version = "2.28.6";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-OO40cItVKlYAQqohxdbJkuX5Wf9y1MaId+ewfCkRjSo=";
-+    hash = "sha256-dCby4fKCx9lzlSdn9TZwOsQWPFf36ZcL5bEg3XgipjY=";
-   };
- 
-   nativeBuildInputs = [
+Besides, it also adds an installCheckPhase test that greps the result to contain a binary match for the expected CA store path, which fails if this backported patch is not applied.
+
+I think this patch is important because specifying the CA store is a core functionality for TLS libraries.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540702
+base-commit: 4e26cb74893e8a1f186252dfb73100760b4e768c
