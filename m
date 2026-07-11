@@ -1,17 +1,15 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildi-revenge: 26.06.06 -> 26.07.11
-Date: Sat, 11 Jul 2026 23:01:13 +0000
-Message-ID: <540830.r4678900615@nixpkgs.nixlore.dev>
-In-Reply-To: <540830@nixpkgs.nixlore.dev>
-References: <540830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parla: 0.6.0 -> 0.6.4
+Date: Sat, 11 Jul 2026 23:01:41 +0000
+Message-ID: <540575.merged.1783810901@nixpkgs.nixlore.dev>
+In-Reply-To: <540575@nixpkgs.nixlore.dev>
+References: <540575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540830#pullrequestreview-4678900615
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540575
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gernomaly <Gernomaly@users.noreply.github.com>
+Merged into master as 0917fdd5f2cceacad8066bad944ca51388bfc39c.
