@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libuv: fix riscv64-linux build
-Date: Sat, 11 Jul 2026 21:47:35 +0000
-Message-ID: <540870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: fix riscv64-linux build
+Date: Sat, 11 Jul 2026 21:47:36 +0000
+Message-ID: <540870.patch.493608d8a88e@nixpkgs.nixlore.dev>
+In-Reply-To: <540870@nixpkgs.nixlore.dev>
+References: <540870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540870/commits/493608d8a88e229dc0bec442e3514dc187412fe4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540672.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cd38ee6784e7cd8c785c5dcd2fe42b10aa70bbc1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540870
-base-commit: cb99956d503599cd4938362d412da9bfb04471a0
+ pkgs/by-name/li/libuv/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
+index 187b1ed148c7..e4a48ee8cd04 100644
+--- a/pkgs/by-name/li/libuv/package.nix
++++ b/pkgs/by-name/li/libuv/package.nix
+@@ -129,6 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
+         # https://github.com/libuv/libuv/issues/1871
+         "shutdown_close_pipe"
+       ]
++      ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
++        # Aborts (SIGABRT, exit 134)
++        "poll_nested_epoll"
++      ]
+       ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+         # ENETUNREACH when performed in jailed build env
+         "tcp_connect"
