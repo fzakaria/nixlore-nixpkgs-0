@@ -1,17 +1,28 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] celestia: 1.6.4 -> 1.6.4-unstable-2026-07-02
-Date: Sat, 11 Jul 2026 01:08:41 +0000
-Message-ID: <540555.c4941000104@nixpkgs.nixlore.dev>
-In-Reply-To: <540555@nixpkgs.nixlore.dev>
-References: <540555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 2.20 -> 2.21
+Date: Sat, 11 Jul 2026 01:09:59 +0000
+Message-ID: <540547.c4941007049@nixpkgs.nixlore.dev>
+In-Reply-To: <540547@nixpkgs.nixlore.dev>
+References: <540547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540555#issuecomment-4941000104
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540547#issuecomment-4941007049
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmhmhmhm the one thing that sucks about this a little is, the data will be basically cached twice (once in the content package, and then once when it's actually in celestia)
+## `nixpkgs-review` result
 
-I'll see if I can sort that out in another commit (how exactly, im not sure honestly, I gotta think)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540547 --package ft2-clone --package ft2-clone.passthru.tests.ft2-clone-starts`
+Commit: `a260673303dc7d62c1058619c8b94b838890bdfa`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ft2-clone
+- ft2-clone.passthru.tests.ft2-clone-starts
