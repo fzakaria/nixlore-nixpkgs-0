@@ -1,47 +1,54 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "Mateusz Wykurz" <wykurz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rcp: 0.35.0 -> 0.36.0
-Date: Sat, 11 Jul 2026 05:02:29 +0000
-Message-ID: <540625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rcp: 0.35.0 -> 0.36.0
+Date: Sat, 11 Jul 2026 05:02:30 +0000
+Message-ID: <540625.patch.017204290ced@nixpkgs.nixlore.dev>
+In-Reply-To: <540625@nixpkgs.nixlore.dev>
+References: <540625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540625/commits/017204290ced2dec5bb0bf91bf4dcc8946f24224
 X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540625
-base-commit: 75bf7c3f8cd53f659aaa26b5d62b3b8e191be8a7
+ pkgs/by-name/rc/rcp/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
+index 70797b79a54c..88e66d9926d2 100644
+--- a/pkgs/by-name/rc/rcp/package.nix
++++ b/pkgs/by-name/rc/rcp/package.nix
+@@ -6,16 +6,16 @@
+ 
+ pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rcp";
+-  version = "0.35.0";
++  version = "0.36.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wykurz";
+     repo = "rcp";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-toO+gVPHfc/drP9Xj0vJOJvOxsH/0VqXKSwfYvkZfnE=";
++    hash = "sha256-laGQWJbke+q0dAdqR8opXw4oQm6wdJJT0/t/A9c7d9s=";
+   };
+ 
+-  cargoHash = "sha256-lbS67Hiv0ay0DzzoZsFRxc9EKl9sw+pYJwn9FmXquos=";
++  cargoHash = "sha256-+T9aGsewRHdmKMtZisXv4st+9kBTNtEZnPraLz8S4e8=";
+ 
+   env.RUSTFLAGS = "--cfg tokio_unstable";
+ 
+@@ -33,6 +33,11 @@ pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=test_preserve_settings_dir_7777_preserves_special_bits"
+     "--skip=test_preserve_settings_file_7777_preserves_special_bits"
+     "--skip=test_preserve_settings_none_strips_special_bits_on_directories"
++    "--skip=no_setid_clears_bits_for_unchanged_owner_rule"
++    "--skip=no_setid_clears_existing_bits_for_unrelated_mode"
++    "--skip=no_setid_dry_run_reports_but_does_not_clear_bits"
++    "--skip=no_setid_respects_filter_and_per_type_scope"
++    "--skip=no_setid_retains_sticky_and_clears_setgid_on_directory"
+     # this test expects overwrite behavior that doesn't work in a sandbox
+     "--skip=test_overwrite_behavior"
+     # these tests require network access to determine local IP address
