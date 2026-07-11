@@ -1,54 +1,52 @@
 From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.llm-tools-sqlite: fix test
-Date: Sat, 11 Jul 2026 07:35:54 +0000
-Message-ID: <540655.patch.915363b7aa0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.llm-tools-sqlite: modernize
+Date: Sat, 11 Jul 2026 07:35:55 +0000
+Message-ID: <540655.patch.4303643fbdbe@nixpkgs.nixlore.dev>
 In-Reply-To: <540655@nixpkgs.nixlore.dev>
 References: <540655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540655/commits/915363b7aa0e8e4bea852fef44ff5a697d58db5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540655/commits/4303643fbdbe5864d64ad0e6bb5d4a72981e7f5e
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm-tools-sqlite/default.nix     |  4 ++++
- .../python-modules/llm-tools-sqlite/fix-test.patch  | 13 +++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-tools-sqlite/fix-test.patch
+ .../python-modules/llm-tools-sqlite/default.nix          | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llm-tools-sqlite/default.nix b/pkgs/development/python-modules/llm-tools-sqlite/default.nix
-index 494c4c5994e5..94d623124cc8 100644
+index 94d623124cc8..ee2d2df02a67 100644
 --- a/pkgs/development/python-modules/llm-tools-sqlite/default.nix
 +++ b/pkgs/development/python-modules/llm-tools-sqlite/default.nix
-@@ -22,6 +22,10 @@ buildPythonPackage rec {
+@@ -10,15 +10,16 @@
+   writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalATtrs: {
+   pname = "llm-tools-sqlite";
+   version = "0.1";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "simonw";
+     repo = "llm-tools-sqlite";
+-    tag = version;
++    tag = finalAttrs.version;
      hash = "sha256-VAmK4cXzZWTWCU92TwMdhNJPvYPZ88t5BZe8vo60SZY=";
    };
  
-+  patches = [
-+    ./fix-test.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [ llm ];
-diff --git a/pkgs/development/python-modules/llm-tools-sqlite/fix-test.patch b/pkgs/development/python-modules/llm-tools-sqlite/fix-test.patch
-new file mode 100644
-index 000000000000..802b73d8583e
---- /dev/null
-+++ b/pkgs/development/python-modules/llm-tools-sqlite/fix-test.patch
-@@ -0,0 +1,13 @@
-+diff --git a/tests/test_llm_tools_sqlite.py b/tests/test_llm_tools_sqlite.py
-+index a676007..4d653b6 100644
-+--- a/tests/test_llm_tools_sqlite.py
-++++ b/tests/test_llm_tools_sqlite.py
-+@@ -47,7 +47,7 @@ def test_tool(monkeypatch, tmpdir):
-+         {"name": "SQLite_query", "output": '[{"n": 3}]', "tool_call_id": None},
-+         {
-+             "name": "SQLite_schema",
-+-            "output": "CREATE TABLE [pelicans] (\n   [name] TEXT\n);",
-++            "output": "CREATE TABLE \"pelicans\" (\n   \"name\" TEXT\n);",
-+             "tool_call_id": None,
-+         },
-+         {
+@@ -43,8 +44,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "LLM tools for running queries against SQLite";
+     homepage = "https://github.com/simonw/llm-tools-sqlite";
+-    changelog = "https://github.com/simonw/llm-tools-sqlite/releases/tag/${version}/CHANGELOG.md";
++    changelog = "https://github.com/simonw/llm-tools-sqlite/releases/tag/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ philiptaron ];
+   };
+-}
++})
