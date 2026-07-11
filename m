@@ -1,15 +1,17 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resync-rs: init at v0.3.0
-Date: Fri, 10 Jul 2026 19:24:04 +0000
-Message-ID: <523740.closed.1783711444@nixpkgs.nixlore.dev>
-In-Reply-To: <523740@nixpkgs.nixlore.dev>
-References: <523740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.36.1 -> 1.38.0
+Date: Sat, 11 Jul 2026 17:34:06 +0000
+Message-ID: <523683.r4678447467@nixpkgs.nixlore.dev>
+In-Reply-To: <523683@nixpkgs.nixlore.dev>
+References: <523683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523740
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523683#pullrequestreview-4678447467
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: shunueda <shunueda@users.noreply.github.com>
