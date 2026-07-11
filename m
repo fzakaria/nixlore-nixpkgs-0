@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm: 11.10.0 -> 11.11.0
-Date: Sat, 11 Jul 2026 18:11:56 +0000
-Message-ID: <540815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm: 11.10.0 -> 11.11.0
+Date: Sat, 11 Jul 2026 18:11:57 +0000
+Message-ID: <540815.patch.384a342a1565@nixpkgs.nixlore.dev>
+In-Reply-To: <540815@nixpkgs.nixlore.dev>
+References: <540815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540815/commits/384a342a1565ab8300ad2a298db46861c59330a5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540433.
+https://github.com/pnpm/pnpm/releases/tag/v11.11.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit dd85f021f5042e5e19c229b8503fa93cd983bb61)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540815
-base-commit: b6b323afbd9708fa0e78c5bd58b6ff86d9edb4db
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 4a6fee8d59fc..e80d473aa1a9 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -53,8 +53,8 @@ let
+       hash = "sha256-WOFDJYhx31FYm2UcBiBdq+xIdmpdu6PCWZm2m1C+WY4=";
+     };
+     "11" = {
+-      version = "11.10.0";
+-      hash = "sha256-YgtmBepPYvxWptCphzP0eQcdAyHgPkhrUix+mnRhdDE=";
++      version = "11.11.0";
++      hash = "sha256-he8u/yFqGukIBMAMjfv6ZoU1NkRlDRCQaok8Ba7c2IQ=";
+     };
+   };
+ 
