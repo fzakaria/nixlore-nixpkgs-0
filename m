@@ -1,47 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] python3Packages.aio-geojson-client: 0.21 -> 2026.6.0
-Date: Sat, 11 Jul 2026 07:05:45 +0000
-Message-ID: <540649@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] python3Packages.aio-geojson-client: 0.21 -> 2026.6.0
+Date: Sat, 11 Jul 2026 07:05:46 +0000
+Message-ID: <540649.patch.306c6b3c67ac@nixpkgs.nixlore.dev>
+In-Reply-To: <540649@nixpkgs.nixlore.dev>
+References: <540649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540649/commits/306c6b3c67ac598a894602cd8d0c61d733307252
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/exxamalte/python-aio-geojson-client/blob/v2026.6.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540649
-base-commit: 34baa2636ed18d113159f35eef6b1fc547f1b3ad
+ .../python-modules/aio-geojson-client/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aio-geojson-client/default.nix b/pkgs/development/python-modules/aio-geojson-client/default.nix
+index 5e6f8213cab5..fc44a265bd6c 100644
+--- a/pkgs/development/python-modules/aio-geojson-client/default.nix
++++ b/pkgs/development/python-modules/aio-geojson-client/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   aiohttp,
++  aiointercept,
+   aioresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -14,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aio-geojson-client";
+-  version = "0.21";
++  version = "2026.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "exxamalte";
+     repo = "python-aio-geojson-client";
+     tag = "v${version}";
+-    hash = "sha256-zHgqsl278XBr2X8oQOsnIQxfyYuB5G8NLcTNy4oerUI=";
++    hash = "sha256-gC6z3If8OJKDXqpBsWFMy5rYpeqZ2wjljw/dksD0XIU=";
+   };
+ 
+   pythonRelaxDeps = [ "geojson" ];
+@@ -38,6 +39,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     aioresponses
++    aiointercept
+     mock
+     pytest-asyncio
+     pytestCheckHook
