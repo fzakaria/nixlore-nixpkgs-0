@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tui-journal: 0.16.1 -> 0.17.0
-Date: Sat, 11 Jul 2026 08:32:03 +0000
-Message-ID: <540670.patch.7a4e858cb34a@nixpkgs.nixlore.dev>
-In-Reply-To: <540670@nixpkgs.nixlore.dev>
-References: <540670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tui-journal: fix changelog link
+Date: Sat, 11 Jul 2026 08:32:20 +0000
+Message-ID: <540671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540670/commits/7a4e858cb34aaa6013a6b60313de6f0a07bd42e0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540671
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5151988682746c61f11a9909ea81ae95ba834ed1)
----
- pkgs/by-name/tu/tui-journal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It was changed in latest release https://github.com/NixOS/nixpkgs/pull/540476.
 
-diff --git a/pkgs/by-name/tu/tui-journal/package.nix b/pkgs/by-name/tu/tui-journal/package.nix
-index 1f8c85e31b3b..c9e4fc9b535a 100644
---- a/pkgs/by-name/tu/tui-journal/package.nix
-+++ b/pkgs/by-name/tu/tui-journal/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tui-journal";
--  version = "0.16.1";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "AmmarAbouZor";
-     repo = "tui-journal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-crrh7lV5ZMKaxsrFmhXsUgBMbN5nmbf8wQ6croTqUKI=";
-+    hash = "sha256-ahjCfSodq4foBV3aBbU0FsSUrEo3wgvFYSBr/OClmpc=";
-   };
- 
--  cargoHash = "sha256-PmQDLGOXvI0OJ+gMsYa/XLc0WgSH6++23X/b1+iU3JQ=";
-+  cargoHash = "sha256-hbRSQ9iVmp0oKEK53y4IuU34WNgq+pRefNxFbP1DPVQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540671
+base-commit: 0077ab0ada108ae6ca67964355789f822f0384aa
