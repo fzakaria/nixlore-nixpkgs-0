@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] argc: use `pkgsCross.gnu64` for cross test on Darwin too
-Date: Sat, 11 Jul 2026 02:38:58 +0000
-Message-ID: <535513.closed.1783737538@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 02:38:59 +0000
+Message-ID: <535513.reopened.1783737539@nixpkgs.nixlore.dev>
 In-Reply-To: <535513@nixpkgs.nixlore.dev>
 References: <535513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
