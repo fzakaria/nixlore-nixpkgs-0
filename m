@@ -1,47 +1,34 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] t1utils: use lib.licenses.mit-click
-Date: Sat, 11 Jul 2026 11:54:59 +0000
-Message-ID: <540726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licenses: add mit-click
+Date: Sat, 11 Jul 2026 11:55:00 +0000
+Message-ID: <540726.patch.40a92d9a2421@nixpkgs.nixlore.dev>
+In-Reply-To: <540726@nixpkgs.nixlore.dev>
+References: <540726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540726/commits/40a92d9a2421f0947b5c68bd9222f15b17dde215
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540726
-base-commit: 12f9fb69e7ac041714c45fe6803a2d37ba547456
+ lib/licenses/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 74180367b95a..0bf1ff573bf8 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -1052,6 +1052,11 @@ lib.mapAttrs mkLicense (
+       fullName = "MIT License";
+     };
+ 
++    mit-click = {
++      spdxId = "MIT-Click";
++      fullName = "MIT Click License";
++    };
++
+     mit-cmu = {
+       spdxId = "MIT-CMU";
+       fullName = "CMU License";
