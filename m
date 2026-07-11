@@ -1,17 +1,44 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlite-utils: 3.39 -> 4.0
-Date: Sat, 11 Jul 2026 07:25:08 +0000
-Message-ID: <540546.c4943537162@nixpkgs.nixlore.dev>
-In-Reply-To: <540546@nixpkgs.nixlore.dev>
-References: <540546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg-gvm: 22.6.17 -> 22.6.18
+Date: Sat, 11 Jul 2026 07:51:09 +0000
+Message-ID: <540551.c4943693346@nixpkgs.nixlore.dev>
+In-Reply-To: <540551@nixpkgs.nixlore.dev>
+References: <540551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540546#issuecomment-4943537162
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540551#issuecomment-4943693346
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like sqlite-migrate needs to update 0.2 and probably start to consider dropping it simonw/sqlite-migrate#18.
+## `nixpkgs-review` result
 
-for that reason, it cannot update here. I will create another PR that does both in one go.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540551`
+Commit: `2490815008d92b3acd76600b94b806161954f2b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresql17Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql18Packages.pg-gvm)
+- postgresql19Packages.pg-gvm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql14Packages.pg-gvm
+- postgresql15Packages.pg-gvm
+- postgresql16Packages.pg-gvm
+- postgresql17Packages.pg-gvm
+- postgresqlPackages.pg-gvm (postgresql18Packages.pg-gvm)
+- postgresql19Packages.pg-gvm
