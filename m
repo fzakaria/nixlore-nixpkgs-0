@@ -1,32 +1,19 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wire-desktop: fix eval on unsupported systems
-Date: Sat, 11 Jul 2026 08:46:12 +0000
-Message-ID: <540678.patch.3d09ac02c54b@nixpkgs.nixlore.dev>
-In-Reply-To: <540678@nixpkgs.nixlore.dev>
-References: <540678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: pin setuptools_80 to fix jenkins-job-builder
+Date: Sat, 11 Jul 2026 08:49:20 +0000
+Message-ID: <540677.r4677218360@nixpkgs.nixlore.dev>
+In-Reply-To: <540677@nixpkgs.nixlore.dev>
+References: <540677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540678/commits/3d09ac02c54ba53baa7aa46425a625fc15d0a93b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540677#pullrequestreview-4677218360
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5745b73bf2c9dbafbe6277f894dc3cd68a0d9cbb)
----
- pkgs/by-name/wi/wire-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/wi/wire-desktop/package.nix b/pkgs/by-name/wi/wire-desktop/package.nix
-index 3d6091263bb9..822107c0d8df 100644
---- a/pkgs/by-name/wi/wire-desktop/package.nix
-+++ b/pkgs/by-name/wi/wire-desktop/package.nix
-@@ -58,7 +58,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wire-desktop";
--  inherit (sources.${stdenv.system}) version src;
-+  inherit (sources.${stdenv.system} or sources.x86_64-linux) version src;
- 
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
+The PR's base branch is set to `master`, but this PR causes 5138 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
