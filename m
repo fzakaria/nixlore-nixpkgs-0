@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angle: add riscv64-linux support
-Date: Sat, 11 Jul 2026 21:00:37 +0000
-Message-ID: <540665.c4948742428@nixpkgs.nixlore.dev>
-In-Reply-To: <540665@nixpkgs.nixlore.dev>
-References: <540665@nixpkgs.nixlore.dev>
+Subject: Re: firefox-unwrapped: wrong GTK theme/font used after updating from 74cc63f to 8f0500b
+Date: Sat, 11 Jul 2026 21:03:28 +0000
+Message-ID: <540847.c4948750687@nixpkgs.nixlore.dev>
+In-Reply-To: <540847@nixpkgs.nixlore.dev>
+References: <540847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540665#issuecomment-4948742428
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540847#issuecomment-4948750687
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Can you try picking https://github.com/NixOS/nixpkgs/pull/526688 on top to see if it makes it work again?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540665 --package angle`
-Commit: `ed3cea53720ac68663530717f132fd1e178add58`
-
----
-### `riscv64-linux`
-
-  :white_check_mark: 1 package built:
-
-- angle
+Alternatively we could revert 5f5ba51711a4c520da4e791439e73ac3ae7dc095 for 26.05.
