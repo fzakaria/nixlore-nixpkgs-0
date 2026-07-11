@@ -1,27 +1,56 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "2Kaleb" <2Kaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomni: init at 1.1.1
-Date: Sat, 11 Jul 2026 21:59:13 +0000
-Message-ID: <540862.c4948906694@nixpkgs.nixlore.dev>
-In-Reply-To: <540862@nixpkgs.nixlore.dev>
-References: <540862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shoko-webui: 2.4.1 -> 2.5.9; shoko: 5.3.1 -> 5.3.3
+Date: Sat, 11 Jul 2026 22:00:39 +0000
+Message-ID: <540872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540862#issuecomment-4948906694
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540872
+X-GitHub-Login: 2Kaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+My first PR to nixpkgs :)
+Update to newest stable shoko-webui 2.5.9 and shoko server 5.3.3.
+`This version requires a Shoko Server of at least version 5.3.3.0 to function.`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+In the WebUI it will still say `Web UI Version 2.5.3-dev`, because
+https://github.com/ShokoAnime/Shoko-WebUI/blob/v2.5.9/package.json#L3
 
-Command: `nixpkgs-review pr 540862`
-Commit: `98df0aa8134cee0c2fd954b95dcb8db6e574e4eb`
+ After updating, I had some UI bug with manual linking (range fill) of unrecognized files fixed  ✅
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pomni
+GitHub: https://github.com/NixOS/nixpkgs/pull/540872
+base-commit: fc9da8f8dfcd970268ecb090b4677b1263c84339
