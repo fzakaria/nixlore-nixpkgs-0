@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcx: 0.4.3 -> 0.4.4
-Date: Sat, 11 Jul 2026 13:12:46 +0000
-Message-ID: <540693.c4946132690@nixpkgs.nixlore.dev>
-In-Reply-To: <540693@nixpkgs.nixlore.dev>
-References: <540693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] web-researcher-mcp: init at 1.39.0
+Date: Sat, 11 Jul 2026 13:14:00 +0000
+Message-ID: <540615.r4677852686@nixpkgs.nixlore.dev>
+In-Reply-To: <540615@nixpkgs.nixlore.dev>
+References: <540615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540693#issuecomment-4946132690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540615#pullrequestreview-4677852686
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asimpson wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: asimpson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: asimpson is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
