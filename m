@@ -1,50 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caffeine: fix darwin build
-Date: Sat, 11 Jul 2026 14:34:06 +0000
-Message-ID: <540764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caffeine: fix darwin build (fixes #540657)
+Date: Sat, 11 Jul 2026 14:34:07 +0000
+Message-ID: <540764.patch.de1fd69eb30d@nixpkgs.nixlore.dev>
+In-Reply-To: <540764@nixpkgs.nixlore.dev>
+References: <540764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540764/commits/de1fd69eb30dee555e9bbaec2837c5055710e61b
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-fixes #540657
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540764
-base-commit: 7eb0fc0564e482beb2480a6f7e39beffa03e5093
+ pkgs/by-name/ca/caffeine/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ca/caffeine/package.nix b/pkgs/by-name/ca/caffeine/package.nix
+index 881d85276502..36a4aaa70e15 100644
+--- a/pkgs/by-name/ca/caffeine/package.nix
++++ b/pkgs/by-name/ca/caffeine/package.nix
+@@ -5,6 +5,7 @@
+   apple-sdk,
+   darwin,
+   xcbuildHook,
++  llvmPackages,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -31,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     xcbuildHook
+     darwin.autoSignDarwinBinariesHook
++    # TODO: Remove once #536365 reaches this branch
++    llvmPackages.lld
+   ];
+ 
+   buildInputs = [
+@@ -42,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-configuration Release"
+   ];
+ 
++  # TODO: Remove once #536365 reaches this branch
++  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
++
+   installPhase = ''
+     runHook preInstall
+ 
