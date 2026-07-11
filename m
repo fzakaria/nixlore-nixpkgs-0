@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: hdiutil -> back to _7zz
-Date: Fri, 10 Jul 2026 22:51:28 +0000
-Message-ID: <538530.c4940156910@nixpkgs.nixlore.dev>
-In-Reply-To: <538530@nixpkgs.nixlore.dev>
-References: <538530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cider-2: minor fixes and cleanup
+Date: Sat, 11 Jul 2026 00:24:52 +0000
+Message-ID: <538337.rc3562665501@nixpkgs.nixlore.dev>
+In-Reply-To: <538337.patch.5d35a9225ddb@nixpkgs.nixlore.dev>
+References: <538337@nixpkgs.nixlore.dev> <538337.patch.5d35a9225ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538530#issuecomment-4940156910
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538337#discussion_r3562665501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
+> @@ -53,15 +55,15 @@ stdenv.mkDerivation rec {
+>  
+>      chmod +x $out/lib/cider/Cider
+>  
+> -    runHook postInstall
+> -  '';
+> -
+> -  postFixup = ''
+>      makeWrapper $out/lib/cider/Cider $out/bin/${pname} \
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3156
+I think we double wrap here. Please disable the automatic wrapping and add the gappsWrapperArgs here manually
