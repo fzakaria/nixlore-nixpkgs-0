@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jboyens" <jboyens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-manager.depotdownloader: 2.7.4-unstable-2024-12-01 -> 3.4.0-unstable-2026-05-14
-Date: Sat, 11 Jul 2026 01:23:00 +0000
-Message-ID: <540552.c4941089538@nixpkgs.nixlore.dev>
-In-Reply-To: <540552@nixpkgs.nixlore.dev>
-References: <540552@nixpkgs.nixlore.dev>
+Subject: Re: deluge: No module named pkg_resources
+Date: Sat, 11 Jul 2026 01:28:18 +0000
+Message-ID: <540545.c4941121675@nixpkgs.nixlore.dev>
+In-Reply-To: <540545@nixpkgs.nixlore.dev>
+References: <540545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540552#issuecomment-4941089538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540545#issuecomment-4941121675
+X-GitHub-Login: jboyens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540572
+> That makes no sense. 
+
+Yup. Thanks for the correction/clarification. I saw this one while looking for a fix for a different thing and was just moving too quickly.
+
+But it does look like it's affected due to the "pkg_resources was removed in setuptools 82" bit and, I assume, a recent Python version bump across nixpkgs.
