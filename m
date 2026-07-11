@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.92.134 -> 1.92.139
-Date: Sat, 11 Jul 2026 17:47:15 +0000
-Message-ID: <540192.c4948142150@nixpkgs.nixlore.dev>
-In-Reply-To: <540192@nixpkgs.nixlore.dev>
-References: <540192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
+Date: Sat, 11 Jul 2026 17:47:37 +0000
+Message-ID: <540488.c4948144075@nixpkgs.nixlore.dev>
+In-Reply-To: <540488@nixpkgs.nixlore.dev>
+References: <540488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540192#issuecomment-4948142150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#issuecomment-4948144075
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540812
+Looks pretty good. If you can update the PR to match the brave update that just got merged, and flag update.sh as executable, I'll approve it.
