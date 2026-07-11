@@ -1,17 +1,24 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalamine: modernize
-Date: Sat, 11 Jul 2026 13:07:58 +0000
-Message-ID: <540637.c4946112606@nixpkgs.nixlore.dev>
-In-Reply-To: <540637@nixpkgs.nixlore.dev>
-References: <540637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] discord: expose stageModules to allow overriding
+Date: Sat, 11 Jul 2026 13:08:33 +0000
+Message-ID: <540743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637#issuecomment-4946112606
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked at it yet, but, `kalamine` being a tool to generate `xkb` keymaps, it would be nice to be able to use it as a `nativeBuildInput` to generate such keymaps, via hooks (cf the `cmake` package), in derivations. This may be out of scope and worth another PR though.
+Bot-based backport to `release-26.05`, triggered by a label in #538735.
 
-Thanks for your work btw.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540743
+base-commit: e072e4b41bdaec055afa500a54d0a60ad679f119
