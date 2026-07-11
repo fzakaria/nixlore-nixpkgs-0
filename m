@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PumpedSardines" <PumpedSardines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.64.1 -> 1.66.0
-Date: Fri, 10 Jul 2026 19:20:44 +0000
-Message-ID: <522754.merged.1783711244@nixpkgs.nixlore.dev>
-In-Reply-To: <522754@nixpkgs.nixlore.dev>
-References: <522754@nixpkgs.nixlore.dev>
+Subject: Re: verible: aarch64-darwin hash mismatch
+Date: Sat, 11 Jul 2026 08:58:21 +0000
+Message-ID: <522679.c4944136841@nixpkgs.nixlore.dev>
+In-Reply-To: <522679@nixpkgs.nixlore.dev>
+References: <522679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522679#issuecomment-4944136841
+X-GitHub-Login: PumpedSardines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5ac102f06a0ffc4464cd7b9f79a3ecd4a09f783.
+What is the status on this? Is it possible for me to submit a PR to fix this?
