@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] drawterm: 0-unstable-2026-06-27 -> 0-unstable-2026-07-18
-Date: Sat, 11 Jul 2026 06:00:12 +0000
-Message-ID: <540634.patch.e5947cc4751d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] drawterm: fix darwin build
+Date: Sat, 11 Jul 2026 06:00:13 +0000
+Message-ID: <540634.patch.860dd86e5004@nixpkgs.nixlore.dev>
 In-Reply-To: <540634@nixpkgs.nixlore.dev>
 References: <540634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540634/commits/e5947cc4751db2943d214cdc1ee707785c65b58a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540634/commits/860dd86e500447ba78b062c4380776049891f4e5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dr/drawterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dr/drawterm/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/dr/drawterm/package.nix b/pkgs/by-name/dr/drawterm/package.nix
-index c5b7a32b5324..f99a563dbf95 100644
+index f99a563dbf95..01c116e2c943 100644
 --- a/pkgs/by-name/dr/drawterm/package.nix
 +++ b/pkgs/by-name/dr/drawterm/package.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "drawterm";
--  version = "0-unstable-2026-06-27";
-+  version = "0-unstable-2026-07-18";
+@@ -14,6 +14,7 @@
+   wayland-protocols,
+   libxkbcommon,
+   libdecor,
++  llvmPackages,
+   pulseaudio,
+   nixosTests,
+   withWayland ? false,
+@@ -38,6 +39,9 @@ stdenv.mkDerivation {
+     installShellFiles
+     makeWrapper
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    llvmPackages.lld
++  ]
+   ++ lib.optionals withWayland [
+     pkg-config
+     wayland-scanner
+@@ -56,6 +60,7 @@ stdenv.mkDerivation {
+       libxt
+     ];
  
-   src = fetchFrom9Front {
-     owner = "plan9front";
-     repo = "drawterm";
--    rev = "a3b107c7356e034b95e83cdf40b367d68f1dc204";
--    hash = "sha256-z0V3TM34yRpHYznQsniwyuxtVD2TtqgwIbEZTltxQ+o=";
-+    rev = "4c336be61aa3d844ec2fdaa317f1d77d30eb876f";
-+    hash = "sha256-KFjLVyEEFSnYeKifp1YnoxWPlySSLicnhC703T0zmxA=";
-   };
- 
-   enableParallelBuilding = true;
++  env.NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isDarwin "-fuse-ld=lld";
+   makeFlags =
+     lib.optional withWayland "CONF=linux"
+     ++ lib.optional (!(withWayland || stdenv.hostPlatform.isDarwin)) "CONF=unix"
