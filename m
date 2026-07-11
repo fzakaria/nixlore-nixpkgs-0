@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: fix eval on unsupported systems
-Date: Sat, 11 Jul 2026 07:18:21 +0000
-Message-ID: <540254.merged.1783754301@nixpkgs.nixlore.dev>
-In-Reply-To: <540254@nixpkgs.nixlore.dev>
-References: <540254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: fix build on Darwin
+Date: Sat, 11 Jul 2026 07:23:52 +0000
+Message-ID: <540463.c4943532136@nixpkgs.nixlore.dev>
+In-Reply-To: <540463@nixpkgs.nixlore.dev>
+References: <540463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540254
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540463#issuecomment-4943532136
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cba828d150aeb70a9a388a3473cb6faa4f7feba0.
+FWIW, I believe the root cause of the ld64 crashes should be addressed by https://github.com/NixOS/nixpkgs/pull/536365.
