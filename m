@@ -1,13 +1,13 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "rharish101" <rharish101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feishin: add override for web version
-Date: Sat, 11 Jul 2026 13:32:45 +0000
-Message-ID: <539062.rc3564257593@nixpkgs.nixlore.dev>
-In-Reply-To: <539062.patch.93de10dc0d3b@nixpkgs.nixlore.dev>
-References: <539062@nixpkgs.nixlore.dev> <539062.patch.93de10dc0d3b@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 13:35:11 +0000
+Message-ID: <539062.rc3564261049@nixpkgs.nixlore.dev>
+In-Reply-To: <539062.rc3564257593@nixpkgs.nixlore.dev>
+References: <539062@nixpkgs.nixlore.dev> <539062.rc3564257593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539062#discussion_r3564257593
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539062#discussion_r3564261049
+X-GitHub-Login: rharish101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  feishin = feishin.override { webVersion = true; };
 
-```suggestion
-  feishin-web = feishin.override { webVersion = true; };
-```
+Thanks for the quick catch!
