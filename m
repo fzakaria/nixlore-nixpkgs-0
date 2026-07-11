@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 8.20.0 -> 8.22.0
-Date: Sat, 11 Jul 2026 01:18:27 +0000
-Message-ID: <540566.merged.1783732707@nixpkgs.nixlore.dev>
-In-Reply-To: <540566@nixpkgs.nixlore.dev>
-References: <540566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.restrictedpython: 8.1 -> 8.4
+Date: Sat, 11 Jul 2026 01:21:12 +0000
+Message-ID: <540571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540566
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e015ebebbf9091f326d41def2f042c268965dbd3.
+Bot-based backport to `release-26.05`, triggered by a label in #540496.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540571
+base-commit: 4c9b6640ee75d0d69b713a117ab76d348fb4a88b
