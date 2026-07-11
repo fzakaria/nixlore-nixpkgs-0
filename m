@@ -1,45 +1,42 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rayfish: 0.2.0 -> 0.3.0
-Date: Sat, 11 Jul 2026 14:48:12 +0000
-Message-ID: <540771.patch.7da78d9826fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rayfish: init at 0.3.0
+Date: Sat, 11 Jul 2026 15:10:10 +0000
+Message-ID: <540771.c4947014360@nixpkgs.nixlore.dev>
 In-Reply-To: <540771@nixpkgs.nixlore.dev>
 References: <540771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540771/commits/7da78d9826fe7882900be0fe1f1e9f0f92acc4a9
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540771#issuecomment-4947014360
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rayfish/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rayfish/package.nix b/pkgs/by-name/ra/rayfish/package.nix
-index 446685b33ca2..a563a43c8846 100644
---- a/pkgs/by-name/ra/rayfish/package.nix
-+++ b/pkgs/by-name/ra/rayfish/package.nix
-@@ -7,17 +7,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rayfish";
--  version = "0.2.0";
-+  version = "0.3.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rayfish";
-     repo = "rayfish";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y9XQt6HhGWXI7Uwpw4TjqMavqEE/+pa0gEhQ0Gh/SqM=";
-+    hash = "sha256-YIkx0Vlc620x9SS1tFdJMF1RRXTebgSMxa9p7PfdrvM=";
-   };
- 
--  cargoHash = "sha256-mh4lGbI3GUH32vf0FwVqyh737gCM7nEphQJr1rQed48=";
-+  cargoHash = "sha256-l5hH/r8bScDCbcB8nIMlcVlfa+0P4Z9v3yXtdZ2Zj+g=";
-+
-+  __darwinAllowLocalNetworking = true;
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8edbb88`](https://github.com/Defelo/nixpkgs-review-gha/commit/8edbb886bee84e2771f1a6de42bcc059e058fdcb))
+
+Command: `nixpkgs-review pr 540771`
+Commit: [`c9612240d7e26f6b9841232aba9ad606d14e0532`](https://github.com/NixOS/nixpkgs/commit/c9612240d7e26f6b9841232aba9ad606d14e0532) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9612240d7e26f6b9841232aba9ad606d14e0532..pull/540771/head))
+Merge: [`f19b29548b26ec5ce723767e145120d845ba0261`](https://github.com/NixOS/nixpkgs/commit/f19b29548b26ec5ce723767e145120d845ba0261)
+
+Triggered by @Br1ght0ne (12615679)
+Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/29156774621/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rayfish
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rayfish
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- rayfish
