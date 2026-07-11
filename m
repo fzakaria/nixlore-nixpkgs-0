@@ -1,15 +1,16 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 1.2.1 -> 1.7.0
-Date: Sat, 11 Jul 2026 09:53:29 +0000
-Message-ID: <530725.c4944582346@nixpkgs.nixlore.dev>
-In-Reply-To: <530725@nixpkgs.nixlore.dev>
-References: <530725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autoprefixer: migrate to pnpm 10 and fetcherVersion 4
+Date: Sat, 11 Jul 2026 23:03:48 +0000
+Message-ID: <531039.c4949081598@nixpkgs.nixlore.dev>
+In-Reply-To: <531039@nixpkgs.nixlore.dev>
+References: <531039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530725#issuecomment-4944582346
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531039#issuecomment-4949081598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand, the 0.290.2 which is now in 26.05 doesn't have this CVE thus we can skip backporting (otherwise we'll bring breaking changes introduced in 1.x into 26.05)
+Successfully created backport PR for `release-26.05`:
+- #540881
