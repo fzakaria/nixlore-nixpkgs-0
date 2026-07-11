@@ -1,49 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] frigate: use overrideScope
-Date: Sat, 11 Jul 2026 00:03:25 +0000
-Message-ID: <540548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] frigate: use overrideScope
+Date: Sat, 11 Jul 2026 00:03:26 +0000
+Message-ID: <540548.patch.470e70919c91@nixpkgs.nixlore.dev>
+In-Reply-To: <540548@nixpkgs.nixlore.dev>
+References: <540548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540548/commits/470e70919c91ce00f921494d50c4292299034e82
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes: #540663
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540548
-base-commit: b0c974d4aa5d8a032d276d32d62cb7492c06feca
+ pkgs/by-name/fr/frigate/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index 952c7c49c4f8..3bd08094e6a3 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -29,8 +29,8 @@ let
+     inherit version src;
+   };
+ 
+-  python = python313Packages.python.override {
+-    packageOverrides = self: super: {
++  python3Packages = python313Packages.overrideScope (
++    self: super: {
+       joserfc = super.joserfc.overridePythonAttrs (oldAttrs: {
+         version = "1.1.0";
+         src = fetchFromGitHub {
+@@ -43,9 +43,10 @@ let
+ 
+       huggingface-hub = super.huggingface-hub_0;
+       transformers = super.transformers_4;
+-    };
+-  };
+-  python3Packages = python.pkgs;
++    }
++  );
++
++  inherit (python3Packages) python;
+ 
+   # Tensorflow audio model
+   # https://github.com/blakeblackshear/frigate/blob/v0.15.0/docker/main/Dockerfile#L125
