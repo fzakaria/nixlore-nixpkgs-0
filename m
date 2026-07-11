@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/services: add some generalization options
-Date: Sat, 11 Jul 2026 15:14:51 +0000
-Message-ID: <535695.rc3564452216@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 15:26:20 +0000
+Message-ID: <535695.rc3564471168@nixpkgs.nixlore.dev>
 In-Reply-To: <535695.rc3564390701@nixpkgs.nixlore.dev>
 References: <535695@nixpkgs.nixlore.dev> <535695.rc3564390701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#discussion_r3564452216
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#discussion_r3564471168
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    notificationProtocol = mkOption {
 > +      type = types.listOf (
 
-i agree with @KiaraGrouwstra in that we should aim for this - i just didn't want to hold up progress. 
+constraining irrelevant degrees of freedom i think has relevance outside UI generation as well - aside from constraining duplication here, it would also make it invariant to the order that such items might be specified in. that aside, having separate options for the various options may help document them or separately set defaults for them as well.
 
-i think @roberth said he had some thoughts about this
+the list of enum form, on the other hand, i think mostly has brevity of configuration going for it.
