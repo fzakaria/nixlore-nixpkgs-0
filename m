@@ -1,38 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: fix build on Darwin
-Date: Sat, 11 Jul 2026 09:45:37 +0000
-Message-ID: <540463.c4944508278@nixpkgs.nixlore.dev>
-In-Reply-To: <540463@nixpkgs.nixlore.dev>
-References: <540463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.8.0 -> 1.8.1
+Date: Sat, 11 Jul 2026 09:46:04 +0000
+Message-ID: <540199.c4944512916@nixpkgs.nixlore.dev>
+In-Reply-To: <540199@nixpkgs.nixlore.dev>
+References: <540199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540463#issuecomment-4944508278
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540199#issuecomment-4944512916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@theCapypara wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theCapypara is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 540463`
-Commit: [`883e799eb2843d1438a5ce76ed8ac4a924cf6ce5`](https://github.com/NixOS/nixpkgs/commit/883e799eb2843d1438a5ce76ed8ac4a924cf6ce5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/883e799eb2843d1438a5ce76ed8ac4a924cf6ce5..pull/540463/head))
-Merge: [`3b50a6d9929120aca486c5b8509397b65a90d6a3`](https://github.com/NixOS/nixpkgs/commit/3b50a6d9929120aca486c5b8509397b65a90d6a3)
-
-Triggered by @mnixry (32300164)
-Logs: https://github.com/mnixry/nixpkgs-review-gha/actions/runs/29147954851/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- starship
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
