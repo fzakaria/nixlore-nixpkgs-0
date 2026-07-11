@@ -1,28 +1,17 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport 26.05] feishin: add override for web version
-Date: Sat, 11 Jul 2026 21:41:17 +0000
-Message-ID: <540860.c4948857594@nixpkgs.nixlore.dev>
-In-Reply-To: <540860@nixpkgs.nixlore.dev>
-References: <540860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamguard-cli: 0.18.1 -> 0.18.2
+Date: Sat, 11 Jul 2026 21:41:55 +0000
+Message-ID: <540829.r4678804672@nixpkgs.nixlore.dev>
+In-Reply-To: <540829@nixpkgs.nixlore.dev>
+References: <540829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540860#issuecomment-4948857594
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540829#pullrequestreview-4678804672
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540860`
-Commit: `219caa76f22d3a4a6a93a1937ff60d3c13c2ef11`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- feishin
-- feishin-web
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
