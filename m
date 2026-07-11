@@ -1,51 +1,62 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] emmet-language-server: use pnpmBuildHook
-Date: Sat, 11 Jul 2026 23:05:48 +0000
-Message-ID: <540883.patch.9bca71489c8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] emmet-language-server: migrate from pnpm_9 to pnpm_11
+Date: Sat, 11 Jul 2026 23:05:49 +0000
+Message-ID: <540883.patch.d4c82d180073@nixpkgs.nixlore.dev>
 In-Reply-To: <540883@nixpkgs.nixlore.dev>
 References: <540883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540883/commits/9bca71489c8e771af94f33c1c24b0799a166f6e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540883/commits/d4c82d1800739704de7c07849ebe738b855219a8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1895e86a06399b28b134ef3e6705e7801077fe8d)
+(cherry picked from commit 951614f1a7f5400aa3f8660e63c186e157316b10)
 ---
- pkgs/by-name/em/emmet-language-server/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/em/emmet-language-server/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/em/emmet-language-server/package.nix b/pkgs/by-name/em/emmet-language-server/package.nix
-index 98573d93e361..e0355d68f2e4 100644
+index e0355d68f2e4..57b57c82ee7b 100644
 --- a/pkgs/by-name/em/emmet-language-server/package.nix
 +++ b/pkgs/by-name/em/emmet-language-server/package.nix
-@@ -5,6 +5,7 @@
-   pnpm_9,
+@@ -2,13 +2,16 @@
+   lib,
+   stdenvNoCC,
+   nodejs,
+-  pnpm_9,
++  pnpm_11,
    fetchPnpmDeps,
    pnpmConfigHook,
-+  pnpmBuildHook,
+   pnpmBuildHook,
    fetchFromGitHub,
    nix-update-script,
  }:
-@@ -29,18 +30,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
++let
++  pnpm = pnpm_11;
++in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "emmet-language-server";
+   version = "2.8.0";
+@@ -22,16 +25,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-livnY/iwd7gqy6SKFBMF2MSIs7LVFec4BFqMBVasGWE=";
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-FbwciSGn/W8xQhTU2rHdYIX01wUAqcgY67za8n5AMcM=";
+   };
+ 
    nativeBuildInputs = [
      nodejs
      pnpmConfigHook
-+    pnpmBuildHook
-     pnpm_9
+     pnpmBuildHook
+-    pnpm_9
++    pnpm
    ];
  
--  buildPhase = ''
--    runHook preBuild
--
--    # TODO: use deploy after resolved https://github.com/pnpm/pnpm/issues/5315
--    pnpm build
--
--    runHook postBuild
--  '';
--
    # remove unnecessary and non-deterministic files
-   preInstall = ''
-     CI=true pnpm --ignore-scripts --prod prune
