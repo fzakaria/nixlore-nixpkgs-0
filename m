@@ -1,41 +1,60 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] emmet-language-server: switch to nodejs-slim
-Date: Sat, 11 Jul 2026 23:05:50 +0000
-Message-ID: <540883.patch.9e72436441fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] emmet-language-server: add smoke test
+Date: Sat, 11 Jul 2026 23:05:51 +0000
+Message-ID: <540883.patch.feaebe9d26e4@nixpkgs.nixlore.dev>
 In-Reply-To: <540883@nixpkgs.nixlore.dev>
 References: <540883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540883/commits/9e72436441fe352903ffb8808b927abfc4cef4fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540883/commits/feaebe9d26e47aa026b165d596e6d4f55f255d60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa91e7ca72f9570a08b1217ce56f96ef966a9096)
+This was taken from vtsls.
+
+(cherry picked from commit 888551d011f058cfa314db0307fbc805e71f6214)
 ---
- pkgs/by-name/em/emmet-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../em/emmet-language-server/package.nix      | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/em/emmet-language-server/package.nix b/pkgs/by-name/em/emmet-language-server/package.nix
-index 57b57c82ee7b..cb4eb5393f93 100644
+index cb4eb5393f93..a8cc88056844 100644
 --- a/pkgs/by-name/em/emmet-language-server/package.nix
 +++ b/pkgs/by-name/em/emmet-language-server/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenvNoCC,
--  nodejs,
-+  nodejs-slim,
-   pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   };
+@@ -8,6 +8,8 @@
+   pnpmBuildHook,
+   fetchFromGitHub,
+   nix-update-script,
++  runCommand,
++  emmet-language-server,
+ }:
+ let
+   pnpm = pnpm_11;
+@@ -60,7 +62,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   nativeBuildInputs = [
--    nodejs
-+    nodejs-slim
-     pnpmConfigHook
-     pnpmBuildHook
-     pnpm
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests.smoke = runCommand "emmet-language-server-smoke-test" { } ''
++      INIT_REQUEST='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"rootUri":"file:///tmp","workspaceFolders":[{"uri":"file:///tmp","name":"test"}],"capabilities":{}}}'
++      CONTENT_LENGTH=''${#INIT_REQUEST}
++
++      RESPONSE=$(
++        {
++          printf "Content-Length: %d\r\n\r\n%s" "$CONTENT_LENGTH" "$INIT_REQUEST"
++          sleep 1
++        } | timeout 3  ${lib.getExe emmet-language-server} --stdio 2>&1 | head -c 1000
++      ) || true
++
++      echo "$RESPONSE" | grep -q '"capabilities"'
++      touch $out
++    '';
++  };
+ 
+   meta = {
+     description = "Language server for emmet.io";
