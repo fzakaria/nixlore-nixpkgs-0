@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.15.11 -> 0.15.12
-Date: Sat, 11 Jul 2026 20:25:59 +0000
-Message-ID: <540707.c4948643494@nixpkgs.nixlore.dev>
-In-Reply-To: <540707@nixpkgs.nixlore.dev>
-References: <540707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] minikube: fix darwin build; fix use of qemu driver; add withVfkit option, minor clean-up
+Date: Sat, 11 Jul 2026 20:26:06 +0000
+Message-ID: <540846.c4948643860@nixpkgs.nixlore.dev>
+In-Reply-To: <540846@nixpkgs.nixlore.dev>
+References: <540846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540707#issuecomment-4948643494
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540846#issuecomment-4948643860
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shyim wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shyim is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 540846`
+Commit: [`d28a51e7ebaeb86b8977dc5a8e5752e94ec71ae2`](https://github.com/NixOS/nixpkgs/commit/d28a51e7ebaeb86b8977dc5a8e5752e94ec71ae2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d28a51e7ebaeb86b8977dc5a8e5752e94ec71ae2..pull/540846/head))
+Merge: [`c4861133db3a18fd90cf4b7537defa0729d02b16`](https://github.com/NixOS/nixpkgs/commit/c4861133db3a18fd90cf4b7537defa0729d02b16)
+
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/29166808063/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- minikube
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- minikube
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- minikube
