@@ -1,8 +1,8 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] various: use absolute path in thumbnailer files
-Date: Fri, 10 Jul 2026 14:58:28 +0000
-Message-ID: <480060.closed.1783695508@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 16:24:14 +0000
+Message-ID: <480060.reopened.1783787054@nixpkgs.nixlore.dev>
 In-Reply-To: <480060@nixpkgs.nixlore.dev>
 References: <480060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
