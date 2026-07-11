@@ -1,89 +1,44 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picocrypt{,-ng}: fix build on darwin
-Date: Sat, 11 Jul 2026 20:53:59 +0000
-Message-ID: <540852.patch.53bd18aca0a7@nixpkgs.nixlore.dev>
-In-Reply-To: <540852@nixpkgs.nixlore.dev>
-References: <540852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protols: 0.14.0 -> 0.14.1
+Date: Sat, 11 Jul 2026 20:55:39 +0000
+Message-ID: <540831.c4948729160@nixpkgs.nixlore.dev>
+In-Reply-To: <540831@nixpkgs.nixlore.dev>
+References: <540831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540852/commits/53bd18aca0a74eae9553c36ecccb84211d75a206
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540831#issuecomment-4948729160
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocrypt-ng/package.nix | 13 +++++++++++--
- pkgs/by-name/pi/picocrypt/package.nix    | 13 +++++++++++--
- 2 files changed, 22 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/picocrypt-ng/package.nix b/pkgs/by-name/pi/picocrypt-ng/package.nix
-index 026dbbad8989..f3535dfa8f22 100644
---- a/pkgs/by-name/pi/picocrypt-ng/package.nix
-+++ b/pkgs/by-name/pi/picocrypt-ng/package.nix
-@@ -12,6 +12,7 @@
-   pkg-config,
-   wrapGAppsHook3,
-   writableTmpDirAsHomeHook,
-+  llvmPackages,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -49,7 +50,9 @@ buildGoModule (finalAttrs: {
-     pkg-config
-     wrapGAppsHook3
-     writableTmpDirAsHomeHook
--  ];
-+  ]
-+  # TODO: Remove once #536365 reaches this branch
-+  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
- 
-   # git ls-files doesn't work as source is not a git repo
-   checkFlags =
-@@ -61,7 +64,13 @@ buildGoModule (finalAttrs: {
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
--  env.CGO_ENABLED = 1;
-+  env = {
-+    CGO_ENABLED = 1;
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # TODO: Remove once #536365 reaches this branch
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
- 
-   postInstall = ''
-     mv $out/bin/picocrypt $out/bin/picocrypt-ng-gui
-diff --git a/pkgs/by-name/pi/picocrypt/package.nix b/pkgs/by-name/pi/picocrypt/package.nix
-index cfa8906fdd91..4728d400dc5c 100644
---- a/pkgs/by-name/pi/picocrypt/package.nix
-+++ b/pkgs/by-name/pi/picocrypt/package.nix
-@@ -11,6 +11,7 @@
-   gtk3,
-   pkg-config,
-   wrapGAppsHook3,
-+  llvmPackages,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -46,9 +47,17 @@ buildGoModule (finalAttrs: {
-     copyDesktopItems
-     pkg-config
-     wrapGAppsHook3
--  ];
-+  ]
-+  # TODO: Remove once #536365 reaches this branch
-+  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
- 
--  env.CGO_ENABLED = 1;
-+  env = {
-+    CGO_ENABLED = 1;
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # TODO: Remove once #536365 reaches this branch
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
- 
-   postInstall = ''
-     mv $out/bin/Picocrypt $out/bin/picocrypt-gui
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540831`
+Commit: [`585904820cb00e174dfdf2508655b198abcc0de1`](https://github.com/NixOS/nixpkgs/commit/585904820cb00e174dfdf2508655b198abcc0de1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/585904820cb00e174dfdf2508655b198abcc0de1..pull/540831/head))
+Merge: [`78e495a356a21280928f926bcc74ad9ef6b9df3e`](https://github.com/NixOS/nixpkgs/commit/78e495a356a21280928f926bcc74ad9ef6b9df3e)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/29167640377/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protols
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protols
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- protols
