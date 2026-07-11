@@ -1,103 +1,96 @@
-From: "sadorowo" <sadorowo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: syncstorage-rs
-Date: Sat, 11 Jul 2026 08:29:14 +0000
-Message-ID: <540669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rns: 1.3.7 -> 1.3.8
+Date: Sat, 11 Jul 2026 08:29:43 +0000
+Message-ID: <540666.c4943894759@nixpkgs.nixlore.dev>
+In-Reply-To: <540666@nixpkgs.nixlore.dev>
+References: <540666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540669
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540666#issuecomment-4943894759
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :x: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 540666`
+Commit: [`c018071afdf52c883c59ad96f3675d4e812c5209`](https://github.com/NixOS/nixpkgs/commit/c018071afdf52c883c59ad96f3675d4e812c5209) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c018071afdf52c883c59ad96f3675d4e812c5209..pull/540666/head))
+Merge: [`a24596dc91387b354836c6278757c2fb7d68ae68`](https://github.com/NixOS/nixpkgs/commit/a24596dc91387b354836c6278757c2fb7d68ae68)
 
-1. Pull latest `nixos-unstable`
-2. Try to rebuild a system
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/337060934
-
-### Relevant log output
-
-```console
-error: failed to run custom build command for `pyo3-ffi v0.24.2`
-
-Caused by:
-  process didn't exit successfully: `/build/source/target/release/build/pyo3-ffi-44d724ef330600e7/build-script-build` (exit status: 1)
-  --- stdout
-  cargo:rustc-check-cfg=cfg(Py_LIMITED_API)
-  cargo:rustc-check-cfg=cfg(Py_GIL_DISABLED)
-  cargo:rustc-check-cfg=cfg(PyPy)
-  cargo:rustc-check-cfg=cfg(GraalPy)
-  cargo:rustc-check-cfg=cfg(py_sys_config, values("Py_DEBUG", "Py_REF_DEBUG", "Py_TRACE_REFS", "COUNT_ALLOCS"))
-  cargo:rustc-check-cfg=cfg(pyo3_disable_reference_pool)
-  cargo:rustc-check-cfg=cfg(pyo3_leak_on_drop_without_reference_pool)
-  cargo:rustc-check-cfg=cfg(Py_3_7)
-  cargo:rustc-check-cfg=cfg(Py_3_8)
-  cargo:rustc-check-cfg=cfg(Py_3_9)
-  cargo:rustc-check-cfg=cfg(Py_3_10)
-  cargo:rustc-check-cfg=cfg(Py_3_11)
-  cargo:rustc-check-cfg=cfg(Py_3_12)
-  cargo:rustc-check-cfg=cfg(Py_3_13)
-  cargo:rustc-check-cfg=cfg(Py_3_14)
-  cargo:rerun-if-env-changed=PYO3_CROSS
-  cargo:rerun-if-env-changed=PYO3_CROSS_LIB_DIR
-  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_VERSION
-  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_IMPLEMENTATION
-  cargo:rerun-if-env-changed=PYO3_PRINT_CONFIG
-  cargo:rerun-if-env-changed=PYO3_USE_ABI3_FORWARD_COMPATIBILITY
-
-  --- stderr
-  error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported version (3.13)
-  = help: please check if an updated version of PyO3 is available. Current version: 0.24.2
-  = help: set PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 to suppress this check and build anyway using the stable ABI
-```
-
-### Additional context
-
-Should be fixed by #484932 since support for Python 3.14 was added in [PyO3 0.25.0](https://github.com/PyO3/pyo3/releases/tag/v0.25.0), and `syncstorage-rs 0.21.1-unstable-2026-01-26` is using 0.24.2, which is too old. This package has been updated in upstream repository.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.37, NixOS, 26.11 (Zokor), 26.11.20260705.d407951`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/ifpab9hxqmk2biwy594da8ipxzsp3y4s-source`
-
-### Notify maintainers
-
-
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29145987184/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 1 package failed to build:
 
+- sideband
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 13 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- lxmf
+- nomadnet (python314Packages.nomadnet)
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/540669
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- sideband
+
+  :white_check_mark: 13 packages built:
+
+- lxmf
+- nomadnet (python314Packages.nomadnet)
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- sideband
+
+  :white_check_mark: 13 packages built:
+
+- lxmf
+- nomadnet (python314Packages.nomadnet)
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
