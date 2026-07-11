@@ -1,15 +1,15 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: add override for web version
-Date: Sat, 11 Jul 2026 15:38:32 +0000
-Message-ID: <539062.c4947189176@nixpkgs.nixlore.dev>
-In-Reply-To: <539062@nixpkgs.nixlore.dev>
-References: <539062@nixpkgs.nixlore.dev>
+Subject: Re: pnpm: security issues < 10.34.4, < 11.7.0
+Date: Sat, 11 Jul 2026 17:56:42 +0000
+Message-ID: <539168.closed.1783792602@nixpkgs.nixlore.dev>
+In-Reply-To: <539168@nixpkgs.nixlore.dev>
+References: <539168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539062#issuecomment-4947189176
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539168
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI passes now!
+Closed.
