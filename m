@@ -1,15 +1,16 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-greeter: init at 1.0.0
-Date: Fri, 10 Jul 2026 22:10:24 +0000
-Message-ID: <529623.c4939928225@nixpkgs.nixlore.dev>
-In-Reply-To: <529623@nixpkgs.nixlore.dev>
-References: <529623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: pnpm_9 -> pnpm_10
+Date: Sat, 11 Jul 2026 23:06:37 +0000
+Message-ID: <529922.c4949088609@nixpkgs.nixlore.dev>
+In-Reply-To: <529922@nixpkgs.nixlore.dev>
+References: <529922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529623#issuecomment-4939928225
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529922#issuecomment-4949088609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, just haven't included it directly in this PR yet. I've made a TODO PR: https://github.com/NixOS/nixpkgs/pull/540530
+Successfully created backport PR for `release-26.05`:
+- #540884
