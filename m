@@ -1,12 +1,12 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
-Date: Sat, 11 Jul 2026 20:32:00 +0000
-Message-ID: <535285.rc3564983563@nixpkgs.nixlore.dev>
-In-Reply-To: <535285.rc3562932158@nixpkgs.nixlore.dev>
-References: <535285@nixpkgs.nixlore.dev> <535285.rc3562932158@nixpkgs.nixlore.dev>
+Date: Sat, 11 Jul 2026 20:35:44 +0000
+Message-ID: <535285.rc3564988566@nixpkgs.nixlore.dev>
+In-Reply-To: <535285.rc3562934788@nixpkgs.nixlore.dev>
+References: <535285@nixpkgs.nixlore.dev> <535285.rc3562934788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#discussion_r3564983563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#discussion_r3564988566
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
 > @@ -0,0 +1,190 @@
 > [...]
-> +  platformio,
-> +  esphome,
-> +}:
+> +        '';
 > +
-> +let
-> +  python = python3Packages.python.override {
-> +    self = python;
-> +    packageOverrides = self: super: {
+> +        nativeBuildInputs = [
+> +          nodejs
+> +          npmHooks.npmConfigHook
+> +        ];
+> +
+> +        build-system = with super.python.pkgs; [
 
-Thanks, fixed
+Fixed
