@@ -1,24 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.27.3 -> 2.28.6
-Date: Sat, 11 Jul 2026 15:34:59 +0000
-Message-ID: <540701.c4947158778@nixpkgs.nixlore.dev>
-In-Reply-To: <540701@nixpkgs.nixlore.dev>
-References: <540701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha-theme-user: 2.3.1 -> 2.4.0
+Date: Sat, 11 Jul 2026 15:36:55 +0000
+Message-ID: <540611.merged.1783784215@nixpkgs.nixlore.dev>
+In-Reply-To: <540611@nixpkgs.nixlore.dev>
+References: <540611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540701#issuecomment-4947158778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540611
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-540701-to-release-26.05 origin/release-26.05
-cd .worktree/backport-540701-to-release-26.05
-git switch --create backport-540701-to-release-26.05
-git cherry-pick -x 2f62b28dadbb962f5010486995083d60ee62a47a
-```
+Merged into release-26.05 as 920410a109894d340db3493e9d5255bca6ef1519.
