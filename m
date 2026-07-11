@@ -1,35 +1,35 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] minikube: add prefix PATH to wrapped minikube when building with qemu
-Date: Sat, 11 Jul 2026 20:18:46 +0000
-Message-ID: <540846.patch.5422674d2cf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] minikube: Fix darwin build by adding LD_LIBRARY_PATH prefix only on Linux
+Date: Sat, 11 Jul 2026 20:18:47 +0000
+Message-ID: <540846.patch.b64d5151976f@nixpkgs.nixlore.dev>
 In-Reply-To: <540846@nixpkgs.nixlore.dev>
 References: <540846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540846/commits/5422674d2cf939f727e53d5a9df63276f819bb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540846/commits/b64d5151976f905a7465bab9ac6e27c2a35cfcc0
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/minikube/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/mi/minikube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mi/minikube/package.nix b/pkgs/by-name/mi/minikube/package.nix
-index 4a96b87c1aeb..09713f7847c0 100644
+index 09713f7847c0..46258e41acb4 100644
 --- a/pkgs/by-name/mi/minikube/package.nix
 +++ b/pkgs/by-name/mi/minikube/package.nix
-@@ -72,7 +72,11 @@ buildGoModule (finalAttrs: {
-     installBin out/minikube
+@@ -77,9 +77,9 @@ buildGoModule (finalAttrs: {
+           lib.optionals withQemu [ qemu ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libvirt ]
+         )
+       } \
+-      --prefix LD_LIBRARY_PATH : ${
+-        lib.makeLibraryPath (lib.optionals stdenv.hostPlatform.isLinux [ libvirt ])
+-      }
++      ${lib.optionalString stdenv.hostPlatform.isLinux "--prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [ libvirt ]
++      }"}
+     ln -sv $out/bin/minikube $out/bin/kubectl
  
-     wrapProgram $out/bin/minikube --set MINIKUBE_WANTUPDATENOTIFICATION false \
--      --prefix PATH : ${lib.makeBinPath (lib.optionals stdenv.hostPlatform.isLinux [ libvirt ])} \
-+      --prefix PATH : ${
-+        lib.makeBinPath (
-+          lib.optionals withQemu [ qemu ] ++ lib.optionals stdenv.hostPlatform.isLinux [ libvirt ]
-+        )
-+      } \
-       --prefix LD_LIBRARY_PATH : ${
-         lib.makeLibraryPath (lib.optionals stdenv.hostPlatform.isLinux [ libvirt ])
-       }
+     installShellCompletion --cmd minikube \
