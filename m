@@ -1,41 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] whichllm: 0.5.12 -> 0.5.15
-Date: Sat, 11 Jul 2026 16:56:42 +0000
-Message-ID: <540804.c4947895763@nixpkgs.nixlore.dev>
-In-Reply-To: <540804@nixpkgs.nixlore.dev>
-References: <540804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] glibc: fix CVE-2026-5435 and CVE-2026-6238
+Date: Sat, 11 Jul 2026 16:59:24 +0000
+Message-ID: <540777.r4678390036@nixpkgs.nixlore.dev>
+In-Reply-To: <540777@nixpkgs.nixlore.dev>
+References: <540777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540804#issuecomment-4947895763
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540777#pullrequestreview-4678390036
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540804`
-Commit: `27947effdb47e57fd069bc982de595d800909160`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- whichllm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- whichllm
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- whichllm
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
