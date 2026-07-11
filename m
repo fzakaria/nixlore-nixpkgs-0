@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10: 10.34.4 -> 10.34.5
-Date: Sat, 11 Jul 2026 21:15:32 +0000
-Message-ID: <540434.r4678769930@nixpkgs.nixlore.dev>
-In-Reply-To: <540434@nixpkgs.nixlore.dev>
-References: <540434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update lactose email
+Date: Sat, 11 Jul 2026 21:51:35 +0000
+Message-ID: <540523.r4678815997@nixpkgs.nixlore.dev>
+In-Reply-To: <540523@nixpkgs.nixlore.dev>
+References: <540523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540434#pullrequestreview-4678769930
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540523#pullrequestreview-4678815997
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`castero` builds after a second try, no new failures.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
