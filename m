@@ -1,51 +1,35 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: Fix path to find_program('clang', ...) replacement; substituteInPlace --replace-fail everywhere
-Date: Sat, 11 Jul 2026 14:37:27 +0000
-Message-ID: <540766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: Fix path to find_program('clang', ...) replacement
+Date: Sat, 11 Jul 2026 14:37:28 +0000
+Message-ID: <540766.patch.94ff2f02a40d@nixpkgs.nixlore.dev>
+In-Reply-To: <540766@nixpkgs.nixlore.dev>
+References: <540766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540766/commits/94ff2f02a40db7469e78f1e07b509a1ed63433d3
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #540381
+Systemd 261 moved the location of this call, which means that this
+replacement was lost, which broke cross compilation.
 
-Note: I haven't test run this! Although it seems pretty unlikely to break anything at runtime.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux (`systemd`, `systemdUkify`, `pkgsCross.riscv64.systemd`)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See https://github.com/systemd/systemd/commit/e6fc73350f9485064302e687b964f70b28b2e4f6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540766
-base-commit: 05180ba482535e233c3e6e1283bc09c384c41ae2
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index eab1a27055ec..f7fefd8110f7 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -248,7 +248,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace src/basic/path-util.h --replace "@defaultPathNormal@" "${placeholder "out"}/bin/"
+   ''
+   + lib.optionalString withLibBPF ''
+-    substituteInPlace meson.build \
++    substituteInPlace src/bpf/meson.build \
+       --replace "find_program('clang'" "find_program('${stdenv.cc.targetPrefix}clang'"
+   ''
+   + lib.optionalString withUkify ''
