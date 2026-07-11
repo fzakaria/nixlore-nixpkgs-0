@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] t3code: split into standalone wrapper
-Date: Sat, 11 Jul 2026 11:10:52 +0000
-Message-ID: <535810.r4677596353@nixpkgs.nixlore.dev>
-In-Reply-To: <535810@nixpkgs.nixlore.dev>
-References: <535810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: add some generalization options
+Date: Sat, 11 Jul 2026 12:31:36 +0000
+Message-ID: <535695.merged.1783773096@nixpkgs.nixlore.dev>
+In-Reply-To: <535695@nixpkgs.nixlore.dev>
+References: <535695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535810#pullrequestreview-4677596353
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as fa6488337a9f548b99e9cf430b465e9f0fa8699a.
