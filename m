@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/syncthing: merge-syncthing-config breaks with unix socket
-Date: Sat, 11 Jul 2026 18:05:15 +0000
-Message-ID: <540717.closed.1783793115@nixpkgs.nixlore.dev>
-In-Reply-To: <540717@nixpkgs.nixlore.dev>
-References: <540717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archon-lite: 9.3.85 -> 9.3.172
+Date: Sat, 11 Jul 2026 18:05:59 +0000
+Message-ID: <540632.r4678507692@nixpkgs.nixlore.dev>
+In-Reply-To: <540632@nixpkgs.nixlore.dev>
+References: <540632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540717
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540632#pullrequestreview-4678507692
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: hekazu <hekazu@users.noreply.github.com>
