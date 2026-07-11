@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
-Date: Sat, 11 Jul 2026 02:35:41 +0000
-Message-ID: <535285.rc3562949341@nixpkgs.nixlore.dev>
-In-Reply-To: <535285.patch.97581f4d142c@nixpkgs.nixlore.dev>
-References: <535285@nixpkgs.nixlore.dev> <535285.patch.97581f4d142c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argc: use `pkgsCross.gnu64` for cross test on Darwin too
+Date: Sat, 11 Jul 2026 02:38:58 +0000
+Message-ID: <535513.closed.1783737538@nixpkgs.nixlore.dev>
+In-Reply-To: <535513@nixpkgs.nixlore.dev>
+References: <535513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#discussion_r3562949341
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
-> @@ -0,0 +1,190 @@
-> [...]
-> +  ];
-> +
-> +  preCheck = ''
-> +    export PATH=$PATH:${
-> +      lib.makeBinPath [
-> +        esphome
-> +        platformio
-> +        git
-
-Why are they needed? Are they ever called directly by esphome-device-builder?
+Closed without merging.
