@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wget: add patches for several CVEs
-Date: Sat, 11 Jul 2026 19:28:46 +0000
-Message-ID: <540833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wget: add patches for several CVEs
+Date: Sat, 11 Jul 2026 19:28:47 +0000
+Message-ID: <540833.patch.a26dae7e713a@nixpkgs.nixlore.dev>
+In-Reply-To: <540833@nixpkgs.nixlore.dev>
+References: <540833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540833/commits/a26dae7e713a856387f3be40b2be06abc99c44ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539576.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 50001e14af6aa3bd2ab3def894e74ec7123d3b00)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540833
-base-commit: 8192ddfd1bc5a92751bb4749a2923bce46b129e7
+ pkgs/by-name/wg/wget/package.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/by-name/wg/wget/package.nix b/pkgs/by-name/wg/wget/package.nix
+index f49dbaa45108..c5435366569a 100644
+--- a/pkgs/by-name/wg/wget/package.nix
++++ b/pkgs/by-name/wg/wget/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+ 
+   gettext,
+   pkg-config,
+@@ -32,6 +33,29 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-GSJcx1awoIj8gRSNxqQKDI8ymvf9hIPxx7L+UPTgih8=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-cve-2026-58471";
++      url = "https://gitlab.com/gnuwget/wget/-/commit/c2640fe5171c59f87c58dc9fcb195b2d18b010ee.patch";
++      hash = "sha256-ZnCLK9ILpHMqpmI39sBl3Q3NRNc/H8jukvBrECqJ6OI=";
++    })
++    (fetchpatch {
++      name = "fix-cve-2026-58470";
++      url = "https://gitlab.com/gnuwget/wget/-/commit/43d3ba9336bc94937e6fae2365c6ffd30c34ffcf.patch";
++      hash = "sha256-aR5lW8t6ME2Os/NPXjFaUbNr3QuiUSQKsa2Zk292mrk=";
++    })
++    (fetchpatch {
++      name = "fix-cve-2026-58469";
++      url = "https://gitlab.com/gnuwget/wget/-/commit/37a40fcb450153f69537c7cbc2a7a4fb0b6f7826.patch";
++      hash = "sha256-lkHQufl8XFZ1Ig8EoRUw3JuCgDPQod9PKAIsTBWzvm4=";
++    })
++    (fetchpatch {
++      name = "fix-cve-2026-58472";
++      url = "https://gitlab.com/gnuwget/wget/-/commit/dd692d9cea5335b181d877ae917fe6e75587a812.patch";
++      hash = "sha256-FAlglKTZili9Y4ivSRLOEaOgektFmq4u6yyH+8WzQao=";
++    })
++  ];
++
+   preConfigure = ''
+     patchShebangs doc
+   '';
