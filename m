@@ -1,49 +1,35 @@
-From: "Kropatz" <Kropatz@users.noreply.github.com>
+From: "Kopatz" <7265381+Kropatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: fix unix socket curl address
-Date: Sat, 11 Jul 2026 12:16:11 +0000
-Message-ID: <540735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: fix unix socket curl address
+Date: Sat, 11 Jul 2026 12:16:12 +0000
+Message-ID: <540735.patch.cf6ae51a0fbc@nixpkgs.nixlore.dev>
+In-Reply-To: <540735@nixpkgs.nixlore.dev>
+References: <540735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540735/commits/cf6ae51a0fbc8d7eed994a192b1fed9bcf1e16b1
 X-GitHub-Login: Kropatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #540717
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540735
-base-commit: 83b85e6a2cd72f850fd747095bf4d32d77c0a9dd
+ nixos/modules/services/networking/syncthing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 0359499826f2..413ac1795bf2 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -25,10 +25,10 @@ let
+     if
+       isUnixGui
+     # if cfg.guiAddress is a unix socket, tell curl explicitly about it
+-    # note that the dot in front of `${path}` is the hostname, which is
++    # note that the syncthing.local in front of `${path}` is the hostname, which is
+     # required.
+     then
+-      "--unix-socket ${lib.strings.removePrefix "unix://" cfg.guiAddress} http://.${path}"
++      "--unix-socket ${lib.strings.removePrefix "unix://" cfg.guiAddress} http://syncthing.local${path}"
+     # no adjustments are needed if cfg.guiAddress is a network address
+     else
+       "${cfg.guiAddress}${path}";
