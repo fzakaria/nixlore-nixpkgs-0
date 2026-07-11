@@ -1,17 +1,15 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-discovery: 2.1.1 -> 2.1.2
-Date: Sat, 11 Jul 2026 19:11:52 +0000
-Message-ID: <540813.r4678595939@nixpkgs.nixlore.dev>
-In-Reply-To: <540813@nixpkgs.nixlore.dev>
-References: <540813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndstrim-rs: renamed from ndstrim
+Date: Sat, 11 Jul 2026 19:12:55 +0000
+Message-ID: <540736.merged.1783797175@nixpkgs.nixlore.dev>
+In-Reply-To: <540736@nixpkgs.nixlore.dev>
+References: <540736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540813#pullrequestreview-4678595939
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540736
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZainKergaye <ZainKergaye@users.noreply.github.com>
+Merged into master as 57c1935e5613a2ab8c6c9214feef151bbccac04c.
