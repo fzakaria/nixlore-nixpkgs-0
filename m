@@ -1,15 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: 5.2.2 -> 5.3.0
-Date: Sat, 11 Jul 2026 12:01:53 +0000
-Message-ID: <540493.c4945534875@nixpkgs.nixlore.dev>
-In-Reply-To: <540493@nixpkgs.nixlore.dev>
-References: <540493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: fix build
+Date: Sat, 11 Jul 2026 12:31:32 +0000
+Message-ID: <540391.r4677779085@nixpkgs.nixlore.dev>
+In-Reply-To: <540391@nixpkgs.nixlore.dev>
+References: <540391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540493#issuecomment-4945534875
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540391#pullrequestreview-4677779085
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, my bad. I'll let you test darwin next time before we merge 😅
+Approved.
+
+LGTM. Not sure if making an external network call to Gento is better than adding a local patch but both works.
+
+Reviewed-by: Bad3r <Bad3r@users.noreply.github.com>
