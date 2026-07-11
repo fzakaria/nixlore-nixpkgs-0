@@ -1,35 +1,34 @@
-From: "David Alexander Pfeiffer" <20278364+davidmc971@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] discordchatexporter-desktop: support aarch64-linux
-Date: Sat, 11 Jul 2026 02:49:21 +0000
-Message-ID: <540594.patch.799257b8c0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] discordchatexporter-cli: fix changelog
+Date: Sat, 11 Jul 2026 02:49:22 +0000
+Message-ID: <540594.patch.d40ea1a88992@nixpkgs.nixlore.dev>
 In-Reply-To: <540594@nixpkgs.nixlore.dev>
 References: <540594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540594/commits/799257b8c0efd72becdee815b3e6cc220743d728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540594/commits/d40ea1a8899235c8cef9e106415986b34623edfb
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e7159ede3180958d0d5e58c90f81511d7906a3b)
----
- pkgs/by-name/di/discordchatexporter-desktop/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changelog file was replaces by Github's release notes
 
-diff --git a/pkgs/by-name/di/discordchatexporter-desktop/package.nix b/pkgs/by-name/di/discordchatexporter-desktop/package.nix
-index b9138fd54c71..d0b55de58d9f 100644
---- a/pkgs/by-name/di/discordchatexporter-desktop/package.nix
-+++ b/pkgs/by-name/di/discordchatexporter-desktop/package.nix
-@@ -41,7 +41,10 @@ buildDotnetModule rec {
+(cherry picked from commit d7f88a87bf166e11688180c993d1aeb17d47f98b)
+---
+ pkgs/by-name/di/discordchatexporter-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/di/discordchatexporter-cli/package.nix b/pkgs/by-name/di/discordchatexporter-cli/package.nix
+index eab6a0f87f73..a613ab27ced9 100644
+--- a/pkgs/by-name/di/discordchatexporter-cli/package.nix
++++ b/pkgs/by-name/di/discordchatexporter-cli/package.nix
+@@ -45,7 +45,7 @@ buildDotnetModule rec {
+     description = "Tool to export Discord chat logs to a file";
+     homepage = "https://github.com/Tyrrrz/DiscordChatExporter";
      license = lib.licenses.gpl3Plus;
-     changelog = "https://github.com/Tyrrrz/DiscordChatExporter/blob/${version}/Changelog.md";
-     maintainers = with lib.maintainers; [ willow ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-     mainProgram = "discordchatexporter";
-   };
- }
+-    changelog = "https://github.com/Tyrrrz/DiscordChatExporter/blob/${version}/Changelog.md";
++    changelog = "https://github.com/Tyrrrz/DiscordChatExporter/releases/tag/${version}";
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+     mainProgram = "discordchatexporter-cli";
