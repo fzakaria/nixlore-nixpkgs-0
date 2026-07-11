@@ -1,19 +1,19 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/style.css: add pill background to inline-code
-Date: Sat, 11 Jul 2026 17:23:43 +0000
-Message-ID: <540383.r4678431780@nixpkgs.nixlore.dev>
-In-Reply-To: <540383@nixpkgs.nixlore.dev>
-References: <540383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.92.134 -> 1.92.139
+Date: Sat, 11 Jul 2026 17:24:58 +0000
+Message-ID: <540192.r4678433409@nixpkgs.nixlore.dev>
+In-Reply-To: <540192@nixpkgs.nixlore.dev>
+References: <540192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540383#pullrequestreview-4678431780
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540192#pullrequestreview-4678433409
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-These are very good incremental improvements!
+Tested on unstable
 
-Reviewed-by: trespaul <trespaul@users.noreply.github.com>
+Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
