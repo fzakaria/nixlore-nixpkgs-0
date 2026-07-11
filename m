@@ -1,31 +1,24 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] autoprefixer: adopt
-Date: Sat, 11 Jul 2026 23:03:50 +0000
-Message-ID: <540881.patch.f258253ed773@nixpkgs.nixlore.dev>
-In-Reply-To: <540881@nixpkgs.nixlore.dev>
-References: <540881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] deadlock-mod-manager: 0.18.0 -> 1.0.0
+Date: Sat, 11 Jul 2026 23:05:18 +0000
+Message-ID: <540882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540881/commits/f258253ed7731141000a87809cfe14acd8ffff8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540882
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7ec013fcede9709ef144e81402110faccd70577c)
----
- pkgs/by-name/au/autoprefixer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #527745.
 
-diff --git a/pkgs/by-name/au/autoprefixer/package.nix b/pkgs/by-name/au/autoprefixer/package.nix
-index a5cf80ecbb09..35ea1a5adc2c 100644
---- a/pkgs/by-name/au/autoprefixer/package.nix
-+++ b/pkgs/by-name/au/autoprefixer/package.nix
-@@ -63,6 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/postcss/autoprefixer/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     mainProgram = "autoprefixer";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.skohtv ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540882
+base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
