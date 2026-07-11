@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: 0.2.27 -> 0.2.30
-Date: Sat, 11 Jul 2026 09:14:51 +0000
-Message-ID: <540686.patch.1ddea48416ef@nixpkgs.nixlore.dev>
-In-Reply-To: <540686@nixpkgs.nixlore.dev>
-References: <540686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.catppuccin: fix build with matplotlib 3.11+
+Date: Sat, 11 Jul 2026 09:15:43 +0000
+Message-ID: <540569.c4944264592@nixpkgs.nixlore.dev>
+In-Reply-To: <540569@nixpkgs.nixlore.dev>
+References: <540569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540686/commits/1ddea48416ef1a9ffc7737f8fed6b7a79d945a5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540569#issuecomment-4944264592
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#540569](https://github.com/NixOS/nixpkgs/pull/540569)
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 7afe31d217b8..96e61506a5e8 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.2.27";
-+  version = "0.2.30";
- 
-   src = fetchFromGitHub {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sKw4BUPXMBjdKVuu0R707A44t+TzzFvo0DTDgkySMpo=";
-+    hash = "sha256-P+mqXeafWRtaaNKPAlAP5zjmzP51PazMAvWL0FZK7jk=";
-   };
- 
--  cargoHash = "sha256-YHk0IirDoDR9R/qgR8CT8zcgQuBlM+qlsy3Xy7GDBCg=";
-+  cargoHash = "sha256-SAmjBtRokZ9Qkz1DMXy1MZ2MCidXgWaMfhdTYXbLBQU=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540569`
+Commit: [`894acc94f63aae4b9483cf5d9f64c183398e2454`](https://github.com/NixOS/nixpkgs/commit/894acc94f63aae4b9483cf5d9f64c183398e2454) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/894acc94f63aae4b9483cf5d9f64c183398e2454..pull/540569/head))
+Merge: [`6e712207f9cec4162a77ae9f9d59e3ceca68f007`](https://github.com/NixOS/nixpkgs/commit/6e712207f9cec4162a77ae9f9d59e3ceca68f007)
+
+Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/29147313179/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- catppuccin-gtk
+- python313Packages.catppuccin
+- python314Packages.catppuccin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- catppuccin-gtk
+- python313Packages.catppuccin
+- python314Packages.catppuccin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- catppuccin-gtk
+- python313Packages.catppuccin
+- python314Packages.catppuccin
