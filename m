@@ -1,50 +1,103 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "Harish Rajagopal" <harish.rajagopals@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport 26.05] feishin: add override for web version
-Date: Sat, 11 Jul 2026 21:27:38 +0000
-Message-ID: <540860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feishin: add override for web version
+Date: Sat, 11 Jul 2026 21:27:39 +0000
+Message-ID: <540860.patch.443481a2f20d@nixpkgs.nixlore.dev>
+In-Reply-To: <540860@nixpkgs.nixlore.dev>
+References: <540860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540860/commits/443481a2f20d7c38d3daf6fe77c894d4ec9dbb64
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports https://github.com/NixOS/nixpkgs/pull/539062
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-(cherry picked from commit a9b06ca)
-
+(cherry picked from commit a9b06ca330b2c6f3c4dd206d5eb0c6f80e5fd539)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540860
-base-commit: 3d659618d7b44c2bf6df6e6fa7d547923a8f7b07
+ pkgs/by-name/fe/feishin/package.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+index f8a1a7ee214c..242b0cfa105b 100644
+--- a/pkgs/by-name/fe/feishin/package.nix
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -14,6 +14,7 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   nix-update-script,
++  webVersion ? false,
+ }:
+ let
+   pname = "feishin";
+@@ -34,6 +35,7 @@ buildNpmPackage {
+   inherit src;
+ 
+   npmConfigHook = pnpmConfigHook;
++  npmBuildScript = if webVersion then "build:web" else "build";
+ 
+   npmDeps = null;
+   pnpmDeps = fetchPnpmDeps {
+@@ -52,8 +54,8 @@ buildNpmPackage {
+   nativeBuildInputs = [
+     pnpm_10
+   ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && !webVersion) [ copyDesktopItems ]
++  ++ lib.optionals (stdenv.hostPlatform.isDarwin && !webVersion) [
+     darwin.autoSignDarwinBinariesHook
+     actool
+   ];
+@@ -73,7 +75,7 @@ buildNpmPackage {
+     ln -s ${dart-sass}/bin/dart-sass "$dir"/sass
+   '';
+ 
+-  postBuild = ''
++  postBuild = lib.optionalString (!webVersion) ''
+     cp -r ${electron.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
+@@ -88,14 +90,18 @@ buildNpmPackage {
+   installPhase = ''
+     runHook preInstall
+   ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++  + lib.optionalString webVersion ''
++    mkdir -p $out
++    cp -r out/web/* $out
++  ''
++  + lib.optionalString (stdenv.hostPlatform.isDarwin && !webVersion) ''
+     mkdir -p $out/{Applications,bin}
+     cp -r dist/**/Feishin.app $out/Applications/
+     makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin \
+       --prefix PATH : "${lib.makeBinPath [ mpv-unwrapped ]}" \
+       --set DISABLE_AUTO_UPDATES 1
+   ''
+-  + lib.optionalString stdenv.hostPlatform.isLinux ''
++  + lib.optionalString (stdenv.hostPlatform.isLinux && !webVersion) ''
+     mkdir -p $out/share/feishin
+ 
+     pushd dist/*-unpacked/
+@@ -126,7 +132,7 @@ buildNpmPackage {
+     runHook postInstall
+   '';
+ 
+-  desktopItems = [
++  desktopItems = lib.optionals (!webVersion) [
+     (makeDesktopItem {
+       name = "feishin";
+       desktopName = "Feishin";
+@@ -152,11 +158,11 @@ buildNpmPackage {
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.unix;
+-    mainProgram = "feishin";
+     maintainers = with lib.maintainers; [
+       BatteredBunny
+       onny
+       jlbribeiro
+     ];
+-  };
++  }
++  // lib.optionalAttrs (!webVersion) { mainProgram = "feishin"; };
+ }
