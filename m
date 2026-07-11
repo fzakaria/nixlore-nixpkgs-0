@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "S0AndS0" <strangerthanbland@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] prettier: use pnpm_10
-Date: Sat, 11 Jul 2026 23:16:18 +0000
-Message-ID: <540892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettier: use pnpm_10
+Date: Sat, 11 Jul 2026 23:16:19 +0000
+Message-ID: <540892.patch.c69e8838a97e@nixpkgs.nixlore.dev>
+In-Reply-To: <540892@nixpkgs.nixlore.dev>
+References: <540892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540892/commits/c69e8838a97e0e3f4f53dab354bcd4ab9b42b2d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529344.
+This _should_ address issue #529285 notice that pnpm_9 is EoL
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Victor Engmark <victor@engmark.name>
+(cherry picked from commit 94b4fde482a48b8eeae984f8cfc0e9550f4c45da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540892
-base-commit: 59aa06dc10a285d34807fc4340a28d0040d9f9d8
+ pkgs/by-name/pr/prettier/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+index 0f071d92102a..1baf32402fea 100644
+--- a/pkgs/by-name/pr/prettier/package.nix
++++ b/pkgs/by-name/pr/prettier/package.nix
+@@ -6,7 +6,7 @@
+   makeBinaryWrapper,
+   nodejs,
+   pnpmConfigHook,
+-  pnpm_9,
++  pnpm_10,
+   stdenv,
+   versionCheckHook,
+   yarn-berry,
+@@ -87,7 +87,7 @@ let
+     nativeBuildInputs = [
+       nodejs
+       pnpmConfigHook
+-      pnpm_9
++      pnpm_10
+     ];
+ 
+     patches = [
+@@ -102,9 +102,9 @@ let
+         patches
+         ;
+ 
+-      pnpm = pnpm_9;
++      pnpm = pnpm_10;
+       fetcherVersion = 3;
+-      hash = "sha256-WPsVL05rVku2YSbfjHX4/BoFM+qvIm4sZip7pISg0vA=";
++      hash = "sha256-S9d89o5GNUGLoc9SBe58qKmbPEdGj3PEnQN+eADG4SU=";
+     };
+ 
+     buildPhase = ''
