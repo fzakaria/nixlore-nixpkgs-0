@@ -1,62 +1,45 @@
 From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rayfish: init at 0.2.0
-Date: Sat, 11 Jul 2026 14:48:11 +0000
-Message-ID: <540771.patch.fb31373a49c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rayfish: 0.2.0 -> 0.3.0
+Date: Sat, 11 Jul 2026 14:48:12 +0000
+Message-ID: <540771.patch.7da78d9826fe@nixpkgs.nixlore.dev>
 In-Reply-To: <540771@nixpkgs.nixlore.dev>
 References: <540771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540771/commits/fb31373a49c54f629fce05420d8b905be5aac645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540771/commits/7da78d9826fe7882900be0fe1f1e9f0f92acc4a9
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rayfish/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ra/rayfish/package.nix
+ pkgs/by-name/ra/rayfish/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ra/rayfish/package.nix b/pkgs/by-name/ra/rayfish/package.nix
-new file mode 100644
-index 000000000000..446685b33ca2
---- /dev/null
+index 446685b33ca2..a563a43c8846 100644
+--- a/pkgs/by-name/ra/rayfish/package.nix
 +++ b/pkgs/by-name/ra/rayfish/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
+@@ -7,17 +7,19 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rayfish";
+-  version = "0.2.0";
++  version = "0.3.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rayfish";
+     repo = "rayfish";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y9XQt6HhGWXI7Uwpw4TjqMavqEE/+pa0gEhQ0Gh/SqM=";
++    hash = "sha256-YIkx0Vlc620x9SS1tFdJMF1RRXTebgSMxa9p7PfdrvM=";
+   };
+ 
+-  cargoHash = "sha256-mh4lGbI3GUH32vf0FwVqyh737gCM7nEphQJr1rQed48=";
++  cargoHash = "sha256-l5hH/r8bScDCbcB8nIMlcVlfa+0P4Z9v3yXtdZ2Zj+g=";
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rayfish";
-+  version = "0.2.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "rayfish";
-+    repo = "rayfish";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Y9XQt6HhGWXI7Uwpw4TjqMavqEE/+pa0gEhQ0Gh/SqM=";
-+  };
-+
-+  cargoHash = "sha256-mh4lGbI3GUH32vf0FwVqyh737gCM7nEphQJr1rQed48=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "P2P mesh VPN powered by iroh";
-+    longDescription = ''
-+      Rayfish is a peer-to-peer mesh VPN that lets your laptop, phone, server, and
-+      your friends' machines talk to each other as if they were all plugged into the
-+      same router, even when they're scattered across the world behind different NATs.
-+    '';
-+    homepage = "https://rayfish.xyz";
-+    changelog = "https://github.com/rayfish/rayfish/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ Br1ght0ne ];
-+    mainProgram = "rayfish";
-+  };
-+})
++  __darwinAllowLocalNetworking = true;
+ 
+   passthru.updateScript = nix-update-script { };
+ 
