@@ -1,44 +1,50 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] ookla-speedtest: drop `x86_64-darwin` support
-Date: Sun, 12 Jul 2026 18:46:23 +0000
-Message-ID: <541145.patch.7ab820a6398a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] obsidian: drop `x86_64-darwin` support
+Date: Sun, 12 Jul 2026 18:46:24 +0000
+Message-ID: <541145.patch.7fb2d061dac1@nixpkgs.nixlore.dev>
 In-Reply-To: <541145@nixpkgs.nixlore.dev>
 References: <541145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/7ab820a6398a5c54731ddf08366ab81b235707c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/7fb2d061dac1169ef2af753ef52f8019d5ede96e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oo/ookla-speedtest/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/ob/obsidian/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/oo/ookla-speedtest/package.nix b/pkgs/by-name/oo/ookla-speedtest/package.nix
-index ca3019ec8232..630338789e91 100644
---- a/pkgs/by-name/oo/ookla-speedtest/package.nix
-+++ b/pkgs/by-name/oo/ookla-speedtest/package.nix
-@@ -10,7 +10,7 @@ let
-   pname = "ookla-speedtest";
-   version = "1.2.0";
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index ba5471ecedf0..97ac4d8ed740 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -33,12 +33,11 @@ let
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
+-      "x86_64-darwin"
+       "aarch64-darwin"
+     ];
+   };
  
 -  srcs = rec {
 +  srcs = {
      x86_64-linux = fetchurl {
-       url = "https://install.speedtest.net/app/cli/${pname}-${version}-linux-x86_64.tgz";
-       sha256 = "sha256-VpBZbFT/m+1j+jcy+BigXbwtsZrTbtaPIcpfZNXP7rc=";
-@@ -27,11 +27,10 @@ let
-       url = "https://install.speedtest.net/app/cli/${pname}-${version}-linux-armhf.tgz";
-       sha256 = "sha256-5F/N672KGFVTU1Uz3QMtaxC8jGTu5BObEUe5wJg10I0=";
+       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+       hash = "sha256-/L4IsRHZwf2wm5wIlSsG4cgpxiFj66JYTEtOyFm+B50=";
+@@ -49,12 +48,10 @@ let
+       hash = "sha256-a8hye/27bXMdWvmgb1HW3nBhxoyQjIrotDqe03miAmA=";
      };
+ 
 -    x86_64-darwin = fetchurl {
 +    aarch64-darwin = fetchurl {
-       url = "https://install.speedtest.net/app/cli/${pname}-${version}-macosx-universal.tgz";
-       sha256 = "sha256-yfgZIUnryI+GmZmM7Ksc4UQUQEWQfs5vU89Qh39N5m8=";
+       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.dmg";
+       hash = "sha256-O4XBO0zlVRLobhcKfNKklOLbaVrIiMBgHhU8uFt3iBs=";
      };
+-
 -    aarch64-darwin = x86_64-darwin;
    };
- in
  
+   src =
