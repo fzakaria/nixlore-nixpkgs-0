@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 1.2.0-dev.1 -> 1.2.0-dev.2
-Date: Sun, 12 Jul 2026 19:41:03 +0000
-Message-ID: <541034.merged.1783885263@nixpkgs.nixlore.dev>
-In-Reply-To: <541034@nixpkgs.nixlore.dev>
-References: <541034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: build Quartz plugin on Darwin
+Date: Sun, 12 Jul 2026 19:43:31 +0000
+Message-ID: <540793.merged.1783885411@nixpkgs.nixlore.dev>
+In-Reply-To: <540793@nixpkgs.nixlore.dev>
+References: <540793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541034
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540793
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d1069829bf8c2e9e1ffe0a89a65bbc50b8375cc.
+Merged into staging as 023d279213f8396224ebb992ef8528c31204de70.
