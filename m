@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orioledb: 17.20 -> 18.1 (orioledb-postgres); beta16-pre-3 -> beta16 (orioledb)
-Date: Sun, 12 Jul 2026 20:50:51 +0000
-Message-ID: <541173.merged.1783889451@nixpkgs.nixlore.dev>
-In-Reply-To: <541173@nixpkgs.nixlore.dev>
-References: <541173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] firefox-beta-unwrapped: 152.0b10 -> 153.0b13; firefox-devedition-unwrapped: 152.0b1 -> 153.0b13
+Date: Sun, 12 Jul 2026 20:51:00 +0000
+Message-ID: <541193.c4952725770@nixpkgs.nixlore.dev>
+In-Reply-To: <541193@nixpkgs.nixlore.dev>
+References: <541193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541173
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541193#issuecomment-4952725770
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f14fa309796cc8f7dbcdefcf41db181a8d31c04.
+It's just a version bump that got superceded by this version bump! Do we really have to go through the ceremony of merging #530336 first?
+
+(Shoot, I'm just now noticing that b8, believe it or not, is not b3. That's embarrassing for me, but not much to be done about the master commit now that it's merged.)
