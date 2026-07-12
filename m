@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dpcontracts: fix tests
-Date: Sun, 12 Jul 2026 18:11:11 +0000
-Message-ID: <539321.merged.1783879871@nixpkgs.nixlore.dev>
-In-Reply-To: <539321@nixpkgs.nixlore.dev>
-References: <539321@nixpkgs.nixlore.dev>
+Subject: Re: vLLM: security issues: security issues < 0.24.0
+Date: Sun, 12 Jul 2026 20:23:10 +0000
+Message-ID: <539165.closed.1783887790@nixpkgs.nixlore.dev>
+In-Reply-To: <539165@nixpkgs.nixlore.dev>
+References: <539165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539321
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539165
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecda6e33ff723ff0cf61b5e5a22fd8b154b07a7e.
+Closed.
