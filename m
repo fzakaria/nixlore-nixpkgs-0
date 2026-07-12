@@ -1,95 +1,61 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.autobean-refactor: init at 0.3.1
-Date: Sun, 12 Jul 2026 00:55:10 +0000
-Message-ID: <540918.patch.015a25bf9b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <540918@nixpkgs.nixlore.dev>
-References: <540918@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_codegraph_0.9.9_=E2=86=92_1.4.1?=
+Date: Sun, 12 Jul 2026 00:55:17 +0000
+Message-ID: <540919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540918/commits/015a25bf9b1c68222fa46bd8d993b9fa7fbecd9c
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540919
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../autobean-refactor/default.nix             | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/autobean-refactor/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/autobean-refactor/default.nix b/pkgs/development/python-modules/autobean-refactor/default.nix
-new file mode 100644
-index 000000000000..2ed76faff0a1
---- /dev/null
-+++ b/pkgs/development/python-modules/autobean-refactor/default.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  lark,
-+  mako,
-+  nix-update-script,
-+  pdm-backend,
-+  pytest-benchmark,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  stringcase,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "autobean-refactor";
-+  version = "0.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SEIAROTg";
-+    repo = "autobean-refactor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VNqyr46yqOs5ynEfpD/FJKRljEpb9emqyNlL+w8jGmo=";
-+  };
-+
-+  build-system = [
-+    pdm-backend
-+  ];
-+
-+  dependencies = [
-+    lark
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    mako
-+    pytest-benchmark
-+    pytest-cov-stub
-+    pytestCheckHook
-+    stringcase
-+  ];
-+
-+  pythonImportsCheck = [ "autobean_refactor" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://autobean-refactor.readthedocs.io";
-+    description = "Ergonomic and losess beancount manipulation library";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ambroisie ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78a390a9fdd2..ed3ef8f31100 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1603,6 +1603,8 @@ self: super: with self; {
- 
-   autobean = callPackage ../development/python-modules/autobean { };
- 
-+  autobean-refactor = callPackage ../development/python-modules/autobean-refactor { };
-+
-   autocommand = callPackage ../development/python-modules/autocommand { };
- 
-   autodocsumm = callPackage ../development/python-modules/autodocsumm { };
+- Unstable (26.11)
+
+### Package name
+
+codegraph
+
+### Upstream version
+
+1.4.1
+
+### Nixpkgs version
+
+0.9.9
+
+### Changelog
+
+https://github.com/colbymchenry/codegraph/releases/tag/v1.4.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@blackheaven 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/540919
