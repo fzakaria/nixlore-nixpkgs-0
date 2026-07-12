@@ -1,53 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyturbojpeg: use finalAttrs
-Date: Sun, 12 Jul 2026 16:31:23 +0000
-Message-ID: <541098.patch.c186f8b3bd61@nixpkgs.nixlore.dev>
-In-Reply-To: <541098@nixpkgs.nixlore.dev>
-References: <541098@nixpkgs.nixlore.dev>
+Subject: Tracking: python3Packages.sqlalchemy<2.0 EOL
+Date: Sun, 12 Jul 2026 16:31:52 +0000
+Message-ID: <541099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541098/commits/c186f8b3bd6131e99584b6b8a05f781df7a14cb9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541099
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyturbojpeg/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Following https://github.com/NixOS/nixpkgs/pull/540310#issuecomment-4951745453, we should deprecate all EOL versions of SQLAlchemy. You can find an overview [on the download page of SQLAlchemy](https://www.sqlalchemy.org/download.html#relstatus). For nixpkgs, this means dropping the following packages:
 
-diff --git a/pkgs/development/python-modules/pyturbojpeg/default.nix b/pkgs/development/python-modules/pyturbojpeg/default.nix
-index 9477d48b5ea4..b797b99ce43c 100644
---- a/pkgs/development/python-modules/pyturbojpeg/default.nix
-+++ b/pkgs/development/python-modules/pyturbojpeg/default.nix
-@@ -10,7 +10,7 @@
-   replaceVars,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyturbojpeg";
-   version = "2.4.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "lilohuang";
-     repo = "PyTurboJPEG";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-LgUPcRBRjqKhg0SLaZiRG8/QoJxShSvAAmQsuHwfoZM=";
-   };
- 
-@@ -44,10 +44,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "turbojpeg" ];
- 
-   meta = {
--    changelog = "https://github.com/lilohuang/PyTurboJPEG/releases/tag/${src.tag}";
-+    changelog = "https://github.com/lilohuang/PyTurboJPEG/releases/tag/${finalAttrs.src.tag}";
-     description = "Python wrapper of libjpeg-turbo for decoding and encoding JPEG image";
-     homepage = "https://github.com/lilohuang/PyTurboJPEG";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+- `python313Packages.sqlalchemy_1_3`
+- `python313Packages.sqlalchemy_1_4`
+- `python314Packages.sqlalchemy_1_3`
+- `python314Packages.sqlalchemy_1_4`
+
+A quick `rg sqlalchemy_1_` yields these direct dependents:
+
+- `sqlalchemy_1_3`
+  - [x] [`maubot`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/maubot/default.nix) https://github.com/NixOS/nixpkgs/pull/541202
+  - [x] [`szurubooru.server`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/web-apps/szurubooru/server.nix) https://github.com/NixOS/nixpkgs/pull/543999
+- `sqlalchemy_1_4`
+  - [x] [`androguard`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/androguard/default.nix) #509582
+  - [x] [`basicswap`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ba/basicswap/package.nix) #544209
+  - [x] [`codechecker`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/co/codechecker/package.nix) https://github.com/NixOS/nixpkgs/pull/535237
+  - [x] [`diffoscope`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/di/diffoscope/package.nix) #509582
+  - [x] [`fdroidserver`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/fd/fdroidserver/package.nix) #509582
+  - [ ] [`irrd`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ir/irrd/package.nix) Upstream issue: irrdnet/irrd#1107
+  - [x] [`pacu`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/pa/pacu/package.nix) https://github.com/NixOS/nixpkgs/pull/543083
+  - [x] [`pyca`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/py/pyca/package.nix) https://github.com/NixOS/nixpkgs/pull/547677
+  - [x] [`pyfa`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/py/pyfa/package.nix) https://github.com/NixOS/nixpkgs/pull/565982
+  - [x] [`quark-engine`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/qu/quark-engine/package.nix) #509582
+  - [x] [`szurubooru.server`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/web-apps/szurubooru/server.nix) https://github.com/NixOS/nixpkgs/pull/532402 #554949
+
+We should at least mark these insecure for the next release (26.11) if these drops are not done yet by then.
+
+See also #528120, cc @pbsds
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541099
