@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] picocom: add myself as maintainer
-Date: Sun, 12 Jul 2026 21:09:22 +0000
-Message-ID: <541200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picocom: add myself as maintainer
+Date: Sun, 12 Jul 2026 21:09:23 +0000
+Message-ID: <541200.patch.e23b6da0a78a@nixpkgs.nixlore.dev>
+In-Reply-To: <541200@nixpkgs.nixlore.dev>
+References: <541200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541200/commits/e23b6da0a78a3285450bdefc9faf888efe777cd1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539741.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fe257763bd4fa5fadbdbc9d1bd3ca4a304a95b0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541200
-base-commit: 653340dc1d9427d23d15526c5d9a0418abe85d68
+ pkgs/by-name/pi/picocom/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/pi/picocom/package.nix b/pkgs/by-name/pi/picocom/package.nix
+index bca2dbd1f25d..38766e468d92 100644
+--- a/pkgs/by-name/pi/picocom/package.nix
++++ b/pkgs/by-name/pi/picocom/package.nix
+@@ -61,5 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+     mainProgram = "picocom";
++    maintainers = [ lib.maintainers.ninelore ];
+   };
+ })
