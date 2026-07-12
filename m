@@ -1,19 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nordvpn: init module
-Date: Sun, 12 Jul 2026 18:42:02 +0000
-Message-ID: <538312.r4680572464@nixpkgs.nixlore.dev>
-In-Reply-To: <538312@nixpkgs.nixlore.dev>
-References: <538312@nixpkgs.nixlore.dev>
+Subject: Re: nixos/discourse: discourse-assets-2026.1.4 build fails with "mini_racer_extension.so: undefined symbol: _ZN6icu_788ByteSink15GetAppendBufferEiiPciPi"
+Date: Sun, 12 Jul 2026 20:10:28 +0000
+Message-ID: <538128.c4952599195@nixpkgs.nixlore.dev>
+In-Reply-To: <538128@nixpkgs.nixlore.dev>
+References: <538128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538312#pullrequestreview-4680572464
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538128#issuecomment-4952599195
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I opened a PR with a fix, please have a look.
 
-LGTM
+>Building the discourse package itself goes fine (nix build nixpkgs#discourse).
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+You're probably building a version that doesn't include the commit mentioned above. `nix build github:nixos/nixpkgs/nixos-26.05#discourse.assets` does fail.
