@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.svg-path: 7.0 -> 7.1
-Date: Sun, 12 Jul 2026 23:10:35 +0000
-Message-ID: <541242.patch.9b93a10cd1f6@nixpkgs.nixlore.dev>
-In-Reply-To: <541242@nixpkgs.nixlore.dev>
-References: <541242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 4.0 -> 4.1
+Date: Sun, 12 Jul 2026 23:12:59 +0000
+Message-ID: <541230.c4953157410@nixpkgs.nixlore.dev>
+In-Reply-To: <541230@nixpkgs.nixlore.dev>
+References: <541230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541242/commits/9b93a10cd1f6c1afe8751675c1db7eb61711ddfa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541230#issuecomment-4953157410
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/svg-path/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/svg-path/default.nix b/pkgs/development/python-modules/svg-path/default.nix
-index 36ce74b5fd1b..6ccbbf7b3229 100644
---- a/pkgs/development/python-modules/svg-path/default.nix
-+++ b/pkgs/development/python-modules/svg-path/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "svg.path";
--  version = "7.0";
-+  version = "7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "regebro";
-     repo = "svg.path";
-     tag = version;
--    hash = "sha256-x1u56O3HilA7Zmkrsot6Nh9E1e88qHwYnk1ySs08tbQ=";
-+    hash = "sha256-1dHswQLJnpOINyMub0U95FLoN/CML04sVPCm6nZBU4o=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 541230`
+Commit: [`6692a57d756f38df999f55677499298939e87e98`](https://github.com/NixOS/nixpkgs/commit/6692a57d756f38df999f55677499298939e87e98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6692a57d756f38df999f55677499298939e87e98..pull/541230/head))
+Merge: [`5aa7f6c0bc2af72a4057b7f259d4784598b8c544`](https://github.com/NixOS/nixpkgs/commit/5aa7f6c0bc2af72a4057b7f259d4784598b8c544)
+
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/29212870221
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qtscrcpy
+- scrcpy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qtscrcpy
+- scrcpy
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scrcpy
