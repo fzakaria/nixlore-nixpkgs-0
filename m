@@ -1,65 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libseccomp: 2.6.0 -> 2.6.1
-Date: Sun, 12 Jul 2026 18:31:31 +0000
-Message-ID: <541136.patch.5a147b95c691@nixpkgs.nixlore.dev>
-In-Reply-To: <541136@nixpkgs.nixlore.dev>
-References: <541136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fastmail-desktop: 1.3.0 -> 1.4.0
+Date: Sun, 12 Jul 2026 18:34:20 +0000
+Message-ID: <541135.c4952300173@nixpkgs.nixlore.dev>
+In-Reply-To: <541135@nixpkgs.nixlore.dev>
+References: <541135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541136/commits/5a147b95c69153d76ae3d4422123ad9717af1039
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541135#issuecomment-4952300173
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/seccomp/libseccomp/releases/tag/v2.6.1
----
- pkgs/by-name/li/libseccomp/package.nix | 23 ++---------------------
- 1 file changed, 2 insertions(+), 21 deletions(-)
+@nekowinston wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libseccomp/package.nix b/pkgs/by-name/li/libseccomp/package.nix
-index 222bda60e16a..64677eb94051 100644
---- a/pkgs/by-name/li/libseccomp/package.nix
-+++ b/pkgs/by-name/li/libseccomp/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   getopt,
-   util-linuxMinimal,
-   which,
-@@ -13,31 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libseccomp";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   src = fetchurl {
-     url = "https://github.com/seccomp/libseccomp/releases/download/v${finalAttrs.version}/libseccomp-${finalAttrs.version}.tar.gz";
--    hash = "sha256-g7YIUjLRWIw3ncm5yuR7s3QHzyYubnSZPGG6ctKnhNw=";
-+    hash = "sha256-UB9mxmciXVN5G5fh18+Fq3ZMKX0EiB9g849FHEsO4b4=";
-   };
- 
--  patches = [
--    # Remove when version > 2.6.0
--    # Fixes test failures on big-endian archs
--    (fetchpatch {
--      name = "0001-libseccomp-remove-fuzzer-from-test-62-sim-arch_transactions.patch";
--      url = "https://github.com/seccomp/libseccomp/commit/2f0f3b0e9121720108431c5d054164016f476230.patch";
--      hash = "sha256-AKAQyALJlLgxnS23OEoqfyDswp0kU2vmja5ohgvFojw=";
--    })
--
--    # Remove when version > 2.6.0
--    # Fixes OOB reads & tests on musl
--    (fetchpatch {
--      name = "0002-libseccomp-fix-seccomp_export_bpf_mem-out-of-bounds-read.patch";
--      url = "https://github.com/seccomp/libseccomp/commit/dd759e8c4f5685b526638fba9ec4fc24c37c9aec.patch";
--      hash = "sha256-TdfQ5T8FrGE6+P24MIi9rKSC3fQu/Jlr4bsFiJd4yVY=";
--    })
--  ];
--
-   outputs = [
-     "out"
-     "lib"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nekowinston is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
