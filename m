@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_displaycal:_3.9.17_=E2=86=92_3.9.18?=
+Subject: Re: [PATCH 0/1] terraform-providers.ubiquiti-community_unifi: 0.54.0 -> 0.55.0
 Date: Sun, 12 Jul 2026 21:44:05 +0000
-Message-ID: <540755.merged.1783892645@nixpkgs.nixlore.dev>
-In-Reply-To: <540755@nixpkgs.nixlore.dev>
-References: <540755@nixpkgs.nixlore.dev>
+Message-ID: <541049.merged.1783892645@nixpkgs.nixlore.dev>
+In-Reply-To: <541049@nixpkgs.nixlore.dev>
+References: <541049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540755
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541049
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7268138636ccc3a56d66645ac2561970716d4b05.
+Merged into master as 4707ed11cace1d75ddb36c5df663846af896b38a.
