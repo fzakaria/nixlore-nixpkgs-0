@@ -1,46 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Eason20000" <Eason20000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picgo: 2.5.3 -> 3.0.1
-Date: Sun, 12 Jul 2026 13:26:13 +0000
-Message-ID: <541039.patch.526b17fc09b1@nixpkgs.nixlore.dev>
-In-Reply-To: <541039@nixpkgs.nixlore.dev>
-References: <541039@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gnomeExtensions.app-grid-wizard_10_=E2=86=92_13?=
+Date: Sun, 12 Jul 2026 13:26:44 +0000
+Message-ID: <541040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541039/commits/526b17fc09b1c47dffc2be8584b3c67f8f13fcec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541040
+X-GitHub-Login: Eason20000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
-index 6692f1434b70..8f8a7c2a9de2 100644
---- a/pkgs/by-name/pi/picgo/package.nix
-+++ b/pkgs/by-name/pi/picgo/package.nix
-@@ -18,20 +18,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "picgo";
--  version = "2.5.3";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Molunerfinn";
-     repo = "PicGo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4Ih7PPBo6scJoUS8yTAR0iyG5vxNc/c0CCw5FGaIbHM=";
-+    hash = "sha256-uxgrtuxcIlwCuz3X2hL0ZSpq8hMA4JxQD8ibNFw+35g=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) version src;
-     inherit pnpm;
-     pname = "picgo";
--    hash = "sha256-tILvWDoHAN5XT1F/cJYgfeMzowuO/fhiughI+0FvHzc=";
-+    hash = "sha256-a08WFoWcjo0mV1eu8oOQgbOiu/xfpoMxx3v17Eltsbk=";
-     fetcherVersion = 3; # lockfileVersion 9.0 corresponds to fetcherVersion 3
-   };
- 
+- Unstable (26.11)
+
+### Package name
+
+gnomeExtensions.app-grid-wizard
+
+### Upstream version
+
+13
+
+### Nixpkgs version
+
+10
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541040
