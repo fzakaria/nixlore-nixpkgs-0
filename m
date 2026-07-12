@@ -1,15 +1,19 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: document when newer builtins become usable
-Date: Sun, 12 Jul 2026 15:50:02 +0000
-Message-ID: <537279.c4951798487@nixpkgs.nixlore.dev>
-In-Reply-To: <537279@nixpkgs.nixlore.dev>
-References: <537279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.54.0 -> 2.55.0
+Date: Sun, 12 Jul 2026 16:38:24 +0000
+Message-ID: <537119.r4680389917@nixpkgs.nixlore.dev>
+In-Reply-To: <537119@nixpkgs.nixlore.dev>
+References: <537119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#issuecomment-4951798487
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537119#pullrequestreview-4680389917
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see https://github.com/NixOS/nixpkgs/issues/369215#issuecomment-4951619664 and #541081, which will make the content of the present PR be needed to change
+Approved.
+
+Diff lgtm and the new fsmonitor support on Linux appears to be working 🥳️
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
