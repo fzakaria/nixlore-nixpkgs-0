@@ -1,25 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Sun, 12 Jul 2026 17:29:15 +0000
-Message-ID: <541022.rc3566771427@nixpkgs.nixlore.dev>
-In-Reply-To: <541022@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix-cli: fix build
+Date: Sun, 12 Jul 2026 17:32:23 +0000
+Message-ID: <540730.r4680469519@nixpkgs.nixlore.dev>
+In-Reply-To: <540730@nixpkgs.nixlore.dev>
+References: <540730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3566771427
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540730#pullrequestreview-4680469519
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
-> @@ -29,6 +29,12 @@ buildPythonPackage rec {
->      six
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace test/test_client.py \
-> +      --replace-fail "import pkg_resources  # part of setuptools" "from importlib.metadata import version as distribution_version" \
-> +      --replace-fail 'pkg_resources.require("mwclient")[0].version' 'distribution_version("mwclient")'
+Approved.
 
-Please open an upstream PR with this change and link to it in a comment.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
