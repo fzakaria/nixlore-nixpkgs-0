@@ -1,30 +1,50 @@
-From: "faukah" <fau@faukah.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rumdl: add faukah to maintainers
-Date: Sun, 12 Jul 2026 14:58:23 +0000
-Message-ID: <541068.patch.94850e563aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <541068@nixpkgs.nixlore.dev>
-References: <541068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llama-swap: add `loadModels` option
+Date: Sun, 12 Jul 2026 15:01:53 +0000
+Message-ID: <541069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541068/commits/94850e563aa659b8d485ed21f76b4b25772fa4bf
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541069
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rumdl/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
+Requires:
+- [x] #541027
+- [x] #541066
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 60239541b301..4b0e4a286dc7 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -76,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       kachick
-       hasnep
-+      faukah
-     ];
-     mainProgram = "rumdl";
-     platforms = with lib.platforms; unix ++ windows;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541069
+base-commit: 2237b000c9621c980a307a20ca9f8460e68f54cc
