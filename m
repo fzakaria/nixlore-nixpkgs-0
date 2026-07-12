@@ -1,17 +1,20 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backrest: 1.13.0 -> 1.14.1
-Date: Sun, 12 Jul 2026 17:01:05 +0000
-Message-ID: <540998.r4680422390@nixpkgs.nixlore.dev>
-In-Reply-To: <540998@nixpkgs.nixlore.dev>
-References: <540998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] backrest.services.default: init
+Date: Sun, 12 Jul 2026 17:01:10 +0000
+Message-ID: <541020.rc3566726983@nixpkgs.nixlore.dev>
+In-Reply-To: <541020.patch.7139f9d95006@nixpkgs.nixlore.dev>
+References: <541020@nixpkgs.nixlore.dev> <541020.patch.7139f9d95006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540998#pullrequestreview-4680422390
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541020#discussion_r3566726983
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/backrest/config.json b/nixos/tests/backrest/config.json
+> @@ -0,0 +1,22 @@
+> +{
+> +    "version": 6,
 
-Reviewed-by: alexandru0-dev <alexandru0-dev@users.noreply.github.com>
+This could be fragile, maybe an update script can auto generate this.
