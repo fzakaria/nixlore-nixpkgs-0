@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 0.9.34 -> 1.1.2
-Date: Sun, 12 Jul 2026 11:12:02 +0000
-Message-ID: <540661.c4950961199@nixpkgs.nixlore.dev>
-In-Reply-To: <540661@nixpkgs.nixlore.dev>
-References: <540661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: 0.4.0-devel3-unstable-2026-06-27 -> 0.4.0-devel3-unstable-2026-07-11
+Date: Sun, 12 Jul 2026 11:12:04 +0000
+Message-ID: <540959.c4950961302@nixpkgs.nixlore.dev>
+In-Reply-To: <540959@nixpkgs.nixlore.dev>
+References: <540959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540661#issuecomment-4950961199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540959#issuecomment-4950961302
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
