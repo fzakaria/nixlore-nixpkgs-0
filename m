@@ -1,53 +1,55 @@
-From: "accelbread" <accelbread@users.noreply.github.com>
+From: "Archit Gupta" <archit@accelbread.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/btrfs: add crypto modules only for kernel < 7.0
-Date: Sun, 12 Jul 2026 03:57:15 +0000
-Message-ID: <540943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/btrfs: add crypto modules only for kernel < 7.0
+Date: Sun, 12 Jul 2026 03:57:16 +0000
+Message-ID: <540943.patch.51db4787a662@nixpkgs.nixlore.dev>
+In-Reply-To: <540943@nixpkgs.nixlore.dev>
+References: <540943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540943/commits/51db4787a66289f5c6431a59962d62622d6a8d01
 X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since kernel 7.0 BTRFS uses the kernel crypto library API, and no longer depends on the traditional crypto API.
-
-This PR makes adding the hashing kmods to the availableKernelModules only happen for older kernel versions.
-
-Doing so enables using newer kernels that do not have those modules built/enabled.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since kernel 7.0 BTRFS uses the kernel crypto library API, and no longer
+depends on the traditional crypto API.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540943
-base-commit: ae5a647edea91d18778097d9dea9ce7a8219988c
+ nixos/modules/tasks/filesystems/btrfs.nix | 24 +++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+index 1cff79f887b6..e3f3fe29e3ae 100644
+--- a/nixos/modules/tasks/filesystems/btrfs.nix
++++ b/nixos/modules/tasks/filesystems/btrfs.nix
+@@ -85,16 +85,20 @@ in
+ 
+     (mkIf inInitrd {
+       boot.initrd.kernelModules = [ "btrfs" ];
+-      boot.initrd.availableKernelModules = [
+-        "crc32c"
+-      ]
+-      ++ optionals (config.boot.kernelPackages.kernel.kernelAtLeast "5.5") [
+-        # The canonical names of these modules are not very stable, so use the algorithm names that the btrfs module expects.
+-        # See: https://github.com/torvalds/linux/blob/v6.19-rc1/fs/btrfs/super.c#L2705-L2708
+-        "xxhash64"
+-        "sha256" # Should be baked into our kernel, just to be sure
+-        "blake2b-256"
+-      ];
++      boot.initrd.availableKernelModules = (
++        mkIf (config.boot.kernelPackages.kernel.kernelOlder "7.0") (
++          [
++            "crc32c"
++          ]
++          ++ optionals (config.boot.kernelPackages.kernel.kernelAtLeast "5.5") [
++            # The canonical names of these modules are not very stable, so use the algorithm names that the btrfs module expects.
++            # See: https://github.com/torvalds/linux/blob/v6.19-rc1/fs/btrfs/super.c#L2705-L2708
++            "xxhash64"
++            "sha256" # Should be baked into our kernel, just to be sure
++            "blake2b-256"
++          ]
++        )
++      );
+ 
+       boot.initrd.extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
+         copy_bin_and_libs ${pkgs.btrfs-progs}/bin/btrfs
