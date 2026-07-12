@@ -1,19 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-devedition-unwrapped: 152.0b3 -> 153.0b11
-Date: Sun, 12 Jul 2026 19:07:22 +0000
-Message-ID: <540902.r4680613260@nixpkgs.nixlore.dev>
-In-Reply-To: <540902@nixpkgs.nixlore.dev>
-References: <540902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Fix sage build on darwin+aarch64
+Date: Sun, 12 Jul 2026 19:07:28 +0000
+Message-ID: <540948.r4680613404@nixpkgs.nixlore.dev>
+In-Reply-To: <540948@nixpkgs.nixlore.dev>
+References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540902#pullrequestreview-4680613260
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948#pullrequestreview-4680613404
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Approving the `buildMozillaMach` changes.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+The PR's base branch is set to `release-26.05`, but at least 10000 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `release-26.05` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/release-26.05 HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto e6d53f7285670deed92664195e695e9a1f212331 310abee38d35f097eb532575d45a037fb4ccaf62
+  git push --force-with-lease
+  ```
