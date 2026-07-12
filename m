@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ratpoison: 1.4.9 -> 1.4.10-beta
-Date: Sun, 12 Jul 2026 15:23:31 +0000
-Message-ID: <517628.rc3566573214@nixpkgs.nixlore.dev>
-In-Reply-To: <517628.patch.04de1ced554c@nixpkgs.nixlore.dev>
-References: <517628@nixpkgs.nixlore.dev> <517628.patch.04de1ced554c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mypy_1.19.1_=E2=86=92_2.1.0?=
+Date: Sun, 12 Jul 2026 20:57:03 +0000
+Message-ID: <517617.c4952744423@nixpkgs.nixlore.dev>
+In-Reply-To: <517617@nixpkgs.nixlore.dev>
+References: <517617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517628#discussion_r3566573214
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517617#issuecomment-4952744423
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-
-Please run `nixfmt` on this file so it passes CI
+2.1.0 is in the master now
