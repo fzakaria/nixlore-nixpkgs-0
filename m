@@ -1,42 +1,73 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.20.0 -> 29.26.1
-Date: Sun, 12 Jul 2026 22:42:14 +0000
-Message-ID: <541237.c4953064719@nixpkgs.nixlore.dev>
-In-Reply-To: <541237@nixpkgs.nixlore.dev>
-References: <541237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dblatex: use default python3
+Date: Sun, 12 Jul 2026 22:45:45 +0000
+Message-ID: <541222.c4953075297@nixpkgs.nixlore.dev>
+In-Reply-To: <541222@nixpkgs.nixlore.dev>
+References: <541222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541237#issuecomment-4953064719
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541222#issuecomment-4953075297
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 541237`
-Commit: [`ec457e97c96e0c307aff1160fb7cbef5c6a019ae`](https://github.com/NixOS/nixpkgs/commit/ec457e97c96e0c307aff1160fb7cbef5c6a019ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec457e97c96e0c307aff1160fb7cbef5c6a019ae..pull/541237/head))
-Merge: [`c28bd6afaba1388faf8220cea48002b4d1f8b50c`](https://github.com/NixOS/nixpkgs/commit/c28bd6afaba1388faf8220cea48002b4d1f8b50c)
-
-Triggered by @wrench-exile-legacy (280737824)
-Logs: https://github.com/wrench-exile-legacy/nixpkgs-review-gha/actions/runs/29211871842/attempts/1
+Command: `nixpkgs-review pr 541222`
+Commit: `52ad4c068369d880726fa61b29516b6f6ab61356`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- oh-my-posh
+  :x: 1 package failed to build:
+
+- dia
+
+  :white_check_mark: 19 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- auto-multiple-choice
+- clevis
+- dblatex
+- dblatexFull
+- denemo
+- disorderfs
+- frescobaldi
+- rep (kakounePlugins.rep)
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- luksmeta
+- python313Packages.jianpu-ly
+- python314Packages.jianpu-ly
+- solfege
+- tang
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- oh-my-posh
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- oh-my-posh
+dia
+<pre>      |              ^~~~~
+[502/573] Linking target app/libdiaapp.so
+[503/573] Linking target plug-ins/wmf/libwmf_filter.so
+[504/573] Linking target plug-ins/python/libpython_plugin.so
+[505/573] Linking target plug-ins/libcairo_filter.so
+[506/573] Linking target plug-ins/layout/liblayout_filter.so
+[507/573] Linking target plug-ins/libcgm_filter.so
+[508/573] Linking target plug-ins/xslt/libxslt_filter.so
+[509/573] Linking target plug-ins/libdrs_filter.so
+[510/573] Merging translations for data/org.gnome.Dia.desktop
+[511/573] Merging translations for data/org.gnome.Dia.metainfo.xml
+[512/573] Compiling C object plug-ins/libvdx_filter.so.p/vdx_vdx-xml.c.o
+../plug-ins/vdx/vdx-xml.c: In function &#x27;vdx_write_object&#x27;:
+../plug-ins/vdx/vdx-xml.c:3428:28: warning: variable &#x27;vdxText&#x27; set but not used [-Wunused-but-set-variable]
+ 3428 |     const struct vdx_Text *vdxText;
+      |                            ^~~~~~~
+../plug-ins/vdx/vdx-xml.c:3421:30: warning: variable &#x27;vdxShapes&#x27; set but not used [-Wunused-but-set-variable]
+ 3421 |     const struct vdx_Shapes *vdxShapes;
+      |                              ^~~~~~~~~
+ninja: build stopped: subcommand failed.</pre>
