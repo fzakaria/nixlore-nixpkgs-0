@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] libretro.flycast: 0-unstable-2026-06-26 -> 0-unstable-2026-07-10
-Date: Sun, 12 Jul 2026 04:37:20 +0000
-Message-ID: <540948.patch.d03baf9dac59@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] mona-sans: 2.0.23 -> 2.0.27
+Date: Sun, 12 Jul 2026 04:37:21 +0000
+Message-ID: <540948.patch.b190770adaf5@nixpkgs.nixlore.dev>
 In-Reply-To: <540948@nixpkgs.nixlore.dev>
 References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/d03baf9dac5995badf7259e5630894d69d4a85f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/b190770adaf5871c9fd46fc96c7cec56af0614ca
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
+ pkgs/by-name/mo/mona-sans/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 9ab9835acaae..d7c4f0b6a0c4 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2026-06-26";
-+  version = "0-unstable-2026-07-10";
+diff --git a/pkgs/by-name/mo/mona-sans/package.nix b/pkgs/by-name/mo/mona-sans/package.nix
+index d8cd9f825040..409276105da9 100644
+--- a/pkgs/by-name/mo/mona-sans/package.nix
++++ b/pkgs/by-name/mo/mona-sans/package.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mona-sans";
+-  version = "2.0.23";
++  version = "2.0.27";
+ 
+   outputs = [
+     "out"
+@@ -15,10 +15,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   ];
  
    src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "7ec978e8521f75427ad38eb8f8f4f3cabaa891d0";
--    hash = "sha256-3ChQnJP6xI/Wd3BOlkauTYCNQz1MjSHk0lDmjX+Iugg=";
-+    rev = "f09d1f22ef8d199b8b7a2395d0b46774e08a58c2";
-+    hash = "sha256-labl5MPpBNkg/M95WzJgiKVdvHJDN6jeFSLsHg5+G78=";
-     fetchSubmodules = true;
+-    rev = finalAttrs.version;
+     owner = "github";
+     repo = "mona-sans";
+-    sha256 = "sha256-VBbn59v1EqP2cEDqna5vSz/uSgFHmF97bsAHyOBbRt0=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-P5Dy38iS0Cly+Rcjg3EQSZozvdfsXwa6yz+IdgrSq4M=";
    };
  
+   nativeBuildInputs = [ installFonts ];
