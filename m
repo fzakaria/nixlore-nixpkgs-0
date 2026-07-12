@@ -1,41 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] scalapack: drop obsolete `broken`
-Date: Sun, 12 Jul 2026 22:01:55 +0000
-Message-ID: <541220.patch.15848340b5b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ccl: drop obsolete `broken`
+Date: Sun, 12 Jul 2026 22:01:56 +0000
+Message-ID: <541220.patch.f861a3908b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <541220@nixpkgs.nixlore.dev>
 References: <541220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541220/commits/15848340b5b324a53904845bd7de44236fbb25c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541220/commits/f861a3908b3eeac0f684f2a978a924da1ed8955d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scalapack/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/compilers/ccl/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scalapack/package.nix b/pkgs/by-name/sc/scalapack/package.nix
-index fafc948ba4f6..aab733638a17 100644
---- a/pkgs/by-name/sc/scalapack/package.nix
-+++ b/pkgs/by-name/sc/scalapack/package.nix
-@@ -61,9 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mpi
-   ];
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+index 8754458b76f8..665b7ebdbe32 100644
+--- a/pkgs/development/compilers/ccl/default.nix
++++ b/pkgs/development/compilers/ccl/default.nix
+@@ -105,8 +105,6 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" ];
  
--  # xslu and xsllt tests seem to time out on x86_64-darwin.
--  # this line is left so those who force installation on x86_64-darwin can still build
--  doCheck = !(stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isDarwin);
-+  doCheck = true;
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-@@ -93,7 +91,5 @@ stdenv.mkDerivation (finalAttrs: {
-       markuskowa
-       gdinh
-     ];
--    # xslu and xsllt tests fail on x86 darwin
--    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64;
-   };
- })
+   meta = {
+-    # assembler failures during build, x86_64-darwin broken since 2020-10-14
+-    broken = (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
+     description = "Clozure Common Lisp";
+     homepage = "https://ccl.clozure.com/";
+     license = lib.licenses.asl20;
