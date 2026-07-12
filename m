@@ -1,17 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] types.path.check: Avoid derivation instantiation
-Date: Sun, 12 Jul 2026 07:52:28 +0000
-Message-ID: <540399.r4679651837@nixpkgs.nixlore.dev>
-In-Reply-To: <540399@nixpkgs.nixlore.dev>
-References: <540399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-continuwuity: 0.5.10 -> 26.6.1
+Date: Sun, 12 Jul 2026 09:04:05 +0000
+Message-ID: <540449.c4950619365@nixpkgs.nixlore.dev>
+In-Reply-To: <540449@nixpkgs.nixlore.dev>
+References: <540449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540399#pullrequestreview-4679651837
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540449#issuecomment-4950619365
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+Patch release came out! Still validating on my system...
