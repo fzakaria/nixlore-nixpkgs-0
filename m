@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live-server: 0.11.0 -> 0.11.1
-Date: Sun, 12 Jul 2026 15:48:09 +0000
-Message-ID: <540951.merged.1783871289@nixpkgs.nixlore.dev>
-In-Reply-To: <540951@nixpkgs.nixlore.dev>
-References: <540951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 9.0.5 -> 9.0.6
+Date: Sun, 12 Jul 2026 15:55:18 +0000
+Message-ID: <540922.r4680330064@nixpkgs.nixlore.dev>
+In-Reply-To: <540922@nixpkgs.nixlore.dev>
+References: <540922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540951
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540922#pullrequestreview-4680330064
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5404c134fd2a119addaf62f1986c3e3816b6dcc5.
+Approved.
+
+I built with the checks and run it locally. All looks good.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
