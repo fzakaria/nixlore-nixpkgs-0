@@ -1,50 +1,50 @@
-From: "Emily" <vcs@emily.moe>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] obsidian: drop `x86_64-darwin` support
+Subject: [PATCH 0/1] pdal: 2.9.3 -> 2.10.2
 Date: Sun, 12 Jul 2026 18:46:24 +0000
-Message-ID: <541145.patch.7fb2d061dac1@nixpkgs.nixlore.dev>
-In-Reply-To: <541145@nixpkgs.nixlore.dev>
-References: <541145@nixpkgs.nixlore.dev>
+Message-ID: <541146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/7fb2d061dac1169ef2af753ef52f8019d5ede96e
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541146
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obsidian/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+- Diff: https://github.com/PDAL/PDAL/compare/2.9.3...2.10.2
+- Closes https://github.com/NixOS/nixpkgs/issues/541085
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index ba5471ecedf0..97ac4d8ed740 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -33,12 +33,11 @@ let
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
--      "x86_64-darwin"
-       "aarch64-darwin"
-     ];
-   };
- 
--  srcs = rec {
-+  srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
-       hash = "sha256-/L4IsRHZwf2wm5wIlSsG4cgpxiFj66JYTEtOyFm+B50=";
-@@ -49,12 +48,10 @@ let
-       hash = "sha256-a8hye/27bXMdWvmgb1HW3nBhxoyQjIrotDqe03miAmA=";
-     };
- 
--    x86_64-darwin = fetchurl {
-+    aarch64-darwin = fetchurl {
-       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.dmg";
-       hash = "sha256-O4XBO0zlVRLobhcKfNKklOLbaVrIiMBgHhU8uFt3iBs=";
-     };
--
--    aarch64-darwin = x86_64-darwin;
-   };
- 
-   src =
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541146
+base-commit: 994435fc50e2eeb1d164ee6e45a2b30d4e4d84cc
