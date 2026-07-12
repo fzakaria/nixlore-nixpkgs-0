@@ -1,12 +1,12 @@
 From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: revert accursed curl patch from nix too
-Date: Sun, 12 Jul 2026 12:40:41 +0000
-Message-ID: <537234.closed.1783860041@nixpkgs.nixlore.dev>
-In-Reply-To: <537234@nixpkgs.nixlore.dev>
-References: <537234@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2026 12:40:52 +0000
+Message-ID: <537230.closed.1783860052@nixpkgs.nixlore.dev>
+In-Reply-To: <537230@nixpkgs.nixlore.dev>
+References: <537230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537230
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
