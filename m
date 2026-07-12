@@ -1,66 +1,51 @@
-From: "Quentin Frey" <51170829+Limosine@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vnote: 3.20.1 -> 4.1.1
-Date: Sun, 12 Jul 2026 15:03:03 +0000
-Message-ID: <541070.patch.1a03eba4056a@nixpkgs.nixlore.dev>
-In-Reply-To: <541070@nixpkgs.nixlore.dev>
-References: <541070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.pathfindR: remove broken patch
+Date: Sun, 12 Jul 2026 15:04:09 +0000
+Message-ID: <541071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541070/commits/1a03eba4056a5608a31ef5b38796447ca61edf95
-X-GitHub-Login: Limosine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541071
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vn/vnote/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Targeting https://github.com/NixOS/nixpkgs/pull/539315
 
-diff --git a/pkgs/by-name/vn/vnote/package.nix b/pkgs/by-name/vn/vnote/package.nix
-index 9813e92ec1ea..a6a94ca4ef3c 100644
---- a/pkgs/by-name/vn/vnote/package.nix
-+++ b/pkgs/by-name/vn/vnote/package.nix
-@@ -5,27 +5,21 @@
-   fetchpatch,
-   cmake,
-   qt6,
-+  qt6Packages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vnote";
--  version = "3.20.1";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "vnotex";
-     repo = "vnote";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Ukik02qP7a86dgBTghD9wGKGpXkdGdxczg01APtcOAM=";
-+    hash = "sha256-N7vH6nEA8RI/HyPslzBLEUzdh1WHPwZ7UxUtQ7O4mxU=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/vnotex/vnote/commit/7c59d0d061d30f8f1f57eab855b73d3b1f452df1.patch";
--      hash = "sha256-gt2JDO9kGR/bjTtqTaAdHDHm9UC3XMG6KgKeDdhhNNg=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     qt6.wrapQtAppsHook
-@@ -38,6 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qttools
-     qt6.qt5compat
-     qt6.qtwayland
-+    qt6Packages.qtkeychain
-+  ];
-+
-+  cmakeFlags = [
-+    "-Dqtkeychain_SOURCE_DIR=${qt6Packages.qtkeychain}/include/qt6keychain"
-+    "-Dqtkeychain_BINARY_DIR=${qt6Packages.qtkeychain}/lib"
-   ];
- 
-   meta = {
+according to the `NEWS.md`, pathfindR 3.0.0 got rid of the Java dependency
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541071
+base-commit: 7b2055a5b0360b75255b3224eb0547629f1f7bfb
