@@ -1,49 +1,39 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{albucore,albumentations}: fix build
-Date: Sun, 12 Jul 2026 21:48:46 +0000
-Message-ID: <541212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Package.albucore: fix build
+Date: Sun, 12 Jul 2026 21:48:47 +0000
+Message-ID: <541212.patch.8a4dad5b7025@nixpkgs.nixlore.dev>
+In-Reply-To: <541212@nixpkgs.nixlore.dev>
+References: <541212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541212/commits/8a4dad5b702587042978fa159394f5c18480b4e1
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit msgs for details.
+pkg_resources is removed in setuptools 82 ([src][1])
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  [1]: https://github.com/pypa/setuptools/blob/v82.0.0/NEWS.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541212
-base-commit: fee7b14ddc2d6ee7f14c0469ead643fc5639b9f1
+ pkgs/development/python-modules/albucore/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/albucore/default.nix b/pkgs/development/python-modules/albucore/default.nix
+index f1b98394fb77..8000174085d1 100644
+--- a/pkgs/development/python-modules/albucore/default.nix
++++ b/pkgs/development/python-modules/albucore/default.nix
+@@ -22,6 +22,13 @@ buildPythonPackage rec {
+     hash = "sha256-frVMPW3au/6vPRY89GIt7chCPkUMl13DpPqCPqIjz/o=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail \
++        'from pkg_resources import DistributionNotFound, get_distribution' \
++        'from importlib.metadata import PackageNotFoundError as DistributionNotFound, distribution as get_distribution'
++  '';
++
+   pythonRelaxDeps = [ "opencv-python" ];
+ 
+   build-system = [ setuptools ];
