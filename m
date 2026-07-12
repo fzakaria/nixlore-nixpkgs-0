@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-cli: test lua and server features are enabled by default
-Date: Sun, 12 Jul 2026 00:48:56 +0000
-Message-ID: <540913.reopened.1783817336@nixpkgs.nixlore.dev>
-In-Reply-To: <540913@nixpkgs.nixlore.dev>
-References: <540913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] typstPackages: Do not build in Hydra
+Date: Sun, 12 Jul 2026 00:51:10 +0000
+Message-ID: <540914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540914
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Bot-based backport to `release-26.05`, triggered by a label in #538299.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540914
+base-commit: 0e9feba42c4db9f9117930b98506804eec162ad8
