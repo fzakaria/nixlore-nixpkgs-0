@@ -1,10 +1,12 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-continuwuity: 26.6.1 -> 26.6.2
-Date: Sun, 12 Jul 2026 21:42:17 +0000
-Message-ID: <541208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity: 26.6.1 -> 26.6.2
+Date: Sun, 12 Jul 2026 21:42:18 +0000
+Message-ID: <541208.patch.9af645506c71@nixpkgs.nixlore.dev>
+In-Reply-To: <541208@nixpkgs.nixlore.dev>
+References: <541208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541208/commits/9af645506c710799906e7a45bdcaa00fc9552b93
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,32 @@ Content-Transfer-Encoding: 8bit
 Release notes: https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.6.2
 Changelog: https://forgejo.ellis.link/continuwuation/continuwuity/src/commit/v26.6.2/CHANGELOG.md
 Diff: https://forgejo.ellis.link/continuwuation/continuwuity/compare/v26.6.1...v26.6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541208
-base-commit: e230aa830edb400ca9f7ebe2fdeb6035c5407a0c
+ pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 6e7e99fcc997..9caad3ba2e9d 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -38,17 +38,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "26.6.1";
++  version = "26.6.2";
+ 
+   src = fetchFromGitea {
+     domain = "forgejo.ellis.link";
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sfUxhBPf0P46Xf0lcZFDj23cuZ9apJDyTQPa97jlcSY=";
++    hash = "sha256-GcCjJiUOGX+vF7R4IRgNQs8KpfVj+MXwnhofwSm6gpA=";
+   };
+ 
+-  cargoHash = "sha256-Qmw9Xum+Osu/4kbVqJP79gbtimpV2P7SkCMuQWyBYxg=";
++  cargoHash = "sha256-p1Bz7op/qPogBn8bj9pQ7KjRhH2kZao8o0LPqWH2ZYo=";
+ 
+   nativeBuildInputs = [
+     pkg-config
