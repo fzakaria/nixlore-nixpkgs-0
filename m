@@ -1,33 +1,32 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] yams: use tag and SRI hash in src
-Date: Sun, 12 Jul 2026 05:55:33 +0000
-Message-ID: <540960.patch.5e9b29e3e8cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] yams: remove `doCheck = false`
+Date: Sun, 12 Jul 2026 05:55:34 +0000
+Message-ID: <540960.patch.77056ce88a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <540960@nixpkgs.nixlore.dev>
 References: <540960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540960/commits/5e9b29e3e8cbd1f7d375971938308ad801a8c108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540960/commits/77056ce88a7dea06f75f62b6f46e9f5baa2176e7
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Python builder doesn't error when there's no checks
 ---
- pkgs/by-name/ya/yams/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yams/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/ya/yams/package.nix b/pkgs/by-name/ya/yams/package.nix
-index 42152f64b095..07a8b691d090 100644
+index 07a8b691d090..f4bc337dbb2e 100644
 --- a/pkgs/by-name/ya/yams/package.nix
 +++ b/pkgs/by-name/ya/yams/package.nix
-@@ -13,8 +13,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "Berulacks";
-     repo = "yams";
--    rev = finalAttrs.version;
--    sha256 = "1zkhcys9i0s6jkaz24an690rvnkv1r84jxpaa84sf46abi59ijh8";
-+    tag = finalAttrs.version;
-+    hash = "sha256-CMqYSlzKEKcJUup2SVAOe9qdQTJWEfHVlEaDmLRncP4=";
-   };
+@@ -26,8 +26,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     requests
+   ];
  
-   build-system = with python3Packages; [ setuptools ];
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "yams.scrobble" ];
+ 
+   meta = {
