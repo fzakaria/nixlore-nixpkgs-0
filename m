@@ -1,15 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-application: 3.0.10 -> 3.0.11
-Date: Sun, 12 Jul 2026 10:41:09 +0000
-Message-ID: <541008.c4950879499@nixpkgs.nixlore.dev>
-In-Reply-To: <541008@nixpkgs.nixlore.dev>
-References: <541008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhanko: 0.35.1 -> 0.35.2
+Date: Sun, 12 Jul 2026 10:42:08 +0000
+Message-ID: <540825.r4679897255@nixpkgs.nixlore.dev>
+In-Reply-To: <540825@nixpkgs.nixlore.dev>
+References: <540825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541008#issuecomment-4950879499
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540825#pullrequestreview-4679897255
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blink-qt is a known failure. #538696
+Approved.
+
+`sasview` is already broken on `master`.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
