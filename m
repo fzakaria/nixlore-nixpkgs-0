@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] workflows/{check,lint}: prevent git timeouts
-Date: Sun, 12 Jul 2026 00:11:14 +0000
-Message-ID: <540908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/{check,lint}: prevent git timeouts
+Date: Sun, 12 Jul 2026 00:11:15 +0000
+Message-ID: <540908.patch.4b9584ca2317@nixpkgs.nixlore.dev>
+In-Reply-To: <540908@nixpkgs.nixlore.dev>
+References: <540908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540908/commits/4b9584ca2317dabe7d4599eb671bd4d329e6cee1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540887.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1402b5012c2870f01b43b3a8a279eebeb001d857)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540908
-base-commit: 6052d7bcd77925311b75217e3a54ba7521a7c07b
+ .github/workflows/check.yml | 4 ++--
+ .github/workflows/lint.yml  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 0965864220c6..da635f56c3c1 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -92,8 +92,8 @@ jobs:
+     if: inputs.baseBranch && inputs.headBranch
+     permissions:
+       pull-requests: write
+-    runs-on: ubuntu-slim
+-    timeout-minutes: 3
++    runs-on: ubuntu-24.04-arm
++    timeout-minutes: 8
+     steps:
+       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+         with:
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 3b743fe2e53a..b68b8738f13f 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -131,8 +131,8 @@ jobs:
+     # Luckily there's no need to lint commit messages in the Merge Queue, because
+     # changes to the target branch can't change commit messages on the base branch.
+     if: ${{ github.event.pull_request.number }}
+-    runs-on: ubuntu-slim
+-    timeout-minutes: 5
++    runs-on: ubuntu-24.04-arm
++    timeout-minutes: 8
+     steps:
+       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+         with:
