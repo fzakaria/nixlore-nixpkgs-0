@@ -1,57 +1,62 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/linkding: add options to configure processes and thread counts
-Date: Sun, 12 Jul 2026 16:10:27 +0000
-Message-ID: <541090.patch.37d3de9a86f3@nixpkgs.nixlore.dev>
-In-Reply-To: <541090@nixpkgs.nixlore.dev>
-References: <541090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: bring back `llama` binary
+Date: Sun, 12 Jul 2026 16:12:14 +0000
+Message-ID: <541066.c4951866885@nixpkgs.nixlore.dev>
+In-Reply-To: <541066@nixpkgs.nixlore.dev>
+References: <541066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541090/commits/37d3de9a86f347ce8837bc5d6074136f42e3e0f3
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541066#issuecomment-4951866885
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presently, the number of threads and processes the service uses is fixed to 2 and 2, respectively.
+## :x: `nixpkgs-review` result
 
-[Upstream](https://github.com/sissbruecker/linkding/issues/420) recommends using a custom `uwsgi.ini` to configure these parameters.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Thus, add the `processes` and `threads` configuration options to allow this to be configured in the NixOS module.
+Command: `nixpkgs-review pr 541066`
+Commit: [`92b2793f8b3aafe0f2f157095828ba33c668b07f`](https://github.com/NixOS/nixpkgs/commit/92b2793f8b3aafe0f2f157095828ba33c668b07f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92b2793f8b3aafe0f2f157095828ba33c668b07f..pull/541066/head))
+Merge: [`637dfdff43ee741816b36eaed7ce8a50f87d01f5`](https://github.com/NixOS/nixpkgs/commit/637dfdff43ee741816b36eaed7ce8a50f87d01f5)
+
+Triggered by @jaredmontoya (49511278)
+Logs: https://github.com/jaredmontoya/nixpkgs-review-gha/actions/runs/29197153059/attempts/1
+
 ---
- nixos/modules/services/web-apps/linkding.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/nixos/modules/services/web-apps/linkding.nix b/nixos/modules/services/web-apps/linkding.nix
-index fae7fb89c4d9..817a1bd7920d 100644
---- a/nixos/modules/services/web-apps/linkding.nix
-+++ b/nixos/modules/services/web-apps/linkding.nix
-@@ -151,6 +151,18 @@ in
-       default = false;
-       description = "Open the linkding port in the firewall.";
-     };
-+
-+    processes = mkOption {
-+      type = types.ints.positive;
-+      default = 2;
-+      description = "Number of uWSGI processes to spawn.";
-+    };
-+
-+    threads = mkOption {
-+      type = types.ints.positive;
-+      default = 2;
-+      description = "Number of threads to spawn (per uWSGI process).";
-+    };
-   };
- 
-   config = mkIf cfg.enable (
-@@ -196,8 +208,8 @@ in
-         plugin = python3
-         module = bookmarks.wsgi:application
-         env = DJANGO_SETTINGS_MODULE=bookmarks.settings.prod
--        processes = 2
--        threads = 2
-+        processes = ${toString cfg.processes}
-+        threads = ${toString cfg.threads}
-         buffer-size = 8192
-         die-on-term = true
-         mime-file = ${pkgs.mailcap}/etc/mime.types
+- tabby
+:white_check_mark: 4 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- ramalama
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tabby
+:white_check_mark: 3 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- ramalama
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tabby
+:white_check_mark: 3 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- ramalama
