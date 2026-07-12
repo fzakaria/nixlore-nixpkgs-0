@@ -1,19 +1,15 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: use env var instead of %d
-Date: Sun, 12 Jul 2026 22:26:42 +0000
-Message-ID: <540984.r4680893873@nixpkgs.nixlore.dev>
-In-Reply-To: <540984@nixpkgs.nixlore.dev>
-References: <540984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdalMinimal: skip test_zarr_read_simple_sharding
+Date: Sun, 12 Jul 2026 23:31:14 +0000
+Message-ID: <540826.c4953212219@nixpkgs.nixlore.dev>
+In-Reply-To: <540826@nixpkgs.nixlore.dev>
+References: <540826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540984#pullrequestreview-4680893873
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540826#issuecomment-4953212219
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I like this, thanks for adding it to the test also.
-
-Reviewed-by: skowalak <skowalak@users.noreply.github.com>
+I'm not sure what's going on with your build failures @dotlambda but if you look at the code this PR is incapable of causing those packages to regress. It's a strictly more permissive build.
