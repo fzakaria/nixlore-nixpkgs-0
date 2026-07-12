@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperion-ng: 2.1.1 -> 2.2.1
-Date: Sun, 12 Jul 2026 07:34:17 +0000
-Message-ID: <540977.patch.29472c31e709@nixpkgs.nixlore.dev>
-In-Reply-To: <540977@nixpkgs.nixlore.dev>
-References: <540977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Sun, 12 Jul 2026 07:35:48 +0000
+Message-ID: <540863.c4950394116@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540977/commits/29472c31e709214a8d44253b7809da87e45ee219
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4950394116
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyperion-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@zimward: thanks for your question!
 
-diff --git a/pkgs/by-name/hy/hyperion-ng/package.nix b/pkgs/by-name/hy/hyperion-ng/package.nix
-index a0940a96497a..a01283a9da08 100644
---- a/pkgs/by-name/hy/hyperion-ng/package.nix
-+++ b/pkgs/by-name/hy/hyperion-ng/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hyperion.ng";
--  version = "2.1.1";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyperion-project";
-     repo = "hyperion.ng";
-     rev = version;
--    hash = "sha256-lKLXgOrXp8DLmlpQe/33A30l4K9VX8P0q2LUA+lLYws=";
-+    hash = "sha256-3kdfJSJgBSCiIJ+Cq5TKUQtfPmpGxgJgiGn1P87K/ds=";
-     # needed for `dependencies/external/`:
-     # * rpi_ws281x` - not possible to use as a "system" lib
-     # * qmdnsengine - not in nixpkgs yet
+i think this comes down to what modular services _are_. if one were to consider them 'like nixos services, but imported explicitly', then i understand the confusion.
+
+i however (and i think @aanderse as well) instead see them as an environment-agnostic common denominator describing a service - a definition under which _actually making them run_ is something else entirely - altho i think we had yet to really pick vocabulary facilitating this distinction between the raw vs environment-polished modular services.
+
+now, where that distinction becomes relevant is their whole portability aspect, which i think was kind of their point (at least vis-a-vis nixos services). not all downstream environments consuming modular services would have the privilege to be in the upstream list of conditionals, and if we take a step back, we would also expect the list of conditionals to just grow over time. at some point, we might then just admit: we should probably establish best practices to document how we expect for these (raw) modular services to be consumed, and the best way to do it would really just be to stop special-casing nixos, as this mostly makes any other environment wonder: how should _i_ consume these services, if not like that?
+
+another problem this solves is the new set of questions surrounding this portability aspect: is modular service X usable in my environment (#545204)? so far we had no answer for that question: one might glean `? systemd` in source code, but that would nevertheless raise the next question: did that already cover the home manager case for nixos? what of home manager on darwin? if my environment had no special block there, was that because it never needed any, or because no-one tested it for that system, while consuming the raw modular service might or might not work out of the box?
+
+the answer implied there seems: we need to start making this distinction, and offer environment-specific discoverability such that a https://search.nixos.org/ could in the future per modular service show you for each environment whether it is supported, unsupported, or simply untested.
+
+that is what this PR solves.
