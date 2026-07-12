@@ -1,61 +1,31 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/crowdsec: allow `systemd reload`ing the service
-Date: Sun, 12 Jul 2026 14:23:36 +0000
-Message-ID: <541058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/crowdsec: allow `systemd reload`ing the service
+Date: Sun, 12 Jul 2026 14:23:37 +0000
+Message-ID: <541058.patch.493fe388bd9d@nixpkgs.nixlore.dev>
+In-Reply-To: <541058@nixpkgs.nixlore.dev>
+References: <541058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541058/commits/493fe388bd9d4e537fa9a6c01c1d4fad540e32a9
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 cscli routlinely suggests this command to apply changes.
-
-## Things done
-
-I tested by applying an equivalent change to my local configuration
-
-```
-    systemd.services.crowdsec = {
-        serviceConfig = {
-            ExecReload = "${lib.getExe' pkgs.util-linux "kill"} -HUP $MAINPID";
-        };
-    };
-```
-
-and then running `systemd reload crowdsec`. Checked the generated service file as well to verify it doesn't contain junk.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541058
-base-commit: 1d2b03b1c775b7da6b9359ee5f20ad271f569042
+ nixos/modules/services/security/crowdsec.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+index 78d861604dad..28550c464863 100644
+--- a/nixos/modules/services/security/crowdsec.nix
++++ b/nixos/modules/services/security/crowdsec.nix
+@@ -825,6 +825,7 @@ in
+             RestrictSUIDSGID = true;
+             ExecReload = [
+               " " # This is needed to clear the ExecReload definitions from upstream
++              "${lib.getExe' pkgs.util-linux "kill"} -HUP $MAINPID"
+             ];
+             ExecStart = [
+               " " # This is needed to clear the ExecStart definitions from upstream
