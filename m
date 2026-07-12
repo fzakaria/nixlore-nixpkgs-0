@@ -1,17 +1,15 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envfs: 1.1.0 -> 1.2.0
-Date: Sat, 11 Jul 2026 12:06:47 +0000
-Message-ID: <500707.r4677717652@nixpkgs.nixlore.dev>
-In-Reply-To: <500707@nixpkgs.nixlore.dev>
-References: <500707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ramus: init at 2.0.2
+Date: Sun, 12 Jul 2026 13:01:36 +0000
+Message-ID: <500972.c4951271172@nixpkgs.nixlore.dev>
+In-Reply-To: <500972@nixpkgs.nixlore.dev>
+References: <500972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500707#pullrequestreview-4677717652
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500972#issuecomment-4951271172
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
+Please squash your commits to just two: maintainers change and package addition. Then the PR will be ready for merge.
