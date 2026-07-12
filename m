@@ -1,21 +1,17 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aube: 1.9.1 -> 1.26.0
-Date: Sun, 12 Jul 2026 17:22:46 +0000
-Message-ID: <539678.rc3566761586@nixpkgs.nixlore.dev>
-In-Reply-To: <539678.patch.b92228378d23@nixpkgs.nixlore.dev>
-References: <539678@nixpkgs.nixlore.dev> <539678.patch.b92228378d23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
+Date: Sun, 12 Jul 2026 17:28:04 +0000
+Message-ID: <539946.c4952098615@nixpkgs.nixlore.dev>
+In-Reply-To: <539946@nixpkgs.nixlore.dev>
+References: <539946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539678#discussion_r3566761586
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#issuecomment-4952098615
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
-> @@ -29,8 +30,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      rm -f $out/bin/generate-settings-docs
+> Is there anything left to do or can this be merged?
 
-```suggestion
-    rm -f $out/bin/generate-{settings,error-codes}-docs
-```
+All that's left to do is for a committer to come along and choose to push the big green button, which unfortunately nobody currently here can help with. After a few more days there are some places to ask for reviews listed in CONTRIBUTING.md if you'd like to use them :)
