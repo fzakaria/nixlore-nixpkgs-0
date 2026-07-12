@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk11: 11.0.31+0 -> 11.0.30+7
-Date: Mon, 06 Jul 2026 00:49:29 +0000
-Message-ID: <483864.closed.1783298969@nixpkgs.nixlore.dev>
-In-Reply-To: <483864@nixpkgs.nixlore.dev>
-References: <483864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: move python modules to `pkgs/development/python-modules`
+Date: Sun, 12 Jul 2026 21:18:10 +0000
+Message-ID: <483858.c4952811511@nixpkgs.nixlore.dev>
+In-Reply-To: <483858@nixpkgs.nixlore.dev>
+References: <483858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483864
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483858#issuecomment-4952811511
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let's remove maubot from `python3Packages` instead: https://github.com/NixOS/nixpkgs/pull/541202
+It's not supposed to be imported as a module after all.
