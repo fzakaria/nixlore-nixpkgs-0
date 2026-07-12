@@ -1,19 +1,27 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fastmail: 1.2.1 -> 1.3.0, add aarch64-linux support
-Date: Sun, 12 Jul 2026 10:52:18 +0000
-Message-ID: <541010.r4679910146@nixpkgs.nixlore.dev>
-In-Reply-To: <541010@nixpkgs.nixlore.dev>
-References: <541010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: fix riscv64-linux build
+Date: Sun, 12 Jul 2026 10:55:56 +0000
+Message-ID: <541011.c4950917438@nixpkgs.nixlore.dev>
+In-Reply-To: <541011@nixpkgs.nixlore.dev>
+References: <541011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541010#pullrequestreview-4679910146
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541011#issuecomment-4950917438
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
+Command: `nixpkgs-review pr 541011 --package ov`
+Commit: `99f4dba393008a932f48ac4449d5a0fa1a4adc66`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ov
