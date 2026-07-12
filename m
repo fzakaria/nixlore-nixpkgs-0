@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.asttokens: 3.0.1 -> 3.0.2
-Date: Sun, 12 Jul 2026 22:04:47 +0000
-Message-ID: <541218.closed.1783893887@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2026 22:04:49 +0000
+Message-ID: <541218.reopened.1783893889@nixpkgs.nixlore.dev>
 In-Reply-To: <541218@nixpkgs.nixlore.dev>
 References: <541218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
