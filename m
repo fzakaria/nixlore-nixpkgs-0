@@ -1,30 +1,15 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-jdtls: add python3 to runtimeDeps
-Date: Sun, 12 Jul 2026 01:53:12 +0000
-Message-ID: <540926.patch.34c1ce7ebb61@nixpkgs.nixlore.dev>
-In-Reply-To: <540926@nixpkgs.nixlore.dev>
-References: <540926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate-power-manager: Fix backlight-helper polkit popup
+Date: Sun, 12 Jul 2026 02:04:34 +0000
+Message-ID: <540734.merged.1783821874@nixpkgs.nixlore.dev>
+In-Reply-To: <540734@nixpkgs.nixlore.dev>
+References: <540734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540926/commits/34c1ce7ebb6173bd7dfb999e0f3f4361cb72f8a2
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540734
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 59dd65218f65..1f59ee2cdc3d 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3316,6 +3316,7 @@ assertNoAdditions {
-   };
- 
-   nvim-jdtls = super.nvim-jdtls.overrideAttrs (old: {
-+    runtimeDeps = [ python3 ];
-     meta = old.meta // {
-       license = lib.licenses.gpl3Only;
-     };
+Merged into master as 13815ac74634e025cbc5d6205e1de3d24ac0a2fe.
