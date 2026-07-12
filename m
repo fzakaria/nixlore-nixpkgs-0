@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] objfw: 1.5.6 -> 1.5.7
-Date: Sun, 12 Jul 2026 04:38:25 +0000
-Message-ID: <540948.patch.2eebe2bf9044@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] alcom: 1.1.6 -> 1.1.8
+Date: Sun, 12 Jul 2026 04:38:26 +0000
+Message-ID: <540948.patch.2bd424c93ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <540948@nixpkgs.nixlore.dev>
 References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/2eebe2bf904403839357d556560f449e41ef3245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/2bd424c93ff912b061d55cc69058e24bb7d37a5f
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ob/objfw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/al/alcom/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
-index 8c2eb0486f23..97a793af194b 100644
---- a/pkgs/by-name/ob/objfw/package.nix
-+++ b/pkgs/by-name/ob/objfw/package.nix
-@@ -12,14 +12,14 @@
- 
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "objfw";
--  version = "1.5.6";
-+  version = "1.5.7";
- 
-   src = fetchFromGitea {
-     domain = "git.nil.im";
-     owner = "ObjFW";
-     repo = "ObjFW";
-     rev = "${finalAttrs.version}-release";
--    hash = "sha256-9wrsRi3HnAhDbWsK8AcKBesFANvBLkGvgaE/mOK5KSw=";
-+    hash = "sha256-3MdQG2pVjlBdbmBzTrrKdkbSzsvjZWZRoSPsN+MURCQ=";
+diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
+index eccbad84748d..870741182607 100644
+--- a/pkgs/by-name/al/alcom/package.nix
++++ b/pkgs/by-name/al/alcom/package.nix
+@@ -21,12 +21,12 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "alcom";
+-  version = "1.1.6";
++  version = "1.1.8";
+   src = fetchFromGitHub {
+     owner = "vrc-get";
+     repo = "vrc-get";
+     tag = "gui-v${finalAttrs.version}";
+-    hash = "sha256-TpVHE3e3dMdBOtPVKomKvg5tQf42QWik18k5oVD2Hms=";
++    hash = "sha256-86oR2+qKCmgkQMROq/RZDsSYINzdG5U08dmPznzMSzg=";
    };
  
    nativeBuildInputs = [
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
+-  cargoHash = "sha256-J8vCr+B4J3ZqxkkNk+x0jr52qNJJYfBJe2oyLf0GLsc=";
++  cargoHash = "sha256-z3VLIRTyS127TS+jdGTdlt1xmMHdwFAsMzkkuVc78lU=";
+   buildFeatures = [ "no-self-updater" ];
+   buildAndTestSubdir = subdir;
+ 
+@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/${subdir}";
+-    hash = "sha256-VyA2c2659Kg1DjLmmtvSAivltdraSBNArIu1XGENGmQ=";
++    hash = "sha256-flWM2ctaGak/KaTZ5sCj3Z28vIqOeiX8VJMTaIxg2fw=";
+   };
+   npmRoot = subdir;
+ 
