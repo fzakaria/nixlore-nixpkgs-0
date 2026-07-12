@@ -1,30 +1,49 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "ekisu" <ekisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picocom: add myself as maintainer
-Date: Sun, 12 Jul 2026 21:09:23 +0000
-Message-ID: <541200.patch.e23b6da0a78a@nixpkgs.nixlore.dev>
-In-Reply-To: <541200@nixpkgs.nixlore.dev>
-References: <541200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vita3k: 3821 -> 4064
+Date: Sun, 12 Jul 2026 21:10:05 +0000
+Message-ID: <541201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541200/commits/e23b6da0a78a3285450bdefc9faf888efe777cd1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541201
+X-GitHub-Login: ekisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe257763bd4fa5fadbdbc9d1bd3ca4a304a95b0d)
----
- pkgs/by-name/pi/picocom/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Version bump, along with some fixes due to the introduction of a Qt 6 GUI since version 3998. Tested manually by launching a game, seems to be working fine.
 
-diff --git a/pkgs/by-name/pi/picocom/package.nix b/pkgs/by-name/pi/picocom/package.nix
-index bca2dbd1f25d..38766e468d92 100644
---- a/pkgs/by-name/pi/picocom/package.nix
-+++ b/pkgs/by-name/pi/picocom/package.nix
-@@ -61,5 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-     mainProgram = "picocom";
-+    maintainers = [ lib.maintainers.ninelore ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541201
+base-commit: 4137e46e3fa9dd6d70d84620aa4d7c8465d42a72
