@@ -1,37 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Sun, 12 Jul 2026 17:29:33 +0000
-Message-ID: <536489.rc3566771902@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] opencolorio: 2.5.1 -> 2.5.2
+Date: Sun, 12 Jul 2026 19:54:16 +0000
+Message-ID: <536446.r4680679663@nixpkgs.nixlore.dev>
+In-Reply-To: <536446@nixpkgs.nixlore.dev>
+References: <536446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3566771902
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536446#pullrequestreview-4680679663
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -313,6 +313,8 @@ with pkgs;
->  
->    buildLakePackage = callPackage ../build-support/lake { };
->  
-> +  buildOpenSCADPackage = callPackage ../build-support/build-openscad-package { };
-> +
+Approved.
 
-Would you still like to keep a top-level `buildOpenSCADPackage`?
+I rebuilt a good chunk of the dependants, no obvious issue spotted.
 
-If so, maybe you would like to change it to
-
-
-```suggestion
-  inherit (openscadPackages) buildOpenSCADPackage;
-
-```
-
-If not,
-
-
-```suggestion
-```
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
