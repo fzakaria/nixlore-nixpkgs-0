@@ -1,51 +1,38 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.pathfindR: remove broken patch
-Date: Sun, 12 Jul 2026 15:04:09 +0000
-Message-ID: <541071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.pathfindR: remove broken patch
+Date: Sun, 12 Jul 2026 15:04:10 +0000
+Message-ID: <541071.patch.fa2732910d88@nixpkgs.nixlore.dev>
+In-Reply-To: <541071@nixpkgs.nixlore.dev>
+References: <541071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541071/commits/fa2732910d88d82697d76947d1d39025e16db378
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting https://github.com/NixOS/nixpkgs/pull/539315
-
-according to the `NEWS.md`, pathfindR 3.0.0 got rid of the Java dependency
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541071
-base-commit: 7b2055a5b0360b75255b3224eb0547629f1f7bfb
+ pkgs/development/r-modules/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 435b373e0dfe..d90fea393337 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -2443,15 +2443,6 @@ let
+       '';
+     });
+ 
+-    pathfindR = old.pathfindR.overrideAttrs (attrs: {
+-      postPatch = ''
+-        substituteInPlace "R/zzz.R" \
+-          --replace-fail "    check_java_version()" "    Sys.setenv(JAVA_HOME = \"${lib.getBin pkgs.jre_minimal}\"); check_java_version()"
+-        substituteInPlace "R/active_snw_search.R" \
+-          --replace-fail "system(paste0(\"java" "system(paste0(\"${lib.getBin pkgs.jre_minimal}/bin/java"
+-      '';
+-    });
+-
+     pbdZMQ = old.pbdZMQ.overrideAttrs (attrs: {
+       postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+         for file in R/*.{r,r.in}; do
