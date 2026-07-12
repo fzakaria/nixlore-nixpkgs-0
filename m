@@ -1,49 +1,55 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Mio" <mio@mio19.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegram-desktop: work around ld64 hardening issue
-Date: Sun, 12 Jul 2026 08:26:28 +0000
-Message-ID: <540982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-desktop: work around ld64 hardening issue
+Date: Sun, 12 Jul 2026 08:26:29 +0000
+Message-ID: <540982.patch.f5616cc38c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <540982@nixpkgs.nixlore.dev>
+References: <540982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540982/commits/f5616cc38c3ec227efa85d9f7c9195837efab8c3
 X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://github.com/NixOS/nixpkgs/issues/540260
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540982
-base-commit: 879ee618cb72b872279821631adb109196a66dbe
+ .../telegram/telegram-desktop/unwrapped.nix          | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index 7472cc1155db..e1072e07d6ea 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -34,6 +34,7 @@
+   libjxl,
+   libicns,
+   apple-sdk_15,
++  llvmPackages,
+   nix-update-script,
+ }:
+ 
+@@ -67,6 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # to build bundled libdispatch
+     clang
+     gobject-introspection
++  ]
++  # Work around ld64's libc++ hardening issue causing Trace/BPT trap: 5
++  # TODO: Remove once nixpkgs#536365 reaches this branch.
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    llvmPackages.lld
+   ];
+ 
+   buildInputs = [
+@@ -102,6 +108,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontWrapQtApps = true;
+ 
++  # Work around ld64's libc++ hardening issue causing Trace/BPT trap: 5
++  # TODO: Remove once nixpkgs#536365 reaches this branch.
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  };
++
+   cmakeFlags = [
+     # We're allowed to used the API ID of the Snap package:
+     (lib.cmakeFeature "TDESKTOP_API_ID" "611335")
