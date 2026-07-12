@@ -1,45 +1,61 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nmoya" <nmoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python314Packages.torchcodec: use cudaPackages from torch
-Date: Sun, 12 Jul 2026 00:51:29 +0000
-Message-ID: <540915.patch.41f3bd769c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <540915@nixpkgs.nixlore.dev>
-References: <540915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpxtool: init at 0.33.4
+Date: Sun, 12 Jul 2026 00:53:29 +0000
+Message-ID: <540916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540915/commits/41f3bd769c6bf4a71fe91fd5815ff1370d4643e0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540916
+X-GitHub-Login: nmoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchcodec/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Add vpxtool, a terminal-based frontend and utility suite for the Visual Pinball ecosystem.
 
-diff --git a/pkgs/development/python-modules/torchcodec/default.nix b/pkgs/development/python-modules/torchcodec/default.nix
-index db1d474a6be0..8523ebbe076c 100644
---- a/pkgs/development/python-modules/torchcodec/default.nix
-+++ b/pkgs/development/python-modules/torchcodec/default.nix
-@@ -20,10 +20,12 @@
-   torchvision,
- 
-   cudaSupport ? torch.cudaSupport,
--  cudaPackages,
-   rocmSupport ? torch.rocmSupport,
- }:
- 
-+let
-+  inherit (torch) cudaCapabilities cudaPackages;
-+in
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "torchcodec";
-   version = "0.14.0";
-@@ -100,7 +102,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     ENABLE_CUDA = cudaSupport;
-   }
-   // lib.optionalAttrs cudaSupport {
--    TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" torch.cudaCapabilities}";
-+    TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" cudaCapabilities}";
-   }
-   // lib.optionalAttrs rocmSupport {
-     ROCM_PATH = torch.rocmtoolkit_joined;
+This package builds vpxtool from source with rustPlatform.buildRustPackage and installs one public executable: vpxtool.
+
+Tables, ROMs, and the Visual Pinball executable are not packaged. Users must provide their own .vpx tables, PinMAME ROMs, and vpinball executable where required by vpxtool commands. Runtime configuration remains managed by vpxtool through its normal config file under the user's platform-specific configuration directory.
+
+The upstream source is pinned to release v0.33.4. Upstream Cargo metadata declares the package as MIT licensed, so the nixpkgs package uses lib.licenses.mit.
+
+The package enables upstream cargo tests and a version install check.
+
+It has been built and smoke-tested on x86_64-linux with:
+  nix-build -A vpxtool
+  ./result/bin/vpxtool --version
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests]
+  - [x] Package build and upstream cargo tests: `nix-build -A vpxtool --no-out-link`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality
+- [ ] Ran `nixpkgs-review` on this PR
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`: `./result/bin/vpxtool --version`
+- Nixpkgs Release Notes:
+  - [ ] Package update: when the change is major or breaking
+- NixOS Release Notes:
+  - [ ] Module addition: when adding a new NixOS module
+  - [ ] Module update: when the change is significant
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs
+- [x] Follows the [automation/AI policy]
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540916
+base-commit: 3b32825de172d0bc85664f495edb096b10862524
