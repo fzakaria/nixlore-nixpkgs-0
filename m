@@ -1,17 +1,24 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: clean up `badPlatforms` after `x86_64-darwin` drop
-Date: Sun, 12 Jul 2026 21:08:51 +0000
-Message-ID: <541156.r4680785332@nixpkgs.nixlore.dev>
-In-Reply-To: <541156@nixpkgs.nixlore.dev>
-References: <541156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] picocom: add myself as maintainer
+Date: Sun, 12 Jul 2026 21:09:22 +0000
+Message-ID: <541200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541156#pullrequestreview-4680785332
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #539741.
 
-Reviewed-by: commiterate <commiterate@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541200
+base-commit: 653340dc1d9427d23d15526c5d9a0418abe85d68
