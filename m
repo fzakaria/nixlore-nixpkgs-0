@@ -1,50 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] music-assistant-desktop: 0.5.5 -> 0.5.7
-Date: Sun, 12 Jul 2026 04:38:19 +0000
-Message-ID: <540948.patch.d7a836cfa9d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] c3c: 0.8.1 -> 0.8.2
+Date: Sun, 12 Jul 2026 04:38:20 +0000
+Message-ID: <540948.patch.21f6825d30fa@nixpkgs.nixlore.dev>
 In-Reply-To: <540948@nixpkgs.nixlore.dev>
 References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/d7a836cfa9d7047d25428f4f77baccb969d1a448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/21f6825d30fa850e281c83053f9d3b40e2c3c515
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/desktop-app/compare/0.5.5...0.5.7
-
-Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.5.7
 ---
- pkgs/by-name/mu/music-assistant-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/c3/c3c/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-index 5054e829fa08..725fd160b963 100644
---- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
-+++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-@@ -32,13 +32,13 @@
+diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
+index ee4d24d771d9..806cd0c3f6ab 100644
+--- a/pkgs/by-name/c3/c3c/package.nix
++++ b/pkgs/by-name/c3/c3c/package.nix
+@@ -19,13 +19,13 @@ in
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-assistant-desktop";
--  version = "0.5.5";
-+  version = "0.5.7";
+   pname = "c3c${optionalString debug "-debug"}";
+-  version = "0.8.1";
++  version = "0.8.2";
  
    src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "desktop-app";
-     tag = finalAttrs.version;
--    hash = "sha256-q7aExLYYiox9voo1pX6o8D2wSoV39lNiUVxR61p2w7Q=";
-+    hash = "sha256-KKyIYSSIC134t46H7YOFNCdj4M/VoBrX9jN5aX/kSlc=";
+     owner = "c3lang";
+     repo = "c3c";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HPPeedpbEgG6Zx6a+eV8CBO3rxMXMstLa4kx2NkNYnM=";
++    hash = "sha256-6XUMlF9SRQ9aqVRl5BQdELVsj/DyXhCnH85QrbK8Xxo=";
    };
  
-   patches = [
-@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-H17FmiWSHIi1vRmo1Zq/2rscvmJXoBy4lqEblGe/XNk=";
-+  cargoHash = "sha256-AFn2m8eO+U86s6g2LlzBuAsJBesrm3Gncihf+zbPDeE=";
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
+   cmakeBuildType = if debug then "Debug" else "Release";
