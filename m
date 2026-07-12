@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BentoML: Dockerfile command injection via docker.base_image
-Date: Sun, 12 Jul 2026 20:08:33 +0000
-Message-ID: <525292.closed.1783886913@nixpkgs.nixlore.dev>
-In-Reply-To: <525292@nixpkgs.nixlore.dev>
-References: <525292@nixpkgs.nixlore.dev>
+Subject: Re: BentoML: Dockerfile command injection via envs[*].name in bentofile.yaml
+Date: Sun, 12 Jul 2026 20:08:34 +0000
+Message-ID: <525296.closed.1783886914@nixpkgs.nixlore.dev>
+In-Reply-To: <525296@nixpkgs.nixlore.dev>
+References: <525296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525296
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
