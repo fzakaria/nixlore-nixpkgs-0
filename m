@@ -1,51 +1,47 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "Rory&" <root@rory.gay>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] draupnir: add patch for package-lock.json
-Date: Sun, 12 Jul 2026 05:20:18 +0000
-Message-ID: <540955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] draupnir: add patch for package-lock.json
+Date: Sun, 12 Jul 2026 05:20:19 +0000
+Message-ID: <540955.patch.bed958b104e3@nixpkgs.nixlore.dev>
+In-Reply-To: <540955@nixpkgs.nixlore.dev>
+References: <540955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540955/commits/bed958b104e3271d01bd075535fa60b96b2c994d
 X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adds draupnir.git#4e63164 as patch in order to resolve an issue where the package-lock.json was out of sync with package.json, resolves a regression where draupnir builds under Nix now fail.
-
-Fixes #540414
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. *(passthru.tests is the NixOS tests here)*
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540955
-base-commit: 0da5c31464138a65a72b623eb9af2715361ee6d4
+ pkgs/by-name/dr/draupnir/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+index 4152c07609d2..590a7a4e298f 100644
+--- a/pkgs/by-name/dr/draupnir/package.nix
++++ b/pkgs/by-name/dr/draupnir/package.nix
+@@ -13,6 +13,7 @@
+   cctools,
+   nixosTests,
+   nix-update-script,
++  fetchpatch2,
+ }:
+ let
+   nodeSources = srcOnly nodejs_24;
+@@ -36,7 +37,14 @@ buildNpmPackage (finalAttrs: {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin cctools.libtool;
+ 
+-  npmDepsHash = "sha256-DvQM9Kr9Hc7/1OEZadZ1GvpAjfRmbdIcA6UDuFBQ+vo=";
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/the-draupnir-project/Draupnir/commit/4e63164046153c656050c6d0a325c79f1492153a.patch?full_index=1";
++      hash = "sha256-dVG0BAE8pATfGdcHvTV8jTC+OQP0gMB7v396MtJlG4o=";
++    })
++  ];
++
++  npmDepsHash = "sha256-7WAfSFfPQJ9d/U9hk5wypasSoU2JwkoCq/nKAnzFf1o=";
+ 
+   preBuild = ''
+     # install proper version and branch info
