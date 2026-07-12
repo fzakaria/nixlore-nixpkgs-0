@@ -1,15 +1,33 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_displaycal:_3.9.17_=E2=86=92_3.9.18?=
-Date: Sun, 12 Jul 2026 14:13:15 +0000
-Message-ID: <540755.c4951488080@nixpkgs.nixlore.dev>
-In-Reply-To: <540755@nixpkgs.nixlore.dev>
-References: <540755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.11.1 -> 1.11.2
+Date: Sun, 12 Jul 2026 14:13:42 +0000
+Message-ID: <541043.c4951489393@nixpkgs.nixlore.dev>
+In-Reply-To: <541043@nixpkgs.nixlore.dev>
+References: <541043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540755#issuecomment-4951488080
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541043#issuecomment-4951489393
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not too fond of the potential for silent failures with this sed script. Would `substituteInPlace --replace-fail "[project.gui-scripts]" "[_project.gui-scripts]"` perhaps work?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541043`
+Commit: `00c33702baa387c313bcfa919ef1c9565ec45c20`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- tdarr
+- tdarr-node
+- tdarr-server
+
+  :white_check_mark: 1 package built:
+
+- handbrake
