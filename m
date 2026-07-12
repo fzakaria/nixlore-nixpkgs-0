@@ -1,15 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: bring back `llama` binary
-Date: Sun, 12 Jul 2026 16:27:10 +0000
-Message-ID: <541066.c4951911707@nixpkgs.nixlore.dev>
-In-Reply-To: <541066@nixpkgs.nixlore.dev>
-References: <541066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: test that all builtins are exported or explicitly excluded
+Date: Sun, 12 Jul 2026 16:27:33 +0000
+Message-ID: <541081.c4951912775@nixpkgs.nixlore.dev>
+In-Reply-To: <541081@nixpkgs.nixlore.dev>
+References: <541081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541066#issuecomment-4951911707
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541081#issuecomment-4951912775
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why this was done in this first place, does anyone know why this was done initially?
+Ah, I should have been more specific: I mean whether re-exporting all builtins unconditionally vs. a selected subset is generally a good idea or not.
