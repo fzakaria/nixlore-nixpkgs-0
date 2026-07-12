@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n/input-method: disallow gtk{2,3}.dev in closure
-Date: Sun, 12 Jul 2026 20:35:59 +0000
-Message-ID: <509330.r4680664214@nixpkgs.nixlore.dev>
-In-Reply-To: <509330@nixpkgs.nixlore.dev>
-References: <509330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyside6-qtads: fix build
+Date: Sun, 12 Jul 2026 21:13:11 +0000
+Message-ID: <509469.merged.1783890791@nixpkgs.nixlore.dev>
+In-Reply-To: <509469@nixpkgs.nixlore.dev>
+References: <509469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509330#pullrequestreview-4680664214
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509469
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise should be ok
+Merged into staging as efb3726b529ea80ed20d8ef8a7b38a5d2e533b37.
