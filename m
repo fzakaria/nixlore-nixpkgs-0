@@ -1,53 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.samplerate-ledfx: fix Python 3.14 support
-Date: Sun, 12 Jul 2026 19:10:44 +0000
-Message-ID: <540451.c4952411130@nixpkgs.nixlore.dev>
-In-Reply-To: <540451@nixpkgs.nixlore.dev>
-References: <540451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/music-assistant: add ports for spotify_connect, improve documentation
+Date: Sun, 12 Jul 2026 19:15:42 +0000
+Message-ID: <540462.c4952426113@nixpkgs.nixlore.dev>
+In-Reply-To: <540462@nixpkgs.nixlore.dev>
+References: <540462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540451#issuecomment-4952411130
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462#issuecomment-4952426113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> Not sure if I follow. Can you elaborate, please? And where did you get this port from?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 540451`
-Commit: [`1fe4483927abf3b2b4adec7b32b5e99b59ce2a24`](https://github.com/NixOS/nixpkgs/commit/1fe4483927abf3b2b4adec7b32b5e99b59ce2a24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fe4483927abf3b2b4adec7b32b5e99b59ce2a24..pull/540451/head))
-Merge: [`84494746c6f6bd5abe0d0b04f4664a2f3ac12df4`](https://github.com/NixOS/nixpkgs/commit/84494746c6f6bd5abe0d0b04f4664a2f3ac12df4)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29205136992/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ledfx
-- python313Packages.samplerate-ledfx
-- python314Packages.samplerate-ledfx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ledfx
-- python313Packages.samplerate-ledfx
-- python314Packages.samplerate-ledfx
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- ledfx
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.samplerate-ledfx
-- python314Packages.samplerate-ledfx
+It was naive from me to take the current port. The port range is available https://github.com/music-assistant/server/blob/dev/music_assistant/providers/spotify_connect/__init__.py#L77-L79
