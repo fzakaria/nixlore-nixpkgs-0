@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: patch CVE-2025-15661, CVE-2026-55199, and CVE-2026-55200
-Date: Sun, 12 Jul 2026 13:50:40 +0000
-Message-ID: <537250.c4951417855@nixpkgs.nixlore.dev>
-In-Reply-To: <537250@nixpkgs.nixlore.dev>
-References: <537250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: document when newer builtins become usable
+Date: Sun, 12 Jul 2026 15:50:02 +0000
+Message-ID: <537279.c4951798487@nixpkgs.nixlore.dev>
+In-Reply-To: <537279@nixpkgs.nixlore.dev>
+References: <537279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537250#issuecomment-4951417855
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#issuecomment-4951798487
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we do not. we were not aware of that issue and have not investigated it. if you have a patch, please feel free to pr it.
+Please see https://github.com/NixOS/nixpkgs/issues/369215#issuecomment-4951619664 and #541081, which will make the content of the present PR be needed to change
