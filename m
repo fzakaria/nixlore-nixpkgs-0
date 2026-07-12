@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.9.1 -> 1.9.2
-Date: Sun, 12 Jul 2026 20:07:46 +0000
-Message-ID: <541137.merged.1783886866@nixpkgs.nixlore.dev>
-In-Reply-To: <541137@nixpkgs.nixlore.dev>
-References: <541137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 10.10.1 -> 11.0.4
+Date: Sun, 12 Jul 2026 20:08:20 +0000
+Message-ID: <541089.c4952592739@nixpkgs.nixlore.dev>
+In-Reply-To: <541089@nixpkgs.nixlore.dev>
+References: <541089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541137
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541089#issuecomment-4952592739
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78b33547a6efe111a60e92725bbc1c6078ee1f15.
+This is a major version bump of rocksdb, there might be lots of things that breaks.
+Can you run a nixpkgs-review on this and we can check how we proceed depending on how many packages break
