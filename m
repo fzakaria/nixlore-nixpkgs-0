@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gimp: add adwaita fallback theme
-Date: Sun, 12 Jul 2026 22:35:10 +0000
-Message-ID: <541236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimp: add adwaita fallback theme
+Date: Sun, 12 Jul 2026 22:35:11 +0000
+Message-ID: <541236.patch.f68a727ed511@nixpkgs.nixlore.dev>
+In-Reply-To: <541236@nixpkgs.nixlore.dev>
+References: <541236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541236/commits/f68a727ed5115020bd5ac7a95eb725b39b83e457
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539765.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a82428a92e40d177b640c2fdcd45e489f5a12aa1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541236
-base-commit: 7aca4a6fa4f79dbe79eab0afbcee23ffe6b1ddd7
+ pkgs/applications/graphics/gimp/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index 26ab57b51e9e..1161325024a5 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -343,7 +343,8 @@ stdenv.mkDerivation (finalAttrs: {
+         # for gimp-script-fu-interpreter-3.0 invoked by shebang of some plug-ins
+         "$out"
+       ]
+-    }")
++    }"
++    --suffix XDG_DATA_DIRS : "${adwaita-icon-theme}/share")
+   '';
+ 
+   postFixup = ''
