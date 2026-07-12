@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add x86_64-darwin support
-Date: Sun, 12 Jul 2026 09:55:58 +0000
-Message-ID: <540738.r4679829997@nixpkgs.nixlore.dev>
-In-Reply-To: <540738@nixpkgs.nixlore.dev>
-References: <540738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.13.0 -> 1.14.1
+Date: Sun, 12 Jul 2026 09:57:54 +0000
+Message-ID: <540998.c4950761689@nixpkgs.nixlore.dev>
+In-Reply-To: <540998@nixpkgs.nixlore.dev>
+References: <540998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540738#pullrequestreview-4679829997
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540998#issuecomment-4950761689
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I considered adding tray support for the `backrest` package and users can use it with `-tray` manually but `pkgs.backrest-tray` seemed like better user experience wise.
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+EDIT: I now remove the extra package, by providing a `backrest-tray` script in `pkgs.backrest`
