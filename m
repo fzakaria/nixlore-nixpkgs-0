@@ -1,39 +1,24 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/linkding: add options to configure process and thread counts
-Date: Sun, 12 Jul 2026 16:18:45 +0000
-Message-ID: <541090.c4951886699@nixpkgs.nixlore.dev>
-In-Reply-To: <541090@nixpkgs.nixlore.dev>
-References: <541090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zotero: 9.0.4 -> 9.0.5
+Date: Sun, 12 Jul 2026 16:19:03 +0000
+Message-ID: <541092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541090#issuecomment-4951886699
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #531975.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 541090`
-Commit: [`37d3de9a86f347ce8837bc5d6074136f42e3e0f3`](https://github.com/NixOS/nixpkgs/commit/37d3de9a86f347ce8837bc5d6074136f42e3e0f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37d3de9a86f347ce8837bc5d6074136f42e3e0f3..pull/541090/head))
-Merge: [`7bdd6acc0fa39fd8d1a61f24f387efeb8991ebbc`](https://github.com/NixOS/nixpkgs/commit/7bdd6acc0fa39fd8d1a61f24f387efeb8991ebbc)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/29199828063/attempts/1
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+GitHub: https://github.com/NixOS/nixpkgs/pull/541092
+base-commit: 7904cb96340e1d845da5443a7dfa5861c43b1039
