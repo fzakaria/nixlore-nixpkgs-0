@@ -1,27 +1,15 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.1.0 -> 2.1.1
-Date: Sun, 12 Jul 2026 17:32:21 +0000
-Message-ID: <541118.c4952111858@nixpkgs.nixlore.dev>
-In-Reply-To: <541118@nixpkgs.nixlore.dev>
-References: <541118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-next-26.05] cargo-auditable: disable `test_bare_linker`
+Date: Sun, 12 Jul 2026 17:32:46 +0000
+Message-ID: <541074.merged.1783877566@nixpkgs.nixlore.dev>
+In-Reply-To: <541074@nixpkgs.nixlore.dev>
+References: <541074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541118#issuecomment-4952111858
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541074
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541118`
-Commit: `626e303ddc7b8b307234be8b5a60ba795ae2bff3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bloop
+Merged into staging-next-26.05 as 827e58c01c9d47723d5d21188d60e9318870e243.
