@@ -1,39 +1,138 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datasketch: 1.10.0 -> 2.0.0
-Date: Sun, 12 Jul 2026 20:42:30 +0000
-Message-ID: <541194.patch.c9065ff0cdaf@nixpkgs.nixlore.dev>
-In-Reply-To: <541194@nixpkgs.nixlore.dev>
-References: <541194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swcgeom: 0.21.5 -> 0.21.6
+Date: Sun, 12 Jul 2026 20:43:33 +0000
+Message-ID: <541185.c4952701491@nixpkgs.nixlore.dev>
+In-Reply-To: <541185@nixpkgs.nixlore.dev>
+References: <541185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541194/commits/c9065ff0cdafd4ee4d4cf640bcb50f25c4e7e5cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541185#issuecomment-4952701491
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasketch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/datasketch/default.nix b/pkgs/development/python-modules/datasketch/default.nix
-index 3fa258565dbe..4c99dc9e51b1 100644
---- a/pkgs/development/python-modules/datasketch/default.nix
-+++ b/pkgs/development/python-modules/datasketch/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "datasketch";
--  version = "1.10.0";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ekzhu";
-     repo = "datasketch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PSSu+ymAFWSsNRaAByGuUjoDSqzkiC0mwHpuD5YVFjA=";
-+    hash = "sha256-1t14DDgToYaGHslIpaeunzIIuxE5DSKwvpKXMQPt9+U=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541185 --checkout commit`
+Commit: `a0628c025438c10309fcf69c7eddaa6df9e16bcc`
+
+---
+### `x86_64-linux`
+
+  :x: 30 packages failed to build:
+
+- alpaca
+- optiland
+- py-wacz (python314Packages.wacz)
+- python313Packages.bambi
+- python313Packages.daft
+- python313Packages.fuzzytm
+- python313Packages.inequality
+- python313Packages.lida
+- python313Packages.momepy
+- python313Packages.niworkflows
+- python313Packages.optiland
+- python313Packages.pandera
+- python313Packages.pyseries
+- python313Packages.scanpy
+- python313Packages.svgdigitizer
+- python313Packages.txtai
+- python313Packages.wacz
+- python313Packages.ydata-profiling
+- python314Packages.daft
+- python314Packages.fuzzytm
+- python314Packages.inequality
+- python314Packages.lida
+- python314Packages.momepy
+- python314Packages.niworkflows
+- python314Packages.optiland
+- python314Packages.pandera
+- python314Packages.pyseries
+- python314Packages.scanpy
+- python314Packages.svgdigitizer
+- python314Packages.txtai
+
+  :white_check_mark: 55 packages built:
+
+- aider-chat-full
+- aider-chat-with-help
+- amd-debug-tools
+- obliteratus
+- open-webui
+- phonemizer (python314Packages.phonemizer)
+- phylophlan
+- python313Packages.aerosandbox
+- python313Packages.crawl4ai
+- python313Packages.csvw
+- python313Packages.frictionless
+- python313Packages.kokoro
+- python313Packages.langchain-huggingface
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llm-sentence-transformers
+- python313Packages.manifest-ml
+- python313Packages.misaki
+- python313Packages.neuralfoil
+- python313Packages.phonemizer
+- python313Packages.pingouin
+- python313Packages.pycm
+- python313Packages.pyfume
+- python313Packages.scikit-posthocs
+- python313Packages.seaborn
+- python313Packages.segments
+- python313Packages.sentence-transformers
+- python313Packages.simpful
+- python313Packages.sphinx-gallery
+- python313Packages.swcgeom
+- python313Packages.ultralytics
+- python314Packages.aerosandbox
+- python314Packages.crawl4ai
+- python314Packages.csvw
+- python314Packages.frictionless
+- python314Packages.kokoro
+- python314Packages.langchain-huggingface
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llm-sentence-transformers
+- python314Packages.manifest-ml
+- python314Packages.misaki
+- python314Packages.neuralfoil
+- python314Packages.pingouin
+- python314Packages.pycm
+- python314Packages.pyfume
+- python314Packages.scikit-posthocs
+- python314Packages.seaborn
+- python314Packages.segments
+- python314Packages.sentence-transformers
+- python314Packages.simpful
+- sphinx-gallery (python314Packages.sphinx-gallery)
+- python314Packages.swcgeom
+- ultralytics (python314Packages.ultralytics)
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- visidata
+
+---
+
+python313Packages.svgdigitizer
+<pre>adding &#x27;svgdigitizer/assets/template_basic.svg&#x27;
+adding &#x27;svgdigitizer/electrochemistry/__init__.py&#x27;
+adding &#x27;svgdigitizer/electrochemistry/cv.py&#x27;
+adding &#x27;svgdigitizer/test/__init__.py&#x27;
+adding &#x27;svgdigitizer/test/cli.py&#x27;
+adding &#x27;svgdigitizer-0.14.4.dist-info/licenses/LICENSE&#x27;
+adding &#x27;svgdigitizer-0.14.4.dist-info/METADATA&#x27;
+adding &#x27;svgdigitizer-0.14.4.dist-info/WHEEL&#x27;
+adding &#x27;svgdigitizer-0.14.4.dist-info/entry_points.txt&#x27;
+adding &#x27;svgdigitizer-0.14.4.dist-info/top_level.txt&#x27;
+adding &#x27;svgdigitizer-0.14.4.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built svgdigitizer-0.14.4-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for svgdigitizer-0.14.4-py3-none-any.whl
+  - astropy&lt;8,&gt;=5 not satisfied by version 8.0.0</pre>
