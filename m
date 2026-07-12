@@ -1,53 +1,37 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: fix build with ru-ru-mozilla dict
-Date: Sun, 12 Jul 2026 11:19:25 +0000
-Message-ID: <541017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: fix build with ru-ru-mozilla dict
+Date: Sun, 12 Jul 2026 11:19:26 +0000
+Message-ID: <541017.patch.530a50b4bff9@nixpkgs.nixlore.dev>
+In-Reply-To: <541017@nixpkgs.nixlore.dev>
+References: <541017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541017/commits/530a50b4bff977b040ffbe4d4a34906c18ed356e
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/542300
-
-`rstudio` was broken by https://github.com/NixOS/nixpkgs/pull/539007
-
-Maybe in the future I can rethink our current logic, but let's just patch it for now.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541017
-base-commit: 288b956cdf6b9fb653d08cd8b12ca77fae5aae08
+ pkgs/by-name/rs/rstudio/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 712c82014729..853211adfe8b 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -73,7 +73,13 @@ let
+   # -large versions in case of clashes
+   largeDicts = lib.filter (d: lib.hasInfix "-large-wordlist" d.name) hunspellDictionaries;
+   otherDicts = lib.filter (
+-    d: !(lib.hasAttr "dictFileName" d && lib.elem d.dictFileName (map (d: d.dictFileName) largeDicts))
++    d:
++    !(
++      lib.hasInfix "ru-ru-libreoffice" d.name # conflits with ru-ru-mozilla
++      || (
++        lib.hasAttr "dictFileName" d && lib.elem d.dictFileName (lib.map (d: d.dictFileName) largeDicts)
++      )
++    )
+   ) hunspellDictionaries;
+   dictionaries = largeDicts ++ otherDicts;
+ 
