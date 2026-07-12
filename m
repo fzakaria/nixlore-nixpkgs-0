@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.555.3 -> 2.568.1
-Date: Sun, 12 Jul 2026 16:11:20 +0000
-Message-ID: <540155.c4951864218@nixpkgs.nixlore.dev>
-In-Reply-To: <540155@nixpkgs.nixlore.dev>
-References: <540155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ical: 13.3.0 -> 14.0.1, python3Packages.gcal-sync: 9.0.0 -> 9.1.0
+Date: Sun, 12 Jul 2026 16:14:01 +0000
+Message-ID: <540153.c4951872338@nixpkgs.nixlore.dev>
+In-Reply-To: <540153@nixpkgs.nixlore.dev>
+References: <540153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540155#issuecomment-4951864218
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540153#issuecomment-4951872338
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right. I've just got it building on my local machine. Will update the PR in a bit.
+depends on https://github.com/allenporter/gcal_sync/pull/686
