@@ -1,77 +1,31 @@
-From: "melqtx" <melqtx@proton.me>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tork: init at 0.5.0
-Date: Sun, 12 Jul 2026 09:19:08 +0000
-Message-ID: <540992.patch.b4aa41f868d8@nixpkgs.nixlore.dev>
-In-Reply-To: <540992@nixpkgs.nixlore.dev>
-References: <540992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPythonPackage: mark unsupported interpreter with `meta.problems.unsupportedPython`
+Date: Sun, 12 Jul 2026 09:19:50 +0000
+Message-ID: <540720.rc3566021705@nixpkgs.nixlore.dev>
+In-Reply-To: <540720.patch.8d4947042181@nixpkgs.nixlore.dev>
+References: <540720@nixpkgs.nixlore.dev> <540720.patch.8d4947042181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540992/commits/b4aa41f868d80514b3ee0063a5861d77a664b102
-X-GitHub-Login: melqtx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540720#discussion_r3566021705
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tork/package.nix | 52 ++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/to/tork/package.nix
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -198,6 +198,50 @@ following are specific to `buildPythonPackage`:
+> [...]
+>    ```
+>  
+> +  One can also choose to mark a package with `meta.problems.unsupportedPython` providing a custom `message` and optional `urls`:
+> +
+> +  ```nix
+> +  {
+> +    lib,
+> +    namePrefix,
 
-diff --git a/pkgs/by-name/to/tork/package.nix b/pkgs/by-name/to/tork/package.nix
-new file mode 100644
-index 000000000000..ad4c6af2d9e1
---- /dev/null
-+++ b/pkgs/by-name/to/tork/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "tork";
-+  version = "0.5.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "melqtx";
-+    repo = "tork";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-l8U7h8X9NhMIdnNYXgJIfd/b03GZzbvIGLo0mrcJucU=";
-+  };
-+
-+  vendorHash = "sha256-gQLqY3trLGP/2teQlR+px+/iIKyzEs90pi52ufRXufc=";
-+
-+  subPackages = [ "cmd/tork" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-X=main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [
-+    # Tests fail with "mkdir /homeless-shelter: read-only file system" without a writable HOME.
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal torrent search and download client";
-+    homepage = "https://github.com/melqtx/tork";
-+    changelog = "https://github.com/melqtx/tork/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ melqtx ];
-+    mainProgram = "tork";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Just realized that there's no `namePrefix` (nor `removePythonPrefix` in `python3Packages`), and the documentation about `namePrefix` as a `buildPythonPackage` parameter is also wrong (there's no such parameter).
+
+https://github.com/NixOS/nixpkgs/blob/ea3c357a82610d3fba62421c70002f42a0e6c9a9/doc/languages-frameworks/python.section.md?plain=1#L195
+
+Is there a better way to write the custom `meta.problems.unsupportedPython.message`? Or should we provide an `extraDisabledMessage` parameter to append to the default message and avoid having to get the stripped name?
