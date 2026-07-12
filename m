@@ -1,63 +1,45 @@
-From: "Benjamin Levy" <7348004+io12@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbstck-dl: init at 0.10.1
-Date: Sun, 12 Jul 2026 13:52:51 +0000
-Message-ID: <541048.patch.1813443cd0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <541048@nixpkgs.nixlore.dev>
-References: <541048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.624.0 -> 2026.711.0
+Date: Sun, 12 Jul 2026 13:58:15 +0000
+Message-ID: <541047.c4951441202@nixpkgs.nixlore.dev>
+In-Reply-To: <541047@nixpkgs.nixlore.dev>
+References: <541047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541048/commits/1813443cd0c47950e88207c34a892b7dbf830b1b
-X-GitHub-Login: io12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541047#issuecomment-4951441202
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-sonnet-5)
----
- pkgs/by-name/sb/sbstck-dl/package.nix | 37 +++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/sb/sbstck-dl/package.nix
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sb/sbstck-dl/package.nix b/pkgs/by-name/sb/sbstck-dl/package.nix
-new file mode 100644
-index 000000000000..6d0e0e580360
---- /dev/null
-+++ b/pkgs/by-name/sb/sbstck-dl/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoLatestModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoLatestModule (finalAttrs: {
-+  pname = "sbstck-dl";
-+  version = "0.10.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "alexferrari88";
-+    repo = "sbstck-dl";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lIC7AGfHe/49fuls4aNXYQ/tYtdeG9jv7+kqsdHsWz4=";
-+  };
-+
-+  vendorHash = "sha256-cc92Q6HxZkjqwK/iYdrvfM+AKM4gLVQ197wlaR2H6rc=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI tool for downloading Substack newsletters for archival purposes, offline reading, or data analysis";
-+    homepage = "https://github.com/alexferrari88/sbstck-dl";
-+    changelog = "https://github.com/alexferrari88/sbstck-dl/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ io12 ];
-+    mainProgram = "sbstck-dl";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541047`
+Commit: [`1f1121fbfc8a771f45dbe23706af4112ff9e4037`](https://github.com/NixOS/nixpkgs/commit/1f1121fbfc8a771f45dbe23706af4112ff9e4037) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f1121fbfc8a771f45dbe23706af4112ff9e4037..pull/541047/head))
+Merge: [`6fd44ad246fb8553f449d54713c22abc02d253e2`](https://github.com/NixOS/nixpkgs/commit/6fd44ad246fb8553f449d54713c22abc02d253e2)
+
+Triggered by @c6rg0 (64259221)
+Logs: https://github.com/c6rg0/nixpkgs-review-gha/actions/runs/29195218360/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- osu-lazer-bin
