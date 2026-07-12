@@ -1,64 +1,118 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] backrest.services.default: improve service
-Date: Sun, 12 Jul 2026 11:33:24 +0000
-Message-ID: <541020.patch.85c000dd170b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] backrest.services.default: add extraPackages
+Date: Sun, 12 Jul 2026 11:33:25 +0000
+Message-ID: <541020.patch.1ae1a3c27744@nixpkgs.nixlore.dev>
 In-Reply-To: <541020@nixpkgs.nixlore.dev>
 References: <541020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541020/commits/85c000dd170bf374525232b6d7d6fdb4e2ae68b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541020/commits/1ae1a3c2774482d885a9509ca67e92bb84fbefbd
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: M0ustach3 <37956764+M0ustach3@users.noreply.github.com>
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- nixos/tests/backrest/modular-service.nix | 11 +++++++++--
- pkgs/by-name/ba/backrest/service.nix     |  2 ++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/backrest/package.nix |  8 +++++-
+ pkgs/by-name/ba/backrest/service.nix | 40 +++++++++++++++++++++-------
+ 2 files changed, 37 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/tests/backrest/modular-service.nix b/nixos/tests/backrest/modular-service.nix
-index d7fa33569d1c..db40f85c4926 100644
---- a/nixos/tests/backrest/modular-service.nix
-+++ b/nixos/tests/backrest/modular-service.nix
-@@ -24,6 +24,11 @@
-   testScript = /* py */ ''
-     machine.succeed("mkdir -p /srv/backup-source")
-     machine.succeed("echo 'important backup data' > /srv/backup-source/data.txt")
-+
-+    machine.succeed("echo 'root owned data' > /srv/backup-source/root.txt")
-+    machine.succeed("chown root:root /srv/backup-source/root.txt")
-+    machine.succeed("chmod 600 /srv/backup-source/root.txt")
-+
-     machine.succeed("echo 'testpass' > /srv/restic-password")
- 
-     machine.start_job("backrest.service")
-@@ -33,9 +38,11 @@
-     machine.succeed("curl -fsS http://localhost:9898")
- 
-     # Trigger a backup manually via the API and wait for it to complete
--    machine.succeed("curl -fsS -X POST -H 'Content-Type: application/json' -d '{\"value\": \"test-backup\"}' http://localhost:9898/v1.Backrest/Backup")
-+    machine.succeed("""curl -fsS -X POST -H 'Content-Type: application/json' -d '{"value": "test-backup"}' http://localhost:9898/v1.Backrest/Backup""")
- 
--    machine.succeed("${hostPkgs.restic}/bin/restic -r /var/lib/backrest/restic-repo --password-file /srv/restic-password ls latest | grep -q data.txt")
-+    restic_cmd = "${hostPkgs.restic}/bin/restic -r /var/lib/backrest/restic-repo --password-file /srv/restic-password"
-+    machine.succeed(f"{restic_cmd} ls latest | grep -q data.txt")
-+    machine.succeed(f"{restic_cmd} ls latest | grep -q root.txt")
-   '';
- 
-   meta.maintainers = with lib.maintainers; [ phanirithvij ];
-diff --git a/pkgs/by-name/ba/backrest/service.nix b/pkgs/by-name/ba/backrest/service.nix
-index 4e30b397cac7..8d5e72e9c152 100644
---- a/pkgs/by-name/ba/backrest/service.nix
-+++ b/pkgs/by-name/ba/backrest/service.nix
-@@ -84,6 +84,8 @@ in
-         DynamicUser = true;
-         StateDirectory = "backrest";
-         Environment = "HOME=${cfg.dataDir}";
-+        AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
-+        CapabilityBoundingSet = [ "CAP_DAC_READ_SEARCH" ];
-       };
+diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
+index f3a15f223d22..2cfc27f6ff2f 100644
+--- a/pkgs/by-name/ba/backrest/package.nix
++++ b/pkgs/by-name/ba/backrest/package.nix
+@@ -17,6 +17,8 @@
+   versionCheckHook,
+   nix-update-script,
+   _experimental-update-script-combinators,
++  symlinkJoin,
++  bash,
+   nixosTests,
+ }:
+ let
+@@ -199,7 +201,11 @@ buildGoModule (finalAttrs: {
+       inherit (nixosTests) backrest-modular;
+     };
+     services.default = {
+-      imports = [ (lib.modules.importApply ./service.nix { }) ];
++      imports = [
++        (lib.modules.importApply ./service.nix {
++          inherit bash symlinkJoin makeBinaryWrapper;
++        })
++      ];
+       backrest.package = finalAttrs.finalPackage;
      };
    };
+diff --git a/pkgs/by-name/ba/backrest/service.nix b/pkgs/by-name/ba/backrest/service.nix
+index 8d5e72e9c152..dd5991c2f182 100644
+--- a/pkgs/by-name/ba/backrest/service.nix
++++ b/pkgs/by-name/ba/backrest/service.nix
+@@ -1,5 +1,9 @@
+ # Non-module dependencies (`importApply`)
+-{ }:
++{
++  bash,
++  symlinkJoin,
++  makeBinaryWrapper,
++}:
+ 
+ # Service module
+ {
+@@ -11,10 +15,27 @@
+ let
+   inherit (lib)
+     getExe
++    literalExpression
+     mkOption
+     types
+     ;
+   cfg = config.backrest;
++
++  backrestWrapped = symlinkJoin {
++    name = "backrest-wrapped";
++    paths = [ cfg.package ];
++    nativeBuildInputs = [ makeBinaryWrapper ];
++    postBuild = ''
++      wrapProgram $out/bin/backrest \
++        ${
++          lib.optionalString (cfg.extraPackages != [ ]) "--prefix PATH : ${lib.makeBinPath cfg.extraPackages}"
++        } \
++        --set-default BACKREST_PORT ${cfg.address}:${toString cfg.port} \
++        --set-default BACKREST_DATA ${cfg.dataDir} \
++        ${lib.optionalString (cfg.configPath != null) "--set-default BACKREST_CONFIG ${cfg.configPath}"}
++    '';
++    meta.mainProgram = "backrest";
++  };
+ in
+ {
+   # https://nixos.org/manual/nixos/unstable/#modular-services
+@@ -57,20 +78,19 @@ in
+         type = types.listOf types.str;
+         default = [ ];
+       };
++
++      extraPackages = mkOption {
++        description = "Extra packages to add make available to backrest's PATH, useful for backrest hooks.";
++        type = types.listOf types.package;
++        defaultText = literalExpression "[ pkgs.bash ]"; # TODO: can I use pkgs in modular services?
++        default = [ bash ];
++      };
+     };
+   };
+ 
+   config = {
+     process.argv = [
+-      (getExe cfg.package)
+-      "-bind-address"
+-      "${cfg.address}:${toString cfg.port}"
+-      "-data-dir"
+-      cfg.dataDir
+-    ]
+-    ++ lib.optionals (cfg.configPath != null) [
+-      "-config-file"
+-      cfg.configPath
++      (getExe backrestWrapped)
+     ]
+     ++ cfg.extraArgs;
+   }
