@@ -1,46 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Inarizxc" <Inarizxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folia-major: 0.5.26 -> 0.5.27
-Date: Sun, 12 Jul 2026 20:28:42 +0000
-Message-ID: <541186.patch.e2619a652d53@nixpkgs.nixlore.dev>
-In-Reply-To: <541186@nixpkgs.nixlore.dev>
-References: <541186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_oh-my-posh_29.20.0_=E2=86=92_29.26.1?=
+Date: Sun, 12 Jul 2026 20:32:06 +0000
+Message-ID: <541187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541186/commits/e2619a652d533cbffc5bd48f153e413e39f76ffc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541187
+X-GitHub-Login: Inarizxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folia-major/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fo/folia-major/package.nix b/pkgs/by-name/fo/folia-major/package.nix
-index 83ade7f9518d..bd4dc6d865d3 100644
---- a/pkgs/by-name/fo/folia-major/package.nix
-+++ b/pkgs/by-name/fo/folia-major/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "folia-major";
--  version = "0.5.26";
-+  version = "0.5.27";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -23,12 +23,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "chthollyphile";
-     repo = "folia-major";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0G7Mh34xW8kx3iP7V5u9qSqKdzqSsciVBW/g+0z7YVY=";
-+    hash = "sha256-47W6nFDJlF9/voITX2nd9ZrH8gl+GNtESv1T6AXL3F4=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-ihFIXw9y2Ab+Z6CecBxFqcEGU4+sdy41hQoaknpCpb4=";
-+    hash = "sha256-lLxa6fT35w+qdn08aNCi6Og/eFs72E8FfHTVM+fIvq8=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.11)
+
+### Package name
+
+oh-my-posh
+
+### Upstream version
+
+29.26.1
+
+### Nixpkgs version
+
+29.20.0
+
+### Changelog
+
+https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v29.26.1
+
+### Additional context
+
+In the new versions fixed the errors when working with `nushell` 0.114.0 (https://github.com/JanDeDobbeleer/oh-my-posh/issues/7630)
+
+### Notify maintainers
+
+@lucperkins @olillin
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541187
