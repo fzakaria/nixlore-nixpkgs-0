@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synchrony: 2.4.5 -> 2.4.6, use pnpm 11
-Date: Sat, 11 Jul 2026 21:44:34 +0000
-Message-ID: <539518.c4948866860@nixpkgs.nixlore.dev>
-In-Reply-To: <539518@nixpkgs.nixlore.dev>
-References: <539518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] apache-airflow: 3.2.2 -> 3.3.0
+Date: Sun, 12 Jul 2026 20:13:57 +0000
+Message-ID: <539527.r4680706567@nixpkgs.nixlore.dev>
+In-Reply-To: <539527@nixpkgs.nixlore.dev>
+References: <539527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539518#issuecomment-4948866860
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539527#pullrequestreview-4680706567
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540867
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539527`
+Commit: `92387b86a5fb4dc460ad8486635d5a11b72f4cad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apache-airflow
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
