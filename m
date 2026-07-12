@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-06-20 -> 0-unstable-2026-07-08
-Date: Sat, 11 Jul 2026 23:00:13 +0000
-Message-ID: <536842.merged.1783810813@nixpkgs.nixlore.dev>
-In-Reply-To: <536842@nixpkgs.nixlore.dev>
-References: <536842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
+Date: Sun, 12 Jul 2026 20:55:50 +0000
+Message-ID: <537028.r4680767325@nixpkgs.nixlore.dev>
+In-Reply-To: <537028@nixpkgs.nixlore.dev>
+References: <537028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#pullrequestreview-4680767325
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f710f451426e208e9f19c2ee278878d266ba1c0.
+Approved.
+
+Builds great for me on x86_64-linux and aarch64-linux
+
+Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
