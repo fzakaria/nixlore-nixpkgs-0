@@ -1,49 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyberstrike: 1.1.14 -> 1.1.15
-Date: Sun, 12 Jul 2026 06:07:34 +0000
-Message-ID: <540963.patch.504c64f809b5@nixpkgs.nixlore.dev>
-In-Reply-To: <540963@nixpkgs.nixlore.dev>
-References: <540963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop ccellado
+Date: Sun, 12 Jul 2026 06:08:41 +0000
+Message-ID: <540964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540963/commits/504c64f809b591a3ff03726055008855f202855c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540964
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyberstrike/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cy/cyberstrike/package.nix b/pkgs/by-name/cy/cyberstrike/package.nix
-index 8ce2972eb26e..777d5301dea2 100644
---- a/pkgs/by-name/cy/cyberstrike/package.nix
-+++ b/pkgs/by-name/cy/cyberstrike/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cyberstrike";
--  version = "1.1.14";
-+  version = "1.1.15";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,7 +25,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "CyberStrikeus";
-     repo = "CyberStrike";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MlFEGP/MiuDtLl7Ms6j11u1MdLV6w8T/7TYo7eeE/rc=";
-+    hash = "sha256-U1yYTFZCjF3z+161CL4xyxYwcWJh5zCbGAOm/ctACSs=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
-@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # Required so fixed-output derivation does not retain store references
-     dontFixup = true;
- 
--    outputHash = "sha256-IxIdzd9MJJRpc0nB5eEASSW0LIckU+SvcUgkKoL+mog=";
-+    outputHash = "sha256-O5p/2+14dFt/gbONLVSvqPdNmLgQ8L+cUTGp81Rm0js=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+- Hasn't commented since [late 2023](https://github.com/NixOS/nixpkgs/issues?q=commenter:ccellado),
+- hasn't opened any tickets themselves since [early 2024](https://github.com/NixOS/nixpkgs/issues?q=author:ccellado)
+- was requested a lot [without reaction](https://github.com/NixOS/nixpkgs/issues?q=is:pr+involves:ccellado+-commenter:ccellado+-author:ccellado+-reviewed-by:ccellado),
+
+all of which are longer than the 3 months, specified in the [maintainer README](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status), which makes them eligible for removal from Nixpkgs.
+
+Colby, you have a week (until 6:00 UTC, Jul 19) to object and show us your intent to continue maintenance. Even if you don't make it, you're still welcome back.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540964
+base-commit: f8cc9d1b80b6c75fec21ecc549f631c3eed5a5e1
