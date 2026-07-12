@@ -1,77 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/14]_liblouis:_3.33.0_=E2=86=92_3.38.0?=
-Date: Sun, 12 Jul 2026 19:43:33 +0000
-Message-ID: <541162.patch.fc7ff7003b2a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/14]_at-spi2-core:_2.60.4_=E2=86=92_2.60.5?=
+Date: Sun, 12 Jul 2026 19:43:34 +0000
+Message-ID: <541162.patch.cdd5f7e127e0@nixpkgs.nixlore.dev>
 In-Reply-To: <541162@nixpkgs.nixlore.dev>
 References: <541162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541162/commits/fc7ff7003b2a033954aeab1f1aaf1084ae56e241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541162/commits/cdd5f7e127e07b258481c2de8174e703621d610a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/liblouis/liblouis/compare/v3.33.0...v3.38.0
-
-- https://github.com/liblouis/liblouis/releases/tag/v3.34.0
-
-  No longer installs html and txt docs:
-
-  As per <https://www.gnu.org/software/automake/manual/automake.html#Texinfo>:
-
-  > Following the GNU Coding Standards, only the .info files are built by ‘make all’ and installed by ‘make install’
-
-- https://github.com/liblouis/liblouis/releases/tag/v3.35.0
-- https://github.com/liblouis/liblouis/releases/tag/v3.36.0
-- https://github.com/liblouis/liblouis/releases/tag/v3.37.0
-- https://github.com/liblouis/liblouis/releases/tag/v3.38.0
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.4...2.60.5
 ---
- pkgs/by-name/li/liblouis/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/liblouis/package.nix b/pkgs/by-name/li/liblouis/package.nix
-index 082fa6ddfe50..6bfbfbdddd8c 100644
---- a/pkgs/by-name/li/liblouis/package.nix
-+++ b/pkgs/by-name/li/liblouis/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index c20443184374..3f76500bed87 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -29,7 +29,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "liblouis";
--  version = "3.33.0";
-+  version = "3.38.0";
+   pname = "at-spi2-core";
+-  version = "2.60.4";
++  version = "2.60.5";
  
    outputs = [
      "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "liblouis";
-     repo = "liblouis";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+p/2eLbQ5aYtxQIkoHaVE1xDqstveedf+56aRNX9C7M=";
-+    hash = "sha256-OmYMldo2id2HKAM0Hxi6r86khSUnzu22CkJhGBhaaL8=";
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gh9bqYBZF/QfxqpoI9z4h6KR1gekJ+LVr7a136ZQcMc=";
++    hash = "sha256-YFmnfVB0OP9sjW0GAl+Pn1d0+g+Oq+nJsFmxzEHhu8A=";
    };
  
-   strictDeps = true;
-@@ -63,7 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     patchShebangs tests
--    substituteInPlace python/louis/__init__.py.in --replace "###LIBLOUIS_SONAME###" "$out/lib/liblouis.so"
-+    substituteInPlace python/louis/__init__.py.in \
-+      --replace-fail "###LIBLOUIS_SONAME###" "$out/lib/liblouis.so"
-   '';
- 
-   postInstall = ''
-@@ -71,6 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
-     python -m build --no-isolation --outdir dist/ --wheel
-     python -m installer --prefix $out dist/*.whl
-     popd
-+
-+    make install-html MAKEINFOFLAGS="--no-headers --no-split"
-+    pushd doc
-+    make liblouis.txt
-+    popd
-+    install -D -t "$doc/share/doc/liblouis" doc/liblouis.txt
-   '';
- 
-   doCheck = true;
+   nativeBuildInputs = [
