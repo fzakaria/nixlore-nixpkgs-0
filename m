@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm: 11.10.0 -> 11.11.0
-Date: Sun, 12 Jul 2026 09:43:16 +0000
-Message-ID: <540815.merged.1783849396@nixpkgs.nixlore.dev>
-In-Reply-To: <540815@nixpkgs.nixlore.dev>
-References: <540815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.yandex-station: 3.21.3 -> 3.21.4
+Date: Sun, 12 Jul 2026 09:48:58 +0000
+Message-ID: <540961.merged.1783849738@nixpkgs.nixlore.dev>
+In-Reply-To: <540961@nixpkgs.nixlore.dev>
+References: <540961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540815
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540961
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 652e02d034755ac60bb5168f53ac2a45746e91d0.
+Merged into master as ddc3d5f72c51a3412d246c055ca3ca4963f4eab0.
