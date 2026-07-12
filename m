@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "neonvoidx" <neonvoidx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-retry: migrate to pyproject
-Date: Sun, 12 Jul 2026 21:50:05 +0000
-Message-ID: <540366.merged.1783893005@nixpkgs.nixlore.dev>
-In-Reply-To: <540366@nixpkgs.nixlore.dev>
-References: <540366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli 2.44.0 fix for build artifacts
+Date: Sun, 12 Jul 2026 23:20:28 +0000
+Message-ID: <540416.c4953179106@nixpkgs.nixlore.dev>
+In-Reply-To: <540416@nixpkgs.nixlore.dev>
+References: <540416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540366
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540416#issuecomment-4953179106
+X-GitHub-Login: neonvoidx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37010bbbb04324a00bfbe545ec282f668511fa3e.
+@Gerg-L All good now, its ready for merge
