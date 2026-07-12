@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-open-router: 0.3.3 -> 0.4.0
-Date: Sun, 12 Jul 2026 16:37:16 +0000
-Message-ID: <541101.patch.98b4497a4f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <541101@nixpkgs.nixlore.dev>
-References: <541101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] zotero: sign on macOS
+Date: Sun, 12 Jul 2026 16:40:17 +0000
+Message-ID: <541100.c4951951154@nixpkgs.nixlore.dev>
+In-Reply-To: <541100@nixpkgs.nixlore.dev>
+References: <541100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541101/commits/98b4497a4f6e1232c1779468750d4e6e524d8fe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541100#issuecomment-4951951154
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-open-router/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is needed to fix zotero on stable running on the latest macos versions.
 
-diff --git a/pkgs/development/python-modules/python-open-router/default.nix b/pkgs/development/python-modules/python-open-router/default.nix
-index 33e360f36d28..95c9c6583240 100644
---- a/pkgs/development/python-modules/python-open-router/default.nix
-+++ b/pkgs/development/python-modules/python-open-router/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-open-router";
--  version = "0.3.3";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-open-router";
-     tag = "v${version}";
--    hash = "sha256-RFKtt8ViTIEBmahY9H9YhSdVSlxaBEPOxRWPST9GoAM=";
-+    hash = "sha256-hf8Ay3/xXH262/1R07mN0iQpOlHFhHb6VUZoYQEq8YI=";
-   };
- 
-   build-system = [ poetry-core ];
+@NixOS/nixpkgs-merge-bot merge
