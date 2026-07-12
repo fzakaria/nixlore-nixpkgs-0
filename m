@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebridge: 2.1.0 -> 2.2.1
-Date: Sun, 12 Jul 2026 08:51:30 +0000
-Message-ID: <540986.patch.16c7c6b0e1b0@nixpkgs.nixlore.dev>
-In-Reply-To: <540986@nixpkgs.nixlore.dev>
-References: <540986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codegraph: 0.9.9 -> 1.4.1
+Date: Sun, 12 Jul 2026 08:51:43 +0000
+Message-ID: <540966.c4950588492@nixpkgs.nixlore.dev>
+In-Reply-To: <540966@nixpkgs.nixlore.dev>
+References: <540966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540986/commits/16c7c6b0e1b09de43e5e7fa2eaa6a701145fd169
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540966#issuecomment-4950588492
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#540966](https://github.com/NixOS/nixpkgs/pull/540966)
 
-diff --git a/pkgs/by-name/ho/homebridge/package.nix b/pkgs/by-name/ho/homebridge/package.nix
-index b24a5a59c4a1..5e8a0af4aaba 100644
---- a/pkgs/by-name/ho/homebridge/package.nix
-+++ b/pkgs/by-name/ho/homebridge/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "homebridge";
--  version = "2.1.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "homebridge";
-     repo = "homebridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GIq0LjDF6dyXqU6yMTY2+56lF/UkdZFtnwpNG0k7Ic0=";
-+    hash = "sha256-Vqs4zhhBt6Be/bzu5XX9PJxGqkvEeQjUymoFlL2adcQ=";
-   };
- 
--  npmDepsHash = "sha256-gVrmuUUwAzCc1/cBrmt9nXyxfIncIj+RyCVsrqXGgVs=";
-+  npmDepsHash = "sha256-yswPaaTVsb/OnBi+q1Gtlz+1PLUFaMJ+2RCWB+yJZ4k=";
- 
-   meta = {
-     description = "Lightweight emulator of iOS HomeKit API";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`699d705`](https://github.com/Defelo/nixpkgs-review-gha/commit/699d70530eff9948f00b4b7528f38a365bd0a32f))
+
+Command: `nixpkgs-review pr 540966`
+Commit: [`af1de45a31012737034d75fffe20267ddf8fb46e`](https://github.com/NixOS/nixpkgs/commit/af1de45a31012737034d75fffe20267ddf8fb46e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af1de45a31012737034d75fffe20267ddf8fb46e..pull/540966/head))
+Merge: [`dfa3fc2a9fa62b81cba3fcdc05dec1289f11273d`](https://github.com/NixOS/nixpkgs/commit/dfa3fc2a9fa62b81cba3fcdc05dec1289f11273d)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/29186312445/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codegraph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codegraph
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- codegraph
