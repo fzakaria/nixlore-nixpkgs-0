@@ -1,21 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: add riscv64-linux support
-Date: Sun, 12 Jul 2026 08:30:24 +0000
-Message-ID: <533574.c4950531140@nixpkgs.nixlore.dev>
-In-Reply-To: <533574@nixpkgs.nixlore.dev>
-References: <533574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 350.260608.0 -> 353.260630.0
+Date: Sun, 12 Jul 2026 16:49:39 +0000
+Message-ID: <533672.r4680407185@nixpkgs.nixlore.dev>
+In-Reply-To: <533672@nixpkgs.nixlore.dev>
+References: <533672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533574#issuecomment-4950531140
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533672#pullrequestreview-4680407185
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Succes : 
+Approved.
 
-```
-deno 2.9.2 (stable, release, riscv64gc-unknown-linux-gnu)
-v8 14.9.207.2-rusty
-typescript 6.0.3
-```
+LGTM
+
+Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
