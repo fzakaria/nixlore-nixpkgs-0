@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsplug: 7 -> 235c5386a85559bbc050508354f45f9fd8be50a9
-Date: Sun, 12 Jul 2026 21:53:30 +0000
-Message-ID: <541214.patch.36d54cc1ce3c@nixpkgs.nixlore.dev>
-In-Reply-To: <541214@nixpkgs.nixlore.dev>
-References: <541214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fnox: 1.29.0 -> 1.30.0
+Date: Sun, 12 Jul 2026 21:55:01 +0000
+Message-ID: <541215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541214/commits/36d54cc1ce3c205e01ba9a815534379eb8710412
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541215
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lsplug/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jdx/fnox/compare/v1.29.0...v1.30.0
 
-diff --git a/pkgs/by-name/ls/lsplug/package.nix b/pkgs/by-name/ls/lsplug/package.nix
-index 23ac2a7f9adc..6f5698f912c3 100644
---- a/pkgs/by-name/ls/lsplug/package.nix
-+++ b/pkgs/by-name/ls/lsplug/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "lsplug";
--  version = "7";
-+  version = "235c5386a85559bbc050508354f45f9fd8be50a9";
-   pyproject = true;
- 
-   src = fetchFromSourcehut {
-     owner = "~martijnbraam";
-     repo = "lsplug";
-     tag = finalAttrs.version;
--    hash = "sha256-eY9XNEdJfQREKroxsuPlv3CKqNX/XiMEnN8TdGYGa+g=";
-+    hash = "sha256-L3McMLAjiuWbyXdaij5FZq5M7z+rP4RVzg83hBkxOWk=";
-   };
- 
-   build-system = with python3Packages; [
+Changelog: https://github.com/jdx/fnox/releases/tag/v1.30.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541215
+base-commit: a7ec99671b87c6c31f08c47c4f149cbeb2508366
