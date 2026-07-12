@@ -1,19 +1,22 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gittuf: 0.12.0 -> 0.15.0
-Date: Sun, 12 Jul 2026 07:58:29 +0000
-Message-ID: <540875.r4679658935@nixpkgs.nixlore.dev>
-In-Reply-To: <540875@nixpkgs.nixlore.dev>
-References: <540875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autopush-rs.services.{autoconnect,authoendpoint}: rename package attribute
+Date: Sun, 12 Jul 2026 07:59:03 +0000
+Message-ID: <540974.rc3565913627@nixpkgs.nixlore.dev>
+In-Reply-To: <540974.rc3565855629@nixpkgs.nixlore.dev>
+References: <540974@nixpkgs.nixlore.dev> <540974.rc3565855629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540875#pullrequestreview-4679658935
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540974#discussion_r3565913627
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix b/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix
+> @@ -15,8 +15,8 @@ in
+>  {
+>    _class = "service";
+>    options = {
+> -    package = lib.mkPackageOption pkgs "autopush-rs.out" { };
 
-Thanks for the update and welcome to the maintainers!
-
-Reviewed-by: flandweber <flandweber@users.noreply.github.com>
+i see. good catch then
