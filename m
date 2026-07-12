@@ -1,33 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python3Packages.scalene: clean up `badPlatforms`
-Date: Sun, 12 Jul 2026 19:26:50 +0000
-Message-ID: <541156.patch.338789c88b9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] python3Packages.jaxlib-bin: clean up `badPlatforms`
+Date: Sun, 12 Jul 2026 19:26:51 +0000
+Message-ID: <541156.patch.711c517164f6@nixpkgs.nixlore.dev>
 In-Reply-To: <541156@nixpkgs.nixlore.dev>
 References: <541156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541156/commits/338789c88b9d96398aa9ee2e6d65d7df412e5f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541156/commits/711c517164f6a0cc72906a7cc23d14f95076ab8e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scalene/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jaxlib/bin.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
-index 052860c7690c..67ff7b76f9c5 100644
---- a/pkgs/development/python-modules/scalene/default.nix
-+++ b/pkgs/development/python-modules/scalene/default.nix
-@@ -138,8 +138,8 @@ buildPythonPackage (finalAttrs: {
-       # The scalene doesn't seem to account for arm64 linux
-       "aarch64-linux"
- 
--      # On darwin, builds 1) assume aarch64 and 2) mistakenly compile one part as
--      # x86 and the other as arm64 then tries to link them into a single binary
-+      # On darwin, builds mistakenly compile one part as x86 and the
-+      # other as arm64 then tries to link them into a single binary
-       # which fails.
-       "aarch64-darwin"
-     ];
+diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+index c4430ca12bb4..7b4324041314 100644
+--- a/pkgs/development/python-modules/jaxlib/bin.nix
++++ b/pkgs/development/python-modules/jaxlib/bin.nix
+@@ -145,11 +145,5 @@ buildPythonPackage {
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ samuela ];
+-    badPlatforms = [
+-      # Fails at pythonImportsCheckPhase:
+-      # ...-python-imports-check-hook.sh/nix-support/setup-hook: line 10: 28017 Illegal instruction: 4
+-      # /nix/store/5qpssbvkzfh73xih07xgmpkj5r565975-python3-3.11.9/bin/python3.11 -c
+-      # 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ["pythonImportsCheck"].split()))'
+-    ];
+   };
+ }
