@@ -1,30 +1,35 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/77] code-cursor: drop `x86_64-darwin` from update script
-Date: Sun, 12 Jul 2026 19:59:20 +0000
-Message-ID: <541166.patch.6b29ad30d94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/77] codeium: drop `x86_64-darwin` from update script
+Date: Sun, 12 Jul 2026 19:59:21 +0000
+Message-ID: <541166.patch.f9e8c0b41f72@nixpkgs.nixlore.dev>
 In-Reply-To: <541166@nixpkgs.nixlore.dev>
 References: <541166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/6b29ad30d94a2e2e7021e56649b37a6d051ac583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/f9e8c0b41f722464d42feb2d437c03e8283633cf
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/code-cursor/update.sh | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/co/codeium/update.sh | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/code-cursor/update.sh b/pkgs/by-name/co/code-cursor/update.sh
-index d0d7308c81e1..da907c7aa003 100755
---- a/pkgs/by-name/co/code-cursor/update.sh
-+++ b/pkgs/by-name/co/code-cursor/update.sh
-@@ -17,7 +17,6 @@ VSCODE=""
- for pair in \
-   x86_64-linux:linux-x64 \
-   aarch64-linux:linux-arm64 \
--  x86_64-darwin:darwin-x64 \
-   aarch64-darwin:darwin-arm64
- do
-   IFS=: read -r sys platform <<< "$pair"
+diff --git a/pkgs/by-name/co/codeium/update.sh b/pkgs/by-name/co/codeium/update.sh
+index 268886b576a0..1c3bfabb32dd 100755
+--- a/pkgs/by-name/co/codeium/update.sh
++++ b/pkgs/by-name/co/codeium/update.sh
+@@ -24,12 +24,10 @@ CODEIUM_VER=$(curl -s "https://api.github.com/repos/Exafunction/codeium/releases
+ 
+ CODEIUM_LINUX_X64_HASH=$(fetch_arch "$CODEIUM_VER" "linux_x64")
+ CODEIUM_LINUX_AARCH64_HASH=$(fetch_arch "$CODEIUM_VER" "linux_arm")
+-CODEIUM_DARWIN_X64_HASH=$(fetch_arch "$CODEIUM_VER" "macos_x64")
+ CODEIUM_DARWIN_AARCH64_HASH=$(fetch_arch "$CODEIUM_VER" "macos_arm")
+ 
+ sed -i "s/version = \".*\"/version = \"$CODEIUM_VER\"/" "$NIX_DRV"
+ 
+ replace_hash "x86_64-linux" "$CODEIUM_LINUX_X64_HASH"
+ replace_hash "aarch64-linux" "$CODEIUM_LINUX_AARCH64_HASH"
+-replace_hash "x86_64-darwin" "$CODEIUM_DARWIN_X64_HASH"
+ replace_hash "aarch64-darwin" "$CODEIUM_DARWIN_AARCH64_HASH"
