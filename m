@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.624.0 -> 2026.711.0
-Date: Sun, 12 Jul 2026 22:24:08 +0000
-Message-ID: <541047.c4953010545@nixpkgs.nixlore.dev>
-In-Reply-To: <541047@nixpkgs.nixlore.dev>
-References: <541047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: use env var instead of %d
+Date: Sun, 12 Jul 2026 22:26:42 +0000
+Message-ID: <540984.r4680893873@nixpkgs.nixlore.dev>
+In-Reply-To: <540984@nixpkgs.nixlore.dev>
+References: <540984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541047#issuecomment-4953010545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540984#pullrequestreview-4680893873
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541231
+Approved.
+
+I like this, thanks for adding it to the test also.
+
+Reviewed-by: skowalak <skowalak@users.noreply.github.com>
