@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ezratweaver" <ezratweaver@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] adw-bluetooth: 1.1.0 -> 1.1.2
-Date: Sun, 12 Jul 2026 14:10:20 +0000
-Message-ID: <541051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adw-bluetooth: 1.1.0 -> 1.1.2
+Date: Sun, 12 Jul 2026 14:10:21 +0000
+Message-ID: <541051.patch.7df1e472e1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <541051@nixpkgs.nixlore.dev>
+References: <541051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541051/commits/7df1e472e1c68c706a43145cb64f9737e1baae95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540210.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6e2e4934077ee77e10c4d40a217c3f764a0c46a9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541051
-base-commit: d786e9c7f6b88b35e13ce9dd62604cf892f7096c
+ pkgs/by-name/ad/adw-bluetooth/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adw-bluetooth/package.nix b/pkgs/by-name/ad/adw-bluetooth/package.nix
+index f0b700ee9c9b..2052e675c892 100644
+--- a/pkgs/by-name/ad/adw-bluetooth/package.nix
++++ b/pkgs/by-name/ad/adw-bluetooth/package.nix
+@@ -15,13 +15,13 @@
+ }:
+ 
+ let
+-  version = "1.1.0";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ezratweaver";
+     repo = "adw-bluetooth";
+     tag = version;
+-    hash = "sha256-h3cHtecwBsx3j33qXVn/zaq4FZext71P7flzunCHqHg=";
++    hash = "sha256-0rySzx03KeKeqtl0yrbnj/tVbpVPBAKDz+1qLQ5kZRc=";
+   };
+ 
+   daemon = buildGoModule {
