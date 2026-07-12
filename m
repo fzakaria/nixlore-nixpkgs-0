@@ -1,41 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] home-assistant-custom-components.homematicip_local: 2.8.2 -> 2.8.3
-Date: Sun, 12 Jul 2026 18:37:47 +0000
-Message-ID: <541139.patch.d585b4c95840@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.aiohomematic: use finalAttrs
+Date: Sun, 12 Jul 2026 18:37:48 +0000
+Message-ID: <541139.patch.9b2041b06ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <541139@nixpkgs.nixlore.dev>
 References: <541139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541139/commits/d585b4c95840e265a9d46c84986ebcb0bb426499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541139/commits/9b2041b06ddc58783a81e54d383d342f21a25b5c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/custom_homematic/compare/2.8.2...2.8.3
-
-Changelog: https://github.com/SukramJ/custom_homematic/blob/2.8.3/changelog.md
 ---
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiohomematic/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index f5a05af9eab6..cce0af2bcbbb 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -17,13 +17,13 @@
- buildHomeAssistantComponent rec {
-   owner = "SukramJ";
-   domain = "homematicip_local";
--  version = "2.8.2";
-+  version = "2.8.3";
+diff --git a/pkgs/development/python-modules/aiohomematic/default.nix b/pkgs/development/python-modules/aiohomematic/default.nix
+index a6f9579b4a0e..5616fe089c26 100644
+--- a/pkgs/development/python-modules/aiohomematic/default.nix
++++ b/pkgs/development/python-modules/aiohomematic/default.nix
+@@ -17,7 +17,7 @@
+   setuptools,
+ }:
  
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiohomematic";
+   version = "2026.7.6";
+   pyproject = true;
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "SukramJ";
-     repo = "custom_homematic";
-     tag = version;
--    hash = "sha256-KCvchOYhBYJNYbc/7HvuwrXMDoxkl15ikpJPZMC4cEc=";
-+    hash = "sha256-CCs4+xHQGU4x7V9OpTvAjBP0/w+sXCoxqL0BaKVt15Y=";
+     repo = "aiohomematic";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-dshlAmjzv13Q9AijApEDNvhI3jLzDMLBs8KDtElzqJ4=";
    };
  
-   postPatch = ''
+@@ -55,11 +55,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to interact with HomeMatic devices";
+     homepage = "https://github.com/SukramJ/aiohomematic";
+-    changelog = "https://github.com/SukramJ/aiohomematic/blob/${src.tag}/changelog.md";
++    changelog = "https://github.com/SukramJ/aiohomematic/blob/${finalAttrs.src.tag}/changelog.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       dotlambda
+       fab
+     ];
+   };
+-}
++})
