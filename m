@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inngest: 1.34.0 -> 1.36.0
-Date: Sun, 12 Jul 2026 19:33:50 +0000
-Message-ID: <540968.c4952483582@nixpkgs.nixlore.dev>
-In-Reply-To: <540968@nixpkgs.nixlore.dev>
-References: <540968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 1.2.0-dev.1 -> 1.2.0-dev.2
+Date: Sun, 12 Jul 2026 19:33:54 +0000
+Message-ID: <541034.c4952483827@nixpkgs.nixlore.dev>
+In-Reply-To: <541034@nixpkgs.nixlore.dev>
+References: <541034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540968#issuecomment-4952483582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541034#issuecomment-4952483827
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KiKoS0 wants to merge this PR.
+@cybardev wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: KiKoS0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: KiKoS0 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cybardev is a maintainer of all touched packages on the master branch.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
