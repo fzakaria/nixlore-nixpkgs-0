@@ -1,76 +1,26 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2026.624.0 -> 2026.711.0
-Date: Sun, 12 Jul 2026 13:45:43 +0000
-Message-ID: <541047.patch.39f6aa28a3fa@nixpkgs.nixlore.dev>
-In-Reply-To: <541047@nixpkgs.nixlore.dev>
-References: <541047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Sun, 12 Jul 2026 13:51:30 +0000
+Message-ID: <540863.c4951420505@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541047/commits/39f6aa28a3fa46b998bc0cdcfabb1644eb950e7f
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4951420505
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer/deps.json   | 12 ++++++------
- pkgs/by-name/os/osu-lazer/package.nix |  4 ++--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+@zimward:
+> i do think it would be better to have specific system dependent options in the same directory as the main modular service (like a convention to have `<init-system name>.nix` for the specific options next to the `service-<name>.nix`
 
-diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
-index 9fda74f72208..b928eda21f38 100644
---- a/pkgs/by-name/os/osu-lazer/deps.json
-+++ b/pkgs/by-name/os/osu-lazer/deps.json
-@@ -616,8 +616,8 @@
-   },
-   {
-     "pname": "ppy.osu.Framework",
--    "version": "2026.623.0",
--    "hash": "sha256-IcCFJvj5ydy0r6mEpHgV+UK9N7cd/3CtjOCV2GT8HOY="
-+    "version": "2026.629.0",
-+    "hash": "sha256-fb2rmHin/5kCQ4klLvWXHZLnLg4RkrDFn024YIm13R0="
-   },
-   {
-     "pname": "ppy.osu.Framework.NativeLibs",
-@@ -631,8 +631,8 @@
-   },
-   {
-     "pname": "ppy.osu.Game.Resources",
--    "version": "2026.523.0",
--    "hash": "sha256-BLSFNtPU9d+Qv/sGY6d1c7rnKyJkKu66zRZGsw1oS4M="
-+    "version": "2026.710.0",
-+    "hash": "sha256-EvcxQx9Kq/9y5ox7fmwVSb/JUYDf3D3j/3uOgS4Kpb0="
-   },
-   {
-     "pname": "ppy.osuTK.NS20",
-@@ -646,8 +646,8 @@
-   },
-   {
-     "pname": "ppy.SDL3-CS",
--    "version": "2026.623.0",
--    "hash": "sha256-LMT2AVjP/HIC3a7PZDR4Vhlr6CCEhPu5ZF1eSYDIjeY="
-+    "version": "2026.629.0",
-+    "hash": "sha256-ncHf+gj36u4x4lwFoGcU6rxMnjC2AS+FYBYCKatHt3E="
-   },
-   {
-     "pname": "ppy.Veldrid",
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 7c4b5ab64a25..7efcf524c5c6 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -22,13 +22,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2026.624.0";
-+  version = "2026.711.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = "${version}-lazer";
--    hash = "sha256-qZPComGBdVReWQ0rVQeB9v8N2ul02AhGe8BlIzhz0+s=";
-+    hash = "sha256-hdrbbPl7ClNx73bsjoN5u4bEmvl/sdcjgFnZ/uxYbOk=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
+i think we need some better discoverability than just file path names, if we want to search.nixos.org to answer which modular services are supported for nixos user services.
+
+in addition, having nixos/finix stuff in `pkgs/` feels like a layer violation, that additionally raises questions on who does vs does not get to be in there.
+
+@Eveeifyeve:
+context switching:
+> now I have to create a pr in finix, merge it first then merge the upstream pr.
+
+i maybe expected you to say 'PR to nixpkgs first then to finix', but your mentioned order seems the other way around. could you maybe explain a bit further what you meant by having to PR to finix first this way?
