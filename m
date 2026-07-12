@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.7.8 -> 0.8.42
-Date: Sun, 12 Jul 2026 07:27:57 +0000
-Message-ID: <540952.c4950375309@nixpkgs.nixlore.dev>
-In-Reply-To: <540952@nixpkgs.nixlore.dev>
-References: <540952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autopush-rs.services.{autoconnect,authoendpoint}: rename package attribute
+Date: Sun, 12 Jul 2026 07:28:39 +0000
+Message-ID: <540974.rc3565873382@nixpkgs.nixlore.dev>
+In-Reply-To: <540974.rc3565855629@nixpkgs.nixlore.dev>
+References: <540974@nixpkgs.nixlore.dev> <540974.rc3565855629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540952#issuecomment-4950375309
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540974#discussion_r3565873382
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheeeng wants to merge this PR.
+> diff --git a/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix b/pkgs/by-name/au/autopush-rs/service-autoendpoint.nix
+> @@ -15,8 +15,8 @@ in
+>  {
+>    _class = "service";
+>    options = {
+> -    package = lib.mkPackageOption pkgs "autopush-rs.out" { };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: sheeeng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sheeeng is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+isn't the default whatever is in `outputsToInstall` ?
