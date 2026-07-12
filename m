@@ -1,30 +1,21 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ly: add support for oo7 as secret provider
-Date: Sun, 12 Jul 2026 23:35:28 +0000
-Message-ID: <541245.patch.666a9d9b6903@nixpkgs.nixlore.dev>
-In-Reply-To: <541245@nixpkgs.nixlore.dev>
-References: <541245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waterfox-bin: init at 6.6.16.1
+Date: Sun, 12 Jul 2026 23:38:02 +0000
+Message-ID: <541154.c4953233062@nixpkgs.nixlore.dev>
+In-Reply-To: <541154@nixpkgs.nixlore.dev>
+References: <541154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541245/commits/666a9d9b690330177810e0414871488178c20fb2
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541154#issuecomment-4953233062
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/display-managers/ly.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Not sure what the policy is with new packages regarding binary vs from-source derivations.
 
-diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
-index 7bc23926db36..9ff9a799214f 100644
---- a/nixos/modules/services/display-managers/ly.nix
-+++ b/nixos/modules/services/display-managers/ly.nix
-@@ -103,6 +103,7 @@ in
-         startSession = true;
-         unixAuth = true;
-         enableGnomeKeyring = lib.mkDefault config.services.gnome.gnome-keyring.enable;
-+        oo7.enable = lib.mkDefault config.services.oo7.enable;
-       };
-     }
-     // optionalAttrs dmcfg.autoLogin.enable {
+According to [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) building from source is actually preferred:
+
+> Source-available software should be built from source where possible. Binary blobs risk supply chain attacks and vendored outdated libraries.
+
+Also, comparing the diffs of #475318 and this PR I think the former is quite a bit simpler, so I would prefer to go with that one.
