@@ -1,19 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-devedition-unwrapped: 152.0b3 -> 153.0b11
-Date: Sun, 12 Jul 2026 20:29:16 +0000
-Message-ID: <540902.r4680727964@nixpkgs.nixlore.dev>
-In-Reply-To: <540902@nixpkgs.nixlore.dev>
-References: <540902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycastr: 0.10.3 -> 0.10.5
+Date: Sun, 12 Jul 2026 20:33:19 +0000
+Message-ID: <540622.r4680733900@nixpkgs.nixlore.dev>
+In-Reply-To: <540622@nixpkgs.nixlore.dev>
+References: <540622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540902#pullrequestreview-4680727964
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540622#pullrequestreview-4680733900
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks
+LGTM, thanks
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
