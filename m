@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.asttokens: 3.0.1 -> 3.0.2
-Date: Sun, 12 Jul 2026 22:04:24 +0000
-Message-ID: <541218.c4952948193@nixpkgs.nixlore.dev>
-In-Reply-To: <541218@nixpkgs.nixlore.dev>
-References: <541218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] treewide: clean up `badPlatforms` after `x86_64-darwin` drop
+Date: Sun, 12 Jul 2026 22:04:45 +0000
+Message-ID: <541156.c4952949467@nixpkgs.nixlore.dev>
+In-Reply-To: <541156@nixpkgs.nixlore.dev>
+References: <541156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541218#issuecomment-4952948193
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541156#issuecomment-4952949467
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no way
+That’s intentional. It’s stacked on top of the changes in that PR. Once that PR merges, this will automatically retarget to `master`.
