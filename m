@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd-operator-mcp: 0.52.0 -> 0.58.0
-Date: Sun, 12 Jul 2026 17:31:48 +0000
-Message-ID: <541120.patch.8b420c4eadcb@nixpkgs.nixlore.dev>
-In-Reply-To: <541120@nixpkgs.nixlore.dev>
-References: <541120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.1.0 -> 2.1.1
+Date: Sun, 12 Jul 2026 17:32:21 +0000
+Message-ID: <541118.c4952111858@nixpkgs.nixlore.dev>
+In-Reply-To: <541118@nixpkgs.nixlore.dev>
+References: <541118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541120/commits/8b420c4eadcb3093d22cfbeda23521fbf73c6bd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541118#issuecomment-4952111858
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd-operator-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-index d47e5dfc5548..77d9e170d96e 100644
---- a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-+++ b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "fluxcd-operator-mcp";
--  version = "0.52.0";
-+  version = "0.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "controlplaneio-fluxcd";
-     repo = "flux-operator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l+IJtFmVR3WZaFW4aaYjirTqj+X1FGLAVgbA21MHO1k=";
-+    hash = "sha256-2+/60Hp1OGvVJtFUFom1ax4ALdxXOoevEXt9oyUjazI=";
-   };
- 
--  vendorHash = "sha256-DW+dnakqnpSiV7MlzshGEzoy3Osv93dAsJYe4cR0sJ4=";
-+  vendorHash = "sha256-uTj6P6UZtfFf7jBrRZMWJ3HObiSR/tPlFICk6Cw12WQ=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541118`
+Commit: `626e303ddc7b8b307234be8b5a60ba795ae2bff3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bloop
