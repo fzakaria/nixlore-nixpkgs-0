@@ -1,44 +1,40 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "guilherme-n-l" <guilherme-n-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remark42: 1.15.0 -> 1.16.4
-Date: Sun, 12 Jul 2026 00:49:18 +0000
-Message-ID: <540515.c4949376854@nixpkgs.nixlore.dev>
-In-Reply-To: <540515@nixpkgs.nixlore.dev>
-References: <540515@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lima: 2.1.4 (aarch64-darwin) Fails to Build on Tahoe 26.2
+Date: Sun, 12 Jul 2026 01:45:52 +0000
+Message-ID: <540426.c4949516538@nixpkgs.nixlore.dev>
+In-Reply-To: <540426@nixpkgs.nixlore.dev>
+References: <540426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540515#issuecomment-4949376854
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540426#issuecomment-4949516538
+X-GitHub-Login: guilherme-n-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+https://github.com/NixOS/nixpkgs/pull/536365 may be the general fix and needs validation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+```sh
+nix build -L --no-link --impure --expr '
+  let
+    pkgs = import (builtins.getFlake "github:NixOS/nixpkgs/a62e6edd6d5e1fa0329b8653c801147986f8d446") {
+      system = builtins.currentSystem;
+      overlays = [
+        (final: prev: {
+          lima = prev.lima.overrideAttrs (old: {
+            nativeBuildInputs =
+              (old.nativeBuildInputs or [ ]) ++ [ final.llvmPackages.lld ];
+            NIX_CFLAGS_LINK = "-fuse-ld=lld";
+          });
+        })
+      ];
+    };
+  in
+    pkgs.lima
+  '
+```
+avoids the the ld issue just fine (Tahoe 26.5 (25F71)). But then yields a bin without `LC_UUID` flag, failing to properly build.
 
-Command: `nixpkgs-review pr 540515`
-Commit: [`ddacc378383b07bb9ea8860184a5851e2688256f`](https://github.com/NixOS/nixpkgs/commit/ddacc378383b07bb9ea8860184a5851e2688256f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ddacc378383b07bb9ea8860184a5851e2688256f..pull/540515/head))
-Merge: [`b2d830243e7cf08b1fd483268ed1fb400acc0775`](https://github.com/NixOS/nixpkgs/commit/b2d830243e7cf08b1fd483268ed1fb400acc0775)
+Maybe using something similar to https://github.com/NixOS/nixpkgs/pull/540463 would resolve the issue for now.
 
-Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/29174130863/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- remark42
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- remark42
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- remark42
+But further investigation is needed for a proper solution.
