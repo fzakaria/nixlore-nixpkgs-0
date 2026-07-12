@@ -1,77 +1,147 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] backrest.services.default: init
-Date: Sun, 12 Jul 2026 11:33:21 +0000
-Message-ID: <541020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] backrest.services.default: init
+Date: Sun, 12 Jul 2026 11:33:22 +0000
+Message-ID: <541020.patch.03192c5f9447@nixpkgs.nixlore.dev>
+In-Reply-To: <541020@nixpkgs.nixlore.dev>
+References: <541020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541020/commits/03192c5f9447b9957aaa8160bfa2dc77946de76a
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been using this with home-manager and nimi for a few months.
-```nix
-  imports = [
-    flake-inputs.nimi.homeModules.default
-  ];
-
-  nimi.backrest = {
-    services.backrest = {
-      imports = [ pkgs.backrest.services.default ];
-      backrest.dataDir = "${config.home.homeDirectory}/.local/share/backrest";
-      backrest.configPath = "${config.home.homeDirectory}/.config/backrest/config.json";
-    };
-    settings.restart.mode = "up-to-count";
-    settings.restart.time = 2000;
-  };
-```
-There is an open PR which adds it for regular nixos module https://github.com/NixOS/nixpkgs/pull/422093, the pr is halted a bit, so I am opening this.
-
-Currently I use `DyanmicUser = true;` and give the backrest service no capabilities, so it is not going to backup root or other user owned directories.
-I will take some time to incorporate that PR's contributions into this and add @M0ustach3 as co author.
-
-## TODO
-
-- [x] `additionalPaths` from nixos module pr, now `extraPackages`
-- [x] systemd hardening
-- [x] basic nixos test
-- [ ] other changes from nixos module pr
-- [ ] more things noted in comments below
-- [ ] home-manager module based on top of this modular service (in home-manager repo)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541020
-base-commit: 376c95ec3676fa527e55047a35bbae880e4450ae
+ .../misc/documentation/modular-services.nix   |  1 +
+ pkgs/by-name/ba/backrest/package.nix          |  4 +
+ pkgs/by-name/ba/backrest/service.nix          | 92 +++++++++++++++++++
+ 3 files changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/ba/backrest/service.nix
+
+diff --git a/nixos/modules/misc/documentation/modular-services.nix b/nixos/modules/misc/documentation/modular-services.nix
+index 102fa396a758..6438ab530caa 100644
+--- a/nixos/modules/misc/documentation/modular-services.nix
++++ b/nixos/modules/misc/documentation/modular-services.nix
+@@ -23,6 +23,7 @@ let
+         fakeSubmodule pkgs.autopush-rs.services.autoconnect;
+       "<imports = [ pkgs.autopush-rs.services.autoendpoint ]>" =
+         fakeSubmodule pkgs.autopush-rs.services.autoendpoint;
++      "<imports = [ pkgs.backrest.services.default ]>" = fakeSubmodule pkgs.backrest.services.default;
+       "<imports = [ pkgs.ghostunnel.services.default ]>" = fakeSubmodule pkgs.ghostunnel.services.default;
+       "<imports = [ pkgs.ktls-utils.services.default ]>" = fakeSubmodule pkgs.ktls-utils.services.default;
+       "<imports = [ pkgs.php.services.default ]>" = fakeSubmodule pkgs.php.services.default;
+diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
+index 9157c8e337a5..738b46aecf20 100644
+--- a/pkgs/by-name/ba/backrest/package.nix
++++ b/pkgs/by-name/ba/backrest/package.nix
+@@ -194,6 +194,10 @@ buildGoModule (finalAttrs: {
+       })
+       ./update-inlang-plugins.sh
+     ];
++    services.default = {
++      imports = [ (lib.modules.importApply ./service.nix { }) ];
++      backrest.package = finalAttrs.finalPackage;
++    };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/ba/backrest/service.nix b/pkgs/by-name/ba/backrest/service.nix
+new file mode 100644
+index 000000000000..4e30b397cac7
+--- /dev/null
++++ b/pkgs/by-name/ba/backrest/service.nix
+@@ -0,0 +1,92 @@
++# Non-module dependencies (`importApply`)
++{ }:
++
++# Service module
++{
++  lib,
++  config,
++  options,
++  ...
++}:
++let
++  inherit (lib)
++    getExe
++    mkOption
++    types
++    ;
++  cfg = config.backrest;
++in
++{
++  # https://nixos.org/manual/nixos/unstable/#modular-services
++  _class = "service";
++
++  options = {
++    backrest = {
++      package = mkOption {
++        description = "Package to use for backrest.";
++        defaultText = "The backrest package that provided this module.";
++        type = types.package;
++      };
++
++      address = mkOption {
++        description = "Address to listen on.";
++        type = types.str;
++        default = "127.0.0.1";
++      };
++
++      port = mkOption {
++        description = "Port to listen on.";
++        type = types.port;
++        default = 9898;
++      };
++
++      dataDir = mkOption {
++        description = "Directory for internal data.";
++        type = types.str;
++        default = "/var/lib/backrest";
++      };
++
++      configPath = mkOption {
++        description = "Path to config.json.";
++        type = types.nullOr types.str;
++        default = null;
++      };
++
++      extraArgs = mkOption {
++        description = "Extra arguments to pass to backrest.";
++        type = types.listOf types.str;
++        default = [ ];
++      };
++    };
++  };
++
++  config = {
++    process.argv = [
++      (getExe cfg.package)
++      "-bind-address"
++      "${cfg.address}:${toString cfg.port}"
++      "-data-dir"
++      cfg.dataDir
++    ]
++    ++ lib.optionals (cfg.configPath != null) [
++      "-config-file"
++      cfg.configPath
++    ]
++    ++ cfg.extraArgs;
++  }
++  // lib.optionalAttrs (options ? systemd) {
++    systemd.service = {
++      after = [ "network.target" ];
++      wants = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Restart = "always";
++        DynamicUser = true;
++        StateDirectory = "backrest";
++        Environment = "HOME=${cfg.dataDir}";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ phanirithvij ];
++}
