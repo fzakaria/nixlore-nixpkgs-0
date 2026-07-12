@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pipcl: 11 -> 12
-Date: Sun, 12 Jul 2026 07:12:52 +0000
-Message-ID: <540973.patch.74e4b1d9d71e@nixpkgs.nixlore.dev>
-In-Reply-To: <540973@nixpkgs.nixlore.dev>
-References: <540973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autopush-rs.services.{autoconnect,authoendpoint}: rename package attribute
+Date: Sun, 12 Jul 2026 07:13:09 +0000
+Message-ID: <540974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540973/commits/74e4b1d9d71e0103e3be6fa7d41dc49d89260010
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540974
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pipcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Context in https://github.com/NixOS/nixpkgs/pull/520214#discussion_r3551632870
 
-diff --git a/pkgs/development/python-modules/pipcl/default.nix b/pkgs/development/python-modules/pipcl/default.nix
-index f13478d334db..7fcfbf5c05fb 100644
---- a/pkgs/development/python-modules/pipcl/default.nix
-+++ b/pkgs/development/python-modules/pipcl/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pipcl";
--  version = "11";
-+  version = "12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ArtifexSoftware";
-     repo = "pipcl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gefz+BUWojruztnb1zEJWqBNU3HzdPjl/pw9lce+R7Y=";
-+    hash = "sha256-/JvfGN2Txie+4+MxL7BO63QCXIT+gHQ4U6nrBRBtByg=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540974
+base-commit: 5679ef88817111e58347cdf6aeed86debf7e7df4
