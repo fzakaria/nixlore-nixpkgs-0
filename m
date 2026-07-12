@@ -1,34 +1,61 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-7_0: pin to setuptools_80
-Date: Sun, 12 Jul 2026 14:22:41 +0000
-Message-ID: <541057.patch.daa55b26c62e@nixpkgs.nixlore.dev>
-In-Reply-To: <541057@nixpkgs.nixlore.dev>
-References: <541057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/crowdsec: allow `systemd reload`ing the service
+Date: Sun, 12 Jul 2026 14:23:36 +0000
+Message-ID: <541058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541057/commits/daa55b26c62e6940e12a3a92c2efcd7c1a603287
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541058
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mongodb> ModuleNotFoundError: No module named 'pkg_resources':
-mongodb>   File "/build/source/SConstruct", line 22:
-mongodb>     from pkg_resources import parse_version
----
- pkgs/servers/nosql/mongodb/mongodb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+cscli routlinely suggests this command to apply changes.
 
-diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index 91cd9715b6fe..81ff4297f58c 100644
---- a/pkgs/servers/nosql/mongodb/mongodb.nix
-+++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -39,7 +39,7 @@ let
-       pyyaml
-       cheetah3
-       psutil
--      setuptools
-+      setuptools_80
-       distutils
-       packaging
-       pymongo
+## Things done
+
+I tested by applying an equivalent change to my local configuration
+
+```
+    systemd.services.crowdsec = {
+        serviceConfig = {
+            ExecReload = "${lib.getExe' pkgs.util-linux "kill"} -HUP $MAINPID";
+        };
+    };
+```
+
+and then running `systemd reload crowdsec`. Checked the generated service file as well to verify it doesn't contain junk.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541058
+base-commit: 1d2b03b1c775b7da6b9359ee5f20ad271f569042
