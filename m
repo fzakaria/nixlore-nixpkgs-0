@@ -1,15 +1,17 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 10.10.1 -> 11.0.4
-Date: Sun, 12 Jul 2026 22:39:16 +0000
-Message-ID: <541089.c4953055960@nixpkgs.nixlore.dev>
-In-Reply-To: <541089@nixpkgs.nixlore.dev>
-References: <541089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] picocom: add myself as maintainer
+Date: Sun, 12 Jul 2026 22:40:42 +0000
+Message-ID: <541200.r4680912835@nixpkgs.nixlore.dev>
+In-Reply-To: <541200@nixpkgs.nixlore.dev>
+References: <541200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541089#issuecomment-4953055960
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541200#pullrequestreview-4680912835
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should we implement a version split?
+Approved.
+
+Reviewed-by: ninelore <ninelore@users.noreply.github.com>
