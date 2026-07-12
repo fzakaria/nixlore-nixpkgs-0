@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "bloominstrong" <bloominstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] R updates
-Date: Sun, 12 Jul 2026 03:09:58 +0000
-Message-ID: <539315.c4949743830@nixpkgs.nixlore.dev>
-In-Reply-To: <539315@nixpkgs.nixlore.dev>
-References: <539315@nixpkgs.nixlore.dev>
+Subject: Re: openvpn: CVE-2026-13122 and CVE-2026-13698 (security issues < 2.6.20)
+Date: Sun, 12 Jul 2026 09:57:41 +0000
+Message-ID: <539167.c4950761107@nixpkgs.nixlore.dev>
+In-Reply-To: <539167@nixpkgs.nixlore.dev>
+References: <539167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315#issuecomment-4949743830
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539167#issuecomment-4950761107
+X-GitHub-Login: bloominstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually that's pre-existing. Filed #540935, and am trying to bisect.
+Both fixed with https://github.com/NixOS/nixpkgs/pull/538353
