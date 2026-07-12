@@ -1,57 +1,301 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oh-my-pi: init at 17.1.5
-Date: Sun, 12 Jul 2026 12:55:36 +0000
-Message-ID: <541035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oh-my-pi: init at 17.1.5
+Date: Sun, 12 Jul 2026 12:55:37 +0000
+Message-ID: <541035.patch.62442283e902@nixpkgs.nixlore.dev>
+In-Reply-To: <541035@nixpkgs.nixlore.dev>
+References: <541035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541035/commits/62442283e90256b5774a7da27ad5c87e13540791
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the [oh-my-pi](https://github.com/can1357/oh-my-pi) coding harness to nixpkgs. Compared to #540856 , this PR actually builds it from source. However, the build requires `napi` v3, which is not yet merged (see #484061), but has been integrated in this branch (hence the draft).
-
-~~Once `napi` is merged, I'll remove those commits from here and undraft the PR, so the only "review relevant" commit is the one adding `oh-my-pi`.~~ This is now done, though note that 17.1.6 onward starts using `bazel` in its build system, so updates are currently blocked by https://github.com/NixOS/nixpkgs/pull/541610 (or a different future bump PR).
-
-It's also worth noting that oh-my-pi supports AI agents controlling actual browsers (both rendered and headless) using puppeteer. By default, it downloads a Chrome build, which fails to run under NixOS due to not being able to find certain shared libraries. To use this feature, I've added the `withPuppeteer` arg, though this is `false` by default to avoid having to pull in an entire web browser for a coding agent, which might end up not being used.
-
-I've been using oh-my-pi using this branch for a solid couple weeks now, and all the features I used work without issue (save for the puppeteer workaround above).
-
-Supercedes #540856
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541035
-base-commit: 818edbf5865fc34ace892ea72b2abeed4d2fc2fa
+ pkgs/by-name/oh/oh-my-pi/package.nix          | 242 ++++++++++++++++++
+ .../oh/oh-my-pi/skip-bun-version-check.patch  |  26 ++
+ 2 files changed, 268 insertions(+)
+ create mode 100644 pkgs/by-name/oh/oh-my-pi/package.nix
+ create mode 100644 pkgs/by-name/oh/oh-my-pi/skip-bun-version-check.patch
+
+diff --git a/pkgs/by-name/oh/oh-my-pi/package.nix b/pkgs/by-name/oh/oh-my-pi/package.nix
+new file mode 100644
+index 000000000000..f112363f7f45
+--- /dev/null
++++ b/pkgs/by-name/oh/oh-my-pi/package.nix
+@@ -0,0 +1,242 @@
++{
++  # oh-my-pi includes Puppeteer for visiting websites that
++  # require JavaScript, or if supplying the agent with visual data
++  # is desired.
++  #
++  # However, pulling in an entire web browser's closure by default
++  # is undesirable, so we leave it overridable instead.
++  withPuppeteer ? false,
++
++  bun,
++  cargo,
++  cmake,
++  opus,
++  chromium,
++  fetchFromGitHub,
++  gh,
++  installShellFiles,
++  lib,
++  lspmux,
++  makeWrapper,
++  napi-rs-cli_3,
++  nix-update-script,
++  rustPlatform,
++  rustc,
++  stdenv,
++  stdenvNoCC,
++  writableTmpDirAsHomeHook,
++  pkg-config,
++}:
++let
++  puppeteerArgs = builtins.concatStringsSep " " [
++    "--set"
++    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD"
++    "'true'"
++    "--set"
++    "PUPPETEER_EXECUTABLE_PATH"
++    "'${lib.getExe chromium}'"
++  ];
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "oh-my-pi";
++  version = "17.1.5";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "can1357";
++    repo = "oh-my-pi";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-swtQxjk2HgzkrxHWMmyXWSBSuD6KGvchI4us1cTLzyQ=";
++  };
++
++  patches = [
++    # NOTE: See https://github.com/NixOS/nixpkgs/pull/519796 and https://github.com/oven-sh/bun/issues/31023
++    ./skip-bun-version-check.patch
++  ];
++
++  postPatch = ''
++    # Upstream is being "smart" and making sure that `napi` is being run
++    # using Bun, but our `napi` is a bash wrapper instead of the raw JS.
++    substituteInPlace packages/natives/scripts/build-native.ts \
++      --replace-fail '`''${process.execPath} ''${napiBin' '`''${napiBin'
++  '';
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-zkNgYhmIeEOM0/ZZLlHtS3RzyN1qz/kcVNK1NICmvl8=";
++  };
++
++  bunDeps = stdenvNoCC.mkDerivation {
++    pname = "${finalAttrs.pname}-node_modules";
++    inherit (finalAttrs) version src;
++
++    __structuredAttrs = true;
++    strictDeps = true;
++
++    outputHash = "sha256-+SydgHLC2QJhtPh78EKC7EuM307kXmz+RbAjJmR0Hvk=";
++    outputHashMode = "recursive";
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++
++    # `node_modules` contains relative symlinks which are broken
++    # in this standalone derivation, but work in the final main derivation,
++    # since we're copying the required paths (`python`, `packages`) over as well
++    dontFixup = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++
++      bun install --frozen-lockfile --no-progress
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/lib/node_modules
++
++      rm -rf ./node_modules/.{cache,bin}
++      cp -r ./node_modules $out/lib
++      cp package.json $out/lib
++
++      runHook postInstall
++    '';
++  };
++
++  nativeBuildInputs = [
++    bun
++    cargo
++    installShellFiles
++    makeWrapper
++    napi-rs-cli_3
++    pkg-config
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++    rustc
++    writableTmpDirAsHomeHook
++    cmake
++  ];
++
++  buildInputs = [
++    opus
++  ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cp -r "$bunDeps/lib/node_modules" ./node_modules
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    bun run ci:build:native
++
++    bun --cwd=packages/collab-web run gen:tool-views
++    bun --cwd=packages/stats run gen:stats
++    bun --cwd=packages/coding-agent run gen:mupdf
++    bun --cwd=packages/coding-agent run gen:bundle
++    # gen:bundle already calls gen:stats and runs gen:stats:reset on the way out.
++    bun --cwd=packages/natives run gen:native
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/oh-my-pi
++
++    # `node_modules` contains workspace symlinks the bundle resolves via parent-
++    # dir walk at runtime; the symlinks must point into $out/lib/oh-my-pi/packages.
++    cp -r \
++      packages \
++      node_modules \
++      python \
++      $out/lib/oh-my-pi/
++
++    mkdir -p $out/bin
++    makeWrapper "${lib.getExe bun}" "$out/bin/omp" --add-flags $out/lib/oh-my-pi/packages/coding-agent/dist/cli.js \
++      --prefix NODE_PATH : "$out/lib/oh-my-pi/node_modules" ${lib.optionalString withPuppeteer puppeteerArgs} \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          gh
++          lspmux
++        ]
++      }"
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    installShellCompletion --cmd omp \
++      --bash <($out/bin/omp completions bash) \
++      --zsh <($out/bin/omp completions zsh) \
++      --fish <($out/bin/omp completions fish)
++  '';
++
++  env = {
++    CI = "1";
++    PCRE2_SYS_STATIC = "1";
++    PI_NATIVE_VARIANT = "modern";
++    # `TARGET_PLATFORM` and `TARGET_ARCH` mirror Bun's `process.platform` /
++    # `process.arch` values. `TARGET_VARIANTS = "modern"` is only valid for x86_64;
++    # the upstream build rejects it on non-x86_64 builds.
++    #
++    # Note that these throws should ideally never be reached, since we're also declaring `meta.platforms`.
++    TARGET_ARCH =
++      if stdenv.hostPlatform.isx86_64 then
++        "x64"
++      else if stdenv.hostPlatform.isAarch64 then
++        "arm64"
++      else
++        throw "oh-my-pi: unsupported host architecture (${stdenv.hostPlatform.parsed.cpu.name}); oh-my-pi supports x86_64 and aarch64";
++    TARGET_PLATFORM =
++      if stdenv.hostPlatform.isLinux then
++        "linux"
++      else if stdenv.hostPlatform.isDarwin then
++        "darwin"
++      else
++        throw "oh-my-pi: unsupported host platform (${stdenv.hostPlatform.parsed.kernel.name}); oh-my-pi supports linux, darwin";
++    TARGET_VARIANTS = if stdenv.hostPlatform.isx86_64 then "modern" else "baseline";
++
++    # `crates/pi-natives/src/lib.rs` declares `#![feature(alloc_error_hook)]`,
++    # which is nightly-only.
++    RUSTC_BOOTSTRAP = 1;
++  };
++
++  passthru = {
++    inherit (finalAttrs) bunDeps;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "bunDeps"
++      ];
++    };
++  };
++
++  meta = {
++    description = "⌥ AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more";
++    homepage = "https://github.com/can1357/oh-my-pi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ naxdy ];
++    mainProgram = "omp";
++    platforms = [
++      "aarch64-darwin"
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++  };
++})
+diff --git a/pkgs/by-name/oh/oh-my-pi/skip-bun-version-check.patch b/pkgs/by-name/oh/oh-my-pi/skip-bun-version-check.patch
+new file mode 100644
+index 000000000000..445a8b26159e
+--- /dev/null
++++ b/pkgs/by-name/oh/oh-my-pi/skip-bun-version-check.patch
+@@ -0,0 +1,26 @@
++diff --git a/packages/coding-agent/src/cli.ts b/packages/coding-agent/src/cli.ts
++index 5eb3155..bc1d5a6 100755
++--- a/packages/coding-agent/src/cli.ts
+++++ b/packages/coding-agent/src/cli.ts
++@@ -19,7 +19,6 @@ import type { CliConfig } from "@oh-my-pi/pi-utils/cli";
++ import {
++ 	APP_NAME,
++ 	getActiveProfile,
++-	MIN_BUN_VERSION,
++ 	resolveProfileEnv,
++ 	setProfile,
++ 	VERSION,
++@@ -28,13 +27,6 @@ import { declareWorkerHostEntry, installWorkerInbox } from "@oh-my-pi/pi-utils/w
++ import { installProfileAlias, resolveProfileAliasCommandFromProcess } from "./cli/profile-alias";
++ import { extractProfileFlags } from "./cli/profile-bootstrap";
++ 
++-if (Bun.semver.order(Bun.version, MIN_BUN_VERSION) < 0) {
++-	process.stderr.write(
++-		`error: Bun runtime must be >= ${MIN_BUN_VERSION} (found v${Bun.version}). Please upgrade: bun upgrade\n`,
++-	);
++-	process.exit(1);
++-}
++-
++ process.title = APP_NAME;
++ 
++ // Worker-host entry declaration (Worker threads and worker subprocesses
