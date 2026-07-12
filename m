@@ -1,42 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: 2.4.3 -> 2.4.5
-Date: Sun, 12 Jul 2026 11:25:22 +0000
-Message-ID: <521161.c4950996566@nixpkgs.nixlore.dev>
-In-Reply-To: <521161@nixpkgs.nixlore.dev>
-References: <521161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: build from source, 1.21.1 -> 1.22.0
+Date: Sun, 12 Jul 2026 11:32:46 +0000
+Message-ID: <521117.c4951017363@nixpkgs.nixlore.dev>
+In-Reply-To: <521117@nixpkgs.nixlore.dev>
+References: <521117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521161#issuecomment-4950996566
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521117#issuecomment-4951017363
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> Nothing stange really, just `mailspring & disown`, browse some emails, send it to the background, and later on it starts leaking memory. I've tried removing the app's data, and still happens.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+While browsing upstream, I've noticed this PR which seems to describe the issue you are experiencing: https://github.com/Foundry376/Mailspring/pull/2769
 
-Command: `nixpkgs-review pr 521161`
-Commit: [`caf66b1fcf20714d4d5aeb41d3964a57826a211f`](https://github.com/NixOS/nixpkgs/commit/caf66b1fcf20714d4d5aeb41d3964a57826a211f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/caf66b1fcf20714d4d5aeb41d3964a57826a211f..pull/521161/head))
-Merge: [`59cd13894292694bb484170e71ba0c106229b1e4`](https://github.com/NixOS/nixpkgs/commit/59cd13894292694bb484170e71ba0c106229b1e4)
+From the commit:
+"If the reader end of that pipe has gone away (eg. the terminal or launcher that started Mailspring has exited) the write fails
+with EPIPE and — because there's no 'error' listener on the stream — Node throws it synchronously instead of emitting it. When this happens inside our `uncaughtException` handler (which itself logs via console.error), the thrown EPIPE re-enters the same handler, producing an infinite crash loop."
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/29190658831/attempts/1
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- fdroidserver
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- fdroidserver
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- fdroidserver
+This sounds alot like what happens when you use `disown`, the terminal you used is probably exited and mailspring enters a crashloop, though annoying I've tried to use `mailspring` and then `disown` it but I've still annoyingly been unable to reproduce this crash.
