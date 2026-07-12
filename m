@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.frida-python: 17.15.3 -> 17.16.4
-Date: Sun, 12 Jul 2026 14:55:01 +0000
-Message-ID: <541050.c4951617845@nixpkgs.nixlore.dev>
-In-Reply-To: <541050@nixpkgs.nixlore.dev>
-References: <541050@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: recordbox
+Date: Sun, 12 Jul 2026 14:57:27 +0000
+Message-ID: <540999.c4951625391@nixpkgs.nixlore.dev>
+In-Reply-To: <540999@nixpkgs.nixlore.dev>
+References: <540999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541050#issuecomment-4951617845
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540999#issuecomment-4951625391
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fdroidserver seems to be unrelated to this PR, and already fails on master.
+It seems like a rustc update (intentionally) caused this. https://github.com/rust-lang/rust/pull/152543
