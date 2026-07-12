@@ -1,13 +1,13 @@
-From: "sm-idk" <sm-idk@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: use packaging for aarch64_fit_native.py
-Date: Sun, 12 Jul 2026 16:35:11 +0000
-Message-ID: <540511.c4951935524@nixpkgs.nixlore.dev>
-In-Reply-To: <540511@nixpkgs.nixlore.dev>
-References: <540511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vigra: migrate to by-name, use strictDeps and finalAttrs
+Date: Sun, 12 Jul 2026 17:13:35 +0000
+Message-ID: <540525.c4952054435@nixpkgs.nixlore.dev>
+In-Reply-To: <540525@nixpkgs.nixlore.dev>
+References: <540525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540511#issuecomment-4951935524
-X-GitHub-Login: sm-idk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540525#issuecomment-4952054435
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 540511`
-Commit: `67e429d2fd4a84d461f19dfa6c8be607d0d5a918`
+Command: `nixpkgs-review pr 540525`
+Commit: `a8c1bfc86cd7d2a8a76b068b5f623bd2a19472ea`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :x: 1 package failed to build:
 
-- fex
-- fex-headless
-- muvm
+- saga
+
+  :white_check_mark: 4 packages built:
+
+- digikam
+- enblend-enfuse
+- hugin
+- vigra
