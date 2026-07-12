@@ -1,22 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: unbreak on Darwin
-Date: Sun, 12 Jul 2026 21:33:19 +0000
-Message-ID: <541182.rc3567166006@nixpkgs.nixlore.dev>
-In-Reply-To: <541182.rc3567164967@nixpkgs.nixlore.dev>
-References: <541182@nixpkgs.nixlore.dev> <541182.rc3567164967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 149.0.4022.98 -> 150.0.4078.65
+Date: Sun, 12 Jul 2026 21:33:37 +0000
+Message-ID: <541204.r4680820837@nixpkgs.nixlore.dev>
+In-Reply-To: <541204@nixpkgs.nixlore.dev>
+References: <541204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541182#discussion_r3567166006
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541204#pullrequestreview-4680820837
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphviz/package.nix b/pkgs/by-name/gr/graphviz/package.nix
-> @@ -22,6 +22,7 @@
->    libxrender,
->    python3,
->    withXorg ? true,
-> +  withQuartz ? false,
+Approved.
 
-Or will you make a PR for this targeting staging after this is merged?
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
