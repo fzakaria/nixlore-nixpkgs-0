@@ -1,122 +1,88 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pcsx2-bin: drop
-Date: Sun, 12 Jul 2026 19:29:53 +0000
-Message-ID: <541159.patch.cbbe9cb6bf5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] docker-machine-hyperkit: drop
+Date: Sun, 12 Jul 2026 19:29:54 +0000
+Message-ID: <541159.patch.f20665307813@nixpkgs.nixlore.dev>
 In-Reply-To: <541159@nixpkgs.nixlore.dev>
 References: <541159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541159/commits/cbbe9cb6bf5e12f44c6a32d1e9577e0e4ed82948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541159/commits/f20665307813290f94d34ed91e7141400bb01123
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pc/pcsx2-bin/package.nix | 56 ---------------------------
- pkgs/by-name/pc/pcsx2-bin/update.sh   | 20 ----------
- pkgs/top-level/aliases.nix            |  1 +
- 3 files changed, 1 insertion(+), 76 deletions(-)
- delete mode 100644 pkgs/by-name/pc/pcsx2-bin/package.nix
- delete mode 100755 pkgs/by-name/pc/pcsx2-bin/update.sh
+ .../cluster/docker-machine/hyperkit.nix       | 35 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
 
-diff --git a/pkgs/by-name/pc/pcsx2-bin/package.nix b/pkgs/by-name/pc/pcsx2-bin/package.nix
+diff --git a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
 deleted file mode 100644
-index a3348ec1c803..000000000000
---- a/pkgs/by-name/pc/pcsx2-bin/package.nix
+index 2264b15eb947..000000000000
+--- a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
--  stdenvNoCC,
--  fetchurl,
--  makeWrapper,
+-  buildGoModule,
+-  minikube,
 -}:
 -
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "pcsx2-bin";
--  version = "2.4.0";
+-buildGoModule rec {
+-  inherit (minikube)
+-    version
+-    src
+-    nativeBuildInputs
+-    buildInputs
+-    vendorHash
+-    doCheck
+-    postPatch
+-    ;
 -
--  src = fetchurl {
--    url = "https://github.com/PCSX2/pcsx2/releases/download/v${finalAttrs.version}/pcsx2-v${finalAttrs.version}-macos-Qt.tar.xz";
--    hash = "sha256-nExKu5WwBVxUA8P3DZ7SVln5zORXcR3lM/gWjFxgAV8=";
--  };
+-  pname = "docker-machine-hyperkit";
 -
--  nativeBuildInputs = [ makeWrapper ];
--
--  dontPatch = true;
--  dontConfigure = true;
--  dontBuild = true;
--
--  sourceRoot = ".";
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/Applications
--    cp -r "PCSX2-v${finalAttrs.version}.app" $out/Applications/PCSX2.app
--    runHook postInstall
+-  buildPhase = ''
+-    make docker-machine-driver-hyperkit COMMIT=${src.rev}
 -  '';
 -
--  passthru = {
--    updateScript = ./update.sh;
--  };
+-  installPhase = ''
+-    install out/docker-machine-driver-hyperkit -Dt $out/bin
+-  '';
 -
 -  meta = {
--    homepage = "https://pcsx2.net";
--    description = "Playstation 2 emulator (precompiled binary, repacked from official website)";
--    longDescription = ''
--      PCSX2 is an open-source PlayStation 2 (AKA PS2) emulator. Its purpose is
--      to emulate the PS2 hardware, using a combination of MIPS CPU Interpreters,
--      Recompilers and a Virtual Machine which manages hardware states and PS2
--      system memory. This allows you to play PS2 games on your PC, with many
--      additional features and benefits.
--    '';
--    changelog = "https://github.com/PCSX2/pcsx2/releases/tag/v${finalAttrs.version}";
--    downloadPage = "https://github.com/PCSX2/pcsx2";
--    license = with lib.licenses; [
--      gpl3Plus
--      lgpl3Plus
--    ];
--    maintainers = with lib.maintainers; [ matteopacini ];
+-    homepage = "https://minikube.sigs.k8s.io/docs/drivers/hyperkit";
+-    description = "HyperKit driver for docker-machine";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ atkinschang ];
 -    platforms = [ ];
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 -  };
--})
-diff --git a/pkgs/by-name/pc/pcsx2-bin/update.sh b/pkgs/by-name/pc/pcsx2-bin/update.sh
-deleted file mode 100755
-index 943d2693d201..000000000000
---- a/pkgs/by-name/pc/pcsx2-bin/update.sh
-+++ /dev/null
-@@ -1,20 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq gnused
--
--set -euo pipefail
--
--cd "$(dirname "$0")" || exit 1
--
--# Grab latest version, ignoring "latest" and "preview" tags
--LATEST_VER="$(curl --fail -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/PCSX2/pcsx2/releases/latest" | jq -r '.tag_name' | sed 's/^v//')"
--CURRENT_VER="$(grep -oP 'version = "\K[^"]+' package.nix)"
--
--if [[ "$LATEST_VER" == "$CURRENT_VER" ]]; then
--    echo "pcsx2-bin is up-to-date"
--    exit 0
--fi
--
--HASH="$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 "https://github.com/PCSX2/pcsx2/releases/download/v${LATEST_VER}/pcsx2-v${LATEST_VER}-macos-Qt.tar.xz")")"
--
--sed -i "s#hash = \".*\"#hash = \"$HASH\"#g" package.nix
--sed -i "s#version = \".*\";#version = \"$LATEST_VER\";#g" package.nix
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index dd04ac39ad95..2abc245de37e 100644
+index 2abc245de37e..582b971aa387 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1779,6 +1779,7 @@ mapAliases {
-   pcp = throw "'pcp' has been removed because the upstream repo was archived and it hasn't been updated since 2021"; # Added 2025-09-23
-   pcre16 = throw "'pcre16' has been removed because it is obsolete. Consider migrating to 'pcre2' instead."; # Added 2025-05-29
-   pcsctools = throw "'pcsctools' has been renamed to/replaced by 'pcsc-tools'"; # Converted to throw 2025-10-27
-+  pcsx2-bin = throw "pcsx2-bin has been removed as it only supported x86_64-darwin"; # Added 2026-06-26
-   pdf2djvu = throw "pdf2djvu has been removed because it was broken and archived upstream"; # added 2025-12-06
-   pdf4tcl = throw "'pdf4tcl' has been renamed to/replaced by 'tclPackages.pdf4tcl'"; # Converted to throw 2025-10-27
-   pdf-quench = throw "'pdf-quench' has been removed as it was unmaintained upstream and depended on the outdated and vulnerable pypdf2"; # Added 2026-03-29
+@@ -662,6 +662,7 @@ mapAliases {
+   dleyna-server = throw "'dleyna-server' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
+   dnscrypt-proxy2 = throw "'dnscrypt-proxy2' has been renamed to/replaced by 'dnscrypt-proxy'"; # Converted to throw 2025-10-27
+   docker-distribution = throw "'docker-distribution' has been renamed to/replaced by 'distribution'"; # Converted to throw 2025-10-27
++  docker-machine-hyperkit = throw "docker-machine-hyperkit has been removed as it only supported x86_64-darwin"; # Added 2026-07-12
+   docker-sync = throw "'docker-sync' has been removed because it was broken and unmaintained"; # Added 2025-08-26
+   docker_26 = throw "'docker_26' has been removed because it has been unmaintained since February 2025. Use docker_28 or newer instead."; # Added 2025-06-21
+   docker_27 = throw "'docker_27' has been removed because it has been unmaintained since May 2025. Use docker_28 or newer instead."; # Added 2025-06-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd203b155387..06ef7f62abba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8536,9 +8536,6 @@ with pkgs;
+   docker-client = docker.override { clientOnly = true; };
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
+-  docker-machine-hyperkit =
+-    callPackage ../applications/networking/cluster/docker-machine/hyperkit.nix
+-      { };
+   docker-buildx = callPackage ../applications/virtualization/docker/buildx.nix { };
+   docker-compose = callPackage ../applications/virtualization/docker/compose.nix { };
+   docker-sbom = callPackage ../applications/virtualization/docker/sbom.nix { };
