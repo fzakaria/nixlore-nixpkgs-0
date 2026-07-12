@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] zotero: sign on macOS
-Date: Sun, 12 Jul 2026 17:03:05 +0000
-Message-ID: <541100.merged.1783875785@nixpkgs.nixlore.dev>
-In-Reply-To: <541100@nixpkgs.nixlore.dev>
-References: <541100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redisvl: fix build with redis 8.0.1
+Date: Sun, 12 Jul 2026 17:03:12 +0000
+Message-ID: <541076.c4952022085@nixpkgs.nixlore.dev>
+In-Reply-To: <541076@nixpkgs.nixlore.dev>
+References: <541076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541076#issuecomment-4952022085
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1e203add174f3f8874ebcb9921bad5ef9156e1c2.
+> Please fix your commit and PR title its `python3Packages.redisvl` not just `redisvl` :)
+
+Oops, fixed. Thanks!
