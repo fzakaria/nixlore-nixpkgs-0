@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] brioche: fix eval on unsupported systems
-Date: Sun, 12 Jul 2026 20:11:21 +0000
-Message-ID: <541172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brioche: fix eval on unsupported systems
+Date: Sun, 12 Jul 2026 20:11:22 +0000
+Message-ID: <541172.patch.9cd3c35b248f@nixpkgs.nixlore.dev>
+In-Reply-To: <541172@nixpkgs.nixlore.dev>
+References: <541172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541172/commits/9cd3c35b248fccc323dbb4e8b03ef3fa647ee929
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540877.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3b3009dddc8d6005c8b65fe530be1bfcc7c2c359)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541172
-base-commit: a4d65c5a5df23c8bb88c2c5943e9f97a784337f1
+ pkgs/by-name/br/brioche/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/br/brioche/package.nix b/pkgs/by-name/br/brioche/package.nix
+index e6597a43eebe..8b589de649a8 100644
+--- a/pkgs/by-name/br/brioche/package.nix
++++ b/pkgs/by-name/br/brioche/package.nix
+@@ -64,5 +64,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "brioche";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+   };
+ })
