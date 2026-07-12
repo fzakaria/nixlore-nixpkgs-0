@@ -1,35 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/77] tailwindcss_4: drop `x86_64-darwin` from update script
-Date: Sun, 12 Jul 2026 19:59:09 +0000
-Message-ID: <541166.patch.5ad13232c018@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/77] google-cloud-sdk: drop `x86_64-darwin` from update script
+Date: Sun, 12 Jul 2026 19:59:10 +0000
+Message-ID: <541166.patch.faa77940a8a8@nixpkgs.nixlore.dev>
 In-Reply-To: <541166@nixpkgs.nixlore.dev>
 References: <541166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/5ad13232c01872ea1cedd83a4cfee8d3ae8991c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/faa77940a8a844356aadc8cd3ebc18bb7927218b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tailwindcss_4/update.sh | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/go/google-cloud-sdk/update.sh | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailwindcss_4/update.sh b/pkgs/by-name/ta/tailwindcss_4/update.sh
-index dbb5912c3437..93ea8329299e 100755
---- a/pkgs/by-name/ta/tailwindcss_4/update.sh
-+++ b/pkgs/by-name/ta/tailwindcss_4/update.sh
-@@ -24,12 +24,10 @@ VER=$(list-git-tags --url=https://github.com/tailwindlabs/tailwindcss | rg 'v4[0
+diff --git a/pkgs/by-name/go/google-cloud-sdk/update.sh b/pkgs/by-name/go/google-cloud-sdk/update.sh
+index e8f3caf832f8..aea218cc1f87 100755
+--- a/pkgs/by-name/go/google-cloud-sdk/update.sh
++++ b/pkgs/by-name/go/google-cloud-sdk/update.sh
+@@ -30,9 +30,6 @@ EOF
+     echo -n "    x86_64-linux ="
+     genMainSrc "linux" "x86_64"
  
- LINUX_X64_HASH=$(fetch_arch "$VER" "linux-x64")
- LINUX_AARCH64_HASH=$(fetch_arch "$VER" "linux-arm64")
--DARWIN_X64_HASH=$(fetch_arch "$VER" "macos-x64")
- DARWIN_AARCH64_HASH=$(fetch_arch "$VER" "macos-arm64")
+-    echo -n "    x86_64-darwin ="
+-    genMainSrc "darwin" "x86_64"
+-
+     echo -n "    aarch64-linux ="
+     genMainSrc "linux" "arm"
  
- sed -i "s/version = \".*\"/version = \"$VER\"/" "$NIX_DRV"
- 
- replace_hash "x86_64-linux" "$LINUX_X64_HASH"
- replace_hash "aarch64-linux" "$LINUX_AARCH64_HASH"
--replace_hash "x86_64-darwin" "$DARWIN_X64_HASH"
- replace_hash "aarch64-darwin" "$DARWIN_AARCH64_HASH"
