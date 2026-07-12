@@ -1,41 +1,66 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] appflowy: drop `x86_64-darwin` support
-Date: Sun, 12 Jul 2026 18:46:20 +0000
-Message-ID: <541145.patch.fbe878cc8649@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] harmonoid: drop `x86_64-darwin` support
+Date: Sun, 12 Jul 2026 18:46:21 +0000
+Message-ID: <541145.patch.521a3c38e24f@nixpkgs.nixlore.dev>
 In-Reply-To: <541145@nixpkgs.nixlore.dev>
 References: <541145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/fbe878cc86497d6e6be9ec66b8a7afceeae66fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/521a3c38e24fb9181d853f536170c93f27dbfafa
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/appflowy/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/ha/harmonoid/package.nix | 11 ++++-------
+ pkgs/by-name/ha/harmonoid/update.sh   |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ap/appflowy/package.nix b/pkgs/by-name/ap/appflowy/package.nix
-index fb368880b132..fd19b3534667 100644
---- a/pkgs/by-name/ap/appflowy/package.nix
-+++ b/pkgs/by-name/ap/appflowy/package.nix
-@@ -24,16 +24,15 @@
- 
- let
-   dist =
+diff --git a/pkgs/by-name/ha/harmonoid/package.nix b/pkgs/by-name/ha/harmonoid/package.nix
+index be44011022dd..9a78f84bcded 100644
+--- a/pkgs/by-name/ha/harmonoid/package.nix
++++ b/pkgs/by-name/ha/harmonoid/package.nix
+@@ -19,20 +19,18 @@ let
+   version = "0.3.22";
+   url_base = "https://github.com/alexmercerind2/harmonoid-releases/releases/download/v${version}";
+   url =
 -    rec {
 +    {
-       x86_64-linux = {
-         urlSuffix = "linux-x86_64.tar.gz";
-         hash = "sha256-A8JUYzEMQH1sEKYrKZ84QZAgYbz0OvpHa3t9RIUVE9c=";
-       };
--      x86_64-darwin = {
-+      aarch64-darwin = {
-         urlSuffix = "macos-universal.zip";
-         hash = "sha256-LSNvFL1ud/FkzNSGk17ZqN2debnqsjlVDHd4NBjTds0=";
-       };
+       x86_64-linux = "${url_base}/harmonoid-linux-x86_64.tar.gz";
+       aarch64-linux = "${url_base}/harmonoid-linux-aarch64.tar.gz";
+-      x86_64-darwin = "${url_base}/harmonoid-macos-universal.dmg";
 -      aarch64-darwin = x86_64-darwin;
++      aarch64-darwin = "${url_base}/harmonoid-macos-universal.dmg";
      }
-     ."${stdenvNoCC.hostPlatform.system}"
-       or (throw "appflowy: No source for system: ${stdenvNoCC.hostPlatform.system}");
+     .${stdenv.hostPlatform.system}
+       or (throw "${stdenv.hostPlatform.system} is an unsupported platform");
+   hash =
+-    rec {
++    {
+       x86_64-linux = "sha256-+fEx30uu0rZiORrtE00xG2piJzpFbfxSZw3OjrhLJyg=";
+       aarch64-linux = "sha256-jXN5i+LudsODNZUzb5SXClqgQxYzanrbZCqB8X0pJRQ=";
+-      x86_64-darwin = "sha256-YYMKrb7ZilfEztL2JTxSdeoDd8xQMrHFtN9N9fmsm3w=";
+-      aarch64-darwin = x86_64-darwin;
++      aarch64-darwin = "sha256-YYMKrb7ZilfEztL2JTxSdeoDd8xQMrHFtN9N9fmsm3w=";
+     }
+     .${stdenv.hostPlatform.system};
+ in
+@@ -95,7 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
+-      "x86_64-darwin"
+       "aarch64-darwin"
+     ];
+     license = {
+diff --git a/pkgs/by-name/ha/harmonoid/update.sh b/pkgs/by-name/ha/harmonoid/update.sh
+index 3b60cd92159c..b1879fc4425d 100755
+--- a/pkgs/by-name/ha/harmonoid/update.sh
++++ b/pkgs/by-name/ha/harmonoid/update.sh
+@@ -17,4 +17,4 @@ macos_hash=$(nix-hash --to-sri --type sha256 "$macos_hash")
+ 
+ update-source-version harmonoid "$version" "$linux64_hash" --system=x86_64-linux --ignore-same-version
+ update-source-version harmonoid "$version" "$linux_aarch_hash" --system=aarch64-linux --ignore-same-version
+-update-source-version harmonoid "$version" "$macos_hash" --system=x86_64-darwin --ignore-same-version
++update-source-version harmonoid "$version" "$macos_hash" --system=aarch64-darwin --ignore-same-version
