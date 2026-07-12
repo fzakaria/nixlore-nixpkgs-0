@@ -1,28 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 149.0.4022.98 -> 150.0.4078.65
-Date: Sun, 12 Jul 2026 20:41:26 +0000
-Message-ID: <540641.c4952695244@nixpkgs.nixlore.dev>
-In-Reply-To: <540641@nixpkgs.nixlore.dev>
-References: <540641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlsfonts: 1.0.8 -> 1.0.9
+Date: Sun, 12 Jul 2026 20:41:29 +0000
+Message-ID: <541004.r4680746293@nixpkgs.nixlore.dev>
+In-Reply-To: <541004@nixpkgs.nixlore.dev>
+References: <541004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540641#issuecomment-4952695244
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541004#pullrequestreview-4680746293
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 540641`
-Commit: `2eb699c2e0819ac5922a414f52288f95dd285728`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- microsoft-edge
-- msedgedriver
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
