@@ -1,17 +1,15 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdalMinimal: skip test_zarr_read_simple_sharding
-Date: Sun, 12 Jul 2026 18:47:10 +0000
-Message-ID: <540826.r4680580329@nixpkgs.nixlore.dev>
-In-Reply-To: <540826@nixpkgs.nixlore.dev>
-References: <540826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 2.1.0 -> 2.1.2
+Date: Sun, 12 Jul 2026 18:49:29 +0000
+Message-ID: <540577.merged.1783882169@nixpkgs.nixlore.dev>
+In-Reply-To: <540577@nixpkgs.nixlore.dev>
+References: <540577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540826#pullrequestreview-4680580329
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540577
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ReStranger <ReStranger@users.noreply.github.com>
+Merged into staging as ce689d6a4da315e2bc1221e5aa49d62445822552.
