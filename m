@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: 4.2 -> 4.3
-Date: Sun, 12 Jul 2026 11:53:41 +0000
-Message-ID: <539923.merged.1783857221@nixpkgs.nixlore.dev>
-In-Reply-To: <539923@nixpkgs.nixlore.dev>
-References: <539923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwupd: 2.1.5 -> 2.1.6; implement meson flag for EFI location
+Date: Sun, 12 Jul 2026 12:09:08 +0000
+Message-ID: <539855.r4680011489@nixpkgs.nixlore.dev>
+In-Reply-To: <539855@nixpkgs.nixlore.dev>
+References: <539855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539923
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539855#pullrequestreview-4680011489
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 449ea564cdee25567d5c3b25b980c63d55d64502.
+Approved.
+
+Pushed an unreleased fix from upstream to fix a test failure that could also affect real life usage.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
