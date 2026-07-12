@@ -1,20 +1,21 @@
-From: "mansaliacom" <mansaliacom@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] gradient-blue-theme: init at 48.6
-Date: Sun, 12 Jul 2026 13:28:06 +0000
-Message-ID: <541042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handbrake: 1.11.1 -> 1.11.2
+Date: Sun, 12 Jul 2026 13:31:20 +0000
+Message-ID: <541043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541042
-X-GitHub-Login: mansaliacom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541043
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed a lack of nice skeuomorphic GTK themes in nixpkgs. Used this theme for the past month, no problems encountered. Will run nixpkgs-review once nixpkgs clones properly for me.
-Also added myself as maintainer since upstream gets regular updates.
+https://github.com/HandBrake/HandBrake/releases/tag/1.11.2
 
-~~BTW I saw the recent gtk2 removal roadmap, does it apply to themes? I'd have to zap 2 dependencies to comply.~~
-Homepage: https://www.gnome-look.org/p/1185760/
+Fixes #540400 cc @schuelermine @BlastboomStrice @Mistyttm
+
+Updated to SVT-AV1 4.1.0 (like upstream)
+
 ## Things done
 
 - Built on platform:
@@ -23,9 +24,9 @@ Homepage: https://www.gnome-look.org/p/1185760/
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -48,5 +49,5 @@ Homepage: https://www.gnome-look.org/p/1185760/
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541042
-base-commit: 65853569f4a1565d637c88674045901584025ba2
+GitHub: https://github.com/NixOS/nixpkgs/pull/541043
+base-commit: 1d6cee4721df67271234efa36ccb4851eec95085
