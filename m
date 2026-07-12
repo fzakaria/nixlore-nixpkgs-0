@@ -1,31 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] podman-bootc: drop `x86_64-darwin` mention in comment
-Date: Sun, 12 Jul 2026 21:57:17 +0000
-Message-ID: <541217.patch.856551df45dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] howl: drop `x86_64-darwin` mention in comment
+Date: Sun, 12 Jul 2026 21:57:18 +0000
+Message-ID: <541217.patch.b2b8197317bc@nixpkgs.nixlore.dev>
 In-Reply-To: <541217@nixpkgs.nixlore.dev>
 References: <541217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541217/commits/856551df45dcb40a3c4f501a1ed0f5c9a894e932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541217/commits/b2b8197317bcf2c34ee8c4f4fcc61f799b92865f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/podman-bootc/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ho/howl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/po/podman-bootc/package.nix b/pkgs/by-name/po/podman-bootc/package.nix
-index 59c7fa4388c0..cf1d644e0d26 100644
---- a/pkgs/by-name/po/podman-bootc/package.nix
-+++ b/pkgs/by-name/po/podman-bootc/package.nix
-@@ -66,8 +66,6 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/bootc-dev/podman-bootc/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [ evan-goode ];
-     license = lib.licenses.asl20;
--    # x86_64-darwin does not seem to be supported at this time:
--    # https://github.com/containers/podman-bootc/issues/46
+diff --git a/pkgs/by-name/ho/howl/package.nix b/pkgs/by-name/ho/howl/package.nix
+index 7f04a9497a48..6c4cd032ace6 100644
+--- a/pkgs/by-name/ho/howl/package.nix
++++ b/pkgs/by-name/ho/howl/package.nix
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ euxane ];
+     mainProgram = "howl";
+ 
+-    # LuaJIT and Howl builds fail for x86_64-darwin and aarch64-linux respectively
++    # Howl builds fail for aarch64-linux
      platforms = [
-       "aarch64-linux"
-       "aarch64-darwin"
+       "i686-linux"
+       "x86_64-linux"
