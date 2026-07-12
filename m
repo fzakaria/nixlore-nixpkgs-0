@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: R (aarch64-darwin)
-Date: Sun, 12 Jul 2026 18:26:25 +0000
-Message-ID: <540935.closed.1783880785@nixpkgs.nixlore.dev>
-In-Reply-To: <540935@nixpkgs.nixlore.dev>
-References: <540935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmail-desktop: 1.3.0 -> 1.4.0
+Date: Sun, 12 Jul 2026 18:29:25 +0000
+Message-ID: <540696.c4952284540@nixpkgs.nixlore.dev>
+In-Reply-To: <540696@nixpkgs.nixlore.dev>
+References: <540696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540935
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540696#issuecomment-4952284540
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #541135
