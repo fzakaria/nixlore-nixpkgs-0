@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prow: 0-unstable-2026-07-02 -> 0-unstable-2026-07-09
-Date: Sun, 12 Jul 2026 08:13:18 +0000
-Message-ID: <540980.patch.ca46b2bffc54@nixpkgs.nixlore.dev>
-In-Reply-To: <540980@nixpkgs.nixlore.dev>
-References: <540980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ov: 0.51.1 -> 0.54.0, adopt
+Date: Sun, 12 Jul 2026 08:22:34 +0000
+Message-ID: <540981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540980/commits/ca46b2bffc54ee30ddf433b57a7660127e151d86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540981
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prow/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ov: 0.51.1 -> 0.54.0, adopt
+Diff: https://github.com/noborus/ov/compare/v0.51.0...v0.54.0
+Changelog: https://github.com/noborus/ov/releases/tag/v0.54.0
 
-diff --git a/pkgs/by-name/pr/prow/package.nix b/pkgs/by-name/pr/prow/package.nix
-index 5354864dc099..cfffd10d0302 100644
---- a/pkgs/by-name/pr/prow/package.nix
-+++ b/pkgs/by-name/pr/prow/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule rec {
-   pname = "prow";
--  version = "0-unstable-2026-07-02";
--  rev = "ef12e757d9a9ede25c2a41236ace781e56b23265";
-+  version = "0-unstable-2026-07-09";
-+  rev = "bcf4297e528a75b2aa580c5dce3e7b97e38f4553";
- 
-   src = fetchFromGitHub {
-     inherit rev;
- 
-     owner = "kubernetes-sigs";
-     repo = "prow";
--    hash = "sha256-u8TQav5uv8uWpuO6n/gOkEYhZKq16EHRkdUMY3cq6Uc=";
-+    hash = "sha256-pPmkWcnEPWyWWCIlujvDvoAlZ67SrM1X8lP/WJFomyI=";
-   };
- 
-   vendorHash = "sha256-iLJ2atYyHNMvflyuETpPnuhKD293k25vfZQU68Y7oN8=";
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540981
+base-commit: 7263669e7df7b9a2a968cdb0d84b9f474c8d1317
