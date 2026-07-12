@@ -1,30 +1,30 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/77] notesnook: drop `x86_64-darwin` from update script
-Date: Sun, 12 Jul 2026 19:59:14 +0000
-Message-ID: <541166.patch.54e0a48d5376@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/77] gitkraken: drop `x86_64-darwin` from update script
+Date: Sun, 12 Jul 2026 19:59:15 +0000
+Message-ID: <541166.patch.713b294e0dac@nixpkgs.nixlore.dev>
 In-Reply-To: <541166@nixpkgs.nixlore.dev>
 References: <541166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/54e0a48d5376622abe5aeb572bc65e462dfe5789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/713b294e0dac11dc30a0f4088807b4dad4671bfb
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/notesnook/update.sh | 1 -
+ pkgs/by-name/gi/gitkraken/update.sh | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/no/notesnook/update.sh b/pkgs/by-name/no/notesnook/update.sh
-index ed977f182a0d..fcf8f5c6027e 100755
---- a/pkgs/by-name/no/notesnook/update.sh
-+++ b/pkgs/by-name/no/notesnook/update.sh
-@@ -18,7 +18,6 @@ fi
- for i in \
-   "x86_64-linux linux_x86_64.AppImage" \
-   "aarch64-linux linux_arm64.AppImage" \
--  "x86_64-darwin mac_x64.dmg" \
-   "aarch64-darwin mac_arm64.dmg"; do
-   set -- $i
-   hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "https://github.com/streetwriters/notesnook/releases/download/v$latestVersion/notesnook_$2")")
+diff --git a/pkgs/by-name/gi/gitkraken/update.sh b/pkgs/by-name/gi/gitkraken/update.sh
+index 8c75dc1a4977..3330868113c0 100755
+--- a/pkgs/by-name/gi/gitkraken/update.sh
++++ b/pkgs/by-name/gi/gitkraken/update.sh
+@@ -14,7 +14,6 @@ version=$(curl -fsSL https://api.gitkraken.dev/releases/production/linux/x64/REL
+ # Hardcoded URLs to compute hashes
+ declare -A tarballs=(
+   ["x86_64-linux"]="https://api.gitkraken.dev/releases/production/linux/x64/${version}/gitkraken-amd64.tar.gz"
+-  ["x86_64-darwin"]="https://api.gitkraken.dev/releases/production/darwin/x64/${version}/GitKraken-v${version}.zip"
+   ["aarch64-darwin"]="https://api.gitkraken.dev/releases/production/darwin/arm64/${version}/GitKraken-v${version}.zip"
+ )
+ 
