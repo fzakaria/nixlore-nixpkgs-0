@@ -1,50 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-servicefabricmanagedclusters: migrate to finalAttrs
-Date: Sun, 12 Jul 2026 16:17:43 +0000
-Message-ID: <541091.patch.224e3bac4254@nixpkgs.nixlore.dev>
-In-Reply-To: <541091@nixpkgs.nixlore.dev>
-References: <541091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/linkding: add options to configure process and thread counts
+Date: Sun, 12 Jul 2026 16:18:45 +0000
+Message-ID: <541090.c4951886699@nixpkgs.nixlore.dev>
+In-Reply-To: <541090@nixpkgs.nixlore.dev>
+References: <541090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541091/commits/224e3bac4254033e82fb001dfed0a0093c2313bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541090#issuecomment-4951886699
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-servicefabricmanagedclusters/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
-index 04ccaefb8b12..1c80d499f28f 100644
---- a/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
-@@ -8,14 +8,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-servicefabricmanagedclusters";
-   version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "azure_mgmt_servicefabricmanagedclusters";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-6JcaQubkkT9IWr9NRRQBGwvYbNQeFQovh9yHWO/P984=";
-   };
- 
-@@ -35,8 +35,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "This is the Microsoft Azure Service Fabric Cluster Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters";
--    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-servicefabricmanagedclusters_${version}/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters/CHANGELOG.md";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-servicefabricmanagedclusters_${finalAttrs.version}/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541090`
+Commit: [`37d3de9a86f347ce8837bc5d6074136f42e3e0f3`](https://github.com/NixOS/nixpkgs/commit/37d3de9a86f347ce8837bc5d6074136f42e3e0f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37d3de9a86f347ce8837bc5d6074136f42e3e0f3..pull/541090/head))
+Merge: [`7bdd6acc0fa39fd8d1a61f24f387efeb8991ebbc`](https://github.com/NixOS/nixpkgs/commit/7bdd6acc0fa39fd8d1a61f24f387efeb8991ebbc)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/29199828063/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
