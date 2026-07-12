@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-06-16 -> 3.5.0-unstable-2026-07-10
-Date: Sun, 12 Jul 2026 11:19:45 +0000
-Message-ID: <540529.merged.1783855185@nixpkgs.nixlore.dev>
-In-Reply-To: <540529@nixpkgs.nixlore.dev>
-References: <540529@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lima: 2.1.4 (aarch64-darwin) Fails to Build on Tahoe 26.2
+Date: Sun, 12 Jul 2026 12:05:44 +0000
+Message-ID: <540426.c4951109527@nixpkgs.nixlore.dev>
+In-Reply-To: <540426@nixpkgs.nixlore.dev>
+References: <540426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540529
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540426#issuecomment-4951109527
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 046c9ff67ee472d676799e4035a167d3e71da325.
+> [#536365](https://github.com/NixOS/nixpkgs/pull/536365) may be the general fix and needs validation.
+
+Yup this is indeed the case, it's been addressed with temp fixes in a few other packages like starship as you referenced. I've opened a PR #541023 replicating the fix used by vfkit (#539768) since it's most similar to lima's setup (not that it really matters that much)
