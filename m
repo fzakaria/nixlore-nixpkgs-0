@@ -1,18 +1,16 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] elmPackages.elm: 0.19.1 -> 0.19.2
-Date: Sun, 12 Jul 2026 21:07:26 +0000
-Message-ID: <541199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] elmPackages: clean up the update script
+Date: Sun, 12 Jul 2026 21:07:27 +0000
+Message-ID: <541199.patch.2e5f6016ece3@nixpkgs.nixlore.dev>
+In-Reply-To: <541199@nixpkgs.nixlore.dev>
+References: <541199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541199/commits/2e5f6016ece3c479a5981052ff085094742f0c7c
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-```
-elmPackages: clean up the update script
 
 * activate the 'errexit' and 'nounset' bash safety nets
 
@@ -33,66 +31,135 @@ signed tag itself rather than the hash of the tagged commit (note the
 checksum of the src derivation does not change).
 
 this is in preparation for the 0.19.2 update
-```
-```
-elmPackages.elm: 0.19.1 -> 0.19.2
-
-two interesting changes here:
-
-first, 0.19.2 needs to be built with GHC 9.8 rather than GHC 9.6.  So,
-we move it and ansi-wl-pprint from packages/ghc9_6/ to
-packages/ghc9_8/, adding the elmPkgs attributes to
-packages/ghc9_8/default.nix.  however, elm-format does *not* want the
-older ansi-wl-pprint, so we push its use down inside the 'callPackage
-./elm {}' scope.
-
-second, we're picking up a newer version of ansi-terminal than
-upstream uses, which has introduced a couple of new
-underlining-related constructors.  so, we patch in cases for them
-where necessary.  (I was a bit surprised that the existing
-SingleUnderline and DoubleUnderline cases in the 'isUnderline'
-function did not both evaluate to 'True', so I'm taking my best guess
-as to the real intent here; easy enough to fix if we discover these
-new cases should be 'True'.)
-
-we also manually preserve the 'description' attribute in
-elm/default.nix. (the update script clobbered it.)
-
-other than the above, the update script as modified here produced all
-these changes.
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541199
-base-commit: 4137e46e3fa9dd6d70d84620aa4d7c8465d42a72
+ .../elm/packages/ghc9_8/elm-format/avh4-lib.nix          | 4 ++--
+ .../elm/packages/ghc9_8/elm-format/elm-format-lib.nix    | 4 ++--
+ .../packages/ghc9_8/elm-format/elm-format-markdown.nix   | 4 ++--
+ .../packages/ghc9_8/elm-format/elm-format-test-lib.nix   | 4 ++--
+ .../elm/packages/ghc9_8/elm-format/elm-format.nix        | 4 ++--
+ pkgs/development/compilers/elm/update.sh                 | 9 ++++++++-
+ 6 files changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/avh4-lib.nix b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/avh4-lib.nix
+index ac2963015b39..397930f6ebb7 100644
+--- a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/avh4-lib.nix
++++ b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/avh4-lib.nix
+@@ -22,7 +22,7 @@ mkDerivation {
+   src = fetchgit {
+     url = "https://github.com/avh4/elm-format";
+     sha256 = "13i1wgva6p9zsx1a7sfb3skc0rv187isb920chkhljyh48c12k8l";
+-    rev = "d07fddc8c0eef412dba07be4ab8768d6abcca796";
++    rev = "4c5bfea5f47b38c1fd7ffa431c51c328a3ae5ba6";
+     fetchSubmodules = true;
+   };
+   postUnpack = "sourceRoot+=/avh4-lib; echo source root reset to $sourceRoot";
+@@ -55,5 +55,5 @@ mkDerivation {
+   testToolDepends = [ tasty-discover ];
+   doHaddock = false;
+   description = "Common code for haskell projects";
+-  license = lib.licenses.bsd3;
++  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+ }
+diff --git a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-lib.nix b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-lib.nix
+index 1431976b603a..a87d90799593 100644
+--- a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-lib.nix
++++ b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-lib.nix
+@@ -28,7 +28,7 @@ mkDerivation {
+   src = fetchgit {
+     url = "https://github.com/avh4/elm-format";
+     sha256 = "13i1wgva6p9zsx1a7sfb3skc0rv187isb920chkhljyh48c12k8l";
+-    rev = "d07fddc8c0eef412dba07be4ab8768d6abcca796";
++    rev = "4c5bfea5f47b38c1fd7ffa431c51c328a3ae5ba6";
+     fetchSubmodules = true;
+   };
+   postUnpack = "sourceRoot+=/elm-format-lib; echo source root reset to $sourceRoot";
+@@ -69,5 +69,5 @@ mkDerivation {
+   testToolDepends = [ tasty-discover ];
+   doHaddock = false;
+   description = "Common code used by elm-format and elm-refactor";
+-  license = lib.licenses.bsd3;
++  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+ }
+diff --git a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-markdown.nix b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-markdown.nix
+index 639870aa4671..61e15f7e8334 100644
+--- a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-markdown.nix
++++ b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-markdown.nix
+@@ -13,7 +13,7 @@ mkDerivation {
+   src = fetchgit {
+     url = "https://github.com/avh4/elm-format";
+     sha256 = "13i1wgva6p9zsx1a7sfb3skc0rv187isb920chkhljyh48c12k8l";
+-    rev = "d07fddc8c0eef412dba07be4ab8768d6abcca796";
++    rev = "4c5bfea5f47b38c1fd7ffa431c51c328a3ae5ba6";
+     fetchSubmodules = true;
+   };
+   postUnpack = "sourceRoot+=/elm-format-markdown; echo source root reset to $sourceRoot";
+@@ -25,5 +25,5 @@ mkDerivation {
+   ];
+   doHaddock = false;
+   description = "Markdown parsing for Elm documentation comments";
+-  license = lib.licenses.bsd3;
++  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+ }
+diff --git a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-test-lib.nix b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-test-lib.nix
+index 48c86d2e3c37..063a25dcc197 100644
+--- a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-test-lib.nix
++++ b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format-test-lib.nix
+@@ -23,7 +23,7 @@ mkDerivation {
+   src = fetchgit {
+     url = "https://github.com/avh4/elm-format";
+     sha256 = "13i1wgva6p9zsx1a7sfb3skc0rv187isb920chkhljyh48c12k8l";
+-    rev = "d07fddc8c0eef412dba07be4ab8768d6abcca796";
++    rev = "4c5bfea5f47b38c1fd7ffa431c51c328a3ae5ba6";
+     fetchSubmodules = true;
+   };
+   postUnpack = "sourceRoot+=/elm-format-test-lib; echo source root reset to $sourceRoot";
+@@ -58,5 +58,5 @@ mkDerivation {
+   testToolDepends = [ tasty-discover ];
+   doHaddock = false;
+   description = "Test helpers used by elm-format-tests and elm-refactor-tests";
+-  license = lib.licenses.bsd3;
++  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+ }
+diff --git a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format.nix b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format.nix
+index 1b50f8d8384a..32ea8955fa65 100644
+--- a/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format.nix
++++ b/pkgs/development/compilers/elm/packages/ghc9_8/elm-format/elm-format.nix
+@@ -26,7 +26,7 @@ mkDerivation {
+   src = fetchgit {
+     url = "https://github.com/avh4/elm-format";
+     sha256 = "13i1wgva6p9zsx1a7sfb3skc0rv187isb920chkhljyh48c12k8l";
+-    rev = "d07fddc8c0eef412dba07be4ab8768d6abcca796";
++    rev = "4c5bfea5f47b38c1fd7ffa431c51c328a3ae5ba6";
+     fetchSubmodules = true;
+   };
+   isLibrary = false;
+@@ -64,6 +64,6 @@ mkDerivation {
+   doHaddock = false;
+   homepage = "https://elm-lang.org";
+   description = "A source code formatter for Elm";
+-  license = lib.licenses.bsd3;
++  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
+   mainProgram = "elm-format";
+ }
+diff --git a/pkgs/development/compilers/elm/update.sh b/pkgs/development/compilers/elm/update.sh
+index 5e47110d4a2f..45971062f046 100755
+--- a/pkgs/development/compilers/elm/update.sh
++++ b/pkgs/development/compilers/elm/update.sh
+@@ -1,5 +1,9 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -p cabal2nix elm2nix -i bash ../../..
++#!nix-shell -I nixpkgs=../../../..
++#!nix-shell --pure -p nix cacert cabal2nix elm2nix nixfmt -i bash ../../../..
++
++set -o errexit
++set -o nounset
+ 
+ # Update all cabal packages.
+ for subpath in 'avh4-lib' 'elm-format-lib' 'elm-format-markdown' 'elm-format-test-lib'; do
+@@ -21,3 +25,6 @@ echo "need to manually copy registry.dat from an existing elm project"
+ pushd "$(nix-build -A elmPackages.elm.src --no-out-link ../../../..)/reactor"
+   elm2nix convert > $OLDPWD/packages/elm-srcs.nix
+ popd
++
++# cabal2nix, elm2nix, etc. may not respect nixpkgs formatting rules
++nixfmt .
