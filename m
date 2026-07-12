@@ -1,18 +1,17 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "sebastianblunt" <sebastianblunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: init at v0.17.0
-Date: Sun, 12 Jul 2026 10:35:52 +0000
-Message-ID: <541007.c4950863292@nixpkgs.nixlore.dev>
-In-Reply-To: <541007@nixpkgs.nixlore.dev>
-References: <541007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdap: 0.9.1 -> 0.10.0
+Date: Sun, 12 Jul 2026 10:37:22 +0000
+Message-ID: <540942.r4679887123@nixpkgs.nixlore.dev>
+In-Reply-To: <540942@nixpkgs.nixlore.dev>
+References: <540942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541007#issuecomment-4950863292
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540942#pullrequestreview-4679887123
+X-GitHub-Login: sebastianblunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc. @matthiasbeyer ^^ Could you take a look?
+Approved.
 
-I didn't manage to reach Sandro to ask why was the original PR hanging unmerged for so long.
-Tested extensively on linux and darwin.
+Reviewed-by: sebastianblunt <sebastianblunt@users.noreply.github.com>
