@@ -1,24 +1,97 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mukul Agarwal" <vcs@agarmu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] zotero: sign on macOS
-Date: Sun, 12 Jul 2026 16:34:07 +0000
-Message-ID: <541100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zotero: change all instances of targetPlatform to hostPlatform
+Date: Sun, 12 Jul 2026 16:34:08 +0000
+Message-ID: <541100.patch.0976ddb44748@nixpkgs.nixlore.dev>
+In-Reply-To: <541100@nixpkgs.nixlore.dev>
+References: <541100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541100/commits/0976ddb447486f808afa74987f36baa58594cba4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539109.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f4b1bade01b2239ab315431df7f1199b270bb440)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541100
-base-commit: 64b380a5ec1932a0c9f7ec3e1b7cc9167605a624
+ pkgs/by-name/zo/zotero/package.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+index f9759391318b..87f409fcef08 100644
+--- a/pkgs/by-name/zo/zotero/package.nix
++++ b/pkgs/by-name/zo/zotero/package.nix
+@@ -181,10 +181,10 @@ buildNpmPackage (finalAttrs: {
+     rsync
+     copyDesktopItems
+   ]
+-  ++ lib.optionals stdenv.targetPlatform.isDarwin [
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     makeBinaryWrapper
+   ]
+-  ++ lib.optionals (!stdenv.targetPlatform.isDarwin) [
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     wrapGAppsHook3
+   ];
+ 
+@@ -246,12 +246,12 @@ buildNpmPackage (finalAttrs: {
+       # The correct firefox version can be found in zotero/app/config.sh at `GECKO_VERSION_LINUX`.
+       mkdir -p app/xulrunner/
+     ''
+-    + lib.optionalString stdenv.targetPlatform.isDarwin ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       cp -r "${firefox-esr-140-unwrapped}/Applications/Firefox ESR.app" app/xulrunner/Firefox.app
+     ''
+-    + lib.optionalString (!stdenv.targetPlatform.isDarwin) ''
+-      cp -r "${firefox-esr-140-unwrapped}/lib/firefox" "app/xulrunner/firefox-${stdenv.targetPlatform.parsed.kernel.name}-${
+-        lib.replaceString "aarch64" "arm64" stdenv.targetPlatform.parsed.cpu.name
++    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++      cp -r "${firefox-esr-140-unwrapped}/lib/firefox" "app/xulrunner/firefox-${stdenv.hostPlatform.parsed.kernel.name}-${
++        lib.replaceString "aarch64" "arm64" stdenv.hostPlatform.parsed.cpu.name
+       }"
+     ''
+     + ''
+@@ -260,9 +260,7 @@ buildNpmPackage (finalAttrs: {
+       build_dir=$(mktemp -d)
+       ./app/scripts/prepare_build -s ./build -o "$build_dir" -c release
+       ./app/build.sh -d "$build_dir" -c release -s \
+-        ${
+-          if stdenv.targetPlatform.isDarwin then "-p m" else "-p l -a ${zoteroArch stdenv.targetPlatform}"
+-        }
++        ${if stdenv.hostPlatform.isDarwin then "-p m" else "-p l -a ${zoteroArch stdenv.hostPlatform}"}
+ 
+       runHook postBuild
+     '';
+@@ -306,12 +304,12 @@ buildNpmPackage (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+   ''
+-  + lib.optionalString stdenv.targetPlatform.isDarwin ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # Copy package contents
+     mkdir -p $out/Applications
+     cp -r app/staging/Zotero.app $out/Applications/
+   ''
+-  + lib.optionalString (!stdenv.targetPlatform.isDarwin) ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     # Copy package contents
+     mkdir -p $out/lib/
+     cp -r app/staging/*/. $out/lib/
+@@ -330,7 +328,7 @@ buildNpmPackage (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  preFixup = lib.optionalString (!stdenv.targetPlatform.isDarwin) ''
++  preFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     gappsWrapperArgs+=(--suffix LD_LIBRARY_PATH : ${
+       lib.makeLibraryPath [
+         libGL
+@@ -340,7 +338,7 @@ buildNpmPackage (finalAttrs: {
+     })
+   '';
+ 
+-  postFixup = lib.optionalString stdenv.targetPlatform.isDarwin ''
++  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir -p $out/bin
+     makeWrapper $out/Applications/Zotero.app/Contents/MacOS/zotero $out/bin/zotero
+   '';
