@@ -1,15 +1,17 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildi-revenge: 26.06.06 -> 26.07.11
-Date: Sun, 12 Jul 2026 16:09:10 +0000
-Message-ID: <540830.closed.1783872550@nixpkgs.nixlore.dev>
-In-Reply-To: <540830@nixpkgs.nixlore.dev>
-References: <540830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codegraph: 0.9.9 -> 1.4.1
+Date: Sun, 12 Jul 2026 16:10:23 +0000
+Message-ID: <540966.r4680352468@nixpkgs.nixlore.dev>
+In-Reply-To: <540966@nixpkgs.nixlore.dev>
+References: <540966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540830
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540966#pullrequestreview-4680352468
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
