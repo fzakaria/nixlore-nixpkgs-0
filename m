@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cutlass: 4.5.2 -> 4.6.1
-Date: Sun, 12 Jul 2026 10:42:18 +0000
-Message-ID: <541009.patch.f1d7502238aa@nixpkgs.nixlore.dev>
-In-Reply-To: <541009@nixpkgs.nixlore.dev>
-References: <541009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fastmail: 1.2.1 -> 1.3.0, add aarch64-linux support
+Date: Sun, 12 Jul 2026 10:43:55 +0000
+Message-ID: <541010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541009/commits/f1d7502238aa168bbe9ed4400271c35570a38f7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541010
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/cutlass.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #537829.
 
-diff --git a/pkgs/development/cuda-modules/packages/cutlass.nix b/pkgs/development/cuda-modules/packages/cutlass.nix
-index cc3185bfe846..c2d68d097872 100644
---- a/pkgs/development/cuda-modules/packages/cutlass.nix
-+++ b/pkgs/development/cuda-modules/packages/cutlass.nix
-@@ -46,13 +46,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
-   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
-   pname = "cutlass";
--  version = "4.5.2";
-+  version = "4.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "cutlass";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5SMEfoqB2QXRfH5wBwTKKjez0x2zhR8T8EA0bqPMqwM=";
-+    hash = "sha256-Eru8FdTUwuc4xXD9Pu8r0nRP9eK2MTIHHs9eNEiKQ0g=";
-   };
- 
-   # TODO: As a header-only library, we should make sure we have an `include` directory or similar which is not a
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541010
+base-commit: 64901d0343b000eca0e8d73d91ad1eac115a5ea8
