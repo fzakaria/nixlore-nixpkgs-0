@@ -1,19 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli 2.44.0 fix for build artifacts
-Date: Sun, 12 Jul 2026 20:18:31 +0000
-Message-ID: <540416.r4680712869@nixpkgs.nixlore.dev>
-In-Reply-To: <540416@nixpkgs.nixlore.dev>
-References: <540416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.samplerate-ledfx: fix Python 3.14 support
+Date: Sun, 12 Jul 2026 20:22:04 +0000
+Message-ID: <540451.merged.1783887724@nixpkgs.nixlore.dev>
+In-Reply-To: <540451@nixpkgs.nixlore.dev>
+References: <540451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540416#pullrequestreview-4680712869
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540451
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good for squash merge if possible
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Merged into master as c1aa3bf0f8b7a49e5f7982c68a6630f38b46ede9.
