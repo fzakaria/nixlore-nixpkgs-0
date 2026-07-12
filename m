@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/locate: remove bash wrapper from systemd
-Date: Sun, 12 Jul 2026 15:19:23 +0000
-Message-ID: <539609.merged.1783869563@nixpkgs.nixlore.dev>
-In-Reply-To: <539609@nixpkgs.nixlore.dev>
-References: <539609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: add adwaita fallback theme
+Date: Sun, 12 Jul 2026 15:43:41 +0000
+Message-ID: <539765.r4680314310@nixpkgs.nixlore.dev>
+In-Reply-To: <539765@nixpkgs.nixlore.dev>
+References: <539765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539765#pullrequestreview-4680314310
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 922beff01ebd3959098f6bb4315a6835dd874a0f.
+Approved.
+
+https://github.com/user-attachments/assets/d4101a64-2b77-4e79-beb4-e71491d339b2
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
