@@ -1,51 +1,61 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibm-plex: 0-unstable-2026-02-12 -> 0-unstable-2026-05-26
-Date: Sun, 12 Jul 2026 15:31:49 +0000
-Message-ID: <541077.patch.87e25e161859@nixpkgs.nixlore.dev>
-In-Reply-To: <541077@nixpkgs.nixlore.dev>
-References: <541077@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_arnis_2.9.0_=E2=86=92_3.0.0?=
+Date: Sun, 12 Jul 2026 15:35:04 +0000
+Message-ID: <541078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541077/commits/87e25e161859d91175e921e1828d32111584dbb8
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541078
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Mono variant of the font has been updated from version 1.1.0 to 2.5.0.
----
- pkgs/by-name/ib/ibm-plex/fonts.nix   | 6 +++---
- pkgs/by-name/ib/ibm-plex/package.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ib/ibm-plex/fonts.nix b/pkgs/by-name/ib/ibm-plex/fonts.nix
-index cda27fb6be87..9a5dd7b1748c 100644
---- a/pkgs/by-name/ib/ibm-plex/fonts.nix
-+++ b/pkgs/by-name/ib/ibm-plex/fonts.nix
-@@ -6,10 +6,10 @@
-     version = "1.1.0";
-   };
-   mono = {
--    hash = "sha256-OwUmrPfEehLDz0fl2ChYLK8FQM2p0G1+EMrGsYEq+6g=";
-+    hash = "sha256-GK9KStu5KQ5g5+IUwJq4L+a5gOwzsNXH80OOIbyvOnM=";
-     name = "IBM Plex Mono";
--    url = "https://github.com/IBM/plex/releases/download/@ibm/plex-mono@1.1.0/ibm-plex-mono.zip";
--    version = "1.1.0";
-+    url = "https://github.com/IBM/plex/releases/download/%40ibm/plex-mono%402.5.0/ibm-plex-mono.zip";
-+    version = "2.5.0";
-   };
-   sans = {
-     hash = "sha256-mK+8GGl2ugF2+fS6yd3p5NWPHHcKEJWiShDS3lihOlI=";
-diff --git a/pkgs/by-name/ib/ibm-plex/package.nix b/pkgs/by-name/ib/ibm-plex/package.nix
-index b87f6cabff55..8f3f7bbcf445 100644
---- a/pkgs/by-name/ib/ibm-plex/package.nix
-+++ b/pkgs/by-name/ib/ibm-plex/package.nix
-@@ -62,7 +62,7 @@ in
- assert lib.assertMsg (unknownFamilies == [ ]) "Unknown font(s): ${toString unknownFamilies}";
- symlinkJoin {
-   pname = "ibm-plex";
--  version = "0-unstable-2026-02-12";
-+  version = "0-unstable-2026-05-26";
-   paths = lib.attrValues fontDerivations;
-   passthru = fontDerivations // {
-     updateScript = ./update.py;
+- Unstable (26.11)
+
+### Package name
+
+arnis
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+2.9.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@nartsisss 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541078
