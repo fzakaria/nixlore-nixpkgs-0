@@ -1,15 +1,15 @@
-From: "mootfrost" <mootfrost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ramus: init at 2.0.2
-Date: Sun, 12 Jul 2026 15:07:39 +0000
-Message-ID: <500972.c4951658355@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2026 15:27:34 +0000
+Message-ID: <500972.merged.1783870054@nixpkgs.nixlore.dev>
 In-Reply-To: <500972@nixpkgs.nixlore.dev>
 References: <500972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500972#issuecomment-4951658355
-X-GitHub-Login: mootfrost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500972
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst thanks for the feedback! I squashed commits.
+Merged into master as 25fb08f4b37627c418a4cef6ea922dd44ae6c48e.
