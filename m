@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aasvg: 0.5.2 -> 0.5.3
-Date: Sun, 12 Jul 2026 17:35:02 +0000
-Message-ID: <541063.merged.1783877702@nixpkgs.nixlore.dev>
-In-Reply-To: <541063@nixpkgs.nixlore.dev>
-References: <541063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zotero: 9.0.5 -> 9.0.6
+Date: Sun, 12 Jul 2026 17:35:54 +0000
+Message-ID: <541109.merged.1783877754@nixpkgs.nixlore.dev>
+In-Reply-To: <541109@nixpkgs.nixlore.dev>
+References: <541109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541109
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175c3a3a36c62fb90b90999f37338fb3de085aa8.
+Merged into release-26.05 as 36214193fc326ccc9b3b80e6472589aeb52e7a80.
