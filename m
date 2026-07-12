@@ -1,40 +1,30 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: work around `ld64` hardening issue
-Date: Sun, 12 Jul 2026 07:21:49 +0000
-Message-ID: <540976.patch.0125c384a55c@nixpkgs.nixlore.dev>
-In-Reply-To: <540976@nixpkgs.nixlore.dev>
-References: <540976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: fix darwin build
+Date: Sun, 12 Jul 2026 07:27:51 +0000
+Message-ID: <540772.c4950375098@nixpkgs.nixlore.dev>
+In-Reply-To: <540772@nixpkgs.nixlore.dev>
+References: <540772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540976/commits/0125c384a55ce6d6df59fd279edeaa787ff67bc6
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540772#issuecomment-4950375098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yabai/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@meain wants to merge this PR.
 
-diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
-index 13cf79193ff1..8837ae986b08 100644
---- a/pkgs/by-name/ya/yabai/package.nix
-+++ b/pkgs/by-name/ya/yabai/package.nix
-@@ -28,12 +28,17 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     installShellFiles
-     xxd
-+    # TODO: Clean up on `staging`.
-+    llvmPackages.lld
-   ];
- 
-   buildInputs = [
-     apple-sdk_15
-   ];
- 
-+  # TODO: Clean up on `staging`.
-+  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+
-   # Upstream Makefile races clean-build against linking under parallel make.
-   enableParallelBuilding = false;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: meain is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: meain is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
