@@ -1,15 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-find-cursor: init at 0-unstable-2026-02-03
-Date: Sun, 12 Jul 2026 08:41:03 +0000
-Message-ID: <504085.reopened.1783845663@nixpkgs.nixlore.dev>
-In-Reply-To: <504085@nixpkgs.nixlore.dev>
-References: <504085@nixpkgs.nixlore.dev>
+Subject: Re: BentoML has Dockerfile Command Injection via system_packages in bentofile.yaml
+Date: Sun, 12 Jul 2026 20:08:32 +0000
+Message-ID: <504453.closed.1783886912@nixpkgs.nixlore.dev>
+In-Reply-To: <504453@nixpkgs.nixlore.dev>
+References: <504453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504085
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504453
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
