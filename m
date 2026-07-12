@@ -1,52 +1,36 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zepp-simulator: 2.0.2 -> 2.1.1
-Date: Sun, 12 Jul 2026 14:53:14 +0000
-Message-ID: <540794.c4951612314@nixpkgs.nixlore.dev>
-In-Reply-To: <540794@nixpkgs.nixlore.dev>
-References: <540794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Sun, 12 Jul 2026 14:53:19 +0000
+Message-ID: <540863.c4951612591@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540794#issuecomment-4951612314
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4951612591
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @zimward:
+>
+> > i do think it would be better to have specific system dependent options in the same directory as the main modular service (like a convention to have `<init-system name>.nix` for the specific options next to the `service-<name>.nix`
+>
+> i think we need some better discoverability than just file path names, if we want to search.nixos.org to answer which modular services are supported for nixos user services.
+>
+> in addition, having nixos/finix stuff in `pkgs/` feels like a layer violation, that additionally raises questions on who does vs does not get to be in there.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+My suggestion is take the existing policy for packages, but adjust it to something like:
+- Is the service manager ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
 
-Command: `nixpkgs-review pr 540794`
-Commit: `598cd3d98e9778d2f09732ea1a7134fa41ee04a3`
+- How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.
 
----
-### `x86_64-linux`
+- Is the service manager a fork? If it is a fork make sure that it doesn't have a specific niche to the upstream version like (Eg. a fork of nimi with a different niche to the module system).
 
-  :x: 1 package failed to build:
+> @Eveeifyeve: context switching:
+>
+> > now I have to create a pr in finix, merge it first then merge the upstream pr.
+>
+> i maybe expected you to say 'PR to nixpkgs first then to finix', but your mentioned order seems the other way around. could you maybe explain a bit further what you meant by having to PR to finix first this way?
 
-- zepp-simulator
-
----
-
-Error logs: `x86_64-linux`
-
-zepp-simulator
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/yd92w6k6vvhkvkvxnb4bz4ppnmlk2h81-simulator_2.1.1_linux_amd64.deb
-source root is root
-setting SOURCE_DATE_EPOCH to timestamp 1775789939 of file &quot;root/usr/share/doc/simulator/changelog.gz&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-applying patch /nix/store/fblsp2jsi8i6km9bwyqz3x4xlpl45wl2-0001-force_qemu_x11.patch
-patching file opt/simulator/resources/firmware/start_qemu.sh
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-no configure script, doing nothing
-Running phase: glibPreInstallPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;glibPreInstallPhase&quot; }
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-/nix/store/sg7xjcivmh51ckjdr7bjik3lghd8kjax-stdenv-linux/setup: line 1802: asar: command not found</pre>
+I did mean the other around. It does gets really annoying to make sure that everything is synced while making sure the same functionality as the systemd module happens in finix for example. (if there is no portability module for it)
