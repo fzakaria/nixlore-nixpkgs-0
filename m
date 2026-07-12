@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.5.0 -> 2026.7.0
-Date: Sun, 12 Jul 2026 18:01:20 +0000
-Message-ID: <540656.merged.1783879280@nixpkgs.nixlore.dev>
-In-Reply-To: <540656@nixpkgs.nixlore.dev>
-References: <540656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dpcontracts: fix tests in Python 3.14
+Date: Sun, 12 Jul 2026 18:02:48 +0000
+Message-ID: <541014.c4952201920@nixpkgs.nixlore.dev>
+In-Reply-To: <541014@nixpkgs.nixlore.dev>
+References: <541014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540656
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541014#issuecomment-4952201920
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63b199d19e8a26fe8afc359eb8eb939c5e7ed713.
+See also https://github.com/NixOS/nixpkgs/pull/539321
