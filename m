@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.408 -> 0.409
-Date: Sun, 12 Jul 2026 21:11:17 +0000
-Message-ID: <541140.merged.1783890677@nixpkgs.nixlore.dev>
-In-Reply-To: <541140@nixpkgs.nixlore.dev>
-References: <541140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elmPackages.elm: 0.19.1 -> 0.19.2
+Date: Sun, 12 Jul 2026 21:11:59 +0000
+Message-ID: <541199.c4952792389@nixpkgs.nixlore.dev>
+In-Reply-To: <541199@nixpkgs.nixlore.dev>
+References: <541199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541140
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541199#issuecomment-4952792389
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c8a5d64e0e0298ef4cdede1e0997f3a8550f90fc.
+I'm starting this as a draft since there was discussion in the elm slack's `#nix` channel about whether we ought to preserve `0.19.1` alongside `0.19.2`.  Better to conclude that discussion here where it won't soon disappear behind the slack paywall.  :)
