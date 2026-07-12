@@ -1,52 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.fs: mark broken
-Date: Sun, 12 Jul 2026 19:48:28 +0000
-Message-ID: <541148.c4952528631@nixpkgs.nixlore.dev>
-In-Reply-To: <541148@nixpkgs.nixlore.dev>
-References: <541148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: require big-parallel to fix build
+Date: Sun, 12 Jul 2026 19:48:39 +0000
+Message-ID: <541088.r4680671519@nixpkgs.nixlore.dev>
+In-Reply-To: <541088@nixpkgs.nixlore.dev>
+References: <541088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541148#issuecomment-4952528631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541088#pullrequestreview-4680671519
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for the PR! The idea is right, but the attribute is on the wrong derivation, so as written this won't fix the Hydra failure.
 
-Command: `nixpkgs-review pr 541148`
-Commit: `0897fed1ad28b2196bebd97873b59e162d138fc7`
+The failing build (https://hydra.nixos.org/build/337387199) is for kicad-base-10.0.4.drv, which is defined in base.nix. The mkDerivation in package.nix that this PR modifies is just the runtime wrapper. Since Nix/Hydra schedule every derivation independently and requiredSystemFeatures does not propagate to dependencies, this change only pins the trivial wrapping step to big-parallel machines, while kicad-base keeps building on the small builders that ran out of disk.
 
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- fontbakery (python314Packages.fontbakery)
-- python313Packages.fontbakery
-- python313Packages.notobuilder
-- python314Packages.notobuilder
-
-  :white_check_mark: 19 packages built:
-
-- jetbrains-mono
-- python313Packages.babelfont
-- python313Packages.collidoscope
-- python313Packages.fontfeatures
-- python313Packages.foundrytools
-- python313Packages.gftools
-- python313Packages.statmake
-- python313Packages.ufo-extractor
-- python313Packages.ufolint
-- python313Packages.ufomerge
-- python314Packages.babelfont
-- python314Packages.collidoscope
-- python314Packages.fontfeatures
-- python314Packages.foundrytools
-- python314Packages.gftools
-- python314Packages.statmake
-- python314Packages.ufo-extractor
-- ufolint (python314Packages.ufolint)
-- python314Packages.ufomerge
+Could you move the requiredSystemFeatures = [ "big-parallel" ] into the mkDerivation in base.nix instead?
