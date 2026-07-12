@@ -1,15 +1,21 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbot: 2.7.2 -> 2.8.6
-Date: Sat, 11 Jul 2026 20:15:23 +0000
-Message-ID: <533082.c4948612071@nixpkgs.nixlore.dev>
-In-Reply-To: <533082@nixpkgs.nixlore.dev>
-References: <533082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mawk: 1.3.4-20240819 -> 1.3.4-20260302
+Date: Sun, 12 Jul 2026 14:48:05 +0000
+Message-ID: <533402.c4951596573@nixpkgs.nixlore.dev>
+In-Reply-To: <533402@nixpkgs.nixlore.dev>
+References: <533402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533082#issuecomment-4948612071
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533402#issuecomment-4951596573
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solves https://github.com/NixOS/nixpkgs/issues/539879 as well
+I wondered if this update fixes the mawk crash seen in master and release-26.05, but it does not:
+
+```
+$ ./result/bin/mawk --help
+*** buffer overflow detected ***: terminated
+Aborted                    (core dumped) ./result/bin/mawk --help
+```
