@@ -1,15 +1,30 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twisted: fix build on x86_64-darwin
-Date: Sat, 11 Jul 2026 13:54:09 +0000
-Message-ID: <511537.closed.1783778049@nixpkgs.nixlore.dev>
-In-Reply-To: <511537@nixpkgs.nixlore.dev>
-References: <511537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Revpdf editor
+Date: Sun, 12 Jul 2026 13:07:33 +0000
+Message-ID: <511238.rc3566356442@nixpkgs.nixlore.dev>
+In-Reply-To: <511238.patch.46f5b009fe60@nixpkgs.nixlore.dev>
+References: <511238@nixpkgs.nixlore.dev> <511238.patch.46f5b009fe60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511537
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511238#discussion_r3566356442
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/re/revpdf-editor/package.nix b/pkgs/by-name/re/revpdf-editor/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  lib,
+> +  appimageTools,
+> +  fetchurl,
+> +}:
+> +
+> +(appimageTools.wrapType2 {
+> +  pname = "revpdf-editor";
+> +  version = "1.0";
+
+```suggestion
+  version = "4.6.5";
+```
+per https://github.com/Pawandeep-prog/revpdf-release/releases/tag/v4.6.5
