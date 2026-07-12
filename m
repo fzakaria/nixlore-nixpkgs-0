@@ -1,41 +1,78 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/14]_at-spi2-core:_2.60.4_=E2=86=92_2.60.5?=
-Date: Sun, 12 Jul 2026 19:43:34 +0000
-Message-ID: <541162.patch.cdd5f7e127e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] at-spi2-core: Find `dbus-daemon` and `dbus-broker-launch` on `PATH`
+Date: Sun, 12 Jul 2026 19:43:35 +0000
+Message-ID: <541162.patch.08725884219d@nixpkgs.nixlore.dev>
 In-Reply-To: <541162@nixpkgs.nixlore.dev>
 References: <541162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541162/commits/cdd5f7e127e07b258481c2de8174e703621d610a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541162/commits/08725884219de834c564c5ab37d37ca2dad7ebcf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.4...2.60.5
+This is needed to allow using `at-spi-bus-launcher` in Nix build sandbox
+where the `/run/current-system` does not exist (e.g. for testing Orca).
+As a side benefit, we will be able to run `at-spi-bus-launcher` on non-NixOS systems.
+
+Also, the comment introduced in f6260a3fe5b2844671eb5dc3ff9f010009c116d1
+is slightly misleading. There is no fallback – `at-spi-bus-launcher` will always launch
+a new `dbus-daemon` instance (accessibility bus) to avoid clobbering the session bus.
+So I adjusted the text.
+
+Since `at-spi-dbus-bus.service` is a systemd user service, it will use `PATH`
+from user profile, which might prioritize e.g. `~/.local/bin`. This could, in theory,
+allow an injection of a malicious D-Bus daemon wrapper that would exfiltrate
+the accessibility bus traffic. But attacker could just as well override
+`at-spi-dbus-bus.service` so this should not affect security properties.
 ---
- pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/at/at-spi2-core/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index c20443184374..3f76500bed87 100644
+index 3f76500bed87..1094d8f7da80 100644
 --- a/pkgs/by-name/at/at-spi2-core/package.nix
 +++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -29,7 +29,7 @@
+@@ -79,15 +79,14 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = false;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "at-spi2-core";
--  version = "2.60.4";
-+  version = "2.60.5";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Gh9bqYBZF/QfxqpoI9z4h6KR1gekJ+LVr7a136ZQcMc=";
-+    hash = "sha256-YFmnfVB0OP9sjW0GAl+Pn1d0+g+Oq+nJsFmxzEHhu8A=";
+   mesonFlags = [
+-    # Provide dbus-daemon fallback when it is not already running when
+-    # at-spi2-bus-launcher is executed. This allows us to avoid
+-    # including the entire dbus closure in libraries linked with
+-    # the at-spi2-core libraries.
+-    "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon"
++    # Allows at-spi2-bus-launcher to use dbus-daemon from PATH.
++    # This allows us to avoid including the entire dbus closure in libraries
++    # linked with the at-spi2-core libraries.
++    "-Ddbus_daemon=dbus-daemon"
+   ]
+   ++ lib.optionals systemdSupport [
+     # Same as the above, but for dbus-broker
+-    "-Ddbus_broker=/run/current-system/sw/bin/dbus-broker-launch"
++    "-Ddbus_broker=dbus-broker-launch"
+   ]
+   ++ lib.optionals (!systemdSupport) [
+     "-Duse_systemd=false"
+@@ -108,10 +107,17 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
-   nativeBuildInputs = [
+   postFixup = ''
+-    # Cannot use wrapGAppsHook'due to a dependency cycle
+-    wrapProgram $out/libexec/at-spi-bus-launcher \
+-      ${lib.optionalString withDconf ''--prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"''} \
++    busLauncherWrapperArgs=(
++      # Prefer dbus-daemon and dbus-broker-launch from system locations.
++      --prefix PATH : "/run/current-system/sw/bin:/usr/bin"
++
++      # Access to accessibility settings.
++      ${lib.optionalString withDconf ''--prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"''}
+       --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
++    )
++
++    # Cannot use wrapGAppsHook'due to a dependency cycle
++    wrapProgram "$out/libexec/at-spi-bus-launcher" "''${busLauncherWrapperArgs[@]}"
+   '';
+ 
+   meta = {
