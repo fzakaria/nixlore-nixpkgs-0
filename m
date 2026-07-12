@@ -1,17 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Gernomaly" <Gernomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-devedition-unwrapped: 152.0b3 -> 153.0b11
-Date: Sun, 12 Jul 2026 19:25:19 +0000
-Message-ID: <540902.c4952456440@nixpkgs.nixlore.dev>
-In-Reply-To: <540902@nixpkgs.nixlore.dev>
-References: <540902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildi-revenge: 26.06.06 -> 26.07.11
+Date: Sun, 12 Jul 2026 19:33:16 +0000
+Message-ID: <540830.c4952481757@nixpkgs.nixlore.dev>
+In-Reply-To: <540830@nixpkgs.nixlore.dev>
+References: <540830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540902#issuecomment-4952456440
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540830#issuecomment-4952481757
+X-GitHub-Login: Gernomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there something missing for this to get merged?
+We closed this for now, due to an issue with next gen auth not being able to open the browser. There will be a patch fairly soon.
 
-Currently still building it and will test it once that's finished.
+I am talking about this: https://github.com/SchildiChat/schildi-revenge/commit/2d57f26e6112c1d35ab55d0829d252484807b8a5
