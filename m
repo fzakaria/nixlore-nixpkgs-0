@@ -1,39 +1,51 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asttokens: 3.0.1 -> 3.0.2
-Date: Sun, 12 Jul 2026 21:58:52 +0000
-Message-ID: <541218.patch.6224bbdd8202@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.asttokens: use finalAttrs
+Date: Sun, 12 Jul 2026 21:58:53 +0000
+Message-ID: <541218.patch.4a181f64a164@nixpkgs.nixlore.dev>
 In-Reply-To: <541218@nixpkgs.nixlore.dev>
 References: <541218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541218/commits/6224bbdd82022e4aa2f7961c31de0762476d561b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541218/commits/4a181f64a164ebd767adf3ca330be169455bd335
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asttokens/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asttokens/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/asttokens/default.nix b/pkgs/development/python-modules/asttokens/default.nix
-index e58acfa977d5..3116c1bfda04 100644
+index 3116c1bfda04..eac82c0bc46a 100644
 --- a/pkgs/development/python-modules/asttokens/default.nix
 +++ b/pkgs/development/python-modules/asttokens/default.nix
-@@ -9,14 +9,14 @@
+@@ -7,7 +7,7 @@
+   setuptools-scm,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "asttokens";
--  version = "3.0.1";
-+  version = "3.0.2";
+   version = "3.0.2";
    pyproject = true;
- 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "gristlabs";
      repo = "asttokens";
-     tag = "v${version}";
--    hash = "sha256-1qkkNpjX89TmGD0z0KA2y+UbiHuEOaXzZ6hs9nw7EeM=";
-+    hash = "sha256-qdjfhcU1Of07hEY9HZ8qUofPoYBixE4RnIohYMQWsqU=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-qdjfhcU1Of07hEY9HZ8qUofPoYBixE4RnIohYMQWsqU=";
    };
  
-   build-system = [ setuptools-scm ];
+@@ -41,8 +41,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Annotate Python AST trees with source text and token information";
+     homepage = "https://github.com/gristlabs/asttokens";
+-    changelog = "https://github.com/gristlabs/asttokens/releases/tag/${src.tag}";
++    changelog = "https://github.com/gristlabs/asttokens/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
