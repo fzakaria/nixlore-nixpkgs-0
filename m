@@ -1,20 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] backrest.services.default: init
-Date: Sun, 12 Jul 2026 17:01:10 +0000
-Message-ID: <541020.rc3566726983@nixpkgs.nixlore.dev>
-In-Reply-To: <541020.patch.7139f9d95006@nixpkgs.nixlore.dev>
-References: <541020@nixpkgs.nixlore.dev> <541020.patch.7139f9d95006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-devedition-unwrapped: 152.0b3 -> 153.0b11
+Date: Sun, 12 Jul 2026 17:01:16 +0000
+Message-ID: <540902.c4952015933@nixpkgs.nixlore.dev>
+In-Reply-To: <540902@nixpkgs.nixlore.dev>
+References: <540902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541020#discussion_r3566726983
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540902#issuecomment-4952015933
+X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/backrest/config.json b/nixos/tests/backrest/config.json
-> @@ -0,0 +1,22 @@
-> +{
-> +    "version": 6,
+Is there something missing for this to get merged?
 
-This could be fragile, maybe an update script can auto generate this.
+It's not an urgency, but that would allow my workstations config to build again, which would be fun.
