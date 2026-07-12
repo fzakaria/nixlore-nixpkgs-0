@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ov: 0.51.1 -> 0.54.0, adopt
-Date: Sun, 12 Jul 2026 20:01:41 +0000
-Message-ID: <540981.r4680683292@nixpkgs.nixlore.dev>
-In-Reply-To: <540981@nixpkgs.nixlore.dev>
-References: <540981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brioche: fix eval on unsupported systems
+Date: Sun, 12 Jul 2026 20:10:41 +0000
+Message-ID: <540877.merged.1783887041@nixpkgs.nixlore.dev>
+In-Reply-To: <540877@nixpkgs.nixlore.dev>
+References: <540877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540981#pullrequestreview-4680683292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540877
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor comments.
+Merged into master as 590506c76c19f8676fcc767ccc223a31e30849fb.
