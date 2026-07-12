@@ -1,33 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.seaborn: disable flaky test on Darwin
-Date: Sun, 12 Jul 2026 17:43:35 +0000
-Message-ID: <541124.patch.23c12980be11@nixpkgs.nixlore.dev>
-In-Reply-To: <541124@nixpkgs.nixlore.dev>
-References: <541124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: pin to setuptools_80
+Date: Sun, 12 Jul 2026 17:44:19 +0000
+Message-ID: <541057.merged.1783878259@nixpkgs.nixlore.dev>
+In-Reply-To: <541057@nixpkgs.nixlore.dev>
+References: <541057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541124/commits/23c12980be11e7e08746b7bdb44b371d2d9e4e3c
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541057
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/seaborn/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index 04c1f50aa0fb..b019830aead6 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -80,6 +80,10 @@ buildPythonPackage (finalAttrs: {
-   ++ lib.optionals (!stdenv.hostPlatform.isx86) [
-     # overly strict float tolerances
-     "TestDendrogram"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # overly strict float tolerances
-+    "test_ticklabels_overlap"
-   ];
- 
-   # All platforms should use Agg. Let's set it explicitly to avoid probing GUI
+Merged into master as f2aabbe09a64acaf629aedca5f0fd306b51ab6f5.
