@@ -1,15 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoind: 28.0 -> 31.0
-Date: Sun, 12 Jul 2026 08:06:49 +0000
-Message-ID: <537950.c4950471533@nixpkgs.nixlore.dev>
-In-Reply-To: <537950@nixpkgs.nixlore.dev>
-References: <537950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.145.0 -> 1.146.0
+Date: Sun, 12 Jul 2026 09:52:53 +0000
+Message-ID: <537900.merged.1783849973@nixpkgs.nixlore.dev>
+In-Reply-To: <537900@nixpkgs.nixlore.dev>
+References: <537900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537950#issuecomment-4950471533
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537900
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds Yes I'm interested 👍🏼
+Merged into release-26.05 as 64901d0343b000eca0e8d73d91ad1eac115a5ea8.
