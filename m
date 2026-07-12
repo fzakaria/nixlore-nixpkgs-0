@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.23.4 -> 0.23.5
-Date: Sat, 11 Jul 2026 21:47:27 +0000
-Message-ID: <539940.merged.1783806447@nixpkgs.nixlore.dev>
-In-Reply-To: <539940@nixpkgs.nixlore.dev>
-References: <539940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: fix cross compilation patch
+Date: Sun, 12 Jul 2026 00:28:02 +0000
+Message-ID: <539851.r4679057370@nixpkgs.nixlore.dev>
+In-Reply-To: <539851@nixpkgs.nixlore.dev>
+References: <539851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539940
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539851#pullrequestreview-4679057370
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024201a9551e65975968db90ddd5a338b52d57d3.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
