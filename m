@@ -1,17 +1,17 @@
-From: "kivikakk" <kivikakk@users.noreply.github.com>
+From: "shardulbee" <shardulbee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.53.0 -> 0.54.0
-Date: Sun, 12 Jul 2026 12:53:12 +0000
-Message-ID: <540970.r4680070806@nixpkgs.nixlore.dev>
-In-Reply-To: <540970@nixpkgs.nixlore.dev>
-References: <540970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yabai: remove inactive maintainer
+Date: Sun, 12 Jul 2026 12:54:40 +0000
+Message-ID: <541032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540970#pullrequestreview-4680070806
-X-GitHub-Login: kivikakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541032
+X-GitHub-Login: shardulbee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Remove the inactive `shardy` maintainer from Yabai and delete the now-unused maintainer registry entry.
 
-Reviewed-by: kivikakk <kivikakk@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541032
+base-commit: 96625f67b391f883268a44f676fcf557b50688e0
