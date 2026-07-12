@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: fix riscv64-linux build
-Date: Sun, 12 Jul 2026 10:55:56 +0000
-Message-ID: <541011.c4950917438@nixpkgs.nixlore.dev>
-In-Reply-To: <541011@nixpkgs.nixlore.dev>
-References: <541011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fceumm: 0-unstable-2026-06-30 -> 0-unstable-2026-07-06
+Date: Sun, 12 Jul 2026 10:56:58 +0000
+Message-ID: <540994.r4679915891@nixpkgs.nixlore.dev>
+In-Reply-To: <540994@nixpkgs.nixlore.dev>
+References: <540994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541011#issuecomment-4950917438
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540994#pullrequestreview-4679915891
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541011 --package ov`
-Commit: `99f4dba393008a932f48ac4449d5a0fa1a4adc66`
-
----
-### `riscv64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ov
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
