@@ -1,33 +1,28 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] gittuf: 0.12.0 -> 0.15.0
+Subject: [PATCH 77/77] sprite: drop `x86_64-darwin` from update script
 Date: Sun, 12 Jul 2026 20:00:00 +0000
-Message-ID: <541131.r4680687598@nixpkgs.nixlore.dev>
-In-Reply-To: <541131@nixpkgs.nixlore.dev>
-References: <541131@nixpkgs.nixlore.dev>
+Message-ID: <541166.patch.18378b98faa7@nixpkgs.nixlore.dev>
+In-Reply-To: <541166@nixpkgs.nixlore.dev>
+References: <541166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541131#pullrequestreview-4680687598
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/18378b98faa7f8770fe3b50ac430259fdb09c425
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541131`
-Commit: `c60691afdc92f588a5dfa5f28a4c4136f49d0e76`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/sp/sprite/update.sh | 1 -
+ 1 file changed, 1 deletion(-)
 
-  :white_check_mark: 1 package built:
-
-- gittuf
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+diff --git a/pkgs/by-name/sp/sprite/update.sh b/pkgs/by-name/sp/sprite/update.sh
+index 91c2464ae641..26e37dd7c763 100755
+--- a/pkgs/by-name/sp/sprite/update.sh
++++ b/pkgs/by-name/sp/sprite/update.sh
+@@ -43,5 +43,4 @@ updateVersion "$latestVersion"
+ 
+ updateHash "$latestVersion" x86_64-linux   linux-amd64
+ updateHash "$latestVersion" aarch64-linux  linux-arm64
+-updateHash "$latestVersion" x86_64-darwin  darwin-amd64
+ updateHash "$latestVersion" aarch64-darwin darwin-arm64
