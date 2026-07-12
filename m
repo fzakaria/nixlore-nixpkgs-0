@@ -1,48 +1,19 @@
-From: "Anton Tayanovskyy" <anton.tayanovskyy@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Ensure sage can load libecl on darwin+aarch64
-Date: Sun, 12 Jul 2026 04:33:59 +0000
-Message-ID: <540947.patch.5ba0c36901ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] T0yv0/fix sage darwin aarch64
+Date: Sun, 12 Jul 2026 04:34:08 +0000
+Message-ID: <540947.r4679420401@nixpkgs.nixlore.dev>
 In-Reply-To: <540947@nixpkgs.nixlore.dev>
 References: <540947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540947/commits/5ba0c36901ee0dddf59c063843c44bad40f3857a
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540947#pullrequestreview-4679420401
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sage/sage-env.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/sa/sage/sage-env.nix b/pkgs/by-name/sa/sage/sage-env.nix
-index bd96c0465077..b6e7de8c3346 100644
---- a/pkgs/by-name/sa/sage/sage-env.nix
-+++ b/pkgs/by-name/sa/sage/sage-env.nix
-@@ -100,6 +100,8 @@ let
-       less # needed to prevent transient test errors until https://github.com/ipython/ipython/pull/11864 is resolved
-     ]
-   );
-+
-+  isDarwinAarch64 = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
- in
- writeTextFile rec {
-   name = "sage-env";
-@@ -179,12 +181,14 @@ writeTextFile rec {
- 
-     # for find_library
-     export DYLD_LIBRARY_PATH="${
--      lib.makeLibraryPath [
-+      lib.makeLibraryPath ([
-         stdenv.cc.libc
-         singular
-         giac
-         gap
--      ]
-+      ] ++ lib.optionals isDarwinAarch64 [
-+        maxima.lisp-compiler
-+      ])
-     }''${DYLD_LIBRARY_PATH:+:}$DYLD_LIBRARY_PATH"
-   '';
- }
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `release-26.05` instead.
