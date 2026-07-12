@@ -1,60 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flytectl.tests: fix the eval
-Date: Sun, 12 Jul 2026 16:44:56 +0000
-Message-ID: <541102.patch.fd141a2647a7@nixpkgs.nixlore.dev>
-In-Reply-To: <541102@nixpkgs.nixlore.dev>
-References: <541102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueman: Fix double wrapping
+Date: Sun, 12 Jul 2026 16:45:44 +0000
+Message-ID: <541073.c4951968385@nixpkgs.nixlore.dev>
+In-Reply-To: <541073@nixpkgs.nixlore.dev>
+References: <541073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541102/commits/fd141a2647a7d0e8506c15b45b61a4af6f96a1ec
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541073#issuecomment-4951968385
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails on` master` as:
+## :white_check_mark: `nixpkgs-review` result
 
-    $ nix build --no-link -f. flytectl.tests
-    error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-       … while evaluating derivation 'flytectl-0.9.8-test-version'
-         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:651:11
+Command: `nixpkgs-review pr 541073`
+Commit: [`1e51f5cb1d5efd803d6e10082722593d55e583c8`](https://github.com/NixOS/nixpkgs/commit/1e51f5cb1d5efd803d6e10082722593d55e583c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e51f5cb1d5efd803d6e10082722593d55e583c8..pull/541073/head))
+Merge: [`53db25f649d49be0f4d193104a9dd22e9fb7e9ad`](https://github.com/NixOS/nixpkgs/commit/53db25f649d49be0f4d193104a9dd22e9fb7e9ad)
 
-       … while evaluating attribute 'buildCommand' of derivation 'flytectl-0.9.8-test-version'
-         at pkgs/build-support/trivial-builders/default.nix:81:17:
-           80|         enableParallelBuilding = true;
-           81|         inherit buildCommand name;
-             |                 ^
-           82|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29200642990/attempts/1
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: attribute 'version' missing
-       at pkgs/by-name/fl/flytectl/package.nix:52:19:
-           51|     command = "flytectl version";
-           52|     version = "v${finalAttrs.src.version}";
-             |                   ^
-           53|   };
 ---
- pkgs/by-name/fl/flytectl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fl/flytectl/package.nix b/pkgs/by-name/fl/flytectl/package.nix
-index fcd4c6abbf41..4a284a00ad29 100644
---- a/pkgs/by-name/fl/flytectl/package.nix
-+++ b/pkgs/by-name/fl/flytectl/package.nix
-@@ -49,7 +49,7 @@ buildGoModule (finalAttrs: {
-   passthru.tests.version = testers.testVersion {
-     package = finalAttrs.finalPackage;
-     command = "flytectl version";
--    version = "v${finalAttrs.src.version}";
-+    version = "v${finalAttrs.version}";
-   };
- 
-   meta = {
+  :white_check_mark: 1 package built:
+
+- blueman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blueman
