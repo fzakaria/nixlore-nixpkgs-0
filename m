@@ -1,15 +1,39 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] music-assistant-desktop: 0.5.0 -> 0.5.7 (#540565)
-Date: Sun, 12 Jul 2026 04:38:24 +0000
-Message-ID: <540948.patch.5a1d3656b620@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] objfw: 1.5.6 -> 1.5.7
+Date: Sun, 12 Jul 2026 04:38:25 +0000
+Message-ID: <540948.patch.2eebe2bf9044@nixpkgs.nixlore.dev>
 In-Reply-To: <540948@nixpkgs.nixlore.dev>
 References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/5a1d3656b620d96c9b163b1fed2dc81c0e215891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/2eebe2bf904403839357d556560f449e41ef3245
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5a1d3656b620d96c9b163b1fed2dc81c0e215891 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/ob/objfw/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
+index 8c2eb0486f23..97a793af194b 100644
+--- a/pkgs/by-name/ob/objfw/package.nix
++++ b/pkgs/by-name/ob/objfw/package.nix
+@@ -12,14 +12,14 @@
+ 
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "objfw";
+-  version = "1.5.6";
++  version = "1.5.7";
+ 
+   src = fetchFromGitea {
+     domain = "git.nil.im";
+     owner = "ObjFW";
+     repo = "ObjFW";
+     rev = "${finalAttrs.version}-release";
+-    hash = "sha256-9wrsRi3HnAhDbWsK8AcKBesFANvBLkGvgaE/mOK5KSw=";
++    hash = "sha256-3MdQG2pVjlBdbmBzTrrKdkbSzsvjZWZRoSPsN+MURCQ=";
+   };
+ 
+   nativeBuildInputs = [
