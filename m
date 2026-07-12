@@ -1,17 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender: (Enhancement) add oneAPI support
-Date: Fri, 03 Jul 2026 19:26:54 +0000
-Message-ID: <447245.c4878908642@nixpkgs.nixlore.dev>
-In-Reply-To: <447245@nixpkgs.nixlore.dev>
-References: <447245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-lsp: init at 0.1.18
+Date: Sun, 12 Jul 2026 11:52:06 +0000
+Message-ID: <447175.c4951070777@nixpkgs.nixlore.dev>
+In-Reply-To: <447175@nixpkgs.nixlore.dev>
+References: <447175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447245#issuecomment-4878908642
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447175#issuecomment-4951070777
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you sure that this is blocked by #367722? blender says it needs intel-compute-runtime and oneAPI Level-Zero Loader which both seem to be present in nixpkgs: `intel-compute-runtime` and `level-zero`.
-
-I also have the required hardware which I could test on.
+Updated here https://github.com/NixOS/nixpkgs/pull/541013
