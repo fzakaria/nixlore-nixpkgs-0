@@ -1,51 +1,61 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] mas: clean up after `x86_64-darwin` drop
-Date: Sun, 12 Jul 2026 20:02:20 +0000
-Message-ID: <541168.patch.7ca063e9d128@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] bun: clean up after `x86_64-darwin` drop
+Date: Sun, 12 Jul 2026 20:02:21 +0000
+Message-ID: <541168.patch.f8fed4b5a776@nixpkgs.nixlore.dev>
 In-Reply-To: <541168@nixpkgs.nixlore.dev>
 References: <541168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541168/commits/7ca063e9d128399edd96cf5902af70541e90e53b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541168/commits/f8fed4b5a776aa7d350d8c6e5d902b250b5d2bab
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mas/package.nix | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+ pkgs/by-name/bu/bun/package.nix | 26 ++++++--------------------
+ 1 file changed, 6 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-index fc07f3ad0c03..5e34f52f41bc 100644
---- a/pkgs/by-name/ma/mas/package.nix
-+++ b/pkgs/by-name/ma/mas/package.nix
-@@ -15,23 +15,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/bu/bun/package.nix b/pkgs/by-name/bu/bun/package.nix
+index b901985b3808..2ead9ba2e839 100644
+--- a/pkgs/by-name/bu/bun/package.nix
++++ b/pkgs/by-name/bu/bun/package.nix
+@@ -58,23 +58,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         -change /usr/lib/libicucore.A.dylib '${lib.getLib darwin.ICU}/lib/libicucore.A.dylib'
+       '${lib.getExe rcodesign}' sign --code-signature-flags linker-signed $out/bin/bun
+     ''
+-    # We currently cannot generate completions for x86_64-darwin because bun requires avx support to run, which is:
+-    # 1. Not currently supported by the version of Rosetta on our aarch64 builders
+-    # 2. Is not correctly detected even on macOS 15+, where it is available through Rosetta
+-    #
+-    # The baseline builds are no longer an option because they too now require avx support.
+-    +
+-      lib.optionalString
+-        (
+-          stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
+-          && !(stdenvNoCC.hostPlatform.isDarwin && stdenvNoCC.hostPlatform.isx86_64)
+-        )
+-        ''
+-          installShellCompletion --cmd bun \
+-            --bash <(SHELL="bash" $out/bin/bun completions) \
+-            --zsh <(SHELL="zsh" $out/bin/bun completions) \
+-            --fish <(SHELL="fish" $out/bin/bun completions)
+-        '';
++    + lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
++      installShellCompletion --cmd bun \
++        --bash <(SHELL="bash" $out/bin/bun completions) \
++        --zsh <(SHELL="zsh" $out/bin/bun completions) \
++        --fish <(SHELL="fish" $out/bin/bun completions)
++    '';
  
-   __structuredAttrs = true;
- 
--  src =
--    let
--      # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-$ARCH.pkg
--      sources =
--        {
--          aarch64-darwin = {
--            arch = "arm64";
--            hash = "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=";
--          };
--        }
--        .${stdenvNoCC.hostPlatform.system}
--          or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
--    in
--    fetchurl {
--      url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-${sources.arch}.pkg";
--      inherit (sources) hash;
--    };
-+  # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-arm64.pkg
-+  src = fetchurl {
-+    url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-arm64.pkg";
-+    hash = "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=";
-+  };
- 
-   nativeBuildInputs = [
-     installShellFiles
+   passthru = {
+     sources = {
+@@ -134,8 +123,5 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     # Broken for Musl at 2024-01-13, tracking issue:
+     # https://github.com/NixOS/nixpkgs/issues/280716
+     broken = stdenvNoCC.hostPlatform.isMusl;
+-
+-    # Hangs when run via Rosetta 2 on Apple Silicon
+-    hydraPlatforms = lib.lists.remove "x86_64-darwin" lib.platforms.all;
+   };
+ })
