@@ -1,39 +1,33 @@
-From: "Mukul Agarwal" <vcs@agarmu.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zotero: sign .app bundle on darwin
-Date: Sun, 12 Jul 2026 16:34:09 +0000
-Message-ID: <541100.patch.bba87362a316@nixpkgs.nixlore.dev>
-In-Reply-To: <541100@nixpkgs.nixlore.dev>
-References: <541100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.sqlalchemy_1_3: create new event loop if not exists
+Date: Sun, 12 Jul 2026 16:34:39 +0000
+Message-ID: <541093.r4680385183@nixpkgs.nixlore.dev>
+In-Reply-To: <541093@nixpkgs.nixlore.dev>
+References: <541093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541100/commits/bba87362a316e95c87fecd2747a68841e7159410
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541093#pullrequestreview-4680385183
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37121b66bb50d612ffceae96780b0945f838ccc2)
----
- pkgs/by-name/zo/zotero/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index 87f409fcef08..ac26b577a26e 100644
---- a/pkgs/by-name/zo/zotero/package.nix
-+++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   buildNpmPackage,
-+  darwin,
-   nodejs_22,
-   perl,
-   python3,
-@@ -183,6 +184,7 @@ buildNpmPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     makeBinaryWrapper
-+    darwin.autoSignDarwinBinariesHook
-   ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     wrapGAppsHook3
+## `nixpkgs-review` result
+
+ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+ Command: `nixpkgs-review pr 541093`
+ Commit: `ee1759ce730c66a55b3fdbddc38cda6ef707ce4d`
+
+ ---
+ ### `x86_64-linux`
+
+   :white_check_mark: 3 packages built:
+
+- python313Packages.sqlalchemy_1_3
+- python314Packages.sqlalchemy_1_3
+- szurubooru.server
+
+Reviewed-by: bartoostveen <bartoostveen@users.noreply.github.com>
