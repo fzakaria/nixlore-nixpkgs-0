@@ -1,79 +1,89 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/77] chromedriver: drop `x86_64-darwin` from update script
-Date: Sun, 12 Jul 2026 19:59:43 +0000
-Message-ID: <541166.patch.ec11a3817c69@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/77] libreoffice-bin: drop `x86_64-darwin` from update script
+Date: Sun, 12 Jul 2026 19:59:44 +0000
+Message-ID: <541166.patch.d8a8f66ef75f@nixpkgs.nixlore.dev>
 In-Reply-To: <541166@nixpkgs.nixlore.dev>
 References: <541166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/ec11a3817c69b96f9f7bcfda8545c7117f54e5a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/d8a8f66ef75f452e588f986f860b959aef58920c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/info.json      |  1 -
- .../networking/browsers/chromium/update.mjs     |  1 -
- .../tools/selenium/chromedriver/binary.nix      | 17 ++---------------
- 3 files changed, 2 insertions(+), 17 deletions(-)
+ .../office/libreoffice/darwin/default.nix     | 20 +++++--------------
+ .../office/libreoffice/darwin/update.nix      |  6 ++----
+ 2 files changed, 7 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index c4ef999b274b..32dc2768b0c8 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -3,7 +3,6 @@
-     "version": "150.0.7871.124",
-     "chromedriver": {
-       "version": "150.0.7871.125",
--      "hash_darwin": "sha256-HJTBS6eRmAsxrn7WW4hCxMCXdzn+1PYz1W0uZHJ38yk=",
-       "hash_darwin_aarch64": "sha256-VCgkc6MeMPbt0F2ZVTJNn9yJbSYNhy1zr8KzPVaVi0I="
-     },
-     "deps": {
-diff --git a/pkgs/applications/networking/browsers/chromium/update.mjs b/pkgs/applications/networking/browsers/chromium/update.mjs
-index 9aab0753db78..c3652f161d5e 100755
---- a/pkgs/applications/networking/browsers/chromium/update.mjs
-+++ b/pkgs/applications/networking/browsers/chromium/update.mjs
-@@ -170,7 +170,6 @@ async function fetch_chromedriver_binaries(version) {
-   const url = (platform) => `https://storage.googleapis.com/chrome-for-testing-public/${version}/${platform}/chromedriver-${platform}.zip`
-   return {
-     version,
--    hash_darwin: await prefetch(url('mac-x64')),
-     hash_darwin_aarch64: await prefetch(url('mac-arm64')),
-   }
- }
-diff --git a/pkgs/development/tools/selenium/chromedriver/binary.nix b/pkgs/development/tools/selenium/chromedriver/binary.nix
-index 84ab490d6dc9..745a2f864fd5 100644
---- a/pkgs/development/tools/selenium/chromedriver/binary.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/binary.nix
-@@ -12,19 +12,6 @@ let
-     (lib.importJSON ../../../../applications/networking/browsers/chromium/info.json)
-     .chromium.chromedriver;
+diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
+index a2fdd448cdec..eb613364c8f3 100644
+--- a/pkgs/applications/office/libreoffice/darwin/default.nix
++++ b/pkgs/applications/office/libreoffice/darwin/default.nix
+@@ -12,22 +12,15 @@ let
+   version = "26.2.4";
  
--  # See ./source.nix for Linux
--  allSpecs = {
--
--    aarch64-darwin = {
--      system = "mac-arm64";
--      hash = upstream-info.hash_darwin_aarch64;
+   dist = {
+-    aarch64-darwin = rec {
+-      arch = "aarch64";
+-      archSuffix = arch;
+-      url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
+-      sha256 = "64e0ad05564554eeee639d49b08b20908a38d4722ec95f1620d05c99bcbe9fb1";
 -    };
--  };
--
--  spec =
--    allSpecs.${stdenv.hostPlatform.system}
--      or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
--
-   inherit (upstream-info) version;
- in
- stdenv.mkDerivation {
-@@ -32,8 +19,8 @@ stdenv.mkDerivation {
-   inherit version;
- 
-   src = fetchzip {
--    url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/${spec.system}/chromedriver-${spec.system}.zip";
--    inherit (spec) hash;
-+    url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/mac-arm64/chromedriver-mac-arm64.zip";
-+    hash = upstream-info.hash_darwin_aarch64;
++    url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/aarch64/LibreOffice_${version}_MacOS_aarch64.dmg";
++    sha256 = "64e0ad05564554eeee639d49b08b20908a38d4722ec95f1620d05c99bcbe9fb1";
    };
+ in
+ stdenvNoCC.mkDerivation {
+   inherit version;
+   pname = "libreoffice";
+   src = fetchurl {
+-    inherit
+-      (dist.${stdenvNoCC.hostPlatform.system}
+-        or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}")
+-      )
++    inherit (dist)
+       url
+       sha256
+       ;
+@@ -52,16 +45,13 @@ stdenvNoCC.mkDerivation {
+     let
+       defaultNixFile = toString ./default.nix;
+       updateNix = toString ./update.nix;
+-      aarch64Url = dist."aarch64-darwin".url;
+-      x86_64Url = dist."x86_64-darwin".url;
+     in
+     writeScript "update-libreoffice.sh" ''
+       #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash --argstr aarch64Url ${aarch64Url} --argstr x86_64Url ${x86_64Url} --argstr version ${version} ${updateNix}
++      #!nix-shell -i bash --argstr url ${dist.url} --argstr version ${version} ${updateNix}
+       set -eou pipefail
  
-   nativeBuildInputs = [ unzip ];
+-      update-source-version libreoffice-bin $newVersion $newAarch64Sha256 --file=${defaultNixFile} --system=aarch64-darwin --ignore-same-version
+-      update-source-version libreoffice-bin $newVersion $newX86_64Sha256 --file=${defaultNixFile} --system=x86_64-darwin --ignore-same-version
++      update-source-version libreoffice-bin $newVersion $newSha256 --file=${defaultNixFile} --ignore-same-version
+     '';
+ 
+   meta = {
+diff --git a/pkgs/applications/office/libreoffice/darwin/update.nix b/pkgs/applications/office/libreoffice/darwin/update.nix
+index f3c5c758b428..17f4c69cf85e 100644
+--- a/pkgs/applications/office/libreoffice/darwin/update.nix
++++ b/pkgs/applications/office/libreoffice/darwin/update.nix
+@@ -1,7 +1,6 @@
+ # Impure functions, for passthru.updateScript runtime only
+ {
+-  aarch64Url,
+-  x86_64Url,
++  url,
+   version,
+   pkgs ? import ../../../../../default.nix { },
+ }:
+@@ -14,6 +13,5 @@ in
+ pkgs.mkShell rec {
+   buildInputs = [ pkgs.common-updater-scripts ];
+   newVersion = getLatestStableVersion;
+-  newAarch64Sha256 = getSha256 aarch64Url version newVersion;
+-  newX86_64Sha256 = getSha256 x86_64Url version newVersion;
++  newSha256 = getSha256 url version newVersion;
+ }
