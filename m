@@ -1,66 +1,44 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] harmonoid: drop `x86_64-darwin` support
-Date: Sun, 12 Jul 2026 18:46:21 +0000
-Message-ID: <541145.patch.521a3c38e24f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] immersed: drop `x86_64-darwin` support
+Date: Sun, 12 Jul 2026 18:46:22 +0000
+Message-ID: <541145.patch.51422db6ef83@nixpkgs.nixlore.dev>
 In-Reply-To: <541145@nixpkgs.nixlore.dev>
 References: <541145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/521a3c38e24fb9181d853f536170c93f27dbfafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/51422db6ef8321636d41e1ab5d4dbc00ea1f761d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/harmonoid/package.nix | 11 ++++-------
- pkgs/by-name/ha/harmonoid/update.sh   |  2 +-
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ pkgs/by-name/im/immersed/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ha/harmonoid/package.nix b/pkgs/by-name/ha/harmonoid/package.nix
-index be44011022dd..9a78f84bcded 100644
---- a/pkgs/by-name/ha/harmonoid/package.nix
-+++ b/pkgs/by-name/ha/harmonoid/package.nix
-@@ -19,20 +19,18 @@ let
-   version = "0.3.22";
-   url_base = "https://github.com/alexmercerind2/harmonoid-releases/releases/download/v${version}";
-   url =
--    rec {
-+    {
-       x86_64-linux = "${url_base}/harmonoid-linux-x86_64.tar.gz";
-       aarch64-linux = "${url_base}/harmonoid-linux-aarch64.tar.gz";
--      x86_64-darwin = "${url_base}/harmonoid-macos-universal.dmg";
--      aarch64-darwin = x86_64-darwin;
-+      aarch64-darwin = "${url_base}/harmonoid-macos-universal.dmg";
-     }
-     .${stdenv.hostPlatform.system}
-       or (throw "${stdenv.hostPlatform.system} is an unsupported platform");
-   hash =
--    rec {
-+    {
-       x86_64-linux = "sha256-+fEx30uu0rZiORrtE00xG2piJzpFbfxSZw3OjrhLJyg=";
-       aarch64-linux = "sha256-jXN5i+LudsODNZUzb5SXClqgQxYzanrbZCqB8X0pJRQ=";
--      x86_64-darwin = "sha256-YYMKrb7ZilfEztL2JTxSdeoDd8xQMrHFtN9N9fmsm3w=";
--      aarch64-darwin = x86_64-darwin;
-+      aarch64-darwin = "sha256-YYMKrb7ZilfEztL2JTxSdeoDd8xQMrHFtN9N9fmsm3w=";
-     }
-     .${stdenv.hostPlatform.system};
- in
-@@ -95,7 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
--      "x86_64-darwin"
-       "aarch64-darwin"
-     ];
-     license = {
-diff --git a/pkgs/by-name/ha/harmonoid/update.sh b/pkgs/by-name/ha/harmonoid/update.sh
-index 3b60cd92159c..b1879fc4425d 100755
---- a/pkgs/by-name/ha/harmonoid/update.sh
-+++ b/pkgs/by-name/ha/harmonoid/update.sh
-@@ -17,4 +17,4 @@ macos_hash=$(nix-hash --to-sri --type sha256 "$macos_hash")
+diff --git a/pkgs/by-name/im/immersed/package.nix b/pkgs/by-name/im/immersed/package.nix
+index 38ed8ab5fd60..dd97389eea7d 100644
+--- a/pkgs/by-name/im/immersed/package.nix
++++ b/pkgs/by-name/im/immersed/package.nix
+@@ -9,7 +9,7 @@ let
+   pname = "immersed";
+   version = "11.0.0";
  
- update-source-version harmonoid "$version" "$linux64_hash" --system=x86_64-linux --ignore-same-version
- update-source-version harmonoid "$version" "$linux_aarch_hash" --system=aarch64-linux --ignore-same-version
--update-source-version harmonoid "$version" "$macos_hash" --system=x86_64-darwin --ignore-same-version
-+update-source-version harmonoid "$version" "$macos_hash" --system=aarch64-darwin --ignore-same-version
+-  sources = lib.mapAttrs (_: fetchurl) rec {
++  sources = lib.mapAttrs (_: fetchurl) {
+     x86_64-linux = {
+       url = "https://web.archive.org/web/20260306043741/https://static.immersed.com/dl/Immersed-x86_64.AppImage";
+       hash = "sha256-GbckZ/WK+7/PFQvTfUwwePtufPKVwIwSPh+Bo/cG7ko=";
+@@ -18,11 +18,10 @@ let
+       url = "https://web.archive.org/web/20260306043741/https://static.immersed.com/dl/Immersed-aarch64.AppImage";
+       hash = "sha256-3BokV30y6QRjE94K7JQ6iIuQw1t+h3BKZY+nEFGTVHI=";
+     };
+-    x86_64-darwin = {
++    aarch64-darwin = {
+       url = "https://web.archive.org/web/20260306043741/https://static.immersed.com/dl/Immersed.dmg";
+       hash = "sha256-L5nrkchXD1NIQCknYHVhBWbVJVkkHvKaDjuk9qiY340=";
+     };
+-    aarch64-darwin = x86_64-darwin;
+   };
+ 
+   src = sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
