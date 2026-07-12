@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 3.4.0 -> 3.5.2
-Date: Sat, 11 Jul 2026 23:23:02 +0000
-Message-ID: <529411.c4949131634@nixpkgs.nixlore.dev>
-In-Reply-To: <529411@nixpkgs.nixlore.dev>
-References: <529411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postsrsd: 2.0.11 -> 2.2.3
+Date: Sun, 12 Jul 2026 00:35:41 +0000
+Message-ID: <529230.merged.1783816541@nixpkgs.nixlore.dev>
+In-Reply-To: <529230@nixpkgs.nixlore.dev>
+References: <529230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529411#issuecomment-4949131634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529230
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540901
+Merged into master as 3b32825de172d0bc85664f495edb096b10862524.
