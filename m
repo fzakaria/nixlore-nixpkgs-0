@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.18.0 -> 1.0.0
-Date: Sat, 11 Jul 2026 23:05:21 +0000
-Message-ID: <527745.c4949085606@nixpkgs.nixlore.dev>
-In-Reply-To: <527745@nixpkgs.nixlore.dev>
-References: <527745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/clashtui: add module and test
+Date: Sun, 12 Jul 2026 10:28:37 +0000
+Message-ID: <527656.c4950841516@nixpkgs.nixlore.dev>
+In-Reply-To: <527656@nixpkgs.nixlore.dev>
+References: <527656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527745#issuecomment-4949085606
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527656#issuecomment-4950841516
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #540882
+Do you sure default config should be installed in share not in etc? Don't forget that daemon will call some of these files to setup.
