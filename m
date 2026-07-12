@@ -1,15 +1,15 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxicloud: 0.8.1 -> 0.8.3
-Date: Sun, 12 Jul 2026 10:44:21 +0000
-Message-ID: <540957.c4950887510@nixpkgs.nixlore.dev>
-In-Reply-To: <540957@nixpkgs.nixlore.dev>
-References: <540957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.7.0 -> 1.7.2
+Date: Sun, 12 Jul 2026 10:46:12 +0000
+Message-ID: <540995.merged.1783853172@nixpkgs.nixlore.dev>
+In-Reply-To: <540995@nixpkgs.nixlore.dev>
+References: <540995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540957#issuecomment-4950887510
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5703176cea9c7c82f2b1e26d62cae21e3eda8014.
