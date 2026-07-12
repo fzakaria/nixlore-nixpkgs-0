@@ -1,38 +1,27 @@
-From: "Christopher Kaster" <me@atomicptr.de>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odin: dev-2026-07 -> dev-2026-07a
-Date: Sun, 12 Jul 2026 11:59:12 +0000
-Message-ID: <541024.patch.200c8267178b@nixpkgs.nixlore.dev>
-In-Reply-To: <541024@nixpkgs.nixlore.dev>
-References: <541024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brioche: fix eval on unsupported systems
+Date: Sun, 12 Jul 2026 12:01:04 +0000
+Message-ID: <540877.c4951096035@nixpkgs.nixlore.dev>
+In-Reply-To: <540877@nixpkgs.nixlore.dev>
+References: <540877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541024/commits/200c8267178b8626971e33e8d9e33bfc3573ebcb
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540877#issuecomment-4951096035
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index b23e7a24a94b..2c4dc1838814 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odin";
--  version = "dev-2026-07";
-+  version = "dev-2026-07a";
- 
-   src = fetchFromGitHub {
-     owner = "odin-lang";
-     repo = "Odin";
-     tag = finalAttrs.version;
--    hash = "sha256-pVCZB6YOk73tBGVE1i73JJG3z9SZNakFuMp4Kepqnvc=";
-+    hash = "sha256-sjL6mj2zfUVpiwkooTTBCVkPRoPWR7ci/hb9TYF+J/I=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540877 --package brioche`
+Commit: `3b3009dddc8d6005c8b65fe530be1bfcc7c2c359`
+
+---
+### `riscv64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- brioche
