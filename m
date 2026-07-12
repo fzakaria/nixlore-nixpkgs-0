@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ov: 0.51.1 -> 0.54.0, adopt
-Date: Sun, 12 Jul 2026 19:56:52 +0000
-Message-ID: <540981.rc3567011103@nixpkgs.nixlore.dev>
+Date: Sun, 12 Jul 2026 20:00:27 +0000
+Message-ID: <540981.rc3567016902@nixpkgs.nixlore.dev>
 In-Reply-To: <540981.patch.2fef3bc53877@nixpkgs.nixlore.dev>
 References: <540981@nixpkgs.nixlore.dev> <540981.patch.2fef3bc53877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540981#discussion_r3567011103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540981#discussion_r3567016902
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,5 +15,5 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ov/ov/package.nix b/pkgs/by-name/ov/ov/package.nix
 
 ```suggestion
+  passthru = nix-update-script { };
 ```
-Redundant with `-s`: https://tip.golang.org/doc/go1.22#linker
