@@ -1,92 +1,30 @@
-From: "Emily" <vcs@emily.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] wechat: clean up after `x86_64-darwin` drop
-Date: Sun, 12 Jul 2026 20:02:32 +0000
-Message-ID: <541168.patch.4af12149d1d8@nixpkgs.nixlore.dev>
-In-Reply-To: <541168@nixpkgs.nixlore.dev>
-References: <541168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: 1.9.1 -> 1.9.2
+Date: Sun, 12 Jul 2026 20:02:33 +0000
+Message-ID: <541137.c4952573256@nixpkgs.nixlore.dev>
+In-Reply-To: <541137@nixpkgs.nixlore.dev>
+References: <541137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541168/commits/4af12149d1d84dc894c94c56cd265b8c0d3f0e10
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541137#issuecomment-4952573256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 58 ++++++++++++++----------------
- 1 file changed, 27 insertions(+), 31 deletions(-)
+@bddvlpr wants to merge this PR.
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index 95c75acd1da4..a09398e05dd0 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -24,42 +24,38 @@ let
-     ];
-   };
- 
--  sources =
--    let
--      # https://dldir1.qq.com/weixin/mac/mac-release.xml
--      any-darwin =
--        let
--          version = "4.1.8.106-37335";
--          version' = lib.replaceString "-" "_" version;
--        in
--        {
--          inherit version;
--          src = fetchurl {
--            url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-lygjqWbNqh9fCnhbyfEhnRdKdfQ9MOwPv5unqwJJsvE=";
--          };
--        };
--    in
--    {
--      aarch64-darwin = any-darwin;
--      # use https://web.archive.org/save to archive the Linux versions
--      # add `if_` at the end of timestamps to avoid toolbar insertion
--      # for a more complicated guide, see https://en.wikipedia.org/wiki/Help:Using_the_Wayback_Machine
--      aarch64-linux = {
--        version = "4.1.1.4";
-+  sources = {
-+    # https://dldir1.qq.com/weixin/mac/mac-release.xml
-+    aarch64-darwin =
-+      let
-+        version = "4.1.8.106-37335";
-+        version' = lib.replaceString "-" "_" version;
-+      in
-+      {
-+        inherit version;
-         src = fetchurl {
--          url = "https://web.archive.org/web/20260311102559if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
--          hash = "sha256-YlWJxT62tXDaNwYVpsPMC5elFH8fsbI1HjTQn6ePiPo=";
-+          url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
-+          hash = "sha256-lygjqWbNqh9fCnhbyfEhnRdKdfQ9MOwPv5unqwJJsvE=";
-         };
-       };
--      x86_64-linux = {
--        version = "4.1.1.4";
--        src = fetchurl {
--          url = "https://web.archive.org/web/20260311102439if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
--          hash = "sha256-XxAvFnlljqurGPDgRr+DnuCKbdVvgXBPh02DLHY3Oz8=";
--        };
-+    # use https://web.archive.org/save to archive the Linux versions
-+    # add `if_` at the end of timestamps to avoid toolbar insertion
-+    # for a more complicated guide, see https://en.wikipedia.org/wiki/Help:Using_the_Wayback_Machine
-+    aarch64-linux = {
-+      version = "4.1.1.4";
-+      src = fetchurl {
-+        url = "https://web.archive.org/web/20260311102559if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
-+        hash = "sha256-YlWJxT62tXDaNwYVpsPMC5elFH8fsbI1HjTQn6ePiPo=";
-       };
-     };
-+    x86_64-linux = {
-+      version = "4.1.1.4";
-+      src = fetchurl {
-+        url = "https://web.archive.org/web/20260311102439if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
-+        hash = "sha256-XxAvFnlljqurGPDgRr+DnuCKbdVvgXBPh02DLHY3Oz8=";
-+      };
-+    };
-+  };
- in
- callPackage (if stdenvNoCC.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix) {
-   inherit pname meta;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bddvlpr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bddvlpr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
