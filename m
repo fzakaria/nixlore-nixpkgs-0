@@ -1,48 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oslo-db: 18.0.0 -> 18.1.0
-Date: Sun, 12 Jul 2026 21:36:50 +0000
-Message-ID: <541207.patch.76f41a213baa@nixpkgs.nixlore.dev>
-In-Reply-To: <541207@nixpkgs.nixlore.dev>
-References: <541207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sideband: 1.9.7 -> 2.0.0
+Date: Sun, 12 Jul 2026 21:37:41 +0000
+Message-ID: <541195.c4952869682@nixpkgs.nixlore.dev>
+In-Reply-To: <541195@nixpkgs.nixlore.dev>
+References: <541195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541207/commits/76f41a213baa367eaac012acce93eff247fd6b3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541195#issuecomment-4952869682
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-db/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index b09352d3cf3b..3f6f9053f759 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -22,13 +22,13 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "18.0.0";
-+  version = "18.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "oslo_db";
-     inherit version;
--    hash = "sha256-lL/zJBrTie9YZsFpGd4AWuDlud8YFO65TUAnxXUnCSM=";
-+    hash = "sha256-B16GziPAwh2x01CR8dyyGwVEnInDpDJtpPLT+4MwIj8=";
-   };
- 
-   build-system = [
-@@ -44,7 +44,8 @@ buildPythonPackage rec {
-     oslo-utils
-     sqlalchemy
-     stevedore
--  ];
-+  ]
-+  ++ sqlalchemy.optional-dependencies.asyncio;
- 
-   nativeCheckInputs = [
-     aiosqlite
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541195`
+Commit: [`ebab660e15a2474a53fd28bdca94c184c96b434b`](https://github.com/NixOS/nixpkgs/commit/ebab660e15a2474a53fd28bdca94c184c96b434b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebab660e15a2474a53fd28bdca94c184c96b434b..pull/541195/head))
+Merge: [`80f83cc64b1fa6eb94a767486449df6ba252c828`](https://github.com/NixOS/nixpkgs/commit/80f83cc64b1fa6eb94a767486449df6ba252c828)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29209810788/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sideband
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sideband
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- sideband
