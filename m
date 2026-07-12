@@ -1,49 +1,31 @@
-From: "io12" <io12@users.noreply.github.com>
+From: "Benjamin Levy" <7348004+io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.redisvl: fix build with redis 8.0.1
-Date: Sun, 12 Jul 2026 15:31:16 +0000
-Message-ID: <541076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.redisvl: fix build with redis 8.0.1
+Date: Sun, 12 Jul 2026 15:31:17 +0000
+Message-ID: <541076.patch.9d36820963be@nixpkgs.nixlore.dev>
+In-Reply-To: <541076@nixpkgs.nixlore.dev>
+References: <541076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541076/commits/9d36820963be1523b3a40c39c045265918cdc943
 X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build of `python3Packages.redisvl` package. Closes https://github.com/NixOS/nixpkgs/issues/540861.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541076
-base-commit: 5cc08ea390f0b404813ab2558714d2ec178770db
+ pkgs/development/python-modules/redisvl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/redisvl/default.nix b/pkgs/development/python-modules/redisvl/default.nix
+index 4ceb16d1c2d1..9bb03f6e5aa1 100644
+--- a/pkgs/development/python-modules/redisvl/default.nix
++++ b/pkgs/development/python-modules/redisvl/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   build-system = [ hatchling ];
+ 
++  pythonRelaxDeps = [ "redis" ];
++
+   dependencies = [
+     numpy
+     pyyaml
