@@ -1,29 +1,29 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.langchain-perplexity: disable alpha, beta, dev, and rc versions for updates
-Date: Sun, 12 Jul 2026 04:37:07 +0000
-Message-ID: <540948.patch.34b5be0017de@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.langchain-tests: disable alpha, beta, dev, and rc versions for updates
+Date: Sun, 12 Jul 2026 04:37:08 +0000
+Message-ID: <540948.patch.8bee7e7a8295@nixpkgs.nixlore.dev>
 In-Reply-To: <540948@nixpkgs.nixlore.dev>
 References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/34b5be0017deb05de0673282f9081306af48e815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/8bee7e7a8295fb845948f03fd18fe0bac2c21160
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-perplexity/default.nix | 1 +
+ pkgs/development/python-modules/langchain-tests/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/langchain-perplexity/default.nix b/pkgs/development/python-modules/langchain-perplexity/default.nix
-index f796254e8d9d..1121df1d6dd0 100644
---- a/pkgs/development/python-modules/langchain-perplexity/default.nix
-+++ b/pkgs/development/python-modules/langchain-perplexity/default.nix
-@@ -68,6 +68,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+index 9bf1ba4f8073..367414938f26 100644
+--- a/pkgs/development/python-modules/langchain-tests/default.nix
++++ b/pkgs/development/python-modules/langchain-tests/default.nix
+@@ -81,6 +81,7 @@ buildPythonPackage (finalAttrs: {
      skipBulkUpdate = true;
      updateScript = gitUpdater {
-       rev-prefix = "langchain-perplexity==";
+       rev-prefix = "langchain-tests==";
 +      ignoredVersions = "a|b|dev|rc";
      };
    };
