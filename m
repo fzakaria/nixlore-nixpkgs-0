@@ -1,45 +1,30 @@
-From: "Sarun Intaralawan" <sarunint@sarunint.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muse-sounds-manager: 2.1.1.912 -> 2.2.1.953
-Date: Sun, 12 Jul 2026 12:58:36 +0000
-Message-ID: <541036.patch.f8b7e2fca7c7@nixpkgs.nixlore.dev>
-In-Reply-To: <541036@nixpkgs.nixlore.dev>
-References: <541036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] siyuan: support darwin
+Date: Sun, 12 Jul 2026 13:05:32 +0000
+Message-ID: <540894.c4951282915@nixpkgs.nixlore.dev>
+In-Reply-To: <540894@nixpkgs.nixlore.dev>
+References: <540894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541036/commits/f8b7e2fca7c74b5d58176f7333f5b2df317de7da
-X-GitHub-Login: sarunint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540894#issuecomment-4951282915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/muse-sounds-manager/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/by-name/mu/muse-sounds-manager/package.nix b/pkgs/by-name/mu/muse-sounds-manager/package.nix
-index f7d4af0e6e87..66c43e3c2df3 100644
---- a/pkgs/by-name/mu/muse-sounds-manager/package.nix
-+++ b/pkgs/by-name/mu/muse-sounds-manager/package.nix
-@@ -20,18 +20,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "muse-sounds-manager";
--  version = "2.1.1.912";
-+  version = "2.2.1.953";
- 
-   # Use web.archive.org since upstream does not provide a stable (versioned) URL.
-   # To see if there are new versions on the Web Archive, visit
-   # http://web.archive.org/cdx/search/cdx?url=https://muse-cdn.com/Muse_Sounds_Manager_x64.tar.gz
-   # then replace the date in the URL below with date when the SHA1
--  # changes (currently XF7SCWPIOJ7WVGUVFOKW4UKIQVW4NLFS) and replace
-+  # changes (currently CQDUS5RIVPTNZF65NNOVKDG2BCVCXH6H) and replace
-   # the version above with the version in the .deb metadata (or in the
-   # settings of muse-sounds-manager).
-   src = fetchurl {
--    url = "https://web.archive.org/web/20251226185300if_/https://muse-cdn.com/Muse_Sounds_Manager_x64.tar.gz";
--    hash = "sha256-fjdurAqOaiw8qUYm7oO8txHCKrrGSvvnmAxLU84IgSw=";
-+    url = "https://web.archive.org/web/20260710024139if_/https://muse-cdn.com/Muse_Sounds_Manager_x64.tar.gz";
-+    hash = "sha256-y7fKHh2pG8uT4p0vq20rsW8bSAp1mepkd2sW/06N3EI=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
