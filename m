@@ -1,52 +1,51 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sideband: 1.9.8 -> 2.0.0
-Date: Sun, 12 Jul 2026 20:44:48 +0000
-Message-ID: <541195.patch.b4a424fb2922@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sideband: use `python313Packages`
+Date: Sun, 12 Jul 2026 20:44:49 +0000
+Message-ID: <541195.patch.5910e1cf0efa@nixpkgs.nixlore.dev>
 In-Reply-To: <541195@nixpkgs.nixlore.dev>
 References: <541195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541195/commits/b4a424fb29227237e20ff8fd969e16a41be5580b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541195/commits/5910e1cf0efa0897f7a87adea03ff887550a320c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Sideband/compare/1.9.8...2.0.0
-
-Changelog: https://github.com/markqvist/Sideband/releases/tag/2.0.0
 ---
- pkgs/by-name/si/sideband/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sideband/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
-index 6688c160b2fe..95f9effaa33f 100644
+index 95f9effaa33f..9cc4115a78f8 100644
 --- a/pkgs/by-name/si/sideband/package.nix
 +++ b/pkgs/by-name/si/sideband/package.nix
-@@ -7,7 +7,7 @@
+@@ -1,11 +1,11 @@
+ {
+   lib,
+-  python3Packages,
++  python313Packages, # Require a working version of Kivy, which is not yet working with Python 3.14
+   fetchFromGitHub,
+   versionCheckHook,
+ }:
  
- python3Packages.buildPythonApplication (finalAttrs: {
+-python3Packages.buildPythonApplication (finalAttrs: {
++python313Packages.buildPythonApplication (finalAttrs: {
    pname = "sideband";
--  version = "1.9.8";
-+  version = "2.0.0";
+   version = "2.0.0";
    pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "markqvist";
-     repo = "Sideband";
-     tag = finalAttrs.version;
--    hash = "sha256-DGX96QJS+T9CEgpF2X6aSkW66/6ORYAkNFi7hgNOEc4=";
-+    hash = "sha256-RCSSyTtt2eN9hYT1xzPYjJloPjnkIS6bo21PHrlg5S8=";
-   };
- 
-   # Unable to upstream all of this
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     substituteInPlace sbapp/main.py \
-       --replace-fail \
-         "1.9.2" \
--        "1.9.8"
-+        "2.0.0"
+@@ -35,12 +35,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+         "2.0.0"
    '';
  
-   build-system = with python3Packages; [
+-  build-system = with python3Packages; [
++  build-system = with python313Packages; [
+     setuptools
+   ];
+ 
+   dependencies =
+-    with python3Packages;
++    with python313Packages;
+     [
+       audioop-lts
+       beautifulsoup4
