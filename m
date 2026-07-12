@@ -1,49 +1,113 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/top-level/minfeatures: move from lib/minfeatures
-Date: Sun, 12 Jul 2026 20:40:11 +0000
-Message-ID: <541192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/top-level/minfeatures: move from lib/minfeatures
+Date: Sun, 12 Jul 2026 20:40:12 +0000
+Message-ID: <541192.patch.a8246530cafc@nixpkgs.nixlore.dev>
+In-Reply-To: <541192@nixpkgs.nixlore.dev>
+References: <541192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541192/commits/a8246530cafcff569de8a325910f3e1054011c68
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite being located in `lib`, this file only actually applies to `pkgs`, so I think it's more intuitive to locate it here. This also opens up lib/minfeatures.nix for an actual lib-specific minimum, if desired.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This file only applies to `pkgs`, so it makes more sense to have it here.
+This also opens up lib/minfeatures.nix for an actual lib-specific minimum, if desired.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541192
-base-commit: 7077d6d0eed5c490b947b58d816133d527d9a9af
+ default.nix                    |  4 +++-
+ lib/README.md                  |  1 -
+ lib/minfeatures.nix            | 19 -------------------
+ pkgs/README.md                 |  1 +
+ pkgs/top-level/minfeatures.nix | 19 +++++++++++++++++++
+ 5 files changed, 23 insertions(+), 21 deletions(-)
+ delete mode 100644 lib/minfeatures.nix
+ create mode 100644 pkgs/top-level/minfeatures.nix
+
+diff --git a/default.nix b/default.nix
+index 747bdf57e74f..ecbc6e05a562 100644
+--- a/default.nix
++++ b/default.nix
+@@ -1,5 +1,7 @@
+ let
+-  missingFeatures = map ({ description, ... }: description) (import ./lib/minfeatures.nix).missing;
++  missingFeatures =
++    map ({ description, ... }: description)
++      (import ./pkgs/top-level/minfeatures.nix).missing;
+ in
+ 
+ if missingFeatures != [ ] then
+diff --git a/lib/README.md b/lib/README.md
+index d7c757a15c8c..87e1f5a5e4b8 100644
+--- a/lib/README.md
++++ b/lib/README.md
+@@ -19,7 +19,6 @@ This file evaluates to an attribute set containing two separate kinds of attribu
+   Example: `lib.take` is an alias for `lib.lists.take`.
+ 
+ Most files in this directory are definitions of sub-libraries, but there are a few others:
+-- [`minfeatures.nix`](minfeatures.nix): A list of conditions for the used Nix version to match that are required to evaluate Nixpkgs.
+ - [`tests`](tests): Tests, see [Running tests](#running-tests)
+   - [`release.nix`](tests/release.nix): A derivation aggregating all tests
+   - [`misc.nix`](tests/misc.nix): Evaluation unit tests for most sub-libraries
+diff --git a/lib/minfeatures.nix b/lib/minfeatures.nix
+deleted file mode 100644
+index da804a854942..000000000000
+--- a/lib/minfeatures.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-let
+-  features = [
+-    {
+-      description = "the `nixVersion` builtin";
+-      condition = builtins ? nixVersion;
+-    }
+-    {
+-      description = "`builtins.nixVersion` reports at least 2.18";
+-      condition = builtins ? nixVersion && builtins.compareVersions "2.18" builtins.nixVersion != 1;
+-    }
+-  ];
+-
+-  evaluated = builtins.partition ({ condition, ... }: condition) features;
+-in
+-{
+-  all = features;
+-  supported = evaluated.right;
+-  missing = evaluated.wrong;
+-}
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 2f1f0434d3e2..f94ccb96880a 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -7,6 +7,7 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+ 
+ - [`top-level`](./top-level): Entrypoints, package set aggregations
+   - [`impure.nix`](./top-level/impure.nix), [`default.nix`](./top-level/default.nix), [`config.nix`](./top-level/config.nix): Definitions for the evaluation entry point of `import <nixpkgs>`
++  - [`minfeatures.nix`](./top-level/minfeatures.nix): A list of conditions for the used Nix version to match that are required to evaluate Nixpkgs.
+   - [`stage.nix`](./top-level/stage.nix), [`all-packages.nix`](./top-level/all-packages.nix), [`by-name-overlay.nix`](./top-level/by-name-overlay.nix), [`splice.nix`](./top-level/splice.nix): Definitions for the top-level attribute set made available through `import <nixpkgs> {…}`
+   - `*-packages.nix`, [`linux-kernels.nix`](./top-level/linux-kernels.nix), [`unixtools.nix`](./top-level/unixtools.nix): Aggregations of nested package sets defined in `development`
+   - [`aliases.nix`](./top-level/aliases.nix), [`python-aliases.nix`](./top-level/python-aliases.nix): Aliases for package definitions that have been renamed or removed
+diff --git a/pkgs/top-level/minfeatures.nix b/pkgs/top-level/minfeatures.nix
+new file mode 100644
+index 000000000000..da804a854942
+--- /dev/null
++++ b/pkgs/top-level/minfeatures.nix
+@@ -0,0 +1,19 @@
++let
++  features = [
++    {
++      description = "the `nixVersion` builtin";
++      condition = builtins ? nixVersion;
++    }
++    {
++      description = "`builtins.nixVersion` reports at least 2.18";
++      condition = builtins ? nixVersion && builtins.compareVersions "2.18" builtins.nixVersion != 1;
++    }
++  ];
++
++  evaluated = builtins.partition ({ condition, ... }: condition) features;
++in
++{
++  all = features;
++  supported = evaluated.right;
++  missing = evaluated.wrong;
++}
