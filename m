@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] siyuan: support darwin
-Date: Sun, 12 Jul 2026 13:05:32 +0000
-Message-ID: <540894.c4951282915@nixpkgs.nixlore.dev>
-In-Reply-To: <540894@nixpkgs.nixlore.dev>
-References: <540894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: fix clippy errors
+Date: Sun, 12 Jul 2026 13:10:00 +0000
+Message-ID: <540996.rc3566359919@nixpkgs.nixlore.dev>
+In-Reply-To: <540996.patch.710dc3494e22@nixpkgs.nixlore.dev>
+References: <540996@nixpkgs.nixlore.dev> <540996.patch.710dc3494e22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540894#issuecomment-4951282915
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540996#discussion_r3566359919
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@L-Trump wants to merge this PR.
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
+> @@ -2001,9 +2001,9 @@ won't take effect until you reboot the system.
+>              // Swap entry disappeared, so turn it off.  Can't use "systemctl stop" here because
+>              // systemd has lots of alias units that prevent a stop from actually calling "swapoff".
+>              if *action == Action::DryActivate {
+> -                eprintln!("would stop swap device: {}", &device);
+> +                eprintln!("would stop swap device: {}", device);
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: L-Trump is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Maybe it can even be moved into the format string then
+```suggestion
+                eprintln!("would stop swap device: {device}");
+```
