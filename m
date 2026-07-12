@@ -1,49 +1,36 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] sauce-connect: drop `x86_64-darwin` support
-Date: Sun, 12 Jul 2026 18:46:29 +0000
-Message-ID: <541145.patch.314c46a23289@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] bcompare: drop `x86_64-darwin` support
+Date: Sun, 12 Jul 2026 18:46:30 +0000
+Message-ID: <541145.patch.fd2217a22dee@nixpkgs.nixlore.dev>
 In-Reply-To: <541145@nixpkgs.nixlore.dev>
 References: <541145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/314c46a23289806398d35d60fe6b6ec7c39c83a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145/commits/fd2217a22deec94f1a8e31e373711b908e2f9ce2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/sauce-connect/package.nix | 3 +--
- pkgs/by-name/sa/sauce-connect/update.sh   | 2 +-
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/bc/bcompare/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sauce-connect/package.nix b/pkgs/by-name/sa/sauce-connect/package.nix
-index d2b6114a21f3..c40048785f35 100644
---- a/pkgs/by-name/sa/sauce-connect/package.nix
-+++ b/pkgs/by-name/sa/sauce-connect/package.nix
-@@ -21,11 +21,10 @@ stdenv.mkDerivation rec {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.aarch64.tar.gz";
-         hash = "sha256-3fUB0KLFEmSzRlYSZhJ3VP4QJC/S1R2Iyk3+o82sNRg=";
-       };
--      x86_64-darwin = fetchurl {
-+      aarch64-darwin = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_darwin.all.zip";
-         hash = "sha256-nSmDenuel+L4HKhDEHMirGwKj0A7plIXAqf+T7Agc3A=";
-       };
--      aarch64-darwin = passthru.sources.x86_64-darwin;
+diff --git a/pkgs/by-name/bc/bcompare/package.nix b/pkgs/by-name/bc/bcompare/package.nix
+index a55448023ecc..906a9d87def9 100644
+--- a/pkgs/by-name/bc/bcompare/package.nix
++++ b/pkgs/by-name/bc/bcompare/package.nix
+@@ -25,12 +25,10 @@ let
+       sha256 = "sha256-CCSRNGWIYVKAoQVVJ8McDUtc45nK0S4CdamcT5uVlQM=";
      };
-     updateScript = ./update.sh;
+ 
+-    x86_64-darwin = fetchurl {
++    aarch64-darwin = fetchurl {
+       url = "https://www.scootersoftware.com/files/BCompareOSX-${version}.zip";
+       sha256 = "sha256-R+G2Zlr074i2W4GaEDweK0c0q8tnzjs6M0N106WVAlg=";
+     };
+-
+-    aarch64-darwin = srcs.x86_64-darwin;
    };
-diff --git a/pkgs/by-name/sa/sauce-connect/update.sh b/pkgs/by-name/sa/sauce-connect/update.sh
-index 38ab992a3eb3..79a8afb7059d 100755
---- a/pkgs/by-name/sa/sauce-connect/update.sh
-+++ b/pkgs/by-name/sa/sauce-connect/update.sh
-@@ -19,7 +19,7 @@ all_versions=$(jq --exit-status --raw-output \
-     '.all_downloads | to_entries[] | select(.value | has("linux") and has("osx")) | .key' \
-     <<< "$response")
- latest_version=$(sort --version-sort <<< "$all_versions" | tail -n 1)
--for platform in x86_64-linux aarch64-linux x86_64-darwin; do
-+for platform in x86_64-linux aarch64-linux aarch64-darwin; do
-     update-source-version sauce-connect "$latest_version" \
-         --ignore-same-version \
-         --source-key="passthru.sources.$platform"
+ 
+   src = srcs.${stdenv.hostPlatform.system} or throwSystem;
