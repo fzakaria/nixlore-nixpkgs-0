@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "KiKoS0" <KiKoS0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 2.1.0 -> 2.1.2
-Date: Sun, 12 Jul 2026 18:49:29 +0000
-Message-ID: <540577.merged.1783882169@nixpkgs.nixlore.dev>
-In-Reply-To: <540577@nixpkgs.nixlore.dev>
-References: <540577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inngest: 1.34.0 -> 1.36.0
+Date: Sun, 12 Jul 2026 18:57:50 +0000
+Message-ID: <540968.r4680599795@nixpkgs.nixlore.dev>
+In-Reply-To: <540968@nixpkgs.nixlore.dev>
+References: <540968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540577
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540968#pullrequestreview-4680599795
+X-GitHub-Login: KiKoS0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ce689d6a4da315e2bc1221e5aa49d62445822552.
+Approved.
+
+Reviewed-by: KiKoS0 <KiKoS0@users.noreply.github.com>
