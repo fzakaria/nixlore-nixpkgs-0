@@ -1,30 +1,58 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/77] python3Packages.semgrep: drop `x86_64-darwin` from update script
-Date: Sun, 12 Jul 2026 19:58:59 +0000
-Message-ID: <541166.patch.1979feac56fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/77] waveterm: drop `x86_64-darwin` from update script
+Date: Sun, 12 Jul 2026 19:59:00 +0000
+Message-ID: <541166.patch.c8f30b14bf4b@nixpkgs.nixlore.dev>
 In-Reply-To: <541166@nixpkgs.nixlore.dev>
 References: <541166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/1979feac56fc1ea173c8e3863e311e440d645965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541166/commits/c8f30b14bf4b2d9dd16577bfbd2bbba29b435bb3
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/semgrep/update.sh | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/wa/waveterm/package.nix | 16 ++++------------
+ pkgs/by-name/wa/waveterm/update.sh   |  1 -
+ 2 files changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/semgrep/update.sh b/pkgs/development/python-modules/semgrep/update.sh
-index c5eecc39491f..58d492de5dce 100755
---- a/pkgs/development/python-modules/semgrep/update.sh
-+++ b/pkgs/development/python-modules/semgrep/update.sh
-@@ -105,7 +105,6 @@ update_core_platform() {
- # update_core_platform <nix-system> <pypi-arch> <pypi-distro>
- update_core_platform "x86_64-linux" "x86_64" "manylinux"
- update_core_platform "aarch64-linux" "aarch64" "manylinux"
--update_core_platform "x86_64-darwin" "x86_64" "macosx"
- update_core_platform "aarch64-darwin" "arm64" "macosx"
+diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
+index ede934b2012c..7a95527e4c9b 100644
+--- a/pkgs/by-name/wa/waveterm/package.nix
++++ b/pkgs/by-name/wa/waveterm/package.nix
+@@ -125,18 +125,10 @@ let
+   darwin = stdenv.mkDerivation {
+     inherit pname version passthru;
  
- OLD_PWD=$PWD
+-    src =
+-      let
+-        arch = selectSystem {
+-          aarch64-darwin = "arm64";
+-        };
+-      in
+-      fetchurl {
+-        url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/Wave-darwin-${arch}-${version}.zip";
+-        hash = selectSystem {
+-          aarch64-darwin = "sha256-NY/KFFGgtrQr9YL32nudWeTIGNDjswelcOD1wo+Jh3s=";
+-        };
+-      };
++    src = fetchurl {
++      url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/Wave-darwin-arm64-${version}.zip";
++      hash = "sha256-NY/KFFGgtrQr9YL32nudWeTIGNDjswelcOD1wo+Jh3s=";
++    };
+ 
+     nativeBuildInputs = [ unzip ];
+ 
+diff --git a/pkgs/by-name/wa/waveterm/update.sh b/pkgs/by-name/wa/waveterm/update.sh
+index a6464739a68a..5d70fa08f18b 100755
+--- a/pkgs/by-name/wa/waveterm/update.sh
++++ b/pkgs/by-name/wa/waveterm/update.sh
+@@ -25,7 +25,6 @@ for i in \
+ done
+ 
+ for i in \
+-    "x86_64-darwin x64" \
+     "aarch64-darwin arm64"; do
+     set -- $i
+     prefetch=$(nix-prefetch-url "https://github.com/wavetermdev/waveterm/releases/download/v$latestVersion/Wave-darwin-$2-$latestVersion.zip")
