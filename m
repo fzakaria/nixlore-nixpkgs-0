@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fceumm: 0-unstable-2026-06-30 -> 0-unstable-2026-07-06
-Date: Sun, 12 Jul 2026 09:31:30 +0000
-Message-ID: <540994.patch.d59ab689eead@nixpkgs.nixlore.dev>
-In-Reply-To: <540994@nixpkgs.nixlore.dev>
-References: <540994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tork: init at 0.5.0
+Date: Sun, 12 Jul 2026 09:32:14 +0000
+Message-ID: <540992.c4950694675@nixpkgs.nixlore.dev>
+In-Reply-To: <540992@nixpkgs.nixlore.dev>
+References: <540992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540994/commits/d59ab689eead5c981f0d90aeff93cf94c6e1f1c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540992#issuecomment-4950694675
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fceumm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fceumm.nix b/pkgs/applications/emulators/libretro/cores/fceumm.nix
-index fa4b3cbf53a0..1ba899595e21 100644
---- a/pkgs/applications/emulators/libretro/cores/fceumm.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fceumm.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fceumm";
--  version = "0-unstable-2026-06-30";
-+  version = "0-unstable-2026-07-06";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-fceumm";
--    rev = "6e00afac498903586330492cdd81354a6c4c0d4c";
--    hash = "sha256-0WPMqXj/hNtFxUAIL16B80SxZ8FW31M4g/8wVMZLv/w=";
-+    rev = "0d610d9a6401697157f693a5407adf450a0e52fb";
-+    hash = "sha256-4QroyuhQrH5FhK86nuUztvrIwG4Ibj2zltPhhdLuJm0=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 540992`
+Commit: [`d8aaf439eac0a9fbce7a2cefe9a9ee7c0114b276`](https://github.com/NixOS/nixpkgs/commit/d8aaf439eac0a9fbce7a2cefe9a9ee7c0114b276) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8aaf439eac0a9fbce7a2cefe9a9ee7c0114b276..pull/540992/head))
+Merge: [`0c75bbe55f4865ca9650ad3e4d2c76fb729dd53c`](https://github.com/NixOS/nixpkgs/commit/0c75bbe55f4865ca9650ad3e4d2c76fb729dd53c)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29187465750/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tork
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tork
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- tork
