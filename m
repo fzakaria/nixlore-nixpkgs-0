@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fastmail: 1.2.1 -> 1.3.0, add aarch64-linux support
-Date: Sun, 12 Jul 2026 11:16:56 +0000
-Message-ID: <541010.merged.1783855016@nixpkgs.nixlore.dev>
-In-Reply-To: <541010@nixpkgs.nixlore.dev>
-References: <541010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.8.1 -> 0.8.2
+Date: Sun, 12 Jul 2026 11:18:04 +0000
+Message-ID: <540880.r4679943245@nixpkgs.nixlore.dev>
+In-Reply-To: <540880@nixpkgs.nixlore.dev>
+References: <540880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540880#pullrequestreview-4679943245
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e8f92ec251756590cdaa23e0b98c0fb3d0671dd1.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
