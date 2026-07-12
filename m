@@ -1,25 +1,29 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/services: add some generalization options
-Date: Sat, 11 Jul 2026 21:11:57 +0000
-Message-ID: <535695.rc3565042301@nixpkgs.nixlore.dev>
-In-Reply-To: <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
-References: <535695@nixpkgs.nixlore.dev> <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Sun, 12 Jul 2026 00:11:09 +0000
+Message-ID: <535735.c4949271240@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#discussion_r3565042301
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4949271240
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/service/systemd/service.nix b/nixos/modules/system/service/systemd/service.nix
-> @@ -170,7 +212,10 @@ in
->        # TODO description;
->        wantedBy = lib.mkDefault [ "multi-user.target" ];
->        serviceConfig = {
-> -        Type = lib.mkDefault "simple";
-> +        ExecReload = config.systemd.mainExecReload;
-> +        Type = lib.mkDefault (
-> +          if (config.serviceManager.notificationProtocol == "systemd") then "notify" else "simple"
+> > I think this is ready for the staging round, I'll do more fixes there if we hit any regressions.
+> 
+> [#535735 (review)](https://github.com/NixOS/nixpkgs/pull/535735#pullrequestreview-4581645648)
 
-this scalar string no longer matches its actual type
+I'm saying that from my side this is good to go, I'm still waiting on your review. Do you have an idea when you can take a look?
+
+> > I know I'm repeating myself but in the blog post I explain we can upstream to glibc once we have battle tested this in nixpkgs first.
+> 
+> So I think it's well-established that unstable is a misnomer and actually rolling. Can we not use people using that as a testbed, please?
+
+I'm proposing to use staging as a test bed, that's why it exists.
+
+> If you're confident that the patch is fine, send it upstream.
+
+I'm confident that we can start testing nixpkgs with it, not that it's ready for upstreaming glibc.
