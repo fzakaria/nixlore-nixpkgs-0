@@ -1,92 +1,51 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.autobean: init at 0.2.3
-Date: Sun, 12 Jul 2026 00:54:13 +0000
-Message-ID: <540917.patch.9ffa676bee64@nixpkgs.nixlore.dev>
-In-Reply-To: <540917@nixpkgs.nixlore.dev>
-References: <540917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.autobean-refactor: init at 0.3.1
+Date: Sun, 12 Jul 2026 00:55:09 +0000
+Message-ID: <540918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540917/commits/9ffa676bee6495f023d1a8760cb6624b4a7763ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540918
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/autobean/default.nix       | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/autobean/default.nix
+Based on #540917, as they would otherwise immediately conflict with each other when merged.
 
-diff --git a/pkgs/development/python-modules/autobean/default.nix b/pkgs/development/python-modules/autobean/default.nix
-new file mode 100644
-index 000000000000..c3c52c411a1c
---- /dev/null
-+++ b/pkgs/development/python-modules/autobean/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  beancount,
-+  nix-update-script,
-+  pdm-pep517,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  python-dateutil,
-+  pyyaml,
-+  requests,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "autobean";
-+  version = "0.2.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SEIAROTg";
-+    repo = "autobean";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JTxrDER8iSPu9Rp/7Al7KVibWOVBXdHnq6fyGVMedas=";
-+  };
-+
-+  build-system = [
-+    pdm-pep517
-+  ];
-+
-+  dependencies = [
-+    beancount
-+    python-dateutil
-+    pyyaml
-+    requests
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "autobean" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/SEIAROTg/autobean";
-+    description = "Collection of plugins and scripts that help automating bookkeeping with beancount";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ ambroisie ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b11f4638909..89eb236ac48e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1597,6 +1597,8 @@ self: super: with self; {
- 
-   autobahn = callPackage ../development/python-modules/autobahn { };
- 
-+  autobean = callPackage ../development/python-modules/autobean { };
-+
-   autocommand = callPackage ../development/python-modules/autocommand { };
- 
-   autodocsumm = callPackage ../development/python-modules/autodocsumm { };
+Please only review the top commit.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/540918
+base-commit: 50ca67d71f5ffd5bb6e0814ef49eea21bfdc9b1e
