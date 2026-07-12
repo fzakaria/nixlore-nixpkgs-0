@@ -1,27 +1,25 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbstck-dl: init at 0.10.1
-Date: Sun, 12 Jul 2026 16:35:06 +0000
-Message-ID: <541048.rc3566686680@nixpkgs.nixlore.dev>
-In-Reply-To: <541048.patch.1813443cd0c4@nixpkgs.nixlore.dev>
-References: <541048@nixpkgs.nixlore.dev> <541048.patch.1813443cd0c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sl: make use of lib.licenses.sl
+Date: Sun, 12 Jul 2026 16:36:27 +0000
+Message-ID: <540727.c4951939537@nixpkgs.nixlore.dev>
+In-Reply-To: <540727@nixpkgs.nixlore.dev>
+References: <540727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541048#discussion_r3566686680
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540727#issuecomment-4951939537
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sb/sbstck-dl/package.nix b/pkgs/by-name/sb/sbstck-dl/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-mwjPFn0n/YmFLKyiyECnVuKJrT7hCzXVat48f99yCNE=";
-> +  };
-> +
-> +  vendorHash = "sha256-eNcINIRo/g0LFoEkh1KBob/rQSdkTsSonUogHXwD770=";
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
+I'm unable to review this, as I don't have any knowledge of what best practice is for licenses. For me it doesn't make any sense, as other packages will most likely not reuse this license. But again, idk. :)
 
-I generally prefer [`tester.testVersion`](https://nixos.org/manual/nixpkgs/stable/#tester-testVersion) because it does not add any compile-time overhead while achieving the same result.
+On 11 July 2026 14.01.26 CEST, "nixpkgs-ci[bot]" ***@***.***> wrote:
+>@nixpkgs-ci[bot] requested your review on: NixOS/nixpkgs#540727 sl: make use of lib.licenses.sl.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/540727#event-27851223025
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>
