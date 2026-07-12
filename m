@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jinja-lsp: 0.2.1 -> 0.2.3
-Date: Sun, 12 Jul 2026 21:59:32 +0000
-Message-ID: <540653.merged.1783893572@nixpkgs.nixlore.dev>
-In-Reply-To: <540653@nixpkgs.nixlore.dev>
-References: <540653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.624.0 -> 2026.711.0
+Date: Sun, 12 Jul 2026 22:18:01 +0000
+Message-ID: <541047.r4680882097@nixpkgs.nixlore.dev>
+In-Reply-To: <541047@nixpkgs.nixlore.dev>
+References: <541047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540653
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541047#pullrequestreview-4680882097
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84c57856c91cd78cca0c23c74354a4023cd0e249.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
