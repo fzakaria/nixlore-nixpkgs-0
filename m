@@ -1,28 +1,29 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: dev-2026-07 -> dev-2026-07a
-Date: Sun, 12 Jul 2026 12:06:54 +0000
-Message-ID: <541024.c4951112929@nixpkgs.nixlore.dev>
-In-Reply-To: <541024@nixpkgs.nixlore.dev>
-References: <541024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] timbreid: move to by-name/, replace explicit phases with nix flags
+Date: Sun, 12 Jul 2026 12:07:14 +0000
+Message-ID: <540871.c4951113864@nixpkgs.nixlore.dev>
+In-Reply-To: <540871@nixpkgs.nixlore.dev>
+References: <540871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541024#issuecomment-4951112929
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540871#issuecomment-4951113864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@magnetophon wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 541024`
-Commit: `200c8267178b8626971e33e8d9e33bfc3573ebcb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- odin
-- ols
+:x: Pull Request could not be merged (#305350)
