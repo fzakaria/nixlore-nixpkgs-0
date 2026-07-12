@@ -1,15 +1,16 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.145.0 -> 1.146.0
-Date: Sun, 12 Jul 2026 09:52:53 +0000
-Message-ID: <537900.merged.1783849973@nixpkgs.nixlore.dev>
-In-Reply-To: <537900@nixpkgs.nixlore.dev>
-References: <537900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmail: 1.2.1 -> 1.3.0, add aarch64-linux support
+Date: Sun, 12 Jul 2026 10:43:57 +0000
+Message-ID: <537829.c4950886517@nixpkgs.nixlore.dev>
+In-Reply-To: <537829@nixpkgs.nixlore.dev>
+References: <537829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537900
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537829#issuecomment-4950886517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 64901d0343b000eca0e8d73d91ad1eac115a5ea8.
+Successfully created backport PR for `release-26.05`:
+- #541010
