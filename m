@@ -1,30 +1,17 @@
-From: "wrench-exile-legacy" <user@wrench-exile-legacy.site>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] minecraft-server: add wrench-exile-legacy as a maintainer
-Date: Sun, 12 Jul 2026 21:03:28 +0000
-Message-ID: <541198.patch.c1997f9e93ef@nixpkgs.nixlore.dev>
-In-Reply-To: <541198@nixpkgs.nixlore.dev>
-References: <541198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] firefox-beta-unwrapped: 152.0b10 -> 153.0b13; firefox-devedition-unwrapped: 152.0b1 -> 153.0b13
+Date: Sun, 12 Jul 2026 21:04:47 +0000
+Message-ID: <541193.c4952769406@nixpkgs.nixlore.dev>
+In-Reply-To: <541193@nixpkgs.nixlore.dev>
+References: <541193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541198/commits/c1997f9e93ef6f61b8abced1796f3a7fbc3f5b51
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541193#issuecomment-4952769406
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minecraft-server/derivation.nix | 1 +
- 1 file changed, 1 insertion(+)
+Yes, we want clean cherry-picks, no mangling.
 
-diff --git a/pkgs/by-name/mi/minecraft-server/derivation.nix b/pkgs/by-name/mi/minecraft-server/derivation.nix
-index e7e31f2a16ce..a93d2eb05302 100644
---- a/pkgs/by-name/mi/minecraft-server/derivation.nix
-+++ b/pkgs/by-name/mi/minecraft-server/derivation.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation {
-     maintainers = with lib.maintainers; [
-       thoughtpolice
-       tomberek
-+      wrench-exile-legacy
-       costrouc
-     ];
-     mainProgram = "minecraft-server";
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes
