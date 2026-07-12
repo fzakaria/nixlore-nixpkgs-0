@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-release: 1.1.2 -> 1.1.3
-Date: Sun, 12 Jul 2026 12:10:46 +0000
-Message-ID: <541026.patch.08fb0cb20d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <541026@nixpkgs.nixlore.dev>
-References: <541026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: work around ld64 hardening issue
+Date: Sun, 12 Jul 2026 12:11:17 +0000
+Message-ID: <540982.c4951125565@nixpkgs.nixlore.dev>
+In-Reply-To: <540982@nixpkgs.nixlore.dev>
+References: <540982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541026/commits/08fb0cb20d3f218b6817ca12c08a72626bd52333
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540982#issuecomment-4951125565
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-release/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-release/package.nix b/pkgs/by-name/ca/cargo-release/package.nix
-index cd45c51a4715..5f9f688ce43b 100644
---- a/pkgs/by-name/ca/cargo-release/package.nix
-+++ b/pkgs/by-name/ca/cargo-release/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-release";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "cargo-release";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xil5k+AyJHpDLVvSbtPJOuADRXvdLrHLlC7GRSE4z4s=";
-+    hash = "sha256-5fe+iIPZAKi8aQW2PfanO7U2d70Oc3KvL/RZTV9/ZU8=";
-   };
- 
--  cargoHash = "sha256-WLDRJQvzkL1FxD0eXsJmH5wh9QkReaQBBxe7ZFQMWUM=";
-+  cargoHash = "sha256-abTQuKpVcjorr6RQ1t9sAzqvS39XT6lg4fALAqO68YI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540982`
+Commit: `f5616cc38c3ec227efa85d9f7c9195837efab8c3`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- _64gram
+
+  :white_check_mark: 4 packages built:
+
+- ayugram-desktop
+- kotatogram-desktop
+- materialgram
+- telegram-desktop
