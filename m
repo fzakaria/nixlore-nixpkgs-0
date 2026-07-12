@@ -1,30 +1,51 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] p4v: clean up after `x86_64-darwin` drop
-Date: Sun, 12 Jul 2026 20:02:19 +0000
-Message-ID: <541168.patch.1234cb922aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] mas: clean up after `x86_64-darwin` drop
+Date: Sun, 12 Jul 2026 20:02:20 +0000
+Message-ID: <541168.patch.7ca063e9d128@nixpkgs.nixlore.dev>
 In-Reply-To: <541168@nixpkgs.nixlore.dev>
 References: <541168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541168/commits/1234cb922aed95a5d95222235eec1f19b4226196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541168/commits/7ca063e9d128399edd96cf5902af70541e90e53b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/p4/p4v/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ma/mas/package.nix | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/p4/p4v/package.nix b/pkgs/by-name/p4/p4v/package.nix
-index 9e6d58e391fd..1e0deb5f9b0b 100644
---- a/pkgs/by-name/p4/p4v/package.nix
-+++ b/pkgs/by-name/p4/p4v/package.nix
-@@ -17,7 +17,6 @@ let
-       url = "https://web.archive.org/web/20260414052748/https://filehost.perforce.com/perforce/r26.1/bin.macosx12u/P4V.dmg";
-       sha256 = "sha256-8MBLS6EQOVenxZ1Uv75kPzU8aO2AldmxkwOz+JcBRpY=";
-     };
--    # this is universal
-   };
+diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
+index fc07f3ad0c03..5e34f52f41bc 100644
+--- a/pkgs/by-name/ma/mas/package.nix
++++ b/pkgs/by-name/ma/mas/package.nix
+@@ -15,23 +15,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-   mkDerivation =
+   __structuredAttrs = true;
+ 
+-  src =
+-    let
+-      # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-$ARCH.pkg
+-      sources =
+-        {
+-          aarch64-darwin = {
+-            arch = "arm64";
+-            hash = "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=";
+-          };
+-        }
+-        .${stdenvNoCC.hostPlatform.system}
+-          or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+-    in
+-    fetchurl {
+-      url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-${sources.arch}.pkg";
+-      inherit (sources) hash;
+-    };
++  # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-arm64.pkg
++  src = fetchurl {
++    url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-arm64.pkg";
++    hash = "sha256-vCGKhUyF2eHJVJapayYoe7ZgVrlWiLkPkdBPpi7SG3U=";
++  };
+ 
+   nativeBuildInputs = [
+     installShellFiles
