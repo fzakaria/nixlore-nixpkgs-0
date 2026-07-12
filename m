@@ -1,24 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: do not match pkgs.openresty as some modules like brotli add buildInputs
-Date: Sun, 12 Jul 2026 12:48:11 +0000
-Message-ID: <540905.rc3566325010@nixpkgs.nixlore.dev>
-In-Reply-To: <540905.patch.4080106f0b76@nixpkgs.nixlore.dev>
-References: <540905@nixpkgs.nixlore.dev> <540905.patch.4080106f0b76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdav: 5.12.0 -> 5.13.0
+Date: Sun, 12 Jul 2026 12:50:40 +0000
+Message-ID: <540924.merged.1783860640@nixpkgs.nixlore.dev>
+In-Reply-To: <540924@nixpkgs.nixlore.dev>
+References: <540924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540905#discussion_r3566325010
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540924
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1617,8 +1617,7 @@ in
->            MemoryDenyWriteExecute =
->              !(
->                (builtins.any (mod: (mod.allowMemoryWriteExecute or false)) cfg.package.modules)
-> -              || cfg.lua.enable
-> -              || (cfg.package == pkgs.openresty)
-> +              || (cfg.package.pname == "openresty")
-
-Also, isn't `lib.getName` generally the preferred way of doing this?
+Merged into master as b708e42eda251eb8fbd330c4fcb5312709cc5ff1.
