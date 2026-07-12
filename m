@@ -1,15 +1,91 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] home-assistant: 2026.7.1 -> 2026.7.2 (#540519)
-Date: Sun, 12 Jul 2026 04:37:29 +0000
-Message-ID: <540948.patch.400582419713@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] rust-federation-tester: init at 0.5.2
+Date: Sun, 12 Jul 2026 04:37:30 +0000
+Message-ID: <540948.patch.fa813ababda0@nixpkgs.nixlore.dev>
 In-Reply-To: <540948@nixpkgs.nixlore.dev>
 References: <540948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/400582419713ecb0d1540d7e50ca92a8894c88f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540948/commits/fa813ababda04dbec78350475c4c14eec2e006c6
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 400582419713ecb0d1540d7e50ca92a8894c88f7 is a merge and has no patch of its own.]
+---
+ .../ru/rust-federation-tester/package.nix     | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rust-federation-tester/package.nix
+
+diff --git a/pkgs/by-name/ru/rust-federation-tester/package.nix b/pkgs/by-name/ru/rust-federation-tester/package.nix
+new file mode 100644
+index 000000000000..d56faf639fd9
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-federation-tester/package.nix
+@@ -0,0 +1,66 @@
++{
++  rustPlatform,
++  fetchFromGitHub,
++  lib,
++  nixosTests,
++  cacert,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rust-federation-tester";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "MTRNord";
++    repo = "rust-federation-tester";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-KHRG+5AeK7h7k7LoTtcIjGmPYlVcV2ZwpJN8iDsBfHg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  cargoHash = "sha256-nTcE8eqQO0CFdeH0jjT6m1fd4qhG7e/CDpdZHkBq9f8=";
++  cargoTestFlags = finalAttrs.cargoBuildFlags;
++  cargoBuildFlags = [
++    "-p"
++    "rust-federation-tester"
++    "-p"
++    "migration"
++  ];
++
++  nativeCheckInputs = [ cacert ];
++
++  checkFlags = map (test: "--skip=${test}") [
++    # Tests depending on network access
++    "test_generate_json_report_ipv4_only_server"
++    "test_generate_json_report_known_bad_servers"
++    "test_generate_json_report_known_good_servers"
++    "test_generate_json_report_valid_domain"
++    "test_generate_json_report_with_port"
++    "test_lookup_server_well_known_valid"
++    "test_matrix_fed_srv_resolution_4msc4040"
++    "test_matrix_srv_resolution_4s"
++    "test_step2_explicit_port"
++    "test_step3b_wellknown_explicit_port"
++    "test_step3c_wellknown_matrix_fed_srv"
++    "test_step3c_wellknown_matrix_srv"
++    "test_step3d_wellknown_default_port"
++    "test_step6_wellknown_fails_default_port"
++    "test_generate_report"
++    "test_concurrent_requests"
++  ];
++
++  passthru.tests = {
++    inherit (nixosTests) matrix-synapse;
++  };
++
++  meta = {
++    description = "Matrix-Federation-Tester in Rust";
++    homepage = "https://connectivity-tester.mtrnord.blog/";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ ma27 ];
++    platforms = lib.platforms.linux;
++    mainProgram = "rust-federation-tester";
++  };
++})
