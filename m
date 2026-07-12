@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-next-26.05] cargo-auditable: disable `test_bare_linker`
-Date: Sun, 12 Jul 2026 15:16:15 +0000
-Message-ID: <541074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-auditable: disable `test_bare_linker`
+Date: Sun, 12 Jul 2026 15:16:16 +0000
+Message-ID: <541074.patch.5c672c1409da@nixpkgs.nixlore.dev>
+In-Reply-To: <541074@nixpkgs.nixlore.dev>
+References: <541074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541074/commits/5c672c1409daa03f29e0141391068e755edfeb64
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-next-26.05`, triggered by a label in #536130.
+This tries to use `linker = "rust-lld"` on `aarch64-darwin`, Linux
+Musl and ARMv7 targets, and MSVC Windows, but we deliberately don’t
+provide that.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 35ebf72241e43fc7bff59f6244b3bca0299d0820)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541074
-base-commit: 7e131543ab01430cc605d579375107813a333352
+ pkgs/by-name/ca/cargo-auditable/builder.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
+index da652a61fcad..a865d352943b 100644
+--- a/pkgs/by-name/ca/cargo-auditable/builder.nix
++++ b/pkgs/by-name/ca/cargo-auditable/builder.nix
+@@ -42,7 +42,20 @@ lib.extendMkDerivation {
+         # https://github.com/rust-secure-code/cargo-auditable/issues/235
+         "--skip=test_proc_macro"
+         "--skip=test_self_hosting"
+-      ];
++      ]
++      # TODO: Clean up on `staging`.
++      ++
++        lib.optionals
++          (
++            stdenv.hostPlatform.isMusl
++            || stdenv.hostPlatform.isAarch32
++            || stdenv.hostPlatform.isDarwin
++            || stdenv.hostPlatform.isMsvc
++          )
++          [
++            # Expects `linker = "rust-lld"` to work.
++            "--skip=test_bare_linker"
++          ];
+ 
+       postInstall = ''
+         installManPage cargo-auditable/cargo-auditable.1
