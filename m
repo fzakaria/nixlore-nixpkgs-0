@@ -1,32 +1,25 @@
-From: "Blu3SoulsIT" <Blu3SoulsIT@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/graphical-desktop: avoid writing empty Option values to 00-keyboard.conf
-Date: Sun, 12 Jul 2026 08:47:06 +0000
-Message-ID: <540934.r4679725423@nixpkgs.nixlore.dev>
-In-Reply-To: <540934@nixpkgs.nixlore.dev>
-References: <540934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPythonPackage: mark unsupported interpreter with `meta.problems.unsupportedPython`
+Date: Sun, 12 Jul 2026 08:49:09 +0000
+Message-ID: <540720.rc3565979602@nixpkgs.nixlore.dev>
+In-Reply-To: <540720.rc3565322600@nixpkgs.nixlore.dev>
+References: <540720@nixpkgs.nixlore.dev> <540720.rc3565322600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540934#pullrequestreview-4679725423
-X-GitHub-Login: Blu3SoulsIT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540720#discussion_r3565979602
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't comment on the why this works but this alleviates the issue described [here](https://github.com/NixOS/nixpkgs/issues/540709).
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -107,6 +107,12 @@
+>  - `nim1` and respective aliases have been removed due to entering EOL; please migrate to `nim` or `nim-unwrapped` (nim 2).
+>  - `nim-2_0` & `nim-2_2` and respective aliases have been removed; please migrate to `nim` or `nim-unwrapped` (nim 2.2.10).
+> 
+> +- `buildPythonPackage` and `buildPythonApplication` now uses `meta.problems.unsupportedPython` to mark Python packages with unsupported Python interpreters.
+> +  - The `disabled` argument automatically converts to `meta.problems.unsupportedPython` with the default message.
+> +  - Overriding the `passthru.disabled` attribute no longer affects such marks.
+> +  - `<pkg> ? meta.problems.disabledPython` is now the canonical way to identify if the package uses an incompatible Python interpreter.
 
-localectl output:
-```
-System Locale: LANG=en_US.UTF-8
-               LC_NUMERIC=de_DE.UTF-8
-               LC_TIME=de_DE.UTF-8
-               LC_MONETARY=de_DE.UTF-8
-               LC_PAPER=de_DE.UTF-8
-               LC_NAME=de_DE.UTF-8
-               LC_ADDRESS=de_DE.UTF-8
-               LC_TELEPHONE=de_DE.UTF-8
-               LC_MEASUREMENT=de_DE.UTF-8
-               LC_IDENTIFICATION=de_DE.UTF-8
-    VC Keymap: (unset)                      
-   X11 Layout: de
-    X11 Model: pc104
-  X11 Options: terminate:ctrl_alt_bksp```
+Ah! I meant to write `meta.problems.unsupportedPython` and make it specific to python interpreter version/implementation compatibility.
