@@ -1,49 +1,54 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: fix build on darwin
-Date: Sun, 12 Jul 2026 03:43:10 +0000
-Message-ID: <540940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: fix build on darwin
+Date: Sun, 12 Jul 2026 03:43:11 +0000
+Message-ID: <540940.patch.f03ea24eb13e@nixpkgs.nixlore.dev>
+In-Reply-To: <540940@nixpkgs.nixlore.dev>
+References: <540940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540940/commits/f03ea24eb13ee4d647def42e799ed0644e4d7ca8
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #540935
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/540940
-base-commit: cbbdf3d7b1e6e73d3515606f2e3b1c562d5e8515
+ pkgs/applications/science/math/R/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 6376bf4f08e8..f227a7f742f0 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -27,6 +27,7 @@
+   pkg-config,
+   bison,
+   which,
++  llvmPackages,
+   jdk,
+   blas,
+   lapack,
+@@ -68,7 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     tzdata
+     which
+-  ];
++  ]
++  # TODO: Remove once #536365 reaches this branch
++  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
++
+   buildInputs = [
+     bzip2
+     gfortran
+@@ -126,6 +130,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontDisableStatic = static;
+ 
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    # TODO: Remove once #536365 reaches this branch
++    NIX_CFLAGS_LINK = "-fuse-ld=lld";
++  };
++
+   preConfigure = ''
+     configureFlagsArray=(
+       --disable-lto
