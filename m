@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] apache-airflow: 3.2.2 -> 3.3.0
-Date: Sun, 12 Jul 2026 20:19:01 +0000
-Message-ID: <539527.merged.1783887541@nixpkgs.nixlore.dev>
-In-Reply-To: <539527@nixpkgs.nixlore.dev>
-References: <539527@nixpkgs.nixlore.dev>
+Subject: Re: apache-airflow: security issues < 3.3.0
+Date: Sun, 12 Jul 2026 20:50:53 +0000
+Message-ID: <539508.c4952725406@nixpkgs.nixlore.dev>
+In-Reply-To: <539508@nixpkgs.nixlore.dev>
+References: <539508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539527
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539508#issuecomment-4952725406
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ed746db9f9de8cc22394c86ac7a99de316bebe00.
+The fix was merged into 26.05 as well
