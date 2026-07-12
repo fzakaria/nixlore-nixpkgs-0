@@ -1,33 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] python3Packages.vllm: clean up `badPlatforms`
-Date: Sun, 12 Jul 2026 19:26:49 +0000
-Message-ID: <541156.patch.f5a19d32ebe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] python3Packages.scalene: clean up `badPlatforms`
+Date: Sun, 12 Jul 2026 19:26:50 +0000
+Message-ID: <541156.patch.338789c88b9d@nixpkgs.nixlore.dev>
 In-Reply-To: <541156@nixpkgs.nixlore.dev>
 References: <541156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541156/commits/f5a19d32ebe3d3f140441eb6f4a3bb0e74f84ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541156/commits/338789c88b9d96398aa9ee2e6d65d7df412e5f25
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vllm/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/scalene/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 7dde4420901f..e7cf14357a5c 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -598,10 +598,6 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-       #   vLLM CPU backend requires AVX512, AVX2, Power9+ ISA, S390X ISA, ARMv8 or
-       #   RISC-V support.
+diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
+index 052860c7690c..67ff7b76f9c5 100644
+--- a/pkgs/development/python-modules/scalene/default.nix
++++ b/pkgs/development/python-modules/scalene/default.nix
+@@ -138,8 +138,8 @@ buildPythonPackage (finalAttrs: {
+       # The scalene doesn't seem to account for arm64 linux
+       "aarch64-linux"
+ 
+-      # On darwin, builds 1) assume aarch64 and 2) mistakenly compile one part as
+-      # x86 and the other as arm64 then tries to link them into a single binary
++      # On darwin, builds mistakenly compile one part as x86 and the
++      # other as arm64 then tries to link them into a single binary
+       # which fails.
        "aarch64-darwin"
--
--      # CMake Error at cmake/cpu_extension.cmake:78 (find_isa):
--      # find_isa Function invoked with incorrect arguments for function named:
--      # find_isa
      ];
-     knownVulnerabilities = [
-       "CVE-2026-25960"
