@@ -1,23 +1,78 @@
-From: "dunv" <dunv@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscode-extensions.ms-python.vscode-python-envs: switch to platform specific binaries
-Date: Mon, 13 Jul 2026 15:17:15 +0000
-Message-ID: <527062.c4959527298@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 16:30:45 +0000
+Message-ID: <527062.c4960231279@nixpkgs.nixlore.dev>
 In-Reply-To: <527062@nixpkgs.nixlore.dev>
 References: <527062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062#issuecomment-4959527298
-X-GitHub-Login: dunv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062#issuecomment-4960231279
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks both for the review! Pushed two commits addressing the feedback:
+## :white_check_mark: `nixpkgs-review` result
 
-**Changelog** (@Zocker1999NET / @applePrincess): rather than dropping it, I pointed `meta.changelog` at the upstream GitHub releases page (`https://github.com/microsoft/vscode-python-environments/releases/tag/v${finalAttrs.version}`), as @applePrincess suggested. That gives a working changelog and resolves the marketplace 404. This required moving the current pre-release pin (`1.33.2026052901`, an odd-minor date-versioned build with no matching Git tag) to a stable release so the `v${version}` tag resolves.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-**Version**: bumped to **1.36.0** — the latest stable, which also supersedes the automated bump in #531561. (Went with 1.36.0 rather than 1.34.0 since it's current and the update script will track stable releases going forward.)
+Command: `nixpkgs-review pr 527062`
+Commit: [`4898b206a7a4eda742c3827ba07ba8d4ff148fbc`](https://github.com/NixOS/nixpkgs/commit/4898b206a7a4eda742c3827ba07ba8d4ff148fbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4898b206a7a4eda742c3827ba07ba8d4ff148fbc..pull/527062/head))
+Merge: [`481edb9a57673fccba29b30b924be5dd093d895e`](https://github.com/NixOS/nixpkgs/commit/481edb9a57673fccba29b30b924be5dd093d895e)
 
-**Update script** (@applePrincess): added `passthru.updateScript = vscode-extension-update-script { };` like `charliermarsh.ruff`, and converted the derivation to the `finalAttrs` form so the changelog can reference the version.
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/29266452552/attempts/1
 
-Verified on x86_64-linux: builds, ships the correct native `pet` binary (`…/python-env-tools/bin/pet` is a Linux x86-64 ELF), and `meta.changelog` resolves (HTTP 200).
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/5favx6zjz6rzw1l2466zi2jv7rmy3vjl-vscode-extension-ms-python-vscode-python-envs-1.36.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/7nrljqc8sw5xp35kka8bnhrdqz44syz3-vscode-extension-ms-python-vscode-python-envs-1.36.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/gw75xa9ml5im5x956r5rr3i06n2y35a6-vscode-extension-ms-python-vscode-python-envs-1.36.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- vscode-extensions.ms-python.vscode-python-envs
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vscode-extensions.ms-python.vscode-python-envs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vscode-extensions.ms-python.vscode-python-envs
