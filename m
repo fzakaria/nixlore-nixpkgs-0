@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomplate: 5.1.0 -> 5.2.0
-Date: Mon, 13 Jul 2026 19:42:58 +0000
-Message-ID: <541183.r4688153464@nixpkgs.nixlore.dev>
-In-Reply-To: <541183@nixpkgs.nixlore.dev>
-References: <541183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.projects:_0-unstable-2026-05-30_?= =?utf-8?q?=E2=86=92_0-unstable-2026-07-11?=
+Date: Mon, 13 Jul 2026 19:43:57 +0000
+Message-ID: <541517.merged.1783971837@nixpkgs.nixlore.dev>
+In-Reply-To: <541517@nixpkgs.nixlore.dev>
+References: <541517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541183#pullrequestreview-4688153464
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 85e502e1040f3e173ddfa7a09deaa6f310bd233d.
