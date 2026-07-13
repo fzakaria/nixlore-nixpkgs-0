@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mermaid-cli: 11.12.0 -> 11.16.0
+Subject: Re: [PATCH 0/1] passless: 0.12.0 -> 0.13.0
 Date: Mon, 13 Jul 2026 11:14:39 +0000
-Message-ID: <541190.merged.1783941279@nixpkgs.nixlore.dev>
-In-Reply-To: <541190@nixpkgs.nixlore.dev>
-References: <541190@nixpkgs.nixlore.dev>
+Message-ID: <541293.merged.1783941279@nixpkgs.nixlore.dev>
+In-Reply-To: <541293@nixpkgs.nixlore.dev>
+References: <541293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541293
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b335686081f364bff849ab29db1c8f73669f90a5.
+Merged into master as 87e031fad83c9bdc33e4c7b2041f19faa8eb14ec.
