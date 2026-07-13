@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gn: 0-unstable-2026-04-01 -> 0-unstable-2026-05-27
-Date: Mon, 13 Jul 2026 22:27:26 +0000
-Message-ID: <541615.patch.55781a05ed00@nixpkgs.nixlore.dev>
-In-Reply-To: <541615@nixpkgs.nixlore.dev>
-References: <541615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
+Date: Mon, 13 Jul 2026 22:29:29 +0000
+Message-ID: <541608.rc3574631745@nixpkgs.nixlore.dev>
+In-Reply-To: <541608.patch.6833a678b909@nixpkgs.nixlore.dev>
+References: <541608@nixpkgs.nixlore.dev> <541608.patch.6833a678b909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541615/commits/55781a05ed00e68a43223952cf8f98c28b5ec170
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541608#discussion_r3574631745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -24,6 +24,7 @@ let
+>      GRANIAN_HOST = cfg.address;
+>      GRANIAN_PORT = toString cfg.port;
+>      GRANIAN_WORKERS_KILL_TIMEOUT = "60";
+> +    REQUESTS_CA_BUNDLE = config.security.pki.caBundle;
 
-diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
-index f640662eedf4..3488f91204fd 100644
---- a/pkgs/by-name/gn/gn/package.nix
-+++ b/pkgs/by-name/gn/gn/package.nix
-@@ -11,11 +11,11 @@
-   version ?
-     # This is a workaround for update-source-version to be able to update this
-     let
--      _version = "0-unstable-2026-04-01";
-+      _version = "0-unstable-2026-05-27";
-     in
-     _version,
--  rev ? "6e8dcdebbadf4f8aa75e6a4b6e0bdf89dce1513a",
--  hash ? "sha256-BTPD8WM1pVAMkFDlHekMdWFGyf63KdhKkKwsqikqoBQ=",
-+  rev ? "3357c4f51b1a9e676378c695dd9c7e9911c35ee6",
-+  hash ? "sha256-/1A+DkzAQj2zGPe/A/G0Z3VrYJXUxq4Hd/+d/o5p3G8=",
- }:
- 
- stdenv.mkDerivation {
+I don't like that this relies on (the obscure fact that) django-allauth uses requests. Is there no other way to tell django-allauth what CA bundle to use?
