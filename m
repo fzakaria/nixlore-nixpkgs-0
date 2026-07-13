@@ -1,27 +1,26 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mole-cleaner: 1.31.0 -> 1.46.0
-Date: Mon, 13 Jul 2026 20:15:51 +0000
-Message-ID: <541583.rc3573840269@nixpkgs.nixlore.dev>
-In-Reply-To: <541583.patch.fa5a848cf648@nixpkgs.nixlore.dev>
-References: <541583@nixpkgs.nixlore.dev> <541583.patch.fa5a848cf648@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 20:15:52 +0000
+Message-ID: <541583.r4688395386@nixpkgs.nixlore.dev>
+In-Reply-To: <541583@nixpkgs.nixlore.dev>
+References: <541583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541583#discussion_r3573840269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541583#pullrequestreview-4688395386
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mole-cleaner/package.nix b/pkgs/by-name/mo/mole-cleaner/package.nix
-> @@ -39,59 +57,71 @@ buildGoModule (finalAttrs: {
-> [...]
-> -          gnused
-> -          gawk
-> -        ]
-> -      }
-> -    makeWrapper $out/libexec/mole/mo $out/bin/mo \
-> +    mkdir -p $out/libexec/mole/nix-bin
-> +    ln -s ${lib.getExe' coreutils "timeout"} $out/libexec/mole/nix-bin/timeout
-> +
+## Pull request overview
 
-The wrapper blocks `mo update`/`mo remove`, but upstream’s interactive menu can still run `update_mole` via the `U` key path when an update message is present. This undermines the goal of preventing self-update for Nix installs; consider patching the installed `mole` script to never enable the update UI.
+Updates the `mole-cleaner` Nix package to a newer upstream release, adjusts which entrypoints are exposed to users, and tightens Nix-specific behavior around self-management commands.
+
+**Changes:**
+- Bump `mole-cleaner` from 1.31.0 to 1.46.0 (source tag/hash + vendorHash).
+- Expose only `mo` via a wrapper and add Nix-specific blocking for `update`/`remove`.
+- Add a custom `checkPhase` to run upstream Go tests and adjust update automation + metadata (license/mainProgram).
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
