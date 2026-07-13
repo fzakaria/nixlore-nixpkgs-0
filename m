@@ -1,21 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: 2.8.0 -> 2.9.1
-Date: Mon, 13 Jul 2026 13:45:11 +0000
-Message-ID: <541401.c4958606812@nixpkgs.nixlore.dev>
-In-Reply-To: <541401@nixpkgs.nixlore.dev>
-References: <541401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hmcl: 3.15.2 -> 3.15.3
+Date: Mon, 13 Jul 2026 13:46:21 +0000
+Message-ID: <541433.c4958618395@nixpkgs.nixlore.dev>
+In-Reply-To: <541433@nixpkgs.nixlore.dev>
+References: <541433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541401#issuecomment-4958606812
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541433#issuecomment-4958618395
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @BatteredBunny Would you like to add yourself as a maintainer of this package? I am not actively using plezy at this moment
-
-Yeah sure
-
-> Changes LTGM, feels free to add yourself to this package's maintainers, since I stoped using plex for quite a while now.
-
-fyi, plezy supports jellyfin as of recent hehe
+@NixOS/nixpkgs-merge-bot merge
