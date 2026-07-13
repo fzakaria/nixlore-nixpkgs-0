@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: use icu78
-Date: Mon, 13 Jul 2026 01:57:46 +0000
-Message-ID: <537160.c4953756142@nixpkgs.nixlore.dev>
-In-Reply-To: <537160@nixpkgs.nixlore.dev>
-References: <537160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.54.0 -> 2.55.0
+Date: Mon, 13 Jul 2026 09:43:06 +0000
+Message-ID: <537119.c4956597318@nixpkgs.nixlore.dev>
+In-Reply-To: <537119@nixpkgs.nixlore.dev>
+References: <537119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537160#issuecomment-4953756142
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537119#issuecomment-4956597318
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As OnlyOffice DocServer is broken again in NixOS-unstable, it is probably time for a revert PR!
+@NixOS/nixpkgs-merge-bot merge
