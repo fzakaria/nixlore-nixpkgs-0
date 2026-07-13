@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqalculate: 5.11.0 -> 5.12.0
-Date: Mon, 13 Jul 2026 15:09:37 +0000
-Message-ID: <541492.patch.a5d908753dc7@nixpkgs.nixlore.dev>
-In-Reply-To: <541492@nixpkgs.nixlore.dev>
-References: <541492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: 2.9.6 -> 2.9.8
+Date: Mon, 13 Jul 2026 15:09:46 +0000
+Message-ID: <541121.c4959452691@nixpkgs.nixlore.dev>
+In-Reply-To: <541121@nixpkgs.nixlore.dev>
+References: <541121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541492/commits/a5d908753dc71e1a4805f7b46a84a419360bd393
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541121#issuecomment-4959452691
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libqalculate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libqalculate/package.nix b/pkgs/by-name/li/libqalculate/package.nix
-index d4618b54cecb..0c6e356babd5 100644
---- a/pkgs/by-name/li/libqalculate/package.nix
-+++ b/pkgs/by-name/li/libqalculate/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libqalculate";
--  version = "5.11.0";
-+  version = "5.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lwA2faLYUb02FL9lOX+vuv/8pfKbkHWRlS1VnrV+sk4=";
-+    hash = "sha256-f9FzFcu2LtBM6B6apYo7uobeR5uZVb02FxX7Kng/rRI=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541121`
+Commit: [`fe25c04b54d931ce52350d8dcd18fec11b2f4406`](https://github.com/NixOS/nixpkgs/commit/fe25c04b54d931ce52350d8dcd18fec11b2f4406) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe25c04b54d931ce52350d8dcd18fec11b2f4406..pull/541121/head))
+Merge: [`7a186b8f38507fcd15153a56ea3db4f071a96bb4`](https://github.com/NixOS/nixpkgs/commit/7a186b8f38507fcd15153a56ea3db4f071a96bb4)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29260520028/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- music-assistant
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- music-assistant
