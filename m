@@ -1,32 +1,49 @@
-From: "provokateurin" <kate@provokateurin.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
-Date: Mon, 13 Jul 2026 21:42:52 +0000
-Message-ID: <541608.patch.6833a678b909@nixpkgs.nixlore.dev>
-In-Reply-To: <541608@nixpkgs.nixlore.dev>
-References: <541608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lomiri.lomiri-session: 0.3 -> 0.4
+Date: Mon, 13 Jul 2026 21:42:54 +0000
+Message-ID: <541609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541608/commits/6833a678b90969b8ddd06490ca0a15d9781417be
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541609
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this self-signed certificates used by authentication providers will not work.
----
- nixos/modules/services/misc/paperless.nix | 2 ++
- 1 file changed, 2 insertions(+)
+https://gitlab.com/ubports/development/core/lomiri-session/-/blob/0.4/ChangeLog
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index f7ca6c2717bc..bfe8b651b350 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -24,6 +24,8 @@ let
-     GRANIAN_HOST = cfg.address;
-     GRANIAN_PORT = toString cfg.port;
-     GRANIAN_WORKERS_KILL_TIMEOUT = "60";
-+    # django-allauth uses python requests, which doesn't use the systems CA bundle by default: https://requests.readthedocs.io/en/latest/user/advanced/#ca-certificates
-+    REQUESTS_CA_BUNDLE = config.security.pki.caBundle;
-   }
-   // lib.optionalAttrs (config.time.timeZone != null) {
-     PAPERLESS_TIME_ZONE = config.time.timeZone;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541609
+base-commit: a8b81d3cc8d35af7bc98694696bea61ad4f8fca7
