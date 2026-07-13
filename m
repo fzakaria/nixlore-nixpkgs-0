@@ -1,55 +1,78 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filius: 2.12.1 -> 2.13.0
-Date: Mon, 13 Jul 2026 11:44:12 +0000
-Message-ID: <541413.patch.f5429bc2df40@nixpkgs.nixlore.dev>
-In-Reply-To: <541413@nixpkgs.nixlore.dev>
-References: <541413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copacetic: 0.14.1 -> 0.14.2
+Date: Mon, 13 Jul 2026 11:44:20 +0000
+Message-ID: <541389.c4957576986@nixpkgs.nixlore.dev>
+In-Reply-To: <541389@nixpkgs.nixlore.dev>
+References: <541389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541413/commits/f5429bc2df4060e532300bab5dc543d724835190
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541389#issuecomment-4957576986
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filius/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
-index ea23e6eaf3bc..c8b8c6506ffe 100644
---- a/pkgs/by-name/fi/filius/package.nix
-+++ b/pkgs/by-name/fi/filius/package.nix
-@@ -10,16 +10,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "filius";
--  version = "2.12.1";
-+  version = "2.13.0";
- 
-   src = fetchFromGitLab {
-     owner = "filius1";
-     repo = "filius";
-     tag = "v${version}";
--    hash = "sha256-sIcYjbWONg8Cq+dHpoBYj07cyHV7oX06Xh1zK0CHn64=";
-+    hash = "sha256-u4X6jrlNzgm1vWyRFSzVjoQ3dtZUK9pAHSMxUHsSV84=";
-   };
- 
--  mvnHash = "sha256-41NirfgR9EhHLRT3V6P5KrakYKZ6dJTlXZu6rgCAK3I=";
-+  mvnHash = "sha256-0xc/gnodgBo6gOkvz7Oe/5AQyjh2xMgyWEeEyktFqEA=";
-   mvnParameters = "-Plinux";
- 
-   # tests want to create an X11 window which isn't often feasible
-@@ -55,8 +55,10 @@ maven.buildMavenPackage rec {
-   postInstall = ''
-     install -Dm444 src/deb/application-filius-project.xml $out/share/mime/packages/application-filius-project.xml
- 
--    install -Dm444 src/deb/filius32.png $out/share/icons/hicolor/80x56/mimetypes/filius.png
--    install -Dm444 src/deb/filius32.png $out/share/icons/hicolor/80x56/apps/filius.png
-+    for size in {32,64,96}; do
-+      install -Dm444 src/deb/icons/hicolor/"$size"x"$size"/apps/filius.png $out/share/icons/hicolor/"$size"x"$size"/apps/filius.png
-+      install -Dm444 src/deb/icons/hicolor/"$size"x"$size"/apps/filius.png $out/share/icons/hicolor/"$size"x"$size"/mimetypes/filius.png
-+    done
- 
-     mkdir -p $out/share/man/man1/
-     cp src/deb/filius.1 $out/share/man/man1/
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541389`
+Commit: [`9c796c685f620eadfdca2a51fd5584a9c82da1fe`](https://github.com/NixOS/nixpkgs/commit/9c796c685f620eadfdca2a51fd5584a9c82da1fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c796c685f620eadfdca2a51fd5584a9c82da1fe..pull/541389/head))
+Merge: [`0410ab4381e86fa801f21e98445b997eaf7096e7`](https://github.com/NixOS/nixpkgs/commit/0410ab4381e86fa801f21e98445b997eaf7096e7)
+
+Triggered by @tbutter (1336537)
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/29246942182/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/50gir0nivzdjzdqwagid9h5m60mx9b45-copacetic-0.14.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/i4xci7qzs7zvfp7igfm82iji1s0k1xqm-copacetic-0.14.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/94v741y7nbsy25qkyxgqm5cf2qlc32ch-copacetic-0.14.2
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- copacetic
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- copacetic
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- copacetic
