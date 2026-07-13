@@ -1,45 +1,105 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: only build tests that can work on current feature flags
-Date: Mon, 13 Jul 2026 12:52:42 +0000
-Message-ID: <541437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: only build tests that can work on current feature flags
+Date: Mon, 13 Jul 2026 12:52:43 +0000
+Message-ID: <541437.patch.f6fd1ae79f5b@nixpkgs.nixlore.dev>
+In-Reply-To: <541437@nixpkgs.nixlore.dev>
+References: <541437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541437/commits/f6fd1ae79f5b89a9b958cd76c5480a24425200fb
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While figuring out why FreeCAD has failing dependencies on master I've stumbled into this.
-
-A new upstream test requires NetCDF, but that is an optional
-dependency. They forgot the test marker.
-
-While at it, I also passed the feature flags into the `tests.nix` so we can disable tests that aren't supposed to work (e.g. the java bindings) to avoid false negative signals.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - via the tests in `test.nix`
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This allows disabling individual tests when they aren't supposed to
+run (e.g. when the java bindings are missing the java test will fail
+and give a false signal).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541437
-base-commit: f6ad507b794cf7b3cb735ddf0efb369b85716966
+ pkgs/by-name/gd/gdal/package.nix | 19 ++++++++++++++++-
+ pkgs/by-name/gd/gdal/tests.nix   | 36 ++++++++++++++++++++++----------
+ 2 files changed, 43 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+index 5e537209a2a7..17bb1080ad07 100644
+--- a/pkgs/by-name/gd/gdal/package.nix
++++ b/pkgs/by-name/gd/gdal/package.nix
+@@ -319,7 +319,24 @@ stdenv.mkDerivation (finalAttrs: {
+     popd # autotest
+   '';
+ 
+-  passthru.tests = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
++  passthru.tests = callPackage ./tests.nix {
++    gdal = finalAttrs.finalPackage;
++    inherit
++      useArmadillo
++      useArrow
++      useHDF
++      useJava
++      useLibAvif
++      useLibHEIF
++      useLibJXL
++      useMysql
++      useNetCDF
++      usePoppler
++      usePostgres
++      useTiledb
++      ;
++
++  };
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+diff --git a/pkgs/by-name/gd/gdal/tests.nix b/pkgs/by-name/gd/gdal/tests.nix
+index 7b648fefa9e9..52389ad045e6 100644
+--- a/pkgs/by-name/gd/gdal/tests.nix
++++ b/pkgs/by-name/gd/gdal/tests.nix
+@@ -4,6 +4,18 @@
+   jdk,
+   lib,
+   testers,
++  useArmadillo,
++  useArrow,
++  useHDF,
++  useJava,
++  useLibAvif,
++  useLibHEIF,
++  useLibJXL,
++  useMysql,
++  useNetCDF,
++  usePoppler,
++  usePostgres,
++  useTiledb,
+ }:
+ 
+ let
+@@ -54,16 +66,18 @@ in
+     touch $out
+   '';
+ 
+-  java-bindings = runCommand "${pname}-java-bindings" { } ''
+-    cat <<EOF > main.java
+-    import org.gdal.gdal.gdal;
+-    class Main {
+-      public static void main(String[] args) {
+-      gdal.AllRegister();
++  java-bindings = lib.optional useJava (
++    runCommand "${pname}-java-bindings" { } ''
++      cat <<EOF > main.java
++      import org.gdal.gdal.gdal;
++      class Main {
++        public static void main(String[] args) {
++        gdal.AllRegister();
++        }
+       }
+-    }
+-    EOF
+-    ${lib.getExe jdk} -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
+-    touch $out
+-  '';
++      EOF
++      ${lib.getExe jdk} -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
++      touch $out
++    ''
++  );
+ }
