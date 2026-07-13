@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.7.3 -> 2.7.4
-Date: Mon, 13 Jul 2026 19:49:01 +0000
-Message-ID: <541103.merged.1783972141@nixpkgs.nixlore.dev>
-In-Reply-To: <541103@nixpkgs.nixlore.dev>
-References: <541103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geeqie: 2.8 -> 2.9
+Date: Mon, 13 Jul 2026 19:49:19 +0000
+Message-ID: <541248.r4688212789@nixpkgs.nixlore.dev>
+In-Reply-To: <541248@nixpkgs.nixlore.dev>
+References: <541248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541248#pullrequestreview-4688212789
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66c5c5cc25a0ff410fe136d915f1e3f2f7a190b4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
