@@ -1,15 +1,15 @@
-From: "dayofdoom" <dayofdoom@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Mon, 13 Jul 2026 21:56:43 +0000
-Message-ID: <535735.c4963120586@nixpkgs.nixlore.dev>
-In-Reply-To: <535735@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] t3code: split into standalone wrapper
+Date: Mon, 13 Jul 2026 22:02:51 +0000
+Message-ID: <535810.merged.1783980171@nixpkgs.nixlore.dev>
+In-Reply-To: <535810@nixpkgs.nixlore.dev>
+References: <535810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4963120586
-X-GitHub-Login: dayofdoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535810
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking forward to the speed boost this will provide.
+Merged into master as b53057f9653441e599e8297964acd2ba9ab86bbc.
