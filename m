@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.5.3 -> 0.5.4
-Date: Mon, 13 Jul 2026 17:24:11 +0000
-Message-ID: <540944.c4960710343@nixpkgs.nixlore.dev>
-In-Reply-To: <540944@nixpkgs.nixlore.dev>
-References: <540944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-alertmanager: 0.33.0 -> 0.33.1
+Date: Mon, 13 Jul 2026 17:24:12 +0000
+Message-ID: <541029.c4960710600@nixpkgs.nixlore.dev>
+In-Reply-To: <541029@nixpkgs.nixlore.dev>
+References: <541029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540944#issuecomment-4960710343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541029#issuecomment-4960710600
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: Frostman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Frostman is a maintainer of all touched packages on the staging branch.
+- :white_check_mark: Frostman is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
