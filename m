@@ -1,49 +1,84 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ctxrs: init at 0.25.0
-Date: Mon, 13 Jul 2026 17:25:13 +0000
-Message-ID: <541537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ctxrs: init at 0.24.0
+Date: Mon, 13 Jul 2026 17:25:14 +0000
+Message-ID: <541537.patch.ac4c1606dd32@nixpkgs.nixlore.dev>
+In-Reply-To: <541537@nixpkgs.nixlore.dev>
+References: <541537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541537/commits/ac4c1606dd32e488b6862712bdca4fafa2e2f003
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ctxrs/ctx/releases/tag/v0.25.0
+https://github.com/ctxrs/ctx
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: nix-init
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541537
-base-commit: 2614379cd01bd1bc92c98b08839a386c072531dd
+ pkgs/by-name/ct/ctxrs/package.nix | 56 +++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/ct/ctxrs/package.nix
+
+diff --git a/pkgs/by-name/ct/ctxrs/package.nix b/pkgs/by-name/ct/ctxrs/package.nix
+new file mode 100644
+index 000000000000..7c9cf6766605
+--- /dev/null
++++ b/pkgs/by-name/ct/ctxrs/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  oniguruma,
++  sqlite,
++  zstd,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ctxrs";
++  version = "0.24.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "ctxrs";
++    repo = "ctx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ctlDglcgUA34qxsOGxLktUS6cLUK0wMcnb3HrHjyz3Y=";
++  };
++
++  cargoHash = "sha256-868tSR3GjN/WvYHG738iBW0VwxnhndUxZ7fSo7OsFzo=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    oniguruma
++    sqlite
++    zstd
++  ];
++
++  env = {
++    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
++    RUSTONIG_SYSTEM_LIBONIG = true;
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast local search across your past coding agent sessions";
++    homepage = "https://github.com/ctxrs/ctx";
++    changelog = "https://github.com/ctxrs/ctx/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ Br1ght0ne ];
++    mainProgram = "ctx";
++  };
++})
