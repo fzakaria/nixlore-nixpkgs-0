@@ -1,58 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.filterpy: fix scipy 1.12 deprecation warnings
-Date: Mon, 13 Jul 2026 13:03:07 +0000
-Message-ID: <541441.patch.182e420eccd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] openvino: build cpu plugin on aarch64-linux
+Date: Mon, 13 Jul 2026 13:03:08 +0000
+Message-ID: <541441.patch.61d7bf9e9796@nixpkgs.nixlore.dev>
 In-Reply-To: <541441@nixpkgs.nixlore.dev>
 References: <541441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541441/commits/182e420eccd48bea2deb5d7ff9cb450b920a2b85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541441/commits/61d7bf9e9796a5c451dd8c7c53dd2f5c950aacad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need to substitute the gcc-ar and gcc-ranlib path as otherwise the
+build scripts for ARM ComputeLibrary are finding the wrong ar/ranlib
+executables which breaks at link time.
 ---
- .../python-modules/filterpy/default.nix            |  7 ++++++-
- .../filterpy/scipy-1.12-deprecation.patch          | 14 ++++++++++++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch
+ pkgs/by-name/op/openvino/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/filterpy/default.nix b/pkgs/development/python-modules/filterpy/default.nix
-index 110d3b136b0d..c5417046b1f6 100644
---- a/pkgs/development/python-modules/filterpy/default.nix
-+++ b/pkgs/development/python-modules/filterpy/default.nix
-@@ -24,7 +24,12 @@ buildPythonPackage {
-     hash = "sha256-KuuVu0tqrmQuNKYmDmdy+TU6BnnhDxh4G8n9BGzjGag=";
-   };
+diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
+index 8946009c1340..65acf6a9453e 100644
+--- a/pkgs/by-name/op/openvino/package.nix
++++ b/pkgs/by-name/op/openvino/package.nix
+@@ -94,6 +94,17 @@ stdenv.mkDerivation (finalAttrs: {
+     ./cmake-install-paths.patch
+   ];
  
--  patches = [ ./numpy-2.4-compat.patch ];
-+  patches = [
-+    ./numpy-2.4-compat.patch
++  # Fix arm computelib ar/ranlib toolchain paths for LTO awareness
++  postPatch = ''
++    substituteInPlace src/plugins/intel_cpu/thirdparty/ComputeLibrary/SConstruct \
++      --replace-fail \
++        "env['AR'] = toolchain_prefix + \"ar\"" \
++        "env['AR'] = \"${lib.getExe' stdenv.cc.cc "gcc-ar"}\"" \
++      --replace-fail \
++        "env['RANLIB'] = toolchain_prefix + \"ranlib\"" \
++        "env['RANLIB'] = \"${lib.getExe' stdenv.cc.cc "gcc-ranlib"}\""
++  '';
 +
-+    # https://github.com/rlabbe/filterpy/pull/331
-+    ./scipy-1.12-deprecation.patch
-+  ];
+   dontUseSconsCheck = true;
+   dontUseSconsBuild = true;
+   dontUseSconsInstall = true;
+@@ -127,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "ENABLE_SAMPLES" false)
  
-   build-system = [ setuptools ];
- 
-diff --git a/pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch b/pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch
-new file mode 100644
-index 000000000000..ef26dbefafa2
---- /dev/null
-+++ b/pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch
-@@ -0,0 +1,14 @@
-+diff --git a/filterpy/discrete_bayes/discrete_bayes.py b/filterpy/discrete_bayes/discrete_bayes.py
-+index 084ba8c..c465835 100644
-+--- a/filterpy/discrete_bayes/discrete_bayes.py
-++++ b/filterpy/discrete_bayes/discrete_bayes.py
-+@@ -19,8 +19,7 @@ from __future__ import (absolute_import, division, print_function,
-+                         unicode_literals)
-+ 
-+ import numpy as np
-+-from scipy.ndimage.filters import convolve
-+-from scipy.ndimage.interpolation import shift
-++from scipy.ndimage import convolve, shift
-+ 
-+ 
-+ def normalize(pdf):
+     # features
+-    (cmakeBool "ENABLE_INTEL_CPU" stdenv.hostPlatform.isx86_64)
++    (cmakeBool "ENABLE_INTEL_CPU" true)
+     (cmakeBool "ENABLE_INTEL_GPU" true)
+     (cmakeBool "ENABLE_INTEL_NPU" stdenv.hostPlatform.isx86_64)
+     (cmakeBool "ENABLE_JS" false)
