@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.thumbfast: 0-unstable-2025-02-04 -> 0-unstable-2026-06-28
-Date: Mon, 13 Jul 2026 13:56:32 +0000
-Message-ID: <541459.patch.b3257fd89a3e@nixpkgs.nixlore.dev>
-In-Reply-To: <541459@nixpkgs.nixlore.dev>
-References: <541459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kermit: fix build with GCC 14+
+Date: Mon, 13 Jul 2026 13:59:50 +0000
+Message-ID: <541460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541459/commits/b3257fd89a3ef8dfb4222c1df4076f1639f4cc0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/thumbfast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #536513.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/thumbfast.nix b/pkgs/by-name/mp/mpv/scripts/thumbfast.nix
-index 5dd0fc8c673c..3166faf04e7c 100644
---- a/pkgs/by-name/mp/mpv/scripts/thumbfast.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/thumbfast.nix
-@@ -8,13 +8,13 @@
- 
- buildLua {
-   pname = "mpv-thumbfast";
--  version = "0-unstable-2025-02-04";
-+  version = "0-unstable-2026-06-28";
- 
-   src = fetchFromGitHub {
-     owner = "po5";
-     repo = "thumbfast";
--    rev = "9deb0733c4e36938cf90e42ddfb7a19a8b2f4641";
--    hash = "sha256-avG1CRBrs0UM4HcFMUVAQyOtcIFkZ/H+PbjZJKU7o2A=";
-+    rev = "0f711de3138c9bd6718209d819ac54022c23ded2";
-+    hash = "sha256-LVeEtzOMVSgBqN9z6VQLZnxXfrOUoQPOWazVXmj3ZFY=";
-   };
-   passthru.updateScript = unstableGitUpdater { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541460
+base-commit: 46ee737547152203491eccffb417cd9d20ffcc38
