@@ -1,57 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.watchfiles: 1.1.1 -> 1.2.0
-Date: Mon, 13 Jul 2026 09:36:15 +0000
-Message-ID: <541370.patch.427f83bc1b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.findpython: 0.7.1 -> 0.8.0
+Date: Mon, 13 Jul 2026 09:36:16 +0000
+Message-ID: <541370.patch.46bfe83cc17b@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/427f83bc1b438b0fc7b3ad244ca49fb5bc3eed3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/46bfe83cc17bb0dbeb1b3224b0913c999a2132d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/samuelcolvin/watchfiles/releases/tag/v1.2.0
+https://github.com/frostming/findpython/releases/tag/0.8.0
 ---
- pkgs/development/python-modules/watchfiles/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/findpython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
-index d784a0c0ea86..b48753ee4de9 100644
---- a/pkgs/development/python-modules/watchfiles/default.nix
-+++ b/pkgs/development/python-modules/watchfiles/default.nix
-@@ -13,19 +13,19 @@
+diff --git a/pkgs/development/python-modules/findpython/default.nix b/pkgs/development/python-modules/findpython/default.nix
+index 59a7383da442..3f34cda59a54 100644
+--- a/pkgs/development/python-modules/findpython/default.nix
++++ b/pkgs/development/python-modules/findpython/default.nix
+@@ -16,7 +16,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "watchfiles";
--  version = "1.1.1";
-+  version = "1.2.0";
-   pyproject = true;
+ let
+   pname = "findpython";
+-  version = "0.7.1";
++  version = "0.8.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -24,7 +24,7 @@ buildPythonPackage {
  
-   src = fetchFromGitHub {
-     owner = "samuelcolvin";
-     repo = "watchfiles";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UlQnCYSNU9H4x31KenSfYExGun94ekrOCwajORemSco=";
-+    hash = "sha256-gfH/8o3WsGL4Qki5kRrWpQLyk85HgTtR6iImInPYthg=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nynmo9q9t18rOclJdywO0m6rFTCABmafNHjNqw2GfHg=";
++    hash = "sha256-U7MiZIdN+lmQvQnXF4GThtjbMUnYn+IPiP4QeN4oa64=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-6sxtH7KrwAWukPjLSMAebguPmeAHbC7YHOn1QiRPigs=";
-+    hash = "sha256-GFGhEXW0M23G0NB4Bu1FXV9Bmdt9weznHHSD/6rBSjI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,6 +52,10 @@ buildPythonPackage (finalAttrs: {
-     rm -rf watchfiles
-   '';
- 
-+  pytestFlags = [
-+    "-Wignore::pytest.PytestRemovedIn10Warning"
-+  ];
-+
-   disabledTests = [
-     #  BaseExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-     "test_awatch_interrupt_raise"
+   build-system = [ pdm-backend ];
