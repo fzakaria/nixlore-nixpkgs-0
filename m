@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict-ng: 26.6.1 -> 26.6.2
-Date: Mon, 13 Jul 2026 17:29:15 +0000
-Message-ID: <540376.merged.1783963755@nixpkgs.nixlore.dev>
-In-Reply-To: <540376@nixpkgs.nixlore.dev>
-References: <540376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.8.2_=E2=86=92_1.9.0?=
+Date: Mon, 13 Jul 2026 18:29:50 +0000
+Message-ID: <540464.rc3573166228@nixpkgs.nixlore.dev>
+In-Reply-To: <540464.rc3567058228@nixpkgs.nixlore.dev>
+References: <540464@nixpkgs.nixlore.dev> <540464.rc3567058228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540376
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540464#discussion_r3573166228
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b031d1f2bbead5fcca9acb5462b931b8538bbae2.
+> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+> @@ -107,6 +106,8 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+>         --libdir="$lib/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib" \
+>         nixtamal
+>  
+> +    cp -r "$src/meta" "$src/ncl" "$(find "$data/share" -mindepth 1 -maxdepth 1 -type d)"
+
+I thought about head but it will only match one. The glob expansion is probably safe too for that reason.
