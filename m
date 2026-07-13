@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicati: 2.3.0.3 -> 2.3.0.4
-Date: Mon, 13 Jul 2026 13:38:06 +0000
-Message-ID: <541403.merged.1783949886@nixpkgs.nixlore.dev>
-In-Reply-To: <541403@nixpkgs.nixlore.dev>
-References: <541403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwru: 1.0.11 -> 1.0.12
+Date: Mon, 13 Jul 2026 13:38:30 +0000
+Message-ID: <541446.r4685208841@nixpkgs.nixlore.dev>
+In-Reply-To: <541446@nixpkgs.nixlore.dev>
+References: <541446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541403
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541446#pullrequestreview-4685208841
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada8b86144417cdef315d1c2d96ab093f751767c.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
