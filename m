@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.responses: 0.25.8 -> 0.26.2
-Date: Mon, 13 Jul 2026 09:36:28 +0000
-Message-ID: <541370.patch.405945874a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.respx: 0.22.0 -> 0.23.1
+Date: Mon, 13 Jul 2026 09:36:29 +0000
+Message-ID: <541370.patch.d500778e4313@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/405945874a448aa77624078e63b1b07727c906e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/d500778e43130109222c8095e4bb6553a9d2876a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/responses/blob/0.26.2/CHANGES
+https://github.com/lundberg/respx/blob/0.23.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/responses/default.nix | 4 ++--
+ pkgs/development/python-modules/respx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
-index badf42cfa893..0d094fd47134 100644
---- a/pkgs/development/python-modules/responses/default.nix
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/respx/default.nix b/pkgs/development/python-modules/respx/default.nix
+index 71580fce3be2..f0f260e5b7fb 100644
+--- a/pkgs/development/python-modules/respx/default.nix
++++ b/pkgs/development/python-modules/respx/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "responses";
--  version = "0.25.8";
-+  version = "0.26.2";
+   pname = "respx";
+-  version = "0.22.0";
++  version = "0.23.1";
    pyproject = true;
  
-   __darwinAllowLocalNetworking = true;
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "getsentry";
-     repo = "responses";
+   src = fetchFromGitHub {
+     owner = "lundberg";
+     repo = "respx";
      tag = version;
--    hash = "sha256-7vl8+7cpyJFhGDTzklQn7p5NyEFpzX9Yiz2g7fDCPGk=";
-+    hash = "sha256-8+zc7UebB9pBLC5nc7QtuXQIoQ+k+NH1XvajQMGIXNg=";
+-    hash = "sha256-T3DLNXJykSF/HXjlmQdJ2CG4d+U1eTa+XWcgtT3dhl4=";
++    hash = "sha256-Fz3CS9rIm+H6axVIRErlFTTDgtAcTmGj4/wabLxDV2I=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [ setuptools ];
