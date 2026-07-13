@@ -1,47 +1,67 @@
-From: "Patrick CRESSANT" <patrick.cressant@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add optional BrlAPI support
-Date: Mon, 13 Jul 2026 09:36:37 +0000
-Message-ID: <541371.patch.a284c4b3f7ec@nixpkgs.nixlore.dev>
-In-Reply-To: <541371@nixpkgs.nixlore.dev>
-References: <541371@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.typer: 0.25.1 -> 0.26.8
+Date: Mon, 13 Jul 2026 09:36:38 +0000
+Message-ID: <541370.patch.3b388808ecbf@nixpkgs.nixlore.dev>
+In-Reply-To: <541370@nixpkgs.nixlore.dev>
+References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541371/commits/a284c4b3f7ec11ba9b4d9d3ae842b924464b3d67
-X-GitHub-Login: pcressant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/3b388808ecbf9d3bc5c2ccfe1ce54261f6c43a20
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tiangolo/typer/releases/tag/0.26.8
 ---
- pkgs/by-name/qe/qemu/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/typer/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index 80362ffd6757..e4dd0cada563 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -99,6 +99,8 @@
-   capstone,
-   valgrindSupport ? false,
-   valgrind-light,
-+  brlttySupport ? !minimal,
-+  brltty,
-   pluginsSupport ? !stdenv.hostPlatform.isStatic,
-   enableDocs ? !minimal || toolsOnly,
-   enableTools ? !minimal || toolsOnly,
-@@ -259,6 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals u2fEmuSupport [ libu2f-emu ]
-   ++ lib.optionals capstoneSupport [ capstone ]
-   ++ lib.optionals valgrindSupport [ valgrind-light ]
-+  ++ lib.optionals brlttySupport [ brltty ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 65a0772135ad..80f3ac75dbbc 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -9,7 +9,6 @@
  
-   dontUseMesonConfigure = true; # meson's configurePhase isn't compatible with qemu build
-@@ -344,6 +347,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional canokeySupport "--enable-canokey"
-   ++ lib.optional u2fEmuSupport "--enable-u2f"
-   ++ lib.optional capstoneSupport "--enable-capstone"
-+  ++ lib.optional brlttySupport "--enable-brlapi"
-   ++ lib.optional (!pluginsSupport) "--disable-plugins"
-   ++ lib.optional (!enableBlobs) "--disable-install-blobs"
-   ++ lib.optional userOnly "--disable-system"
+   # dependencies
+   annotated-doc,
+-  click,
+ 
+   # optional-dependencies
+   rich,
+@@ -24,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "typer";
+-  version = "0.25.1";
++  version = "0.26.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fastapi";
+     repo = "typer";
+     tag = version;
+-    hash = "sha256-HIvXseuR7zUXFuTWzntDfHhAp8BcFjxo35gn0i4+03w=";
++    hash = "sha256-VkqvlWLzmtbQPaplx/YRdSNN1xq/UMRl8EZVIEm97Lk=";
+   };
+ 
+   postPatch = ''
+@@ -47,7 +46,6 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     annotated-doc
+-    click
+     rich
+     shellingham
+   ];
+@@ -67,6 +65,10 @@ buildPythonPackage rec {
+     # fails also on Linux
+     "test_show_completion"
+     "test_install_completion"
++    # error message mismatch
++    "test_file_error"
++    # test invokes test_types_file.py and fails to import .../tests
++    "test_binary_stderr"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     "test_install_completion"
