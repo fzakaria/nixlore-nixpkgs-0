@@ -1,15 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wg-ddns: 1.3 -> 1.4
-Date: Mon, 13 Jul 2026 12:12:58 +0000
-Message-ID: <540662.merged.1783944778@nixpkgs.nixlore.dev>
-In-Reply-To: <540662@nixpkgs.nixlore.dev>
-References: <540662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
+Date: Mon, 13 Jul 2026 12:15:05 +0000
+Message-ID: <541027.rc3570530537@nixpkgs.nixlore.dev>
+In-Reply-To: <541027.rc3570391108@nixpkgs.nixlore.dev>
+References: <541027@nixpkgs.nixlore.dev> <541027.rc3570391108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540662
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3570530537
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a454c41b6bf25ded64e16f32fe0934ada4ee256.
+> diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+> @@ -73,8 +75,10 @@ buildGoModule (finalAttrs: {
+> [...]
+>  
+> -    # copy for go:embed in internal/server/ui_embed.go
+> -    cp -r ${finalAttrs.passthru.ui}/ui_dist internal/server/
+> +    ${lib.optionalString withUi ''
+> +      # copy for go:embed in internal/server/ui_embed.go
+> +      cp -r ${finalAttrs.passthru.ui}/ui_dist internal/server/
+> +    ''}
+>    '';
+
+I will remove the applied suggestion commit.
