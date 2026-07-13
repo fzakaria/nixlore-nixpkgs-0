@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yashiki: init at 0.14.0
-Date: Mon, 13 Jul 2026 02:33:31 +0000
-Message-ID: <528221.merged.1783910011@nixpkgs.nixlore.dev>
-In-Reply-To: <528221@nixpkgs.nixlore.dev>
-References: <528221@nixpkgs.nixlore.dev>
+Subject: Re: gradio-app gradio Audio Cache Key save_audio_to_cache weak hash
+Date: Mon, 13 Jul 2026 16:19:12 +0000
+Message-ID: <528277.closed.1783959552@nixpkgs.nixlore.dev>
+In-Reply-To: <528277@nixpkgs.nixlore.dev>
+References: <528277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528221
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528277
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 930928828a238337f7629705c8deb5c62d23e9b6.
+Closed.
