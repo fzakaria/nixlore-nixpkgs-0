@@ -1,15 +1,24 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gelly: 1.9.0 -> 1.9.2
-Date: Mon, 13 Jul 2026 14:11:21 +0000
-Message-ID: <541333.merged.1783951881@nixpkgs.nixlore.dev>
-In-Reply-To: <541333@nixpkgs.nixlore.dev>
-References: <541333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gelly: 1.9.0 -> 1.9.2
+Date: Mon, 13 Jul 2026 14:12:02 +0000
+Message-ID: <541466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541333
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e0996d417d65d292a0b484f617ab42d0d51a7ed.
+Bot-based backport to `release-26.05`, triggered by a label in #541333.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541466
+base-commit: 46ee737547152203491eccffb417cd9d20ffcc38
