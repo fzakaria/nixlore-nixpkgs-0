@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: 0.3.19 -> 0.3.20
-Date: Mon, 13 Jul 2026 06:40:34 +0000
-Message-ID: <541320.merged.1783924834@nixpkgs.nixlore.dev>
-In-Reply-To: <541320@nixpkgs.nixlore.dev>
-References: <541320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.nord: 0.3.0-unstable-2023-03-03 -> 0.3.0
+Date: Mon, 13 Jul 2026 06:41:00 +0000
+Message-ID: <541331.r4682290371@nixpkgs.nixlore.dev>
+In-Reply-To: <541331@nixpkgs.nixlore.dev>
+References: <541331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541320
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541331#pullrequestreview-4682290371
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 242390848a1a26c779e4e2272fba6f59886584cb.
+Changes requested.
+
+Regression.
