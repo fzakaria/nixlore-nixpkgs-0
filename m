@@ -1,15 +1,33 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bintools: create unprefixed symlinks for musl systems using pkgsStatic
-Date: Mon, 13 Jul 2026 10:04:45 +0000
-Message-ID: <531406.c4956784372@nixpkgs.nixlore.dev>
-In-Reply-To: <531406@nixpkgs.nixlore.dev>
-References: <531406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudquery: init at 6.36.1
+Date: Mon, 13 Jul 2026 20:32:43 +0000
+Message-ID: <531153.rc3573947184@nixpkgs.nixlore.dev>
+In-Reply-To: <531153.patch.2985ed912bba@nixpkgs.nixlore.dev>
+References: <531153@nixpkgs.nixlore.dev> <531153.patch.2985ed912bba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531406#issuecomment-4956784372
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531153#discussion_r3573947184
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 sorry to bother you but was wondering if you had any thoughts on this? would really appreciate the help!
+> diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  subPackages = [
+> +    "."
+> +  ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/cloudquery/cloudquery/cli/v6/cmd.Version=${finalAttrs.version}"
+
+One less hardcoded value:
+
+```suggestion
+    "-X github.com/cloudquery/cloudquery/cli/v${lib.versions.major finalAttrs.version}/cmd.Version=${finalAttrs.version}"
+```
+
+Major bump rarely seems to happen for this package and `versionCheckHook` would alert us anyway, so this doesn't have that great of a benefit.
