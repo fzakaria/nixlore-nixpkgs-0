@@ -1,40 +1,17 @@
-From: "whoomee" <git@miglix.eu>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gst-python: 1.28.4 -> 1.28.5
-Date: Mon, 13 Jul 2026 09:28:11 +0000
-Message-ID: <541369.patch.cda27cc0cbd0@nixpkgs.nixlore.dev>
-In-Reply-To: <541369@nixpkgs.nixlore.dev>
-References: <541369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix74: 7.4.11 -> 7.4.12
+Date: Mon, 13 Jul 2026 09:29:34 +0000
+Message-ID: <541115.r4683425895@nixpkgs.nixlore.dev>
+In-Reply-To: <541115@nixpkgs.nixlore.dev>
+References: <541115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541369/commits/cda27cc0cbd024fef01d74a22147c9cb27699f5d
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541115#pullrequestreview-4683425895
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gst-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 45c25c2550a6..1934d3a14ea6 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "gst-python";
--  version = "1.28.4";
-+  version = "1.28.5";
- 
-   pyproject = false;
- 
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-python/gst-python-${version}.tar.xz";
--    hash = "sha256-xOs4JyC0RD+4AaU0GN/wvUzXR4cW1c7Uk1BKZ1tNCf0=";
-+    hash = "sha256-CsRhtXALl2aZiqaGQ5BkyvWMpP2vhI39R3tadwCxdsw=";
-   };
- 
-   patches = [
+Reviewed-by: bstanderline <bstanderline@users.noreply.github.com>
