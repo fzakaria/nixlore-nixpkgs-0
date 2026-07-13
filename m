@@ -1,15 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add esphome-device-builder
-Date: Mon, 13 Jul 2026 08:25:47 +0000
-Message-ID: <538707.c4955938315@nixpkgs.nixlore.dev>
-In-Reply-To: <538707@nixpkgs.nixlore.dev>
-References: <538707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orion-browser: init at 1.1.1
+Date: Mon, 13 Jul 2026 10:29:35 +0000
+Message-ID: <538865.r4683845702@nixpkgs.nixlore.dev>
+In-Reply-To: <538865@nixpkgs.nixlore.dev>
+References: <538865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538707#issuecomment-4955938315
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538865#pullrequestreview-4683845702
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See prior work at #535285
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
