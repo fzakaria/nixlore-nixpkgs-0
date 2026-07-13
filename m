@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.20 -> 0.9.21
-Date: Mon, 13 Jul 2026 18:57:56 +0000
-Message-ID: <541565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfr: 0.9.20 -> 0.9.21
+Date: Mon, 13 Jul 2026 18:57:57 +0000
+Message-ID: <541565.patch.a4b474cd2735@nixpkgs.nixlore.dev>
+In-Reply-To: <541565@nixpkgs.nixlore.dev>
+References: <541565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541565/commits/a4b474cd27358f4f558af9853ade5fd2e99fc8ea
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540581.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 04ce7ea1c441cc69976e44f079ecbb16e3500167)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541565
-base-commit: 2d3ddb82d90c522a6f70080e25770fe74ec7df02
+ pkgs/by-name/xf/xfr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
+index 015a5e167fcc..c422347b3efa 100644
+--- a/pkgs/by-name/xf/xfr/package.nix
++++ b/pkgs/by-name/xf/xfr/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xfr";
+-  version = "0.9.20";
++  version = "0.9.21";
+ 
+   src = fetchFromGitHub {
+     owner = "lance0";
+     repo = "xfr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qEagafvSktcZzg5hTAhVwamnJ/xxjs2fwIcWgmrt0Oo=";
++    hash = "sha256-dcXbyiqhj/6VXIlFmk19LocxbfSnGC3aXR70YlUXQkA=";
+   };
+ 
+-  cargoHash = "sha256-3OjzNSbK+bDaJ1HaO5S8t6SRSjmm2I5LQFmmXz8n2s0=";
++  cargoHash = "sha256-A5oYEjJvvS7hWtt9ceD9ewup8rzk8NRP0egQRrQwlzY=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
