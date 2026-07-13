@@ -1,37 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.soupsieve: 2.8.3 -> 2.8.4
-Date: Mon, 13 Jul 2026 09:37:39 +0000
-Message-ID: <541370.patch.f4d6b45e70eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.uv-build: 0.11.16 -> 0.11.28
+Date: Mon, 13 Jul 2026 09:37:40 +0000
+Message-ID: <541370.patch.d5622e4aefa4@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/f4d6b45e70eb6a2a063acad1c4bf5048193aa4a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/d5622e4aefa4bc7021844a456891b9395eb4710e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/astral-sh/uv/blob/0.11.28/CHANGELOG.md
 ---
- pkgs/development/python-modules/soupsieve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uv-build/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soupsieve/default.nix b/pkgs/development/python-modules/soupsieve/default.nix
-index 9074261f5cfa..c0f30c8e2380 100644
---- a/pkgs/development/python-modules/soupsieve/default.nix
-+++ b/pkgs/development/python-modules/soupsieve/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
+index 0750166192ce..fbe1af7a10e7 100644
+--- a/pkgs/development/python-modules/uv-build/default.nix
++++ b/pkgs/development/python-modules/uv-build/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage rec {
-   pname = "soupsieve";
--  version = "2.8.3";
-+  version = "2.8.4";
+ buildPythonPackage (finalAttrs: {
+   pname = "uv-build";
+-  version = "0.11.16";
++  version = "0.11.28";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Mmfx7upCUftCcott+3Ru3JrK/8SkWyfhlFC2dlhug0k=";
-+    hash = "sha256-4SH9Aul1xpXk6eh3Sl7jXXRxS1kweGjcxTGa0tnjMo4=";
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-5LJspcHj/RjOMv7eRB7n+tofX4s51M3kqHCPymCg90A=";
++    hash = "sha256-/mTH2hojC+l0yxn+LEAIj8FTA/nWKIPZ7uLMVJxebw4=";
    };
  
-   nativeBuildInputs = [ hatchling ];
+   nativeBuildInputs = [
+@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-2lg86WxPGVbJ91zi61lKrSqnzFgmmSrBrl+SfV5SJWU=";
++    hash = "sha256-FvLl32JfIq5a1NnLtnFJyy5T+vkcOD+qfQLDy6NYhHg=";
+   };
+ 
+   buildAndTestSubdir = "crates/uv-build";
