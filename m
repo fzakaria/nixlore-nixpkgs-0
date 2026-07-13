@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dayofdoom" <dayofdoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ni: 30.1.0 -> 30.2.0
-Date: Mon, 13 Jul 2026 17:21:22 +0000
-Message-ID: <535683.merged.1783963282@nixpkgs.nixlore.dev>
-In-Reply-To: <535683@nixpkgs.nixlore.dev>
-References: <535683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Mon, 13 Jul 2026 21:56:43 +0000
+Message-ID: <535735.c4963120586@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535683
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4963120586
+X-GitHub-Login: dayofdoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2614379cd01bd1bc92c98b08839a386c072531dd.
+Looking forward to the speed boost this will provide.
