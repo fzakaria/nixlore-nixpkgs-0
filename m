@@ -1,19 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: 0.52.0 -> 0.58.1
-Date: Mon, 13 Jul 2026 18:02:33 +0000
-Message-ID: <541281.r4687426468@nixpkgs.nixlore.dev>
-In-Reply-To: <541281@nixpkgs.nixlore.dev>
-References: <541281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pam: remove explicit hardcoded yescrypt
+Date: Mon, 13 Jul 2026 18:03:03 +0000
+Message-ID: <541548.r4687429828@nixpkgs.nixlore.dev>
+In-Reply-To: <541548@nixpkgs.nixlore.dev>
+References: <541548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541281#pullrequestreview-4687426468
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541548#pullrequestreview-4687429828
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
