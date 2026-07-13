@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.heroku_heroku: 5.3.2 -> 5.4.0
-Date: Mon, 13 Jul 2026 11:19:35 +0000
-Message-ID: <541391.merged.1783941575@nixpkgs.nixlore.dev>
-In-Reply-To: <541391@nixpkgs.nixlore.dev>
-References: <541391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gelly: 1.9.0 -> 1.9.2
+Date: Mon, 13 Jul 2026 11:20:28 +0000
+Message-ID: <541333.r4684204554@nixpkgs.nixlore.dev>
+In-Reply-To: <541333@nixpkgs.nixlore.dev>
+References: <541333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541391
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541333#pullrequestreview-4684204554
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d56fc4f222c9851742a689c0f1d8fbee0591e98.
+Approved.
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
