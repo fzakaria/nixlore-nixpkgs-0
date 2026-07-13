@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipaste: init at 2.4.0
-Date: Mon, 13 Jul 2026 01:33:30 +0000
-Message-ID: <537291.merged.1783906410@nixpkgs.nixlore.dev>
-In-Reply-To: <537291@nixpkgs.nixlore.dev>
-References: <537291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: use icu78
+Date: Mon, 13 Jul 2026 01:57:46 +0000
+Message-ID: <537160.c4953756142@nixpkgs.nixlore.dev>
+In-Reply-To: <537160@nixpkgs.nixlore.dev>
+References: <537160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537291
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537160#issuecomment-4953756142
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa1f46fe7a1010a8c3cb0b3b1d50a084b7b903c.
+As OnlyOffice DocServer is broken again in NixOS-unstable, it is probably time for a revert PR!
