@@ -1,17 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] proj: enable strictDeps
-Date: Mon, 13 Jul 2026 16:21:03 +0000
-Message-ID: <537164.r4686634308@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 16:27:12 +0000
+Message-ID: <537164.merged.1783960032@nixpkgs.nixlore.dev>
 In-Reply-To: <537164@nixpkgs.nixlore.dev>
 References: <537164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537164#pullrequestreview-4686634308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537164
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as ac5116ad92235220ddc0af69f20fabfe56d7393d.
