@@ -1,15 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: add runtime support for kirigami
-Date: Mon, 13 Jul 2026 15:22:54 +0000
-Message-ID: <541422.c4959583689@nixpkgs.nixlore.dev>
-In-Reply-To: <541422@nixpkgs.nixlore.dev>
-References: <541422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandantic: unbreak by pythonRelaxDeps'ing pandas
+Date: Mon, 13 Jul 2026 15:25:18 +0000
+Message-ID: <541490.c4959607138@nixpkgs.nixlore.dev>
+In-Reply-To: <541490@nixpkgs.nixlore.dev>
+References: <541490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541422#issuecomment-4959583689
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541490#issuecomment-4959607138
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess you're using KDE with some theme that is inducing this runtime dependency on nheko, but nheko itself doesn't really depend on this. I doubt this is the right solution, besides this adds 1.2GB to the closure...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541490 --extra-nixpkgs-config '{  }'`
+Commit: `12285ee7f8bd1b6b00edd58becb63c807fdca462`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pandantic
+- python314Packages.pandantic
