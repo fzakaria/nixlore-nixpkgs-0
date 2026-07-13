@@ -1,49 +1,47 @@
-From: "gamma3591" <gamma3591@users.noreply.github.com>
+From: "gamma3591" <thomas.houdin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinygo: Change Go version in tinygo build from 1.25 to 1.26
-Date: Mon, 13 Jul 2026 09:54:09 +0000
-Message-ID: <541374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinygo: Change Go version in tinygo build from 1.25 to 1.26
+Date: Mon, 13 Jul 2026 09:54:10 +0000
+Message-ID: <541374.patch.080b6cb2cdde@nixpkgs.nixlore.dev>
+In-Reply-To: <541374@nixpkgs.nixlore.dev>
+References: <541374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541374/commits/080b6cb2cdde1a58ff2701dfb422f467ac6e2bb2
 X-GitHub-Login: gamma3591
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change version of Go used in compilation of tinygo from 1.25 to 1.26, allowing tinygo to be used on Go 1.26 codebase.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541374
-base-commit: fa0063eb13bd6adb9ce0dc849b997dd77a6c5ee6
+ pkgs/by-name/ti/tinygo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinygo/package.nix b/pkgs/by-name/ti/tinygo/package.nix
+index e62935a3fc6b..817d6ce5e72d 100644
+--- a/pkgs/by-name/ti/tinygo/package.nix
++++ b/pkgs/by-name/ti/tinygo/package.nix
+@@ -1,11 +1,11 @@
+ {
+   stdenv,
+   lib,
+-  buildGo125Module,
++  buildGo126Module,
+   fetchFromGitHub,
+   makeWrapper,
+   llvmPackages_20,
+-  go_1_25,
++  go_1_26,
+   xar,
+   binaryen,
+   avrdude,
+@@ -18,8 +18,8 @@
+ let
+   # nixpkgs typically updates default llvm and go versions faster than tinygo releases
+   # which ends up breaking this build. Use fixed versions for each release.
+-  buildGoModule = buildGo125Module;
+-  go = go_1_25;
++  buildGoModule = buildGo126Module;
++  go = go_1_26;
+   llvmMajor = lib.versions.major llvm.version;
+   inherit (llvmPackages_20)
+     llvm
