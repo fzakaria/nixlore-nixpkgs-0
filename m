@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 3.2.9 -> 3.3.5
-Date: Sat, 11 Jul 2026 20:56:32 +0000
-Message-ID: <523360.closed.1783803392@nixpkgs.nixlore.dev>
-In-Reply-To: <523360@nixpkgs.nixlore.dev>
-References: <523360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-gamble: 2.14.2 -> 2.14.4
+Date: Mon, 13 Jul 2026 15:26:45 +0000
+Message-ID: <523453.c4959621857@nixpkgs.nixlore.dev>
+In-Reply-To: <523453@nixpkgs.nixlore.dev>
+References: <523453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523360
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523453#issuecomment-4959621857
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@matthiasbeyer @misuzu @Aleksanaa you previously reviewed some PR for this package, would you agree to review this one please ?
