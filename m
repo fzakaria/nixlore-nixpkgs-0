@@ -1,15 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mypy_1.19.1_=E2=86=92_2.1.0?=
-Date: Sun, 12 Jul 2026 20:57:03 +0000
-Message-ID: <517617.closed.1783889823@nixpkgs.nixlore.dev>
-In-Reply-To: <517617@nixpkgs.nixlore.dev>
-References: <517617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lulu: init at 4.3.1
+Date: Mon, 13 Jul 2026 02:33:03 +0000
+Message-ID: <517792.r4681373839@nixpkgs.nixlore.dev>
+In-Reply-To: <517792@nixpkgs.nixlore.dev>
+References: <517792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517617
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517792#pullrequestreview-4681373839
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
