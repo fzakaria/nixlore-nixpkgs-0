@@ -1,34 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyworktree: 1.47.0 -> 1.48.0
-Date: Mon, 13 Jul 2026 18:08:06 +0000
-Message-ID: <541444.c4961097765@nixpkgs.nixlore.dev>
-In-Reply-To: <541444@nixpkgs.nixlore.dev>
-References: <541444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
+Date: Mon, 13 Jul 2026 18:08:50 +0000
+Message-ID: <541354.r4687455919@nixpkgs.nixlore.dev>
+In-Reply-To: <541354@nixpkgs.nixlore.dev>
+References: <541354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541444#issuecomment-4961097765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#pullrequestreview-4687455919
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
+LGTM, but someone more familiar with Hydra should comment on your ordering question.
 
-:x: Pull Request could not be merged: CI has failed (#305350).
+> The rest of the config assumes that the builders have binfmt OR the foreign VM stuff is already cached (which should be true in the nixpkgs build infra most of the time) plz advise if this is sensible.
 
-> [!TIP]
-> PRs cannot be merged while CI is failing.
-> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
+Reviewed-by: jfly <jfly@users.noreply.github.com>
