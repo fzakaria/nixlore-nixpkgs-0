@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/isso: add secret file option
-Date: Mon, 13 Jul 2026 00:26:06 +0000
-Message-ID: <538141.merged.1783902366@nixpkgs.nixlore.dev>
-In-Reply-To: <538141@nixpkgs.nixlore.dev>
-References: <538141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: fix darwin build
+Date: Mon, 13 Jul 2026 01:18:07 +0000
+Message-ID: <538544.r4681196599@nixpkgs.nixlore.dev>
+In-Reply-To: <538544@nixpkgs.nixlore.dev>
+References: <538544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538544#pullrequestreview-4681196599
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c09ae0baff2bc331f03a7cfc89e5eead414cde11.
+Changes requested.
+
+Please add an `Assisted-By: <model name / agent tool name>` trailer to the commit, as per the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
