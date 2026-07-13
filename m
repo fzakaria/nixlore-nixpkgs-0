@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txm: init at 0.1.4
-Date: Mon, 13 Jul 2026 10:47:09 +0000
-Message-ID: <541015.merged.1783939629@nixpkgs.nixlore.dev>
-In-Reply-To: <541015@nixpkgs.nixlore.dev>
-References: <541015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberstrike: 1.1.14 -> 1.1.15
+Date: Mon, 13 Jul 2026 11:00:15 +0000
+Message-ID: <540963.r4684068471@nixpkgs.nixlore.dev>
+In-Reply-To: <540963@nixpkgs.nixlore.dev>
+References: <540963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541015
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540963#pullrequestreview-4684068471
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3117965b9668a53e4511ff66b85e91c95a9bff23.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
