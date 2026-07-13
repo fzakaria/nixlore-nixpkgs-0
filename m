@@ -1,19 +1,15 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tork: init at 0.5.0
-Date: Mon, 13 Jul 2026 05:59:55 +0000
-Message-ID: <540992.c4954884195@nixpkgs.nixlore.dev>
-In-Reply-To: <540992@nixpkgs.nixlore.dev>
-References: <540992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.13.0 -> 1.14.1
+Date: Mon, 13 Jul 2026 06:14:10 +0000
+Message-ID: <540998.merged.1783923250@nixpkgs.nixlore.dev>
+In-Reply-To: <540998@nixpkgs.nixlore.dev>
+References: <540998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540992#issuecomment-4954884195
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540998
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> um fair enough, is there a specific threshold(on how old the repo is) you’d recommend before resubmitting, such as a stable release, a certain period of active development? i couldn’t find any repository age limit in the package guidelines.
-
-There isn't any fixed date threshold. The main concern is that nixpkgs don't want to add any software which is likely to be abandoned. My https://github.com/NixOS/nixpkgs/pull/540992#issuecomment-4952226684 was for any committer reviewing the changes.
-
-You should keep the PR. It's up to committers to decide whether they want to merge it.
+Merged into master as 7725fd73ed5ea129403a3349c9370e4fc59b31c2.
