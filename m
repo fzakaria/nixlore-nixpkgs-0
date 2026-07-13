@@ -1,36 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pcressant" <pcressant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.aiohasupervisor: disable failing test
+Subject: [PATCH 0/1] qemu: add optional BrlAPI support
 Date: Mon, 13 Jul 2026 09:36:36 +0000
-Message-ID: <541370.patch.fd6525fe228c@nixpkgs.nixlore.dev>
-In-Reply-To: <541370@nixpkgs.nixlore.dev>
-References: <541370@nixpkgs.nixlore.dev>
+Message-ID: <541371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/fd6525fe228cf959637fbb7ba8c7b27def41c34d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541371
+X-GitHub-Login: pcressant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke with aioresponses 0.7.9, but upstream already migrated to
-aiointercept instead.
----
- pkgs/development/python-modules/aiohasupervisor/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Description
 
-diff --git a/pkgs/development/python-modules/aiohasupervisor/default.nix b/pkgs/development/python-modules/aiohasupervisor/default.nix
-index 4486fd239130..c699d6128ffa 100644
---- a/pkgs/development/python-modules/aiohasupervisor/default.nix
-+++ b/pkgs/development/python-modules/aiohasupervisor/default.nix
-@@ -53,6 +53,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # mocked url differs with empty query param value vs dropped query param
-+    "test_download_backup"
-+  ];
-+
-   pythonImportsCheck = [ "aiohasupervisor" ];
- 
-   meta = {
+Expose QEMU's BrlAPI support through the `brlttySupport` package argument and enable it by default.
+
+This follows the existing packaging approach for most other QEMU features in nixpkgs while still allowing users to disable BrlAPI support if needed:
+
+```nix
+pkgs.qemu.override {
+  brlttySupport = false;
+}
+```
+
+When enabled, BRLTTY is added to QEMU's build inputs and QEMU is configured with `--enable-brlapi`.
+
+## Testing
+
+* Built the default QEMU package successfully.
+* Confirmed that the `braille` character backend is available with `qemu-system-x86_64 -chardev help`.
+* Tested the resulting build successfully on NixOS with BRLTTY and a real Braille display.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541371
+base-commit: 153dc57d1662773d05bda2a4ed5b86c27ddb51d2
