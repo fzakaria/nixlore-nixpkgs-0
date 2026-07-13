@@ -1,47 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.helium: 7.0.2 -> 7.0.3
-Date: Mon, 13 Jul 2026 14:56:16 +0000
-Message-ID: <541473.c4959318034@nixpkgs.nixlore.dev>
-In-Reply-To: <541473@nixpkgs.nixlore.dev>
-References: <541473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] autobean-format: init at 0.1.8
+Date: Mon, 13 Jul 2026 14:56:32 +0000
+Message-ID: <541485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541473#issuecomment-4959318034
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541485
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Based on #540917 and #540918, as they would otherwise immediately conflict once merged.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Please only review the two top commits.
 
-Command: `nixpkgs-review pr 541473`
-Commit: [`4e0b3e5c4597d255231023e4dca64e17a2cc3055`](https://github.com/NixOS/nixpkgs/commit/4e0b3e5c4597d255231023e4dca64e17a2cc3055) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e0b3e5c4597d255231023e4dca64e17a2cc3055..pull/541473/head))
-Merge: [`bf719d8f87961470891862c13f3bea1b73cee7eb`](https://github.com/NixOS/nixpkgs/commit/bf719d8f87961470891862c13f3bea1b73cee7eb)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29259684877/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.helium
-- python314Packages.helium
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.helium
-- python314Packages.helium
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.helium
-- python314Packages.helium
+GitHub: https://github.com/NixOS/nixpkgs/pull/541485
+base-commit: 205cbdebb3df33f27b64f2f0cdeb693b4d2df347
