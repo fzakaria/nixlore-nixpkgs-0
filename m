@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.42.0 -> 0.43.0
-Date: Mon, 13 Jul 2026 19:09:22 +0000
-Message-ID: <540874.r4687918680@nixpkgs.nixlore.dev>
-In-Reply-To: <540874@nixpkgs.nixlore.dev>
-References: <540874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfupdate: 0.10.0 -> 0.10.1
+Date: Mon, 13 Jul 2026 19:10:42 +0000
+Message-ID: <540903.r4687927366@nixpkgs.nixlore.dev>
+In-Reply-To: <540903@nixpkgs.nixlore.dev>
+References: <540903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540874#pullrequestreview-4687918680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540903#pullrequestreview-4687927366
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
