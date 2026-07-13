@@ -1,12 +1,12 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: drop orphaned `x86_64-darwin` packages
-Date: Mon, 13 Jul 2026 19:42:09 +0000
-Message-ID: <541159.r4688146153@nixpkgs.nixlore.dev>
-In-Reply-To: <541159@nixpkgs.nixlore.dev>
-References: <541159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brewtarget: set __structuredAttrs & strictDeps, add changelog
+Date: Mon, 13 Jul 2026 19:42:41 +0000
+Message-ID: <541480.r4688150996@nixpkgs.nixlore.dev>
+In-Reply-To: <541480@nixpkgs.nixlore.dev>
+References: <541480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541159#pullrequestreview-4688146153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541480#pullrequestreview-4688150996
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
