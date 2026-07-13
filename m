@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: disable ntl threading on darwin
-Date: Mon, 13 Jul 2026 05:19:34 +0000
-Message-ID: <541155.rc3568203870@nixpkgs.nixlore.dev>
-In-Reply-To: <541155@nixpkgs.nixlore.dev>
-References: <541155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: pin solidpython to setuptools_80, patch for numpy2 changes
+Date: Mon, 13 Jul 2026 05:23:00 +0000
+Message-ID: <541311.rc3568214745@nixpkgs.nixlore.dev>
+In-Reply-To: <541311.patch.784efc9aef77@nixpkgs.nixlore.dev>
+References: <541311@nixpkgs.nixlore.dev> <541311.patch.784efc9aef77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541155#discussion_r3568203870
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541311#discussion_r3568214745
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sage/sage-env.nix b/pkgs/by-name/sa/sage/sage-env.nix
-> @@ -179,12 +181,17 @@ writeTextFile rec {
-> [...]
-> +        [
-> +          stdenv.cc.libc
-> +          singular
-> +          giac
-> +          gap
-> +        ]
-> +        ++ lib.optionals isDarwinAarch64 [
-> +          maxima.lisp-compiler
+> diff --git a/pkgs/by-name/ki/kikit/solidpython/default.nix b/pkgs/by-name/ki/kikit/solidpython/default.nix
+> @@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
+>  
+>    propagatedBuildInputs = [
+>      ply
+> -    setuptools
+> +    setuptools_80
 
-Why is this necessary (and only necessary on aarch64-darwin)?
+Could you add a quick comment explaining why the pin, ideally with a link to an issue upstream?
