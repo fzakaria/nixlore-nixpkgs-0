@@ -1,27 +1,30 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
-Date: Mon, 13 Jul 2026 18:06:46 +0000
-Message-ID: <541354.rc3573019760@nixpkgs.nixlore.dev>
-In-Reply-To: <541354.patch.02b0484ccce6@nixpkgs.nixlore.dev>
-References: <541354@nixpkgs.nixlore.dev> <541354.patch.02b0484ccce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.52.0 -> 0.58.1
+Date: Mon, 13 Jul 2026 18:08:05 +0000
+Message-ID: <541281.c4961097611@nixpkgs.nixlore.dev>
+In-Reply-To: <541281@nixpkgs.nixlore.dev>
+References: <541281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#discussion_r3573019760
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541281#issuecomment-4961097611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/multi-arch-test.nix b/nixos/tests/nixos-test-driver/multi-arch-test.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    virtualisation.qemu.guestAgent.enable = false;
-> +
-> +    # the test is already very slow but we don't need DHCP anyway
-> +    networking.dhcpcd.enable = false;
-> +
-> +    # fix the network-online target, otherwise it doesn't work
-> +    # properly as a synchronization mechanism.
-> +    systemd.targets.network-online = {
+@amadejkastelic wants to merge this PR.
 
-(Not blocking, just trying to learn) I'm sure you're tired of me asking about this network online stuff. Is this some new issue?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
