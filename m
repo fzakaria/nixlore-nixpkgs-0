@@ -1,8 +1,8 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs_20: drop
-Date: Mon, 13 Jul 2026 14:32:36 +0000
-Message-ID: <541445.closed.1783953156@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 14:32:42 +0000
+Message-ID: <541445.reopened.1783953162@nixpkgs.nixlore.dev>
 In-Reply-To: <541445@nixpkgs.nixlore.dev>
 References: <541445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
