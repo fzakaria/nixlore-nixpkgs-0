@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd_3_7: init at 3.7.2, etcd: update to 3.7
-Date: Sun, 12 Jul 2026 12:15:27 +0000
-Message-ID: <526917.c4951137392@nixpkgs.nixlore.dev>
-In-Reply-To: <526917@nixpkgs.nixlore.dev>
-References: <526917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixieditor: 2.1.1.4 -> 2.1.1.5
+Date: Mon, 13 Jul 2026 20:56:34 +0000
+Message-ID: <526862.c4962609563@nixpkgs.nixlore.dev>
+In-Reply-To: <526862@nixpkgs.nixlore.dev>
+References: <526862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526917#issuecomment-4951137392
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526862#issuecomment-4962609563
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not dropping 3.5 after all. Upstream decided that they would support it for another year, instead of their regular policy. I missed that. Thanks @acastong for pointing that out to me. Source: https://etcd.io/blog/2026/etcd-370-beta/
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526862`
+Commit: `c9dcebf4510616633917ee994bd51241d58ec3e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pixieditor
