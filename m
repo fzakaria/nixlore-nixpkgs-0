@@ -1,16 +1,27 @@
-From: "snoweuph" <snoweuph@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] prettier: use pnpm_10
-Date: Mon, 13 Jul 2026 16:01:15 +0000
-Message-ID: <540892.c4959953048@nixpkgs.nixlore.dev>
-In-Reply-To: <540892@nixpkgs.nixlore.dev>
-References: <540892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
+Date: Mon, 13 Jul 2026 16:02:54 +0000
+Message-ID: <541027.rc3572170168@nixpkgs.nixlore.dev>
+In-Reply-To: <541027.patch.be9a23a3b2db@nixpkgs.nixlore.dev>
+References: <541027@nixpkgs.nixlore.dev> <541027.patch.be9a23a3b2db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540892#issuecomment-4959953048
-X-GitHub-Login: snoweuph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3572170168
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the work. :heart: 
-( just updated my nixpkgs and was hit with the pnpm 9 CVEs for prettier xD)
+> diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+> @@ -12,14 +12,16 @@
+>  
+>    nixosTests,
+>    nix-update-script,
+> +
+> +  withUi ? true,
+
+```suggestion
+  withUI ? true,
+```
+
+I'm camp all caps UI please :)
