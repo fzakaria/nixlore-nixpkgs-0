@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yffi: 0.24.0 -> 0.27.3
-Date: Mon, 13 Jul 2026 07:05:09 +0000
-Message-ID: <541336.patch.58a0a5effc26@nixpkgs.nixlore.dev>
-In-Reply-To: <541336@nixpkgs.nixlore.dev>
-References: <541336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] input-remapper: 2.2.0 -> 2.2.1
+Date: Mon, 13 Jul 2026 07:07:51 +0000
+Message-ID: <541337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541336/commits/58a0a5effc260914f00812f7987feae234c5f15f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541337
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yf/yffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update input-remapper to 2.2.1 and adapt the package to upstream's Pyproject build, dependency changes, moved installation metadata, and forwarded-device udev rule.
 
-diff --git a/pkgs/by-name/yf/yffi/package.nix b/pkgs/by-name/yf/yffi/package.nix
-index 6bebf3fe9c20..86d102979c9e 100644
---- a/pkgs/by-name/yf/yffi/package.nix
-+++ b/pkgs/by-name/yf/yffi/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yffi";
--  version = "0.24.0";
-+  version = "0.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "y-crdt";
-     repo = "y-crdt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RFdLEsKQxt8BGqbf5FFM7mZD64glW7bTKRJaAQOe+vo=";
-+    hash = "sha256-OYqBxhpNw4LAfCLN/xBxSFuwjUV/PZvbg7Kk4AQpvvs=";
-   };
- 
--  cargoHash = "sha256-RL9lBc7lSmc6jOavE5lZupmaNGZgQhJBedNhjfHVajg=";
-+  cargoHash = "sha256-eMGhHDcVeySESsgrP5Pj9BwsAgEe8rZHz+0FeFFp7IY=";
- 
-   buildAndTestSubdir = "yffi";
- 
+Release notes: https://github.com/sezanzeb/input-remapper/releases/tag/2.2.1
+
+Closes #540703
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541337
+base-commit: 4f4f5fea15887dc4d135d138fc976f3c09105b91
