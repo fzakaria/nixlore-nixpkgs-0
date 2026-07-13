@@ -1,19 +1,56 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] terminal-notifier: refactor
-Date: Mon, 13 Jul 2026 18:10:06 +0000
-Message-ID: <533878.c4961114012@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 18:54:13 +0000
+Message-ID: <533878.c4961486116@nixpkgs.nixlore.dev>
 In-Reply-To: <533878@nixpkgs.nixlore.dev>
 References: <533878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533878#issuecomment-4961114012
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533878#issuecomment-4961486116
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto the latest master and added `strictDeps = true;`.
+## :x: `nixpkgs-review` result
 
-Some context on why this has been sitting as a draft: nixpkgs-review surfaced pre-existing Darwin failures in dependents. They are not strictly blockers for this PR, but I wanted to fix them first. I fixed pinchflat in #534989. The remaining one, moonraker, fails because the `python3Packages.dbus-fast` tests fail on Darwin; the fix (#535453) has not been merged yet, and since it targets staging it will take a while to reach master even after it lands.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Since that will take a while, I decided to move this PR forward without waiting for it. I will mark this ready for review after checking the nixpkgs-review results (moonraker is expected to keep failing until #535453 reaches master).
+Command: `nixpkgs-review pr 533878`
+Commit: [`93711db5e441f1e7b06ee983c19818fb93f4ed3a`](https://github.com/NixOS/nixpkgs/commit/93711db5e441f1e7b06ee983c19818fb93f4ed3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93711db5e441f1e7b06ee983c19818fb93f4ed3a..pull/533878/head))
+Merge: [`461bb759ae35042c3e566820e7ec362661229fff`](https://github.com/NixOS/nixpkgs/commit/461bb759ae35042c3e566820e7ec362661229fff)
+
+Triggered by @cohei (3477497)
+Logs: https://github.com/cohei/nixpkgs-review-gha/actions/runs/29272955786/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pinchflat
+:white_check_mark: 16 packages built:
+
+- apprise (python314Packages.apprise)
+- borgmatic
+- changedetection-io
+- healthchecks
+- mealie
+- moonraker
+- nemorosa
+- prefect (python314Packages.prefect)
+- prometheus-borgmatic-exporter
+- python313Packages.apprise
+- python313Packages.prefect
+- python313Packages.pync
+- python314Packages.pync
+- shelfmark
+- terminal-notifier
+- unifi-protect-backup
