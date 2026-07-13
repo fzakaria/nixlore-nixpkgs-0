@@ -1,55 +1,66 @@
-From: "oToToT" <oToToT@users.noreply.github.com>
+From: "Tommy Chiang" <ototot@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackhole: 0.6.1 -> 0.7.1
-Date: Mon, 13 Jul 2026 20:48:28 +0000
-Message-ID: <541597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackhole: 0.6.1 -> 0.7.1
+Date: Mon, 13 Jul 2026 20:48:29 +0000
+Message-ID: <541597.patch.8ebf5dad522f@nixpkgs.nixlore.dev>
+In-Reply-To: <541597@nixpkgs.nixlore.dev>
+References: <541597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541597/commits/8ebf5dad522fcd36815fcbd3892d27084ce070d9
 X-GitHub-Login: oToToT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump BlackHole from 0.6.1 to 0.7.1 and fix the `kNumber_Of_Channels` compiler flag.
-
-Previously, the `kNumber_Of_Channels` preprocessor definition was not passed,
-causing it to always default to 2 regardless of the `channel` parameter
-(e.g., "256ch" would report only 2 audio channels). Now the numeric channel
-count is extracted from the `channel` parameter and passed to the compiler.
+Add kNumber_Of_Channels preprocessor definition so the driver
+uses the correct number of audio channels matching the channel
+parameter, instead of always defaulting to 2.
 
 Changelog: https://github.com/ExistentialAudio/BlackHole/releases/tag/v0.7.1
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ x Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: opencode/deepseek-v4-pro
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541597
-base-commit: a7a9f1dd96e3655ea7b17d2280381f6ed46d8408
+ pkgs/by-name/bl/blackhole/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blackhole/package.nix b/pkgs/by-name/bl/blackhole/package.nix
+index b84a1a42b8b1..fa3f1a861c34 100644
+--- a/pkgs/by-name/bl/blackhole/package.nix
++++ b/pkgs/by-name/bl/blackhole/package.nix
+@@ -7,15 +7,18 @@
+   nix-update-script,
+   channel ? "256ch",
+ }:
++let
++  numChannels = lib.toIntBase10 (lib.removeSuffix "ch" channel);
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "blackhole";
+-  version = "0.6.1";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "existentialaudio";
+     repo = "BlackHole";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jFKi5LJdTOMFa1mErH6WsjgCtLCKzwpgn2+T3Fp9MtQ=";
++    hash = "sha256-kuIaoXA0K7SFPXKFHqcilTbf1zn9Ol3JYVpnkFuQEZg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,14 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "-configuration"
+     "Release"
+     "PRODUCT_BUNDLE_IDENTIFIER=${finalAttrs.bundleId}"
+-    "GCC_PREPROCESSOR_DEFINITIONS=$GCC_PREPROCESSOR_DEFINITIONS kDriver_Name=\\\"blackhole${channel}\\\" kPlugIn_BundleID=\\\"${finalAttrs.bundleId}\\\" kPlugIn_Icon=\\\"BlackHole.icns\\\""
++    "GCC_PREPROCESSOR_DEFINITIONS=$GCC_PREPROCESSOR_DEFINITIONS kNumber_Of_Channels=${toString numChannels} kDriver_Name=\\\"BlackHole\\\" kPlugIn_BundleID=\\\"${finalAttrs.bundleId}\\\" kPlugIn_Icon=\\\"BlackHole.icns\\\""
+   ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/Library/Audio/Plug-Ins/HAL
+-    mv Products/Release/BlackHole.driver $out/Library/Audio/Plug-Ins/HAL/Blackhole${channel}.driver
++    mv Products/Release/BlackHole.driver $out/Library/Audio/Plug-Ins/HAL/BlackHole${channel}.driver
+ 
+     runHook postInstall
+   '';
