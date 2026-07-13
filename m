@@ -1,60 +1,24 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua-language-server: add smoke test
-Date: Mon, 13 Jul 2026 21:33:36 +0000
-Message-ID: <541601.patch.68bc1452c072@nixpkgs.nixlore.dev>
-In-Reply-To: <541601@nixpkgs.nixlore.dev>
-References: <541601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] drawy: 1.0.0 -> 1.0.1
+Date: Mon, 13 Jul 2026 21:33:48 +0000
+Message-ID: <541602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541601/commits/68bc1452c072da30032b98a344fa1237ac166a2a
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was mostly taken from vtsls.
----
- .../lu/lua-language-server/package.nix        | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #518629.
 
-diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-index a87504ce7502..f5ab88f987bf 100644
---- a/pkgs/by-name/lu/lua-language-server/package.nix
-+++ b/pkgs/by-name/lu/lua-language-server/package.nix
-@@ -15,6 +15,8 @@
- 
-   versionCheckHook,
-   nix-update-script,
-+  runCommand,
-+  lua-language-server,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -128,7 +130,26 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   doInstallCheck = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    tests.smoke = runCommand "lua-language-server-smoke-test" { } ''
-+      export XDG_CACHE_HOME=$(mktemp -d)
-+
-+      INIT_REQUEST='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"rootUri":"file:///tmp","workspaceFolders":[{"uri":"file:///tmp","name":"test"}],"capabilities":{}}}'
-+      CONTENT_LENGTH=''${#INIT_REQUEST}
-+
-+      RESPONSE=$(
-+        {
-+          printf "Content-Length: %d\r\n\r\n%s" "$CONTENT_LENGTH" "$INIT_REQUEST"
-+          sleep 1
-+        } | timeout 3  ${lib.getExe lua-language-server} --stdio 2>&1 | head -c 1000
-+      ) || true
-+
-+      echo "$RESPONSE" | grep -q '"capabilities"'
-+      touch $out
-+    '';
-+  };
- 
-   meta = {
-     description = "Language server that offers Lua language support";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541602
+base-commit: ed0cf9c960448c0d156fb8dcf27567715b3601f5
