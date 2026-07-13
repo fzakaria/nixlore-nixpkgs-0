@@ -1,49 +1,39 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus-ui-canonical: 0.21.3 -> 0.21.4
-Date: Mon, 13 Jul 2026 20:34:15 +0000
-Message-ID: <541595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus-ui-canonical: 0.21.3 -> 0.21.4
+Date: Mon, 13 Jul 2026 20:34:16 +0000
+Message-ID: <541595.patch.971d6acbb0e7@nixpkgs.nixlore.dev>
+In-Reply-To: <541595@nixpkgs.nixlore.dev>
+References: <541595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541595/commits/971d6acbb0e7fd25793ef7099e394a2ed920dfe2
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/zabbly/incus-ui-canonical/compare/incus-0.21.3...incus-0.21.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541595
-base-commit: 89279e3fd6cb4ef85366a23846f0816cdeec5867
+ pkgs/by-name/in/incus-ui-canonical/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/in/incus-ui-canonical/package.nix b/pkgs/by-name/in/incus-ui-canonical/package.nix
+index e4e500e0ecbf..f3175515d1c4 100644
+--- a/pkgs/by-name/in/incus-ui-canonical/package.nix
++++ b/pkgs/by-name/in/incus-ui-canonical/package.nix
+@@ -20,14 +20,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "incus-ui-canonical";
+-  version = "0.21.3";
++  version = "0.21.4";
+ 
+   src = fetchFromGitHub {
+     owner = "zabbly";
+     repo = "incus-ui-canonical";
+     # only use tags prefixed by incus- they are the tested fork versions
+     tag = "incus-${finalAttrs.version}";
+-    hash = "sha256-fyeh7KX2Cvo2YmUNnmzeWkTGgGrJHhjbq39AmnwhgAs=";
++    hash = "sha256-EMf723WZKyVYDpvdmzjdp61rIZVsoj6gRMiMF323K/A=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
