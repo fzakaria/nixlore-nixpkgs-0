@@ -1,23 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FatBoyXPC" <FatBoyXPC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zsh-artisan: init at 0-unstable-2025-12-08
-Date: Mon, 13 Jul 2026 07:09:28 +0000
-Message-ID: <526144.rc3568662401@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 07:43:20 +0000
+Message-ID: <526144.rc3568863122@nixpkgs.nixlore.dev>
 In-Reply-To: <526144.rc3568446712@nixpkgs.nixlore.dev>
 References: <526144@nixpkgs.nixlore.dev> <526144.rc3568446712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526144#discussion_r3568662401
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526144#discussion_r3568863122
+X-GitHub-Login: FatBoyXPC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/zs/zsh-artisan/package.nix b/pkgs/by-name/zs/zsh-artisan/package.nix
 
-I fully agree that this is not currently documented or enforced consistently, and there does not seem to be a clear consensus across nixpkgs, yet.
+I completely agree that consistency matters, however, this particular ask _is not_ consistent. I do agree that meta is conveniently placed at the end of these files and I did follow that convention. Yes, reviewers get used to predictable things, but when it's "Reviewer A wants this order, Reviewer B wants that order" - that will make for a frustrating experience. For things that are consistent (meta), I completely agree on such an ask.
 
-Attribute ordering is not technically significant, but consistency still helps when reading and reviewing package expressions. **Reviewers often become accustomed to finding particular attributes in predictable places**. `meta`, for example, is conventionally placed at the end of the derivation.
-
-These small conventions make files easier to scan and reduce friction during reviews, even when they do not affect the resulting package. That is why I suggested reordering the attributes here: not because the existing order is technically wrong, but to make the file more predictable for the next person who opens or reviews it.
-
-I also agree that, if we consider this important enough to request from contributors, it would be better either to document the convention or enforce it automatically through tooling.
+I find it quite frustrating that this PR is over a month old with 3 approvals (including the formatting team lead) and the thing holding it up is a personal preference. This is the kind of friction that doesn't feel valuable and seems exactly like the thing that [Unwritten style guides should be written - Empowering PR authors to push back](https://github.com/NixOS/nixpkgs/issues/387072) is about.
