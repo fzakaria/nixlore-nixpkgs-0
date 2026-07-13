@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.11.106 -> 0.11.113
-Date: Mon, 13 Jul 2026 19:18:02 +0000
-Message-ID: <540719.merged.1783970282@nixpkgs.nixlore.dev>
-In-Reply-To: <540719@nixpkgs.nixlore.dev>
-References: <540719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylint-django: 2.7.0 -> 2.8.0
+Date: Mon, 13 Jul 2026 19:20:56 +0000
+Message-ID: <540975.r4688002618@nixpkgs.nixlore.dev>
+In-Reply-To: <540975@nixpkgs.nixlore.dev>
+References: <540975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540975#pullrequestreview-4688002618
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b3196be14445644cdfc163f593d2f3178a32c11.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
