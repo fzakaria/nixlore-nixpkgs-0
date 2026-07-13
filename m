@@ -1,40 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.eventlet: 0.40.3 -> 0.41.0
-Date: Mon, 13 Jul 2026 09:37:00 +0000
-Message-ID: <541370.patch.81e0ccd69915@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.gunicorn: 23.0.0 -> 26.0.0
+Date: Mon, 13 Jul 2026 09:37:01 +0000
+Message-ID: <541370.patch.7f9efc3f8da6@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/81e0ccd69915ccb63606d95a14bc7c28db162ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/7f9efc3f8da64b186ed2f7e07134e55d8d2e87a2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eventlet/eventlet/blob/0.41.0/NEWS
+https://github.com/benoitc/gunicorn/blob/26.0.0/docs/content/2026-news.md#2600---2026-05-05
 ---
- pkgs/development/python-modules/eventlet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gunicorn/default.nix         | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index 4b84afbc6175..7d0a5b9e5b96 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
+index 13c403a59884..5d283ad955bc 100644
+--- a/pkgs/development/python-modules/gunicorn/default.nix
++++ b/pkgs/development/python-modules/gunicorn/default.nix
+@@ -15,20 +15,22 @@
+   tornado,
+   setproctitle,
+ 
++  # tests
++  pytest-asyncio,
+   pytestCheckHook,
+   pytest-cov-stub,
+ }:
  
  buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.40.3";
-+  version = "0.41.0";
+   pname = "gunicorn";
+-  version = "23.0.0";
++  version = "26.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "eventlet";
-     repo = "eventlet";
+     owner = "benoitc";
+     repo = "gunicorn";
      tag = version;
--    hash = "sha256-yieyNx91jvKoh02zDFIEFk70yf3I27DWiumqoOjtdzQ=";
-+    hash = "sha256-g/AmHqCtWExp8XAdb9/knfATPne9Ma8MbIhYBHZxyOY=";
+-    hash = "sha256-Dq/mrQwo3II6DBvYfD1FHsKHaIlyHlJCZ+ZyrM4Efe0=";
++    hash = "sha256-duq5ghUuiuZL644jHgZ0qXHkcc8POHt7BX91m9F5BGE=";
    };
  
-   pythonRelaxDeps = lib.optionals isPyPy [ "greenlet" ];
+   build-system = [ setuptools ];
+@@ -46,11 +48,22 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "gunicorn" ];
+ 
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytestCheckHook
+     pytest-cov-stub
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
+ 
++  disabledTests = [
++    # failure while starting a gunicorn instance
++    "TestSignalHandlingIntegration"
++  ];
++
++  disabledTestPaths = [
++    # tries to start gunicorn and fails on import
++    "tests/test_control_socket_integration.py"
++  ];
++
+   meta = {
+     description = "WSGI HTTP Server for UNIX, fast clients and sleepy applications";
+     homepage = "https://github.com/benoitc/gunicorn";
