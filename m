@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-zfs: 1.2.27-3 -> 1.2.30
-Date: Mon, 13 Jul 2026 22:12:52 +0000
-Message-ID: <541286.c4963262369@nixpkgs.nixlore.dev>
-In-Reply-To: <541286@nixpkgs.nixlore.dev>
-References: <541286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.20.0 -> 29.26.1
+Date: Mon, 13 Jul 2026 22:15:37 +0000
+Message-ID: <541237.merged.1783980937@nixpkgs.nixlore.dev>
+In-Reply-To: <541237@nixpkgs.nixlore.dev>
+References: <541237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541286#issuecomment-4963262369
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541237
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541286`
-Commit: `9b7cb71122aca97ef5108ab41728ffe374fe7819`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockpit-zfs
+Merged into master as 8e77657ce318c484bcdaaf4d86a92b184bcd7d8e.
