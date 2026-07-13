@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hmcl: 3.15.2 -> 3.15.3
-Date: Mon, 13 Jul 2026 14:33:50 +0000
-Message-ID: <541433.merged.1783953230@nixpkgs.nixlore.dev>
-In-Reply-To: <541433@nixpkgs.nixlore.dev>
-References: <541433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvetui: 1.4.1 -> 1.4.2
+Date: Mon, 13 Jul 2026 14:34:29 +0000
+Message-ID: <541438.merged.1783953269@nixpkgs.nixlore.dev>
+In-Reply-To: <541438@nixpkgs.nixlore.dev>
+References: <541438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541438
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 61b1e992a480a23874218b0c790439b7b4c5d949.
+Merged into master as 66c76a097d16eaf3d02788c5cb677b4b81ce9a29.
