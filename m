@@ -1,19 +1,27 @@
-From: "LennyPenny" <LennyPenny@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] domoticz: 2024.7 ->2026.2-unstable-2026-07-09 + add lenny as maintainer
-Date: Mon, 13 Jul 2026 16:35:27 +0000
-Message-ID: <539060.c4960276919@nixpkgs.nixlore.dev>
-In-Reply-To: <539060@nixpkgs.nixlore.dev>
-References: <539060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webull-desktop: correct issue #537123
+Date: Mon, 13 Jul 2026 16:37:24 +0000
+Message-ID: <539378.c4960296953@nixpkgs.nixlore.dev>
+In-Reply-To: <539378@nixpkgs.nixlore.dev>
+References: <539378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539060#issuecomment-4960276919
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539378#issuecomment-4960296953
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed upstream here: https://github.com/domoticz/domoticz/commit/7e12d1e5d7bf3f7d083ef31d5dd611d678f89d48
+## `nixpkgs-review` result
 
-I guess will need to wait until that is in a release or point to `development`...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Maybe a patch will also do
+Command: `nixpkgs-review pr 539378 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
+Commit: `40105b043ddc5042810de23823aa96199bd2d95f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- webull-desktop
