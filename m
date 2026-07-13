@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ckzg: 2.1.7 -> 2.1.8
-Date: Mon, 13 Jul 2026 19:44:15 +0000
-Message-ID: <541188.r4688165213@nixpkgs.nixlore.dev>
-In-Reply-To: <541188@nixpkgs.nixlore.dev>
-References: <541188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-agent: 0.67.3 -> 0.69.1
+Date: Mon, 13 Jul 2026 19:45:04 +0000
+Message-ID: <541213.r4688173121@nixpkgs.nixlore.dev>
+In-Reply-To: <541213@nixpkgs.nixlore.dev>
+References: <541213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541188#pullrequestreview-4688165213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541213#pullrequestreview-4688173121
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+aarch64-linux hash not updated.
