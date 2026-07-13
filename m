@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
-Date: Mon, 13 Jul 2026 19:16:33 +0000
-Message-ID: <541533.c4961684951@nixpkgs.nixlore.dev>
-In-Reply-To: <541533@nixpkgs.nixlore.dev>
-References: <541533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: drop simple `x86_64-darwin` mentions
+Date: Mon, 13 Jul 2026 19:20:26 +0000
+Message-ID: <541145.rc3573500504@nixpkgs.nixlore.dev>
+In-Reply-To: <541145.patch.fdb820602ba4@nixpkgs.nixlore.dev>
+References: <541145@nixpkgs.nixlore.dev> <541145.patch.fdb820602ba4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541533#issuecomment-4961684951
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145#discussion_r3573500504
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/NixOS/nixpkgs/pull/541569
+> diff --git a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
+> @@ -30,6 +30,6 @@ buildGoModule rec {
+>      description = "HyperKit driver for docker-machine";
+>      license = lib.licenses.asl20;
+>      maintainers = with lib.maintainers; [ atkinschang ];
+> -    platforms = [ "x86_64-darwin" ];
+> +    platforms = [ ];
+
+Can be dropped? Or is that done in the follow-up?
