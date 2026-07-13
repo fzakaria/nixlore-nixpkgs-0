@@ -1,17 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "jeremystucki" <jeremystucki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] periphery: init at 3.7.4
-Date: Mon, 13 Jul 2026 10:49:25 +0000
-Message-ID: <521574.r4683994049@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 11:03:12 +0000
+Message-ID: <521574.c4957253798@nixpkgs.nixlore.dev>
 In-Reply-To: <521574@nixpkgs.nixlore.dev>
 References: <521574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521574#pullrequestreview-4683994049
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521574#issuecomment-4957253798
+X-GitHub-Login: jeremystucki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for the approval @Br1ght0ne!
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Looks like a 5xx error from GitHub occured in the merge queue. Would you mind queuing it again?
