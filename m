@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add optional BrlAPI support
-Date: Mon, 13 Jul 2026 13:35:54 +0000
-Message-ID: <541371.c4958517193@nixpkgs.nixlore.dev>
-In-Reply-To: <541371@nixpkgs.nixlore.dev>
-References: <541371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swcgeom: 0.21.5 -> 0.21.6
+Date: Mon, 13 Jul 2026 13:36:17 +0000
+Message-ID: <541185.r4685191437@nixpkgs.nixlore.dev>
+In-Reply-To: <541185@nixpkgs.nixlore.dev>
+References: <541185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541371#issuecomment-4958517193
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541185#pullrequestreview-4685191437
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why disabled by default?  Almost every other QEMU feature is enabled by default, except ones that regularly break.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
