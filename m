@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-webencodings: 0.5.0.20251108 -> 0.5.0.20260408
+Subject: Re: [PATCH 0/1] geeqie: 2.8 -> 2.9
 Date: Mon, 13 Jul 2026 20:02:07 +0000
-Message-ID: <541246.merged.1783972927@nixpkgs.nixlore.dev>
-In-Reply-To: <541246@nixpkgs.nixlore.dev>
-References: <541246@nixpkgs.nixlore.dev>
+Message-ID: <541248.merged.1783972927@nixpkgs.nixlore.dev>
+In-Reply-To: <541248@nixpkgs.nixlore.dev>
+References: <541248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541248
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08e8f955332b5e4ae3db4cfef1ea297a0b8d0eb3.
+Merged into master as 31a3ffed2646b64e754eb05e92746bdd9e4ce2c2.
