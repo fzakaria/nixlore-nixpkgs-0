@@ -1,28 +1,24 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: use nodejs-slim_22
-Date: Mon, 13 Jul 2026 19:07:40 +0000
-Message-ID: <541566.c4961605332@nixpkgs.nixlore.dev>
-In-Reply-To: <541566@nixpkgs.nixlore.dev>
-References: <541566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] komikku: 50.8.0 -> 50.9.0
+Date: Mon, 13 Jul 2026 19:13:35 +0000
+Message-ID: <541567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541566#issuecomment-4961605332
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @rhysmdnz as maintainer.
+Bot-based backport to `release-26.05`, triggered by a label in #540667.
 
-Without this it just crashes on:
-```
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]: 2026-07-13 20:22:08 ERROR:main FATAL EXCEPTION
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]: 2026-07-13 20:22:08 ERROR:main TypeError: util.isDate is not a function
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]:     at /nix/store/75rn0d68hvmlrq3bzsbx3203b4l1jw8s-matrix-appservice-irc-4.0.0/node_modules/nedb/lib/datastore.js:271:113
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]:     at Array.forEach (<anonymous>)
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]:     at /nix/store/75rn0d68hvmlrq3bzsbx3203b4l1jw8s-matrix-appservice-irc-4.0.0/node_modules/nedb/lib/datastore.js:270:24
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]:     at fn (/nix/store/75rn0d68hvmlrq3bzsbx3203b4l1jw8s-matrix-appservice-irc-4.0.0/node_modules/nedb/node_modules/async/lib/async.js:582:34)
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]:     at Immediate.<anonymous> (/nix/store/75rn0d68hvmlrq3bzsbx3203b4l1jw8s-matrix-appservice-irc-4.0.0/node_modules/nedb/node_modules/async/lib/async.js:498:34)
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]:     at process.processImmediate (node:internal/timers:504:21)
-Jul 13 20:22:08 vps06 matrix-appservice-irc[1927]: 2026-07-13 20:22:08 ERROR:main Terminating (exitcode=1)
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541567
+base-commit: 2d3ddb82d90c522a6f70080e25770fe74ec7df02
