@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: fix __structuredAttrs typo
-Date: Mon, 13 Jul 2026 21:38:59 +0000
-Message-ID: <532448.closed.1783978739@nixpkgs.nixlore.dev>
-In-Reply-To: <532448@nixpkgs.nixlore.dev>
-References: <532448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
+Date: Mon, 13 Jul 2026 22:06:35 +0000
+Message-ID: <532402.c4963212371@nixpkgs.nixlore.dev>
+In-Reply-To: <532402@nixpkgs.nixlore.dev>
+References: <532402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532448
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402#issuecomment-4963212371
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think it is worth it to way a few more days to see if the update can be merged upstream
