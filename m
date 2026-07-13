@@ -1,37 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kakapt" <kakapt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ago: 0.1.0 -> 0.1.1
-Date: Mon, 13 Jul 2026 08:01:48 +0000
-Message-ID: <541346.patch.cc45c805c442@nixpkgs.nixlore.dev>
-In-Reply-To: <541346@nixpkgs.nixlore.dev>
-References: <541346@nixpkgs.nixlore.dev>
+Subject: More Printer Drivers for Canon Printers
+Date: Mon, 13 Jul 2026 08:03:24 +0000
+Message-ID: <541347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541346/commits/cc45c805c44216f19f90f9a9f9198ece0f9de98d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541347
+X-GitHub-Login: kakapt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ago/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have a Canon imageCLASS LBP6230dn printer. It uses this driver: https://vn.canon/vi/support/0100595001?model=imageCLASS+LBP6230dn. Unfortunately, it is not packaged in nixpkgs. Can we provide support for broader Canon devices?
 
-diff --git a/pkgs/development/python-modules/ago/default.nix b/pkgs/development/python-modules/ago/default.nix
-index 29ae4b58ad05..94fa9ec19197 100644
---- a/pkgs/development/python-modules/ago/default.nix
-+++ b/pkgs/development/python-modules/ago/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "ago";
--  version = "0.1.0";
-+  version = "0.1.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FWBBWXEcR+CPISUfKL+0ODlCCHU1Zg2+ZAsvYZP5K+Q=";
-+    hash = "sha256-ewnXDTtpi9fdbtlSWDQwlDuRVpBo3rKhgEgOQRvJDEc=";
-   };
- 
-   build-system = [ setuptools ];
+Thank you all!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541347
