@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peazip: 11.1.0 -> 11.2.0
-Date: Mon, 13 Jul 2026 00:51:39 +0000
-Message-ID: <541266.patch.2aeb37aa7831@nixpkgs.nixlore.dev>
-In-Reply-To: <541266@nixpkgs.nixlore.dev>
-References: <541266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.svg-path: 7.0 -> 7.1
+Date: Mon, 13 Jul 2026 00:52:29 +0000
+Message-ID: <541242.c4953502541@nixpkgs.nixlore.dev>
+In-Reply-To: <541242@nixpkgs.nixlore.dev>
+References: <541242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541266/commits/2aeb37aa7831ca831c29deadc0ccc5b06fe04446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541242#issuecomment-4953502541
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peazip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
-index 7a94d230456f..1793baac82cd 100644
---- a/pkgs/by-name/pe/peazip/package.nix
-+++ b/pkgs/by-name/pe/peazip/package.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "peazip";
--  version = "11.1.0";
-+  version = "11.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "peazip";
-     repo = "peazip";
-     rev = finalAttrs.version;
--    hash = "sha256-PuY+68+7XxsWylS6skhNF40o+Qt26RwmVxVTLmGXIn0=";
-+    hash = "sha256-zaadYVbeNhlHl/2g7yldG4ZlyL2DEyzwODvomuCBSkE=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/peazip-sources";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541242`
+Commit: `9b93a10cd1f6c1afe8751675c1db7eb61711ddfa`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.svgdigitizer
+- python314Packages.svgdigitizer
+
+  :white_check_mark: 3 packages built:
+
+- hovercraft
+- python313Packages.svg-path
+- python314Packages.svg-path
