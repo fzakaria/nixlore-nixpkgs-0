@@ -1,19 +1,15 @@
-From: "olillin" <olillin@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.20.0 -> 29.26.1
-Date: Mon, 13 Jul 2026 09:59:06 +0000
-Message-ID: <541237.r4683641339@nixpkgs.nixlore.dev>
-In-Reply-To: <541237@nixpkgs.nixlore.dev>
-References: <541237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: update versions, migrate updateScript to api v3
+Date: Mon, 13 Jul 2026 09:59:25 +0000
+Message-ID: <541251.r4683639694@nixpkgs.nixlore.dev>
+In-Reply-To: <541251@nixpkgs.nixlore.dev>
+References: <541251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541237#pullrequestreview-4683641339
-X-GitHub-Login: olillin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541251#pullrequestreview-4683639694
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good! Tested the binaries with no problems also
-
-Reviewed-by: olillin <olillin@users.noreply.github.com>
+Forgot to add some comments
