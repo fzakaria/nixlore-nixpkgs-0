@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ha-mqtt-discoverable: 0.24.2 -> 0.25.2
-Date: Mon, 13 Jul 2026 23:31:37 +0000
-Message-ID: <541628.patch.87e75334f801@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ha-mqtt-discoverable: migrate to finalAttrs
+Date: Mon, 13 Jul 2026 23:31:38 +0000
+Message-ID: <541628.patch.f81aca1f36e2@nixpkgs.nixlore.dev>
 In-Reply-To: <541628@nixpkgs.nixlore.dev>
 References: <541628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541628/commits/87e75334f80171bf3abe21e7a4f716651de1ba7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541628/commits/f81aca1f36e2a9a7b3de821e14d30eadf8286930
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ha-mqtt-discoverable/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ha-mqtt-discoverable/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix b/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
-index c179855af210..4e5c2ab4c915 100644
+index 4e5c2ab4c915..d797b3acdb2f 100644
 --- a/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
 +++ b/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
-@@ -11,14 +11,14 @@
+@@ -9,7 +9,7 @@
+   pydantic,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "ha-mqtt-discoverable";
--  version = "0.24.2";
-+  version = "0.25.2";
+   version = "0.25.2";
    pyproject = true;
- 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "unixorn";
      repo = "ha-mqtt-discoverable";
-     tag = "v${version}";
--    hash = "sha256-8UgYtWB6CsTF9yCpwwjeYIyjfFH8IM3M0sZpvrSqb3M=";
-+    hash = "sha256-7MZDzaGJExEBjNjqjIyYWrnoGbt/dVbWlNkU33jvvU0=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7MZDzaGJExEBjNjqjIyYWrnoGbt/dVbWlNkU33jvvU0=";
    };
  
-   pythonRelaxDeps = [
+@@ -44,8 +44,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python module to create MQTT entities that are automatically discovered by Home Assistant";
+     homepage = "https://github.com/unixorn/ha-mqtt-discoverable";
+-    changelog = "https://github.com/unixorn/ha-mqtt-discoverable/releases/tag/${src.tag}";
++    changelog = "https://github.com/unixorn/ha-mqtt-discoverable/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
