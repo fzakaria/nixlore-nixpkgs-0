@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 50.8.0 -> 50.9.0
-Date: Mon, 13 Jul 2026 19:13:37 +0000
-Message-ID: <540667.c4961659419@nixpkgs.nixlore.dev>
-In-Reply-To: <540667@nixpkgs.nixlore.dev>
-References: <540667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-cli: 1.75.3 -> 1.76.1
+Date: Mon, 13 Jul 2026 19:13:47 +0000
+Message-ID: <540925.r4687948920@nixpkgs.nixlore.dev>
+In-Reply-To: <540925@nixpkgs.nixlore.dev>
+References: <540925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540667#issuecomment-4961659419
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540925#pullrequestreview-4687948920
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541567
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
