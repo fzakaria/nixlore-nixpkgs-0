@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kafka-python: 3.0.6 -> 3.0.8
-Date: Mon, 13 Jul 2026 06:10:19 +0000
-Message-ID: <541322.patch.077a834073ac@nixpkgs.nixlore.dev>
-In-Reply-To: <541322@nixpkgs.nixlore.dev>
-References: <541322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] backrest: 1.13.0 -> 1.14.1
+Date: Mon, 13 Jul 2026 06:14:49 +0000
+Message-ID: <541323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541322/commits/077a834073acd53e6725ce5354acaeda665c839e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kafka-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #540998.
 
-diff --git a/pkgs/development/python-modules/kafka-python/default.nix b/pkgs/development/python-modules/kafka-python/default.nix
-index 8160d59263e3..90f294daed3e 100644
---- a/pkgs/development/python-modules/kafka-python/default.nix
-+++ b/pkgs/development/python-modules/kafka-python/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kafka-python";
--  version = "3.0.6";
-+  version = "3.0.8";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "dpkp";
-     repo = "kafka-python";
-     tag = finalAttrs.version;
--    hash = "sha256-Cw6Mm5xNoyZEAYxyjELlt5zlhjIt7PsdlN/RwtMkE4k=";
-+    hash = "sha256-f/4RcR4vUn0odVdm+YASkqklYFMRHuwlyYln19w/WOs=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541323
+base-commit: 19c85740c6a085dcf4dc48483bef81e060b707d5
