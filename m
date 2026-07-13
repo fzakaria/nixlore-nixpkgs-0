@@ -1,25 +1,48 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "pcressant" <pcressant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Mon, 13 Jul 2026 17:35:34 +0000
-Message-ID: <541022.rc3572809202@nixpkgs.nixlore.dev>
-In-Reply-To: <541022.rc3566764983@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev> <541022.rc3566764983@nixpkgs.nixlore.dev>
+Subject: Re: BRLTTY: missing Polkit support prevents Orca from using BRLAPI
+Date: Mon, 13 Jul 2026 17:44:05 +0000
+Message-ID: <540757.c4960889808@nixpkgs.nixlore.dev>
+In-Reply-To: <540757@nixpkgs.nixlore.dev>
+References: <540757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3572809202
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540757#issuecomment-4960889808
+X-GitHub-Login: pcressant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-> @@ -87,6 +87,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
->          version = "0.17.21";
->          hash = "sha256-i3zml6LyEnUqNcGsQURx3BbEJMlXO+SSa1b/P10jt68=";
->        };
-> +      patches = (old.patches or [ ]) ++ [ ./ruamel-yaml-python314.patch ];
->      }))
+Thanks for looking into this.
 
-Thanks for the review. I did the overrideScope part (hopefully I did it correctly).
+A minimal GNOME configuration should be enough:
 
-I did we should wait out for the pythonRelaxDeps until next release because the change you linked is not part of 2.4.5. Let me know if you agree or not :)
+{ ... }:
+
+{
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
+
+  services.brltty.enable = true;
+
+  users.users.test = {
+    isNormalUser = true;
+    initialPassword = "test";
+  };
+}
+
+With this configuration, GDM is accessible with Orca. At the login screen, Super+Alt+S starts Orca, and after login the same shortcut starts it in the user session if needed.
+
+With a USB Braille display connected:
+
+BRLTTY detects and drives the display;
+Orca provides speech;
+with the current BRLTTY package, Orca does not get Braille output through BrlAPI;
+with BRLTTY built with Polkit support, speech and Braille both work.
+
+For a VM, the USB Braille display needs to be passed through to the guest. Physical hardware may be simpler for testing.
+
+Useful checks:
+
+systemctl status brltty
+journalctl -u brltty
+brltty -V
