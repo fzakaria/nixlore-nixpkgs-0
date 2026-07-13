@@ -1,30 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-alertmanager: 0.33.0 -> 0.33.1
-Date: Mon, 13 Jul 2026 17:24:12 +0000
-Message-ID: <541029.c4960710600@nixpkgs.nixlore.dev>
-In-Reply-To: <541029@nixpkgs.nixlore.dev>
-References: <541029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.11.1 -> 1.12.0
+Date: Mon, 13 Jul 2026 17:29:32 +0000
+Message-ID: <540674.merged.1783963772@nixpkgs.nixlore.dev>
+In-Reply-To: <540674@nixpkgs.nixlore.dev>
+References: <540674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541029#issuecomment-4960710600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540674
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frostman wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Frostman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Frostman is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as a73a191a2d3d1b35af9155ba9eb3d277847e9295.
