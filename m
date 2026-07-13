@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.163.3 -> 0.164.0
-Date: Mon, 13 Jul 2026 22:54:32 +0000
-Message-ID: <541620.patch.023f5cbc13e3@nixpkgs.nixlore.dev>
-In-Reply-To: <541620@nixpkgs.nixlore.dev>
-References: <541620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blueutil: fix build by linking with lld
+Date: Mon, 13 Jul 2026 22:58:22 +0000
+Message-ID: <541621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541620/commits/023f5cbc13e335a868e07c1ce691961fca06e306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541621
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/hugo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves #540303 temporarily by linking with LLVM lld to get around the ld64 hardening issue seen in a few other packages (eg #541023). Marked with a TODO for removal once #536365 reaches master.
 
-diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-index 30119aa33239..671d3614c1cb 100644
---- a/pkgs/by-name/hu/hugo/package.nix
-+++ b/pkgs/by-name/hu/hugo/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hugo";
--  version = "0.163.3";
-+  version = "0.164.0";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = "hugo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o8MoGrdOXBN/HkcuRsHyyyFLvPvNo3PI0oWBlO6Xfpw=";
-+    hash = "sha256-hpxz5zOggqqYVTUkgwpkWcOa7sdGaWrRJUnXjJx59cA=";
-   };
- 
--  vendorHash = "sha256-Bn+RA+EHd3gAKL4N/ibydX7yWNKOSYnIl2pfecfOu1k=";
-+  vendorHash = "sha256-35VeZOtnwgYVuabzJ3+FjvhtoJGZcVRo+TWPTBAWVC4=";
- 
-   checkFlags =
-     let
+Sanity check:
+```
+❯ ./result/bin/blueutil --version
+2.13.0
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541621
+base-commit: b75d8bafde6c72432a48e65d6ea0d26c98b2c0e7
