@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kacper Uminski" <kacper@lysator.liu.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
-Date: Mon, 13 Jul 2026 16:56:23 +0000
-Message-ID: <541533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add kacper-uminski
+Date: Mon, 13 Jul 2026 16:56:24 +0000
+Message-ID: <541533.patch.b8b735f89c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <541533@nixpkgs.nixlore.dev>
+References: <541533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541533/commits/b8b735f89c1b0269039852e7f5ad8681118a768c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535237.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 492251d9ea1d3afe6e7223ba466685904a2940d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541533
-base-commit: 99aff3e57a21d4686c1a4f9b9db982048c31c5ca
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 53a26777a840..95bb80a939d1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13854,6 +13854,14 @@
+     name = "Kenichi Kamiya";
+     keys = [ { fingerprint = "9121 5D87 20CA B405 C63F  24D2 EF6E 574D 040A E2A5"; } ];
+   };
++  kacper-uminski = {
++    name = "Kacper Uminski";
++    email = "kacper+nixpkgs@lysator.liu.se";
++    github = "kacper-uminski";
++    githubId = 57466578;
++    matrix = "@kacper.uminski:matrix.org";
++    keys = [ { fingerprint = "3DF9 3DEB CAA9 81FA B3E2  A7F0 87DA 201D E02F 14B1"; } ];
++  };
+   kaction = {
+     name = "Dmitry Bogatov";
+     email = "KAction@disroot.org";
