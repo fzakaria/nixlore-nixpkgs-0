@@ -1,47 +1,270 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/codechecker-server: init
-Date: Mon, 13 Jul 2026 22:44:06 +0000
-Message-ID: <541618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/codechecker-server: init
+Date: Mon, 13 Jul 2026 22:44:07 +0000
+Message-ID: <541618.patch.062353d9448c@nixpkgs.nixlore.dev>
+In-Reply-To: <541618@nixpkgs.nixlore.dev>
+References: <541618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541618/commits/062353d9448c6ce1e97926eec1c7a167a96114f4
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541618
-base-commit: 45eae9de95df1a90908aeb71b6d38b79c918ceb2
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/misc/codechecker-server.nix      | 231 ++++++++++++++++++
+ 2 files changed, 232 insertions(+)
+ create mode 100644 nixos/modules/services/misc/codechecker-server.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2b0ad3963f2a..93de60c559dd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -879,6 +879,7 @@
+   ./services/misc/clipcat.nix
+   ./services/misc/clipmenu.nix
+   ./services/misc/cliproxyapi.nix
++  ./services/misc/codechecker-server.nix
+   ./services/misc/comfyui.nix
+   ./services/misc/confd.nix
+   ./services/misc/conman.nix
+diff --git a/nixos/modules/services/misc/codechecker-server.nix b/nixos/modules/services/misc/codechecker-server.nix
+new file mode 100644
+index 000000000000..c4cfb4ef41d4
+--- /dev/null
++++ b/nixos/modules/services/misc/codechecker-server.nix
+@@ -0,0 +1,231 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.codechecker-server;
++
++  cliConfig = {
++    "server" = [
++      "--workspace=${cfg.serverSettings.stateDir}"
++      "--host=${cfg.serverSettings.address}"
++      "--port=${toString cfg.serverSettings.port}"
++      "--api-handler-processes=${toString cfg.serverSettings.apiWorkers}"
++      "--task-worker-processes=${toString cfg.serverSettings.taskWorkers}"
++      "--verbose=${cfg.serverSettings.logLevel}"
++    ];
++  };
++  cliConfigFile = pkgs.writeText "cli-config.json" (builtins.toJSON cliConfig);
++  serverConfigFile = pkgs.writeText "server_config.json" (builtins.toJSON cfg.settings);
++in
++{
++  options = {
++    services.codechecker-server = {
++      enable = lib.mkEnableOption "CodeChecker, a static analysis infrastructure supporting multiple compilers";
++
++      package = lib.mkPackageOption pkgs "codechecker" { };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "codechecker-server";
++        description = "User under which CodeChecker is ran.";
++      };
++
++      group = lib.mkOption {
++        type = lib.types.str;
++        default = "codechecker-server";
++        description = "Group under which CodeChecker is ran.";
++      };
++
++      settings = lib.mkOption {
++        type =
++          with lib.types;
++          attrsOf (oneOf [
++            str
++            int
++            bool
++            attrs
++            path
++          ]);
++        description = "";
++        default = {
++          background_worker_processes = 2;
++          worker_processes = 2;
++          max_run_count = -1;
++          store = {
++            analysis_statistics_dir = "/var/lib/codechecker-server/stats";
++            limit = {
++              failure_zip_size = 52428800;
++              compilation_database_size = 104857600;
++            };
++          };
++          keepalive = {
++            enable = false;
++            idle = 600;
++            interval = 30;
++            max_probe = 10;
++          };
++          authentication = {
++            enable = false;
++            realm_name = "example name";
++            realm_error = "Access denied";
++            failed_auth_message = "Authentication failed";
++            session_lifetime = 300;
++            refresh_time = 60;
++            logins_until_cleanup = 30;
++            max_pers_auth_token_expiration_length = 365;
++          };
++        };
++      };
++
++      serverSettings = {
++        address = lib.mkOption {
++          type = lib.types.str;
++          default = "0.0.0.0";
++          description = "IP address CodeChecker should bind to.";
++        };
++
++        port = lib.mkOption {
++          type = lib.types.port;
++          default = 8001;
++          description = "Port on which CodeChecker is ran.";
++        };
++
++        stateDir = lib.mkOption {
++          type = lib.types.path;
++          default = "/var/lib/codechecker-server";
++          description = "";
++        };
++
++        logLevel = lib.mkOption {
++          type = lib.types.enum [
++            "info"
++            "debug_analyzer"
++            "debug"
++          ];
++          default = "info";
++          description = "";
++        };
++
++        apiWorkers = lib.mkOption {
++          type = lib.types.int;
++          default = 4;
++          description = "";
++        };
++
++        taskWorkers = lib.mkOption {
++          type = lib.types.int;
++          default = 4;
++          description = "";
++        };
++
++        database = {
++          type = lib.mkOption {
++            type = lib.types.enum [
++              "sqlite"
++              "postgresql"
++            ];
++            default = "sqlite";
++            example = "postgresql";
++            description = "Database engine to use.";
++          };
++
++          host = lib.mkOption {
++            type = lib.types.str;
++            default = "localhost";
++            description = "Database host address.";
++          };
++
++          port = lib.mkOption {
++            type = lib.types.port;
++            default = 5432;
++            defaultText = lib.literalExpression "5432";
++            description = "database host port.";
++          };
++
++          user = lib.mkOption {
++            type = lib.types.str;
++            default = "codechecker";
++            description = "Database user.";
++          };
++
++          name = lib.mkOption {
++            type = lib.types.str;
++            default = "codechecker";
++            description = "Database name.";
++          };
++        };
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    users = {
++      groups.${cfg.group} = { };
++      users.${cfg.user} = {
++        isSystemUser = true;
++        group = cfg.group;
++      };
++    };
++
++    systemd.services.codechecker-server = {
++      after = [
++        "network.target"
++      ];
++      preStart = ''
++        ln -sf ${serverConfigFile} ${cfg.serverSettings.stateDir}/server_config.json
++      '';
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        TimeoutSec = "300";
++        ExecStart = "${cfg.package}/bin/CodeChecker server --config ${cliConfigFile}";
++        RuntimeDirectory = "codechecker-server";
++        RuntimeDirectoryMode = "0700";
++        StateDirectory = "codechecker-server";
++        StateDirectoryMode = "0750";
++        AmbientCapabilities = "";
++        CapabilityBoundingSet = "";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        MountAPIVFS = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = "strict";
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        ReadWritePaths = [
++          cfg.serverSettings.stateDir
++        ];
++        RemoveIPC = true;
++        RestrictAddressFamilies = [
++          "AF_UNIX"
++          "AF_INET"
++          "AF_INET6"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        UMask = 27;
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ felixsinger ];
++}
