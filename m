@@ -1,39 +1,35 @@
-From: "mityu" <mityu.mail@gmail.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satysfi: fix the ipaexfont is not bundled properly
-Date: Mon, 13 Jul 2026 15:11:49 +0000
-Message-ID: <541494.patch.237c44d09f80@nixpkgs.nixlore.dev>
-In-Reply-To: <541494@nixpkgs.nixlore.dev>
-References: <541494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.layoutparser: fix build failure
+Date: Mon, 13 Jul 2026 15:12:15 +0000
+Message-ID: <541484.c4959477988@nixpkgs.nixlore.dev>
+In-Reply-To: <541484@nixpkgs.nixlore.dev>
+References: <541484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541494/commits/237c44d09f80d1c8cb386ab2e30f2d8853797734
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541484#issuecomment-4959477988
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ipaexfont package, which is an runtime depnedency of SATySFi,
-changed their font installation path at this commit:
-https://github.com/NixOS/nixpkgs/commit/af30ee15afe6cdb141d59f4827dba9b074666e93
+## `nixpkgs-review` result
 
-This commit catches up with the change and make the ipaexfont be
-bundled with the SATySFi package properly again.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit a171f0f221cf4d45c41fb7749aa975f0b3eabfcd)
+Command: `nixpkgs-review pr 541484 --extra-nixpkgs-config '{  }'`
+Commit: `d019a2c089b47ec29b589749b46f7ec15d0da1b9`
+
 ---
- pkgs/by-name/sa/satysfi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sa/satysfi/package.nix b/pkgs/by-name/sa/satysfi/package.nix
-index 2e7de38ddd75..d8e16f77d7ac 100644
---- a/pkgs/by-name/sa/satysfi/package.nix
-+++ b/pkgs/by-name/sa/satysfi/package.nix
-@@ -79,7 +79,7 @@ ocamlPackages.buildDunePackage {
-     mkdir -p $out/share/satysfi/dist/fonts
-     cp -r lib-satysfi/dist/ $out/share/satysfi/
-     cp -r \
--      ${ipaexfont}/share/fonts/opentype/* \
-+      ${ipaexfont}/share/fonts/truetype/* \
-       ${lmodern}/share/fonts/opentype/public/lm/* \
-       ${lmmath}/share/fonts/opentype/latinmodern-math.otf \
-       ${junicode}/share/fonts/truetype/Junicode-{Bold,BoldItalic,Italic}.ttf \
+  :white_check_mark: 9 packages built:
+
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
+- unstructured-api
