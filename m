@@ -1,15 +1,29 @@
-From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
-Date: Mon, 13 Jul 2026 17:06:41 +0000
-Message-ID: <535237.c4960555105@nixpkgs.nixlore.dev>
-In-Reply-To: <535237@nixpkgs.nixlore.dev>
-References: <535237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
+Date: Mon, 13 Jul 2026 17:56:25 +0000
+Message-ID: <535285.rc3572956752@nixpkgs.nixlore.dev>
+In-Reply-To: <535285.patch.97581f4d142c@nixpkgs.nixlore.dev>
+References: <535285@nixpkgs.nixlore.dev> <535285.patch.97581f4d142c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535237#issuecomment-4960555105
-X-GitHub-Login: kacper-uminski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#discussion_r3572956752
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your help, yall! :)
+> diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
+> @@ -0,0 +1,175 @@
+> [...]
+> +  versionCheckHook,
+> +  esptool,
+> +}:
+> +
+> +let
+> +  pythonPackages = python3Packages.overrideScope (
+> +    self: super: {
+> +      esphome-device-builder-frontend = super.buildPythonPackage (finalAttrs: {
+
+```suggestion
+      esphome-device-builder-frontend = self.callPackage ./frontend.nix { };
+```
