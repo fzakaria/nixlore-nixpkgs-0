@@ -1,19 +1,17 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phantun: init at 0.8.1
-Date: Mon, 13 Jul 2026 07:27:19 +0000
-Message-ID: <541123.r4682577949@nixpkgs.nixlore.dev>
-In-Reply-To: <541123@nixpkgs.nixlore.dev>
-References: <541123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yffi: 0.24.0 -> 0.27.3
+Date: Mon, 13 Jul 2026 07:28:15 +0000
+Message-ID: <541336.r4682589549@nixpkgs.nixlore.dev>
+In-Reply-To: <541336@nixpkgs.nixlore.dev>
+References: <541336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541123#pullrequestreview-4682577949
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541336#pullrequestreview-4682589549
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-apart from that one nit it looks good to me
-
-Reviewed-by: zimward <zimward@users.noreply.github.com>
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
