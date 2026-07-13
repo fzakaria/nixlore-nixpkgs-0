@@ -1,27 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Mon, 13 Jul 2026 18:06:54 +0000
-Message-ID: <541022.rc3573020528@nixpkgs.nixlore.dev>
-In-Reply-To: <541022.rc3572958559@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev> <541022.rc3572958559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] firezone-gui-client: 1.5.1 -> 1.5.2
+Date: Mon, 13 Jul 2026 18:08:04 +0000
+Message-ID: <540879.c4961097464@nixpkgs.nixlore.dev>
+In-Reply-To: <540879@nixpkgs.nixlore.dev>
+References: <540879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3573020528
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540879#issuecomment-4961097464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-> @@ -53,37 +53,46 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> -    yamllint
-> -  ];
-> +  dependencies =
-> +    with python3Packages.overrideScope (
-> +      _final: prev: {
-> +        # fdroidserver 2.4.5 requires ruamel.yaml < 0.17.22. Remove this override
-> +        # after updating to a release containing https://gitlab.com/fdroid/fdroidserver/-/commit/5887c5e8dbcf01f15ee67f108eed04b81bfd31c5.
-> +        ruamel-yaml = prev.ruamel-yaml.overridePythonAttrs (oldAttrs: {
+@PatrickDaG wants to merge this PR.
 
-No, it should be `python3Packages.ruamel-yaml` unless we have good reason to override it.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: PatrickDaG is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: PatrickDaG is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
