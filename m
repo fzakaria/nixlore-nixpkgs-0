@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uploadserver: 6.0.2 -> 6.0.3
-Date: Mon, 13 Jul 2026 20:25:13 +0000
-Message-ID: <541436.r4688458541@nixpkgs.nixlore.dev>
-In-Reply-To: <541436@nixpkgs.nixlore.dev>
-References: <541436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: 3.0.9 -> 3.0.11
+Date: Mon, 13 Jul 2026 20:25:58 +0000
+Message-ID: <541392.merged.1783974358@nixpkgs.nixlore.dev>
+In-Reply-To: <541392@nixpkgs.nixlore.dev>
+References: <541392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541436#pullrequestreview-4688458541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541392
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 8380247b2223fa3080a6cbd7f669f05ea4b4114b.
