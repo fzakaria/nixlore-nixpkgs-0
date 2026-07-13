@@ -1,36 +1,43 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiny-cuda-nn: fix build
-Date: Mon, 13 Jul 2026 09:58:42 +0000
-Message-ID: <541375.patch.74e93976ac41@nixpkgs.nixlore.dev>
-In-Reply-To: <541375@nixpkgs.nixlore.dev>
-References: <541375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: update versions, migrate updateScript to api v3
+Date: Mon, 13 Jul 2026 09:58:50 +0000
+Message-ID: <541251.rc3569686932@nixpkgs.nixlore.dev>
+In-Reply-To: <541251.patch.f6fbf3ab598d@nixpkgs.nixlore.dev>
+References: <541251@nixpkgs.nixlore.dev> <541251.patch.f6fbf3ab598d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541375/commits/74e93976ac41f9da6bbf9895e83ed77e16173de6
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541251#discussion_r3569686932
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tiny-cuda-nn/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/games/papermc/update.py b/pkgs/games/papermc/update.py
+> @@ -76,18 +84,30 @@ def fetch_latest_version_builds(self):
+> [...]
+> +            # check that we've got a good response
+> +            try:
+> +                response.raise_for_status()
+> +
+> +            except requests.exceptions.HTTPError as e:
+> +                print(e)
+> +                return
+> +            version.hash = response.json()["downloads"]["server:default"]["checksums"]["sha256"]
 
-diff --git a/pkgs/by-name/ti/tiny-cuda-nn/package.nix b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-index c3de3ca9d5e4..f8109356aaee 100644
---- a/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-+++ b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-@@ -59,6 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-m73lnXufFQOoYHko8x/gIT2UAuHADAGRxVqDSbW+KlY=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace bindings/torch/setup.py \
-+      --replace-fail \
-+        "from pkg_resources import parse_version" \
-+        "from packaging.version import Version as parse_version"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     cuda-native-redist
+```suggestion
+            hex_hash = response.json()["downloads"]["server:default"]["checksums"]["sha256"]
+            raw_bytes = bytes.fromhex(hex_hash)
+            
+            base64_encoded = base64.b64encode(raw_bytes).decode('utf-8')
+            
+            version.hash  = f"sha256-{base64_encoded}"
+```
+Maybe keep the hashes in the `versions.json` in SRI format so we don't cause confusion?
+This should could be its own function:
+
+```python
+def to_sri_hash(hex_hash: str) -> str:
+  raw_bytes = bytes.fromhex(hex_hash)
+  base64_encoded = base64.b64encode(raw_bytes).decode('utf-8')
+  return f"sha256-{base64_encoded}"
+```
