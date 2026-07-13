@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxmark3: 4.21128 -> 4.23346
-Date: Mon, 13 Jul 2026 17:29:47 +0000
-Message-ID: <541541.patch.2cc00253cb62@nixpkgs.nixlore.dev>
-In-Reply-To: <541541@nixpkgs.nixlore.dev>
-References: <541541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batctl-tui: init at 2026.3.13
+Date: Mon, 13 Jul 2026 17:30:57 +0000
+Message-ID: <541191.c4960773837@nixpkgs.nixlore.dev>
+In-Reply-To: <541191@nixpkgs.nixlore.dev>
+References: <541191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541541/commits/2cc00253cb626086155c5eb0c5c0615a6b24bef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541191#issuecomment-4960773837
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxmark3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proxmark3/package.nix b/pkgs/by-name/pr/proxmark3/package.nix
-index 868e5796ddeb..b5dc7d338c39 100644
---- a/pkgs/by-name/pr/proxmark3/package.nix
-+++ b/pkgs/by-name/pr/proxmark3/package.nix
-@@ -30,13 +30,13 @@
- assert withBlueshark -> stdenv.hostPlatform.isLinux;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proxmark3";
--  version = "4.21128";
-+  version = "4.23346";
- 
-   src = fetchFromGitHub {
-     owner = "RfidResearchGroup";
-     repo = "proxmark3";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KlSYbYEdLVsQCbRilqolGewH5ra9QXOHVgYk34aCous=";
-+    hash = "sha256-/YQHqy/GBHoa0yLQsPlUIPlAI+CNNuXaMYFmnYYDURU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 541191`
+Commit: [`46447d2abb3db91a291a470f7d7d74cb4c4164bb`](https://github.com/NixOS/nixpkgs/commit/46447d2abb3db91a291a470f7d7d74cb4c4164bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46447d2abb3db91a291a470f7d7d74cb4c4164bb..pull/541191/head))
+Merge: [`0777e3464c4802413428a851d60cc58a6e52c6cd`](https://github.com/NixOS/nixpkgs/commit/0777e3464c4802413428a851d60cc58a6e52c6cd)
+
+Triggered by @chocoblocko9 (91826251)
+Logs: https://github.com/chocoblocko9/nixpkgs-review-gha/actions/runs/29270492600/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- batctl-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- batctl-tui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- batctl-tui
