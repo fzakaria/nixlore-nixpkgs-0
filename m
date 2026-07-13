@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keka: 1.6.0 -> 1.6.7, add kinnrai to maintainers
-Date: Mon, 13 Jul 2026 01:30:48 +0000
-Message-ID: <537832.merged.1783906248@nixpkgs.nixlore.dev>
-In-Reply-To: <537832@nixpkgs.nixlore.dev>
-References: <537832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tokyo-night-tmux: 1.6.6 -> 1.8.1
+Date: Mon, 13 Jul 2026 01:54:40 +0000
+Message-ID: <537785.r4681281060@nixpkgs.nixlore.dev>
+In-Reply-To: <537785@nixpkgs.nixlore.dev>
+References: <537785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537832
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537785#pullrequestreview-4681281060
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 067177a1954b759f49dc259d97ea9fa9f773d1d6.
+Approved.
+
+Reviewed-by: redyf <redyf@users.noreply.github.com>
