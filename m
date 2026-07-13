@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: revert back to standard icu
-Date: Mon, 13 Jul 2026 06:23:15 +0000
-Message-ID: <541306.c4955031789@nixpkgs.nixlore.dev>
-In-Reply-To: <541306@nixpkgs.nixlore.dev>
-References: <541306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: pin solidpython to setuptools_80, patch for numpy2 changes
+Date: Mon, 13 Jul 2026 06:24:33 +0000
+Message-ID: <541311.r4682207628@nixpkgs.nixlore.dev>
+In-Reply-To: <541311@nixpkgs.nixlore.dev>
+References: <541311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541306#issuecomment-4955031789
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541311#pullrequestreview-4682207628
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I didn't remember.
+Approved.
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>
