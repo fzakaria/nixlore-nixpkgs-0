@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kargo: 1.10.7 -> 1.10.8
-Date: Mon, 13 Jul 2026 10:14:17 +0000
-Message-ID: <541379.patch.84094e8cd4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <541379@nixpkgs.nixlore.dev>
-References: <541379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: 0.5.3 -> 0.5.4
+Date: Mon, 13 Jul 2026 10:15:18 +0000
+Message-ID: <541130.c4956878040@nixpkgs.nixlore.dev>
+In-Reply-To: <541130@nixpkgs.nixlore.dev>
+References: <541130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541379/commits/84094e8cd4d1bda05c5c9bdf0df2f19680f5371a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541130#issuecomment-4956878040
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kargo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/pkgs/by-name/ka/kargo/package.nix b/pkgs/by-name/ka/kargo/package.nix
-index aa0f33dc8aa7..ca3296212efd 100644
---- a/pkgs/by-name/ka/kargo/package.nix
-+++ b/pkgs/by-name/ka/kargo/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kargo";
--  version = "1.10.7";
-+  version = "1.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "akuity";
-     repo = "kargo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gd/3bc0PhfitQyRaOPhg2BMhqJeipJbZGYGR5DQHHAc=";
-+    hash = "sha256-MiNoh5YuywlNKvvNezMaMXOJVhf/IuYGe1NkwOyR7Oo=";
-   };
- 
-   vendorHash = "sha256-tucXuZhcCVplFAmRzWJtxbBQccxiVTAheTA55wHMkyw=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
