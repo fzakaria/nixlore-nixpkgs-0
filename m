@@ -1,27 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] alcom: 1.1.6 -> 1.1.8, install app icon
-Date: Mon, 13 Jul 2026 16:05:08 +0000
-Message-ID: <541002.c4959988632@nixpkgs.nixlore.dev>
-In-Reply-To: <541002@nixpkgs.nixlore.dev>
-References: <541002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
+Date: Mon, 13 Jul 2026 16:08:35 +0000
+Message-ID: <541027.r4686331698@nixpkgs.nixlore.dev>
+In-Reply-To: <541027@nixpkgs.nixlore.dev>
+References: <541027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541002#issuecomment-4959988632
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#pullrequestreview-4686331698
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks. 🚀 
 
-Command: `nixpkgs-review pr 541002`
-Commit: `7a92ffff174c2f8ed0556feebf76d130d9d4b11b`
+Update and UI part look good, just a preference for `withUI`
+The formatting changes and sharing the cache by default I'd like dropped please.
+We should have `CacheDirectory = "llama-swap";` though
+e.g  if people use llama.cpp with the vulkan backend (a tweak I've made locally but not in nixpkgs yet).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alcom
+Also a `disableUI` nixos module option would make sense 🙂
