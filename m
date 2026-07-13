@@ -1,19 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whipper: fix build
-Date: Mon, 13 Jul 2026 06:32:20 +0000
-Message-ID: <541321.r4682249049@nixpkgs.nixlore.dev>
-In-Reply-To: <541321@nixpkgs.nixlore.dev>
-References: <541321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.3.19 -> 0.3.20
+Date: Mon, 13 Jul 2026 06:32:57 +0000
+Message-ID: <541320.c4955093752@nixpkgs.nixlore.dev>
+In-Reply-To: <541320@nixpkgs.nixlore.dev>
+References: <541320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541321#pullrequestreview-4682249049
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541320#issuecomment-4955093752
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@patka-123 wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
