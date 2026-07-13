@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-hypervisor: 52.0 -> 53.0
-Date: Mon, 13 Jul 2026 01:02:46 +0000
-Message-ID: <541268.patch.7d5f422a5f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <541268@nixpkgs.nixlore.dev>
-References: <541268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.ghostunnel-modular: fix test
+Date: Mon, 13 Jul 2026 01:04:06 +0000
+Message-ID: <541269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541268/commits/7d5f422a5f9fdca9600aff320f12ee46a889bea2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541269
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloud-hypervisor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Saw the todo when working on https://github.com/NixOS/nixpkgs/pull/541020
 
-diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
-index b8da2ae3b91a..ad544aad1bed 100644
---- a/pkgs/by-name/cl/cloud-hypervisor/package.nix
-+++ b/pkgs/by-name/cl/cloud-hypervisor/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cloud-hypervisor";
--  version = "52.0";
-+  version = "53.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloud-hypervisor";
-     repo = "cloud-hypervisor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-OGyvmedSaWPsyH6mdHhgXN7MvTnK1HzdfTKUhJRlq8I=";
-+    hash = "sha256-fPTGf8bAITDA8QwllWbbGXA7tJ6p/SxRDfcBQVRvCTI=";
-   };
- 
--  cargoHash = "sha256-ZNj1H3Iq+IUSe0McHJjrwPOoR+YRB+rsSmZHMhXsHy0=";
-+  cargoHash = "sha256-+RbW/9ap/69MyODUk/bHBlH6ZuqYYIyKaarYSMQ2G7w=";
- 
-   separateDebugInfo = true;
- 
+NOTE: the tests will not run in this pr, fix for this is available in https://github.com/NixOS/nixpkgs/pull/540857, and I couldn't test the change on top of the pr because of https://github.com/NixOS/nixpkgs/pull/541270.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541269
+base-commit: 1be855184e442b2860af2db4aa71c1578d4ebfc8
