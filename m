@@ -1,15 +1,17 @@
-From: "jcam3ron" <jcam3ron@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: 8.89.0 -> 9.3.0
-Date: Mon, 13 Jul 2026 04:15:05 +0000
-Message-ID: <541308.c4954366034@nixpkgs.nixlore.dev>
-In-Reply-To: <541308@nixpkgs.nixlore.dev>
-References: <541308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.vtherm-api: don't propagate home-assistant
+Date: Mon, 13 Jul 2026 04:27:30 +0000
+Message-ID: <541211.c4954433220@nixpkgs.nixlore.dev>
+In-Reply-To: <541211@nixpkgs.nixlore.dev>
+References: <541211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541308#issuecomment-4954366034
-X-GitHub-Login: jcam3ron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541211#issuecomment-4954433220
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afontaine I see you're the maintainer - could you please review this PR? It was created by Claude, but I've manually built and tested it on aarch64-darwin.
+Thanks, fixed by matching the interpreter guard used by `homeassistant-stubs`. Python 3.15 is now rejected, Python 3.14 passes all 66 tests, and an end-to-end NixOS VM starts Home Assistant and loads `versatile_thermostat` successfully without propagating Home Assistant from `vtherm-api`.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
