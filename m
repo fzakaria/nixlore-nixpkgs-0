@@ -1,17 +1,24 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: add license information
-Date: Mon, 13 Jul 2026 14:02:05 +0000
-Message-ID: <540767.c4958771728@nixpkgs.nixlore.dev>
-In-Reply-To: <540767@nixpkgs.nixlore.dev>
-References: <540767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: add patch for package-lock.json
+Date: Mon, 13 Jul 2026 14:05:25 +0000
+Message-ID: <540955.rc3571285691@nixpkgs.nixlore.dev>
+In-Reply-To: <540955.rc3568664358@nixpkgs.nixlore.dev>
+References: <540955@nixpkgs.nixlore.dev> <540955.rc3568664358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540767#issuecomment-4958771728
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540955#discussion_r3571285691
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you describe how you’ve added this information? I suppose algorithmically, so in this case, I’d argue it might be easier to review how you did it than the result, which would be impossible to verify manually
+> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+> @@ -36,7 +36,11 @@ buildNpmPackage (finalAttrs: {
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isDarwin cctools.libtool;
+>  
+> -  npmDepsHash = "sha256-DvQM9Kr9Hc7/1OEZadZ1GvpAjfRmbdIcA6UDuFBQ+vo=";
+> +  patches = [
+> +    ./npm-lock-fix-3.1.0.patch
 
-EDIT: woops, I see now that this is added to generate-packages.R! Then I wonder; perhaps this PR should focus on adding only this, and the licenses get added next time we bump the tree (which we’re doing currently)
+Done in c4e5debe78e7
