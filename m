@@ -1,22 +1,57 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: unbreak on Darwin
-Date: Mon, 13 Jul 2026 01:05:46 +0000
-Message-ID: <541182.rc3567523518@nixpkgs.nixlore.dev>
-In-Reply-To: <541182.rc3567164967@nixpkgs.nixlore.dev>
-References: <541182@nixpkgs.nixlore.dev> <541182.rc3567164967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] various: replace os.system with subprocess.run
+Date: Mon, 13 Jul 2026 01:06:23 +0000
+Message-ID: <541270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541182#discussion_r3567523518
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541270
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphviz/package.nix b/pkgs/by-name/gr/graphviz/package.nix
-> @@ -22,6 +22,7 @@
->    libxrender,
->    python3,
->    withXorg ? true,
-> +  withQuartz ? false,
+Recent update to python 3.14 has caused some nixos tests using `os.system` to fail.
 
-Already done and merged.
+I've replaced the failing items, internal usage, as well as patches we introduce in nixpkgs.
+
+Tested all of the nixos tests, except `usbrelay` because I don't have such a hardware.
+
+Known failure `nixosTests.ghostunnel-modular` fixed in https://github.com/NixOS/nixpkgs/pull/541269
+Known failures for modular services fix is here https://github.com/NixOS/nixpkgs/pull/540857
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  - no llms were used
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541270
+base-commit: ada2706fb8be0f4c8360344a2de0ec791f339d86
