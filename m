@@ -1,82 +1,15 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: afew: pkg_resource not found at run time
-Date: Mon, 13 Jul 2026 06:40:06 +0000
-Message-ID: <541332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.3.19 -> 0.3.20
+Date: Mon, 13 Jul 2026 06:40:34 +0000
+Message-ID: <541320.merged.1783924834@nixpkgs.nixlore.dev>
+In-Reply-To: <541320@nixpkgs.nixlore.dev>
+References: <541320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541332
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Describe the bug
-
-afew can be build but does not run.
-
-### Steps to reproduce
-
-`nix run nixpkgs#afew -- --help`
-
-### Expected behaviour
-
-Get help output from afew.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-~~~
-Traceback (most recent call last):
-  File "/nix/store/7s6l31136k35z4r1l1is1dkc5qlk2x4c-afew-3.0.1/bin/.afew-wrapped", line 6, in <module>
-    from afew.commands import main
-  File "/nix/store/7s6l31136k35z4r1l1is1dkc5qlk2x4c-afew-3.0.1/lib/python3.14/site-packages/afew/commands.py", line 11, in <module>
-    from afew.FilterRegistry import all_filters
-  File "/nix/store/7s6l31136k35z4r1l1is1dkc5qlk2x4c-afew-3.0.1/lib/python3.14/site-packages/afew/FilterRegistry.py", line 4, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-~~~
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.37, NixOS, 26.11 (Zokor), 26.11.20260705.d407951`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/ifpab9hxqmk2biwy594da8ipxzsp3y4s-source`
-
-### Notify maintainers
-
-@flokli
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/541332
+Merged into master as 242390848a1a26c779e4e2272fba6f59886584cb.
