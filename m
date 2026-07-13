@@ -1,412 +1,234 @@
 From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/speechd: add test for assertions and modules
-Date: Mon, 13 Jul 2026 17:57:35 +0000
-Message-ID: <541549.patch.6120dd3d2911@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/speechd: add mary submodule and test
+Date: Mon, 13 Jul 2026 17:57:36 +0000
+Message-ID: <541549.patch.f2ea0c4bb84d@nixpkgs.nixlore.dev>
 In-Reply-To: <541549@nixpkgs.nixlore.dev>
 References: <541549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541549/commits/6120dd3d291146f40364392da7946b72d21da1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541549/commits/f2ea0c4bb84d69dc34123e2e1f3dc1fd5bc01dc8
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Sonnet 4.6 Low
 ---
- nixos/tests/all-tests.nix           |   4 +
- nixos/tests/speechd/assertions.nix  | 174 ++++++++++++++++++++++++++++
- nixos/tests/speechd/default.nix     |  56 +++++++++
- nixos/tests/speechd/module-test.nix | 124 ++++++++++++++++++++
- 4 files changed, 358 insertions(+)
- create mode 100644 nixos/tests/speechd/assertions.nix
- create mode 100644 nixos/tests/speechd/default.nix
- create mode 100644 nixos/tests/speechd/module-test.nix
+ .../accessibility/speechd-modules/mary.nix    | 162 ++++++++++++++++++
+ .../services/accessibility/speechd.nix        |   1 +
+ nixos/tests/speechd/default.nix               |  22 +++
+ 3 files changed, 185 insertions(+)
+ create mode 100644 nixos/modules/services/accessibility/speechd-modules/mary.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f321b6872c5a..2c719e133706 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1574,6 +1574,10 @@ in
-   sonic-server = runTest ./sonic-server.nix;
-   spacecookie = runTest ./spacecookie.nix;
-   spark = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./spark { };
-+  speechd = import ./speechd/default.nix {
-+    inherit runTest;
-+    inherit (pkgs) lib pkgs;
-+  };
-   speedtest-tracker = runTest ./speedtest-tracker.nix;
-   spiped = runTest ./spiped.nix;
-   spire = runTest ./spire.nix;
-diff --git a/nixos/tests/speechd/assertions.nix b/nixos/tests/speechd/assertions.nix
+diff --git a/nixos/modules/services/accessibility/speechd-modules/mary.nix b/nixos/modules/services/accessibility/speechd-modules/mary.nix
 new file mode 100644
-index 000000000000..e701362c1a8c
+index 000000000000..e478b431d4da
 --- /dev/null
-+++ b/nixos/tests/speechd/assertions.nix
-@@ -0,0 +1,174 @@
-+{ lib, pkgs, ... }:
-+
-+let
-+  evalSpeechd =
-+    extraConfig:
-+    (import ../../lib/eval-config.nix {
-+      inherit lib;
-+      system = pkgs.stdenv.hostPlatform.system;
-+      modules = [
-+        extraConfig
-+        {
-+          fileSystems."/" = {
-+            device = "/dev/sda1";
-+            fsType = "ext4";
-+          };
-+          boot.loader.grub.device = "/dev/sda";
-+        }
-+      ];
-+    }).config;
-+
-+  hasFailingAssertion =
-+    needle: cfg: lib.any (a: !a.assertion && lib.hasInfix needle a.message) cfg.assertions;
-+
-+  allAssertionsPass =
-+    cfg:
-+    let
-+      failing = lib.filter (a: !a.assertion) cfg.assertions;
-+    in
-+    if failing == [ ] then
-+      true
-+    else
-+      lib.trace (lib.concatMapStringsSep "\n" (a: "FAILED ASSERTION: ${a.message}") failing) false;
-+
-+in
-+lib.runTests {
-+
-+  testCleanConfigHasNoAssertions = {
-+    expr = allAssertionsPass (evalSpeechd {
-+      services.speechd.enable = true;
-+    });
-+    expected = true;
-+  };
-+
-+  testDefaultModuleValidNoAssertion = {
-+    expr = allAssertionsPass (evalSpeechd {
-+      services.speechd = {
-+        enable = true;
-+        modules.pico.enable = true;
-+        defaultModule = "pico";
-+      };
-+    });
-+    expected = true;
-+  };
-+
-+  testModuleExtraModuleCollision = {
-+    expr = hasFailingAssertion "is a predefined module in `services.speechd" (evalSpeechd {
-+      services.speechd = {
-+        enable = true;
-+        extraModules.pico = "Debug 0";
-+      };
-+    });
-+    expected = true;
-+  };
-+
-+  testModuleExtraModuleCollisionEvenWhenEnabled = {
-+    expr = hasFailingAssertion "is a predefined module in `services.speechd" (evalSpeechd {
-+      services.speechd = {
-+        enable = true;
-+        modules.pico.enable = true;
-+        extraModules.pico = "Debug 0";
-+      };
-+    });
-+    expected = true;
-+  };
-+
-+  testModuleExtraConfigAddModuleCollisionWithEnabledModule = {
-+    expr =
-+      hasFailingAssertion ''services.speechd.extraConfig contains an AddModule directive for "''
-+        (evalSpeechd {
-+          services.speechd = {
-+            enable = true;
-+            modules.espeakNg.enable = true;
-+            extraConfig = ''
-+              AddModule "espeakNg" "sd_espeak-ng" "espeak-ng.conf"
-+            '';
-+          };
-+        });
-+    expected = true;
-+  };
-+
-+  testModuleExtraConfigAddModuleCollisionWithDisabledModule = {
-+    expr =
-+      hasFailingAssertion ''services.speechd.extraConfig contains an AddModule directive for "''
-+        (evalSpeechd {
-+          services.speechd = {
-+            enable = true;
-+            modules.pico.enable = false;
-+            extraConfig = ''
-+              AddModule "pico" "sd_pico"      "pico.conf"
-+            '';
-+          };
-+        });
-+    expected = true;
-+  };
-+
-+  testModuleExtraConfigAddModuleCollisionWithDisabledModuleExtraWhiteSpace = {
-+    expr =
-+      hasFailingAssertion ''services.speechd.extraConfig contains an AddModule directive for "''
-+        (evalSpeechd {
-+          services.speechd = {
-+            enable = true;
-+            modules.pico.enable = false;
-+            extraConfig = ''
-+              AddModule                       "pico" "sd_pico"      "pico.conf"
-+            '';
-+          };
-+        });
-+    expected = true;
-+  };
-+
-+  testModuleExtraConfigAddModuleCollisionWithExtraModule = {
-+    expr =
-+      hasFailingAssertion ''services.speechd.extraConfig contains an AddModule directive for "''
-+        (evalSpeechd {
-+          services.speechd = {
-+            enable = true;
-+            extraModules.myModules = ''Debug "1"'';
-+            extraConfig = ''
-+              AddModule "mymodules" "sd_generic"  "myModules.conf"
-+            '';
-+          };
-+        });
-+    expected = false;
-+  };
-+
-+  testDefaultModuleUnknown = {
-+    expr =
-+      hasFailingAssertion
-+        ''
-+          but it
-+          does not match the attribute name of an enabled module under
-+          services.speechd.modules, nor a key in services.speechd.extraModules.
-+        ''
-+        (evalSpeechd {
-+          services.speechd = {
-+            enable = true;
-+            defaultModule = "does-not-exist";
-+          };
-+        });
-+    expected = true;
-+  };
-+
-+  testUnrecognizedBackendName = {
-+    expr =
-+      hasFailingAssertion "services.speechd.modules contains unrecognized backend name(s):"
-+        (evalSpeechd {
-+          services.speechd = {
-+            enable = true;
-+            modules.doesNotExist.enable = true;
-+          };
-+        });
-+    expected = true;
-+  };
-+
-+  testExtraConfigLogLevelDirective = {
-+    expr = hasFailingAssertion "services.speechd.extraConfig contains a" (evalSpeechd {
-+      services.speechd = {
-+        enable = true;
-+        extraConfig = "LogLevel 5\n";
-+      };
-+    });
-+    expected = true;
-+  };
-+}
-diff --git a/nixos/tests/speechd/default.nix b/nixos/tests/speechd/default.nix
-new file mode 100644
-index 000000000000..eeef72bc5ba9
---- /dev/null
-+++ b/nixos/tests/speechd/default.nix
-@@ -0,0 +1,56 @@
++++ b/nixos/modules/services/accessibility/speechd-modules/mary.nix
+@@ -0,0 +1,162 @@
 +{
 +  lib,
 +  pkgs,
-+  runTest,
++  mkEnableOption,
++  mkOption,
++  mkExtraConfigOption,
++  ...
 +}:
 +{
++  type = lib.types.submodule {
++    options = {
++      enable = mkEnableOption "Mary text to speech output module";
 +
-+  # Assertion Tests
++      port = mkOption {
++        type = lib.types.port;
++        default = 59125;
++        description = ''
++          MaryTTS server port.
++
++          Set the {var}`GenericPortDependency`.
++        '';
++        example = 44545;
++      };
++
++      host = mkOption {
++        type = lib.types.str;
++        default = "localhost";
++        description = ''
++          MaryTTS server host address.
++
++          Sets the host in the {var}`GenericExecuteSynth` curl command.
++        '';
++        example = "192.168.1.10";
++      };
++
++      defaultVoice = mkOption {
++        type = lib.types.str;
++        default = "dfki-spike";
++        description = ''
++          Default MaryTTS voice to use.
++          Must match a voice name from an {var}`AddVoice` directive.
++
++          Sets {var}`DefaultVoice`.
++        '';
++        example = "cmu-slt";
++      };
++
++      debug = mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Enable debug output.
++        '';
++        example = true;
++      };
++
++      extraConfig = mkExtraConfigOption { };
++    };
++  };
++
++  displayName = "MaryTTS";
++  confFile = "mary-generic.conf";
++  generateEtc =
++    modCfg:
++    let
++      mktemp = "${pkgs.coreutils}/bin/mktemp";
++      curl = "${pkgs.curl}/bin/curl";
++      xxd = "${pkgs.tinyxxd}/bin/xxd";
++      tr = "${pkgs.coreutils}/bin/tr";
++      sed = "${pkgs.gnused}/bin/sed";
++      sox = "${pkgs.sox}/bin/sox";
++    in
++    lib.optionalAttrs modCfg.enable {
++      "speech-dispatcher/modules/mary.conf".text = ''
++        Debug ${if modCfg.debug then "1" else "0"}
++
++        GenericExecuteSynth "tmp=$(${mktemp} --suffix=.wav) && \
++        ${curl} \"http://${modCfg.host}:${toString modCfg.port}/process?INPUT_TEXT=`printf %s \'$DATA\' | ${xxd} -plain | \
++        ${tr} -d '\\n' | ${sed} 's/\\\(..\\\)/%\\\1/g'`&INPUT_TYPE=TEXT&OUTPUT_TYPE=AUDIO&AUDIO=WAVE_FILE&LOCALE=$LANGUAGE&VOICE=$VOICE\" | \
++        ${sox} -v $VOLUME \"$tmp\" tempo $RATE pitch $PITCH norm && $PLAY_COMMAND \"$tmp\"; \
++        rm -f \"$tmp\""
++
++        GenericCmdDependency "${curl}"
++        GenericPortDependency ${toString modCfg.port}
++        GenericSoundIconFolder "${pkgs.sound-icons}/share/sounds/sound-icons/"
++
++        GenericPunctNone ""
++        GenericPunctSome "--punct=\"()[]{};:\""
++        GenericPunctMost "--punct=\"()[]{};:\""
++        GenericPunctAll "--punct"
++
++        GenericLanguage  "en" "en_GB" "utf-8"
++        GenericLanguage  "en" "en_US" "utf-8"
++
++        GenericDefaultCharset "utf-8"
++
++        #English GB
++        AddVoice        "en_GB"    "MALE1"         "dfki-spike"
++        AddVoice        "en_GB"    "FEMALE1"       "dfki-prudence"
++        AddVoice        "en_GB"    "CHILD_FEMALE"  "dfki-poppy"
++        AddVoice        "en_GB"    "MALE2"         "dfki-obadiah"
++
++        #English US
++        AddVoice        "en_US"    "MALE1"         "cmu-bdl"
++        AddVoice        "en_US"    "MALE2"         "cmu-rms"
++        AddVoice        "en_US"    "FEMALE1"       "cmu-slt"
++
++        #German
++        AddVoice        "de"    "MALE1"         "dfki-pavoque-styles"
++        AddVoice        "de"    "FEMALE1"       "bits1"
++        AddVoice        "de"    "MALE2"         "bits2"
++        AddVoice        "de"    "MALE3"         "bits3"
++        AddVoice        "de"    "FEMALE2"       "bits4"
++        AddVoice        "de"    "MALE4"         "dfki-pavoque-neutral"
++
++        #Turkish
++        AddVoice        "tr"    "MALE1"         "dfki-ot"
++
++        #French
++        AddVoice        "fr"    "FEMALE1"       "upmc-jessica"
++        AddVoice        "fr"    "MALE1"         "upmc-pierre"
++        AddVoice        "fr"    "FEMALE2"       "enst-camille"
++        AddVoice        "fr"    "MALE2"         "enst-dennys-hsmm"
++
++        #Telugu
++        AddVoice        "te"    "FEMALE1"       "cmu-nk-hsmm"
++
++        #Italian
++        AddVoice        "it"    "FEMALE1"       "istc-lucia-hsmm"
++
++        DefaultVoice ${modCfg.defaultVoice}
++
++        GenericRateAdd          1
++        GenericPitchAdd         1
++        GenericVolumeAdd        1
++
++        GenericRateMultiply     1
++        GenericPitchMultiply 750
++        GenericVolumeMultiply 2
++
++        GenericRateForceInteger     0
++        GenericPitchForceInteger    1
++        GenericVolumeForceInteger   0
++      ''
++      + "\n"
++      + modCfg.extraConfig;
++    };
++
 +  assertions =
-+    let
-+      failures = import ./assertions.nix { inherit lib pkgs; };
-+      checked = lib.debug.throwTestFailures { inherit failures; };
-+    in
-+    builtins.seq checked (pkgs.runCommand "speechd-assertions-test" { } "touch $out");
-+
-+  # Modules tests
-+  # keep-sorted start block=yes case=no
-+  espeakNg = runTest (
-+    import ./module-test.nix {
-+      inherit lib;
-+      defaultModule = "espeakNg";
-+      moduleConfig.debug = true;
-+    }
-+  );
-+  # FIXME uncomment when MBROLA voices are fixed in eSpeak
-+  # https://github.com/NixOS/nixpkgs/pull/541467
-+  # espeakNgMbrola = runTest (
-+  #   import ./module-test.nix {
-+  #     inherit lib;
-+  #     defaultModule = "espeakNg";
-+  #     moduleConfig = {
-+  #       debug = true;
-+  #       mbrola = true;
-+  #       mbrolaVoices = [
-+  #         "us1"
-+  #         "en1"
-+  #       ];
-+  #     };
-+  #   }
-+  # );
-+  flite = runTest (
-+    import ./module-test.nix {
-+      inherit lib;
-+      defaultModule = "flite";
-+      moduleConfig.debug = true;
-+    }
-+  );
-+  pico = runTest (
-+    import ./module-test.nix {
-+      inherit lib;
-+      defaultModule = "pico";
-+      moduleConfig.debug = true;
-+    }
-+  );
-+  # keep-sorted end
-+}
-diff --git a/nixos/tests/speechd/module-test.nix b/nixos/tests/speechd/module-test.nix
-new file mode 100644
-index 000000000000..3197e1106801
---- /dev/null
-+++ b/nixos/tests/speechd/module-test.nix
-@@ -0,0 +1,124 @@
-+{
-+  lib,
-+  defaultModule,
-+  moduleConfig ? { },
-+  otherModules ? { },
-+  extraModulesConfig ? { },
-+  extraConfigLines ? "",
-+  extraChecks ? "",
-+  audioOutputMethod ? [ "libao" ],
-+  extraNodeConfig ? { },
-+}:
-+{
-+  name = "speechd-${defaultModule}-${lib.concatStringsSep "-" audioOutputMethod}";
-+
-+  nodes.machine =
-+    { config, pkgs, ... }:
-+    lib.recursiveUpdate {
-+      boot.kernelModules = [ "snd-aloop" ];
-+
-+      services.speechd = {
-+        enable = true;
-+        modules =
-+          otherModules
-+          // lib.optionalAttrs (moduleConfig != null) {
-+            ${defaultModule} = {
-+              enable = true;
-+            }
-+            // moduleConfig;
-+          };
-+        extraModules = extraModulesConfig;
-+        defaultModule = defaultModule;
-+        audioOutputMethod = audioOutputMethod;
-+        logLevel = 5;
-+        logDir = "/tmp/speech-debug";
-+        extraConfig = extraConfigLines;
++    modCfg:
++    lib.mapAttrsToList
++      (directive: option: {
++        assertion = !(lib.hasInfix directive modCfg.extraConfig);
++        message = ''
++          `services.speechd.modules.mary.extraConfig` contains an ${directive} directive.
++          Use `services.speechd.modules.mary.${option}` instead.
++        '';
++      })
++      {
++        GenericPortDependency = "port";
 +      };
-+
-+      environment.systemPackages = [
-+        pkgs.alsa-utils
-+      ];
-+
-+      users.users.machine = {
-+        isNormalUser = true;
-+        linger = true;
-+        password = "machine";
-+      };
-+    } extraNodeConfig;
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      logDir = nodes.machine.services.speechd.logDir;
-+    in
-+    ''
-+      import re
-+
-+      machine.start()
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.systemctl("reset-failed speech-dispatcher.service", "machine")
-+      machine.systemctl("start speech-dispatcher.service", "machine")
-+      machine.wait_for_unit("speech-dispatcher.service", "machine")
-+
-+      # --- Module test ---
-+      machine.wait_until_succeeds(
-+        "su - machine -c 'XDG_RUNTIME_DIR=/run/user/1000 spd-say -O | grep -q \"${defaultModule}\"'",
-+        timeout=30,
-+      )
-+
-+      # --- Log directory and Catch Start ---
-+      machine.succeed("test -d ${logDir}")
-+      machine.succeed("test -n \"$(ls ${logDir})\"")
-+
-+      # --- Sound Icons Test ---
-+      machine.execute("arecord -D hw:Loopback,1,0 -f S16_LE -r 16000 -c 1 -d 5 /tmp/sound-icon-out.wav &")
-+      machine.sleep(1)
-+      status, out = machine.execute(
-+        "su - machine -c 'XDG_RUNTIME_DIR=/run/user/1000 spd-say -I message' 2>&1"
-+      )
-+      print(f"sound_icon exit={status}\n{out}")
-+      machine.sleep(2)
-+      icon_size = int(machine.succeed("stat -c %s /tmp/sound-icon-out.wav").strip())
-+      assert icon_size > 1_000, f"sound icon produced no audio: {icon_size} bytes"
-+
-+      # --- Audio output test ---
-+      machine.execute("arecord -D hw:Loopback,1,0 -f S16_LE -r 16000 -c 1 -d 10 /tmp/spd-out.wav &")
-+      machine.sleep(1)
-+
-+      machine.wait_until_succeeds("su - machine -c \"XDG_RUNTIME_DIR=/run/user/1000 spd-say -o ${defaultModule} -w 'Test a single sentence.'\"",
-+        timeout=30,
-+      )
-+      machine.wait_until_succeeds("su - machine -c \"XDG_RUNTIME_DIR=/run/user/1000 spd-say -o ${defaultModule} -w 'Test from Speech Dispatcher via ${defaultModule}. Second sentence.'\"",
-+        timeout=30,
-+      )
-+      machine.sleep(2)
-+      spd_size = int(machine.succeed("stat -c %s /tmp/spd-out.wav").strip())
-+      assert spd_size > 100_000, f"spd→${defaultModule} WAV too small, likely no audio: {spd_size} bytes"
-+
-+      # --- Rate / pitch / volume options ---
-+      machine.succeed("su - machine -c \"XDG_RUNTIME_DIR=/run/user/1000 spd-say -o ${defaultModule} -r 50 -w 'Fast speech rate test.'\"")
-+      machine.succeed("su - machine -c \"XDG_RUNTIME_DIR=/run/user/1000 spd-say -o ${defaultModule} -r -50 -w 'Slow speech rate test.'\"")
-+      machine.succeed("su - machine -c \"XDG_RUNTIME_DIR=/run/user/1000 spd-say -o ${defaultModule} -p 50 -w 'High pitch test.'\"")
-+      machine.succeed("su - machine -c \"XDG_RUNTIME_DIR=/run/user/1000 spd-say -o ${defaultModule} -i 50 -w 'High volume test.'\"")
-+
-+      # --- Log directory and content ---
-+      machine.succeed("test -d ${logDir}")
-+      machine.succeed("test -n \"$(ls ${logDir})\"")
-+      machine.succeed("ls ${logDir}/${defaultModule}.log")
-+
-+      # --- No fatal errors in journal ---
-+      journal = machine.succeed("su - machine -c 'journalctl --user --no-pager -o cat'")
-+      pattern = re.compile(
-+        r"Unknown Config-Option|Could not initialize engine|has no voice|"
-+        r"Failed to set synthesis voice|Failed to set punctuation list|FATAL|core dumped",
-+        re.IGNORECASE,
-+      )
-+      matches = [line for line in journal.splitlines() if pattern.search(line)]
-+      if matches:
-+        print("Found problem lines:\n" + "\n".join(matches))
-+        raise AssertionError("Found error patterns in journal")
-+
-+      ${extraChecks}
-+    '';
 +}
+diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
+index 320ed7c76ca0..efe25fdb056d 100644
+--- a/nixos/modules/services/accessibility/speechd.nix
++++ b/nixos/modules/services/accessibility/speechd.nix
+@@ -82,6 +82,7 @@ let
+             # keep-sorted start case=no
+             espeakNg = "espeak-ng";
+             flite = "flite";
++            mary = "mary";
+             pico = "pico";
+             #keep-sorted end
+           };
+diff --git a/nixos/tests/speechd/default.nix b/nixos/tests/speechd/default.nix
+index eeef72bc5ba9..8c75930fca2d 100644
+--- a/nixos/tests/speechd/default.nix
++++ b/nixos/tests/speechd/default.nix
+@@ -45,6 +45,28 @@
+       moduleConfig.debug = true;
+     }
+   );
++  mary = runTest (
++    import ./module-test.nix {
++      inherit lib;
++      defaultModule = "mary";
++      moduleConfig = {
++        debug = true;
++        port = 5646;
++      };
++      extraNodeConfig = {
++        services.marytts = {
++          enable = true;
++          port = 5646;
++          voices = [
++            (pkgs.fetchzip {
++              url = "https://github.com/marytts/voice-bits1-hsmm/releases/download/v5.2/voice-bits1-hsmm-5.2.zip";
++              hash = "sha256-1nK+qZxjumMev7z5lgKr660NCKH5FDwvZ9sw/YYYeaA=";
++            })
++          ];
++        };
++      };
++    }
++  );
+   pico = runTest (
+     import ./module-test.nix {
+       inherit lib;
