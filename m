@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.filelock: 3.29.5 -> 3.29.7
-Date: Mon, 13 Jul 2026 09:36:48 +0000
-Message-ID: <541370.patch.8f5a762c165a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.tomli: 2.4.0 -> 2.4.1
+Date: Mon, 13 Jul 2026 09:36:49 +0000
+Message-ID: <541370.patch.bff1f2f8a4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/8f5a762c165a46621f9e4d71b696f385641015a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/bff1f2f8a4cd23985db0f6110c31c106db969489
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/filelock/releases/tag/3.29.7
+https://github.com/hukkin/tomli/compare/2.4.0...2.4.1
 ---
- pkgs/development/python-modules/filelock/default.nix | 4 ++--
+ pkgs/development/python-modules/tomli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-index 94ff66aa5620..c56a4991a173 100644
---- a/pkgs/development/python-modules/filelock/default.nix
-+++ b/pkgs/development/python-modules/filelock/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
+index a57cddde1f7e..be5af903241f 100644
+--- a/pkgs/development/python-modules/tomli/default.nix
++++ b/pkgs/development/python-modules/tomli/default.nix
+@@ -14,14 +14,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "filelock";
--  version = "3.29.5";
-+  version = "3.29.7";
+ buildPythonPackage rec {
+   pname = "tomli";
+-  version = "2.4.0";
++  version = "2.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "filelock";
-     tag = finalAttrs.version;
--    hash = "sha256-rpkRk3SwpUWNdjyLCk6FMwNvEhHMSOKWnn096thkhWE=";
-+    hash = "sha256-sRJQa7vmMf9aWXT5QdYAZQHM0oIFFZM9P2tQ2x5T79Y=";
+     owner = "hukkin";
+     repo = "tomli";
+     rev = version;
+-    hash = "sha256-PVYwCUGQSuCe5WMeOBJpGXiJ4keVllzg9H3y+Il+Nr8=";
++    hash = "sha256-MBcmp0SeK/wum3c2c/eu8VEofXDguolHI30QwKahAGE=";
    };
  
-   build-system = [
+   nativeBuildInputs = [ flit-core ];
