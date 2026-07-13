@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spruce: 1.35.9 -> 1.35.11
-Date: Mon, 13 Jul 2026 11:26:20 +0000
-Message-ID: <541404.patch.66bb3089db92@nixpkgs.nixlore.dev>
-In-Reply-To: <541404@nixpkgs.nixlore.dev>
-References: <541404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.8.0 -> 1.8.1
+Date: Mon, 13 Jul 2026 11:28:26 +0000
+Message-ID: <541340.c4957452830@nixpkgs.nixlore.dev>
+In-Reply-To: <541340@nixpkgs.nixlore.dev>
+References: <541340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541404/commits/66bb3089db9200d592727749a498f5a7d6e74073
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541340#issuecomment-4957452830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spruce/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@scvalex wants to merge this PR.
 
-diff --git a/pkgs/by-name/sp/spruce/package.nix b/pkgs/by-name/sp/spruce/package.nix
-index 28abce9ea403..c1664e82c17a 100644
---- a/pkgs/by-name/sp/spruce/package.nix
-+++ b/pkgs/by-name/sp/spruce/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spruce";
--  version = "1.35.9";
-+  version = "1.35.11";
- 
-   src = fetchFromGitHub {
-     owner = "geofffranks";
-     repo = "spruce";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WxFheR0p2rAniXGwM703vPpOem5a8wJ1r/dBgqOwXDQ=";
-+    hash = "sha256-HejGA21Mm8yNvCoVJkwp+Uld3sfwtufyx/yH1xOGbgE=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: scvalex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: scvalex is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
