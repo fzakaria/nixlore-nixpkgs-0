@@ -1,15 +1,15 @@
-From: "RohanHart" <RohanHart@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: 6.7.5.6891 -> 7.0.0.1666 , drop maintainership
-Date: Mon, 13 Jul 2026 09:34:44 +0000
-Message-ID: <509222.c4956526924@nixpkgs.nixlore.dev>
-In-Reply-To: <509222@nixpkgs.nixlore.dev>
-References: <509222@nixpkgs.nixlore.dev>
+Subject: Re: gotools: collision with gopls with modernize
+Date: Mon, 13 Jul 2026 10:01:35 +0000
+Message-ID: <509480.c4956757817@nixpkgs.nixlore.dev>
+In-Reply-To: <509480@nixpkgs.nixlore.dev>
+References: <509480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509222#issuecomment-4956526924
-X-GitHub-Login: RohanHart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509480#issuecomment-4956757817
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this upgrade the calendar sync works again. Thanks Yarny0!
+This seems to be fixed already, possibly by last release of `gopls` (at least on `unstable`).
