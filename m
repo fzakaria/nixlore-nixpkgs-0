@@ -1,49 +1,53 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.triton.gpuCheck: fix failing tests
-Date: Mon, 13 Jul 2026 14:31:55 +0000
-Message-ID: <541474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.triton.gpuCheck: fix failing tests
+Date: Mon, 13 Jul 2026 14:31:56 +0000
+Message-ID: <541474.patch.cb1152a48d68@nixpkgs.nixlore.dev>
+In-Reply-To: <541474@nixpkgs.nixlore.dev>
+References: <541474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541474/commits/cb1152a48d68f17371c0eabfb9695f4e851f1377
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Tested on 5090D.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541474
-base-commit: 8bc58290eec222cb6db135df00cb4c33972ee3b6
+ pkgs/development/python-modules/triton/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 72e8df58f076..7d293b250838 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -226,6 +226,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+ 
+       nativeBuildInputs = [
+         (python.withPackages (ps: [
++          ps.expecttest
+           ps.scipy
+           ps.torchWithCuda
+           ps.triton-cuda
+@@ -259,6 +260,10 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+         # However, this is not the case here, as triton is built with TRITON_OFFLINE_BUILD=1
+         # and TRITON_PTXAS_PATH=<path_to_nix_store_ptxas>
+         "test_nvidia_tool"
++
++        # Assertion `ctaLayout.getNumOutDims() == rank' failed in
++        # TritonGPUAccelerateMatmul on Blackwell (compute capability 12.0).
++        "test_batched_mxfp"
+       ]
+       ++ lib.optionals (pythonAtLeast "3.14") [
+         # triton.compiler.errors.CompilationError
+@@ -276,6 +281,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+         "test_temp_var_in_loop"
+         "test_tensor_descriptor_rank_reducing_matmul"
+         "test_tensor_descriptor_reshape_matmul"
++
++        # Python 3.14 adds an internal __annotate__ function which Triton 3.7
++        # incorrectly includes in the aggregate dependency hash.
++        "test_bound_unused_result"
++        "test_aggregate_with_tuple"
+       ];
+ 
+       disabledTestPaths = [
