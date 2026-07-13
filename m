@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfr: 0.9.20 -> 0.9.21
-Date: Mon, 13 Jul 2026 18:57:17 +0000
-Message-ID: <540581.merged.1783969037@nixpkgs.nixlore.dev>
-In-Reply-To: <540581@nixpkgs.nixlore.dev>
-References: <540581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parca-agent: 0.48.0 -> 0.49.0
+Date: Mon, 13 Jul 2026 18:57:42 +0000
+Message-ID: <540700.r4687834756@nixpkgs.nixlore.dev>
+In-Reply-To: <540700@nixpkgs.nixlore.dev>
+References: <540700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540581
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540700#pullrequestreview-4687834756
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deb5f321fce5bb58ead3cd78c1a2b2ace872b4d0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
