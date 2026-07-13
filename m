@@ -1,28 +1,61 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [release-26.05] codechecker: 6.24.0 -> 6.28.0
-Date: Mon, 13 Jul 2026 19:31:38 +0000
-Message-ID: <541569.c4961820174@nixpkgs.nixlore.dev>
-In-Reply-To: <541569@nixpkgs.nixlore.dev>
-References: <541569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3packages.mutf8:_1.0.6_=E2=86=92_1.1.1?=
+Date: Mon, 13 Jul 2026 19:31:47 +0000
+Message-ID: <541572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541569#issuecomment-4961820174
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541572
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 541569 --extra-nixpkgs-config '{  }'`
-Commit: `1ec7d6fce49efbaebb94305e3eaf052ae82f90fb`
+### Package name
+
+python3packages.mutf8
+
+### Upstream version
+
+1.1.1
+
+### Nixpkgs version
+
+1.0.6
+
+### Changelog
+
+https://github.com/TkTech/mutf8/releases#release-v1.1.0
+
+### Additional context
+
+version 1.1.0 (version 1.1.1 is identical except for binary wheels for some platforms) fixes some longstanding issues with surrogate pair encoding/decoding
+
+### Notify maintainers
+
+@fabaff 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- codechecker
-- codechecker.dist
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541572
