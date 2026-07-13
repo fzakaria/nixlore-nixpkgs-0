@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: require big-parallel to fix build
-Date: Mon, 13 Jul 2026 11:29:14 +0000
-Message-ID: <541088.c4957458817@nixpkgs.nixlore.dev>
-In-Reply-To: <541088@nixpkgs.nixlore.dev>
-References: <541088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: 2.8.0 -> 2.9.1
+Date: Mon, 13 Jul 2026 11:30:07 +0000
+Message-ID: <541401.c4957465837@nixpkgs.nixlore.dev>
+In-Reply-To: <541401@nixpkgs.nixlore.dev>
+References: <541401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541088#issuecomment-4957458817
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541401#issuecomment-4957465837
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Space issues on x86_64-linux builds should be fixed by https://github.com/NixOS/infra/commit/b03f5e332d7d296c742b23696a9c371a91c37747.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541401`
+Commit: `bce4345b5052a97aabb427e6a7bedceb1b7d8d77`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plezy
