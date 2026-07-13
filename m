@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] prettier: use pnpm_10
-Date: Mon, 13 Jul 2026 11:04:25 +0000
-Message-ID: <540892.r4684098167@nixpkgs.nixlore.dev>
-In-Reply-To: <540892@nixpkgs.nixlore.dev>
-References: <540892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberstrike: 1.1.14 -> 1.1.15
+Date: Mon, 13 Jul 2026 11:09:13 +0000
+Message-ID: <540963.merged.1783940953@nixpkgs.nixlore.dev>
+In-Reply-To: <540963@nixpkgs.nixlore.dev>
+References: <540963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540892#pullrequestreview-4684098167
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540963
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into master as 737031eb223a0b8ebe1bacefd7e4838b141c202c.
