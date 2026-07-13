@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netwatch: 0.25.8 -> 0.26.1
-Date: Mon, 13 Jul 2026 20:37:35 +0000
-Message-ID: <541450.merged.1783975055@nixpkgs.nixlore.dev>
-In-Reply-To: <541450@nixpkgs.nixlore.dev>
-References: <541450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wappalyzergo: 0.2.87 -> 0.2.89
+Date: Mon, 13 Jul 2026 20:37:46 +0000
+Message-ID: <541525.r4688557532@nixpkgs.nixlore.dev>
+In-Reply-To: <541525@nixpkgs.nixlore.dev>
+References: <541525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541525#pullrequestreview-4688557532
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4718dbab5b2c340934b28f11e47a8502a4849805.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
