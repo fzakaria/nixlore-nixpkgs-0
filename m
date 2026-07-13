@@ -1,55 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.invoke: 2.2.1 -> 3.0.3
-Date: Mon, 13 Jul 2026 09:36:55 +0000
-Message-ID: <541370.patch.cad7f57ac36c@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.pytest-rerunfailures: 16.3 -> 16.4
+Date: Mon, 13 Jul 2026 09:36:56 +0000
+Message-ID: <541370.patch.69745b3092eb@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/cad7f57ac36c7275efb2fd27af7ced7fca7a1840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/69745b3092ebec9277809e675b8f87701ef60f3b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.pyinvoke.org/changelog.html#3.0.3
+https://github.com/pytest-dev/pytest-rerunfailures/blob/16.4/CHANGES.rst
 ---
- pkgs/development/python-modules/invoke/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/pytest-rerunfailures/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
-index 77f77a7e47ad..78e5f7156356 100644
---- a/pkgs/development/python-modules/invoke/default.nix
-+++ b/pkgs/development/python-modules/invoke/default.nix
-@@ -3,23 +3,28 @@
-   bash,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   stdenv,
- }:
+diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+index 7f681df0ce46..373a009ab113 100644
+--- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
++++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "invoke";
--  version = "2.2.1";
--  format = "setuptools";
-+  version = "3.0.3";
-+  pyproject = true;
+   pname = "pytest-rerunfailures";
+-  version = "16.3";
++  version = "16.4";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UVv0m0pIkyt5sCRZA0jaIvOcSULf+ZGtH7i4uuob5wc=";
-+    hash = "sha256-Q3tqYiIjgkOAv7TmT2EnEaa2SMeV9WXvyGJa9m+1fww=";
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = "pytest-rerunfailures";
+     tag = version;
+-    hash = "sha256-T4l4AoUHvT6GjHyRK2TA3vPTxRicZ5pvgFgDtbkOGMw=";
++    hash = "sha256-wdUNGc50Yqrctc8OXBmgRwmHVjSeOq+ADRYcLtKSraM=";
    };
  
-   postPatch = ''
-     sed -e 's|/bin/bash|${bash}/bin/bash|g' -i invoke/config.py
-   '';
- 
-+  build-system = [
-+    setuptools
-+  ];
-+
-   # errors with vendored libs
-   doCheck = false;
- 
+   build-system = [ setuptools ];
