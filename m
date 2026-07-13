@@ -1,76 +1,51 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdris2-rs: 1.1.1 -> 1.1.2
-Date: Mon, 13 Jul 2026 12:17:02 +0000
-Message-ID: <541329.c4957844464@nixpkgs.nixlore.dev>
-In-Reply-To: <541329@nixpkgs.nixlore.dev>
-References: <541329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubeshark: fix homepage
+Date: Mon, 13 Jul 2026 12:20:34 +0000
+Message-ID: <541426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541329#issuecomment-4957844464
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541426
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Closes #541360
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+The homepage changed two times, once to [kubehq.com](https://redirect.github.com/kubeshark/kubeshark/commit/49311168811a415bd682e4b95709214b5afa7edf), another to [kubeshark.com](https://redirect.github.com/kubeshark/kubeshark/commit/77d16e73e87d5529de957e6c5c9ba875f27a2c9f)
 
-Command: `nixpkgs-review pr 541329`
-Commit: [`81838fb3b7e93cec09790eb02f1a4ec2dac9ca84`](https://github.com/NixOS/nixpkgs/commit/81838fb3b7e93cec09790eb02f1a4ec2dac9ca84) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81838fb3b7e93cec09790eb02f1a4ec2dac9ca84..pull/541329/head))
-Merge: [`d957ffe8bcef97130eeea1b7b54d95807e1d7cb2`](https://github.com/NixOS/nixpkgs/commit/d957ffe8bcef97130eeea1b7b54d95807e1d7cb2)
+## Things done
 
-Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/29248767395/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
-  ' \
-  /nix/store/y9wml3rs2n0ipkbdf5hmln301hpqws7r-mpdris2-rs-1.1.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
-  ' \
-  /nix/store/z2v9cpdypkafqccviybd2f8k1r4x26dd-mpdris2-rs-1.1.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://acidbong.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    acidbong.cachix.org-1:ycS7jRCupEvvQRTlKcB4mjtCYUSlhioNQNwmrPs3E84=
-  ' \
-  /nix/store/ka2zky1n4gpqbs3km0mbbiaw96isgfjg-mpdris2-rs-1.1.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpdris2-rs
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpdris2-rs
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- mpdris2-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/541426
+base-commit: 4a454c41b6bf25ded64e16f32fe0934ada4ee256
