@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karmor: 1.4.7 -> 1.4.9
-Date: Mon, 13 Jul 2026 19:46:36 +0000
-Message-ID: <541033.merged.1783971996@nixpkgs.nixlore.dev>
-In-Reply-To: <541033@nixpkgs.nixlore.dev>
-References: <541033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ov: 0.51.1 -> 0.54.0, adopt
+Date: Mon, 13 Jul 2026 19:51:47 +0000
+Message-ID: <540981.merged.1783972307@nixpkgs.nixlore.dev>
+In-Reply-To: <540981@nixpkgs.nixlore.dev>
+References: <540981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541033
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540981
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 155276d5fe6ed7ad2108491f51b50075b10f2029.
+Merged into master as 5d6a0bdcd9d4f9033080d8760c2e63691fc03497.
