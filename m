@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-ui-canonical: Use stdenvNoCC
-Date: Mon, 13 Jul 2026 23:56:09 +0000
-Message-ID: <541599.merged.1783986969@nixpkgs.nixlore.dev>
-In-Reply-To: <541599@nixpkgs.nixlore.dev>
-References: <541599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noti: fix build on Darwin
+Date: Mon, 13 Jul 2026 23:57:08 +0000
+Message-ID: <541626.c4964000653@nixpkgs.nixlore.dev>
+In-Reply-To: <541626@nixpkgs.nixlore.dev>
+References: <541626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541599
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541626#issuecomment-4964000653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b8e8bcf13db134812e7a06b2525805d86c8fa7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7228
