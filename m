@@ -1,89 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/frigate: harden runtime execution environment
-Date: Mon, 13 Jul 2026 13:03:06 +0000
-Message-ID: <541441.patch.b453b6ed6cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.filterpy: fix scipy 1.12 deprecation warnings
+Date: Mon, 13 Jul 2026 13:03:07 +0000
+Message-ID: <541441.patch.182e420eccd4@nixpkgs.nixlore.dev>
 In-Reply-To: <541441@nixpkgs.nixlore.dev>
 References: <541441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541441/commits/b453b6ed6cfea9b0a2f3df740be00ee06a8f362c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541441/commits/182e420eccd48bea2deb5d7ff9cb450b920a2b85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/video/frigate.nix | 44 ++++++++++++++++++++++++
- nixos/tests/frigate.nix                  |  2 ++
- 2 files changed, 46 insertions(+)
+ .../python-modules/filterpy/default.nix            |  7 ++++++-
+ .../filterpy/scipy-1.12-deprecation.patch          | 14 ++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index c358f0cd63b2..6ee20f7cf582 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -792,9 +792,53 @@ in
+diff --git a/pkgs/development/python-modules/filterpy/default.nix b/pkgs/development/python-modules/filterpy/default.nix
+index 110d3b136b0d..c5417046b1f6 100644
+--- a/pkgs/development/python-modules/filterpy/default.nix
++++ b/pkgs/development/python-modules/filterpy/default.nix
+@@ -24,7 +24,12 @@ buildPythonPackage {
+     hash = "sha256-KuuVu0tqrmQuNKYmDmdy+TU6BnnhDxh4G8n9BGzjGag=";
+   };
  
-         # Sockets/IPC
-         RuntimeDirectory = "frigate";
-+        RemoveIPC = true;
+-  patches = [ ./numpy-2.4-compat.patch ];
++  patches = [
++    ./numpy-2.4-compat.patch
++
++    # https://github.com/rlabbe/filterpy/pull/331
++    ./scipy-1.12-deprecation.patch
++  ];
  
-         # Reduce visible process scope to cgroup
-         ProtectProc = "invisible";
-+
-+        # Allow wide /proc inspection, e.g. for cpuinfo
-+        ProcSubset = "all";
-+
-+        # Protect various system locations/interfaces
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectSystem = "strict";
-+
-+        # No JIT compilation
-+        MemoryDenyWriteExecute = true;
-+
-+        # No ABI personality changes
-+        LockPersonality = true;
-+
-+        # Only IP/Unix sockets
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+
-+        # Deny namespace creation
-+        RestrictNamespaces = true;
-+
-+        # No privilege escalation
-+        NoNewPrivileges = true;
-+        RestrictSUIDSGID = true;
-+
-+        # No realtime schedulign
-+        RestrictRealtime = true;
-+
-+        # Restrict allowed syscalls
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-       };
-     };
+   build-system = [ setuptools ];
  
-diff --git a/nixos/tests/frigate.nix b/nixos/tests/frigate.nix
-index 10712387f421..ca6fc5a5c621 100644
---- a/nixos/tests/frigate.nix
-+++ b/nixos/tests/frigate.nix
-@@ -77,5 +77,7 @@
- 
-     # wait for a recording to appear
-     machine.wait_for_file("/var/cache/frigate/test@*.mp4")
-+
-+    machine.log(machine.execute("systemd-analyze security frigate.service | grep -v ✓")[1])
-   '';
- }
+diff --git a/pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch b/pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch
+new file mode 100644
+index 000000000000..ef26dbefafa2
+--- /dev/null
++++ b/pkgs/development/python-modules/filterpy/scipy-1.12-deprecation.patch
+@@ -0,0 +1,14 @@
++diff --git a/filterpy/discrete_bayes/discrete_bayes.py b/filterpy/discrete_bayes/discrete_bayes.py
++index 084ba8c..c465835 100644
++--- a/filterpy/discrete_bayes/discrete_bayes.py
+++++ b/filterpy/discrete_bayes/discrete_bayes.py
++@@ -19,8 +19,7 @@ from __future__ import (absolute_import, division, print_function,
++                         unicode_literals)
++ 
++ import numpy as np
++-from scipy.ndimage.filters import convolve
++-from scipy.ndimage.interpolation import shift
+++from scipy.ndimage import convolve, shift
++ 
++ 
++ def normalize(pdf):
