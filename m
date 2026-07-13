@@ -1,33 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.roman-numerals: ignore pytest10 deprecations
-Date: Mon, 13 Jul 2026 09:36:11 +0000
-Message-ID: <541370.patch.32d47ec38b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.infrared-protocols: relax setuptools constraint
+Date: Mon, 13 Jul 2026 09:36:12 +0000
+Message-ID: <541370.patch.b82555212853@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/32d47ec38b194b32d26dfef4a7cc84be53d60f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/b82555212853eedf9562d4c59bfd0f629e9d2a53
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/roman-numerals/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/infrared-protocols/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/roman-numerals/default.nix b/pkgs/development/python-modules/roman-numerals/default.nix
-index 0360ef4b7909..c16b1d37c17f 100644
---- a/pkgs/development/python-modules/roman-numerals/default.nix
-+++ b/pkgs/development/python-modules/roman-numerals/default.nix
-@@ -24,6 +24,10 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/infrared-protocols/default.nix b/pkgs/development/python-modules/infrared-protocols/default.nix
+index 839e13159529..5654af041975 100644
+--- a/pkgs/development/python-modules/infrared-protocols/default.nix
++++ b/pkgs/development/python-modules/infrared-protocols/default.nix
+@@ -18,6 +18,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-6kyb0a0cCwVSS4evDGg0Z7wLGhDUHnLeXUJ9PW+fhHk=";
+   };
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pytestFlags = [
-+    "-Wignore::pytest.PytestRemovedIn10Warning"
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=78.1.1,<83.0" setuptools
++  '';
 +
-   pythonImportsCheck = [ "roman_numerals" ];
+   build-system = [ setuptools ];
  
-   meta = {
+   pythonImportsCheck = [ "infrared_protocols" ];
