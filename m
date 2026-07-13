@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hansdeutsch" <hansdeutsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pam: remove explicit hardcoded yescrypt
-Date: Mon, 13 Jul 2026 18:11:24 +0000
-Message-ID: <541548.reopened.1783966284@nixpkgs.nixlore.dev>
-In-Reply-To: <541548@nixpkgs.nixlore.dev>
-References: <541548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix typo in platform notes regarding target platform
+Date: Mon, 13 Jul 2026 18:11:56 +0000
+Message-ID: <541555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541548
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541555
+X-GitHub-Login: hansdeutsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+doc: sdk and hook environment variable mangling description should identify DEVELOPER_DIR_FOR_TARGET as being for the **target** platform
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541555
+base-commit: 3aad50c7227efcf401958cda3182bfb6e35d8f31
