@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rust-petname: 3.0.0 -> 3.1.0
-Date: Mon, 13 Jul 2026 15:45:14 +0000
-Message-ID: <541505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-petname: 3.0.0 -> 3.1.0
+Date: Mon, 13 Jul 2026 15:45:15 +0000
+Message-ID: <541276.c4959801761@nixpkgs.nixlore.dev>
+In-Reply-To: <541276@nixpkgs.nixlore.dev>
+References: <541276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541276#issuecomment-4959801761
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541276.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/541505
-base-commit: 441909521108ee213f9f62afb83bbe31026e587c
+Successfully created backport PR for `release-26.05`:
+- #541505
