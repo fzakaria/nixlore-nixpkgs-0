@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocstrings: 1.0.4 -> 1.0.6
-Date: Mon, 13 Jul 2026 09:45:05 +0000
-Message-ID: <541372.patch.0a1aeca7c9dc@nixpkgs.nixlore.dev>
-In-Reply-To: <541372@nixpkgs.nixlore.dev>
-References: <541372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: update versions, migrate updateScript to api v3
+Date: Mon, 13 Jul 2026 09:47:24 +0000
+Message-ID: <541251.rc3569608292@nixpkgs.nixlore.dev>
+In-Reply-To: <541251.patch.f6fbf3ab598d@nixpkgs.nixlore.dev>
+References: <541251@nixpkgs.nixlore.dev> <541251.patch.f6fbf3ab598d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541372/commits/0a1aeca7c9dc90239bb425f4d4d922bd7e474ee7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541251#discussion_r3569608292
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkdocstrings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/papermc/update.py b/pkgs/games/papermc/update.py
+> @@ -45,28 +49,32 @@ def fetch_versions(self, not_before_minor_version: int = 18):
+>              print(e)
+>              return
+>  
+> -        # we only want versions that are no pre-releases
+> -        release_versions = filter(
+> -            lambda v_name: all(s not in v_name for s in ["pre", "rc"]), response.json()["versions"])
+> +
+> +        release_versions = response.json()["versions"]
 
-diff --git a/pkgs/development/python-modules/mkdocstrings/default.nix b/pkgs/development/python-modules/mkdocstrings/default.nix
-index b4630e449984..324af7fd74a3 100644
---- a/pkgs/development/python-modules/mkdocstrings/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mkdocstrings";
--  version = "1.0.4";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkdocstrings";
-     repo = "mkdocstrings";
-     tag = finalAttrs.version;
--    hash = "sha256-FBDzTArJGKoJOmOLiYNTA9kshHWqD7zV1nR3sG4sOMk=";
-+    hash = "sha256-yHTxD7Su/hlW1Hxac20vr8OpLuEEO8GRu32OhZQWqYo=";
-   };
- 
-   postPatch = ''
+```suggestion
+        release_versions = response.json()["versions"][::-1]
+```
+Reverse the versions so the `versions.json` doesn't get flipped upside down, causing a large diff.
