@@ -1,15 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gwq: init at 0.1.1
-Date: Fri, 03 Jul 2026 19:43:03 +0000
-Message-ID: <465521.merged.1783107783@nixpkgs.nixlore.dev>
-In-Reply-To: <465521@nixpkgs.nixlore.dev>
-References: <465521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diskonaut-ng: init at 0.13.2
+Date: Mon, 13 Jul 2026 05:37:48 +0000
+Message-ID: <465532.rc3568263718@nixpkgs.nixlore.dev>
+In-Reply-To: <465532.patch.aedfc6e5ae39@nixpkgs.nixlore.dev>
+References: <465532@nixpkgs.nixlore.dev> <465532.patch.aedfc6e5ae39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465532#discussion_r3568263718
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2727b65d6cb34ff0ff4d59f15f1138a4a0ff6af5.
+> diff --git a/pkgs/by-name/di/diskonaut-ng/package.nix b/pkgs/by-name/di/diskonaut-ng/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +
+> +  __structuredAttrs = true;
+> +
+> +  pname = "diskonaut-ng";
+> +  version = "0.13.2";
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "diskonaut-ng";
+  version = "0.13.2";
+
+  __structuredAttrs = true;
+```
