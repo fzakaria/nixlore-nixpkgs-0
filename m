@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp3: fix Darwin build
-Date: Sat, 11 Jul 2026 11:50:07 +0000
-Message-ID: <513484.rc3564077508@nixpkgs.nixlore.dev>
-In-Reply-To: <513484.patch.4f6ad581f918@nixpkgs.nixlore.dev>
-References: <513484@nixpkgs.nixlore.dev> <513484.patch.4f6ad581f918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keka: add myself to maintainers
+Date: Mon, 13 Jul 2026 02:47:28 +0000
+Message-ID: <513340.r4681435520@nixpkgs.nixlore.dev>
+In-Reply-To: <513340@nixpkgs.nixlore.dev>
+References: <513340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513484#discussion_r3564077508
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513340#pullrequestreview-4681435520
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -336,14 +397,21 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -        "$out"
-> -      ]
-> -    }")
-> +    gappsWrapperArgs+=(
-> +      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +        --set GIMP_NO_WRAPPER 1
-> +        --prefix BABL_PATH : "${babl}/lib/babl-0.1"
-> +        --prefix GEGL_PATH : "${gegl}/lib/gegl-0.4"
+Changes requested.
 
-Same here.
+@Myzel394 keka was updated in https://github.com/NixOS/nixpkgs/pull/537832 - I took the liberty of updating your PR to just add you as a maintainer, but it seems you require commits attributed to you to be signed by you. Feel free to update or close this PR as necessary. Sorry if I broke your workflow!
