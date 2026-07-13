@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wox: 2.2.0 -> 2.3.0
-Date: Mon, 13 Jul 2026 16:20:08 +0000
-Message-ID: <541522.patch.4e046963da26@nixpkgs.nixlore.dev>
-In-Reply-To: <541522@nixpkgs.nixlore.dev>
-References: <541522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] webcord: 4.13.0 -> 4.13.2
+Date: Mon, 13 Jul 2026 16:21:48 +0000
+Message-ID: <541523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541522/commits/4e046963da267269fa1fe18fd322dc39b14ec0b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541523
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #537821.
 
-diff --git a/pkgs/by-name/wo/wox/package.nix b/pkgs/by-name/wo/wox/package.nix
-index a35c3c2e31be..173847c7fdcc 100644
---- a/pkgs/by-name/wo/wox/package.nix
-+++ b/pkgs/by-name/wo/wox/package.nix
-@@ -23,16 +23,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "wox";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Wox-launcher";
-     repo = "Wox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FbOnENSko/BYtTI7z2Ep+IIYufgZpNWcz6d0mqhTL5g=";
-+    hash = "sha256-XYPGCHsO5qi5pSTd2M54aAkdMGU0uHaIpZry5+7nuvE=";
-   };
- 
--  vendorHash = "sha256-IDcIEZVCJp1ls5c2fblgX+I+MhfRDXqFbf0GhgcFiTo=";
-+  vendorHash = "sha256-gVDOCMBNKY7mJkjUOeO3Y78o/57iftmC4q6tE7Hgcto=";
- 
-   sourceRoot = "${finalAttrs.src.name}/wox.core";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541523
+base-commit: 99aff3e57a21d4686c1a4f9b9db982048c31c5ca
