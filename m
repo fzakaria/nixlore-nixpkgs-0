@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudquery: init at 6.36.1
-Date: Mon, 13 Jul 2026 09:44:17 +0000
-Message-ID: <531153.c4956606451@nixpkgs.nixlore.dev>
-In-Reply-To: <531153@nixpkgs.nixlore.dev>
-References: <531153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools: create unprefixed symlinks for musl systems using pkgsStatic
+Date: Mon, 13 Jul 2026 10:04:45 +0000
+Message-ID: <531406.c4956784372@nixpkgs.nixlore.dev>
+In-Reply-To: <531406@nixpkgs.nixlore.dev>
+References: <531406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531153#issuecomment-4956606451
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531406#issuecomment-4956784372
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging reviewers who were interested in the last PR: @gepbird @mrgiles
+@Ericson2314 sorry to bother you but was wondering if you had any thoughts on this? would really appreciate the help!
