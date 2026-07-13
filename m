@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goeland: 0.25.0 -> 0.26.0
-Date: Mon, 13 Jul 2026 20:42:38 +0000
-Message-ID: <541479.merged.1783975358@nixpkgs.nixlore.dev>
-In-Reply-To: <541479@nixpkgs.nixlore.dev>
-References: <541479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] llama-cpp: bring back `llama` binary
+Date: Mon, 13 Jul 2026 20:43:12 +0000
+Message-ID: <541453.c4962499798@nixpkgs.nixlore.dev>
+In-Reply-To: <541453@nixpkgs.nixlore.dev>
+References: <541453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541479
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541453#issuecomment-4962499798
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08778ebf8dd9265b4be229ea052265d7a3bd3dd5.
+@jaredmontoya any ideas as to why this is failing? the last PR went thru with no problems :thinking:
