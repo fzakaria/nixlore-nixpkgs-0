@@ -1,65 +1,52 @@
-From: "Rasmus Enevoldsen" <rasmus@enev.dk>
+From: "asamonik" <asamonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] sound-icons: init at 0.1
+Subject: [PATCH 0/1] expresslrs-configurator: 1.7.11 -> 1.8.1
 Date: Mon, 13 Jul 2026 17:57:33 +0000
-Message-ID: <541549.patch.6712f54b9022@nixpkgs.nixlore.dev>
-In-Reply-To: <541549@nixpkgs.nixlore.dev>
-References: <541549@nixpkgs.nixlore.dev>
+Message-ID: <541550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541549/commits/6712f54b9022b1c9b311334da86d05b70128bd04
-X-GitHub-Login: WiredMic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541550
+X-GitHub-Login: asamonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sound-icons/package.nix | 40 +++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/so/sound-icons/package.nix
+Release notes:
+https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/tag/v1.8.1
 
-diff --git a/pkgs/by-name/so/sound-icons/package.nix b/pkgs/by-name/so/sound-icons/package.nix
-new file mode 100644
-index 000000000000..9e43a45e4d78
---- /dev/null
-+++ b/pkgs/by-name/so/sound-icons/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+
-+  pname = "sound-icons";
-+  version = "0.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchurl {
-+    url = "https://freebsoft.org/pub/projects/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-OC3aHRSgezElqLUIRpWqm6XLD/8C5aq2n9bH4jy89Nc=";
-+  };
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/sounds/sound-icons
-+    cp -r * $out/share/sounds/sound-icons
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Sound icons are a set of wave file used by eSpeak developed for Free(b)soft";
-+    homepage = "https://freebsoft.org/index";
-+    license = with lib.licenses; [
-+      gpl2Only
-+    ];
-+    maintainers = with lib.maintainers; [ WiredMic ];
-+  };
-+})
+Drop the serialport node_gyp_bins workaround because the path is no longer present in the 1.8.1 bundle. Add the C++ runtime library to the wrapper for the updated serialport native module.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541550
+base-commit: 39bb2ac4f06b5cd55494303f8b1c9c4430fe5d59
