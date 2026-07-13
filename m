@@ -1,19 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calendr: init at 1.26.0
-Date: Mon, 13 Jul 2026 12:02:49 +0000
-Message-ID: <496982.r4684503757@nixpkgs.nixlore.dev>
-In-Reply-To: <496982@nixpkgs.nixlore.dev>
-References: <496982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmaware: init at 2.8.0
+Date: Mon, 13 Jul 2026 17:55:33 +0000
+Message-ID: <496568.rc3572951510@nixpkgs.nixlore.dev>
+In-Reply-To: <496568.rc3570239398@nixpkgs.nixlore.dev>
+References: <496568@nixpkgs.nixlore.dev> <496568.rc3570239398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496982#pullrequestreview-4684503757
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496568#discussion_r3572951510
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vm/vmaware/package.nix b/pkgs/by-name/vm/vmaware/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  fetchFromGitHub,
+> +  cmake,
+> +  nix-update-script,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "vmaware";
+> +  version = "2.6.0";
 
-LGTM, just bumped to latest 1.22.2 on top.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+good point. done.
