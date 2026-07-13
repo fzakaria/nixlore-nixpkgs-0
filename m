@@ -1,52 +1,45 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eveeifyeve" <kbkk7250@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] wasm-bindgen-cli_0_2_126: init
-Date: Mon, 13 Jul 2026 20:30:18 +0000
-Message-ID: <541594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm-bindgen-cli_0_2_126: init
+Date: Mon, 13 Jul 2026 20:30:19 +0000
+Message-ID: <541594.patch.519433d13f0e@nixpkgs.nixlore.dev>
+In-Reply-To: <541594@nixpkgs.nixlore.dev>
+References: <541594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541594/commits/519433d13f0e611c772061fc329e7104487f091f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* partial backport of https://github.com/NixOS/nixpkgs/pull/535935
-* needed for https://github.com/NixOS/nixpkgs/pull/541589
-
-the outPath matches unstable and is in cache
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit abd6081647d0c35ab434647b35185b980169a9a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541594
-base-commit: 7f6fca1beb5972daa8cae0cb634296e4aa0f9f26
+ .../wa/wasm-bindgen-cli_0_2_126/package.nix   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix
+
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix
+new file mode 100644
+index 000000000000..f4cb05a610d2
+--- /dev/null
++++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix
+@@ -0,0 +1,19 @@
++{
++  buildWasmBindgenCli,
++  fetchCrate,
++  rustPlatform,
++}:
++
++buildWasmBindgenCli rec {
++  src = fetchCrate {
++    pname = "wasm-bindgen-cli";
++    version = "0.2.126";
++    hash = "sha256-H6Is3fiZVxZCfOMWK5dWMSrtn50VGv0sfdnsT+cTtyk=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    inherit (src) pname version;
++    hash = "sha256-VucqkXbCi4qtQzY/HrXiDnbSURsagPsdNVMn1Tw3UiY=";
++  };
++}
