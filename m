@@ -1,62 +1,37 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.attrsets.mergeAttrsList: simplify
-Date: Mon, 13 Jul 2026 02:40:05 +0000
-Message-ID: <541292.patch.03979cf50dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.attrsets.mergeAttrsList: improve testMergeAttrsListExampleMany
+Date: Mon, 13 Jul 2026 02:40:06 +0000
+Message-ID: <541292.patch.c338c106d8c1@nixpkgs.nixlore.dev>
 In-Reply-To: <541292@nixpkgs.nixlore.dev>
 References: <541292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541292/commits/03979cf50dbebfe97c18c1ad6727d8b747129319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541292/commits/c338c106d8c166eed6fd4d83d4cdbee00f831420
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It previously didn't test that later elements take precedence because
+duplicate keys referred to the same value.
 ---
- lib/attrsets.nix | 26 ++------------------------
- 1 file changed, 2 insertions(+), 24 deletions(-)
+ lib/tests/misc.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index ed2fa9770410..ddcd0b5b796e 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -1582,7 +1582,6 @@ rec {
-     Merge a list of attribute sets together using the `//` operator.
-     In case of duplicate attributes, values from later list elements take precedence over earlier ones.
-     The result is the same as `foldl mergeAttrs { }`, but the performance is better for large inputs.
--    For n list elements, each with an attribute set containing m unique attributes, the complexity of this operation is O(nm log n).
- 
-     # Inputs
- 
-@@ -1609,29 +1608,8 @@ rec {
- 
-     :::
-   */
--  mergeAttrsList =
--    list:
--    let
--      # `binaryMerge start end` merges the elements at indices `index` of `list` such that `start <= index < end`
--      # Type: Int -> Int -> AttrSet
--      binaryMerge =
--        start: end:
--        # assert start < end; # Invariant
--        if end - start == 1 then
--          # Base case - there will be exactly 1 element due to the invariant, in
--          # which case we just return it directly
--          elemAt list start
--        else
--          # If there's at least 2 elements, split the range in two, recurse on each part and merge the result
--          # Relies on floor for odd results
--          # The invariant is satisfied because each half will have at least 1 element
--          binaryMerge start ((start + end) / 2) // binaryMerge ((start + end) / 2) end;
--    in
--    if list == [ ] then
--      # Calling binaryMerge as below would not satisfy its invariant
--      { }
--    else
--      binaryMerge 0 (length list);
-+  # Since earlier elements take precedence in `listToAttrs`, we need to reverse first.
-+  mergeAttrsList = list: listToAttrs (reverseList (concatMap attrsToList list));
- 
-   /**
-     Update `lhs` so that `rhs` wins for any given attribute path that occurs in both.
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 4223f517b839..d194288a0f73 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2292,9 +2292,10 @@ runTests {
+             m:
+             let
+               # Integer divide n by two to create duplicate attributes
+-              str = "halfn${toString (n / 2)}m${toString m}";
++              key = "halfn${toString (n / 2)}m${toString m}";
++              val = "n${toString n}m${toString m}";
+             in
+-            nameValuePair str str
++            nameValuePair key val
+           ) 100
+         )
+       ) 100;
