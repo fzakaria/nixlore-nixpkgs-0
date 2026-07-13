@@ -1,17 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] container: 1.0.0 -> 1.1.0, add Br1ght0ne to maintainers
+Subject: Re: [PATCH 0/1] whipper: fix build
 Date: Mon, 13 Jul 2026 06:37:15 +0000
-Message-ID: <541129.r4682272002@nixpkgs.nixlore.dev>
-In-Reply-To: <541129@nixpkgs.nixlore.dev>
-References: <541129@nixpkgs.nixlore.dev>
+Message-ID: <541321.merged.1783924635@nixpkgs.nixlore.dev>
+In-Reply-To: <541321@nixpkgs.nixlore.dev>
+References: <541321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541129#pullrequestreview-4682272002
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541321
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+Merged into master as 4fba5be20e8177dd35e5c3681df51fd0a598bb5a.
