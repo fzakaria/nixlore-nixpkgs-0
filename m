@@ -1,17 +1,32 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
-Date: Mon, 13 Jul 2026 19:49:02 +0000
-Message-ID: <540488.r4688210012@nixpkgs.nixlore.dev>
-In-Reply-To: <540488@nixpkgs.nixlore.dev>
-References: <540488@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.8.2_=E2=86=92_1.9.0?=
+Date: Mon, 13 Jul 2026 20:19:12 +0000
+Message-ID: <540464.c4962303086@nixpkgs.nixlore.dev>
+In-Reply-To: <540464@nixpkgs.nixlore.dev>
+References: <540464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#pullrequestreview-4688210012
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540464#issuecomment-4962303086
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-it is not clear from the PR body whether or not this PR follows the automation / AI policy (https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy), did you remove it from the template when creating the PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540464`
+Commit: `83c8b087be213a7b6661c3fb66dec607cb415763`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nixtamal
+- nixtamal.bin
+- nixtamal.data
+- nixtamal.doc
+- nixtamal.lib
+- nixtamal.man
