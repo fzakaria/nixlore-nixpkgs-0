@@ -1,19 +1,19 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zs: 0.4.1 -> 0.4.5
-Date: Mon, 13 Jul 2026 10:52:53 +0000
-Message-ID: <541349.r4684021019@nixpkgs.nixlore.dev>
-In-Reply-To: <541349@nixpkgs.nixlore.dev>
-References: <541349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn: fix build
+Date: Mon, 13 Jul 2026 10:52:59 +0000
+Message-ID: <541375.r4684021673@nixpkgs.nixlore.dev>
+In-Reply-To: <541375@nixpkgs.nixlore.dev>
+References: <541375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541349#pullrequestreview-4684021019
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541375#pullrequestreview-4684021673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested basic functionality locally, builds & works as excepted! Good to see abandoned packages being adopted
+LGTM
 
-Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
