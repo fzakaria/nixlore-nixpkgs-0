@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvetui: 1.4.1 -> 1.4.2
-Date: Mon, 13 Jul 2026 14:28:45 +0000
-Message-ID: <541438.c4959043090@nixpkgs.nixlore.dev>
-In-Reply-To: <541438@nixpkgs.nixlore.dev>
-References: <541438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwru: 1.0.11 -> 1.0.12
+Date: Mon, 13 Jul 2026 14:28:46 +0000
+Message-ID: <541446.c4959043275@nixpkgs.nixlore.dev>
+In-Reply-To: <541446@nixpkgs.nixlore.dev>
+References: <541446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541438#issuecomment-4959043090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541446#issuecomment-4959043275
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
