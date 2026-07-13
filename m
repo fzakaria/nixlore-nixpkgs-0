@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigfetch: 0.27.1 -> 0.27.2
-Date: Mon, 13 Jul 2026 15:49:32 +0000
-Message-ID: <541507.patch.5a6fc050a27e@nixpkgs.nixlore.dev>
-In-Reply-To: <541507@nixpkgs.nixlore.dev>
-References: <541507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minify-html: fix build on darwin
+Date: Mon, 13 Jul 2026 15:49:42 +0000
+Message-ID: <541500.c4959842783@nixpkgs.nixlore.dev>
+In-Reply-To: <541500@nixpkgs.nixlore.dev>
+References: <541500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541507/commits/5a6fc050a27ef1c30a9ca342b0803e3c95e487ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541500#issuecomment-4959842783
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zigfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zigfetch/package.nix b/pkgs/by-name/zi/zigfetch/package.nix
-index 7241b6d295e1..67e2dc7eafa4 100644
---- a/pkgs/by-name/zi/zigfetch/package.nix
-+++ b/pkgs/by-name/zi/zigfetch/package.nix
-@@ -11,13 +11,13 @@
- stdenv.mkDerivation (finalAttrs: {
- 
-   pname = "zigfetch";
--  version = "0.27.1";
-+  version = "0.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "utox39";
-     repo = "zigfetch";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-A8DZ8O7WghvN9+74FGapLl/7SfGc3n+FlyI6jRKX/yk=";
-+    hash = "sha256-PFZqtKgZYRRVXf0bNUKYFsahmJ9g2qcm58LFTR4ZzCU=";
-   };
- 
-   patches = lib.optionals stdenv.hostPlatform.isDarwin [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package python3Packages.minify-html`
+Commit: `2ee0febae7b535397af3333e231f3e8fa9918263`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.minify-html
