@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencv: Add JPEG-XL support
-Date: Mon, 13 Jul 2026 18:25:36 +0000
-Message-ID: <541535.closed.1783967136@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 18:25:38 +0000
+Message-ID: <541535.reopened.1783967138@nixpkgs.nixlore.dev>
 In-Reply-To: <541535@nixpkgs.nixlore.dev>
 References: <541535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
