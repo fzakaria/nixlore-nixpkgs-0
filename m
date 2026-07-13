@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scantpaper: 3.0.9 -> 3.0.11
-Date: Mon, 13 Jul 2026 20:17:34 +0000
-Message-ID: <541392.r4688407268@nixpkgs.nixlore.dev>
-In-Reply-To: <541392@nixpkgs.nixlore.dev>
-References: <541392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2026-06-26 -> 0-unstable-2026-07-06
+Date: Mon, 13 Jul 2026 20:17:49 +0000
+Message-ID: <541304.merged.1783973869@nixpkgs.nixlore.dev>
+In-Reply-To: <541304@nixpkgs.nixlore.dev>
+References: <541304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541392#pullrequestreview-4688407268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541304
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 04eedd25df8de798d52eb3300d74b95adf9760b2.
