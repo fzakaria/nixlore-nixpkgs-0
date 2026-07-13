@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rainfrog: 0.3.19 -> 0.3.20
-Date: Mon, 13 Jul 2026 06:00:35 +0000
-Message-ID: <541320.patch.d5b877ed10d7@nixpkgs.nixlore.dev>
-In-Reply-To: <541320@nixpkgs.nixlore.dev>
-References: <541320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motus: 0.4.0 -> 0.5.0
+Date: Mon, 13 Jul 2026 06:04:39 +0000
+Message-ID: <541318.c4954911455@nixpkgs.nixlore.dev>
+In-Reply-To: <541318@nixpkgs.nixlore.dev>
+References: <541318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541320/commits/d5b877ed10d7ee4ad06d6bc2767e7a2b8e9c47e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541318#issuecomment-4954911455
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rainfrog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-index 56b3eb1b04cc..d38466427948 100644
---- a/pkgs/by-name/ra/rainfrog/package.nix
-+++ b/pkgs/by-name/ra/rainfrog/package.nix
-@@ -7,7 +7,7 @@
-   rainfrog,
- }:
- let
--  version = "0.3.19";
-+  version = "0.3.20";
- in
- rustPlatform.buildRustPackage {
-   inherit version;
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "achristmascarl";
-     repo = "rainfrog";
-     tag = "v${version}";
--    hash = "sha256-tVnz2AMcFBbeH7jv1FGJlSA6+rDmvgG1X7Xc1gUc/TQ=";
-+    hash = "sha256-Il8/vj56xQQXLefg9cCKMCRZ65+kp/NcXzFQUU0lKbQ=";
-   };
- 
--  cargoHash = "sha256-wXNuh3eJPiFb49yOFw7srihc6IiNx0rWB/waYrrKKPU=";
-+  cargoHash = "sha256-aRjQYQQVOQu5VQWyqC0br/0w/EdZWWpkVgoFZStUE3I=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541318`
+Commit: [`131549afe408b01fad09274cfa1eb95776979854`](https://github.com/NixOS/nixpkgs/commit/131549afe408b01fad09274cfa1eb95776979854) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/131549afe408b01fad09274cfa1eb95776979854..pull/541318/head))
+Merge: [`b8f784689e6639a78413f7148193e4782567045a`](https://github.com/NixOS/nixpkgs/commit/b8f784689e6639a78413f7148193e4782567045a)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29227618760/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- motus
