@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kermit: fix build with GCC 14+
-Date: Mon, 13 Jul 2026 13:59:50 +0000
-Message-ID: <541460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kermit: fix build with GCC 14+
+Date: Mon, 13 Jul 2026 13:59:51 +0000
+Message-ID: <541460.patch.6e82dfb9319c@nixpkgs.nixlore.dev>
+In-Reply-To: <541460@nixpkgs.nixlore.dev>
+References: <541460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541460/commits/6e82dfb9319c84eb6af12f849d91ce1d6fc9205b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536513.
+Compile as GNU C89 so K&R declarations (e.g. dosexp) are not treated
+as zero-argument prototypes, which breaks the build on newer GCC.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Grok (Grok 4.3)
+(cherry picked from commit 753c2274a0a6e8cf562b8d713691a11f7b945248)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541460
-base-commit: 46ee737547152203491eccffb417cd9d20ffcc38
+ pkgs/by-name/ke/kermit/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ke/kermit/package.nix b/pkgs/by-name/ke/kermit/package.nix
+index 71f295c4d16c..1b5781283f04 100644
+--- a/pkgs/by-name/ke/kermit/package.nix
++++ b/pkgs/by-name/ke/kermit/package.nix
+@@ -39,7 +39,8 @@ stdenv.mkDerivation {
+     make -f makefile install
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration -Wno-implicit-int";
++  # Old K&R C sources fail under GCC 14+ default C standard (e.g. dosexp prototypes).
++  env.NIX_CFLAGS_COMPILE = "-std=gnu89 -Wno-implicit-function-declaration -Wno-implicit-int";
+ 
+   meta = {
+     homepage = "https://www.kermitproject.org/ck90.html";
