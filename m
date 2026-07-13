@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: relax landlock sandboxing for tar.bz2 compat
-Date: Mon, 13 Jul 2026 19:54:54 +0000
-Message-ID: <540742.c4962082527@nixpkgs.nixlore.dev>
-In-Reply-To: <540742@nixpkgs.nixlore.dev>
-References: <540742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Mon, 13 Jul 2026 20:01:04 +0000
+Message-ID: <540863.c4962151072@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540742#issuecomment-4962082527
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4962151072
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #541578
+Another idea to solve this problem probably easily and prevents changing a lot of files: There could also just be a compatibility layer that is implemented in home-manager to translate the systemd definitions into something that home-manager uses. Kind of like a shim for systemd (nixos) -> systemd (home-manager)
