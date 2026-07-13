@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: revert back to standard icu
-Date: Mon, 13 Jul 2026 09:56:29 +0000
-Message-ID: <541306.c4956715631@nixpkgs.nixlore.dev>
-In-Reply-To: <541306@nixpkgs.nixlore.dev>
-References: <541306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: update versions, migrate updateScript to api v3
+Date: Mon, 13 Jul 2026 09:58:22 +0000
+Message-ID: <541251.r4683551248@nixpkgs.nixlore.dev>
+In-Reply-To: <541251@nixpkgs.nixlore.dev>
+References: <541251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541306#issuecomment-4956715631
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541251#pullrequestreview-4683551248
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good also on Hydra again:
-https://hydra.nixos.org/eval/1827097?filter=onlyoffice#tabs-now-succeed
+Really good job, just some minor changes and this should be fine
