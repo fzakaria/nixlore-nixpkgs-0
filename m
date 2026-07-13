@@ -1,23 +1,47 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mawk: 1.3.4-20240819 -> 1.3.4-20260302
-Date: Mon, 13 Jul 2026 16:14:19 +0000
-Message-ID: <533402.c4960077454@nixpkgs.nixlore.dev>
-In-Reply-To: <533402@nixpkgs.nixlore.dev>
-References: <533402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/apparmor: fix lsm loading order
+Date: Mon, 13 Jul 2026 19:31:25 +0000
+Message-ID: <533428.c4961817423@nixpkgs.nixlore.dev>
+In-Reply-To: <533428@nixpkgs.nixlore.dev>
+References: <533428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533402#issuecomment-4960077454
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#issuecomment-4961817423
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wondered if this update fixes the mawk crash seen in master and release-26.05, but it does not:
-> 
-> ```
-> $ ./result/bin/mawk --help
-> *** buffer overflow detected ***: terminated
-> Aborted                    (core dumped) ./result/bin/mawk --help
-> ```
+## `nixpkgs-review` result
 
-I should probably have made an issue about this, but since I already wrote the above, I'm also adding here that mawk was broken by 6980bafab2c123b5cec01e61a5e57e313926c977 ("bintools-wrapper: enable strictflexarrays1 hardening flag by default").
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533428 --additional-package nixosTests.incus-lts --additional-package nixosTests.incus`
+Commit: `bd022e3c5a54b5f05eeb92cd02a82d2fc76a65f2`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 16 tests built:
+
+- nixosTests.incus-lts.all
+- nixosTests.incus-lts.channel
+- nixosTests.incus-lts.container
+- nixosTests.incus-lts.lvm
+- nixosTests.incus-lts.openvswitch
+- nixosTests.incus-lts.ui
+- nixosTests.incus-lts.virtual-machine
+- nixosTests.incus-lts.zfs
+- nixosTests.incus.all
+- nixosTests.incus.channel
+- nixosTests.incus.container
+- nixosTests.incus.lvm
+- nixosTests.incus.openvswitch
+- nixosTests.incus.ui
+- nixosTests.incus.virtual-machine
+- nixosTests.incus.zfs
