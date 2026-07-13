@@ -1,58 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.scikit-build-core: 0.12.2 -> 1.0.2
-Date: Mon, 13 Jul 2026 09:36:20 +0000
-Message-ID: <541370.patch.059ed5a40cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.scikit-build: 0.19.0 -> 0.19.1
+Date: Mon, 13 Jul 2026 09:36:21 +0000
+Message-ID: <541370.patch.0dc1e39e1bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/059ed5a40ceebbeeef33e1b700b8caf837fd6d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/0dc1e39e1bd2531e03305f89c3bdac26063a20c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-build/scikit-build-core/blob/v1.0.2/docs/about/changelog.md
+https://github.com/scikit-build/scikit-build/blob/0.19.1/CHANGES.rst
 ---
- .../python-modules/scikit-build-core/default.nix    | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/scikit-build/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index 61cd4585d23c..6ee9471c8650 100644
---- a/pkgs/development/python-modules/scikit-build-core/default.nix
-+++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
+diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
+index 8bf1fbdc5ba7..79285c935de3 100644
+--- a/pkgs/development/python-modules/scikit-build/default.nix
++++ b/pkgs/development/python-modules/scikit-build/default.nix
+@@ -22,13 +22,13 @@
  
-   # build-system
-   hatch-vcs,
-@@ -28,24 +27,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "scikit-build-core";
--  version = "0.12.2";
-+  version = "1.0.2";
+ buildPythonPackage rec {
+   pname = "scikit-build";
+-  version = "0.19.0";
++  version = "0.19.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "scikit-build";
-     repo = "scikit-build-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JE6z44u1FLfI+Gguhd2rVUvY8tyEoo/WviGJmPRT8kc=";
-+    hash = "sha256-skqX3+jS+lT0zfc5E4ssrZfoZkUrel9WD6a70OX1shg=";
+   src = fetchPypi {
+     pname = "scikit_build";
+     inherit version;
+-    hash = "sha256-RuGy1xND0U5MB9fmCQLmc8eN77miwoK3CtgPuFAq3i4=";
++    hash = "sha256-uajQf8otXRDZMiC8V6aFFh1yrx/HYoXVXFZN2qhi5YQ=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "setuptools-scm-10-compat.patch";
--      url = "https://github.com/scikit-build/scikit-build-core/commit/1b870c538bf7ca679fc4a6e0cbba301c98d9ac35.patch";
--      hash = "sha256-JUxBvKiAHpDlIIFkvU+CflTNA6m/auxW5wd5cVYpvcM=";
--    })
--  ];
--
-   build-system = [
-     hatch-vcs
-     hatchling
+   # This line in the filterwarnings section of the pytest configuration leads to this error:
