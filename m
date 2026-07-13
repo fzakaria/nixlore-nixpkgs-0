@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar-scanner-cli-minimal: add required modules
-Date: Mon, 13 Jul 2026 20:04:10 +0000
-Message-ID: <529785.c4962180885@nixpkgs.nixlore.dev>
-In-Reply-To: <529785@nixpkgs.nixlore.dev>
-References: <529785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.41.8 -> 2.3.2
+Date: Mon, 13 Jul 2026 20:07:36 +0000
+Message-ID: <529832.merged.1783973256@nixpkgs.nixlore.dev>
+In-Reply-To: <529832@nixpkgs.nixlore.dev>
+References: <529832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529785#issuecomment-4962180885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529832
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kmjayadeep wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kmjayadeep is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kmjayadeep is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 8a46348954015382b3b58a5107d1aae2bee64ab3.
