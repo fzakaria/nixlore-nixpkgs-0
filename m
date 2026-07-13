@@ -1,19 +1,19 @@
-From: "dontlookherepls" <dontlookherepls@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/steam: cursor theme is not passed through to steam
-Date: Mon, 13 Jul 2026 19:24:52 +0000
-Message-ID: <437281.c4961753351@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 22:09:24 +0000
+Message-ID: <437281.c4963234579@nixpkgs.nixlore.dev>
 In-Reply-To: <437281@nixpkgs.nixlore.dev>
 References: <437281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437281#issuecomment-4961753351
-X-GitHub-Login: dontlookherepls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437281#issuecomment-4963234579
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> still works for me, and I haven't had to mess with it between updates or anything
-> 
-> since I haven't had the issue I'm not sure I have too much advice, I can look into it if there's any other possible info you can think of to share.
+you definitely need xwayland for steam. do you know what your steam fhsenv rootfs derivation looks like? you can find the link to it by looking in `/run/current-system/sw/bin/steam` on line 10 of the wrapper in a text editor
 
-Do you think it can have anything to do with the screen resolution? Do you have xwayland enable in the conf.nix? Maybe the problem is that I'm using hyprland (?). Thank you for the reply, I'm kinda "desperate", I hate this bug.
+for example in mine I can go to `/nix/store/szqj90jwmzv6cnn99v0bzm09095zydfw-steam-1.0.0.85-fhsenv-rootfs/usr/share/icons` and the icon themes you add should be in there.
+
+I use gnome, so this stuff is mainly set via gsettings/dconf for me. I can do some poking around in hyprland too
