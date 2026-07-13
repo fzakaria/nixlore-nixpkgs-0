@@ -1,41 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.nanobind: 2.12.0 -> 2.13.0
-Date: Mon, 13 Jul 2026 09:36:34 +0000
-Message-ID: <541370.patch.a9ad64d20d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.pygal: 3.1.0 -> 3.1.3
+Date: Mon, 13 Jul 2026 09:36:35 +0000
+Message-ID: <541370.patch.ae050500c11b@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/a9ad64d20d0f04938839a9fe3912e74c571cb5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/ae050500c11bc691ce3f2cb48559563a80dd1a36
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wjakob/nanobind/blob/v2.13.0/docs/changelog.rst
+https://github.com/Kozea/pygal/blob/3.1.3/docs/changelog.rst
 ---
- pkgs/development/python-modules/nanobind/default.nix | 4 ++--
+ pkgs/development/python-modules/pygal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-index 1cb6bbfe82de..d584c34bd957 100644
---- a/pkgs/development/python-modules/nanobind/default.nix
-+++ b/pkgs/development/python-modules/nanobind/default.nix
-@@ -26,7 +26,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "nanobind";
--  version = "2.12.0";
-+  version = "2.13.0";
+diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
+index 9fa3b108c53f..d394c200ffd9 100644
+--- a/pkgs/development/python-modules/pygal/default.nix
++++ b/pkgs/development/python-modules/pygal/default.nix
+@@ -21,12 +21,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygal";
+-  version = "3.1.0";
++  version = "3.1.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "nanobind";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-s9TshE3V50BtrnVv56j4BxZOloNsOVgi0PUT6xyF7yY=";
-+    hash = "sha256-YAqjcVBkuNsXvrAaVmDRLQ1F38UBqdnIf8+OseNBzG4=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+97nNRp0I+eQf7ipw7dzBfa1Z4yy5v0Ns2qIJeQpVew=";
++    hash = "sha256-3RGcFM3rVr64UoLj4mh+zjBWEiXUEKgi5rtoaZqm57E=";
    };
  
-   build-system = [
+   postPatch = ''
