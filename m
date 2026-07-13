@@ -1,23 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: use env var instead of %d
-Date: Mon, 13 Jul 2026 09:04:13 +0000
-Message-ID: <540984.rc3569339475@nixpkgs.nixlore.dev>
-In-Reply-To: <540984.rc3569047685@nixpkgs.nixlore.dev>
-References: <540984@nixpkgs.nixlore.dev> <540984.rc3569047685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhanko: 0.35.1 -> 0.35.2
+Date: Mon, 13 Jul 2026 09:09:51 +0000
+Message-ID: <540825.merged.1783933791@nixpkgs.nixlore.dev>
+In-Reply-To: <540825@nixpkgs.nixlore.dev>
+References: <540825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540984#discussion_r3569339475
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540825
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
-> @@ -349,7 +351,7 @@ in
->      };
->  
->      extraConfigFiles = mkOption {
-> -      type = types.listOf types.str;
-> +      type = types.listOf types.path;
-
-Fine by me, in my head it made sense to use path since it let me use pkgs.writeText and since you are supposed to pass paths to the option, but your reasoning makes sense. I reverted that change.
+Merged into master as 210e8044c96ca07e7f1251ba6e910ed37ffc9a4a.
