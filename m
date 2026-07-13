@@ -1,84 +1,46 @@
 From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ctxrs: init at 0.24.0
-Date: Mon, 13 Jul 2026 17:25:14 +0000
-Message-ID: <541537.patch.ac4c1606dd32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ctxrs: 0.24.0 -> 0.25.0
+Date: Mon, 13 Jul 2026 17:25:15 +0000
+Message-ID: <541537.patch.b2ac7facedf7@nixpkgs.nixlore.dev>
 In-Reply-To: <541537@nixpkgs.nixlore.dev>
 References: <541537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541537/commits/ac4c1606dd32e488b6862712bdca4fafa2e2f003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541537/commits/b2ac7facedf74affcdca9f6568ef7b097cc75667
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ctxrs/ctx
+Diff: https://github.com/ctxrs/ctx/compare/v0.24.0...v0.25.0
 
-Assisted-by: nix-init
+Changelog: https://github.com/ctxrs/ctx/releases/tag/v0.25.0
 ---
- pkgs/by-name/ct/ctxrs/package.nix | 56 +++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/ct/ctxrs/package.nix
+ pkgs/by-name/ct/ctxrs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ct/ctxrs/package.nix b/pkgs/by-name/ct/ctxrs/package.nix
-new file mode 100644
-index 000000000000..7c9cf6766605
---- /dev/null
+index 7c9cf6766605..441c8ef45720 100644
+--- a/pkgs/by-name/ct/ctxrs/package.nix
 +++ b/pkgs/by-name/ct/ctxrs/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  oniguruma,
-+  sqlite,
-+  zstd,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ctxrs";
-+  version = "0.24.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ctxrs";
-+    repo = "ctx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ctlDglcgUA34qxsOGxLktUS6cLUK0wMcnb3HrHjyz3Y=";
-+  };
-+
-+  cargoHash = "sha256-868tSR3GjN/WvYHG738iBW0VwxnhndUxZ7fSo7OsFzo=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    oniguruma
-+    sqlite
-+    zstd
-+  ];
-+
-+  env = {
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-+    RUSTONIG_SYSTEM_LIBONIG = true;
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast local search across your past coding agent sessions";
-+    homepage = "https://github.com/ctxrs/ctx";
-+    changelog = "https://github.com/ctxrs/ctx/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ Br1ght0ne ];
-+    mainProgram = "ctx";
-+  };
-+})
+@@ -12,17 +12,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ctxrs";
+-  version = "0.24.0";
++  version = "0.25.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ctxrs";
+     repo = "ctx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ctlDglcgUA34qxsOGxLktUS6cLUK0wMcnb3HrHjyz3Y=";
++    hash = "sha256-BaZvBlRE8PkUgacWDoNhR14YoenfKKKAoCZQUrv6TQk=";
+   };
+ 
+-  cargoHash = "sha256-868tSR3GjN/WvYHG738iBW0VwxnhndUxZ7fSo7OsFzo=";
++  cargoHash = "sha256-aOd7zN8U2w/nkoTxUUDrllngtUWZ/3KhGYIAJDa5F5w=";
+ 
+   nativeBuildInputs = [
+     pkg-config
