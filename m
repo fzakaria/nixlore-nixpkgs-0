@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: 2.6.3 -> 3.1.1
-Date: Mon, 13 Jul 2026 19:53:41 +0000
-Message-ID: <541577.patch.66e2fae24ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <541577@nixpkgs.nixlore.dev>
-References: <541577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] file: relax landlock sandboxing for tar.bz2 compat
+Date: Mon, 13 Jul 2026 19:54:52 +0000
+Message-ID: <541578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541577/commits/66e2fae24ce27c738c861eea77f9b2a22a0b5552
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rambox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #540742.
 
-diff --git a/pkgs/by-name/ra/rambox/package.nix b/pkgs/by-name/ra/rambox/package.nix
-index caebad10f982..be178e008b2b 100644
---- a/pkgs/by-name/ra/rambox/package.nix
-+++ b/pkgs/by-name/ra/rambox/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "rambox";
--  version = "2.6.3";
-+  version = "3.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ramboxapp/download/releases/download/v${version}/Rambox-${version}-linux-x64.AppImage";
--    hash = "sha256-YVLT+6o2Py796LBgN7ZgMiigbjBFGyTNaG/bSwJYAXk=";
-+    hash = "sha256-u/g1WDA/Tgfprykh2dcHYB2cvABp6UBJVJKS19rAyF8=";
-   };
- 
-   desktopItem = makeDesktopItem {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541578
+base-commit: 6254b947df4883856f1bf2519513812126ebee51
