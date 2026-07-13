@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-player: 0.23.0 -> 0.24.0
-Date: Mon, 13 Jul 2026 12:16:28 +0000
-Message-ID: <540087.r4684597377@nixpkgs.nixlore.dev>
-In-Reply-To: <540087@nixpkgs.nixlore.dev>
-References: <540087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd-dispatcher: add warning when useNetworkd is not enabled
+Date: Mon, 13 Jul 2026 14:10:51 +0000
+Message-ID: <540080.c4958863716@nixpkgs.nixlore.dev>
+In-Reply-To: <540080@nixpkgs.nixlore.dev>
+References: <540080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540087#pullrequestreview-4684597377
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540080#issuecomment-4958863716
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Linking issue is related to https://github.com/NixOS/nixpkgs/pull/536365 - consider adding `lld` to `nativeBuildInputs` and setting `env.NIX_CFLAGS_LINK = "-fuse-ld=lld";`, and also mentioning your PR in https://github.com/NixOS/nixpkgs/pull/536365 so it can be reverted when it's time.
+This is extremely wrong, `networking.useNetworkd` is not the option to check for.
