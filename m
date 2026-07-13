@@ -1,17 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/tpm2: add systemd-pcrlogin@.service
-Date: Mon, 13 Jul 2026 10:52:46 +0000
-Message-ID: <541382.r4684019966@nixpkgs.nixlore.dev>
-In-Reply-To: <541382@nixpkgs.nixlore.dev>
-References: <541382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zs: 0.4.1 -> 0.4.5
+Date: Mon, 13 Jul 2026 10:52:53 +0000
+Message-ID: <541349.r4684021019@nixpkgs.nixlore.dev>
+In-Reply-To: <541349@nixpkgs.nixlore.dev>
+References: <541349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541382#pullrequestreview-4684019966
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541349#pullrequestreview-4684021019
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Approved.
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Tested basic functionality locally, builds & works as excepted! Good to see abandoned packages being adopted
+
+Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
