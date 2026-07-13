@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BentoML: command injection in cloud deployment setup script (deployment.py)
-Date: Sun, 12 Jul 2026 20:08:33 +0000
-Message-ID: <508656.closed.1783886913@nixpkgs.nixlore.dev>
-In-Reply-To: <508656@nixpkgs.nixlore.dev>
-References: <508656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clavy: init at 0.1.1
+Date: Mon, 13 Jul 2026 03:17:21 +0000
+Message-ID: <508647.r4681535346@nixpkgs.nixlore.dev>
+In-Reply-To: <508647@nixpkgs.nixlore.dev>
+References: <508647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508656
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508647#pullrequestreview-4681535346
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM! I've pushed the 0.1.0 -> 0.1.1 bump on top. Two suggestions for a follow-up (not blocking this merge): consider adding `versionCheckHook` to catch version mismatches at build time, and `passthru.updateScript = nix-update-script { };` so r-ryantm can auto-update this package. Happy to open a follow-up PR myself if you'd prefer.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
