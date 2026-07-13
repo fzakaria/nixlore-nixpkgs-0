@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: 0.52.0 -> 0.58.1
-Date: Mon, 13 Jul 2026 18:08:05 +0000
-Message-ID: <541281.c4961097611@nixpkgs.nixlore.dev>
-In-Reply-To: <541281@nixpkgs.nixlore.dev>
-References: <541281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyworktree: 1.47.0 -> 1.48.0
+Date: Mon, 13 Jul 2026 18:08:06 +0000
+Message-ID: <541444.c4961097765@nixpkgs.nixlore.dev>
+In-Reply-To: <541444@nixpkgs.nixlore.dev>
+References: <541444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541281#issuecomment-4961097611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541444#issuecomment-4961097765
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amadejkastelic wants to merge this PR.
+@vdemeester wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,11 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+:x: Pull Request could not be merged: CI has failed (#305350).
+
+> [!TIP]
+> PRs cannot be merged while CI is failing.
+> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
