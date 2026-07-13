@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algia: 0.0.130 -> 0.0.131
-Date: Mon, 13 Jul 2026 18:49:09 +0000
-Message-ID: <540733.r4687770923@nixpkgs.nixlore.dev>
-In-Reply-To: <540733@nixpkgs.nixlore.dev>
-References: <540733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: Set meta.mainProgram
+Date: Mon, 13 Jul 2026 18:49:46 +0000
+Message-ID: <540748.r4687774717@nixpkgs.nixlore.dev>
+In-Reply-To: <540748@nixpkgs.nixlore.dev>
+References: <540748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540733#pullrequestreview-4687770923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540748#pullrequestreview-4687774717
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
