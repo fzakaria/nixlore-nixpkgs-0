@@ -1,60 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.jsonpath-ng: 1.7.0 -> 1.8.0
-Date: Mon, 13 Jul 2026 09:37:37 +0000
-Message-ID: <541370.patch.c7bf188dd11e@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.decorator: 5.2.1 -> 5.3.1
+Date: Mon, 13 Jul 2026 09:37:38 +0000
+Message-ID: <541370.patch.16d16ffaa4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/c7bf188dd11e87e92b30c016403f6b63f6c098d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/16d16ffaa4ef2fd65011f471ea6ba223c37b739a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/h2non/jsonpath-ng/blob/v1.8.0/History.md
+https://github.com/micheles/decorator/blob/5.3.1/CHANGES.md
 ---
- .../development/python-modules/jsonpath-ng/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/decorator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonpath-ng/default.nix b/pkgs/development/python-modules/jsonpath-ng/default.nix
-index ecb4e0ba9df3..d826559764f4 100644
---- a/pkgs/development/python-modules/jsonpath-ng/default.nix
-+++ b/pkgs/development/python-modules/jsonpath-ng/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hypothesis,
-   ply,
-   pytestCheckHook,
-   setuptools,
-@@ -9,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/decorator/default.nix b/pkgs/development/python-modules/decorator/default.nix
+index b0d90c7a5cdc..1bddfbd4d13e 100644
+--- a/pkgs/development/python-modules/decorator/default.nix
++++ b/pkgs/development/python-modules/decorator/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "jsonpath-ng";
--  version = "1.7.0";
-+  version = "1.8.0";
-   format = "setuptools";
-   # TODO: typo; change to pyproject = true;
-   pypropject = true;
-@@ -18,14 +19,17 @@ buildPythonPackage rec {
-     owner = "h2non";
-     repo = "jsonpath-ng";
-     tag = "v${version}";
--    hash = "sha256-sfIqEc5SsNQYxK+Ur00fFdVoC0ysOkHrx4Cq/3SpGHw=";
-+    hash = "sha256-soCSMOHJpAM/tOaydvv8tGS/VewtSMBteDNipSPttI0=";
+   pname = "decorator";
+-  version = "5.2.1";
++  version = "5.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "micheles";
+     repo = "decorator";
+     tag = version;
+-    hash = "sha256-UBjZ8LdgJ6iLBjNTlA3up0qAVBqTSZMJt7oEhUo3ZEo=";
++    hash = "sha256-whGT0XDVdo0mhc2KP5unjdUSP3AFWKql1fKM1qlK/Zc=";
    };
  
    build-system = [ setuptools ];
- 
-   dependencies = [ ply ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "jsonpath_ng" ];
- 
