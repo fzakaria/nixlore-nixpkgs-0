@@ -1,27 +1,49 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mole-cleaner: 1.31.0 -> 1.46.0
-Date: Mon, 13 Jul 2026 20:15:52 +0000
-Message-ID: <541583.rc3573840334@nixpkgs.nixlore.dev>
-In-Reply-To: <541583.patch.fa5a848cf648@nixpkgs.nixlore.dev>
-References: <541583@nixpkgs.nixlore.dev> <541583.patch.fa5a848cf648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nocturne: add versionCheckHook
+Date: Mon, 13 Jul 2026 20:18:08 +0000
+Message-ID: <541586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541583#discussion_r3573840334
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541586
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mole-cleaner/package.nix b/pkgs/by-name/mo/mole-cleaner/package.nix
-> @@ -39,59 +57,71 @@ buildGoModule (finalAttrs: {
-> [...]
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    mkdir -p "$TMPDIR/mole-test-bin"
-> +    ln -s ${duForTests} "$TMPDIR/mole-test-bin/du"
-> +    PATH="$TMPDIR/mole-test-bin:$PATH" go test ./...
-> +    runHook postCheck
->    '';
+* tested before and after https://github.com/NixOS/nixpkgs/pull/541518
 
-This custom `checkPhase` overrides `buildGoModule`’s default test setup but drops the `GOFLAGS` adjustment that removes `-trimpath` for tests. `buildGoModule` does this to avoid tests failing when they rely on test assets/paths; consider keeping the same behavior here before running `go test`.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541586
+base-commit: 04eedd25df8de798d52eb3300d74b95adf9760b2
