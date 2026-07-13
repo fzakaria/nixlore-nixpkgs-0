@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_black_25.1.0_=E2=86=92_26.5.1?=
-Date: Mon, 13 Jul 2026 06:44:57 +0000
-Message-ID: <527764.closed.1783925097@nixpkgs.nixlore.dev>
-In-Reply-To: <527764@nixpkgs.nixlore.dev>
-References: <527764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isolate: 2.3 -> 2.5
+Date: Mon, 13 Jul 2026 18:43:48 +0000
+Message-ID: <527674.c4961400752@nixpkgs.nixlore.dev>
+In-Reply-To: <527674@nixpkgs.nixlore.dev>
+References: <527674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527764
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527674#issuecomment-4961400752
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527674`
+Commit: `91052f123336bfaca0afa2164c9ca6b55d310708`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- isolate
