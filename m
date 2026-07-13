@@ -1,15 +1,29 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdalMinimal: skip test_zarr_read_simple_sharding
-Date: Sun, 12 Jul 2026 23:31:14 +0000
-Message-ID: <540826.c4953212219@nixpkgs.nixlore.dev>
-In-Reply-To: <540826@nixpkgs.nixlore.dev>
-References: <540826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txm: init at 0.1.4
+Date: Mon, 13 Jul 2026 00:17:30 +0000
+Message-ID: <541015.rc3567431891@nixpkgs.nixlore.dev>
+In-Reply-To: <541015.patch.66cafe6c0f4a@nixpkgs.nixlore.dev>
+References: <541015@nixpkgs.nixlore.dev> <541015.patch.66cafe6c0f4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540826#issuecomment-4953212219
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541015#discussion_r3567431891
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what's going on with your build failures @dotlambda but if you look at the code this PR is incapable of causing those packages to regress. It's a strictly more permissive build.
+> diff --git a/pkgs/by-name/tx/txm/package.nix b/pkgs/by-name/tx/txm/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pname = "txm";
+> +  version = "0.1.4";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "thatmagicalcat";
+> +    repo = "txm";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
