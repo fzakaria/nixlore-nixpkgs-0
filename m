@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] domoticz: 2024.7 ->2026.2-unstable-2026-07-09 + add lenny as maintainer
-Date: Mon, 13 Jul 2026 19:48:45 +0000
-Message-ID: <539060.c4962011522@nixpkgs.nixlore.dev>
-In-Reply-To: <539060@nixpkgs.nixlore.dev>
-References: <539060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauthy: 0.35.2 -> 0.36.0
+Date: Mon, 13 Jul 2026 20:02:01 +0000
+Message-ID: <539203.c4962160816@nixpkgs.nixlore.dev>
+In-Reply-To: <539203@nixpkgs.nixlore.dev>
+References: <539203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539060#issuecomment-4962011522
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539203#issuecomment-4962160816
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or (kinda cursed) you could remove the old and add the new submodule in `src.postFetch`
+Good catch @pbsds, I think we should
