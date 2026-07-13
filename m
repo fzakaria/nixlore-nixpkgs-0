@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nordvpn: init module
-Date: Mon, 13 Jul 2026 19:39:40 +0000
-Message-ID: <538312.merged.1783971580@nixpkgs.nixlore.dev>
-In-Reply-To: <538312@nixpkgs.nixlore.dev>
-References: <538312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stremio-linux-shell: 1.0.2 -> 1.1.2; install more files
+Date: Mon, 13 Jul 2026 22:24:31 +0000
+Message-ID: <538322.c4963357073@nixpkgs.nixlore.dev>
+In-Reply-To: <538322@nixpkgs.nixlore.dev>
+References: <538322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538312
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538322#issuecomment-4963357073
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60a1ba7ceb9daf7fee36c937478af6abe352b30e.
+w.r.t. wrappers: you don't really need to wrap the whole derivation if all you need is a launcher that disables the window decorations. Instead consider adding a `makeDesktopItem` derivation to your `environment.systemPackages` with the correct arguments
