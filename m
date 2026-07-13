@@ -1,44 +1,34 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] luaPackages.grug-far-nvim: 1.6.72-1 -> 1.6.74-1
-Date: Mon, 13 Jul 2026 16:13:05 +0000
-Message-ID: <541516.patch.6339b3fb9447@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] luaPackages.nvim-cmp: scm-1-a1d504892f2bc56c2e79b65c6faded2fd21f3eca -> scm-1-2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3
+Date: Mon, 13 Jul 2026 16:13:06 +0000
+Message-ID: <541516.patch.fc6b797fcf50@nixpkgs.nixlore.dev>
 In-Reply-To: <541516@nixpkgs.nixlore.dev>
 References: <541516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/6339b3fb94470a47d93d32cc92f3471882bd9a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/fc6b797fcf5021a6bef84ffa77458bc4e2e8be38
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MagicDuck/grug-far.nvim/compare/c69859c1d5427ab5fc7ed12380ab521b4e336691...1cc080f55706b38aabfa97d40acb6adf59ac4a5a
+https://github.com/hrsh7th/nvim-cmp/compare/a1d504892f2bc56c2e79b65c6faded2fd21f3eca...2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 631f3cc9ca20..6b58e53ad67e 100644
+index 6b58e53ad67e..dc59ec9181f5 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1167,15 +1167,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "grug-far.nvim";
--      version = "1.6.72-1";
-+      version = "1.6.74-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/grug-far.nvim-1.6.72-1.rockspec";
--          sha256 = "1ky24vksn0wvv058pvv03r163ba07s8b051mwi99qna2y77js2ds";
-+          url = "mirror://luarocks/grug-far.nvim-1.6.74-1.rockspec";
-+          sha256 = "0g8nb4w6l6bwnpy54xy5qncwn3hp0dcay1gfqrjfsf9j5pm3ysmg";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/MagicDuck/grug-far.nvim/archive/c69859c1d5427ab5fc7ed12380ab521b4e336691.zip";
--        sha256 = "0yp64zp64zk5skf3blx359dmchy9wwfv4nf30hhdagvm8phbkkpx";
-+        url = "https://github.com/MagicDuck/grug-far.nvim/archive/1cc080f55706b38aabfa97d40acb6adf59ac4a5a.zip";
-+        sha256 = "0aybgj5h8d6ydm304ybgw506rrrvmcdis3pclyjv9adi4z61a9fn";
+@@ -5186,8 +5186,8 @@ final: prev: {
+       src = fetchFromGitHub {
+         owner = "hrsh7th";
+         repo = "nvim-cmp";
+-        rev = "a1d504892f2bc56c2e79b65c6faded2fd21f3eca";
+-        hash = "sha256-uzfM8DLRKshESsYmUAbSfXtos9COWpe/fVkxNJPIUFw=";
++        rev = "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3";
++        hash = "sha256-YN8KAXVv1AFc3DajWVIl+EppOx/s3vdxiKMlb/lj5qc=";
        };
  
-       disabled = luaOlder "5.1";
+       disabled = luaOlder "5.1" || luaAtLeast "5.4";
