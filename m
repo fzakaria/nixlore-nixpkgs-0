@@ -1,27 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "ilai-deutel" <ilai-deutel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amber-lang: 0.5.1-alpha -> 0.6.0-alpha
-Date: Mon, 13 Jul 2026 12:10:29 +0000
-Message-ID: <524518.r4684558007@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 16:40:13 +0000
+Message-ID: <524518.c4960324384@nixpkgs.nixlore.dev>
 In-Reply-To: <524518@nixpkgs.nixlore.dev>
 References: <524518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524518#pullrequestreview-4684558007
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524518#issuecomment-4960324384
+X-GitHub-Login: ilai-deutel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@cafkafk Thank you for the review, I moved the `versionCheckHook` and the `updateScript` update to another commit. 
 
-Aha nice :D
-
-I'd give bonus points if the update/test refactor had gotten it's own commit, if it was needed to happen in lockstep with update I'd not be able to put a finger on it.
-
-In the future may we worth also moving those let bound test packages live outside of the package.nix but again, nitpicky for now.
-
----
-
-TL;DR: My non-blocking nitpicking asside, this LGTM
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+The test changes only apply to the new version, as the `--target` flag and support for zsh, ksh, bash3.2 were added in 0.6.0-alpha (https://github.com/amber-lang/amber/pull/1000, https://github.com/amber-lang/amber/pull/1065).
