@@ -1,22 +1,17 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 26.1.2 -> 26.2
-Date: Sun, 12 Jul 2026 22:00:31 +0000
-Message-ID: <532830.c4952935851@nixpkgs.nixlore.dev>
-In-Reply-To: <532830@nixpkgs.nixlore.dev>
-References: <532830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfixtools: pcre -> pcre2
+Date: Mon, 13 Jul 2026 02:07:56 +0000
+Message-ID: <532824.c4953796117@nixpkgs.nixlore.dev>
+In-Reply-To: <532824@nixpkgs.nixlore.dev>
+References: <532824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532830#issuecomment-4952935851
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532824#issuecomment-4953796117
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange that this PR has been sitting here for a month. 
+It is something I'm actively using (with these patches) on my mail server, and it's been working fine.
 
-The only inactive maintainer is:
-- [costrouc - last comment Aug 21, 2023](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Acostrouc) - @Hythera 
-
-While tombererk and costrouc are still active:
-- [tomberek - last comment yesterday](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Atomberek)
-- [thoughtpolice - last comment Jul 2, 2026 ](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Athoughtpolice) - a week ago
+I'll leave this open for a while to see if anyone else wants to endorse these patches; if not, I can close this PR and open one to drop the package instead.
