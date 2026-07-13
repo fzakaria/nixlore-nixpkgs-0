@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: 3.16.3 -> 3.16.5
-Date: Mon, 13 Jul 2026 18:59:44 +0000
-Message-ID: <541410.merged.1783969184@nixpkgs.nixlore.dev>
-In-Reply-To: <541410@nixpkgs.nixlore.dev>
-References: <541410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
+Date: Mon, 13 Jul 2026 19:07:24 +0000
+Message-ID: <541533.c4961602385@nixpkgs.nixlore.dev>
+In-Reply-To: <541533@nixpkgs.nixlore.dev>
+References: <541533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541410
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541533#issuecomment-4961602385
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8839ad684839a72531616b81c29860e2b0fd450a.
+a manual backport is required
