@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-menu: 0.4.5 -> 0.6.0
-Date: Mon, 13 Jul 2026 23:25:48 +0000
-Message-ID: <541627.patch.cf91d1336ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <541627@nixpkgs.nixlore.dev>
-References: <541627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssnake: 0.3.2 -> 0.4.0
+Date: Mon, 13 Jul 2026 23:27:15 +0000
+Message-ID: <541573.c4963811646@nixpkgs.nixlore.dev>
+In-Reply-To: <541573@nixpkgs.nixlore.dev>
+References: <541573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541627/commits/cf91d1336ecd302995dbd68d6f98f9f349730bac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541573#issuecomment-4963811646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-menu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@quantenzitrone wants to merge this PR.
 
-diff --git a/pkgs/by-name/bi/bitwarden-menu/package.nix b/pkgs/by-name/bi/bitwarden-menu/package.nix
-index 930ad053107b..5fdaeb396314 100644
---- a/pkgs/by-name/bi/bitwarden-menu/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-menu/package.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "bitwarden-menu";
--  version = "0.4.5";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "bitwarden_menu";
-     inherit (finalAttrs) version;
--    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
-+    hash = "sha256-M0OsqvXlJcuClb1Bg9U06wKkPVeGAj6b+0TiUEmTbSg=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: quantenzitrone is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: quantenzitrone is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
