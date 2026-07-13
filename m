@@ -1,48 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Patrick CRESSANT" <patrick.cressant@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.fastcrc: 0.3.5 -> 0.3.6
+Subject: [PATCH 1/1] qemu: add optional BrlAPI support
 Date: Mon, 13 Jul 2026 09:36:37 +0000
-Message-ID: <541370.patch.7fdd7a0a4391@nixpkgs.nixlore.dev>
-In-Reply-To: <541370@nixpkgs.nixlore.dev>
-References: <541370@nixpkgs.nixlore.dev>
+Message-ID: <541371.patch.a284c4b3f7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <541371@nixpkgs.nixlore.dev>
+References: <541371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/7fdd7a0a4391345cb2bbc9e825101f826a38e2d8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541371/commits/a284c4b3f7ec11ba9b4d9d3ae842b924464b3d67
+X-GitHub-Login: pcressant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/overcat/fastcrc/compare/v0.3.5...v0.3.6
 ---
- pkgs/development/python-modules/fastcrc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qe/qemu/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fastcrc/default.nix b/pkgs/development/python-modules/fastcrc/default.nix
-index d259a442f5f4..25a92627b79d 100644
---- a/pkgs/development/python-modules/fastcrc/default.nix
-+++ b/pkgs/development/python-modules/fastcrc/default.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "fastcrc";
--  version = "0.3.5";
-+  version = "0.3.6";
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index 80362ffd6757..e4dd0cada563 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -99,6 +99,8 @@
+   capstone,
+   valgrindSupport ? false,
+   valgrind-light,
++  brlttySupport ? !minimal,
++  brltty,
+   pluginsSupport ? !stdenv.hostPlatform.isStatic,
+   enableDocs ? !minimal || toolsOnly,
+   enableTools ? !minimal || toolsOnly,
+@@ -259,6 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals u2fEmuSupport [ libu2f-emu ]
+   ++ lib.optionals capstoneSupport [ capstone ]
+   ++ lib.optionals valgrindSupport [ valgrind-light ]
++  ++ lib.optionals brlttySupport [ brltty ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
  
-   src = fetchFromGitHub {
-     owner = "overcat";
-     repo = "fastcrc";
-     tag = "v${version}";
--    hash = "sha256-Q1R0EgxrfCMn/DxblOAW4Z7YOxpaZPL5Sx8SL/dry98=";
-+    hash = "sha256-13z56Ei+++UzlXs1Kmrm0qOWbr88oPMmX7mi9fK4Gbk=";
-   };
- in
- buildPythonPackage {
-@@ -29,7 +29,7 @@ buildPythonPackage {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-dWxQuWV3w1UM8yvLG/9SrJQxSSyWTXV0FWFDKjIHBf0=";
-+    hash = "sha256-Z4pMDuW0gR/by3v4/dPsanhgl09tTGe6FMJr41p9/fk=";
-   };
- 
-   pythonImportsCheck = [ "fastcrc" ];
+   dontUseMesonConfigure = true; # meson's configurePhase isn't compatible with qemu build
+@@ -344,6 +347,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional canokeySupport "--enable-canokey"
+   ++ lib.optional u2fEmuSupport "--enable-u2f"
+   ++ lib.optional capstoneSupport "--enable-capstone"
++  ++ lib.optional brlttySupport "--enable-brlapi"
+   ++ lib.optional (!pluginsSupport) "--disable-plugins"
+   ++ lib.optional (!enableBlobs) "--disable-install-blobs"
+   ++ lib.optional userOnly "--disable-system"
