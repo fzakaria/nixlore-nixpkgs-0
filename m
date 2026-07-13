@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.msgpack: 1.1.2 -> 1.2.1
-Date: Mon, 13 Jul 2026 09:37:06 +0000
-Message-ID: <541370.patch.044a30626e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.xxhash: 3.6.0 -> 3.8.1
+Date: Mon, 13 Jul 2026 09:37:07 +0000
+Message-ID: <541370.patch.549010907ca4@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/044a30626e5925b85edba64e294794ae4a721638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/549010907ca4da2b444b0da1d4848383c1ac652c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/msgpack/msgpack-python/blob/v1.2.1/ChangeLog.rst
+https://github.com/ifduyue/python-xxhash/blob/v3.8.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/msgpack/default.nix | 4 ++--
+ pkgs/development/python-modules/xxhash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
-index a1c3b14b6303..3f519e329565 100644
---- a/pkgs/development/python-modules/msgpack/default.nix
-+++ b/pkgs/development/python-modules/msgpack/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
+index 3bbd4f7bb2c2..d9064c5d7ffc 100644
+--- a/pkgs/development/python-modules/xxhash/default.nix
++++ b/pkgs/development/python-modules/xxhash/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "msgpack";
--  version = "1.1.2";
-+  version = "1.2.1";
+   pname = "xxhash";
+-  version = "3.6.0";
++  version = "3.8.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "msgpack";
-     repo = "msgpack-python";
-     tag = "v${version}";
--    hash = "sha256-9iFTQPAM6AAogcRUoCw5/bECNiGUwmAarEiwMJ+rqbk=";
-+    hash = "sha256-L8nU+n0M3NJvQzjRlWESXvzP6CxR5CTSu7UkeGfHHUs=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-8BYqeLE6DXYXsoRbkMdjM50fHYK7BKSwf0q1NcxeBdY=";
++    hash = "sha256-sN5L86pmNjVS1SxqiQA8R5kR8SCYzUilPUSg96JffEY=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];
