@@ -1,46 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] luaPackages.teal-language-server: 0.2.0-1 -> 0.2.1-1
-Date: Mon, 13 Jul 2026 16:13:07 +0000
-Message-ID: <541516.patch.8797e541c387@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] knot-resolver: allow local networking in Darwin tests
+Date: Mon, 13 Jul 2026 16:13:08 +0000
+Message-ID: <541516.patch.995c9a8e547d@nixpkgs.nixlore.dev>
 In-Reply-To: <541516@nixpkgs.nixlore.dev>
 References: <541516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/8797e541c3876dbbcac733f10b40758887284e77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/995c9a8e547df77eecd294767a2be83011f689cb
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/teal-language/teal-language-server/compare/0.2.0...0.2.1
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/kn/knot-resolver_5/package.nix | 1 +
+ pkgs/by-name/kn/knot-resolver_6/package.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index dc59ec9181f5..5146a9936fe4 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6125,17 +6125,17 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "teal-language-server";
--      version = "0.2.0-1";
-+      version = "0.2.1-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/teal-language-server-0.2.0-1.rockspec";
--          sha256 = "16345jk69raavia6gnx6qcnllwlhmjqbnaffbr67if20iglgwyy6";
-+          url = "mirror://luarocks/teal-language-server-0.2.1-1.rockspec";
-+          sha256 = "0dfqalvzsmvspmxp54pp9z4icx6k7ah6xz99lrnkhx01f798kf8z";
-         }).outPath;
-       src = fetchFromGitHub {
-         owner = "teal-language";
-         repo = "teal-language-server";
--        tag = "0.2.0";
--        hash = "sha256-ZjvGvdyd+NLQU1lSYvHQYtt9ShbszMKqhNtOoWpzO1g=";
-+        tag = "0.2.1";
-+        hash = "sha256-nrgop5L9RARx64ZbyIWzW3/8n9Vm4YSugLHgOnznVSs=";
-       };
+diff --git a/pkgs/by-name/kn/knot-resolver_5/package.nix b/pkgs/by-name/kn/knot-resolver_5/package.nix
+index 1bc541bb9498..26dbd427f5a4 100644
+--- a/pkgs/by-name/kn/knot-resolver_5/package.nix
++++ b/pkgs/by-name/kn/knot-resolver_5/package.nix
+@@ -140,6 +140,7 @@ let
+       rm -r "$out"/lib/sysusers.d/ # ATM more likely to harm than help
+     '';
  
-       propagatedBuildInputs = [
++    __darwinAllowLocalNetworking = true;
+     doInstallCheck = with stdenv; hostPlatform == buildPlatform;
+     nativeInstallCheckInputs = [
+       cmocka
+diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
+index f8058a3ad70e..5223af3b2463 100644
+--- a/pkgs/by-name/kn/knot-resolver_6/package.nix
++++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
+@@ -121,6 +121,7 @@ let
+       rm -r "$out"/lib/sysusers.d/ # ATM more likely to harm than help
+     '';
+ 
++    __darwinAllowLocalNetworking = true;
+     doInstallCheck = with stdenv; hostPlatform == buildPlatform;
+     nativeInstallCheckInputs = [
+       which
