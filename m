@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rauthy: 0.35.2 -> 0.36.0
-Date: Mon, 13 Jul 2026 20:31:33 +0000
-Message-ID: <541589.c4962404355@nixpkgs.nixlore.dev>
-In-Reply-To: <541589@nixpkgs.nixlore.dev>
-References: <541589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nocturne: add versionCheckHook
+Date: Mon, 13 Jul 2026 20:33:41 +0000
+Message-ID: <541586.c4962423771@nixpkgs.nixlore.dev>
+In-Reply-To: <541586@nixpkgs.nixlore.dev>
+References: <541586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541589#issuecomment-4962404355
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541586#issuecomment-4962423771
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* blocked by https://github.com/NixOS/nixpkgs/pull/541594
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541586 --extra-nixpkgs-config '{  }'`
+Commit: `a1b1421843883a498028c333bb0302516259d22e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nocturne
