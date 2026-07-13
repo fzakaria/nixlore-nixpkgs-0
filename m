@@ -1,47 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp-bin-unwrapped: 12.15.2 -> 12.16.4
-Date: Mon, 13 Jul 2026 02:27:14 +0000
-Message-ID: <541290.patch.5183d7b5d93b@nixpkgs.nixlore.dev>
-In-Reply-To: <541290@nixpkgs.nixlore.dev>
-References: <541290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: fix Darwin build
+Date: Mon, 13 Jul 2026 02:27:16 +0000
+Message-ID: <541141.c4953888253@nixpkgs.nixlore.dev>
+In-Reply-To: <541141@nixpkgs.nixlore.dev>
+References: <541141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541290/commits/5183d7b5d93b978c9a1288c2a4d9c6d13c3efe2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541141#issuecomment-4953888253
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/floorp-bin-unwrapped/sources.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-index c10dfd437b94..b3389b7908ca 100644
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-@@ -1,17 +1,17 @@
- {
--  "version": "12.15.2",
-+  "version": "12.16.4",
-   "sources": {
-     "aarch64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.15.2/floorp-linux-aarch64.tar.xz",
--      "sha256": "1dbd4002b8e3e907ecc0adf760013a4f22186f9d425ded3372eafedce53bc6df"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.16.4/floorp-linux-aarch64.tar.xz",
-+      "sha256": "e0f8b3824f6a4445273114eaff513d343d67ca26891e48848ae15fa3a3f32d37"
-     },
-     "x86_64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.15.2/floorp-linux-x86_64.tar.xz",
--      "sha256": "5b068379ccb6f8cbd86e8d03d20a30cb8a03816a871fa28ca6f0ce13fb227960"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.16.4/floorp-linux-x86_64.tar.xz",
-+      "sha256": "5192fcf1ac000e0f5e56d08cb088de799671958573d2fe5d42b8352f1599bdf7"
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.15.2/floorp-macOS-universal.dmg",
--      "sha256": "c4e64d732cd687e6711230d84cac687e8e4d28cc056f66a665fbf03ac2861b7b"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.16.4/floorp-macOS-universal.dmg",
-+      "sha256": "31c4e866ec054b1dee5b56454f1a39d8c08d5496c594ece1ad2a1111c7380412"
-     }
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541141`
+Commit: [`f93cef19e8c20f24cd5aff2617ac99917b489ea6`](https://github.com/NixOS/nixpkgs/commit/f93cef19e8c20f24cd5aff2617ac99917b489ea6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f93cef19e8c20f24cd5aff2617ac99917b489ea6..pull/541141/head))
+Merge: [`9cc21944f1a0fdf070a6de359484b335f4f4e709`](https://github.com/NixOS/nixpkgs/commit/9cc21944f1a0fdf070a6de359484b335f4f4e709)
+
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/29219225899/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/acw84ag13bkfsg0c88ap9wxhw8ppqaai-topgrade-17.7.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/g04yv99wiwp72r429c47nnih3812y4ml-topgrade-17.7.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/1wci7ha2x1q2fx1jmnvigndf6di8jz6m-topgrade-17.7.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topgrade
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- topgrade
