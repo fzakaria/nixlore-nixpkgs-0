@@ -1,17 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfr: 0.9.20 -> 0.9.21
-Date: Mon, 13 Jul 2026 18:38:35 +0000
-Message-ID: <540581.r4687700567@nixpkgs.nixlore.dev>
-In-Reply-To: <540581@nixpkgs.nixlore.dev>
-References: <540581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
+Date: Mon, 13 Jul 2026 18:38:45 +0000
+Message-ID: <541022.rc3573233485@nixpkgs.nixlore.dev>
+In-Reply-To: <541022.patch.7d9f6f032a05@nixpkgs.nixlore.dev>
+References: <541022@nixpkgs.nixlore.dev> <541022.patch.7d9f6f032a05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540581#pullrequestreview-4687700567
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3573233485
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Separate commit for this as well.
