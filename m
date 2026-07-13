@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.12.3 -> 1.12.4
-Date: Mon, 13 Jul 2026 21:06:26 +0000
-Message-ID: <541592.merged.1783976786@nixpkgs.nixlore.dev>
-In-Reply-To: <541592@nixpkgs.nixlore.dev>
-References: <541592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: fix riscv cross-compilation
+Date: Mon, 13 Jul 2026 21:12:34 +0000
+Message-ID: <541598.c4962731945@nixpkgs.nixlore.dev>
+In-Reply-To: <541598@nixpkgs.nixlore.dev>
+References: <541598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541592
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541598#issuecomment-4962731945
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fd7233c98ec3049f64695a1de624001b798ed68.
+Only if you have time, can you check whether this is also fixing etlegacy ?
