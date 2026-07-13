@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 13 Jul 2026 20:22:46 +0000
-Message-ID: <541584.merged.1783974166@nixpkgs.nixlore.dev>
-In-Reply-To: <541584@nixpkgs.nixlore.dev>
-References: <541584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rauthy: 0.35.2 -> 0.36.0
+Date: Mon, 13 Jul 2026 20:23:14 +0000
+Message-ID: <541589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541584
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78a4d110aa9ba629b349b279e1c695eb2a885a20.
+Bot-based backport to `release-26.05`, triggered by a label in #539203.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541589
+base-commit: 8b45b92be8100adee8c4dc8c7dfa127eda1ee52a
