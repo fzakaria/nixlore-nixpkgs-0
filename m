@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] wxwidgets_3_2: 3.2.9 -> 3.2.11, wxwidgets_3_3: 3.3.2 -> 3.3.3.1
-Date: Mon, 13 Jul 2026 06:00:24 +0000
-Message-ID: <541319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wxwidgets_3_2: 3.2.9 -> 3.2.11
+Date: Mon, 13 Jul 2026 06:00:25 +0000
+Message-ID: <541319.patch.2dc077ba959c@nixpkgs.nixlore.dev>
+In-Reply-To: <541319@nixpkgs.nixlore.dev>
+References: <541319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541319/commits/2dc077ba959cfd84cf0ce52bc9d49251258da220
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #497167.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.2.11/docs/changes.txt
+(cherry picked from commit d7d5100e15f230a0d825c996321ada75f2c949bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541319
-base-commit: 19c85740c6a085dcf4dc48483bef81e060b707d5
+ pkgs/by-name/wx/wxwidgets_3_2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wx/wxwidgets_3_2/package.nix b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
+index bc33af7fc265..0b1edf024fd9 100644
+--- a/pkgs/by-name/wx/wxwidgets_3_2/package.nix
++++ b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
+@@ -47,13 +47,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wxwidgets";
+-  version = "3.2.9";
++  version = "3.2.11";
+ 
+   src = fetchFromGitHub {
+     owner = "wxWidgets";
+     repo = "wxWidgets";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mYMUW3FnFkKHDQXb/k9UosSiWCPW7OQn+/orwq4Q95k=";
++    hash = "sha256-YaQrPJSlTpJKwjXLdRsGB04f7wKJCWfHjXWkB45qyEg=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
