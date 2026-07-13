@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtg: 0.6 -> 0.6.1
-Date: Mon, 13 Jul 2026 18:55:50 +0000
-Message-ID: <540784.r4687821153@nixpkgs.nixlore.dev>
-In-Reply-To: <540784@nixpkgs.nixlore.dev>
-References: <540784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: 0.9.20 -> 0.9.21
+Date: Mon, 13 Jul 2026 18:57:17 +0000
+Message-ID: <540581.merged.1783969037@nixpkgs.nixlore.dev>
+In-Reply-To: <540581@nixpkgs.nixlore.dev>
+References: <540581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540784#pullrequestreview-4687821153
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as deb5f321fce5bb58ead3cd78c1a2b2ace872b4d0.
