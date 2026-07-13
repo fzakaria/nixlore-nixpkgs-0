@@ -1,30 +1,17 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txm: init at 0.1.4
-Date: Mon, 13 Jul 2026 00:19:21 +0000
-Message-ID: <541015.rc3567435270@nixpkgs.nixlore.dev>
-In-Reply-To: <541015.patch.66cafe6c0f4a@nixpkgs.nixlore.dev>
-References: <541015@nixpkgs.nixlore.dev> <541015.patch.66cafe6c0f4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dendrite: add package option
+Date: Mon, 13 Jul 2026 00:40:16 +0000
+Message-ID: <540989.r4681115683@nixpkgs.nixlore.dev>
+In-Reply-To: <540989@nixpkgs.nixlore.dev>
+References: <540989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541015#discussion_r3567435270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540989#pullrequestreview-4681115683
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tx/txm/package.nix b/pkgs/by-name/tx/txm/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    description = "Terminal math rendering engine with LaTeX support";
-> +    homepage = "https://github.com/thatmagicalcat/txm";
-> +    changelog = "https://github.com/thatmagicalcat/txm/releases/tag/v${finalAttrs.version}";
-> +    license = with lib.licenses; [
-> +      mit
-> +      asl20
-> +    ];
-> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+Approved.
 
-Default, can be skipped if the provenance is only `fromSource`:
-```suggestion
-```
-Feel free to keep though
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
