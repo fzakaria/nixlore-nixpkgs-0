@@ -1,17 +1,27 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: use env var instead of %d
-Date: Mon, 13 Jul 2026 22:29:39 +0000
-Message-ID: <540984.r4689299787@nixpkgs.nixlore.dev>
-In-Reply-To: <540984@nixpkgs.nixlore.dev>
-References: <540984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentrack: 2026.1.0-unstable-2026-06-18 -> 2026.1.0-unstable-2026-07-09, add macOS support
+Date: Mon, 13 Jul 2026 23:16:20 +0000
+Message-ID: <540739.rc3574903375@nixpkgs.nixlore.dev>
+In-Reply-To: <540739.rc3574436580@nixpkgs.nixlore.dev>
+References: <540739@nixpkgs.nixlore.dev> <540739.rc3574436580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540984#pullrequestreview-4689299787
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540739#discussion_r3574903375
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opentrack/package.nix b/pkgs/by-name/op/opentrack/package.nix
+> @@ -12,24 +12,30 @@
+> [...]
+>    wineWow64Packages,
+>    onnxruntime,
+>    nix-update-script,
+>    v4l-utils,
+>    withWine ? stdenv.targetPlatform.isx86_64,
+>  }:
+> +let
+> +  inherit (stdenv.targetPlatform) isLinux isDarwin;
 
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+I mixed them up; fixed, thanks.
