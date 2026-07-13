@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 2.1.0 -> 2.2.0
-Date: Mon, 13 Jul 2026 20:06:45 +0000
-Message-ID: <541259.merged.1783973205@nixpkgs.nixlore.dev>
-In-Reply-To: <541259@nixpkgs.nixlore.dev>
-References: <541259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.9.0 -> 2.10.0
+Date: Mon, 13 Jul 2026 20:07:52 +0000
+Message-ID: <541359.c4962211783@nixpkgs.nixlore.dev>
+In-Reply-To: <541359@nixpkgs.nixlore.dev>
+References: <541359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541259
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541359#issuecomment-4962211783
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d62ebcc3dae304e2166e1454322b421a31b03c44.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541359 --package nixosTests.pocket-id`
+Commit: `522877bbebdc29e8db4c4eeee6f2b3b4d7e761fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.pocket-id
