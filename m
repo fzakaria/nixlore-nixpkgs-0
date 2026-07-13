@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "liamnwhite1" <liamnwhite1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] container: 0.12.3 -> 1.0.0
-Date: Mon, 13 Jul 2026 01:57:33 +0000
-Message-ID: <529773.merged.1783907853@nixpkgs.nixlore.dev>
-In-Reply-To: <529773@nixpkgs.nixlore.dev>
-References: <529773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geometry-central: init at 1.1.0
+Date: Mon, 13 Jul 2026 03:10:35 +0000
+Message-ID: <529925.c4954080684@nixpkgs.nixlore.dev>
+In-Reply-To: <529925@nixpkgs.nixlore.dev>
+References: <529925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529773
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529925#issuecomment-4954080684
+X-GitHub-Login: liamnwhite1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6dfe7a9cd93ef59c743a9950550365358e78aa7.
+@TornaxO7 Thank you for the clarification! So at this point are we just waiting for a maintainer to review and approve the PR?
