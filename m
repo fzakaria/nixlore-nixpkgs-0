@@ -1,31 +1,22 @@
-From: "hansdeutsch" <ingenieux@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix typo in platform notes regarding target platform
-Date: Mon, 13 Jul 2026 18:11:57 +0000
-Message-ID: <541555.patch.ede9624acc30@nixpkgs.nixlore.dev>
-In-Reply-To: <541555@nixpkgs.nixlore.dev>
-References: <541555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pam: remove explicit hardcoded yescrypt
+Date: Mon, 13 Jul 2026 18:12:02 +0000
+Message-ID: <541548.r4687493982@nixpkgs.nixlore.dev>
+In-Reply-To: <541548@nixpkgs.nixlore.dev>
+References: <541548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541555/commits/ede9624acc305150e9aba94e0a1d153e647b6eb6
-X-GitHub-Login: hansdeutsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541548#pullrequestreview-4687493982
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/platform-notes.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-index 2aeee55ba2cd..8feabe4375ce 100644
---- a/doc/stdenv/platform-notes.chapter.md
-+++ b/doc/stdenv/platform-notes.chapter.md
-@@ -314,7 +314,7 @@ The different target SDK and hooks are mangled based on role:
- 
- - `DEVELOPER_DIR_FOR_BUILD` and `MACOSX_DEPLOYMENT_TARGET_FOR_BUILD` for the build platform;
- - `DEVELOPER_DIR` and `MACOSX_DEPLOYMENT_TARGET` for the host platform; and
--- `DEVELOPER_DIR_FOR_TARGET` and `MACOSX_DEPLOYMENT_TARGET_FOR_TARGET` for the build platform.
-+- `DEVELOPER_DIR_FOR_TARGET` and `MACOSX_DEPLOYMENT_TARGET_FOR_TARGET` for the target platform.
- 
- In static compilation situations, it is possible for the build and host platform to be the same platform but have different SDKs with the same version (one dynamic and one static).
- cc-wrapper and bintools-wrapper take care of handling this distinction.
+The PR's base branch is set to `staging-nixos`, but 88 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto b6511a3b8b5d87442c804da1d478159e9bc38f8d b7ddcc3ea9f5e0cad1a79deb7fd0e8b95c973807
+  git push --force-with-lease
+  ```
