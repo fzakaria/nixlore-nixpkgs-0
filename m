@@ -1,34 +1,46 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] luaPackages.nvim-cmp: scm-1-a1d504892f2bc56c2e79b65c6faded2fd21f3eca -> scm-1-2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3
-Date: Mon, 13 Jul 2026 16:13:06 +0000
-Message-ID: <541516.patch.fc6b797fcf50@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] luaPackages.teal-language-server: 0.2.0-1 -> 0.2.1-1
+Date: Mon, 13 Jul 2026 16:13:07 +0000
+Message-ID: <541516.patch.8797e541c387@nixpkgs.nixlore.dev>
 In-Reply-To: <541516@nixpkgs.nixlore.dev>
 References: <541516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/fc6b797fcf5021a6bef84ffa77458bc4e2e8be38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/8797e541c3876dbbcac733f10b40758887284e77
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hrsh7th/nvim-cmp/compare/a1d504892f2bc56c2e79b65c6faded2fd21f3eca...2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3
+https://github.com/teal-language/teal-language-server/compare/0.2.0...0.2.1
 ---
- pkgs/development/lua-modules/generated-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 6b58e53ad67e..dc59ec9181f5 100644
+index dc59ec9181f5..5146a9936fe4 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -5186,8 +5186,8 @@ final: prev: {
+@@ -6125,17 +6125,17 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "teal-language-server";
+-      version = "0.2.0-1";
++      version = "0.2.1-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/teal-language-server-0.2.0-1.rockspec";
+-          sha256 = "16345jk69raavia6gnx6qcnllwlhmjqbnaffbr67if20iglgwyy6";
++          url = "mirror://luarocks/teal-language-server-0.2.1-1.rockspec";
++          sha256 = "0dfqalvzsmvspmxp54pp9z4icx6k7ah6xz99lrnkhx01f798kf8z";
+         }).outPath;
        src = fetchFromGitHub {
-         owner = "hrsh7th";
-         repo = "nvim-cmp";
--        rev = "a1d504892f2bc56c2e79b65c6faded2fd21f3eca";
--        hash = "sha256-uzfM8DLRKshESsYmUAbSfXtos9COWpe/fVkxNJPIUFw=";
-+        rev = "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3";
-+        hash = "sha256-YN8KAXVv1AFc3DajWVIl+EppOx/s3vdxiKMlb/lj5qc=";
+         owner = "teal-language";
+         repo = "teal-language-server";
+-        tag = "0.2.0";
+-        hash = "sha256-ZjvGvdyd+NLQU1lSYvHQYtt9ShbszMKqhNtOoWpzO1g=";
++        tag = "0.2.1";
++        hash = "sha256-nrgop5L9RARx64ZbyIWzW3/8n9Vm4YSugLHgOnznVSs=";
        };
  
-       disabled = luaOlder "5.1" || luaAtLeast "5.4";
+       propagatedBuildInputs = [
