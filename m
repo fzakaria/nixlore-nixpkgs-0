@@ -1,17 +1,19 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Mon, 13 Jul 2026 15:41:00 +0000
-Message-ID: <490985.c4959757804@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 16:50:30 +0000
+Message-ID: <490985.c4960417768@nixpkgs.nixlore.dev>
 In-Reply-To: <490985@nixpkgs.nixlore.dev>
 References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4959757804
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4960417768
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems unnecessarily complicated for this particular case. The option would only be there to consolidate assertion logic, the actual implementation is already handled by option defaults.
+It definitely is only a suggestion. It's just a convenient way of defining mutually-exclusive options at type level (assertions are done there). So you don't have to define them yourself at all.
 
-I need to give the whole idea some more thought in any case, I'm not necessarily convinced that would be the right approach. For now I would just consider it a suggestion.
+Actually I find it a bit hard to wrap my head around your truth table, so I'm not 100% sure the example from my last comment is correct. But I think in theory that whole matrix could be expressed by regrouping the possible option combinations into an attrTag (and its sub-options). Options which can go together go into the same tag. Some options may appear in multiple tags (e.g. extraFiles, if I understand it correctly).
+
+But you're right that it might not be worth in this case - or it might not work at all.
