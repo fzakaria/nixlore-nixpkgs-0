@@ -1,41 +1,15 @@
-From: "azahi" <azat@bahawi.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nheko: add runtime support for kirigami
-Date: Mon, 13 Jul 2026 12:03:59 +0000
-Message-ID: <541422.patch.2e4127a4fab9@nixpkgs.nixlore.dev>
-In-Reply-To: <541422@nixpkgs.nixlore.dev>
-References: <541422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslo-db: 18.0.0 -> 18.1.0
+Date: Mon, 13 Jul 2026 12:04:59 +0000
+Message-ID: <541207.merged.1783944299@nixpkgs.nixlore.dev>
+In-Reply-To: <541207@nixpkgs.nixlore.dev>
+References: <541207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541422/commits/2e4127a4fab9207eb1a36e8003bf31abe8d15bd3
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nheko/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/nh/nheko/package.nix b/pkgs/by-name/nh/nheko/package.nix
-index 7ec43a36fed8..b7e785df56d6 100644
---- a/pkgs/by-name/nh/nheko/package.nix
-+++ b/pkgs/by-name/nh/nheko/package.nix
-@@ -21,6 +21,7 @@
-   gst_all_1,
-   libnice,
-   qt6Packages,
-+  kdePackages,
-   fetchpatch,
-   withVoipSupport ? stdenv.hostPlatform.isLinux,
- }:
-@@ -91,6 +92,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libnice
-   ];
- 
-+  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    kdePackages.kirigami
-+  ];
-+
-   cmakeFlags = [
-     (lib.cmakeBool "VOIP" withVoipSupport)
-   ];
+Merged into master as 496badbd48690f20c973fea14e8f6705f5d2a4c8.
