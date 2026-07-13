@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.platformdirs: 4.9.6 -> 4.10.0
-Date: Mon, 13 Jul 2026 09:37:26 +0000
-Message-ID: <541370.patch.eb12f6fa9da9@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.zipp: 4.0.0 -> 4.1.0
+Date: Mon, 13 Jul 2026 09:37:27 +0000
+Message-ID: <541370.patch.6f5550a62f41@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/eb12f6fa9da95208566e624a8dcfeb4e0bafb922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/6f5550a62f41a27d88e4d0e4a67a240fa0c9d500
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/platformdirs/releases/tag/4.10.0
+https://github.com/jaraco/zipp/compare/v4.0.0...v4.1.0
 ---
- pkgs/development/python-modules/platformdirs/default.nix | 4 ++--
+ pkgs/development/python-modules/zipp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
-index 3c81d609b50f..f224e733bd3e 100644
---- a/pkgs/development/python-modules/platformdirs/default.nix
-+++ b/pkgs/development/python-modules/platformdirs/default.nix
+diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
+index bd2c8c65ad88..b6f3f2cfcc10 100644
+--- a/pkgs/development/python-modules/zipp/default.nix
++++ b/pkgs/development/python-modules/zipp/default.nix
 @@ -11,14 +11,14 @@
+ let
+   zipp = buildPythonPackage rec {
+     pname = "zipp";
+-    version = "4.0.0";
++    version = "4.1.0";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "platformdirs";
--  version = "4.9.6";
-+  version = "4.10.0";
-   pyproject = true;
+     src = fetchFromGitHub {
+       owner = "jaraco";
+       repo = "zipp";
+       tag = "v${version}";
+-      hash = "sha256-JkU35S+BpDvWca1+BP61z3W5oyxf/RI21WXZ9fZ65SQ=";
++      hash = "sha256-qFsCud+fKDULbIF3LLGh6su/Sm1YjcvKe0+R9GH/Ies=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "platformdirs";
-     tag = version;
--    hash = "sha256-/aoJquWRn1UQZa96uZba15tDO+IGEHN9/duu9JYXmd4=";
-+    hash = "sha256-Sx5ln2mF2FkChP3UKu+GmOIIV8DNoJyYgsNiVDkVqQE=";
-   };
- 
-   build-system = [
+     postPatch = ''
