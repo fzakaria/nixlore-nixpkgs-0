@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eww: 0.6.0-unstable-2026-03-05 -> 0.6.0-unstable-2026-07-05
-Date: Mon, 13 Jul 2026 02:28:32 +0000
-Message-ID: <541291.patch.6a71d4149059@nixpkgs.nixlore.dev>
-In-Reply-To: <541291@nixpkgs.nixlore.dev>
-References: <541291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elmPackages.elm: 0.19.1 -> 0.19.2
+Date: Mon, 13 Jul 2026 02:35:26 +0000
+Message-ID: <541199.c4953918971@nixpkgs.nixlore.dev>
+In-Reply-To: <541199@nixpkgs.nixlore.dev>
+References: <541199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541291/commits/6a71d414905966426d13011d68fb1358158cc214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541199#issuecomment-4953918971
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ew/eww/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Since 0.19.2 is intended to be a completely drop-in replacement for 0.19.1, I'm inclined to wait for a real breaking change before introducing the complexity of supporting multiple versions of elm side-by-side in nixpkgs.  Esp. if future versions all use GHC 9.8, I think it'll be simpler than maintaining the 9.6 and 9.8 expressions side by side.
 
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index b079226da18d..53fc9eea0f50 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eww";
--  version = "0.6.0-unstable-2026-03-05";
-+  version = "0.6.0-unstable-2026-07-05";
- 
-   src = fetchFromGitHub {
-     owner = "elkowar";
-     repo = "eww";
--    rev = "865cf631d5bbb5f9fccc99b3f4cc80b9eeada18c";
--    hash = "sha256-fL12XFMsf/efSlbzQc7cCI366CwETkM6sWpEfcF9s6A=";
-+    rev = "4ded06345553e4c2bcf8179fc7438e53c5e54d89";
-+    hash = "sha256-fnI8XgBowMxs/j9FGf+pQI2U8YjN8pTRqkVmFm8PBHE=";
-   };
- 
-   cargoHash = "sha256-Kf99eojqXvdbZ3eRS8GBgyLYNpZKJGIJtsOsvhhSVDk=";
+If there are internal things (e.g. formats inside `elm-stuff/`?) that changed and do introduce incompatibilities, then it might be worth keeping both around?  I'm not aware of anything like that though.
