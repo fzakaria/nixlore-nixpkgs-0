@@ -1,27 +1,16 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Mon, 13 Jul 2026 19:13:02 +0000
-Message-ID: <541022.rc3573449211@nixpkgs.nixlore.dev>
-In-Reply-To: <541022.rc3573209994@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev> <541022.rc3573209994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 50.8.0 -> 50.9.0
+Date: Mon, 13 Jul 2026 19:13:37 +0000
+Message-ID: <540667.c4961659419@nixpkgs.nixlore.dev>
+In-Reply-To: <540667@nixpkgs.nixlore.dev>
+References: <540667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3573449211
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540667#issuecomment-4961659419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-> @@ -1,36 +1,39 @@
-> [...]
->    ];
->  
->    postPatch = ''
-> +    test "${
-> +      (lib.findFirst (
-> +        dependency: dependency.pname == "ruamel-yaml"
-> +      ) null finalAttrs.propagatedBuildInputs).version
-> +    }" = "0.18.10"
-
-I am not sure if it is correct now, let me know
+Successfully created backport PR for `release-26.05`:
+- #541567
