@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 2.2.9 -> 2.2.10
-Date: Mon, 13 Jul 2026 04:12:28 +0000
-Message-ID: <541253.merged.1783915948@nixpkgs.nixlore.dev>
-In-Reply-To: <541253@nixpkgs.nixlore.dev>
-References: <541253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha: 2.2.9 -> 2.2.10
+Date: Mon, 13 Jul 2026 04:13:06 +0000
+Message-ID: <541307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541307
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cdc7fc76e8bf7fde9fa43a849fcaaa70e230dee.
+Bot-based backport to `release-26.05`, triggered by a label in #541253.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541307
+base-commit: 19c85740c6a085dcf4dc48483bef81e060b707d5
