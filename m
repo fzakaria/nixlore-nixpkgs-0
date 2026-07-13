@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] drawy: 1.0.0 -> 1.0.1
-Date: Mon, 13 Jul 2026 21:33:50 +0000
-Message-ID: <518629.c4962896609@nixpkgs.nixlore.dev>
-In-Reply-To: <518629@nixpkgs.nixlore.dev>
-References: <518629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typer: 0.25.1 -> 0.26.8
+Date: Mon, 13 Jul 2026 22:52:49 +0000
+Message-ID: <518624.c4963563974@nixpkgs.nixlore.dev>
+In-Reply-To: <518624@nixpkgs.nixlore.dev>
+References: <518624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518629#issuecomment-4962896609
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518624#issuecomment-4963563974
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541602
+This bump is included in the current python-updates PR, so I'm closing this
