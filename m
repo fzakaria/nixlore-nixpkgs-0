@@ -1,33 +1,22 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.ghostunnel-modular: fix test
-Date: Mon, 13 Jul 2026 01:04:08 +0000
-Message-ID: <541269.patch.57b0e5e80312@nixpkgs.nixlore.dev>
-In-Reply-To: <541269@nixpkgs.nixlore.dev>
-References: <541269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygraphviz: unbreak on Darwin
+Date: Mon, 13 Jul 2026 01:05:46 +0000
+Message-ID: <541182.rc3567523518@nixpkgs.nixlore.dev>
+In-Reply-To: <541182.rc3567164967@nixpkgs.nixlore.dev>
+References: <541182@nixpkgs.nixlore.dev> <541182.rc3567164967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541269/commits/57b0e5e80312888f5db8b1581cd96fa44a5cd9a9
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541182#discussion_r3567523518
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/gh/ghostunnel/service.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/gr/graphviz/package.nix b/pkgs/by-name/gr/graphviz/package.nix
+> @@ -22,6 +22,7 @@
+>    libxrender,
+>    python3,
+>    withXorg ? true,
+> +  withQuartz ? false,
 
-diff --git a/pkgs/by-name/gh/ghostunnel/service.nix b/pkgs/by-name/gh/ghostunnel/service.nix
-index 52a2f4016e79..67e2ba60add4 100644
---- a/pkgs/by-name/gh/ghostunnel/service.nix
-+++ b/pkgs/by-name/gh/ghostunnel/service.nix
-@@ -187,6 +187,9 @@ in
-     process = {
-       argv = [
-         (getExe cfg.package)
-+        # ghostunnel's landlock rules don't like reading the CA certs from /etc
-+        # because they are links to /nix/store, which isn't part of its rules
-+        "--disable-landlock"
-         "server"
-         "--listen"
-         cfg.listen
+Already done and merged.
