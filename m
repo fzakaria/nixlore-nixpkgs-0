@@ -1,17 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: replace os.system with subprocess.run
-Date: Mon, 13 Jul 2026 10:57:25 +0000
-Message-ID: <541270.rc3570056233@nixpkgs.nixlore.dev>
-In-Reply-To: <541270.rc3570011065@nixpkgs.nixlore.dev>
-References: <541270@nixpkgs.nixlore.dev> <541270.rc3570011065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.13.0 -> 1.15.0
+Date: Mon, 13 Jul 2026 10:57:28 +0000
+Message-ID: <541386.c4957208920@nixpkgs.nixlore.dev>
+In-Reply-To: <541386@nixpkgs.nixlore.dev>
+References: <541386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541270#discussion_r3570056233
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541386#issuecomment-4957208920
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541386`
+Commit: `e7e531138b17830cb13db8d89d1b542b93f7cb43`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- feishin
+- feishin-web
