@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: fix Darwin build
-Date: Mon, 13 Jul 2026 02:48:02 +0000
-Message-ID: <541141.merged.1783910882@nixpkgs.nixlore.dev>
-In-Reply-To: <541141@nixpkgs.nixlore.dev>
-References: <541141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.attrsets.mergeAttrsList: simplify
+Date: Mon, 13 Jul 2026 02:51:04 +0000
+Message-ID: <541292.rc3567781230@nixpkgs.nixlore.dev>
+In-Reply-To: <541292.rc3567770439@nixpkgs.nixlore.dev>
+References: <541292@nixpkgs.nixlore.dev> <541292.rc3567770439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541292#discussion_r3567781230
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c4d5c056c87d121103fce4fa6b5e558f5bfdacf.
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -2304,6 +2304,54 @@ runTests {
+> [...]
+> +        listToAttrs (
+> +          genList (
+> +            m:
+> +            let
+> +              # Integer divide n by two to create duplicate attributes
+> +              str = "halfn${toString (n / 2)}m${toString m}";
+> +            in
+> +            nameValuePair str str
+
+Never mind, I got confused by the two `genList`. But it still doesn't make sense because the same keys also have the same values, so we're not testing precedence.
