@@ -1,58 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.pytest-dependency: 0.6.0 -> 0.6.1
-Date: Mon, 13 Jul 2026 09:37:02 +0000
-Message-ID: <541370.patch.9fdea88be8e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.pytest-order: 1.3.0 -> 1.5.0
+Date: Mon, 13 Jul 2026 09:37:03 +0000
+Message-ID: <541370.patch.9db553de2217@nixpkgs.nixlore.dev>
 In-Reply-To: <541370@nixpkgs.nixlore.dev>
 References: <541370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/9fdea88be8e0a7e6135b670ebcbb3b1a0984a750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370/commits/9db553de2217b0730640ee77c2388f9b5a83a52a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/RKrahl/pytest-dependency/blob/0.6.1/CHANGES.rst
+https://github.com/pytest-dev/pytest-order/compare/v1.3.0...v1.5.0
 ---
- .../pytest-dependency/default.nix               | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pytest-order/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-dependency/default.nix b/pkgs/development/python-modules/pytest-dependency/default.nix
-index 11738b230adc..6e998302e0d1 100644
---- a/pkgs/development/python-modules/pytest-dependency/default.nix
-+++ b/pkgs/development/python-modules/pytest-dependency/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pytest,
-   pytestCheckHook,
-   setuptools,
-@@ -9,14 +9,21 @@
+diff --git a/pkgs/development/python-modules/pytest-order/default.nix b/pkgs/development/python-modules/pytest-order/default.nix
+index cd2c9720b14c..7cb379eec7ca 100644
+--- a/pkgs/development/python-modules/pytest-order/default.nix
++++ b/pkgs/development/python-modules/pytest-order/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "pytest-dependency";
--  version = "0.6.0";
-+  version = "0.6.1";
+   pname = "pytest-order";
+-  version = "1.3.0";
++  version = "1.5.0";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-k0sOajnZWZUGLBk/fq7tio/6Bv8bzvS2Kw3HSnCLrME=";
-+  src = fetchFromGitHub {
-+    owner = "RKrahl";
-+    repo = "pytest-dependency";
-+    tag = version;
-+    hash = "sha256-1tAikpdCLJMmylIbd1zQ45Bq+95O5cDQxNGwe3XpZuw=";
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = "pytest-order";
+     tag = "v${version}";
+-    hash = "sha256-V1qJGkXn+HhuK5wiwkkJBEbfnv23R4x9Cv0J6ZTj5xE=";
++    hash = "sha256-LLQy5dO3OWmm7W9eI8yfrOFVp9MQOU+pjoAyWl03tZ0=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "UNKNOWN" "${version}"
-+  '';
-+
-   nativeBuildInputs = [ setuptools ];
- 
-   buildInputs = [ pytest ];
+   build-system = [ setuptools ];
