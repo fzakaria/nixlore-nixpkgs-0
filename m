@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mityu" <mityu.mail@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] satysfi: fix the ipaexfont is not bundled properly
-Date: Mon, 13 Jul 2026 15:11:48 +0000
-Message-ID: <541494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] satysfi: fix the ipaexfont is not bundled properly
+Date: Mon, 13 Jul 2026 15:11:49 +0000
+Message-ID: <541494.patch.237c44d09f80@nixpkgs.nixlore.dev>
+In-Reply-To: <541494@nixpkgs.nixlore.dev>
+References: <541494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541494/commits/237c44d09f80d1c8cb386ab2e30f2d8853797734
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539832.
+The ipaexfont package, which is an runtime depnedency of SATySFi,
+changed their font installation path at this commit:
+https://github.com/NixOS/nixpkgs/commit/af30ee15afe6cdb141d59f4827dba9b074666e93
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This commit catches up with the change and make the ipaexfont be
+bundled with the SATySFi package properly again.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a171f0f221cf4d45c41fb7749aa975f0b3eabfcd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541494
-base-commit: 61b1e992a480a23874218b0c790439b7b4c5d949
+ pkgs/by-name/sa/satysfi/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sa/satysfi/package.nix b/pkgs/by-name/sa/satysfi/package.nix
+index 2e7de38ddd75..d8e16f77d7ac 100644
+--- a/pkgs/by-name/sa/satysfi/package.nix
++++ b/pkgs/by-name/sa/satysfi/package.nix
+@@ -79,7 +79,7 @@ ocamlPackages.buildDunePackage {
+     mkdir -p $out/share/satysfi/dist/fonts
+     cp -r lib-satysfi/dist/ $out/share/satysfi/
+     cp -r \
+-      ${ipaexfont}/share/fonts/opentype/* \
++      ${ipaexfont}/share/fonts/truetype/* \
+       ${lmodern}/share/fonts/opentype/public/lm/* \
+       ${lmmath}/share/fonts/opentype/latinmodern-math.otf \
+       ${junicode}/share/fonts/truetype/Junicode-{Bold,BoldItalic,Italic}.ttf \
