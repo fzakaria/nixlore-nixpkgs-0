@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labymod-launcher: 3.0.10 -> 3.0.11
-Date: Mon, 13 Jul 2026 01:01:34 +0000
-Message-ID: <541267.patch.244ccc84988d@nixpkgs.nixlore.dev>
-In-Reply-To: <541267@nixpkgs.nixlore.dev>
-References: <541267@nixpkgs.nixlore.dev>
+Subject: Re: nodejs: segmentation fault
+Date: Mon, 13 Jul 2026 01:01:38 +0000
+Message-ID: <541216.c4953535993@nixpkgs.nixlore.dev>
+In-Reply-To: <541216@nixpkgs.nixlore.dev>
+References: <541216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541267/commits/244ccc84988d7620b6b04d7a7b6ea32bbc68c519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541216#issuecomment-4953535993
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labymod-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/la/labymod-launcher/package.nix b/pkgs/by-name/la/labymod-launcher/package.nix
-index 2fd80eaac300..f35e48a086ab 100644
---- a/pkgs/by-name/la/labymod-launcher/package.nix
-+++ b/pkgs/by-name/la/labymod-launcher/package.nix
-@@ -6,12 +6,12 @@
- 
- let
-   pname = "labymod-launcher";
--  version = "3.0.10";
-+  version = "3.0.11";
- 
-   src = fetchurl {
-     name = "labymod-launcher";
-     url = "https://releases.r2.labymod.net/launcher/linux/x64/LabyMod%20Launcher-${version}.AppImage";
--    hash = "sha256-etrP2kfhaWVyTgRAsw8MeBy3ndScTkKi3ogXiaQZ2g0=";
-+    hash = "sha256-piGk8nbOj4AUjw05y9Ux59JSPXBIB7VisDbVirriMoI=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+What's the store path of `nodejs` you get? At both your commit and the latest commit on 26.05 (74cc63f702f7d60a557e152a57b40fb1fd0f72ac and 74258951b6f86d69cc7c08b1860ec5e391384f59), also on x86_64-linux, I get `/nix/store/zvj0hl7rhh0ccr5vkcg3ijs3xm3sgyac-nodejs-24.16.0/bin/node`, which succeeds when run.
