@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stardust-xr-*: <many> -> 0.51.1 & various improvements
-Date: Sun, 12 Jul 2026 09:53:34 +0000
-Message-ID: <457027.r4679827340@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 16:49:54 +0000
+Message-ID: <457027.c4960412168@nixpkgs.nixlore.dev>
 In-Reply-To: <457027@nixpkgs.nixlore.dev>
 References: <457027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457027#pullrequestreview-4679827340
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457027#issuecomment-4960412168
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changes LGTM
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3161
