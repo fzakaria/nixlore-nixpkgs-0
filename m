@@ -1,48 +1,44 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] luaPackages.compat53: 0.14.4-1 -> 0.15.0-1
-Date: Mon, 13 Jul 2026 16:13:04 +0000
-Message-ID: <541516.patch.c1ade53cd177@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] luaPackages.grug-far-nvim: 1.6.72-1 -> 1.6.74-1
+Date: Mon, 13 Jul 2026 16:13:05 +0000
+Message-ID: <541516.patch.6339b3fb9447@nixpkgs.nixlore.dev>
 In-Reply-To: <541516@nixpkgs.nixlore.dev>
 References: <541516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/c1ade53cd177cdf2df3009be9fd63d27f594e8ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516/commits/6339b3fb94470a47d93d32cc92f3471882bd9a86
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lunarmodules/lua-compat-5.3/compare/v0.14.4...v0.15.0
+https://github.com/MagicDuck/grug-far.nvim/compare/c69859c1d5427ab5fc7ed12380ab521b4e336691...1cc080f55706b38aabfa97d40acb6adf59ac4a5a
 ---
- pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index e9abdb69085d..631f3cc9ca20 100644
+index 631f3cc9ca20..6b58e53ad67e 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -471,18 +471,18 @@ final: prev: {
+@@ -1167,15 +1167,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "compat53";
--      version = "0.14.4-1";
-+      version = "0.15.0-1";
+       pname = "grug-far.nvim";
+-      version = "1.6.72-1";
++      version = "1.6.74-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/compat53-0.14.4-1.rockspec";
--          sha256 = "01ahfb6g7ibxrlvypvrsry4pwzfj978afjfa9c5w1s7ahjf95d40";
-+          url = "mirror://luarocks/compat53-0.15.0-1.rockspec";
-+          sha256 = "0389ghggjdbfxxa6nrb7364z55dmb832qyb8v4474nzcws0b0aqf";
+-          url = "mirror://luarocks/grug-far.nvim-1.6.72-1.rockspec";
+-          sha256 = "1ky24vksn0wvv058pvv03r163ba07s8b051mwi99qna2y77js2ds";
++          url = "mirror://luarocks/grug-far.nvim-1.6.74-1.rockspec";
++          sha256 = "0g8nb4w6l6bwnpy54xy5qncwn3hp0dcay1gfqrjfsf9j5pm3ysmg";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/lunarmodules/lua-compat-5.3/archive/v0.14.4.zip";
--        sha256 = "16mvf6qq290m8pla3fq3r6d6fmbbysjy8b5rxi40hchs4ngrn847";
-+        url = "https://github.com/lunarmodules/lua-compat-5.3/archive/v0.15.0.zip";
-+        sha256 = "164hcigjz7my1zlgccdbvsld89bvz6y16v82rjc8n2qa8ah5j45d";
+-        url = "https://github.com/MagicDuck/grug-far.nvim/archive/c69859c1d5427ab5fc7ed12380ab521b4e336691.zip";
+-        sha256 = "0yp64zp64zk5skf3blx359dmchy9wwfv4nf30hhdagvm8phbkkpx";
++        url = "https://github.com/MagicDuck/grug-far.nvim/archive/1cc080f55706b38aabfa97d40acb6adf59ac4a5a.zip";
++        sha256 = "0aybgj5h8d6ydm304ybgw506rrrvmcdis3pclyjv9adi4z61a9fn";
        };
  
--      disabled = luaOlder "5.1" || luaAtLeast "5.5";
-+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
- 
-       meta = {
-         homepage = "https://github.com/lunarmodules/lua-compat-5.3";
+       disabled = luaOlder "5.1";
