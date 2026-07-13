@@ -1,25 +1,15 @@
-From: "JudahGoldstein" <JudahGoldstein@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deluge: No module named pkg_resources
-Date: Mon, 13 Jul 2026 01:29:26 +0000
-Message-ID: <540545.c4953644219@nixpkgs.nixlore.dev>
-In-Reply-To: <540545@nixpkgs.nixlore.dev>
-References: <540545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlmarkdown: init at 1.5.2
+Date: Mon, 13 Jul 2026 01:29:44 +0000
+Message-ID: <540241.merged.1783906184@nixpkgs.nixlore.dev>
+In-Reply-To: <540241@nixpkgs.nixlore.dev>
+References: <540241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540545#issuecomment-4953644219
-X-GitHub-Login: JudahGoldstein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540241
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as a temporary fix setting 
-```
-package = pkgs.deluge-2_x.override {
-      python3Packages = pkgs.python3Packages.overrideScope (
-        final: prev: {
-          setuptools = prev.setuptools_80;
-        }
-      );
-    };
-```
-will get you back up and running until an upstream fix.
+Merged into master as fe51cee8fa852e1742c1ed0d83e3b347922c49a2.
