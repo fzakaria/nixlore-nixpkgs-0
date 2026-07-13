@@ -1,36 +1,52 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandantic: unbreak by pythonRelaxDeps'ing pandas
-Date: Mon, 13 Jul 2026 15:07:35 +0000
-Message-ID: <541490.patch.12285ee7f8bd@nixpkgs.nixlore.dev>
-In-Reply-To: <541490@nixpkgs.nixlore.dev>
-References: <541490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lubelogger: 1.6.8 -> 1.7.0
+Date: Mon, 13 Jul 2026 15:08:01 +0000
+Message-ID: <541491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541490/commits/12285ee7f8bd1b6b00edd58becb63c807fdca462
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541491
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wesselhuising/pandantic/issues/44
----
- pkgs/development/python-modules/pandantic/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+update lubelogger to latest
+https://github.com/hargata/lubelog/compare/v1.6.8...v1.7.0
 
-diff --git a/pkgs/development/python-modules/pandantic/default.nix b/pkgs/development/python-modules/pandantic/default.nix
-index f8e920322460..b9fd82d1e6c3 100644
---- a/pkgs/development/python-modules/pandantic/default.nix
-+++ b/pkgs/development/python-modules/pandantic/default.nix
-@@ -24,6 +24,12 @@ buildPythonPackage rec {
- 
-   build-system = [ poetry-core ];
- 
-+  pythonRelaxDeps = [
-+    # https://github.com/wesselhuising/pandantic/issues/44
-+    "pandas"
-+    "pandas-stubs"
-+  ];
-+
-   dependencies = [
-     multiprocess
-     pandas
+add esch to maintainers
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541491
+base-commit: f159e1344764d160e895bc63af88bc0219fe2dde
