@@ -1,15 +1,15 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: allow disabling
-Date: Sun, 12 Jul 2026 08:03:31 +0000
-Message-ID: <535928.c4950462838@nixpkgs.nixlore.dev>
-In-Reply-To: <535928@nixpkgs.nixlore.dev>
-References: <535928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_8, pnpm_9: mark insecure
+Date: Mon, 13 Jul 2026 09:02:37 +0000
+Message-ID: <535905.c4956231424@nixpkgs.nixlore.dev>
+In-Reply-To: <535905@nixpkgs.nixlore.dev>
+References: <535905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535928#issuecomment-4950462838
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535905#issuecomment-4956231424
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Re: stable; see: https://github.com/NixOS/nixpkgs/pull/536106#issuecomment-4956224248
