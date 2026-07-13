@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactop: fix build
-Date: Mon, 13 Jul 2026 23:57:09 +0000
-Message-ID: <541630.c4964000737@nixpkgs.nixlore.dev>
-In-Reply-To: <541630@nixpkgs.nixlore.dev>
-References: <541630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mutf8: 1.0.6 -> 1.1.1
+Date: Mon, 13 Jul 2026 23:58:07 +0000
+Message-ID: <541585.c4964006740@nixpkgs.nixlore.dev>
+In-Reply-To: <541585@nixpkgs.nixlore.dev>
+References: <541585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541630#issuecomment-4964000737
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541585#issuecomment-4964006740
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This breaks `androguard`:
+```
+=================================== FAILURES ===================================
+_____________________________ StringTest.testMUTF8 _____________________________
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7228
+self = <test_strings.StringTest testMethod=testMUTF8>
+
+    def testMUTF8(self):
+        self.assertEqual("\x67", mutf8.decode(b"\x67"))
+        # # Null byte
+        self.assertEqual("\x00", mutf8.decode(b"\xc0\x80"))
+        self.assertEqual("\uacf0", mutf8.decode(b"\xea\xb3\xb0"))
+        # # Surrogates
+        self.assertEqual("🙏", mutf8.decode(b"\xed\xa0\xbd\xed\xb9\x8f"))
+>       self.assertEqual(
+            "\U00014f5c", mutf8.decode(b"\xed\xa1\x93\xed\xbd\x9c")
+        )
+E       AssertionError: '\U00014f5c' != '𤽜'
+E       - 𔽜
+E       + 𤽜
+
+tests/test_strings.py:40: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_strings.py::StringTest::testMUTF8 - AssertionError: '\U00014f5c' != '𤽜'
+```
