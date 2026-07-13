@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint-django: 2.7.0 -> 2.8.0
-Date: Mon, 13 Jul 2026 19:20:56 +0000
-Message-ID: <540975.r4688002618@nixpkgs.nixlore.dev>
-In-Reply-To: <540975@nixpkgs.nixlore.dev>
-References: <540975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 4.5 -> 4.6
+Date: Mon, 13 Jul 2026 19:21:18 +0000
+Message-ID: <540817.merged.1783970478@nixpkgs.nixlore.dev>
+In-Reply-To: <540817@nixpkgs.nixlore.dev>
+References: <540817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540975#pullrequestreview-4688002618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540817
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c116bff4d1fc8c8847d91bd0dfdf141c1d9e2575.
