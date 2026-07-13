@@ -1,15 +1,16 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Karrfy" <Karrfy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] periphery: init at 3.7.4
-Date: Mon, 13 Jul 2026 11:50:24 +0000
-Message-ID: <521574.merged.1783943424@nixpkgs.nixlore.dev>
-In-Reply-To: <521574@nixpkgs.nixlore.dev>
-References: <521574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-cachyos-slr-bin: init at cachyos-11.0-20260602-slr
+Date: Mon, 13 Jul 2026 15:24:29 +0000
+Message-ID: <521722.c4959599387@nixpkgs.nixlore.dev>
+In-Reply-To: <521722@nixpkgs.nixlore.dev>
+References: <521722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521574
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521722#issuecomment-4959599387
+X-GitHub-Login: Karrfy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a783deabf6cf2678cdf7a064d8f91294089d8641.
+I'm currently not using NixOS, so I'll be closing this PR.
+Feel free to open a new PR with this code if you want.
