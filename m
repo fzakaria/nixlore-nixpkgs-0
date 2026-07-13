@@ -1,15 +1,25 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "JudahGoldstein" <JudahGoldstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daisydisk: 4.33.3 -> 4.34.2
-Date: Mon, 13 Jul 2026 01:26:22 +0000
-Message-ID: <540170.merged.1783905982@nixpkgs.nixlore.dev>
-In-Reply-To: <540170@nixpkgs.nixlore.dev>
-References: <540170@nixpkgs.nixlore.dev>
+Subject: Re: deluge: No module named pkg_resources
+Date: Mon, 13 Jul 2026 01:29:26 +0000
+Message-ID: <540545.c4953644219@nixpkgs.nixlore.dev>
+In-Reply-To: <540545@nixpkgs.nixlore.dev>
+References: <540545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540170
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540545#issuecomment-4953644219
+X-GitHub-Login: JudahGoldstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20fd8bd80db4bb010e44668f3fc46c0b09d8cb10.
+as a temporary fix setting 
+```
+package = pkgs.deluge-2_x.override {
+      python3Packages = pkgs.python3Packages.overrideScope (
+        final: prev: {
+          setuptools = prev.setuptools_80;
+        }
+      );
+    };
+```
+will get you back up and running until an upstream fix.
