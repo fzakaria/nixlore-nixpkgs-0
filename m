@@ -1,48 +1,25 @@
-From: "pcressant" <pcressant@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BRLTTY: missing Polkit support prevents Orca from using BRLAPI
-Date: Mon, 13 Jul 2026 17:44:05 +0000
-Message-ID: <540757.c4960889808@nixpkgs.nixlore.dev>
-In-Reply-To: <540757@nixpkgs.nixlore.dev>
-References: <540757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
+Date: Mon, 13 Jul 2026 17:50:30 +0000
+Message-ID: <541022.rc3572920919@nixpkgs.nixlore.dev>
+In-Reply-To: <541022.rc3566771427@nixpkgs.nixlore.dev>
+References: <541022@nixpkgs.nixlore.dev> <541022.rc3566771427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540757#issuecomment-4960889808
-X-GitHub-Login: pcressant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3572920919
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into this.
+> diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
+> @@ -29,6 +29,12 @@ buildPythonPackage rec {
+>      six
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace test/test_client.py \
+> +      --replace-fail "import pkg_resources  # part of setuptools" "from importlib.metadata import version as distribution_version" \
+> +      --replace-fail 'pkg_resources.require("mwclient")[0].version' 'distribution_version("mwclient")'
 
-A minimal GNOME configuration should be enough:
-
-{ ... }:
-
-{
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-
-  services.brltty.enable = true;
-
-  users.users.test = {
-    isNormalUser = true;
-    initialPassword = "test";
-  };
-}
-
-With this configuration, GDM is accessible with Orca. At the login screen, Super+Alt+S starts Orca, and after login the same shortcut starts it in the user session if needed.
-
-With a USB Braille display connected:
-
-BRLTTY detects and drives the display;
-Orca provides speech;
-with the current BRLTTY package, Orca does not get Braille output through BrlAPI;
-with BRLTTY built with Polkit support, speech and Braille both work.
-
-For a VM, the USB Braille display needs to be passed through to the guest. Physical hardware may be simpler for testing.
-
-Useful checks:
-
-systemctl status brltty
-journalctl -u brltty
-brltty -V
+Fix is already upstream but is not included in 0.11.0 and the package hasn't been updated in 2 years :cry:
