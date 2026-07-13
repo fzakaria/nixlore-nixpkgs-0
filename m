@@ -1,15 +1,16 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildi-revenge: 26.06.06 -> 26.07.11
-Date: Mon, 13 Jul 2026 16:46:01 +0000
-Message-ID: <540830.c4960377717@nixpkgs.nixlore.dev>
-In-Reply-To: <540830@nixpkgs.nixlore.dev>
-References: <540830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: fix darwin build
+Date: Mon, 13 Jul 2026 16:52:46 +0000
+Message-ID: <540772.c4960436483@nixpkgs.nixlore.dev>
+In-Reply-To: <540772@nixpkgs.nixlore.dev>
+References: <540772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540830#issuecomment-4960377717
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540772#issuecomment-4960436483
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR is here: #541527
+* https://github.com/NixOS/nixpkgs/pull/536365
+* https://nixpk.gs/pr-tracker.html?pr=536365
