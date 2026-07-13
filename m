@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hmcl: 3.15.2 -> 3.15.3
-Date: Mon, 13 Jul 2026 03:54:30 +0000
-Message-ID: <541303.patch.684605e11c8d@nixpkgs.nixlore.dev>
-In-Reply-To: <541303@nixpkgs.nixlore.dev>
-References: <541303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 2.2.9 -> 2.2.10
+Date: Mon, 13 Jul 2026 04:04:48 +0000
+Message-ID: <541253.c4954320239@nixpkgs.nixlore.dev>
+In-Reply-To: <541253@nixpkgs.nixlore.dev>
+References: <541253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541303/commits/684605e11c8d13f6f7087bf1b3c98bb2d66bd97b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541253#issuecomment-4954320239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hm/hmcl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
-index 0d4a96882331..9068be750cf3 100644
---- a/pkgs/by-name/hm/hmcl/package.nix
-+++ b/pkgs/by-name/hm/hmcl/package.nix
-@@ -50,13 +50,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hmcl";
--  version = "3.15.2";
-+  version = "3.15.3";
- 
-   src = fetchurl {
-     # HMCL has built-in keys, such as the Microsoft OAuth secret and the CurseForge API key.
-     # See https://github.com/HMCL-dev/HMCL/blob/refs/tags/release-3.6.12/.github/workflows/gradle.yml#L26-L28
-     url = "https://github.com/HMCL-dev/HMCL/releases/download/v${finalAttrs.version}/HMCL-${finalAttrs.version}.jar";
--    hash = "sha256-rT+RruLMz/DTlYSOMv4D6ZCOVt36iqyx42v8ea4XSdM=";
-+    hash = "sha256-/7RLhSHCnxtKxmusjnrfUEweYXzOoKcQO3G9+loBofk=";
-   };
- 
-   # - HMCL prompts users to download prebuilt Terracotta binary for
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
