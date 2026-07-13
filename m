@@ -1,27 +1,75 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactop: fix build
-Date: Mon, 13 Jul 2026 23:49:01 +0000
-Message-ID: <541630.c4963949406@nixpkgs.nixlore.dev>
-In-Reply-To: <541630@nixpkgs.nixlore.dev>
-References: <541630@nixpkgs.nixlore.dev>
+Subject: kronometer: laps are not displayed
+Date: Mon, 13 Jul 2026 23:50:52 +0000
+Message-ID: <541631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541630#issuecomment-4963949406
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541631
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 541630`
-Commit: `c0984aabedab91dd368f572dad3e7c6015abed3f`
+### Describe the bug
+
+The laps list is not legible, as if all items are collapsed and cannot be expanded
+
+### Steps to reproduce
+
+1. Start the stopwatch
+2. Press the lap button
+
+### Expected behaviour
+
+Laps should be listed and the columns sortable and resizable.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/362e8c87-294a-4670-9163-eaa2dc45205b
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.18.38, NixOS, 26.05 (Yarara), 26.05.4364.0ad6f47ea4fe`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/vhf1q07rcimi3b7n31vbgahxfx0ahvyk-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@peterhoeg
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- mactop
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/541631
