@@ -1,53 +1,69 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Bariteau?= <numkem@numke.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recoll-kio: init at ${recoll.version}
-Date: Mon, 13 Jul 2026 14:05:11 +0000
-Message-ID: <541463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recoll-kio: init at ${recoll.version}
+Date: Mon, 13 Jul 2026 14:05:12 +0000
+Message-ID: <541463.patch.aae8cda0c302@nixpkgs.nixlore.dev>
+In-Reply-To: <541463@nixpkgs.nixlore.dev>
+References: <541463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541463/commits/aae8cda0c3029700b146166d9e267a99c1f3f884
 X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The KIO worker is already in the recoll source but just isn't built by default. This package uses the recoll source and version so it stays consistent.
-
 The KIO working is already in the recoll source but just isn't built by
 default. This package uses the recoll source and version so it stays
 consistent.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541463
-base-commit: f3aba11d464932c2746b15547aae17b344af219b
+ pkgs/by-name/re/recoll-kio/package.nix | 41 ++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/re/recoll-kio/package.nix
+
+diff --git a/pkgs/by-name/re/recoll-kio/package.nix b/pkgs/by-name/re/recoll-kio/package.nix
+new file mode 100644
+index 000000000000..fbb87cb18230
+--- /dev/null
++++ b/pkgs/by-name/re/recoll-kio/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  kdePackages,
++  recoll,
++  xapian,
++}:
++
++stdenv.mkDerivation {
++  pname = "recoll-kio";
++  version = recoll.version;
++
++  src = recoll.src;
++
++  strictDeps = true;
++  buildInputs = [
++    kdePackages.kio
++    recoll
++    xapian
++  ];
++
++  postPatch = ''
++    cp ./kde/kioslave/kio_recoll/CMakeLists-KF6.txt ./kde/kioslave/kio_recoll/CMakeLists.txt
++  '';
++
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeDir = "../kde/kioslave/kio_recoll";
++
++  __structuredAttrs = true;
++  meta = {
++    homepage = recoll.meta.homepage;
++    description = "Plasma KIO worker for recoll";
++    license = recoll.meta.license;
++    maintainers = with lib.maintainers; [ numkem ];
++    platforms = lib.platforms.linux;
++  };
++}
