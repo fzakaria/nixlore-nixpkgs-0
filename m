@@ -1,63 +1,56 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brewtarget: set __structuredAttrs & strictDeps, add changelog
-Date: Mon, 13 Jul 2026 14:46:54 +0000
-Message-ID: <541480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brewtarget: set __structuredAttrs & strictDeps, add changelog
+Date: Mon, 13 Jul 2026 14:46:55 +0000
+Message-ID: <541480.patch.6d11b0dfb87d@nixpkgs.nixlore.dev>
+In-Reply-To: <541480@nixpkgs.nixlore.dev>
+References: <541480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541480/commits/6d11b0dfb87d2b7ce9d9a397ffdc427135b0045a
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/br/brewtarget/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541480`
-Commit: `6d11b0dfb87d2b7ce9d9a397ffdc427135b0045a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brewtarget
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/541480
-base-commit: 1e21db31b9ea01c981c672fb992b2338d3b39698
+diff --git a/pkgs/by-name/br/brewtarget/package.nix b/pkgs/by-name/br/brewtarget/package.nix
+index 334d8e2ba912..cffed27593d7 100644
+--- a/pkgs/by-name/br/brewtarget/package.nix
++++ b/pkgs/by-name/br/brewtarget/package.nix
+@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   postPatch = ''
+     # 3 sed statements from below derived from AUR
+     # Disable boost-stacktrace_backtrace, requires an optional boost lib that's only built in Debianland
+@@ -41,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     ninja
+     pkg-config
++    qt6.qttools
+     qt6.wrapQtAppsHook
+     wrapGAppsHook3
+     pandoc
+@@ -51,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qtbase
+     qt6.qtmultimedia
+     qt6.qtsvg
+-    qt6.qttools
+     xercesc
+     xalanc
+   ];
+@@ -66,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Open source beer recipe creation tool";
+     mainProgram = "brewtarget";
+     homepage = "https://www.brewtarget.beer";
++    changelog = "https://github.com/Brewtarget/brewtarget/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
