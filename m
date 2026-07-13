@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedb-cli: 0.65.0 -> 0.66.0
-Date: Mon, 13 Jul 2026 18:53:31 +0000
-Message-ID: <540761.r4687802474@nixpkgs.nixlore.dev>
-In-Reply-To: <540761@nixpkgs.nixlore.dev>
-References: <540761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geminicommit: 0.7.0 -> 0.8.0
+Date: Mon, 13 Jul 2026 18:54:16 +0000
+Message-ID: <540765.r4687808656@nixpkgs.nixlore.dev>
+In-Reply-To: <540765@nixpkgs.nixlore.dev>
+References: <540765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540761#pullrequestreview-4687802474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540765#pullrequestreview-4687808656
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
