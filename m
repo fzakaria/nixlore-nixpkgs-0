@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eggnog-mapper: 2.1.13 -> 2.1.14, fix for python 3.12+ and migrate to pyproject
-Date: Mon, 13 Jul 2026 18:44:39 +0000
-Message-ID: <528766.merged.1783968279@nixpkgs.nixlore.dev>
-In-Reply-To: <528766@nixpkgs.nixlore.dev>
-References: <528766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qemu,qemu-python-utils: fix build
+Date: Mon, 13 Jul 2026 19:03:08 +0000
+Message-ID: <528803.c4961560426@nixpkgs.nixlore.dev>
+In-Reply-To: <528803@nixpkgs.nixlore.dev>
+References: <528803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528766
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528803#issuecomment-4961560426
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5618301910bf28666686abead77ae78c2d7ea01f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528803`
+Commit: `54f1d62c3403c770c286bed8c234aa9440b8fbf1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.qemu
+- python314Packages.qemu
+- qemu-python-utils
