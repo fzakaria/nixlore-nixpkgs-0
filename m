@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ov: 0.51.1 -> 0.54.0, adopt
-Date: Mon, 13 Jul 2026 19:51:47 +0000
-Message-ID: <540981.merged.1783972307@nixpkgs.nixlore.dev>
-In-Reply-To: <540981@nixpkgs.nixlore.dev>
-References: <540981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: relax landlock sandboxing for tar.bz2 compat
+Date: Mon, 13 Jul 2026 19:54:54 +0000
+Message-ID: <540742.c4962082527@nixpkgs.nixlore.dev>
+In-Reply-To: <540742@nixpkgs.nixlore.dev>
+References: <540742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540981
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540742#issuecomment-4962082527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d6a0bdcd9d4f9033080d8760c2e63691fc03497.
+Successfully created backport PR for `staging-26.05`:
+- #541578
