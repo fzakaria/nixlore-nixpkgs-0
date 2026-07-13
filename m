@@ -1,44 +1,30 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
-Date: Mon, 13 Jul 2026 15:23:01 +0000
-Message-ID: <540863.c4959584707@nixpkgs.nixlore.dev>
-In-Reply-To: <540863@nixpkgs.nixlore.dev>
-References: <540863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cell: 0.5.0 -> 0.5.1
+Date: Mon, 13 Jul 2026 15:36:00 +0000
+Message-ID: <540838.c4959713459@nixpkgs.nixlore.dev>
+In-Reply-To: <540838@nixpkgs.nixlore.dev>
+References: <540838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4959584707
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540838#issuecomment-4959713459
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth:
-> we lose the ability to express compositions via .services that would have been portable. [...] Wouldn't this severely impede usability?
+@airRnot1106 wants to merge this PR.
 
-what do you mean by usability there?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: airRnot1106 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: airRnot1106 is a maintainer of all touched packages on the master branch.
 
-if i understand correctly, using the feature in the way you described, one would need to inspect the source code to glean some notion of what support to expect, and it may or may not work depending on what system you're consuming it from - whether due to:
-
-- the long tail our interface had yet to account for
-- inherent incompatibility of the service in question on the selected system
-- no-one having bothered to contribute the system-specific workarounds for the system in question yet
-
-i would be inclined to call that faux portability, and would consider that counter to usability, myself.
-
----
-
-> What if they're systemd or finit stuff? Those are perfectly fine Nixpkgs packages, and nothing about them has to be heavily opinionated.
-
-The first issue I see here is that say `options.systemd` cannot be expected to offer the same option trees across all systems - e.g. Home Manager already has its own `options.systemd` distinct from NixOS's, making writing to such a config block to fragile at best.
-
----
-
-while we cannot just magically make everything work, i think what we can do is provide structured data to facilitate people to easily get a sense of what they might expect for a given service on their system - tho if they are willing to try the untested combinations, that would always remain an option, of course.
-
-setting those proper expectations there tho i think would be quite valuable to make acccessible to more people.
-
----
-
-note that, under the on matrix suggested idea of further fleshing out modular services' (shared) interface, raised concerns like the context switching (@Eveeifyeve) and code portability (@roberth) would both be alleviated as the interface (with its environment-specific shims) becomes able to handle more services without environment-specific config, allowing importing just `pkgs.<package>.services.<service>` to 'just work'.
-
-that doesn't so much go the other way around: what won't just automatically get fixed over time is the question of 'is service X supported on Y' discoverability - where in fact i would expect alternatives like file-parsing conventions to aggravate as we get more services.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
