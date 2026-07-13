@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.30.1 -> 0.31.0
-Date: Mon, 13 Jul 2026 22:17:34 +0000
-Message-ID: <541358.merged.1783981054@nixpkgs.nixlore.dev>
-In-Reply-To: <541358@nixpkgs.nixlore.dev>
-References: <541358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-zfs: 1.2.27-3 -> 1.2.30
+Date: Mon, 13 Jul 2026 22:18:26 +0000
+Message-ID: <541286.merged.1783981106@nixpkgs.nixlore.dev>
+In-Reply-To: <541286@nixpkgs.nixlore.dev>
+References: <541286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541286
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 008d7ee154ab09bb19352b13e16518c584478474.
+Merged into master as 607b591f656fa83c3534f8e5a03eef384449b0ad.
