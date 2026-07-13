@@ -1,23 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
-Date: Mon, 13 Jul 2026 15:50:37 +0000
-Message-ID: <541027.rc3572077547@nixpkgs.nixlore.dev>
-In-Reply-To: <541027.patch.be9a23a3b2db@nixpkgs.nixlore.dev>
-References: <541027@nixpkgs.nixlore.dev> <541027.patch.be9a23a3b2db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.denon-rs232: 4.2.0 -> 4.2.1
+Date: Mon, 13 Jul 2026 16:00:09 +0000
+Message-ID: <540708.r4686455737@nixpkgs.nixlore.dev>
+In-Reply-To: <540708@nixpkgs.nixlore.dev>
+References: <540708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3572077547
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540708#pullrequestreview-4686455737
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
-> @@ -88,7 +95,7 @@ buildGoModule (finalAttrs: {
->  
->    checkFlags =
->      let
-> -      skippedTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
-> +      skippedTests = lib.optionals stdenv.hostPlatform.isDarwin [
+Approved.
 
-This formatting change was unnecessary
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
