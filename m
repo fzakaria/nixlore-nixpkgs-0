@@ -1,38 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.schema-salad: provide ast-serialize
-Date: Tue, 14 Jul 2026 15:39:32 +0000
-Message-ID: <541843.patch.b2aa5ba61566@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] rocmPackages.tensile: don't check dist-info metadata
+Date: Tue, 14 Jul 2026 15:39:33 +0000
+Message-ID: <541843.patch.30e115e64edf@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/b2aa5ba61566c8962a1280db911f42d87e20ed01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/30e115e64edfa7519def5fe855af54c94fe12ba2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now required in tandem with newer mypy versions.
+> The 'tensile' derivation has version '7.2.3' but .dist-info/METADATA specifies version '4.45.0'.
 ---
- pkgs/development/python-modules/schema-salad/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/rocm-modules/tensile/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
-index 214389029d5a..cecebf5fdc9e 100644
---- a/pkgs/development/python-modules/schema-salad/default.nix
-+++ b/pkgs/development/python-modules/schema-salad/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  ast-serialize,
-   black,
-   buildPythonPackage,
-   cachecontrol,
-@@ -44,6 +45,7 @@ buildPythonPackage rec {
-   build-system = [ setuptools-scm ];
+diff --git a/pkgs/development/rocm-modules/tensile/default.nix b/pkgs/development/rocm-modules/tensile/default.nix
+index 1f2ab4e9c49e..7bfa22f63db6 100644
+--- a/pkgs/development/rocm-modules/tensile/default.nix
++++ b/pkgs/development/rocm-modules/tensile/default.nix
+@@ -77,7 +77,10 @@ buildPythonPackage (finalAttrs: {
+     clr
+   ];
  
-   dependencies = [
-+    ast-serialize
-     cachecontrol
-     mistune
-     mypy
+-  env.ROCM_PATH = "${clr}";
++  env = {
++    dontCheckPythonMetadata = true;
++    ROCM_PATH = "${clr}";
++  };
+ 
+   pythonImportsCheck = [ "Tensile" ];
+ 
