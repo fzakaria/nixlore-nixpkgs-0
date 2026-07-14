@@ -1,29 +1,18 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: drop simple `x86_64-darwin` mentions
-Date: Tue, 14 Jul 2026 16:03:58 +0000
-Message-ID: <541145.rc3580637345@nixpkgs.nixlore.dev>
-In-Reply-To: <541145.patch.58a7504830df@nixpkgs.nixlore.dev>
-References: <541145@nixpkgs.nixlore.dev> <541145.patch.58a7504830df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.structlog: 25.5.0 -> 26.1.0
+Date: Tue, 14 Jul 2026 16:25:08 +0000
+Message-ID: <541112.c4971506241@nixpkgs.nixlore.dev>
+In-Reply-To: <541112@nixpkgs.nixlore.dev>
+References: <541112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145#discussion_r3580637345
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541112#issuecomment-4971506241
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/notion-app/source.json b/pkgs/by-name/no/notion-app/source.json
-> @@ -0,0 +1,5 @@
-> +{
-> +  "version": "7.25.1",
-> +  "url": "https://desktop-release.notion-static.com/Notion-7.25.1.zip",
-> +  "hash": "sha512-HBhe2onWY44JbMVIfiLglyNDk1tqepwCerqbgUuI56mstBlg+B0KuepTl+plJODoTVtRasmrg/WRBw+ESWpEeg=="
-> +}
+> version pin in django-channels-postgres
 
-this looks wrong - it seems to be the x86_64-darwin link from the now-removed `sources.json` with an extra s.
-
-not sure if it's exactly the same for 7.25.1 but at least afaict the latest urls i get from https://www.notion.com/desktop are
-
-- x86_64 https://desktop-release.notion-static.com/Notion-7.26.0.dmg
-- aarch64 https://desktop-release.notion-static.com/Notion-7.26.0-arm64.dmg
-- (universal) https://desktop-release.notion-static.com/Notion-7.26.0-universal.dmg
+Why is that not in python3Packages? Then I would have noticed it because it would have been included in the error logs.
+EDIT: Never mind, it's only a package in a subdir of the authentic repo.
