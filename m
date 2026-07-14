@@ -1,31 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazarr: package from source
-Date: Tue, 14 Jul 2026 15:55:43 +0000
-Message-ID: <540070.rc3580567430@nixpkgs.nixlore.dev>
-In-Reply-To: <540070.rc3562497588@nixpkgs.nixlore.dev>
-References: <540070@nixpkgs.nixlore.dev> <540070.rc3562497588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.6.4 -> 26.7.0
+Date: Tue, 14 Jul 2026 19:21:10 +0000
+Message-ID: <540099.c4973069294@nixpkgs.nixlore.dev>
+In-Reply-To: <540099@nixpkgs.nixlore.dev>
+References: <540099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540070#discussion_r3580567430
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540099#issuecomment-4973069294
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-> @@ -1,75 +1,110 @@
-> [...]
-> +    makeBinaryWrapper
-> +  ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    pushd frontend
-> +    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-> +      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
+> Security fixes
+> 
+> * https://github.com/keycloak/keycloak/issues/49427 [https://github.com/advisories/GHSA-pq65-77rc-7r8c] Admin role rename TOCTOU bypasses checkAdminRoles — realm-wide escalation from manage-clients admin/rbac
+> * https://github.com/keycloak/keycloak/issues/49430 [https://github.com/advisories/GHSA-wcvj-vpvw-9rr5] HTTP Parameter Pollution in OIDC redirect URI allows response parameter duplication oidc
+> * https://github.com/keycloak/keycloak/issues/49432 [https://github.com/advisories/GHSA-q6h7-xxp7-7429] CIBA authentication flow bypasses brute-force account lockout oidc
+> * https://github.com/keycloak/keycloak/issues/49766 [https://github.com/advisories/GHSA-6w3v-mcfh-m3q7] FGAP v1 allows unassigning any role admin/fine-grained-permissions
 
-then it might make sense to 
-```suggestion
-    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe buildPackages.dart-sass}"];'
-```
+Please make a PR applying appropriate patches to 26.05.
