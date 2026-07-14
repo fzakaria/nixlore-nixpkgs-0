@@ -1,58 +1,30 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] afew: use build-system, dependencies
-Date: Tue, 14 Jul 2026 04:47:33 +0000
-Message-ID: <541691.patch.45d3f8a55637@nixpkgs.nixlore.dev>
-In-Reply-To: <541691@nixpkgs.nixlore.dev>
-References: <541691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.26.2 -> 2.27.0
+Date: Tue, 14 Jul 2026 04:47:49 +0000
+Message-ID: <541574.c4965489460@nixpkgs.nixlore.dev>
+In-Reply-To: <541574@nixpkgs.nixlore.dev>
+References: <541574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691/commits/45d3f8a556372563769f52efbb4e5753246a8816
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541574#issuecomment-4965489460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also drop the propagated dependency on setuptools, it's not needed
-anymore since 4.0.0.
----
- pkgs/by-name/af/afew/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+@t-monaghan wants to merge this PR.
 
-diff --git a/pkgs/by-name/af/afew/package.nix b/pkgs/by-name/af/afew/package.nix
-index 4b9534b4e0ea..aa07786b61df 100644
---- a/pkgs/by-name/af/afew/package.nix
-+++ b/pkgs/by-name/af/afew/package.nix
-@@ -17,10 +17,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-LPKSD4aMAREtf5Y4A9oa6Sh5lv/uuLpamcP35SBgA/M=";
-   };
- 
--  nativeBuildInputs = with python3Packages; [
--    sphinxHook
--    setuptools
--    setuptools-scm
-+  build-system = [
-+    python3Packages.setuptools
-+    python3Packages.setuptools-scm
-+  ];
-+
-+  nativeBuildInputs = [
-+    python3Packages.sphinxHook
-   ];
- 
-   sphinxBuilders = [
-@@ -28,11 +31,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "man"
-   ];
- 
--  propagatedBuildInputs = with python3Packages; [
--    chardet
--    dkimpy
--    notmuch2
--    setuptools
-+  dependencies = [
-+    python3Packages.chardet
-+    python3Packages.dkimpy
-+    python3Packages.notmuch2
-   ];
- 
-   nativeCheckInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: t-monaghan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: t-monaghan is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
