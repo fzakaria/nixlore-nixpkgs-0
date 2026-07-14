@@ -1,49 +1,59 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Change default Rocq packages' name prefix
-Date: Tue, 14 Jul 2026 13:41:03 +0000
-Message-ID: <541801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.mkRocqDerivation: change prefix for coq
+Date: Tue, 14 Jul 2026 13:41:04 +0000
+Message-ID: <541801.patch.c57f76fad5c8@nixpkgs.nixlore.dev>
+In-Reply-To: <541801@nixpkgs.nixlore.dev>
+References: <541801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541801/commits/c57f76fad5c8f52ca83399b2c62b91650abe48b4
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first commit is the same as in #541797. The second commit on top changes the default Rocq packages' name prefix from `[ "rocq-core" ]` to `[ "rocq" ]`, which means that in turns the default `opam-name` will be consistent with what is actually done in opam, and Dune builds will work (for now, we don't have any examples to test Dune builds because Dune support for Rocq is very recent).
+Make the default prefix be set to `[ "coq" ]` if `useCoq` is `true`.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This ensures that `mkRocqDerivation` can be called directly to build
+Coq derivations without changing the derivation name / `opam-name`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541801
-base-commit: 9df1aaf85e9d99d9e65845ef1f1a384f55f144be
+ pkgs/build-support/rocq/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/rocq/default.nix b/pkgs/build-support/rocq/default.nix
+index 68181efcfb44..5f6a1c535e0f 100644
+--- a/pkgs/build-support/rocq/default.nix
++++ b/pkgs/build-support/rocq/default.nix
+@@ -55,7 +55,7 @@ in
+   extraNativeBuildInputs ? [ ],
+   overrideBuildInputs ? [ ],
+   overrideNativeBuildInputs ? [ ],
+-  namePrefix ? [ "rocq-core" ],
++  namePrefix ? null,
+   enableParallelBuilding ? true,
+   extraInstallFlags ? [ ],
+   setROCQBIN ? true,
+@@ -66,7 +66,7 @@ in
+   dropDerivationAttrs ? [ ],
+   useDuneifVersion ? (x: false),
+   useDune ? false,
+-  opam-name ? (concatStringsSep "-" (namePrefix ++ [ pname ])),
++  opam-name ? null,
+   useCoq ? false,
+   useCoqifVersion ? (x: false),
+   ...
+@@ -160,10 +160,12 @@ let
+       ] ""
+     )
+     + optionalString (v == null) "-broken";
+-  append-version = p: n: p + display-pkg n "" rocqPackages.${n}.version + "-";
+-  prefix-name = foldl append-version "" namePrefix;
+   useDune = args.useDune or (useDuneifVersion fetched.version);
+   useCoq = args.useCoq or (useCoqifVersion fetched.version);
++  namePrefix = args.namePrefix or [ (if useCoq then "coq" else "rocq-core") ];
++  append-version = p: n: p + display-pkg n "" rocqPackages.${n}.version + "-";
++  prefix-name = foldl append-version "" namePrefix;
++  opam-name = args.opam-name or (concatStringsSep "-" (namePrefix ++ [ pname ]));
+   rocq-core = if useCoq then coq // { rocq-version = coq.coq-version; } else args0.rocq-core;
+   rocqlib-flags = [
+     "COQLIBINSTALL=$(out)/lib/coq/${rocq-core.rocq-version}/user-contrib"
