@@ -1,117 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.dataclasses-serialization: drop
-Date: Tue, 14 Jul 2026 15:39:20 +0000
-Message-ID: <541843.patch.0084934a15fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.more-properties: drop
+Date: Tue, 14 Jul 2026 15:39:21 +0000
+Message-ID: <541843.patch.ac60a9e360e1@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/0084934a15fcf90d0636694d37484e7d374c8595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/ac60a9e360e1ef36610be446ae7b529666ca6ed9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained upstream and broken for Python 3.13 and higher.
+Unmaintained upstream and leaf in nixpkgs.
 ---
- .../dataclasses-serialization/default.nix     | 64 -------------------
+ .../more-properties/default.nix               | 51 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 66 deletions(-)
- delete mode 100644 pkgs/development/python-modules/dataclasses-serialization/default.nix
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/more-properties/default.nix
 
-diff --git a/pkgs/development/python-modules/dataclasses-serialization/default.nix b/pkgs/development/python-modules/dataclasses-serialization/default.nix
+diff --git a/pkgs/development/python-modules/more-properties/default.nix b/pkgs/development/python-modules/more-properties/default.nix
 deleted file mode 100644
-index f9b05df532cd..000000000000
---- a/pkgs/development/python-modules/dataclasses-serialization/default.nix
+index 0a62ed9c4ac2..000000000000
+--- a/pkgs/development/python-modules/more-properties/default.nix
 +++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
+-  pythonAtLeast,
 -  fetchFromGitHub,
--  more-properties,
--  typing-inspect,
--  toolz,
--  toposort,
--  bson,
+-  setuptools,
 -  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "dataclasses-serialization";
--  version = "1.3.1";
+-  pname = "more-properties";
+-  version = "1.1.1";
+-  pyproject = true;
 -
--  # upstream requires >= 3.6 but only 3.7 includes dataclasses
--
--  format = "setuptools";
+-  # All tests are failing with:
+-  # AssertionError: None != 'The type of the None singleton.'
+-  disabled = pythonAtLeast "3.13";
 -
 -  src = fetchFromGitHub {
 -    owner = "madman-bob";
--    repo = "python-dataclasses-serialization";
--    rev = version;
--    hash = "sha256-jLMR2D01KgzHHRP0zduMBJt8xgBmIquWLCjZYLo2/AA=";
+-    repo = "python-more-properties";
+-    tag = version;
+-    hash = "sha256-dKG97rw5IG19m7u3ZDBM2yGScL5cFaKBvGZxPVJaUTE=";
 -  };
 -
 -  postPatch = ''
 -    mv pypi_upload/setup.py .
 -    substituteInPlace setup.py \
--      --replace "project_root = Path(__file__).parents[1]" "project_root = Path(__file__).parents[0]"
--
--    # https://github.com/madman-bob/python-dataclasses-serialization/issues/16
--    sed -i '/(\(Dict\|List\)/d' tests/test_json.py tests/test_bson.py
+-      --replace-fail "project_root = Path(__file__).parents[1]" "project_root = Path(__file__).parents[0]"
 -  '';
 -
--  # dataclasses is included in Python 3.7
--  pythonRemoveDeps = [ "dataclasses" ];
--
--  propagatedBuildInputs = [
--    more-properties
--    typing-inspect
--    toolz
--    toposort
+-  build-system = [
+-    setuptools
 -  ];
 -
--  nativeCheckInputs = [
--    bson
--    pytestCheckHook
+-  pythonRemoveDeps = [
+-    # dataclasses is included in Python since 3.7
+-    "dataclasses"
 -  ];
 -
--  pythonImportsCheck = [
--    "dataclasses_serialization.bson"
--    "dataclasses_serialization.json"
--    "dataclasses_serialization.serializer_base"
--  ];
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "more_properties" ];
 -
 -  meta = {
--    description = "Serialize/deserialize Python dataclasses to various other data formats";
--    homepage = "https://github.com/madman-bob/python-dataclasses-serialization";
+-    description = "Collection of property variants";
+-    homepage = "https://github.com/madman-bob/python-more-properties";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ dotlambda ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b104bfdb571b..1f2b9e6118a0 100644
+index 1f2b9e6118a0..b31b710d2c97 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -161,6 +161,7 @@ mapAliases {
-   cx_oracle = throw "'cx_oracle' has been renamed to/replaced by 'cx-oracle'"; # Converted to throw 2025-10-29
-   dalle-mini = throw "'dalle-mini' has been removed due to lack of upstream maintenance"; # added 2026-02-26
-   dask-yarn = throw "'dask-yarn' has been removed due to lack of upstream maintenance"; # added 2026-07-06
-+  dataclasses-serialization = throw "'dataclasses-serialization' has been removed due to lack of upstream maintenance."; # added 2026-07-14
-   datashape = throw "'datashape' has been removed as it was unmaintained upstream"; # Added 2026-03-22
-   datatable = throw "'datatable' has been removed due to lack of upstream maintenance"; # added 2026-02-02
-   dateutil = throw "'dateutil' has been renamed to/replaced by 'python-dateutil'"; # Converted to throw 2025-10-29
+@@ -387,6 +387,7 @@ mapAliases {
+   modeled = "'modeled' has been removed because it is unmaintained"; # Added 2026-01-19
+   monarchmoney = throw "'monarchmoney' has been renamed to/replaced by 'monarchmoneycommunity'"; # Added 2026-03-05
+   monkeytype = throw "'monkeytype' has been removed as it was unmaintained upstream"; # Added 2026-04-19
++  more-properties = "'more-properties' has been removed to due lack of upstream maintenance"; # Added 2026-07-14
+   moretools = "'moretools' has been removed because it is unmaintained"; # Added 2026-01-19
+   mpd2 = warnAlias "'mpd2' has been renamed to 'python-mpd2'"; # Added 2026-06-14
+   mpire = throw "'mpire' has been removed because it is unused in Nixpkgs"; # Added 2026-06-22
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8de0ece622aa..a053ce0b73c6 100644
+index a053ce0b73c6..4b8eec12df33 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3993,8 +3993,6 @@ self: super: with self; {
+@@ -10794,8 +10794,6 @@ self: super: with self; {
  
-   dataclasses-json = callPackage ../development/python-modules/dataclasses-json { };
+   more-itertools = callPackage ../development/python-modules/more-itertools { };
  
--  dataclasses-serialization = callPackage ../development/python-modules/dataclasses-serialization { };
+-  more-properties = callPackage ../development/python-modules/more-properties { };
 -
-   dataconf = callPackage ../development/python-modules/dataconf { };
+   morecantile = callPackage ../development/python-modules/morecantile { };
  
-   datadiff = callPackage ../development/python-modules/datadiff { };
+   moreorless = callPackage ../development/python-modules/moreorless { };
