@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwud: 1.0.7 -> 1.0.8
-Date: Tue, 14 Jul 2026 19:43:28 +0000
-Message-ID: <541921.patch.bcd27a4b674e@nixpkgs.nixlore.dev>
-In-Reply-To: <541921@nixpkgs.nixlore.dev>
-References: <541921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service.tests: add to passthru.tests
+Date: Tue, 14 Jul 2026 19:44:44 +0000
+Message-ID: <541823.c4973293291@nixpkgs.nixlore.dev>
+In-Reply-To: <541823@nixpkgs.nixlore.dev>
+References: <541823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541921/commits/bcd27a4b674e1e91ffa0a36c1ceb950a4d122500
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541823#issuecomment-4973293291
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xw/xwud/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/xw/xwud/package.nix b/pkgs/by-name/xw/xwud/package.nix
-index c7bf3f5cdd63..a2f4a350cadd 100644
---- a/pkgs/by-name/xw/xwud/package.nix
-+++ b/pkgs/by-name/xw/xwud/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xwud";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/app/xwud-${finalAttrs.version}.tar.xz";
--    hash = "sha256-5Vy+2rNtel9nGr+OWUiIr8SMqhFtUdQp6lPqMX7Axh4=";
-+    hash = "sha256-LigmSMNAGP2HAFK42BTqTTWtn9ubz8i9xaBoIsD4bpk=";
-   };
- 
-   strictDeps = true;
+fwiw I went the other way and added teams in https://github.com/NixOS/nixpkgs/pull/540388 .
