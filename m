@@ -1,44 +1,53 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetro-tui: init at 3.6.1
+Subject: [PATCH 0/1] sqlite: Do not run tests on BSD
 Date: Tue, 14 Jul 2026 21:02:29 +0000
-Message-ID: <541695.c4973966403@nixpkgs.nixlore.dev>
-In-Reply-To: <541695@nixpkgs.nixlore.dev>
-References: <541695@nixpkgs.nixlore.dev>
+Message-ID: <541945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541695#issuecomment-4973966403
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541945
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#541695](https://github.com/NixOS/nixpkgs/pull/541695)
+For some reason, sqlite tests do not run on FreeBSD. The package previously worked, but at some point sqlite native builds on FreeBSD stopped working.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+## Things done
+Disable tests on all non-Linux operating systems. Tests were already disabled on Darwin, so it should not cause any derivation changes.
 
-Command: `nixpkgs-review pr 541695`
-Commit: [`3fb03118994a4463e8416d996231d13fe7032ff0`](https://github.com/NixOS/nixpkgs/commit/3fb03118994a4463e8416d996231d13fe7032ff0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fb03118994a4463e8416d996231d13fe7032ff0..pull/541695/head))
-Merge: [`5440a93bd6d4513fa06c5dceb088d3392263a0db`](https://github.com/NixOS/nixpkgs/commit/5440a93bd6d4513fa06c5dceb088d3392263a0db)
+most other Unix OSes also do not support tests, so there is no need to have a negative check.
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/29367204963/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tetro-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tetro-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tetro-tui
+GitHub: https://github.com/NixOS/nixpkgs/pull/541945
+base-commit: 5e5d744401b775307c11bcb4f37fe163b7a813d2
