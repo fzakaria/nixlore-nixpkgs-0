@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.17.0 -> 1.20.0
-Date: Tue, 14 Jul 2026 14:42:33 +0000
-Message-ID: <540763.c4970474321@nixpkgs.nixlore.dev>
-In-Reply-To: <540763@nixpkgs.nixlore.dev>
-References: <540763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
+Date: Tue, 14 Jul 2026 14:44:37 +0000
+Message-ID: <541022.c4970496304@nixpkgs.nixlore.dev>
+In-Reply-To: <541022@nixpkgs.nixlore.dev>
+References: <541022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540763#issuecomment-4970474321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#issuecomment-4970496304
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541819
+It's a formatter. It's not a problem out of fdroiddata though.
