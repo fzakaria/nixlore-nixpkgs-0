@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] osquery: 5.23.0 -> 5.23.1
-Date: Tue, 14 Jul 2026 16:42:22 +0000
-Message-ID: <541864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osquery: 5.23.0 -> 5.23.1
+Date: Tue, 14 Jul 2026 16:42:23 +0000
+Message-ID: <541864.patch.b5ab975f836d@nixpkgs.nixlore.dev>
+In-Reply-To: <541864@nixpkgs.nixlore.dev>
+References: <541864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541864/commits/b5ab975f836dbf1c9a0dbd9f197fae6353dbd658
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540001.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0ce3a6b9281d195b897375ca2839e867835ee86a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541864
-base-commit: d09d05ce960a9a4cb434663163e2e023d3ebcf11
+ pkgs/by-name/os/osquery/info.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/os/osquery/info.json b/pkgs/by-name/os/osquery/info.json
+index 4cb76d403cc4..6c92193a4299 100644
+--- a/pkgs/by-name/os/osquery/info.json
++++ b/pkgs/by-name/os/osquery/info.json
+@@ -5,9 +5,9 @@
+     },
+     "osquery": {
+         "fetchSubmodules": true,
+-        "hash": "sha256-m66JfsC1+YU1k3BKEwHx6jmqpRleaqP6f8M/NXJU8dg=",
++        "hash": "sha256-UeA3xnaNkOLFmNq4mgZM4f2BX0cidtantaSxgy/ahlk=",
+         "owner": "osquery",
+         "repo": "osquery",
+-        "rev": "5.23.0"
++        "rev": "5.23.1"
+     }
+ }
