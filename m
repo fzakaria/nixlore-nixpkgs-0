@@ -1,17 +1,24 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sox: fix version scheme
-Date: Tue, 14 Jul 2026 17:54:42 +0000
-Message-ID: <541888.c4972323925@nixpkgs.nixlore.dev>
-In-Reply-To: <541888@nixpkgs.nixlore.dev>
-References: <541888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] tor-browser: 15.0.17 -> 15.0.18, mullvad-browser: 15.0.16 -> 15.0.18
+Date: Tue, 14 Jul 2026 17:54:43 +0000
+Message-ID: <541895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541888#issuecomment-4972323925
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541895
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems `42b3557e13e0fe01a83465b672d89faddbe65f49` is a few commits after `45b161d73ec087a8e003747b1aed07cd33589bca` (tag sox-14.4.2), not sure if we want to move our pointer to the tag, or leave as is with the unstable marker. This package doesn't seem to have any maintainer, but does seem to have lots of packages that rely on it, and sox-14.4.2 seems to have been made on 2015-02-22, with the last commit (made from a `--depth=1` clone, since I didn't want to get the whole repo) seemingly in 2024-05-30, maybe we do want to make it `14.4.2-unstable-2024-05-30` (commit `f3094754a7c2a7e55c35621d20fa9945736e72df`) instead?
+Bot-based backport to `release-26.05`, triggered by a label in #541852.
 
-There seems to also be sox_ng, a fork, and possibly a successor?, which is on nixpkgs, but with a outdated version (14.7.1.2 vs [14.8.0.1](https://codeberg.org/sox_ng/sox_ng/releases/tag/sox_ng-14.8.0.1) (released 2026-05-26) /cc @fpletz (maintainer of it)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541895
+base-commit: ebeeba2b6393158037bce0ceac5e21b9b24f54d1
