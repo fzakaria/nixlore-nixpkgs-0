@@ -1,35 +1,59 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] ld64: disable hardening again
-Date: Tue, 14 Jul 2026 15:40:07 +0000
-Message-ID: <541843.patch.dd5346915923@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Revert "glib: use LLD on Darwin to work around ld64 hardening issue"
+Date: Tue, 14 Jul 2026 15:40:08 +0000
+Message-ID: <541843.patch.d12a044b56cd@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/dd5346915923d7751e7e8b21226b3db90ade3eea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/d12a044b56cdfcad9ba633da9b4673ee24f91610
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turn out this happens on `aarch64-darwin` too.
+The ld64 issue has been fixed.
 
-Fixes: 23c05205023464c322a0df9ac0834c00f4da9fa8
+This reverts commit 5f08853644352cc04d2b75f967583e621d22bff6.
 ---
- pkgs/by-name/ld/ld64/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/gl/glib/package.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
 
-diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
-index 184f635cffe3..ad2613836ff5 100644
---- a/pkgs/by-name/ld/ld64/package.nix
-+++ b/pkgs/by-name/ld/ld64/package.nix
-@@ -138,6 +138,9 @@ stdenv.mkDerivation (finalAttrs: {
-     xar
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index bda3d4a4a09c..4aa4d639df9e 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -24,8 +24,6 @@
+   gi-docgen,
+   # use util-linuxMinimal to avoid circular dependency (util-linux, systemd, glib)
+   util-linuxMinimal ? null,
+-  # TODO: Clean up on `staging`.
+-  llvmPackages,
+   buildPackages,
+ 
+   # this is just for tests (not in the closure of any regular package)
+@@ -209,10 +207,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals withDtrace [
+     systemtap' # for dtrace
+-  ]
+-  # TODO: Clean up on `staging`.
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    llvmPackages.lld
    ];
  
-+  # ld built with this fails to link glib's gio
-+  hardeningDisable = [ "libcxxhardeningfast" ];
-+
-   dontUseCmakeConfigure = true; # CMake is only needed because it’s used by Meson to find LLVM.
+   propagatedBuildInputs = [
+@@ -256,13 +250,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DG_DISABLE_CAST_CHECKS"
+     ];
+     DETERMINISTIC_BUILD = 1;
+-  }
+-  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    # Work around ld64 hardening issue.
+-    #
+-    # TODO: Clean up on `staging`.
+-    CC_LD = "lld";
+-    OBJC_LD = "lld";
+   };
  
-   # Note for overrides: ld64 cannot be built as a debug build because of UB in its iteration implementations,
+   postPatch = ''
