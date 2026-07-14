@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs.fuse: mark as broken due to fuse2
-Date: Tue, 14 Jul 2026 09:57:55 +0000
-Message-ID: <541420.r4693095178@nixpkgs.nixlore.dev>
-In-Reply-To: <541420@nixpkgs.nixlore.dev>
-References: <541420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.9.0 -> 2.10.0
+Date: Tue, 14 Jul 2026 10:07:53 +0000
+Message-ID: <541359.merged.1784023673@nixpkgs.nixlore.dev>
+In-Reply-To: <541359@nixpkgs.nixlore.dev>
+References: <541359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541420#pullrequestreview-4693095178
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541359
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Merged into master as d3407849c8beb7f9a62bc19330209968ce82cafa.
