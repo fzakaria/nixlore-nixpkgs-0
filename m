@@ -1,15 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "bemeritus" <bemeritus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] outline: 1.8.1 -> 1.9.1
+Subject: Re: [PATCH 0/1] e-imzo: add disable-startup option
 Date: Tue, 14 Jul 2026 15:18:53 +0000
-Message-ID: <541833.r4695828248@nixpkgs.nixlore.dev>
-In-Reply-To: <541833@nixpkgs.nixlore.dev>
-References: <541833@nixpkgs.nixlore.dev>
+Message-ID: <541835.r4695830561@nixpkgs.nixlore.dev>
+In-Reply-To: <541835@nixpkgs.nixlore.dev>
+References: <541835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541833#pullrequestreview-4695828248
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541835#pullrequestreview-4695830561
+X-GitHub-Login: bemeritus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: bemeritus <bemeritus@users.noreply.github.com>
