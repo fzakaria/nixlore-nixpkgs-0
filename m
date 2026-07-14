@@ -1,48 +1,49 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust-benchmark-tools: init
-Date: Tue, 14 Jul 2026 23:23:24 +0000
-Message-ID: <541934.c4974977616@nixpkgs.nixlore.dev>
-In-Reply-To: <541934@nixpkgs.nixlore.dev>
-References: <541934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.qtile: update meta.homepage
+Date: Tue, 14 Jul 2026 23:23:31 +0000
+Message-ID: <541993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541934#issuecomment-4974977616
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541993
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Reported by Ezlo
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+## Things done
 
-Command: `nixpkgs-review pr 541934`
-Commit: [`348135a44b1767e318a9231394758cb580690f5a`](https://github.com/NixOS/nixpkgs/commit/348135a44b1767e318a9231394758cb580690f5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/348135a44b1767e318a9231394758cb580690f5a..pull/541934/head))
-Merge: [`f848ae3cbb1c678557fcbdbce0b51d9fdc513c8c`](https://github.com/NixOS/nixpkgs/commit/f848ae3cbb1c678557fcbdbce0b51d9fdc513c8c)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/29375779283/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faust-benchmark-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faust-benchmark-tools
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- faust-benchmark-tools
+GitHub: https://github.com/NixOS/nixpkgs/pull/541993
+base-commit: 814998d453e81213b1354f50f9a81165e9f9cb46
