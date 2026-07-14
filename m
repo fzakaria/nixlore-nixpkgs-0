@@ -1,58 +1,39 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tracking: invalid unstable version scheme
-Date: Tue, 14 Jul 2026 14:42:41 +0000
-Message-ID: <541820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpv.tests.mpv-scripts-should-not-collide: unbreak
+Date: Tue, 14 Jul 2026 14:42:45 +0000
+Message-ID: <541816.c4970476502@nixpkgs.nixlore.dev>
+In-Reply-To: <541816@nixpkgs.nixlore.dev>
+References: <541816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541820
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541816#issuecomment-4970476502
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Why? (motivation)
-Following [nixpkgs' documentation on how to correctly set versions for unstable packages](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning): after some brief scanning, I found that many packages do not follow this convention. So here it is, another tracking issue (˶ˆᗜˆ˵)
+## `nixpkgs-review` result
 
-This was first discovered in the conversation between me and @Sigmanificient. Thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## How to?
-
---> For anyone interested in fixing packages in this tracking issue:
-Make sure that the package you are interested in follows the documented unstable version scheme(see below!), then open a PR referencing this tracking issue (or mention this tracking issue in any pr that fixes the issue).
-
-Please mention this tracking issue in PRs instead of mentioning PRs in this tracking issue's comment. (This would help with how i maintain this tracking issue, thanks!)
-
-👉Documented version scheme👈
-- It _must_ start with a digit.
-  This is required for backwards-compatibility with [how `nix-env` parses derivation names](https://nix.dev/manual/nix/latest/command-ref/nix-env#selectors).
-
-  Example: `"0.3.1rc2"` or `"0-unstable-1970-01-01"`
-
-- If a package is a commit from a repository without a version assigned, then the `version` attribute _should_ be the latest upstream version preceding that commit, followed by `-unstable-` and the date of the (fetched) commit.
-  The date _must_ be in `"YYYY-MM-DD"` format.
-
-  Example: Given a project had its latest releases `2.2` in November 2021 and `3.0` in January 2022, a commit authored on March 15, 2022 for an upcoming bugfix release `2.2.1` would have `version = "2.2-unstable-2022-03-15"`.
-
-- If a project has no suitable preceding releases - e.g., no versions at all, or an incompatible versioning or tagging scheme - then the latest upstream version in the above schema should be `0`.
-
-  Example: Given a project that has no tags or released versions at all, or applies versionless tags like `latest` or `YYYY-MM-DD-Build`, a commit authored on March 15, 2022 would have `version = "0-unstable-2022-03-15"`.
-
-## Funny Stats
-
-Tracking: NixOS/nixpkgs#541820
-Baseline revision: `b1bd76124a60a81341f984594c945b0d591c9606`
-Last checked against master: `8ec2b11e49e458096a9a84476547913d3c57e61d`
-Last updated: 2026-10-18 13:00 UTC
-
-- Total: **579**
-- Done: **378** (65%)
-- Remaining: **201**
-- In-flight (open PR linked): **21**
-- Comment chunks: **1**
-
-## Footnotes
-Regex used: `[0-9].*-unstable-[0-9]{4}-[0-9]{2}-[0-9]{2}`
-The package list is generated using: https://github.com/MiniHarinn/nixpkgs-inspector/blob/main/scripts/invalid-unstable-version-scheme/default.nix
+Command: `nixpkgs-review pr 541816 --package mpv.tests.mpv-scripts-should-not-collide`
+Commit: `79806477f882fabea086337bc578f0885311bc1f`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/541820
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- mpv.tests.mpv-scripts-should-not-collide
+
+---
+
+Error logs: `x86_64-linux`
+
+mpv.tests.mpv-scripts-should-not-collide
+<pre>structuredAttrs is enabled
+pkgs.buildEnv error: two given paths contain a conflicting subpath:
+  `/nix/store/1dsqhb8q9qc1vsjf9pq7baydnc3h4v1x-mpv-thumbnail-script-0.5.4/share/mpv/scripts/mpv_thumbnail_script_server.lua&#x27; and
+  `/nix/store/3yaa9nxyxnhrlzcm1yh61igjxzynpgzx-mpv-osc-tethys-0-unstable-2024-08-19/share/mpv/scripts/mpv_thumbnail_script_server.lua&#x27;
+hint: this may be caused by two different versions of the same package in buildEnv&#x27;s `paths` parameter
+hint: `pkgs.nix-diff` can be used to compare derivations</pre>
