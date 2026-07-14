@@ -1,112 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.datamodel-code-generator: 0.55.0 -> 0.68.1
-Date: Tue, 14 Jul 2026 15:38:37 +0000
-Message-ID: <541843.patch.e5ffb383ad62@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.openapi-core: ignore starlette & pytest deprecations
+Date: Tue, 14 Jul 2026 15:38:38 +0000
+Message-ID: <541843.patch.05a5c121eb86@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/e5ffb383ad62b16419e03087f472955737905964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/05a5c121eb86fc4ae9451696de22d48d02bb7040
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/koxudaxi/datamodel-code-generator/releases/tag/0.68.1
 ---
- .../datamodel-code-generator/default.nix      | 26 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/openapi-core/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-index 03a7611f9453..f7d11b92ee19 100644
---- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
-+++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
-@@ -3,15 +3,21 @@
-   argcomplete,
-   black,
-   buildPythonPackage,
-+  email-validator,
-   fetchFromGitHub,
-   genson,
-   graphql-core,
-+  grpcio-tools,
-   hatch-vcs,
-   hatchling,
-   httpx,
-+  hypothesis,
-+  hypothesis-jsonschema,
-   inflect,
-   inline-snapshot,
-   isort,
-+  jsonschema,
-+  msgspec,
-   jinja2,
-   openapi-spec-validator,
-   packaging,
-@@ -20,6 +26,8 @@
-   pydantic,
-   pysnooper,
-   pytest-mock,
-+  pytest-timeout,
-+  pytest-xdist,
-   pytestCheckHook,
-   pyyaml,
-   time-machine,
-@@ -28,14 +36,14 @@
- 
- buildPythonPackage rec {
-   pname = "datamodel-code-generator";
--  version = "0.55.0";
-+  version = "0.68.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "koxudaxi";
-     repo = "datamodel-code-generator";
-     tag = version;
--    hash = "sha256-zsLJv7gKhmnEIS/AUvnBzm+07QFQoMdiFo/PkfRyHek=";
-+    hash = "sha256-fYnI7S4FJ927qZXyAsWQzxhLTrcpscYqJunmcSt/gkk=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -65,6 +73,7 @@ buildPythonPackage rec {
-     debug = [ pysnooper ];
-     graphql = [ graphql-core ];
-     http = [ httpx ];
-+    protobuf = [ grpcio-tools ];
-     ruff = [ ruff ];
-     validation = [
-       openapi-spec-validator
-@@ -76,20 +85,31 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
-+    email-validator
-     inline-snapshot
-+    hypothesis
-+    hypothesis-jsonschema
-+    jsonschema
-+    msgspec
-     pytest-mock
-+    pytest-timeout
-+    pytest-xdist
-     pytestCheckHook
-     time-machine
+diff --git a/pkgs/development/python-modules/openapi-core/default.nix b/pkgs/development/python-modules/openapi-core/default.nix
+index 81fb76e51861..81b42d959021 100644
+--- a/pkgs/development/python-modules/openapi-core/default.nix
++++ b/pkgs/development/python-modules/openapi-core/default.nix
+@@ -85,6 +85,12 @@ buildPythonPackage rec {
    ]
-   ++ optional-dependencies.all;
+   ++ lib.concatAttrValues optional-dependencies;
  
--  pythonImportsCheck = [ "datamodel_code_generator" ];
 +  pytestFlags = [
-+    "--maxfail=2"
++    "-Wignore::pytest.PytestRemovedIn10Warning"
++    # Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
++    "-Wignore::starlette.exceptions.StarletteDeprecationWarning"
 +  ];
- 
-   disabledTests = [
-     # remote testing, name resolution failure.
-     "test_openapi_parser_parse_remote_ref"
-   ];
- 
-+  pythonImportsCheck = [ "datamodel_code_generator" ];
 +
-   meta = {
-     description = "Pydantic model and dataclasses.dataclass generator for easy conversion of JSON, OpenAPI, JSON Schema, and YAML data sources";
-     homepage = "https://github.com/koxudaxi/datamodel-code-generator";
+   disabledTestPaths = [
+     # Requires secrets and additional configuration
+     "tests/integration/contrib/django/"
