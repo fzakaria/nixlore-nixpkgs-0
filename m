@@ -1,49 +1,111 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.hf-xet: 1.4.3 -> 1.5.1
-Date: Tue, 14 Jul 2026 15:38:34 +0000
-Message-ID: <541843.patch.1aeafa7c2ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.huggingface-hub: 1.10.2 -> 1.23.0
+Date: Tue, 14 Jul 2026 15:38:35 +0000
+Message-ID: <541843.patch.18a55b8b1344@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/1aeafa7c2ac533fff65c1acc761cdc85920a3761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/18a55b8b13448feb8610adbb83157af673d4b686
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/huggingface/xet-core/releases/tag/v1.5.1
+https://github.com/huggingface/huggingface_hub/releases/tag/v1.23.0
 ---
- pkgs/development/python-modules/hf-xet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../huggingface-hub/default.nix               | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hf-xet/default.nix b/pkgs/development/python-modules/hf-xet/default.nix
-index 3f56fcdab488..4acf4f83d090 100644
---- a/pkgs/development/python-modules/hf-xet/default.nix
-+++ b/pkgs/development/python-modules/hf-xet/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index 0d9992fe679c..57948a00daf2 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -7,6 +7,7 @@
+   setuptools,
+ 
+   # dependencies
++  click,
+   filelock,
+   fsspec,
+   hf-xet,
+@@ -14,7 +15,6 @@
+   packaging,
+   pyyaml,
+   tqdm,
+-  typer,
+   typing-extensions,
+ 
+   # optional-dependencies
+@@ -28,6 +28,10 @@
+   # gradio
+   gradio,
+   requests,
++  # oauth
++  authlib,
++  fastapi,
++  itsdangerous,
+   # mcp
+   mcp,
+ 
+@@ -37,19 +41,20 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "hf-xet";
--  version = "1.4.3";
-+  version = "1.5.1";
+   pname = "huggingface-hub";
+-  version = "1.10.2";
++  version = "1.23.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "xet-core";
+     repo = "huggingface_hub";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-zAliMR2d2j6ynHQmAljQ8XgDyjuPxNawI1bZks5aRgs=";
-+    hash = "sha256-TqSErydAOaHzCN7qglO/aqMF8BWYXvEv09adhxTwny0=";
+-    hash = "sha256-Q9N0QnxV8oJcxUsJzv4wX8Z6FkNdEfUH5BEVoZolsRY=";
++    hash = "sha256-Xl9girALcJw7aeLjFd4d/xITS8bTz9xlmziEQwrOdQ0=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/hf_xet";
-@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-TOgBT0l7TvJamVdIAdAUFRWs8AMRRY+Ydoh6e+3dEp0=";
-+    hash = "sha256-pwHUIkx+Dk8fGOVxRJKLswLjQB+sKzpyOOeqV6+Xyxo=";
+   build-system = [ setuptools ];
+ 
+   dependencies = [
++    click
+     filelock
+     fsspec
+     hf-xet
+@@ -57,7 +62,6 @@ buildPythonPackage (finalAttrs: {
+     packaging
+     pyyaml
+     tqdm
+-    typer
+     typing-extensions
+   ];
+ 
+@@ -65,11 +69,6 @@ buildPythonPackage (finalAttrs: {
+     all = [
+ 
+     ];
+-    torch = [
+-      torch
+-      safetensors
+-    ]
+-    ++ safetensors.optional-dependencies.torch;
+     fastai = [
+       toml
+       fastai
+@@ -85,6 +84,17 @@ buildPythonPackage (finalAttrs: {
+     mcp = [
+       mcp
+     ];
++    oauth = [
++      authlib
++      fastapi
++      httpx
++      itsdangerous
++    ];
++    torch = [
++      torch
++      safetensors
++    ]
++    ++ safetensors.optional-dependencies.torch;
    };
  
-   nativeBuildInputs = [
+   nativeCheckInputs = [
