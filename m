@@ -1,20 +1,19 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "Ghastrum" <Ghastrum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] torlink: init at 1.4.1
-Date: Tue, 14 Jul 2026 12:38:29 +0000
-Message-ID: <537974.c4969225469@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 13:14:16 +0000
+Message-ID: <537974.c4969552601@nixpkgs.nixlore.dev>
 In-Reply-To: <537974@nixpkgs.nixlore.dev>
 References: <537974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537974#issuecomment-4969225469
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537974#issuecomment-4969552601
+X-GitHub-Login: Ghastrum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had a deeper look and libdatachannel is already in nixpkgs? deriving it yourself is definitely an antipattern here. If you need 0.24.5 (0.24.1 is currently checked in) then start by requesting an update to it. 
+[Nodedatachannel](https://github.com/murat-dogan/node-datachannel/tree/master) requires 0.24.2, it's in the CMakeLists.txt
 
-In general packaging 2 separate derivations into 1 package is not the best idea, but especially if the 1st one is already present in nixpkgs.
- https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs%2Fby-name%2Fli%2Flibdatachannel%2Fpackage.nix
+I never tried to build it with 0.24.1, I picked the most up-to-date and seemingly stable version.
 
-Last thing is it is recommended to squash your package init into 1 commit
+As for the commit, yeah I was really tired yesterday and messed up. I'll revert back and squash when I am back from work.
