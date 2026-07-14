@@ -1,34 +1,25 @@
 From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] luaPackages: update on 2026-07-13
-Date: Tue, 14 Jul 2026 07:47:39 +0000
-Message-ID: <541516.c4966618207@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 07:55:48 +0000
+Message-ID: <541516.c4966678475@nixpkgs.nixlore.dev>
 In-Reply-To: <541516@nixpkgs.nixlore.dev>
 References: <541516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516#issuecomment-4966618207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541516#issuecomment-4966678475
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinnacle looks like it could be a flaky UI test 
-
+Looks like a test failure
 ```
-         > lua panicked: runtime error: tests/integration/api/window.rs:111:7: tests/integration/api/window.rs:111:2: attempt to index a nil value
-         > stack traceback:
-         >    [C]: in ?
-         >       [C]: in function 'error'
-         >        tests/integration/api/window.rs:111:7: in local 'run_fn'
-         >        ...5.4-pinnacle-client-api-0.2.4/share/lua/5.4/pinnacle.lua:200: in function 'pinnacle.run'
-         >     tests/integration/api/window.rs:111:1: in main chunk
-         > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-         >
-         > thread 'api::window::window_handle_close' (31535) panicked at tests/integration/api/window.rs:111:26:
-         > called `Result::unwrap()` on an `Err` value: Any { .. }
-         >
-         >
-         > failures:
-         >     api::window::window_handle_close
-         >
+knot-resolver_5> ...6/knot-resolver-5.7.6/modules/http/test_tls/tls.test.lua:25: unable to bind a port for HTTP module (1000 attempts)
+  knot-resolver_5> stack traceback:
+  knot-resolver_5>        [C]: in function 'assert'
+  knot-resolver_5>        ...6/knot-resolver-5.7.6/modules/http/test_tls/tls.test.lua:25: in function 'setup_module'
+  knot-resolver_5>        ...6/knot-resolver-5.7.6/modules/http/test_tls/tls.test.lua:61: in function <...6/knot-resolver-5.7.6/modules/http/test_tls/tls.test.lua:60>
+  knot-resolver_5>        [C]: in function 'xpcall'
+  knot-resolver_5>        ...13898036/knot-resolver-5.7.6/tests/config/test_utils.lua:5: in function 'runtest'
+  knot-resolver_5>        ...98036/knot-resolver-5.7.6/build/../tests/config/test.cfg:42: in function <...98036/knot-resolver-5.7.6/build/../tests/config/test.cfg:35>
 ```
