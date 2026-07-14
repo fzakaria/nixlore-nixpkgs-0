@@ -1,54 +1,57 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.latest: 2.34.8 -> 2.35.1
-Date: Tue, 14 Jul 2026 02:24:30 +0000
-Message-ID: <541662.patch.f6ec6d2e3540@nixpkgs.nixlore.dev>
-In-Reply-To: <541662@nixpkgs.nixlore.dev>
-References: <541662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makeBinaryWrapper: fix read past NUL
+Date: Tue, 14 Jul 2026 02:25:10 +0000
+Message-ID: <541663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541662/commits/f6ec6d2e354033a69bd661551aa941b7a284eef8
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541663
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+This fixes a bug in makeBinaryWrapper which corrupts path-like environment variables when using the prefix option and the path had an existing duplicate element in the last element. In this case the nul byte is skipped and the value is overread (likely into the next element).
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index d040f7d6f6c6..f4e16059c591 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -187,6 +187,22 @@ lib.makeExtensible (
- 
-       nix_2_34 = addTests "nix_2_34" self.nixComponents_2_34.nix-everything;
- 
-+      nixComponents_2_35 =
-+        (nixDependencies.callPackage ./modular/packages.nix rec {
-+          version = "2.35.1";
-+          inherit teams;
-+          otherSplices = generateSplicesForNixComponents "nixComponents_2_35";
-+          src = removeFunctionalTests commonDisabledTests (fetchFromGitHub {
-+            owner = "NixOS";
-+            repo = "nix";
-+            tag = version;
-+            hash = "sha256-ldhnx4+Ya3OfRT9Sh7Nzk+H+9D3CjonomPBjGSfXdJk=";
-+          });
-+        }).appendPatches
-+          [ ];
-+
-+      nix_2_35 = addTests "nix_2_35" self.nixComponents_2_35.nix-everything;
-+
-       nixComponents_git =
-         let
-           src = fetchFromGitHub {
-@@ -206,7 +222,7 @@ lib.makeExtensible (
- 
-       git = addTests "git" self.nixComponents_git.nix-everything;
- 
--      latest = self.nix_2_34;
-+      latest = self.nix_2_35;
- 
-       # Read ./README.md before bumping a major release
-       stable = addFallbackPathsCheck self.nix_2_34;
+This bug causes issues as env vars intended values get concatenated with neighboring values.
+
+On my system this causes Gstreamer directories to be appended onto GIO modules path. This causes every GIO application to dlload all gstreamer modules, creating a flood of error logs, and also running initialization code in each of those modules.
+
+This was also interesting to debug as the env variables passed to the program look completely correct since they are corrupted by makeBinaryWrapper; observing what pam outputs or what gets passed to the program look correct. This allows manipulating path-like env vars such that they appear different to the application executing the program and the actual program under the wrapper.
+
+I have updated the makeBinaryWrapper tests as needed as part of the change commit. I also added a new test for this case.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541663
+base-commit: c93318c3616fd1d1ede479af574a122ce00041a8
