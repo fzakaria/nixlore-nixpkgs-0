@@ -1,28 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] iruby: 0.8.2 -> 0.8.3
-Date: Tue, 14 Jul 2026 13:39:14 +0000
-Message-ID: <537195.c4969800818@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 13:40:03 +0000
+Message-ID: <537195.c4969808814@nixpkgs.nixlore.dev>
 In-Reply-To: <537195@nixpkgs.nixlore.dev>
 References: <537195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537195#issuecomment-4969800818
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537195#issuecomment-4969808814
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+there is a
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/user-attachments/assets/b1780286-9d93-4075-94c6-d610a9c086fd
 
-Command: `nixpkgs-review pr 537195`
-Commit: `99fa901462ec81e0803892af24a69e9183025c80`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- iruby
-- jupyter-all
+but not specific files listed :confused:
