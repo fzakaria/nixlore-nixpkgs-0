@@ -1,15 +1,20 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "erics118" <erics118@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: fix omalloc on aarch64-darwin
-Date: Tue, 14 Jul 2026 04:29:09 +0000
-Message-ID: <541486.c4965401067@nixpkgs.nixlore.dev>
-In-Reply-To: <541486@nixpkgs.nixlore.dev>
-References: <541486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-sbx: fix the update script, 0.34.0 -> 0.37.0
+Date: Tue, 14 Jul 2026 04:35:56 +0000
+Message-ID: <541547.rc3576045393@nixpkgs.nixlore.dev>
+In-Reply-To: <541547.patch.a53373268680@nixpkgs.nixlore.dev>
+References: <541547@nixpkgs.nixlore.dev> <541547.patch.a53373268680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541486#issuecomment-4965401067
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541547#discussion_r3576045393
+X-GitHub-Login: erics118
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the better fix! I tested a build that uses this fix instead of my edits to singular, and I can still get `sage` working. Let us take this one. The remaining necessary changes are just the ntl threading and the ECL dynamic linking change.
+> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+> @@ -14,27 +14,30 @@
+>    versionCheckHook,
+>    nix-update-script,
+
+We can remove this now that it's unused
