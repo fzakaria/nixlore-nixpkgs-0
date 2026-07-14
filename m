@@ -1,39 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.mypy-boto3-*: updates
-Date: Tue, 14 Jul 2026 20:52:13 +0000
-Message-ID: <541739.c4973887006@nixpkgs.nixlore.dev>
-In-Reply-To: <541739@nixpkgs.nixlore.dev>
-References: <541739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust-benchmark-tools: init
+Date: Tue, 14 Jul 2026 20:52:59 +0000
+Message-ID: <541934.rc3582547594@nixpkgs.nixlore.dev>
+In-Reply-To: <541934.patch.ac61dddf2ecf@nixpkgs.nixlore.dev>
+References: <541934@nixpkgs.nixlore.dev> <541934.patch.ac61dddf2ecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541739#issuecomment-4973887006
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541934#discussion_r3582547594
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fa/faust-benchmark-tools/package.nix b/pkgs/by-name/fa/faust-benchmark-tools/package.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  # The benchmark tools live in their own directory with their own Makefile,
+> +  # decoupled from the main CMake build.
+> +  postUnpack = ''
+> +    sourceRoot=$sourceRoot/tools/benchmark
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+A more common pattern is:
 
-Command: `nixpkgs-review pr 541739`
-Commit: `b0c3bc08ed23948fe3990abc0a68bd9783077f21`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-es
-- python313Packages.mypy-boto3-gamelift
-- python313Packages.mypy-boto3-guardduty
-- python313Packages.mypy-boto3-lambda
-- python313Packages.mypy-boto3-redshift-serverless
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-es
-- python314Packages.mypy-boto3-gamelift
-- python314Packages.mypy-boto3-guardduty
-- python314Packages.mypy-boto3-lambda
-- python314Packages.mypy-boto3-redshift-serverless
+```
+preConfigure = ''
+  cd tools/benchmark
+'';
+```
