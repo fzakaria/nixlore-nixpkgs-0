@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "DavidvtWout" <DavidvtWout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 2 - 2026-07-08
-Date: Tue, 14 Jul 2026 12:14:15 +0000
-Message-ID: <538950.c4969024377@nixpkgs.nixlore.dev>
-In-Reply-To: <538950@nixpkgs.nixlore.dev>
-References: <538950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add esphome-device-builder
+Date: Tue, 14 Jul 2026 13:18:45 +0000
+Message-ID: <538707.c4969594441@nixpkgs.nixlore.dev>
+In-Reply-To: <538707@nixpkgs.nixlore.dev>
+References: <538707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538950#issuecomment-4969024377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538707#issuecomment-4969594441
+X-GitHub-Login: DavidvtWout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `python3Packages.paho-mqtt` suffers from expired certs
-  https://hydra.nixos.org/build/334360902/nixlog/5/tail
-  maintainers: @mogorman @dotlambda
+> See prior work at #535285
+
+Thanks! I'll close this PR.
