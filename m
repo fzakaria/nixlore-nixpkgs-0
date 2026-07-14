@@ -1,15 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpg123: 1.33.5 -> 1.33.6
-Date: Tue, 14 Jul 2026 14:48:53 +0000
-Message-ID: <531399.merged.1784040533@nixpkgs.nixlore.dev>
-In-Reply-To: <531399@nixpkgs.nixlore.dev>
-References: <531399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gcc: update to 14.4 and 15.3, cleanup patches on darwin
+Date: Tue, 14 Jul 2026 15:33:47 +0000
+Message-ID: <531338.c4971000253@nixpkgs.nixlore.dev>
+In-Reply-To: <531338@nixpkgs.nixlore.dev>
+References: <531338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531338#issuecomment-4971000253
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 23c6c7a44eea6f6d8e19fd9e193bea1d22b939f1.
+gcc14 and gcc16 fail to build on current `staging` (for *-linux), so that makes merging this PR difficult.  The logs go like
+> options.cc:27216:2: error: #error 0Wabsolute-value does not have a Var() flag
