@@ -1,19 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: test that all builtins are exported or explicitly excluded
-Date: Tue, 14 Jul 2026 01:14:26 +0000
-Message-ID: <541081.c4964450642@nixpkgs.nixlore.dev>
-In-Reply-To: <541081@nixpkgs.nixlore.dev>
-References: <541081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.layoutparser: fix build failure
+Date: Tue, 14 Jul 2026 01:47:40 +0000
+Message-ID: <541484.c4964609615@nixpkgs.nixlore.dev>
+In-Reply-To: <541484@nixpkgs.nixlore.dev>
+References: <541484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541081#issuecomment-4964450642
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541484#issuecomment-4964609615
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did this in 1075e7dc556330bbc80501db2784d1aa3a60c30b
-
-I also asked a clanker to edit the PR title and body to match that update
-
-Please note: I am requesting reviews on this https://github.com/NixOS/nixpkgs/pull/541081#discussion_r3575375418
+Thank you !
