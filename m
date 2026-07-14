@@ -1,27 +1,31 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: fix build on Darwin
-Date: Tue, 14 Jul 2026 01:10:10 +0000
-Message-ID: <541646.c4964424284@nixpkgs.nixlore.dev>
-In-Reply-To: <541646@nixpkgs.nixlore.dev>
-References: <541646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/codechecker-server: init
+Date: Tue, 14 Jul 2026 01:10:55 +0000
+Message-ID: <541618.rc3575374204@nixpkgs.nixlore.dev>
+In-Reply-To: <541618.rc3575328423@nixpkgs.nixlore.dev>
+References: <541618@nixpkgs.nixlore.dev> <541618.rc3575328423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541646#issuecomment-4964424284
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541618#discussion_r3575374204
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/codechecker-server.nix b/nixos/modules/services/misc/codechecker-server.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +
+> +        stateDir = lib.mkOption {
+> +          type = lib.types.path;
+> +          default = "/var/lib/codechecker-server";
+> +          description = "";
+> +        };
+> +
+> +        verbosity = lib.mkOption {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is just for the web service. Most people probably want to use `info` here, but the other levels are good for e.g. debugging.
 
-Command: `nixpkgs-review pr 541646`
-Commit: `3aad607343efb414fdf22fc1284c99c3f640ed3e`
+Scans are done with `CodeChecker check` or `CodeChecker analyze` and the resulting data can be either viewed on the CLI using the `CodeChecker` tool or you can upload it to the web service.
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- darktable
+Sorry for missing descriptions. Will add them soon(ish).
