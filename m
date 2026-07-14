@@ -1,15 +1,15 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-duo: 8.89.0 -> 9.3.0
-Date: Tue, 14 Jul 2026 17:09:56 +0000
-Message-ID: <541308.c4971915293@nixpkgs.nixlore.dev>
-In-Reply-To: <541308@nixpkgs.nixlore.dev>
-References: <541308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2026-07-13
+Date: Tue, 14 Jul 2026 17:15:43 +0000
+Message-ID: <541515.merged.1784049343@nixpkgs.nixlore.dev>
+In-Reply-To: <541515@nixpkgs.nixlore.dev>
+References: <541515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541308#issuecomment-4971915293
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541515
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the changes @jcam3ron I think this is ready to go
+Merged into master as 909c4be5de2a7774847545746e05fd76e64bee58.
