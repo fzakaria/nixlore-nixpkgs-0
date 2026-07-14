@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pamqp: 4.0.0 -> 4.0.1
-Date: Tue, 14 Jul 2026 23:41:56 +0000
-Message-ID: <540604.merged.1784072516@nixpkgs.nixlore.dev>
-In-Reply-To: <540604@nixpkgs.nixlore.dev>
-References: <540604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.backports-zstd: 1.5.0 -> 1.6.0
+Date: Tue, 14 Jul 2026 23:42:10 +0000
+Message-ID: <540597.merged.1784072530@nixpkgs.nixlore.dev>
+In-Reply-To: <540597@nixpkgs.nixlore.dev>
+References: <540597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540597
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d33020b7b1e6b8ba2d792fc9b7b4be331cc1cf2.
+Merged into staging as 8ebe479050619f249c180838addb3c4167acf53d.
