@@ -1,17 +1,15 @@
-From: "rgoldberg" <rgoldberg@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mas: add updateScript
-Date: Tue, 14 Jul 2026 02:55:57 +0000
-Message-ID: <509753.c4964956764@nixpkgs.nixlore.dev>
-In-Reply-To: <509753@nixpkgs.nixlore.dev>
-References: <509753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piskel: init at 0.15.2-SNAPSHOT-unstable-2026-04-09
+Date: Tue, 14 Jul 2026 09:35:32 +0000
+Message-ID: <509659.merged.1784021732@nixpkgs.nixlore.dev>
+In-Reply-To: <509659@nixpkgs.nixlore.dev>
+References: <509659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509753#issuecomment-4964956764
-X-GitHub-Login: rgoldberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509659
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for reviewing. @tiferrei resolved your comment, and recently rebased.
-
-Can this PR be merged?
+Merged into master as 44f87293db7d85edfd0b199a17f5a35e5b7a8e57.
