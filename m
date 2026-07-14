@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hyprland: wrapper drops TZDIR causing applications to fail to parse time zone
-Date: Tue, 14 Jul 2026 17:17:34 +0000
-Message-ID: <526193.c4971987531@nixpkgs.nixlore.dev>
-In-Reply-To: <526193@nixpkgs.nixlore.dev>
-References: <526193@nixpkgs.nixlore.dev>
+Subject: Re: Off-by-One Leading to Out-of-Bounds Write in bzip2
+Date: Tue, 14 Jul 2026 18:24:20 +0000
+Message-ID: <526338.closed.1784053460@nixpkgs.nixlore.dev>
+In-Reply-To: <526338@nixpkgs.nixlore.dev>
+References: <526338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526193#issuecomment-4971987531
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526338
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/hyprwm/Hyprland/pull/15411 to use rtkit to gain real-time.
+Closed.
