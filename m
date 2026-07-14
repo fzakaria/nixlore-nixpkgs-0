@@ -1,15 +1,15 @@
-From: "pcressant" <pcressant@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Title: orca: missing brlapi Python bindings in runtime environment : no braille support
-Date: Fri, 10 Jul 2026 13:06:14 +0000
-Message-ID: <511798.closed.1783688774@nixpkgs.nixlore.dev>
-In-Reply-To: <511798@nixpkgs.nixlore.dev>
-References: <511798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: add bryanhonof as a maintainer
+Date: Tue, 14 Jul 2026 19:27:30 +0000
+Message-ID: <511690.merged.1784057250@nixpkgs.nixlore.dev>
+In-Reply-To: <511690@nixpkgs.nixlore.dev>
+References: <511690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511798
-X-GitHub-Login: pcressant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511690
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b67569ef21f1ec6a67126ba1646cfd2e59d18d97.
