@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-artwork.wallpapers: add KDE Plasma 6 support
-Date: Tue, 14 Jul 2026 19:50:33 +0000
-Message-ID: <541677.closed.1784058633@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 19:50:34 +0000
+Message-ID: <541677.reopened.1784058634@nixpkgs.nixlore.dev>
 In-Reply-To: <541677@nixpkgs.nixlore.dev>
 References: <541677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
