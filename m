@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Tue, 14 Jul 2026 13:48:39 +0000
-Message-ID: <541746.r4694917244@nixpkgs.nixlore.dev>
-In-Reply-To: <541746@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.13.0 -> 0.14.0
+Date: Tue, 14 Jul 2026 13:50:54 +0000
+Message-ID: <541730.c4969921046@nixpkgs.nixlore.dev>
+In-Reply-To: <541730@nixpkgs.nixlore.dev>
+References: <541730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#pullrequestreview-4694917244
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541730#issuecomment-4969921046
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR. Nitpick: I'd put the maintainers change in a separate commit.
+@NixOS/nixpkgs-merge-bot merge
