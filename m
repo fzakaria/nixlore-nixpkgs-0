@@ -1,30 +1,30 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Tue, 14 Jul 2026 14:17:49 +0000
-Message-ID: <541746.rc3579770903@nixpkgs.nixlore.dev>
-In-Reply-To: <541746.rc3579519004@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev> <541746.rc3579519004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] komikku: 50.8.0 -> 50.9.0
+Date: Tue, 14 Jul 2026 14:19:01 +0000
+Message-ID: <541567.c4970223472@nixpkgs.nixlore.dev>
+In-Reply-To: <541567@nixpkgs.nixlore.dev>
+References: <541567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3579770903
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541567#issuecomment-4970223472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-> @@ -471,6 +475,14 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +      with-metasync-only = beets.override {
-> +        disableAllPlugins = true;
-> +        pluginOverrides.metasync.enable = true;
-> +      };
-> +      with-tidal-only = beets.override {
-> +        disableAllPlugins = true;
-> +        pluginOverrides.tidal.enable = true;
-> +      };
+@Gliczy wants to merge this PR.
 
-@doronbehar thanks for the review.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gliczy is a maintainer of all touched packages on the release-26.05 branch.
 
-As requested I splitted the commit to have a separate one for adding maintainer.
-About adding the tests, I understand the trade-off but I believe adding is the only way to catch such problems.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
