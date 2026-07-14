@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib.meta.getDarwinApp{,'}: init
-Date: Tue, 14 Jul 2026 06:45:52 +0000
-Message-ID: <539500.rc3576623743@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 06:49:55 +0000
+Message-ID: <539500.rc3576643595@nixpkgs.nixlore.dev>
 In-Reply-To: <539500.rc3545050035@nixpkgs.nixlore.dev>
 References: <539500@nixpkgs.nixlore.dev> <539500.rc3545050035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500#discussion_r3576623743
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500#discussion_r3576643595
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            lib.strings.escapeNixIdentifier x.meta.name or x.pname or x.name
 > +          } does not have the meta.mainApplication attribute. We'll assume that the main application has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main application, please set `meta.mainApplication` in its definition to make this warning go away. Otherwise, if the package does not have a main application, or if you don't control its definition, use getApplication' to specify the name to the program, such as lib.getApplication' vscodium \"VSCodium.app\"."
 
-Surely it should be not present, given we're apparently intending to remove the equivalent functionality in getExe?  If you want to keep it, I think you'd also have to propose undeprecating (but still warning) on that.
+Ah right sure. I see what you mean. Solution here just to throw?
