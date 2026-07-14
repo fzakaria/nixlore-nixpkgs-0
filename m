@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patchelfUnstable: 0.18.0-unstable-2025-08-13 -> 0.19.2-unstable-2026-10-20
-Date: Sun, 05 Jul 2026 08:17:53 +0000
-Message-ID: <460897.c4885363006@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 19:32:06 +0000
+Message-ID: <460897.c4973169617@nixpkgs.nixlore.dev>
 In-Reply-To: <460897@nixpkgs.nixlore.dev>
 References: <460897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460897#issuecomment-4885363006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460897#issuecomment-4973169617
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for patchelfUnstable is: https://github.com/NixOS/patchelf
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/NixOS/patchelf/compare/b49de1b3384e7928bf0df9a889fe5a4e7b3fbddf...bd64dc797410234cd70eb19ed7cd914e7f2b0afb)
+- [Compare changes on GitHub](https://github.com/NixOS/patchelf/compare/b49de1b3384e7928bf0df9a889fe5a4e7b3fbddf...7688b17c18d16f67fa8d5a82a2404c2e3a18648d)
 
 ###### Impact
 
@@ -33,15 +33,15 @@ meta.homepage for patchelfUnstable is: https://github.com/NixOS/patchelf
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.19.0-unstable-2026-07-02 in filename of file in /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02
+- found 0.19.1-unstable-2026-07-06 in filename of file in /nix/store/3bbqzjnbfr9k9xf7gdxr9dyky8wv44g4-patchelf-0.19.1-unstable-2026-07-06
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-131 total rebuild path(s)
+132 total rebuild path(s)
 
-129 package rebuild(s)
+130 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -100,7 +100,7 @@ netboxPlugins.netbox-topology-views
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02 \
+nix-store -r /nix/store/3bbqzjnbfr9k9xf7gdxr9dyky8wv44g4-patchelf-0.19.1-unstable-2026-07-06 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -112,16 +112,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A patchelfUnstable https://github.com/r-ryantm/nixpkgs/archive/e78a7f6c917069ebe2eafddab34fa5a4c603b9ff.tar.gz
+nix-build -A patchelfUnstable https://github.com/r-ryantm/nixpkgs/archive/3f2c74ff9452c2cf0c71c97aee33cff5b7a957e8.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/e78a7f6c917069ebe2eafddab34fa5a4c603b9ff#patchelfUnstable
+nix build github:r-ryantm/nixpkgs/3f2c74ff9452c2cf0c71c97aee33cff5b7a957e8#patchelfUnstable
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02
-ls -la /nix/store/vjzqkq0x0rx08d0qv2fiv7jhmqm309jn-patchelf-0.19.0-unstable-2026-07-02/bin
+ls -la /nix/store/3bbqzjnbfr9k9xf7gdxr9dyky8wv44g4-patchelf-0.19.1-unstable-2026-07-06
+ls -la /nix/store/3bbqzjnbfr9k9xf7gdxr9dyky8wv44g4-patchelf-0.19.1-unstable-2026-07-06/bin
 ```
 ---
 
@@ -139,71 +139,73 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `e78a7f6c917069ebe2eafddab34fa5a4c603b9ff`
+Commit: `3f2c74ff9452c2cf0c71c97aee33cff5b7a957e8`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :x: 8 packages failed to build:
 
+- authentik
+- bottles-unwrapped
+- bottles
 - inventree
+- lasuite-drive
+- libfprint-2-tod1-broadcom
+- python314Packages.viser
+- python313Packages.viser
 
-  :white_check_mark: 103 packages built:
+  :white_check_mark: 97 packages built:
 
 - aider-chat-with-playwright
-- authentik
 - aider-chat-full
-- bottles
-- caja-dropbox
 - d2
-- bottles-unwrapped
 - dell-command-configure
-- dropbox-cli
+- caja-dropbox
+- dropbox
 - firefox-bin
 - firefox-bin-unwrapped
 - floorp-bin
 - floorp-bin-unwrapped
-- dropbox
-- froide-govplan
-- gamescope
+- dropbox-cli
 - froide
+- gamescope
+- froide-govplan
 - hp-unified-linux-driver
 - hyper-cmd-utils
 - hypershell
 - hyperssh
 - hotspot
 - lasuite-docs
-- lasuite-meet
-- libfprint-2-tod1-broadcom
 - libfprint-2-tod1-broadcom-cv3plus
 - librewolf-bin
 - librewolf-bin-unwrapped
 - linkwarden
 - mullvad-browser
-- lasuite-drive
 - nero-umu
+- lasuite-meet
 - netbox
-- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
 - netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
+- netboxPlugins.netbox-contract (python314Packages.netbox-contract)
 - netboxPlugins.netbox-custom-objects
 - netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python314Packages.netbox-interface-synchronization)
 - netboxPlugins.netbox-inventory
 - netboxPlugins.netbox-lifecycle
 - netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
-- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-napalm-plugin (python314Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python314Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
 - netboxPlugins.netbox-secrets
 - netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
+- netboxPlugins.netbox-topology-views (python314Packages.netbox-topology-views)
 - opengamepadui
-- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
+- netboxPlugins.netbox-attachments (python314Packages.netbox-attachments)
 - patchelfUnstable
 - pcloud
 - peering-manager
@@ -212,46 +214,45 @@ Commit: `e78a7f6c917069ebe2eafddab34fa5a4c603b9ff`
 - playwright-test
 - paperless-ngx
 - python313Packages.django-filer
+- pretalx
 - python313Packages.django-filingcabinet
-- python313Packages.django-polymorphic
 - python313Packages.django-rest-polymorphic
 - python313Packages.drf-spectacular
 - python313Packages.drf-standardized-errors
 - python313Packages.great-tables
 - python313Packages.hebi-py
+- python313Packages.netbox-bgp
+- python313Packages.netbox-documents
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-routing
 - python313Packages.pytest-playwright
 - python313Packages.shiny
 - python313Packages.strawberry-django
+- python313Packages.django-polymorphic
 - python313Packages.streamlit-folium
-- python313Packages.viser
-- pretalx
 - python314Packages.django-filer
+- python314Packages.django-filingcabinet
 - python314Packages.django-polymorphic
 - python314Packages.django-rest-polymorphic
 - python314Packages.drf-spectacular
 - python314Packages.drf-standardized-errors
-- python314Packages.django-filingcabinet
-- python314Packages.hebi-py
-- python314Packages.netbox-bgp
-- python314Packages.netbox-documents
-- python314Packages.netbox-interface-synchronization
-- python314Packages.netbox-plugin-prometheus-sd
-- python314Packages.netbox-qrcode
-- python314Packages.netbox-reorder-rack
-- python314Packages.netbox-routing
-- python314Packages.pytest-playwright
 - python314Packages.great-tables
+- python314Packages.hebi-py
+- python314Packages.pytest-playwright
 - python314Packages.shiny
+- python314Packages.strawberry-django
 - python314Packages.streamlit-folium
 - radicle-desktop
-- python314Packages.viser
 - thunderbird-bin
 - thunderbird-esr-bin
 - thunderbird-esr-bin-unwrapped
 - thunderbird-latest-bin-unwrapped
 - tor-browser
-- umap
 - tandoor-recipes
+- umap
 - weblate
 
 ---
