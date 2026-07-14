@@ -1,70 +1,74 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] losslesscut: create a custom `updateScript`, 3.68.0 -> 3.69.0
-Date: Tue, 14 Jul 2026 12:33:00 +0000
-Message-ID: <541784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] losslesscut: create a custom `updateScript`
+Date: Tue, 14 Jul 2026 12:33:01 +0000
+Message-ID: <541784.patch.b4d510f2f5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <541784@nixpkgs.nixlore.dev>
+References: <541784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541784/commits/b4d510f2f5ee0c1da180e86ced452ab030e9af2a
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- create a custom `updateScript` to manually do `yarn-berry-fetcher missing-hashes` which is not handled by `nix-update`
-- set `meta.changelog`
-- version update: https://github.com/mifi/lossless-cut/releases/tag/v3.69.0
-
-### Note
-I am hoping we can get rid of the manual `updateScript` for this package (and some others) if https://github.com/Mic92/nix-update/pull/640 is merged.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is because `nix-update` doesn't handle `yarn-berry-fetcher
+missing-hashes` by itself.
 ---
+ pkgs/by-name/lo/losslesscut/package.nix |  4 ++--
+ pkgs/by-name/lo/losslesscut/update.sh   | 20 ++++++++++++++++++++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/by-name/lo/losslesscut/update.sh
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541784`
-Commit: `3c3785c5ca40a6889f0775b8062df53c774c4d43`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- losslesscut
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/541784
-base-commit: ce048a78b94a9ec72310a7a4e1a266f3451750aa
+diff --git a/pkgs/by-name/lo/losslesscut/package.nix b/pkgs/by-name/lo/losslesscut/package.nix
+index de14db04ca23..bb647b74c628 100644
+--- a/pkgs/by-name/lo/losslesscut/package.nix
++++ b/pkgs/by-name/lo/losslesscut/package.nix
+@@ -11,7 +11,6 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   imagemagick,
+-  nix-update-script,
+ }:
+ let
+   yarn-berry = yarn-berry_4;
+@@ -183,11 +182,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     description = "Swiss army knife of lossless video/audio editing";
+     homepage = "https://losslesscut.app/";
++    changelog = "https://github.com/mifi/lossless-cut/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       shelvacu
+diff --git a/pkgs/by-name/lo/losslesscut/update.sh b/pkgs/by-name/lo/losslesscut/update.sh
+new file mode 100755
+index 000000000000..612820739d94
+--- /dev/null
++++ b/pkgs/by-name/lo/losslesscut/update.sh
+@@ -0,0 +1,20 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash nix curl coreutils jq nix-update yarn-berry.yarn-berry-fetcher
++
++set -eou pipefail
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++
++latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/mifi/lossless-cut/releases/latest | jq -r '.name')
++
++if [[ "$UPDATE_NIX_OLD_VERSION" == "$latestVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++nix-update "$UPDATE_NIX_PNAME" --version "$latestVersion"
++
++src=$(nix-build --no-link "$PWD" -A "$UPDATE_NIX_PNAME.src")
++yarn-berry-fetcher missing-hashes "$src/yarn.lock" >"$ROOT/missing-hashes.json"
++
++nix-update "$UPDATE_NIX_PNAME" --version skip
