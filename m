@@ -1,19 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: pin EGL/GTK to X11 to fix Wayland startup segfault
-Date: Tue, 14 Jul 2026 14:41:39 +0000
-Message-ID: <540103.r4695471547@nixpkgs.nixlore.dev>
-In-Reply-To: <540103@nixpkgs.nixlore.dev>
-References: <540103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] recyclarr: fix dotnetBuild and dotnetInstall race conditions by building single output
+Date: Tue, 14 Jul 2026 14:46:55 +0000
+Message-ID: <540119.rc3580023063@nixpkgs.nixlore.dev>
+In-Reply-To: <540119.patch.83bb5754468a@nixpkgs.nixlore.dev>
+References: <540119@nixpkgs.nixlore.dev> <540119.patch.83bb5754468a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540103#pullrequestreview-4695471547
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540119#discussion_r3580023063
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
+> @@ -42,6 +42,10 @@ buildDotnetModule (finalAttrs: {
+>      "/m:1"
 
-I think it's fine for a default. I was still able to use my application.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+```suggestion
+```
