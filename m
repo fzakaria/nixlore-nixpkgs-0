@@ -1,70 +1,79 @@
 From: "ncguilbeault" <ncguilbeault@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/graphical-desktop: omit empty xkb options in 00-keyboard.conf
-Date: Tue, 14 Jul 2026 11:06:25 +0000
-Message-ID: <541764.patch.7581a2f10012@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/localed-keyboard: init
+Date: Tue, 14 Jul 2026 11:06:26 +0000
+Message-ID: <541764.patch.49197296f5b0@nixpkgs.nixlore.dev>
 In-Reply-To: <541764@nixpkgs.nixlore.dev>
 References: <541764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541764/commits/7581a2f10012eec7c29e0c87437b07494a517993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541764/commits/49197296f5b0dfe80589adb934917828a64fee67
 X-GitHub-Login: ncguilbeault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd 261 changed string_is_safe() (systemd/systemd@812aa57d2c) so that empty strings are rejected. systemd-localed applies that check to every field parsed from /etc/X11/xorg.conf.d/00-keyboard.conf and discards the entire parsed context when any field fails, so a file containing Option "XkbVariant" "" makes localed report an empty X11Layout on org.freedesktop.locale1. Compositors that read the keymap from locale1, such as kwin_wayland --locale1 used by the SDDM greeter on Plasma 6, then fall back to the us layout, which breaks display manager logins for passwords with layout-dependent characters.
-
-The module wrote all four Option entries unconditionally, so every system with an unset xkb variant (the default) was affected. Write only non-empty values instead; this is equivalent for the X server and sidesteps the localed regression, which is also reported upstream as systemd/systemd#43007.
+Checks that systemd-localed reports the configured X11 keyboard layout from the generated 00-keyboard.conf, both with the xkb variant unset (the default) and with it set. Compositors such as kwin read the keymap from org.freedesktop.locale1, so localed failing to parse the file silently falls back to the us layout in the SDDM greeter; this path had no test coverage, which is how the systemd 261 regression (systemd/systemd#43007) went unnoticed by the existing keymap tests.
 ---
- .../services/misc/graphical-desktop.nix       | 38 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/localed-keyboard.nix | 40 ++++++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 nixos/tests/localed-keyboard.nix
 
-diff --git a/nixos/modules/services/misc/graphical-desktop.nix b/nixos/modules/services/misc/graphical-desktop.nix
-index e26050c123de..eecc757848ea 100644
---- a/nixos/modules/services/misc/graphical-desktop.nix
-+++ b/nixos/modules/services/misc/graphical-desktop.nix
-@@ -23,16 +23,34 @@ in
-   config = lib.mkIf cfg.enable {
-     environment = {
-       # localectl looks into 00-keyboard.conf
--      etc."X11/xorg.conf.d/00-keyboard.conf".text = ''
--        Section "InputClass"
--          Identifier "Keyboard catchall"
--          MatchIsKeyboard "on"
--          Option "XkbModel" "${xcfg.xkb.model}"
--          Option "XkbLayout" "${xcfg.xkb.layout}"
--          Option "XkbOptions" "${xcfg.xkb.options}"
--          Option "XkbVariant" "${xcfg.xkb.variant}"
--        EndSection
--      '';
-+      # Empty Option values are omitted: systemd-localed (since v261) considers them invalid and then ignores the whole file, breaking keymap discovery via org.freedesktop.locale1.
-+      etc."X11/xorg.conf.d/00-keyboard.conf".text =
-+        let
-+          options = lib.filter (opt: opt.value != "") [
-+            {
-+              name = "XkbModel";
-+              value = xcfg.xkb.model;
-+            }
-+            {
-+              name = "XkbLayout";
-+              value = xcfg.xkb.layout;
-+            }
-+            {
-+              name = "XkbOptions";
-+              value = xcfg.xkb.options;
-+            }
-+            {
-+              name = "XkbVariant";
-+              value = xcfg.xkb.variant;
-+            }
-+          ];
-+        in
-+        ''
-+          Section "InputClass"
-+            Identifier "Keyboard catchall"
-+            MatchIsKeyboard "on"
-+          ${lib.concatMapStrings (opt: "  Option \"${opt.name}\" \"${opt.value}\"\n") options}EndSection
-+        '';
-       systemPackages = with pkgs; [
-         nixos-icons # needed for gnome and pantheon about dialog, nixos-manual and maybe more
-         xdg-utils
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 029a2543ec93..19d378da77ed 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -957,6 +957,7 @@ in
+   lldap = runTest ./lldap.nix;
+   local-content-share = runTest ./local-content-share.nix;
+   locale = runTest ./locale.nix;
++  localed-keyboard = runTest ./localed-keyboard.nix;
+   localsend = runTest ./localsend.nix;
+   locate = runTest ./locate.nix;
+   login = runTest ./login.nix;
+diff --git a/nixos/tests/localed-keyboard.nix b/nixos/tests/localed-keyboard.nix
+new file mode 100644
+index 000000000000..a78bd9f5e155
+--- /dev/null
++++ b/nixos/tests/localed-keyboard.nix
+@@ -0,0 +1,40 @@
++# Checks that systemd-localed reports the X11 keyboard configuration from the
++# generated /etc/X11/xorg.conf.d/00-keyboard.conf. Compositors such as kwin
++# (kwin_wayland --locale1, used by the SDDM greeter) read the keymap from the
++# org.freedesktop.locale1 D-Bus interface, so localed failing to parse the file
++# leaves them on the default us layout.
++# Regression test for https://github.com/systemd/systemd/issues/43007.
++{ ... }:
++{
++  name = "localed-keyboard";
++  meta.maintainers = [ ];
++
++  nodes = {
++    # xkb.variant deliberately left at its default "": empty values must not
++    # end up in 00-keyboard.conf, where systemd-localed (since v261) treats
++    # them as invalid and then discards the whole file.
++    default_variant = {
++      services.graphical-desktop.enable = true;
++      services.xserver.xkb.layout = "gb";
++    };
++
++    with_variant = {
++      services.graphical-desktop.enable = true;
++      services.xserver.xkb.layout = "gb";
++      services.xserver.xkb.variant = "extd";
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    default_variant.wait_for_unit("multi-user.target")
++    out = default_variant.succeed("localectl status")
++    assert "X11 Layout: gb" in out, out
++
++    with_variant.wait_for_unit("multi-user.target")
++    out = with_variant.succeed("localectl status")
++    assert "X11 Layout: gb" in out, out
++    assert "X11 Variant: extd" in out, out
++  '';
++}
