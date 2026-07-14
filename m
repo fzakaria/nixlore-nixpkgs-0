@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.dio-chacon-wifi-api: fix version metadata
-Date: Tue, 14 Jul 2026 15:39:12 +0000
-Message-ID: <541843.patch.5e287811bcd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.pydeako: pin to pytest 9.0.x
+Date: Tue, 14 Jul 2026 15:39:13 +0000
+Message-ID: <541843.patch.e355d4f5c8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/5e287811bcd7491bac89aa1e0245a9937289d0e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/e355d4f5c8c8d27161d5d4fb7f3597bacfbfe136
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/dio-chacon-wifi-api/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/pydeako/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
-index 37d8838ecb18..754e73f08d45 100644
---- a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
-+++ b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pydeako/default.nix b/pkgs/development/python-modules/pydeako/default.nix
+index 8b8f632e0b7c..cde338ad4377 100644
+--- a/pkgs/development/python-modules/pydeako/default.nix
++++ b/pkgs/development/python-modules/pydeako/default.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
-+  pyprojectVersionPatchHook,
+   mock,
+   pytest-asyncio,
+-  pytestCheckHook,
++  pytest9_0CheckHook,
+   setuptools,
+   zeroconf,
+ }:
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     mock
+     pytest-asyncio
+-    pytestCheckHook
++    pytest9_0CheckHook
+   ];
  
-   # build-system
-   poetry-core,
-@@ -27,6 +28,8 @@ buildPythonPackage rec {
-     hash = "sha256-c91xCrlNpCutZZYO6y0pOaqPCF4exbr7xVxfsf5LI0Q=";
-   };
- 
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-   build-system = [ poetry-core ];
- 
-   dependencies = [ aiohttp ];
+   pythonImportsCheck = [ "pydeako" ];
