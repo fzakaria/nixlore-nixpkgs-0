@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.citra: 0-unstable-2025-08-17 -> 0-unstable-2026-07-21
-Date: Tue, 14 Jul 2026 21:00:16 +0000
-Message-ID: <541944.patch.9581b8afbcec@nixpkgs.nixlore.dev>
-In-Reply-To: <541944@nixpkgs.nixlore.dev>
-References: <541944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust-benchmark-tools: init
+Date: Tue, 14 Jul 2026 21:00:31 +0000
+Message-ID: <541934.rc3582589486@nixpkgs.nixlore.dev>
+In-Reply-To: <541934.patch.ac61dddf2ecf@nixpkgs.nixlore.dev>
+References: <541934@nixpkgs.nixlore.dev> <541934.patch.ac61dddf2ecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541944/commits/9581b8afbcecdaa53649896cb65a4a42abf041d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541934#discussion_r3582589486
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/citra.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fa/faust-benchmark-tools/package.nix b/pkgs/by-name/fa/faust-benchmark-tools/package.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +    # Plain PATH wrap is enough for faust-tester (just calls faust2plot from
+> +    # the propagated faust). faustbench and faust2object compile C++ at
+> +    # runtime, so they get wrapWithBuildEnv treatment via a separate wrapper
+> +    # step below.
+> +    wrapProgram $out/bin/faust-tester \
+> +      --prefix PATH : "$out/bin:${lib.makeBinPath [ faust ]}"
+> +
+> +    # For the two compile-driving scripts, mirror what faust.wrapWithBuildEnv
 
-diff --git a/pkgs/applications/emulators/libretro/cores/citra.nix b/pkgs/applications/emulators/libretro/cores/citra.nix
-index 8b076fa54829..ec8377aa5112 100644
---- a/pkgs/applications/emulators/libretro/cores/citra.nix
-+++ b/pkgs/applications/emulators/libretro/cores/citra.nix
-@@ -9,13 +9,13 @@
- }:
- mkLibretroCore {
-   core = "citra";
--  version = "0-unstable-2025-08-17";
-+  version = "0-unstable-2026-07-21";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "citra";
--    rev = "5263fae3344e5e9af43036e0e38bec2d10fb2407";
--    hash = "sha256-66kbE1taODjxXDhO3uV5R212nikyXfHwCHC/zamZuL0=";
-+    rev = "e3e057f166f498ebd9997985ab9179a2cde4fc01";
-+    hash = "sha256-9Fxftxbph1RynBa29MSgyqh+kom6cZLaXQ3lta0WReQ=";
-     fetchSubmodules = true;
-   };
- 
+Would be gret if we can reuse that code, but fine...
