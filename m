@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sox: fix version scheme
-Date: Tue, 14 Jul 2026 17:35:00 +0000
-Message-ID: <541888.r4696980918@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 17:35:23 +0000
+Message-ID: <541888.c4972156356@nixpkgs.nixlore.dev>
 In-Reply-To: <541888@nixpkgs.nixlore.dev>
 References: <541888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541888#pullrequestreview-4696980918
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541888#issuecomment-4972156356
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 5028 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Making another PR for `staging`, huh, apparently I can change the base branch **only** if the PR is open.
