@@ -1,143 +1,773 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] rocqPackages.stdpp: merge with coqPackages.stdpp
-Date: Tue, 14 Jul 2026 13:28:42 +0000
-Message-ID: <541797.patch.8f7f02caade4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] coqPackages: move remaining derivations to rocq-modules
+Date: Tue, 14 Jul 2026 13:28:43 +0000
+Message-ID: <541797.patch.9ab29d8bf2e0@nixpkgs.nixlore.dev>
 In-Reply-To: <541797@nixpkgs.nixlore.dev>
 References: <541797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797/commits/8f7f02caade42f612c7e3b76662fa3d103729d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797/commits/9ab29d8bf2e0d87cf6947b76ef96236d3633bb08
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/coq-modules/stdpp/default.nix | 65 -------------------
- .../rocq-modules/stdpp/default.nix            | 18 +++++
- pkgs/top-level/coq-packages.nix               |  2 +-
- 3 files changed, 19 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/development/coq-modules/stdpp/default.nix
+ .../coq-modules/CakeMLExtraction/default.nix  |   58 -
+ .../coq-modules/CertiRocq/default.nix         |  102 --
+ .../coq-modules/Cheerios/default.nix          |   28 -
+ .../development/coq-modules/CoLoR/default.nix |   53 -
+ .../coq-modules/ConCert/default.nix           |   54 -
+ .../coq-modules/ElmExtraction/default.nix     |   54 -
+ .../coq-modules/ExtLib/default.nix            |   57 -
+ pkgs/development/coq-modules/HoTT/default.nix |   63 -
+ .../development/coq-modules/ITree/default.nix |   42 -
+ .../coq-modules/InfSeqExt/default.nix         |   28 -
+ .../coq-modules/LibHyps/default.nix           |   28 -
+ .../coq-modules/MenhirLib/default.nix         |   51 -
+ .../coq-modules/Ordinal/default.nix           |   40 -
+ .../coq-modules/QuickChick/default.nix        |   93 --
+ .../coq-modules/RustExtraction/default.nix    |   61 -
+ .../coq-modules/StructTact/default.nix        |   31 -
+ .../coq-modules/TypedExtraction/default.nix   |  129 --
+ pkgs/development/coq-modules/VST/default.nix  |   94 --
+ .../coq-modules/Velisarios/default.nix        |   24 -
+ .../development/coq-modules/Verdi/default.nix |   55 -
+ pkgs/development/coq-modules/Vpl/default.nix  |   25 -
+ .../coq-modules/VplTactic/default.nix         |   24 -
+ .../coq-modules/aac-tactics/default.nix       |   77 --
+ .../coq-modules/addition-chains/default.nix   |   56 -
+ .../coq-modules/async-test/default.nix        |   42 -
+ pkgs/development/coq-modules/atbr/default.nix |   35 -
+ .../coq-modules/autosubst-ocaml/default.nix   |   57 -
+ .../coq-modules/autosubst/default.nix         |   45 -
+ pkgs/development/coq-modules/bbv/default.nix  |   34 -
+ .../coq-modules/category-theory/default.nix   |   57 -
+ .../coq-modules/ceres-bs/default.nix          |   42 -
+ .../development/coq-modules/ceres/default.nix |   37 -
+ .../coq-modules/coinduction/default.nix       |   36 -
+ .../coq-modules/compcert/default.nix          |  349 ------
+ .../coq-modules/contribs/default.nix          | 1060 -----------------
+ .../coq-modules/coq-bits/default.nix          |   51 -
+ .../coq-modules/coq-elpi/default.nix          |  167 ---
+ .../coq-modules/coq-hammer/default.nix        |   33 -
+ .../coq-modules/coq-hammer/tactics.nix        |   76 --
+ .../coq-modules/coq-haskell/default.nix       |   30 -
+ .../coq-modules/coq-lsp/coq-loader.patch      |   11 -
+ .../coq-modules/coq-lsp/default.nix           |  128 --
+ .../coq-modules/coq-matrix/default.nix        |   28 -
+ .../coq-modules/coq-record-update/default.nix |   33 -
+ .../coq-modules/coq-tactical/default.nix      |   39 -
+ .../coq-modules/coqeal/default.nix            |   89 --
+ .../coq-modules/coqfmt/default.nix            |   55 -
+ .../coq-modules/coqhammer/default.nix         |  107 --
+ .../coq-modules/coqide/default.nix            |   72 --
+ .../coq-modules/coqprime/default.nix          |   63 -
+ .../coq-modules/coqtail-math/default.nix      |   33 -
+ .../coq-modules/coquelicot/default.nix        |   66 -
+ .../coq-modules/coqutil/default.nix           |   47 -
+ pkgs/development/coq-modules/corn/default.nix |   73 --
+ .../coq-modules/deriving/default.nix          |   59 -
+ .../coq-modules/dpdgraph/default.nix          |   96 --
+ .../coq-modules/equations/default.nix         |  114 --
+ .../coq-modules/extructures/default.nix       |   58 -
+ .../coq-modules/fcsl-pcm/default.nix          |   45 -
+ .../development/coq-modules/flocq/default.nix |   68 --
+ .../coq-modules/fourcolor/default.nix         |   62 -
+ .../coq-modules/gaia-hydras/default.nix       |   62 -
+ pkgs/development/coq-modules/gaia/default.nix |   59 -
+ .../coq-modules/gappalib/default.nix          |   51 -
+ .../coq-modules/goedel/default.nix            |   40 -
+ .../coq-modules/graph-theory/default.nix      |   75 --
+ pkgs/development/coq-modules/heq/default.nix  |   43 -
+ .../high-school-geometry/default.nix          |   46 -
+ pkgs/development/coq-modules/http/default.nix |   42 -
+ .../coq-modules/hydra-battles/default.nix     |   61 -
+ .../coq-modules/interval/default.nix          |   79 --
+ .../coq-modules/iris-named-props/default.nix  |   28 -
+ .../coq-modules/itauto/default.nix            |   67 --
+ pkgs/development/coq-modules/itauto/test.nix  |   38 -
+ .../coq-modules/itree-io/default.nix          |   38 -
+ .../coq-modules/jasmin/default.nix            |   66 -
+ pkgs/development/coq-modules/json/default.nix |   52 -
+ .../coq-modules/lemma-overloading/default.nix |   72 --
+ .../development/coq-modules/ltac2/default.nix |   46 -
+ .../coq-modules/math-classes/default.nix      |   52 -
+ .../coq-modules/mathcomp-abel/default.nix     |   56 -
+ .../mathcomp-algebra-tactics/default.nix      |   65 -
+ .../coq-modules/mathcomp-apery/default.nix    |   52 -
+ .../coq-modules/mathcomp-infotheo/default.nix |   81 --
+ .../coq-modules/mathcomp-tarjan/default.nix   |   58 -
+ .../coq-modules/mathcomp-word/default.nix     |   93 --
+ .../coq-modules/mathcomp-zify/default.nix     |   60 -
+ .../coq-modules/metacoq/default.nix           |  228 ----
+ .../coq-modules/metalib/default.nix           |   35 -
+ .../coq-modules/metarocq/default.nix          |  153 ---
+ .../development/coq-modules/mtac2/default.nix |   44 -
+ .../coq-modules/multinomials/default.nix      |   94 --
+ .../coq-modules/odd-order/default.nix         |   57 -
+ pkgs/development/coq-modules/paco/default.nix |   53 -
+ .../coq-modules/paramcoq/default.nix          |   52 -
+ .../coq-modules/parsec/default.nix            |   46 -
+ .../coq-modules/pocklington/default.nix       |   31 -
+ .../coq-modules/reglang/default.nix           |   54 -
+ .../coq-modules/rewriter/default.nix          |   34 -
+ .../coq-modules/semantics/default.nix         |   68 --
+ .../coq-modules/serapi/8.10.0+0.7.2.patch     |   34 -
+ .../coq-modules/serapi/8.11.0+0.11.1.patch    |   33 -
+ .../coq-modules/serapi/8.12.0+0.12.1.patch    |   29 -
+ .../coq-modules/serapi/default.nix            |  162 ---
+ .../coq-modules/serapi/janestreet-0.15.patch  |   80 --
+ .../coq-modules/serapi/janestreet-0.16.patch  |   17 -
+ .../coq-modules/serapi/sertop.patch           |   11 -
+ .../coq-modules/simple-io/default.nix         |   65 -
+ .../coq-modules/simple-io/test.nix            |   28 -
+ pkgs/development/coq-modules/smpl/default.nix |   53 -
+ .../coq-modules/smtcoq/default.nix            |   93 --
+ .../coq-modules/ssprove/default.nix           |   82 --
+ .../coq-modules/stalmarck/default.nix         |   69 --
+ pkgs/development/coq-modules/tlc/default.nix  |   55 -
+ .../coq-modules/topology/default.nix          |   66 -
+ .../development/coq-modules/trakt/default.nix |   54 -
+ .../coq-modules/unicoq/default.nix            |   35 -
+ .../coq-modules/validsdp/default.nix          |  122 --
+ .../coq-modules/vcfloat/default.nix           |   56 -
+ .../verified-extraction/default.nix           |   65 -
+ .../vscoq-language-server/default.nix         |   88 --
+ .../coq-modules/wasmcert/default.nix          |   66 -
+ .../development/coq-modules/wasmcert/test.nix |   30 -
+ .../coq-modules/waterproof/default.nix        |   38 -
+ .../coq-modules/zorns-lemma/default.nix       |   71 --
+ .../rocq-modules/CakeMLExtraction/default.nix |   58 +
+ .../rocq-modules/CertiRocq/default.nix        |  102 ++
+ .../rocq-modules/Cheerios/default.nix         |   28 +
+ .../rocq-modules/CoLoR/default.nix            |   53 +
+ .../rocq-modules/ConCert/default.nix          |   54 +
+ .../rocq-modules/ElmExtraction/default.nix    |   54 +
+ .../rocq-modules/ExtLib/default.nix           |   57 +
+ .../development/rocq-modules/HoTT/default.nix |   63 +
+ .../rocq-modules/ITree/default.nix            |   42 +
+ .../rocq-modules/InfSeqExt/default.nix        |   28 +
+ .../rocq-modules/LibHyps/default.nix          |   28 +
+ .../rocq-modules/MenhirLib/default.nix        |   51 +
+ .../rocq-modules/Ordinal/default.nix          |   40 +
+ .../rocq-modules/QuickChick/default.nix       |   93 ++
+ .../rocq-modules/RustExtraction/default.nix   |   61 +
+ .../rocq-modules/StructTact/default.nix       |   31 +
+ .../rocq-modules/TypedExtraction/default.nix  |  129 ++
+ pkgs/development/rocq-modules/VST/default.nix |   94 ++
+ .../rocq-modules/Velisarios/default.nix       |   24 +
+ .../rocq-modules/Verdi/default.nix            |   55 +
+ pkgs/development/rocq-modules/Vpl/default.nix |   25 +
+ .../rocq-modules/VplTactic/default.nix        |   24 +
+ .../rocq-modules/aac-tactics/default.nix      |   77 ++
+ .../rocq-modules/addition-chains/default.nix  |   56 +
+ .../rocq-modules/async-test/default.nix       |   42 +
+ .../development/rocq-modules/atbr/default.nix |   35 +
+ .../rocq-modules/autosubst-ocaml/default.nix  |   57 +
+ .../rocq-modules/autosubst/default.nix        |   45 +
+ pkgs/development/rocq-modules/bbv/default.nix |   34 +
+ .../rocq-modules/category-theory/default.nix  |   57 +
+ .../rocq-modules/ceres-bs/default.nix         |   42 +
+ .../rocq-modules/ceres/default.nix            |   37 +
+ .../rocq-modules/coinduction/default.nix      |   36 +
+ .../rocq-modules/compcert/default.nix         |  349 ++++++
+ .../rocq-modules/contribs/default.nix         | 1060 +++++++++++++++++
+ .../rocq-modules/coq-bits/default.nix         |   51 +
+ .../rocq-modules/coq-elpi/default.nix         |  167 +++
+ .../rocq-modules/coq-hammer/default.nix       |   33 +
+ .../rocq-modules/coq-hammer/tactics.nix       |   76 ++
+ .../rocq-modules/coq-haskell/default.nix      |   30 +
+ .../rocq-modules/coq-lsp/coq-loader.patch     |   11 +
+ .../rocq-modules/coq-lsp/default.nix          |  128 ++
+ .../rocq-modules/coq-matrix/default.nix       |   28 +
+ .../coq-record-update/default.nix             |   33 +
+ .../rocq-modules/coq-tactical/default.nix     |   39 +
+ .../rocq-modules/coqeal/default.nix           |   89 ++
+ .../rocq-modules/coqfmt/default.nix           |   55 +
+ .../rocq-modules/coqhammer/default.nix        |  107 ++
+ .../rocq-modules/coqide/default.nix           |   72 ++
+ .../rocq-modules/coqprime/default.nix         |   63 +
+ .../rocq-modules/coqtail-math/default.nix     |   33 +
+ .../rocq-modules/coquelicot/default.nix       |   66 +
+ .../rocq-modules/coqutil/default.nix          |   47 +
+ .../development/rocq-modules/corn/default.nix |   73 ++
+ .../rocq-modules/deriving/default.nix         |   59 +
+ .../rocq-modules/dpdgraph/default.nix         |   96 ++
+ .../rocq-modules/equations/default.nix        |  114 ++
+ .../rocq-modules/extructures/default.nix      |   58 +
+ .../rocq-modules/fcsl-pcm/default.nix         |   45 +
+ .../rocq-modules/flocq/default.nix            |   68 ++
+ .../rocq-modules/fourcolor/default.nix        |   62 +
+ .../rocq-modules/gaia-hydras/default.nix      |   62 +
+ .../development/rocq-modules/gaia/default.nix |   59 +
+ .../rocq-modules/gappalib/default.nix         |   51 +
+ .../rocq-modules/goedel/default.nix           |   40 +
+ .../rocq-modules/graph-theory/default.nix     |   75 ++
+ pkgs/development/rocq-modules/heq/default.nix |   43 +
+ .../high-school-geometry/default.nix          |   46 +
+ .../development/rocq-modules/http/default.nix |   42 +
+ .../rocq-modules/hydra-battles/default.nix    |   61 +
+ .../rocq-modules/interval/default.nix         |   79 ++
+ .../rocq-modules/iris-named-props/default.nix |   28 +
+ .../rocq-modules/itauto/default.nix           |   67 ++
+ pkgs/development/rocq-modules/itauto/test.nix |   38 +
+ .../rocq-modules/itree-io/default.nix         |   38 +
+ .../rocq-modules/jasmin/default.nix           |   66 +
+ .../development/rocq-modules/json/default.nix |   52 +
+ .../lemma-overloading/default.nix             |   72 ++
+ .../rocq-modules/ltac2/default.nix            |   46 +
+ .../rocq-modules/math-classes/default.nix     |   52 +
+ .../rocq-modules/mathcomp-abel/default.nix    |   56 +
+ .../mathcomp-algebra-tactics/default.nix      |   65 +
+ .../rocq-modules/mathcomp-apery/default.nix   |   52 +
+ .../mathcomp-infotheo/default.nix             |   81 ++
+ .../rocq-modules/mathcomp-tarjan/default.nix  |   58 +
+ .../rocq-modules/mathcomp-word/default.nix    |   93 ++
+ .../rocq-modules/mathcomp-zify/default.nix    |   60 +
+ .../rocq-modules/metacoq/default.nix          |  228 ++++
+ .../rocq-modules/metalib/default.nix          |   35 +
+ .../rocq-modules/metarocq/default.nix         |  153 +++
+ .../rocq-modules/mtac2/default.nix            |   44 +
+ .../rocq-modules/multinomials/default.nix     |   94 ++
+ .../rocq-modules/odd-order/default.nix        |   57 +
+ .../development/rocq-modules/paco/default.nix |   53 +
+ .../rocq-modules/paramcoq/default.nix         |   52 +
+ .../rocq-modules/parsec/default.nix           |   46 +
+ .../rocq-modules/pocklington/default.nix      |   31 +
+ .../rocq-modules/reglang/default.nix          |   54 +
+ .../rocq-modules/rewriter/default.nix         |   34 +
+ .../rocq-modules/semantics/default.nix        |   68 ++
+ .../rocq-modules/serapi/8.10.0+0.7.2.patch    |   34 +
+ .../rocq-modules/serapi/8.11.0+0.11.1.patch   |   33 +
+ .../rocq-modules/serapi/8.12.0+0.12.1.patch   |   29 +
+ .../rocq-modules/serapi/default.nix           |  162 +++
+ .../rocq-modules/serapi/janestreet-0.15.patch |   80 ++
+ .../rocq-modules/serapi/janestreet-0.16.patch |   17 +
+ .../rocq-modules/serapi/sertop.patch          |   11 +
+ .../rocq-modules/simple-io/default.nix        |   65 +
+ .../rocq-modules/simple-io/test.nix           |   28 +
+ .../development/rocq-modules/smpl/default.nix |   53 +
+ .../rocq-modules/smtcoq/default.nix           |   93 ++
+ .../rocq-modules/ssprove/default.nix          |   82 ++
+ .../rocq-modules/stalmarck/default.nix        |   69 ++
+ pkgs/development/rocq-modules/tlc/default.nix |   55 +
+ .../rocq-modules/topology/default.nix         |   66 +
+ .../rocq-modules/trakt/default.nix            |   54 +
+ .../rocq-modules/unicoq/default.nix           |   35 +
+ .../rocq-modules/validsdp/default.nix         |  122 ++
+ .../rocq-modules/vcfloat/default.nix          |   56 +
+ .../verified-extraction/default.nix           |   65 +
+ .../vscoq-language-server/default.nix         |   88 ++
+ .../rocq-modules/wasmcert/default.nix         |   66 +
+ .../rocq-modules/wasmcert/test.nix            |   30 +
+ .../rocq-modules/waterproof/default.nix       |   38 +
+ .../rocq-modules/zorns-lemma/default.nix      |   71 ++
+ pkgs/top-level/coq-packages.nix               |  232 ++--
+ 251 files changed, 8873 insertions(+), 8873 deletions(-)
+ delete mode 100644 pkgs/development/coq-modules/CakeMLExtraction/default.nix
+ delete mode 100644 pkgs/development/coq-modules/CertiRocq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/Cheerios/default.nix
+ delete mode 100644 pkgs/development/coq-modules/CoLoR/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ConCert/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ElmExtraction/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ExtLib/default.nix
+ delete mode 100644 pkgs/development/coq-modules/HoTT/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ITree/default.nix
+ delete mode 100644 pkgs/development/coq-modules/InfSeqExt/default.nix
+ delete mode 100644 pkgs/development/coq-modules/LibHyps/default.nix
+ delete mode 100644 pkgs/development/coq-modules/MenhirLib/default.nix
+ delete mode 100644 pkgs/development/coq-modules/Ordinal/default.nix
+ delete mode 100644 pkgs/development/coq-modules/QuickChick/default.nix
+ delete mode 100644 pkgs/development/coq-modules/RustExtraction/default.nix
+ delete mode 100644 pkgs/development/coq-modules/StructTact/default.nix
+ delete mode 100644 pkgs/development/coq-modules/TypedExtraction/default.nix
+ delete mode 100644 pkgs/development/coq-modules/VST/default.nix
+ delete mode 100644 pkgs/development/coq-modules/Velisarios/default.nix
+ delete mode 100644 pkgs/development/coq-modules/Verdi/default.nix
+ delete mode 100644 pkgs/development/coq-modules/Vpl/default.nix
+ delete mode 100644 pkgs/development/coq-modules/VplTactic/default.nix
+ delete mode 100644 pkgs/development/coq-modules/aac-tactics/default.nix
+ delete mode 100644 pkgs/development/coq-modules/addition-chains/default.nix
+ delete mode 100644 pkgs/development/coq-modules/async-test/default.nix
+ delete mode 100644 pkgs/development/coq-modules/atbr/default.nix
+ delete mode 100644 pkgs/development/coq-modules/autosubst-ocaml/default.nix
+ delete mode 100644 pkgs/development/coq-modules/autosubst/default.nix
+ delete mode 100644 pkgs/development/coq-modules/bbv/default.nix
+ delete mode 100644 pkgs/development/coq-modules/category-theory/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ceres-bs/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ceres/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coinduction/default.nix
+ delete mode 100644 pkgs/development/coq-modules/compcert/default.nix
+ delete mode 100644 pkgs/development/coq-modules/contribs/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-bits/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-elpi/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-hammer/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-hammer/tactics.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-haskell/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-lsp/coq-loader.patch
+ delete mode 100644 pkgs/development/coq-modules/coq-lsp/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-matrix/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-record-update/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coq-tactical/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqeal/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqfmt/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqhammer/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqide/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqprime/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqtail-math/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coquelicot/default.nix
+ delete mode 100644 pkgs/development/coq-modules/coqutil/default.nix
+ delete mode 100644 pkgs/development/coq-modules/corn/default.nix
+ delete mode 100644 pkgs/development/coq-modules/deriving/default.nix
+ delete mode 100644 pkgs/development/coq-modules/dpdgraph/default.nix
+ delete mode 100644 pkgs/development/coq-modules/equations/default.nix
+ delete mode 100644 pkgs/development/coq-modules/extructures/default.nix
+ delete mode 100644 pkgs/development/coq-modules/fcsl-pcm/default.nix
+ delete mode 100644 pkgs/development/coq-modules/flocq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/fourcolor/default.nix
+ delete mode 100644 pkgs/development/coq-modules/gaia-hydras/default.nix
+ delete mode 100644 pkgs/development/coq-modules/gaia/default.nix
+ delete mode 100644 pkgs/development/coq-modules/gappalib/default.nix
+ delete mode 100644 pkgs/development/coq-modules/goedel/default.nix
+ delete mode 100644 pkgs/development/coq-modules/graph-theory/default.nix
+ delete mode 100644 pkgs/development/coq-modules/heq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/high-school-geometry/default.nix
+ delete mode 100644 pkgs/development/coq-modules/http/default.nix
+ delete mode 100644 pkgs/development/coq-modules/hydra-battles/default.nix
+ delete mode 100644 pkgs/development/coq-modules/interval/default.nix
+ delete mode 100644 pkgs/development/coq-modules/iris-named-props/default.nix
+ delete mode 100644 pkgs/development/coq-modules/itauto/default.nix
+ delete mode 100644 pkgs/development/coq-modules/itauto/test.nix
+ delete mode 100644 pkgs/development/coq-modules/itree-io/default.nix
+ delete mode 100644 pkgs/development/coq-modules/jasmin/default.nix
+ delete mode 100644 pkgs/development/coq-modules/json/default.nix
+ delete mode 100644 pkgs/development/coq-modules/lemma-overloading/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ltac2/default.nix
+ delete mode 100644 pkgs/development/coq-modules/math-classes/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-abel/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-algebra-tactics/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-apery/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-infotheo/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-tarjan/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-word/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mathcomp-zify/default.nix
+ delete mode 100644 pkgs/development/coq-modules/metacoq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/metalib/default.nix
+ delete mode 100644 pkgs/development/coq-modules/metarocq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/mtac2/default.nix
+ delete mode 100644 pkgs/development/coq-modules/multinomials/default.nix
+ delete mode 100644 pkgs/development/coq-modules/odd-order/default.nix
+ delete mode 100644 pkgs/development/coq-modules/paco/default.nix
+ delete mode 100644 pkgs/development/coq-modules/paramcoq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/parsec/default.nix
+ delete mode 100644 pkgs/development/coq-modules/pocklington/default.nix
+ delete mode 100644 pkgs/development/coq-modules/reglang/default.nix
+ delete mode 100644 pkgs/development/coq-modules/rewriter/default.nix
+ delete mode 100644 pkgs/development/coq-modules/semantics/default.nix
+ delete mode 100644 pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch
+ delete mode 100644 pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch
+ delete mode 100644 pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch
+ delete mode 100644 pkgs/development/coq-modules/serapi/default.nix
+ delete mode 100644 pkgs/development/coq-modules/serapi/janestreet-0.15.patch
+ delete mode 100644 pkgs/development/coq-modules/serapi/janestreet-0.16.patch
+ delete mode 100644 pkgs/development/coq-modules/serapi/sertop.patch
+ delete mode 100644 pkgs/development/coq-modules/simple-io/default.nix
+ delete mode 100644 pkgs/development/coq-modules/simple-io/test.nix
+ delete mode 100644 pkgs/development/coq-modules/smpl/default.nix
+ delete mode 100644 pkgs/development/coq-modules/smtcoq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/ssprove/default.nix
+ delete mode 100644 pkgs/development/coq-modules/stalmarck/default.nix
+ delete mode 100644 pkgs/development/coq-modules/tlc/default.nix
+ delete mode 100644 pkgs/development/coq-modules/topology/default.nix
+ delete mode 100644 pkgs/development/coq-modules/trakt/default.nix
+ delete mode 100644 pkgs/development/coq-modules/unicoq/default.nix
+ delete mode 100644 pkgs/development/coq-modules/validsdp/default.nix
+ delete mode 100644 pkgs/development/coq-modules/vcfloat/default.nix
+ delete mode 100644 pkgs/development/coq-modules/verified-extraction/default.nix
+ delete mode 100644 pkgs/development/coq-modules/vscoq-language-server/default.nix
+ delete mode 100644 pkgs/development/coq-modules/wasmcert/default.nix
+ delete mode 100644 pkgs/development/coq-modules/wasmcert/test.nix
+ delete mode 100644 pkgs/development/coq-modules/waterproof/default.nix
+ delete mode 100644 pkgs/development/coq-modules/zorns-lemma/default.nix
+ create mode 100644 pkgs/development/rocq-modules/CakeMLExtraction/default.nix
+ create mode 100644 pkgs/development/rocq-modules/CertiRocq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/Cheerios/default.nix
+ create mode 100644 pkgs/development/rocq-modules/CoLoR/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ConCert/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ElmExtraction/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ExtLib/default.nix
+ create mode 100644 pkgs/development/rocq-modules/HoTT/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ITree/default.nix
+ create mode 100644 pkgs/development/rocq-modules/InfSeqExt/default.nix
+ create mode 100644 pkgs/development/rocq-modules/LibHyps/default.nix
+ create mode 100644 pkgs/development/rocq-modules/MenhirLib/default.nix
+ create mode 100644 pkgs/development/rocq-modules/Ordinal/default.nix
+ create mode 100644 pkgs/development/rocq-modules/QuickChick/default.nix
+ create mode 100644 pkgs/development/rocq-modules/RustExtraction/default.nix
+ create mode 100644 pkgs/development/rocq-modules/StructTact/default.nix
+ create mode 100644 pkgs/development/rocq-modules/TypedExtraction/default.nix
+ create mode 100644 pkgs/development/rocq-modules/VST/default.nix
+ create mode 100644 pkgs/development/rocq-modules/Velisarios/default.nix
+ create mode 100644 pkgs/development/rocq-modules/Verdi/default.nix
+ create mode 100644 pkgs/development/rocq-modules/Vpl/default.nix
+ create mode 100644 pkgs/development/rocq-modules/VplTactic/default.nix
+ create mode 100644 pkgs/development/rocq-modules/aac-tactics/default.nix
+ create mode 100644 pkgs/development/rocq-modules/addition-chains/default.nix
+ create mode 100644 pkgs/development/rocq-modules/async-test/default.nix
+ create mode 100644 pkgs/development/rocq-modules/atbr/default.nix
+ create mode 100644 pkgs/development/rocq-modules/autosubst-ocaml/default.nix
+ create mode 100644 pkgs/development/rocq-modules/autosubst/default.nix
+ create mode 100644 pkgs/development/rocq-modules/bbv/default.nix
+ create mode 100644 pkgs/development/rocq-modules/category-theory/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ceres-bs/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ceres/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coinduction/default.nix
+ create mode 100644 pkgs/development/rocq-modules/compcert/default.nix
+ create mode 100644 pkgs/development/rocq-modules/contribs/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-bits/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-elpi/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-hammer/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-hammer/tactics.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-haskell/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-lsp/coq-loader.patch
+ create mode 100644 pkgs/development/rocq-modules/coq-lsp/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-matrix/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-record-update/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coq-tactical/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqeal/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqfmt/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqhammer/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqide/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqprime/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqtail-math/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coquelicot/default.nix
+ create mode 100644 pkgs/development/rocq-modules/coqutil/default.nix
+ create mode 100644 pkgs/development/rocq-modules/corn/default.nix
+ create mode 100644 pkgs/development/rocq-modules/deriving/default.nix
+ create mode 100644 pkgs/development/rocq-modules/dpdgraph/default.nix
+ create mode 100644 pkgs/development/rocq-modules/equations/default.nix
+ create mode 100644 pkgs/development/rocq-modules/extructures/default.nix
+ create mode 100644 pkgs/development/rocq-modules/fcsl-pcm/default.nix
+ create mode 100644 pkgs/development/rocq-modules/flocq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/fourcolor/default.nix
+ create mode 100644 pkgs/development/rocq-modules/gaia-hydras/default.nix
+ create mode 100644 pkgs/development/rocq-modules/gaia/default.nix
+ create mode 100644 pkgs/development/rocq-modules/gappalib/default.nix
+ create mode 100644 pkgs/development/rocq-modules/goedel/default.nix
+ create mode 100644 pkgs/development/rocq-modules/graph-theory/default.nix
+ create mode 100644 pkgs/development/rocq-modules/heq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/high-school-geometry/default.nix
+ create mode 100644 pkgs/development/rocq-modules/http/default.nix
+ create mode 100644 pkgs/development/rocq-modules/hydra-battles/default.nix
+ create mode 100644 pkgs/development/rocq-modules/interval/default.nix
+ create mode 100644 pkgs/development/rocq-modules/iris-named-props/default.nix
+ create mode 100644 pkgs/development/rocq-modules/itauto/default.nix
+ create mode 100644 pkgs/development/rocq-modules/itauto/test.nix
+ create mode 100644 pkgs/development/rocq-modules/itree-io/default.nix
+ create mode 100644 pkgs/development/rocq-modules/jasmin/default.nix
+ create mode 100644 pkgs/development/rocq-modules/json/default.nix
+ create mode 100644 pkgs/development/rocq-modules/lemma-overloading/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ltac2/default.nix
+ create mode 100644 pkgs/development/rocq-modules/math-classes/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-abel/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-algebra-tactics/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-apery/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-tarjan/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-word/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mathcomp-zify/default.nix
+ create mode 100644 pkgs/development/rocq-modules/metacoq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/metalib/default.nix
+ create mode 100644 pkgs/development/rocq-modules/metarocq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/mtac2/default.nix
+ create mode 100644 pkgs/development/rocq-modules/multinomials/default.nix
+ create mode 100644 pkgs/development/rocq-modules/odd-order/default.nix
+ create mode 100644 pkgs/development/rocq-modules/paco/default.nix
+ create mode 100644 pkgs/development/rocq-modules/paramcoq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/parsec/default.nix
+ create mode 100644 pkgs/development/rocq-modules/pocklington/default.nix
+ create mode 100644 pkgs/development/rocq-modules/reglang/default.nix
+ create mode 100644 pkgs/development/rocq-modules/rewriter/default.nix
+ create mode 100644 pkgs/development/rocq-modules/semantics/default.nix
+ create mode 100644 pkgs/development/rocq-modules/serapi/8.10.0+0.7.2.patch
+ create mode 100644 pkgs/development/rocq-modules/serapi/8.11.0+0.11.1.patch
+ create mode 100644 pkgs/development/rocq-modules/serapi/8.12.0+0.12.1.patch
+ create mode 100644 pkgs/development/rocq-modules/serapi/default.nix
+ create mode 100644 pkgs/development/rocq-modules/serapi/janestreet-0.15.patch
+ create mode 100644 pkgs/development/rocq-modules/serapi/janestreet-0.16.patch
+ create mode 100644 pkgs/development/rocq-modules/serapi/sertop.patch
+ create mode 100644 pkgs/development/rocq-modules/simple-io/default.nix
+ create mode 100644 pkgs/development/rocq-modules/simple-io/test.nix
+ create mode 100644 pkgs/development/rocq-modules/smpl/default.nix
+ create mode 100644 pkgs/development/rocq-modules/smtcoq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/ssprove/default.nix
+ create mode 100644 pkgs/development/rocq-modules/stalmarck/default.nix
+ create mode 100644 pkgs/development/rocq-modules/tlc/default.nix
+ create mode 100644 pkgs/development/rocq-modules/topology/default.nix
+ create mode 100644 pkgs/development/rocq-modules/trakt/default.nix
+ create mode 100644 pkgs/development/rocq-modules/unicoq/default.nix
+ create mode 100644 pkgs/development/rocq-modules/validsdp/default.nix
+ create mode 100644 pkgs/development/rocq-modules/vcfloat/default.nix
+ create mode 100644 pkgs/development/rocq-modules/verified-extraction/default.nix
+ create mode 100644 pkgs/development/rocq-modules/vscoq-language-server/default.nix
+ create mode 100644 pkgs/development/rocq-modules/wasmcert/default.nix
+ create mode 100644 pkgs/development/rocq-modules/wasmcert/test.nix
+ create mode 100644 pkgs/development/rocq-modules/waterproof/default.nix
+ create mode 100644 pkgs/development/rocq-modules/zorns-lemma/default.nix
 
-diff --git a/pkgs/development/coq-modules/stdpp/default.nix b/pkgs/development/coq-modules/stdpp/default.nix
-deleted file mode 100644
-index 9f61637ce0ce..000000000000
---- a/pkgs/development/coq-modules/stdpp/default.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{
--  lib,
--  mkCoqDerivation,
--  coq,
--  stdlib,
--  version ? null,
--}:
--
--let
--  derivation = mkCoqDerivation {
--    pname = "stdpp";
--    inherit version;
--    domain = "gitlab.mpi-sws.org";
--    owner = "iris";
--    defaultVersion =
--      let
--        case = case: out: { inherit case out; };
--      in
--      with lib.versions;
--      lib.switch coq.coq-version [
--        (case (range "8.19" "9.1") "1.12.0")
--        (case (range "8.18" "8.19") "1.10.0")
--        (case (range "8.16" "8.18") "1.9.0")
--        (case (range "8.13" "8.17") "1.8.0")
--        (case (range "8.12" "8.14") "1.6.0")
--        (case (range "8.11" "8.13") "1.5.0")
--        (case (range "8.8" "8.10") "1.4.0")
--      ] null;
--    release."1.12.0".hash = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
--    release."1.11.0".hash = "sha256-yqnkaA5gUdZBJZ3JnvPYh11vKQRl0BAnior1yGowG7k=";
--    release."1.10.0".hash = "sha256-bfynevIKxAltvt76lsqVxBmifFkzEhyX8lRgTKxr21I=";
--    release."1.9.0".hash = "sha256-OXeB+XhdyzWMp5Karsz8obp0rTeMKrtG7fu/tmc9aeI=";
--    release."1.8.0".hash = "sha256-VkIGBPHevHeHCo/Q759Q7y9WyhSF/4SMht4cOPuAXHU=";
--    release."1.7.0".hash = "sha256:0447wbzm23f9rl8byqf6vglasfn6c1wy6cxrrwagqjwsh3i5lx8y";
--    release."1.6.0".hash = "sha256:1l1w6srzydjg0h3f4krrfgvz455h56shyy2lbcnwdbzjkahibl7v";
--    release."1.5.0".hash = "sha256:1ym0fy620imah89p8b6rii8clx2vmnwcrbwxl3630h24k42092nf";
--    release."1.4.0".hash = "sha256:1m6c7ibwc99jd4cv14v3r327spnfvdf3x2mnq51f9rz99rffk68r";
--    releaseRev = v: "coq-stdpp-${v}";
--
--    propagatedBuildInputs = [ stdlib ];
--
--    preBuild = ''
--      if [[ -f coq-lint.sh ]]
--      then patchShebangs coq-lint.sh
--      fi
--    '';
--
--    meta = {
--      description = "Extended “Standard Library” for Coq";
--      license = lib.licenses.bsd3;
--      maintainers = [
--        lib.maintainers.vbgl
--        lib.maintainers.ineol
--      ];
--    };
--  };
--in
--# this is just a wrapper for rocqPackages.stdpp for Rocq >= 9.0
--if coq.rocqPackages ? stdpp then
--  coq.rocqPackages.stdpp.override {
--    inherit version stdlib;
--    inherit (coq.rocqPackages) rocq-core;
--  }
--else
--  derivation
-diff --git a/pkgs/development/rocq-modules/stdpp/default.nix b/pkgs/development/rocq-modules/stdpp/default.nix
-index 89c1b1eae2c9..2c32d70f171d 100644
---- a/pkgs/development/rocq-modules/stdpp/default.nix
-+++ b/pkgs/development/rocq-modules/stdpp/default.nix
-@@ -18,8 +18,24 @@ mkRocqDerivation {
-     with lib.versions;
-     lib.switch rocq-core.rocq-version [
-       (case (range "9.0" "9.3") "1.13.0")
-+      (case (range "8.19" "9.1") "1.12.0")
-+      (case (range "8.18" "8.19") "1.10.0")
-+      (case (range "8.16" "8.18") "1.9.0")
-+      (case (range "8.13" "8.17") "1.8.0")
-+      (case (range "8.12" "8.14") "1.6.0")
-+      (case (range "8.11" "8.13") "1.5.0")
-+      (case (range "8.8" "8.10") "1.4.0")
-     ] null;
-   release."1.13.0".sha256 = "sha256-kj8oBzarsLB4DDQ43yz4ViQbyzuISqext28wC2Fh3Sw=";
-+  release."1.12.0".hash = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
-+  release."1.11.0".hash = "sha256-yqnkaA5gUdZBJZ3JnvPYh11vKQRl0BAnior1yGowG7k=";
-+  release."1.10.0".hash = "sha256-bfynevIKxAltvt76lsqVxBmifFkzEhyX8lRgTKxr21I=";
-+  release."1.9.0".hash = "sha256-OXeB+XhdyzWMp5Karsz8obp0rTeMKrtG7fu/tmc9aeI=";
-+  release."1.8.0".hash = "sha256-VkIGBPHevHeHCo/Q759Q7y9WyhSF/4SMht4cOPuAXHU=";
-+  release."1.7.0".hash = "sha256:0447wbzm23f9rl8byqf6vglasfn6c1wy6cxrrwagqjwsh3i5lx8y";
-+  release."1.6.0".hash = "sha256:1l1w6srzydjg0h3f4krrfgvz455h56shyy2lbcnwdbzjkahibl7v";
-+  release."1.5.0".hash = "sha256:1ym0fy620imah89p8b6rii8clx2vmnwcrbwxl3630h24k42092nf";
-+  release."1.4.0".hash = "sha256:1m6c7ibwc99jd4cv14v3r327spnfvdf3x2mnq51f9rz99rffk68r";
-   releaseRev = v: "stdpp-${v}";
- 
-   propagatedBuildInputs = [ stdlib ];
-@@ -30,6 +46,8 @@ mkRocqDerivation {
-     fi
-   '';
- 
-+  useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.12.0" v;
-+
-   meta = {
-     description = "Extended “Standard Library” for Rocq";
-     license = lib.licenses.bsd3;
+[nixlore: this patch is 647514 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/coq-modules/CakeMLExtraction/default.nix b/pkgs/development/coq-modules/CakeMLExtraction/default.nix
+diff --git a/pkgs/development/coq-modules/CertiRocq/default.nix b/pkgs/development/coq-modules/CertiRocq/default.nix
+diff --git a/pkgs/development/coq-modules/Cheerios/default.nix b/pkgs/development/coq-modules/Cheerios/default.nix
+diff --git a/pkgs/development/coq-modules/CoLoR/default.nix b/pkgs/development/coq-modules/CoLoR/default.nix
+diff --git a/pkgs/development/coq-modules/ConCert/default.nix b/pkgs/development/coq-modules/ConCert/default.nix
+diff --git a/pkgs/development/coq-modules/ElmExtraction/default.nix b/pkgs/development/coq-modules/ElmExtraction/default.nix
+diff --git a/pkgs/development/coq-modules/ExtLib/default.nix b/pkgs/development/coq-modules/ExtLib/default.nix
+diff --git a/pkgs/development/coq-modules/HoTT/default.nix b/pkgs/development/coq-modules/HoTT/default.nix
+diff --git a/pkgs/development/coq-modules/ITree/default.nix b/pkgs/development/coq-modules/ITree/default.nix
+diff --git a/pkgs/development/coq-modules/InfSeqExt/default.nix b/pkgs/development/coq-modules/InfSeqExt/default.nix
+diff --git a/pkgs/development/coq-modules/LibHyps/default.nix b/pkgs/development/coq-modules/LibHyps/default.nix
+diff --git a/pkgs/development/coq-modules/MenhirLib/default.nix b/pkgs/development/coq-modules/MenhirLib/default.nix
+diff --git a/pkgs/development/coq-modules/Ordinal/default.nix b/pkgs/development/coq-modules/Ordinal/default.nix
+diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
+diff --git a/pkgs/development/coq-modules/RustExtraction/default.nix b/pkgs/development/coq-modules/RustExtraction/default.nix
+diff --git a/pkgs/development/coq-modules/StructTact/default.nix b/pkgs/development/coq-modules/StructTact/default.nix
+diff --git a/pkgs/development/coq-modules/TypedExtraction/default.nix b/pkgs/development/coq-modules/TypedExtraction/default.nix
+diff --git a/pkgs/development/coq-modules/VST/default.nix b/pkgs/development/coq-modules/VST/default.nix
+diff --git a/pkgs/development/coq-modules/Velisarios/default.nix b/pkgs/development/coq-modules/Velisarios/default.nix
+diff --git a/pkgs/development/coq-modules/Verdi/default.nix b/pkgs/development/coq-modules/Verdi/default.nix
+diff --git a/pkgs/development/coq-modules/Vpl/default.nix b/pkgs/development/coq-modules/Vpl/default.nix
+diff --git a/pkgs/development/coq-modules/VplTactic/default.nix b/pkgs/development/coq-modules/VplTactic/default.nix
+diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
+diff --git a/pkgs/development/coq-modules/addition-chains/default.nix b/pkgs/development/coq-modules/addition-chains/default.nix
+diff --git a/pkgs/development/coq-modules/async-test/default.nix b/pkgs/development/coq-modules/async-test/default.nix
+diff --git a/pkgs/development/coq-modules/atbr/default.nix b/pkgs/development/coq-modules/atbr/default.nix
+diff --git a/pkgs/development/coq-modules/autosubst-ocaml/default.nix b/pkgs/development/coq-modules/autosubst-ocaml/default.nix
+diff --git a/pkgs/development/coq-modules/autosubst/default.nix b/pkgs/development/coq-modules/autosubst/default.nix
+diff --git a/pkgs/development/coq-modules/bbv/default.nix b/pkgs/development/coq-modules/bbv/default.nix
+diff --git a/pkgs/development/coq-modules/category-theory/default.nix b/pkgs/development/coq-modules/category-theory/default.nix
+diff --git a/pkgs/development/coq-modules/ceres-bs/default.nix b/pkgs/development/coq-modules/ceres-bs/default.nix
+diff --git a/pkgs/development/coq-modules/ceres/default.nix b/pkgs/development/coq-modules/ceres/default.nix
+diff --git a/pkgs/development/coq-modules/coinduction/default.nix b/pkgs/development/coq-modules/coinduction/default.nix
+diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
+diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
+diff --git a/pkgs/development/coq-modules/coq-bits/default.nix b/pkgs/development/coq-modules/coq-bits/default.nix
+diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
+diff --git a/pkgs/development/coq-modules/coq-hammer/default.nix b/pkgs/development/coq-modules/coq-hammer/default.nix
+diff --git a/pkgs/development/coq-modules/coq-hammer/tactics.nix b/pkgs/development/coq-modules/coq-hammer/tactics.nix
+diff --git a/pkgs/development/coq-modules/coq-haskell/default.nix b/pkgs/development/coq-modules/coq-haskell/default.nix
+diff --git a/pkgs/development/coq-modules/coq-lsp/coq-loader.patch b/pkgs/development/coq-modules/coq-lsp/coq-loader.patch
+diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
+diff --git a/pkgs/development/coq-modules/coq-matrix/default.nix b/pkgs/development/coq-modules/coq-matrix/default.nix
+diff --git a/pkgs/development/coq-modules/coq-record-update/default.nix b/pkgs/development/coq-modules/coq-record-update/default.nix
+diff --git a/pkgs/development/coq-modules/coq-tactical/default.nix b/pkgs/development/coq-modules/coq-tactical/default.nix
+diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
+diff --git a/pkgs/development/coq-modules/coqfmt/default.nix b/pkgs/development/coq-modules/coqfmt/default.nix
+diff --git a/pkgs/development/coq-modules/coqhammer/default.nix b/pkgs/development/coq-modules/coqhammer/default.nix
+diff --git a/pkgs/development/coq-modules/coqide/default.nix b/pkgs/development/coq-modules/coqide/default.nix
+diff --git a/pkgs/development/coq-modules/coqprime/default.nix b/pkgs/development/coq-modules/coqprime/default.nix
+diff --git a/pkgs/development/coq-modules/coqtail-math/default.nix b/pkgs/development/coq-modules/coqtail-math/default.nix
+diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
+diff --git a/pkgs/development/coq-modules/coqutil/default.nix b/pkgs/development/coq-modules/coqutil/default.nix
+diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
+diff --git a/pkgs/development/coq-modules/deriving/default.nix b/pkgs/development/coq-modules/deriving/default.nix
+diff --git a/pkgs/development/coq-modules/dpdgraph/default.nix b/pkgs/development/coq-modules/dpdgraph/default.nix
+diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
+diff --git a/pkgs/development/coq-modules/extructures/default.nix b/pkgs/development/coq-modules/extructures/default.nix
+diff --git a/pkgs/development/coq-modules/fcsl-pcm/default.nix b/pkgs/development/coq-modules/fcsl-pcm/default.nix
+diff --git a/pkgs/development/coq-modules/flocq/default.nix b/pkgs/development/coq-modules/flocq/default.nix
+diff --git a/pkgs/development/coq-modules/fourcolor/default.nix b/pkgs/development/coq-modules/fourcolor/default.nix
+diff --git a/pkgs/development/coq-modules/gaia-hydras/default.nix b/pkgs/development/coq-modules/gaia-hydras/default.nix
+diff --git a/pkgs/development/coq-modules/gaia/default.nix b/pkgs/development/coq-modules/gaia/default.nix
+diff --git a/pkgs/development/coq-modules/gappalib/default.nix b/pkgs/development/coq-modules/gappalib/default.nix
+diff --git a/pkgs/development/coq-modules/goedel/default.nix b/pkgs/development/coq-modules/goedel/default.nix
+diff --git a/pkgs/development/coq-modules/graph-theory/default.nix b/pkgs/development/coq-modules/graph-theory/default.nix
+diff --git a/pkgs/development/coq-modules/heq/default.nix b/pkgs/development/coq-modules/heq/default.nix
+diff --git a/pkgs/development/coq-modules/high-school-geometry/default.nix b/pkgs/development/coq-modules/high-school-geometry/default.nix
+diff --git a/pkgs/development/coq-modules/http/default.nix b/pkgs/development/coq-modules/http/default.nix
+diff --git a/pkgs/development/coq-modules/hydra-battles/default.nix b/pkgs/development/coq-modules/hydra-battles/default.nix
+diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
+diff --git a/pkgs/development/coq-modules/iris-named-props/default.nix b/pkgs/development/coq-modules/iris-named-props/default.nix
+diff --git a/pkgs/development/coq-modules/itauto/default.nix b/pkgs/development/coq-modules/itauto/default.nix
+diff --git a/pkgs/development/coq-modules/itauto/test.nix b/pkgs/development/coq-modules/itauto/test.nix
+diff --git a/pkgs/development/coq-modules/itree-io/default.nix b/pkgs/development/coq-modules/itree-io/default.nix
+diff --git a/pkgs/development/coq-modules/jasmin/default.nix b/pkgs/development/coq-modules/jasmin/default.nix
+diff --git a/pkgs/development/coq-modules/json/default.nix b/pkgs/development/coq-modules/json/default.nix
+diff --git a/pkgs/development/coq-modules/lemma-overloading/default.nix b/pkgs/development/coq-modules/lemma-overloading/default.nix
+diff --git a/pkgs/development/coq-modules/ltac2/default.nix b/pkgs/development/coq-modules/ltac2/default.nix
+diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-abel/default.nix b/pkgs/development/coq-modules/mathcomp-abel/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-algebra-tactics/default.nix b/pkgs/development/coq-modules/mathcomp-algebra-tactics/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-apery/default.nix b/pkgs/development/coq-modules/mathcomp-apery/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-infotheo/default.nix b/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-tarjan/default.nix b/pkgs/development/coq-modules/mathcomp-tarjan/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-word/default.nix b/pkgs/development/coq-modules/mathcomp-word/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-zify/default.nix b/pkgs/development/coq-modules/mathcomp-zify/default.nix
+diff --git a/pkgs/development/coq-modules/metacoq/default.nix b/pkgs/development/coq-modules/metacoq/default.nix
+diff --git a/pkgs/development/coq-modules/metalib/default.nix b/pkgs/development/coq-modules/metalib/default.nix
+diff --git a/pkgs/development/coq-modules/metarocq/default.nix b/pkgs/development/coq-modules/metarocq/default.nix
+diff --git a/pkgs/development/coq-modules/mtac2/default.nix b/pkgs/development/coq-modules/mtac2/default.nix
+diff --git a/pkgs/development/coq-modules/multinomials/default.nix b/pkgs/development/coq-modules/multinomials/default.nix
+diff --git a/pkgs/development/coq-modules/odd-order/default.nix b/pkgs/development/coq-modules/odd-order/default.nix
+diff --git a/pkgs/development/coq-modules/paco/default.nix b/pkgs/development/coq-modules/paco/default.nix
+diff --git a/pkgs/development/coq-modules/paramcoq/default.nix b/pkgs/development/coq-modules/paramcoq/default.nix
+diff --git a/pkgs/development/coq-modules/parsec/default.nix b/pkgs/development/coq-modules/parsec/default.nix
+diff --git a/pkgs/development/coq-modules/pocklington/default.nix b/pkgs/development/coq-modules/pocklington/default.nix
+diff --git a/pkgs/development/coq-modules/reglang/default.nix b/pkgs/development/coq-modules/reglang/default.nix
+diff --git a/pkgs/development/coq-modules/rewriter/default.nix b/pkgs/development/coq-modules/rewriter/default.nix
+diff --git a/pkgs/development/coq-modules/semantics/default.nix b/pkgs/development/coq-modules/semantics/default.nix
+diff --git a/pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch b/pkgs/development/coq-modules/serapi/8.10.0+0.7.2.patch
+diff --git a/pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch b/pkgs/development/coq-modules/serapi/8.11.0+0.11.1.patch
+diff --git a/pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch b/pkgs/development/coq-modules/serapi/8.12.0+0.12.1.patch
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+diff --git a/pkgs/development/coq-modules/serapi/janestreet-0.15.patch b/pkgs/development/coq-modules/serapi/janestreet-0.15.patch
+diff --git a/pkgs/development/coq-modules/serapi/janestreet-0.16.patch b/pkgs/development/coq-modules/serapi/janestreet-0.16.patch
+diff --git a/pkgs/development/coq-modules/serapi/sertop.patch b/pkgs/development/coq-modules/serapi/sertop.patch
+diff --git a/pkgs/development/coq-modules/simple-io/default.nix b/pkgs/development/coq-modules/simple-io/default.nix
+diff --git a/pkgs/development/coq-modules/simple-io/test.nix b/pkgs/development/coq-modules/simple-io/test.nix
+diff --git a/pkgs/development/coq-modules/smpl/default.nix b/pkgs/development/coq-modules/smpl/default.nix
+diff --git a/pkgs/development/coq-modules/smtcoq/default.nix b/pkgs/development/coq-modules/smtcoq/default.nix
+diff --git a/pkgs/development/coq-modules/ssprove/default.nix b/pkgs/development/coq-modules/ssprove/default.nix
+diff --git a/pkgs/development/coq-modules/stalmarck/default.nix b/pkgs/development/coq-modules/stalmarck/default.nix
+diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
+diff --git a/pkgs/development/coq-modules/topology/default.nix b/pkgs/development/coq-modules/topology/default.nix
+diff --git a/pkgs/development/coq-modules/trakt/default.nix b/pkgs/development/coq-modules/trakt/default.nix
+diff --git a/pkgs/development/coq-modules/unicoq/default.nix b/pkgs/development/coq-modules/unicoq/default.nix
+diff --git a/pkgs/development/coq-modules/validsdp/default.nix b/pkgs/development/coq-modules/validsdp/default.nix
+diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
+diff --git a/pkgs/development/coq-modules/verified-extraction/default.nix b/pkgs/development/coq-modules/verified-extraction/default.nix
+diff --git a/pkgs/development/coq-modules/vscoq-language-server/default.nix b/pkgs/development/coq-modules/vscoq-language-server/default.nix
+diff --git a/pkgs/development/coq-modules/wasmcert/default.nix b/pkgs/development/coq-modules/wasmcert/default.nix
+diff --git a/pkgs/development/coq-modules/wasmcert/test.nix b/pkgs/development/coq-modules/wasmcert/test.nix
+diff --git a/pkgs/development/coq-modules/waterproof/default.nix b/pkgs/development/coq-modules/waterproof/default.nix
+diff --git a/pkgs/development/coq-modules/zorns-lemma/default.nix b/pkgs/development/coq-modules/zorns-lemma/default.nix
+diff --git a/pkgs/development/rocq-modules/CakeMLExtraction/default.nix b/pkgs/development/rocq-modules/CakeMLExtraction/default.nix
+diff --git a/pkgs/development/rocq-modules/CertiRocq/default.nix b/pkgs/development/rocq-modules/CertiRocq/default.nix
+diff --git a/pkgs/development/rocq-modules/Cheerios/default.nix b/pkgs/development/rocq-modules/Cheerios/default.nix
+diff --git a/pkgs/development/rocq-modules/CoLoR/default.nix b/pkgs/development/rocq-modules/CoLoR/default.nix
+diff --git a/pkgs/development/rocq-modules/ConCert/default.nix b/pkgs/development/rocq-modules/ConCert/default.nix
+diff --git a/pkgs/development/rocq-modules/ElmExtraction/default.nix b/pkgs/development/rocq-modules/ElmExtraction/default.nix
+diff --git a/pkgs/development/rocq-modules/ExtLib/default.nix b/pkgs/development/rocq-modules/ExtLib/default.nix
+diff --git a/pkgs/development/rocq-modules/HoTT/default.nix b/pkgs/development/rocq-modules/HoTT/default.nix
+diff --git a/pkgs/development/rocq-modules/ITree/default.nix b/pkgs/development/rocq-modules/ITree/default.nix
+diff --git a/pkgs/development/rocq-modules/InfSeqExt/default.nix b/pkgs/development/rocq-modules/InfSeqExt/default.nix
+diff --git a/pkgs/development/rocq-modules/LibHyps/default.nix b/pkgs/development/rocq-modules/LibHyps/default.nix
+diff --git a/pkgs/development/rocq-modules/MenhirLib/default.nix b/pkgs/development/rocq-modules/MenhirLib/default.nix
+diff --git a/pkgs/development/rocq-modules/Ordinal/default.nix b/pkgs/development/rocq-modules/Ordinal/default.nix
+diff --git a/pkgs/development/rocq-modules/QuickChick/default.nix b/pkgs/development/rocq-modules/QuickChick/default.nix
+diff --git a/pkgs/development/rocq-modules/RustExtraction/default.nix b/pkgs/development/rocq-modules/RustExtraction/default.nix
+diff --git a/pkgs/development/rocq-modules/StructTact/default.nix b/pkgs/development/rocq-modules/StructTact/default.nix
+diff --git a/pkgs/development/rocq-modules/TypedExtraction/default.nix b/pkgs/development/rocq-modules/TypedExtraction/default.nix
+diff --git a/pkgs/development/rocq-modules/VST/default.nix b/pkgs/development/rocq-modules/VST/default.nix
+diff --git a/pkgs/development/rocq-modules/Velisarios/default.nix b/pkgs/development/rocq-modules/Velisarios/default.nix
+diff --git a/pkgs/development/rocq-modules/Verdi/default.nix b/pkgs/development/rocq-modules/Verdi/default.nix
+diff --git a/pkgs/development/rocq-modules/Vpl/default.nix b/pkgs/development/rocq-modules/Vpl/default.nix
+diff --git a/pkgs/development/rocq-modules/VplTactic/default.nix b/pkgs/development/rocq-modules/VplTactic/default.nix
+diff --git a/pkgs/development/rocq-modules/aac-tactics/default.nix b/pkgs/development/rocq-modules/aac-tactics/default.nix
+diff --git a/pkgs/development/rocq-modules/addition-chains/default.nix b/pkgs/development/rocq-modules/addition-chains/default.nix
+diff --git a/pkgs/development/rocq-modules/async-test/default.nix b/pkgs/development/rocq-modules/async-test/default.nix
+diff --git a/pkgs/development/rocq-modules/atbr/default.nix b/pkgs/development/rocq-modules/atbr/default.nix
+diff --git a/pkgs/development/rocq-modules/autosubst-ocaml/default.nix b/pkgs/development/rocq-modules/autosubst-ocaml/default.nix
+diff --git a/pkgs/development/rocq-modules/autosubst/default.nix b/pkgs/development/rocq-modules/autosubst/default.nix
+diff --git a/pkgs/development/rocq-modules/bbv/default.nix b/pkgs/development/rocq-modules/bbv/default.nix
+diff --git a/pkgs/development/rocq-modules/category-theory/default.nix b/pkgs/development/rocq-modules/category-theory/default.nix
+diff --git a/pkgs/development/rocq-modules/ceres-bs/default.nix b/pkgs/development/rocq-modules/ceres-bs/default.nix
+diff --git a/pkgs/development/rocq-modules/ceres/default.nix b/pkgs/development/rocq-modules/ceres/default.nix
+diff --git a/pkgs/development/rocq-modules/coinduction/default.nix b/pkgs/development/rocq-modules/coinduction/default.nix
+diff --git a/pkgs/development/rocq-modules/compcert/default.nix b/pkgs/development/rocq-modules/compcert/default.nix
+diff --git a/pkgs/development/rocq-modules/contribs/default.nix b/pkgs/development/rocq-modules/contribs/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-bits/default.nix b/pkgs/development/rocq-modules/coq-bits/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-elpi/default.nix b/pkgs/development/rocq-modules/coq-elpi/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-hammer/default.nix b/pkgs/development/rocq-modules/coq-hammer/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-hammer/tactics.nix b/pkgs/development/rocq-modules/coq-hammer/tactics.nix
+diff --git a/pkgs/development/rocq-modules/coq-haskell/default.nix b/pkgs/development/rocq-modules/coq-haskell/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-lsp/coq-loader.patch b/pkgs/development/rocq-modules/coq-lsp/coq-loader.patch
+diff --git a/pkgs/development/rocq-modules/coq-lsp/default.nix b/pkgs/development/rocq-modules/coq-lsp/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-matrix/default.nix b/pkgs/development/rocq-modules/coq-matrix/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-record-update/default.nix b/pkgs/development/rocq-modules/coq-record-update/default.nix
+diff --git a/pkgs/development/rocq-modules/coq-tactical/default.nix b/pkgs/development/rocq-modules/coq-tactical/default.nix
+diff --git a/pkgs/development/rocq-modules/coqeal/default.nix b/pkgs/development/rocq-modules/coqeal/default.nix
+diff --git a/pkgs/development/rocq-modules/coqfmt/default.nix b/pkgs/development/rocq-modules/coqfmt/default.nix
+diff --git a/pkgs/development/rocq-modules/coqhammer/default.nix b/pkgs/development/rocq-modules/coqhammer/default.nix
+diff --git a/pkgs/development/rocq-modules/coqide/default.nix b/pkgs/development/rocq-modules/coqide/default.nix
+diff --git a/pkgs/development/rocq-modules/coqprime/default.nix b/pkgs/development/rocq-modules/coqprime/default.nix
+diff --git a/pkgs/development/rocq-modules/coqtail-math/default.nix b/pkgs/development/rocq-modules/coqtail-math/default.nix
+diff --git a/pkgs/development/rocq-modules/coquelicot/default.nix b/pkgs/development/rocq-modules/coquelicot/default.nix
+diff --git a/pkgs/development/rocq-modules/coqutil/default.nix b/pkgs/development/rocq-modules/coqutil/default.nix
+diff --git a/pkgs/development/rocq-modules/corn/default.nix b/pkgs/development/rocq-modules/corn/default.nix
+diff --git a/pkgs/development/rocq-modules/deriving/default.nix b/pkgs/development/rocq-modules/deriving/default.nix
+diff --git a/pkgs/development/rocq-modules/dpdgraph/default.nix b/pkgs/development/rocq-modules/dpdgraph/default.nix
+diff --git a/pkgs/development/rocq-modules/equations/default.nix b/pkgs/development/rocq-modules/equations/default.nix
+diff --git a/pkgs/development/rocq-modules/extructures/default.nix b/pkgs/development/rocq-modules/extructures/default.nix
+diff --git a/pkgs/development/rocq-modules/fcsl-pcm/default.nix b/pkgs/development/rocq-modules/fcsl-pcm/default.nix
+diff --git a/pkgs/development/rocq-modules/flocq/default.nix b/pkgs/development/rocq-modules/flocq/default.nix
+diff --git a/pkgs/development/rocq-modules/fourcolor/default.nix b/pkgs/development/rocq-modules/fourcolor/default.nix
+diff --git a/pkgs/development/rocq-modules/gaia-hydras/default.nix b/pkgs/development/rocq-modules/gaia-hydras/default.nix
+diff --git a/pkgs/development/rocq-modules/gaia/default.nix b/pkgs/development/rocq-modules/gaia/default.nix
+diff --git a/pkgs/development/rocq-modules/gappalib/default.nix b/pkgs/development/rocq-modules/gappalib/default.nix
+diff --git a/pkgs/development/rocq-modules/goedel/default.nix b/pkgs/development/rocq-modules/goedel/default.nix
+diff --git a/pkgs/development/rocq-modules/graph-theory/default.nix b/pkgs/development/rocq-modules/graph-theory/default.nix
+diff --git a/pkgs/development/rocq-modules/heq/default.nix b/pkgs/development/rocq-modules/heq/default.nix
+diff --git a/pkgs/development/rocq-modules/high-school-geometry/default.nix b/pkgs/development/rocq-modules/high-school-geometry/default.nix
+diff --git a/pkgs/development/rocq-modules/http/default.nix b/pkgs/development/rocq-modules/http/default.nix
+diff --git a/pkgs/development/rocq-modules/hydra-battles/default.nix b/pkgs/development/rocq-modules/hydra-battles/default.nix
+diff --git a/pkgs/development/rocq-modules/interval/default.nix b/pkgs/development/rocq-modules/interval/default.nix
+diff --git a/pkgs/development/rocq-modules/iris-named-props/default.nix b/pkgs/development/rocq-modules/iris-named-props/default.nix
+diff --git a/pkgs/development/rocq-modules/itauto/default.nix b/pkgs/development/rocq-modules/itauto/default.nix
+diff --git a/pkgs/development/rocq-modules/itauto/test.nix b/pkgs/development/rocq-modules/itauto/test.nix
+diff --git a/pkgs/development/rocq-modules/itree-io/default.nix b/pkgs/development/rocq-modules/itree-io/default.nix
+diff --git a/pkgs/development/rocq-modules/jasmin/default.nix b/pkgs/development/rocq-modules/jasmin/default.nix
+diff --git a/pkgs/development/rocq-modules/json/default.nix b/pkgs/development/rocq-modules/json/default.nix
+diff --git a/pkgs/development/rocq-modules/lemma-overloading/default.nix b/pkgs/development/rocq-modules/lemma-overloading/default.nix
+diff --git a/pkgs/development/rocq-modules/ltac2/default.nix b/pkgs/development/rocq-modules/ltac2/default.nix
+diff --git a/pkgs/development/rocq-modules/math-classes/default.nix b/pkgs/development/rocq-modules/math-classes/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-abel/default.nix b/pkgs/development/rocq-modules/mathcomp-abel/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-algebra-tactics/default.nix b/pkgs/development/rocq-modules/mathcomp-algebra-tactics/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-apery/default.nix b/pkgs/development/rocq-modules/mathcomp-apery/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix b/pkgs/development/rocq-modules/mathcomp-infotheo/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-tarjan/default.nix b/pkgs/development/rocq-modules/mathcomp-tarjan/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-word/default.nix b/pkgs/development/rocq-modules/mathcomp-word/default.nix
+diff --git a/pkgs/development/rocq-modules/mathcomp-zify/default.nix b/pkgs/development/rocq-modules/mathcomp-zify/default.nix
+diff --git a/pkgs/development/rocq-modules/metacoq/default.nix b/pkgs/development/rocq-modules/metacoq/default.nix
+diff --git a/pkgs/development/rocq-modules/metalib/default.nix b/pkgs/development/rocq-modules/metalib/default.nix
+diff --git a/pkgs/development/rocq-modules/metarocq/default.nix b/pkgs/development/rocq-modules/metarocq/default.nix
+diff --git a/pkgs/development/rocq-modules/mtac2/default.nix b/pkgs/development/rocq-modules/mtac2/default.nix
+diff --git a/pkgs/development/rocq-modules/multinomials/default.nix b/pkgs/development/rocq-modules/multinomials/default.nix
+diff --git a/pkgs/development/rocq-modules/odd-order/default.nix b/pkgs/development/rocq-modules/odd-order/default.nix
+diff --git a/pkgs/development/rocq-modules/paco/default.nix b/pkgs/development/rocq-modules/paco/default.nix
+diff --git a/pkgs/development/rocq-modules/paramcoq/default.nix b/pkgs/development/rocq-modules/paramcoq/default.nix
+diff --git a/pkgs/development/rocq-modules/parsec/default.nix b/pkgs/development/rocq-modules/parsec/default.nix
+diff --git a/pkgs/development/rocq-modules/pocklington/default.nix b/pkgs/development/rocq-modules/pocklington/default.nix
+diff --git a/pkgs/development/rocq-modules/reglang/default.nix b/pkgs/development/rocq-modules/reglang/default.nix
+diff --git a/pkgs/development/rocq-modules/rewriter/default.nix b/pkgs/development/rocq-modules/rewriter/default.nix
+diff --git a/pkgs/development/rocq-modules/semantics/default.nix b/pkgs/development/rocq-modules/semantics/default.nix
+diff --git a/pkgs/development/rocq-modules/serapi/8.10.0+0.7.2.patch b/pkgs/development/rocq-modules/serapi/8.10.0+0.7.2.patch
+diff --git a/pkgs/development/rocq-modules/serapi/8.11.0+0.11.1.patch b/pkgs/development/rocq-modules/serapi/8.11.0+0.11.1.patch
+diff --git a/pkgs/development/rocq-modules/serapi/8.12.0+0.12.1.patch b/pkgs/development/rocq-modules/serapi/8.12.0+0.12.1.patch
+diff --git a/pkgs/development/rocq-modules/serapi/default.nix b/pkgs/development/rocq-modules/serapi/default.nix
+diff --git a/pkgs/development/rocq-modules/serapi/janestreet-0.15.patch b/pkgs/development/rocq-modules/serapi/janestreet-0.15.patch
+diff --git a/pkgs/development/rocq-modules/serapi/janestreet-0.16.patch b/pkgs/development/rocq-modules/serapi/janestreet-0.16.patch
+diff --git a/pkgs/development/rocq-modules/serapi/sertop.patch b/pkgs/development/rocq-modules/serapi/sertop.patch
+diff --git a/pkgs/development/rocq-modules/simple-io/default.nix b/pkgs/development/rocq-modules/simple-io/default.nix
+diff --git a/pkgs/development/rocq-modules/simple-io/test.nix b/pkgs/development/rocq-modules/simple-io/test.nix
+diff --git a/pkgs/development/rocq-modules/smpl/default.nix b/pkgs/development/rocq-modules/smpl/default.nix
+diff --git a/pkgs/development/rocq-modules/smtcoq/default.nix b/pkgs/development/rocq-modules/smtcoq/default.nix
+diff --git a/pkgs/development/rocq-modules/ssprove/default.nix b/pkgs/development/rocq-modules/ssprove/default.nix
+diff --git a/pkgs/development/rocq-modules/stalmarck/default.nix b/pkgs/development/rocq-modules/stalmarck/default.nix
+diff --git a/pkgs/development/rocq-modules/tlc/default.nix b/pkgs/development/rocq-modules/tlc/default.nix
+diff --git a/pkgs/development/rocq-modules/topology/default.nix b/pkgs/development/rocq-modules/topology/default.nix
+diff --git a/pkgs/development/rocq-modules/trakt/default.nix b/pkgs/development/rocq-modules/trakt/default.nix
+diff --git a/pkgs/development/rocq-modules/unicoq/default.nix b/pkgs/development/rocq-modules/unicoq/default.nix
+diff --git a/pkgs/development/rocq-modules/validsdp/default.nix b/pkgs/development/rocq-modules/validsdp/default.nix
+diff --git a/pkgs/development/rocq-modules/vcfloat/default.nix b/pkgs/development/rocq-modules/vcfloat/default.nix
+diff --git a/pkgs/development/rocq-modules/verified-extraction/default.nix b/pkgs/development/rocq-modules/verified-extraction/default.nix
+diff --git a/pkgs/development/rocq-modules/vscoq-language-server/default.nix b/pkgs/development/rocq-modules/vscoq-language-server/default.nix
+diff --git a/pkgs/development/rocq-modules/wasmcert/default.nix b/pkgs/development/rocq-modules/wasmcert/default.nix
+diff --git a/pkgs/development/rocq-modules/wasmcert/test.nix b/pkgs/development/rocq-modules/wasmcert/test.nix
+diff --git a/pkgs/development/rocq-modules/waterproof/default.nix b/pkgs/development/rocq-modules/waterproof/default.nix
+diff --git a/pkgs/development/rocq-modules/zorns-lemma/default.nix b/pkgs/development/rocq-modules/zorns-lemma/default.nix
 diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 247c9e09a455..79bb123762b3 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -231,7 +231,7 @@ let
-       stalmarck-tactic = callPackage ../development/coq-modules/stalmarck { };
-       stalmarck = self.stalmarck-tactic.stalmarck;
-       stdlib = callPackage ../development/rocq-modules/stdlib { };
--      stdpp = callPackage ../development/coq-modules/stdpp { };
-+      stdpp = callPackage ../development/rocq-modules/stdpp { };
-       StructTact = callPackage ../development/coq-modules/StructTact { };
-       tlc = callPackage ../development/coq-modules/tlc { };
-       topology = callPackage ../development/coq-modules/topology { };
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9ab29d8bf2e0d87cf6947b76ef96236d3633bb08.patch
