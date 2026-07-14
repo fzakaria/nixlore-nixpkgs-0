@@ -1,53 +1,54 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "Lucas Hoffmann" <lucc@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] afew: 3.0.1 -> 4.0.1
-Date: Tue, 14 Jul 2026 04:47:30 +0000
-Message-ID: <541691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] afew: 3.0.1 -> 4.0.0
+Date: Tue, 14 Jul 2026 04:47:31 +0000
+Message-ID: <541691.patch.ba84bc11c4f0@nixpkgs.nixlore.dev>
+In-Reply-To: <541691@nixpkgs.nixlore.dev>
+References: <541691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691/commits/ba84bc11c4f0721bb8e874e9644e495dce883f65
 X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Afew still uses pkg_resources instead of importlib.metadata (the latest unreleased master branch has switched).  Until we can upgrade the afew package to a new version we use a compatible version of setuptools.
-
-Context: Python was updated from 3.13 to 3.14 in #521373 with the default then being setuptools 82 which does not support pkg_resources any longer.  In 7b235832bc2996c42b5b74d9952c41015dff71f4 the build time dependency on setuptools was already fixed.
-
-Fixes #541332.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/afewmail/afew/blob/master/NEWS.md#afew-400-2026-07-16
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541691
-base-commit: a5d1779f51074b3a9950d2a27e335e3075e8257b
+ pkgs/by-name/af/afew/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/af/afew/package.nix b/pkgs/by-name/af/afew/package.nix
+index d5aa04249411..5928db88c1a4 100644
+--- a/pkgs/by-name/af/afew/package.nix
++++ b/pkgs/by-name/af/afew/package.nix
+@@ -9,17 +9,17 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "afew";
+-  version = "3.0.1";
++  version = "4.0.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    sha256 = "0wpfqbqjlfb9z0hafvdhkm7qw56cr9kfy6n8vb0q42dwlghpz1ff";
++    hash = "sha256-d6WfXt4K5nLawwdsWXHgy0+nMJXqxs9QQ0xmVeX1m3Q=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
+     sphinxHook
+-    setuptools_80
++    setuptools
+     setuptools-scm
+   ];
+ 
+@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   propagatedBuildInputs = with python3Packages; [
+     chardet
+     dkimpy
+-    notmuch
++    notmuch2
+     setuptools
+   ];
+ 
