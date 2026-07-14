@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libprojectm: 4.1.6 -> 4.1.7
-Date: Tue, 14 Jul 2026 14:34:01 +0000
-Message-ID: <541815.patch.078350ca8252@nixpkgs.nixlore.dev>
-In-Reply-To: <541815@nixpkgs.nixlore.dev>
-References: <541815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] rage: 0.11.2 -> 0.11.4
+Date: Tue, 14 Jul 2026 14:34:15 +0000
+Message-ID: <541809.c4970381534@nixpkgs.nixlore.dev>
+In-Reply-To: <541809@nixpkgs.nixlore.dev>
+References: <541809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541815/commits/078350ca8252f9232005ed60eaba9cb4ad443b00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541809#issuecomment-4970381534
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libprojectm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libprojectm/package.nix b/pkgs/by-name/li/libprojectm/package.nix
-index ee3e8c451541..9c5414cc5e64 100644
---- a/pkgs/by-name/li/libprojectm/package.nix
-+++ b/pkgs/by-name/li/libprojectm/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libprojectm";
--  version = "4.1.6";
-+  version = "4.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "projectM-visualizer";
-     repo = "projectm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IUVll+nRvIAOxrb16gWb9OpKzMRRuj28j/v+LvaLY5Y=";
-+    hash = "sha256-g7a5Ce7dEfOBGn6wMgdwujkWSi+vLeayWHClvH5W1wY=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541809`
+Commit: `fefecf5577f239a4bebe81bc53d089430cb8ea60`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- age-plugin-ledger
+- rage
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- age-plugin-ledger
+- rage
