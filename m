@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] editline: 1.17.1-unstable-2025-05-24 -> 2.1.0
-Date: Sat, 27 Jun 2026 05:02:30 +0000
-Message-ID: <453935.c4815326446@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 18:18:38 +0000
+Message-ID: <453935.c4972529872@nixpkgs.nixlore.dev>
 In-Reply-To: <453935@nixpkgs.nixlore.dev>
 References: <453935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453935#issuecomment-4815326446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453935#issuecomment-4972529872
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,15 +33,15 @@ meta.homepage for editline is: https://troglobit.com/projects/editline/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.0.0 in filename of file in /nix/store/z5bsiq861lqz1nj6m2mg6wyl3ywid7sz-editline-2.0.0
+- found 2.1.0 in filename of file in /nix/store/3zg4hqxzk822b6kg757h10xnw53q7wix-editline-2.1.0
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-233 total rebuild path(s)
+230 total rebuild path(s)
 
-231 package rebuild(s)
+230 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -100,7 +100,7 @@ lixPackageSets.git.nix-du
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/z5bsiq861lqz1nj6m2mg6wyl3ywid7sz-editline-2.0.0 \
+nix-store -r /nix/store/3zg4hqxzk822b6kg757h10xnw53q7wix-editline-2.1.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -112,16 +112,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A editline https://github.com/r-ryantm/nixpkgs/archive/6575e8053b14d2b588f73df950fae9ff1b2f3fe6.tar.gz
+nix-build -A editline https://github.com/r-ryantm/nixpkgs/archive/77245380ea94f0dba6b860a404dd920912bcfa1c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/6575e8053b14d2b588f73df950fae9ff1b2f3fe6#editline
+nix build github:r-ryantm/nixpkgs/77245380ea94f0dba6b860a404dd920912bcfa1c#editline
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/z5bsiq861lqz1nj6m2mg6wyl3ywid7sz-editline-2.0.0
-ls -la /nix/store/z5bsiq861lqz1nj6m2mg6wyl3ywid7sz-editline-2.0.0/bin
+ls -la /nix/store/3zg4hqxzk822b6kg757h10xnw53q7wix-editline-2.1.0
+ls -la /nix/store/3zg4hqxzk822b6kg757h10xnw53q7wix-editline-2.1.0/bin
 ```
 ---
 
@@ -139,7 +139,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `6575e8053b14d2b588f73df950fae9ff1b2f3fe6`
+Commit: `77245380ea94f0dba6b860a404dd920912bcfa1c`
 
 ---
 ### `x86_64-linux`
@@ -153,9 +153,9 @@ Commit: `6575e8053b14d2b588f73df950fae9ff1b2f3fe6`
   :x: 2 packages failed to build:
 
 - hydra
-- lux-cli
+- sbomnix
 
-  :white_check_mark: 178 packages built:
+  :white_check_mark: 177 packages built:
 
 - attic-client
 - bundix
@@ -250,10 +250,11 @@ Commit: `6575e8053b14d2b588f73df950fae9ff1b2f3fe6`
 - lua55Packages.luarocks-nix
 - luajitPackages.luarocks-nix
 - luarocks-packages-updater
+- lux-cli
 - niks3
 - nil
 - nim_lk
-- nix (nixVersions.latest)
+- nix (nixVersions.nix_2_34)
 - nix-binary-cache
 - nix-bundle
 - nix-direnv
@@ -268,7 +269,7 @@ Commit: `6575e8053b14d2b588f73df950fae9ff1b2f3fe6`
 - nix-plugins
 - nix-prefetch
 - nix-prefetch-docker
-- nix-prefetch-github (python313Packages.nix-prefetch-github)
+- nix-prefetch-github (python314Packages.nix-prefetch-github)
 - nix-required-mounts
 - nix-serve
 - nix-serve-ng
@@ -279,8 +280,7 @@ Commit: `6575e8053b14d2b588f73df950fae9ff1b2f3fe6`
 - nix-web
 - nixStatic
 - nixVersions.git
-- nixVersions.nix_2_28
-- nixVersions.nix_2_30
+- nixVersions.latest
 - nixVersions.nix_2_31
 - nixci
 - nixd
@@ -302,13 +302,12 @@ Commit: `6575e8053b14d2b588f73df950fae9ff1b2f3fe6`
 - nurl
 - nvfetcher
 - omnix
+- appvm
 - python313Packages.nix-kernel
 - python313Packages.nixpkgs-updaters-library
-- appvm
-- python314Packages.nix-prefetch-github
+- python313Packages.nix-prefetch-github
 - python314Packages.nix-kernel
 - ragenix
-- sbomnix
 - swiftPackages.swiftpm2nix
 - system-manager
 - terranix
