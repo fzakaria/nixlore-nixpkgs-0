@@ -1,49 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authentik: unpin structlog in django-{channels,dramatiq}-postgres
-Date: Tue, 14 Jul 2026 16:31:18 +0000
-Message-ID: <541860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authentik: unpin structlog in django-{channels,dramatiq}-postgres
+Date: Tue, 14 Jul 2026 16:31:19 +0000
+Message-ID: <541860.patch.4e21b7029ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <541860@nixpkgs.nixlore.dev>
+References: <541860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541860/commits/4e21b7029ef0bef224c2c1347f449eee8fee13e8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/541112#issuecomment-4971055584
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541860
-base-commit: 03cc2d5252cb8349270515e8d37b81f096d208e8
+ pkgs/by-name/au/authentik/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index f1a75fdd3fea..13b363cbded6 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -307,7 +307,11 @@ let
+ 
+         build-system = with final; [ hatchling ];
+ 
+-        propagatedBuildInputs =
++        pythonRelaxDeps = [
++          "structlog"
++        ];
++
++        dependencies =
+           with final;
+           [
+             channels
+@@ -329,7 +333,11 @@ let
+ 
+         build-system = with final; [ hatchling ];
+ 
+-        propagatedBuildInputs =
++        pythonRelaxDeps = [
++          "structlog"
++        ];
++
++        dependencies =
+           with final;
+           [
+             cron-converter
