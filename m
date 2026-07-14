@@ -1,37 +1,17 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vikunja: Set version metadata at build time
-Date: Tue, 14 Jul 2026 01:00:24 +0000
-Message-ID: <541650.patch.962708f17c4a@nixpkgs.nixlore.dev>
-In-Reply-To: <541650@nixpkgs.nixlore.dev>
-References: <541650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuicr: 0.18.0 -> 0.19.1
+Date: Tue, 14 Jul 2026 01:01:11 +0000
+Message-ID: <541647.r4690083002@nixpkgs.nixlore.dev>
+In-Reply-To: <541647@nixpkgs.nixlore.dev>
+References: <541647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541650/commits/962708f17c4aef6598e0651c534d3e9d05849461
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541647#pullrequestreview-4690083002
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise About modal shows the frontend version as "dev".
+Approved.
 
-Assisted-by: Codex gpt-5.6-sol high
----
- pkgs/by-name/vi/vikunja/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index 0f1bbf22d5f6..5d0aa4dcef05 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -47,6 +47,11 @@ let
-       pnpm_10
-     ];
- 
-+    postPatch = ''
-+      substituteInPlace src/version.json \
-+        --replace-fail '"dev"' '"${finalAttrs.version}"'
-+    '';
-+
-     doCheck = true;
- 
-     postBuild = ''
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
