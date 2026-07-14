@@ -1,111 +1,41 @@
 From: "Ali Heydari" <aliheidary1381@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] cantor: refactor
-Date: Tue, 14 Jul 2026 13:04:52 +0000
-Message-ID: <541791.patch.19a4cba5d69e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] patool: refactor
+Date: Tue, 14 Jul 2026 13:04:53 +0000
+Message-ID: <541791.patch.e3eda6eed60c@nixpkgs.nixlore.dev>
 In-Reply-To: <541791@nixpkgs.nixlore.dev>
 References: <541791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/19a4cba5d69e38ea583b800b14b4fe3a60f03c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/e3eda6eed60c8aaaa92fba6d690bbc5dcfa67f0d
 X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/gear/cantor/default.nix | 62 ++++++++++++++++++++++++++++++--
- 1 file changed, 60 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/patool/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/kde/gear/cantor/default.nix b/pkgs/kde/gear/cantor/default.nix
-index 6269359ae178..2b33eb9fa984 100644
---- a/pkgs/kde/gear/cantor/default.nix
-+++ b/pkgs/kde/gear/cantor/default.nix
-@@ -1,6 +1,6 @@
- {
-+  lib,
-   mkKdeDerivation,
--
-   pkg-config,
-   shared-mime-info,
+diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
+index 72015ea22c5d..530bcae60427 100644
+--- a/pkgs/development/python-modules/patool/default.nix
++++ b/pkgs/development/python-modules/patool/default.nix
+@@ -77,6 +77,18 @@ buildPythonPackage rec {
+     "test_7z_file"
+     "test_7za_file"
+     "test_p7azip"
++    "test_py_tarfile_bz2"
++    "test_py_tarfile_bz2_file"
++    "test_tar_bz2"
++    "test_tar_bz2_file"
++    "test_tar_lzip"
++    "test_tar_lzma"
++    "test_tar_xz"
++    "test_tar_xz_file"
++    "test_tar_lzma"
++    "test_tar_xz"
++    "test_mime_file"
++    "test_mime_file_bzip"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_ar" ];
  
-@@ -12,7 +12,47 @@
-   libspectre,
-   luajit,
-   poppler,
-+  texliveSmall,
-+  R,
-+  julia,
-+  python3,
-+
-+  libxslt,
-+  glib,
-+  lapack,
-+  mesa,
-+
-+  runtimeBackends ? {
-+    maxima = false;
-+    octave = false;
-+    scilab = false;
-+    sage = false;
-+    lua = false;
-+    python = false;
-+    R = false;
-+  },
-+
-+  texliveScheme ? texliveSmall,
-+  pythonEnv ? python3, # Replace with python3.withPackages
-+  rEnv ? R, # Replace with rPackages.rWrapper
-+
-+  maxima,
-+  octave,
-+  scilab-bin,
-+  sage,
-+  lua,
- }:
-+let
-+  runtimeDeps =
-+    lib.optional runtimeBackends.maxima maxima
-+    ++ lib.optional runtimeBackends.octave octave
-+    ++ lib.optional runtimeBackends.scilab scilab-bin
-+    ++ lib.optional runtimeBackends.sage sage
-+    ++ lib.optional runtimeBackends.lua lua
-+    ++ lib.optional runtimeBackends.python pythonEnv
-+    ++ lib.optional runtimeBackends.R rEnv
-+    ++ [ texliveScheme ];
-+in
- mkKdeDerivation {
-   pname = "cantor";
- 
-@@ -20,6 +60,7 @@ mkKdeDerivation {
-     pkg-config
-     shared-mime-info
-   ];
-+
-   extraBuildInputs = [
-     qtsvg
-     qttools
-@@ -29,6 +70,23 @@ mkKdeDerivation {
-     libspectre
-     luajit
-     poppler
--    # FIXME: can't find R, Julia - if anyone needs this, feel free to investigate
-+
-+    R
-+    julia
-+    python3
-+
-+    libxslt
-+    glib
-+    lapack
-+    mesa
-+  ];
-+
-+  extraCmakeFlags = [
-+    "-DR_EXECUTABLE=${R}/bin/R"
-+    "-DJULIA_EXECUTABLE=${julia}/bin/julia"
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix PATH : ${lib.makeBinPath runtimeDeps}"
-   ];
- }
