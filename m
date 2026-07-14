@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
-Date: Tue, 14 Jul 2026 05:52:09 +0000
-Message-ID: <521432.c4965825510@nixpkgs.nixlore.dev>
-In-Reply-To: <521432@nixpkgs.nixlore.dev>
-References: <521432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yalexs: skip tests on python 3.14
+Date: Tue, 14 Jul 2026 19:17:22 +0000
+Message-ID: <521186.c4973038674@nixpkgs.nixlore.dev>
+In-Reply-To: <521186@nixpkgs.nixlore.dev>
+References: <521186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432#issuecomment-4965825510
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521186#issuecomment-4973038674
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Do you have any further comments on this?
+is this still needed?
