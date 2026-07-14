@@ -1,22 +1,24 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: fix build with LLVM 21
-Date: Tue, 14 Jul 2026 18:51:05 +0000
-Message-ID: <541607.rc3581791087@nixpkgs.nixlore.dev>
-In-Reply-To: <541607.rc3581441408@nixpkgs.nixlore.dev>
-References: <541607@nixpkgs.nixlore.dev> <541607.rc3581441408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] navidrome: 0.63.1 -> 0.63.2
+Date: Tue, 14 Jul 2026 18:51:19 +0000
+Message-ID: <541908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541607#discussion_r3581791087
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-> @@ -34,6 +34,7 @@
->  
->  let
->    inherit (stdenv) hostPlatform;
-> +  rustc = rustPlatform.callPackage ({ rustc }: rustc) { };
+Bot-based backport to `release-26.05`, triggered by a label in #541798.
 
-`nix eval nixpkgs#rustPlatform.rust.rustc.version` gives a warning.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541908
+base-commit: 6e63924c156fab00e11365891b879673b49c268d
