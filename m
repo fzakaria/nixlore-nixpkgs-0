@@ -1,15 +1,15 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
-Date: Mon, 13 Jul 2026 22:06:35 +0000
-Message-ID: <532402.c4963212371@nixpkgs.nixlore.dev>
-In-Reply-To: <532402@nixpkgs.nixlore.dev>
-References: <532402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2026-06-21 -> 0-unstable-2026-07-03
+Date: Tue, 14 Jul 2026 00:26:18 +0000
+Message-ID: <532189.merged.1783988778@nixpkgs.nixlore.dev>
+In-Reply-To: <532189@nixpkgs.nixlore.dev>
+References: <532189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402#issuecomment-4963212371
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532189
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is worth it to way a few more days to see if the update can be merged upstream
+Merged into master as a0a480a9683d97f5fdcf51175e127cc6636d8068.
