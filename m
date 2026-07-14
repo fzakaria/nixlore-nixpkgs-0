@@ -1,17 +1,15 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e-imzo: add disable-startup option
-Date: Tue, 14 Jul 2026 15:16:36 +0000
-Message-ID: <541835.r4695810049@nixpkgs.nixlore.dev>
-In-Reply-To: <541835@nixpkgs.nixlore.dev>
-References: <541835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenroom: init at 5.37.2
+Date: Tue, 14 Jul 2026 15:16:46 +0000
+Message-ID: <541778.c4970832308@nixpkgs.nixlore.dev>
+In-Reply-To: <541778@nixpkgs.nixlore.dev>
+References: <541778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541835#pullrequestreview-4695810049
-X-GitHub-Login: bahrom04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541778#issuecomment-4970832308
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bahrom04 <bahrom04@users.noreply.github.com>
+Pinging the @nixos/ngi team for review
