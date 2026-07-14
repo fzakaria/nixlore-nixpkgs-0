@@ -1,58 +1,46 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.uuid-utils: modernize
-Date: Tue, 14 Jul 2026 16:26:52 +0000
-Message-ID: <541859.patch.63b118e32702@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.uuid-utils: 0.16.1 -> 0.17.0
+Date: Tue, 14 Jul 2026 16:26:53 +0000
+Message-ID: <541859.patch.e24285324ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <541859@nixpkgs.nixlore.dev>
 References: <541859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541859/commits/63b118e3270208700dca8676216302fd40006793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541859/commits/e24285324ac86b6f0143464437177f899a791764
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/uuid-utils/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/uuid-utils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/uuid-utils/default.nix b/pkgs/development/python-modules/uuid-utils/default.nix
-index 0e76ff406aa3..aebb314238c7 100644
+index aebb314238c7..e2e0b87c5573 100644
 --- a/pkgs/development/python-modules/uuid-utils/default.nix
 +++ b/pkgs/development/python-modules/uuid-utils/default.nix
-@@ -7,20 +7,21 @@
-   rustPlatform,
- }:
+@@ -9,7 +9,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "uuid-utils";
-   version = "0.16.1";
+-  version = "0.16.1";
++  version = "0.17.0";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
+@@ -17,12 +17,12 @@ buildPythonPackage (finalAttrs: {
      owner = "aminalaee";
      repo = "uuid-utils";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-5pGBc1+2Vx0nIwhLFBy/Mx5GLLzA7Oj4eWPPCfBV1v4=";
+     tag = finalAttrs.version;
+-    hash = "sha256-5pGBc1+2Vx0nIwhLFBy/Mx5GLLzA7Oj4eWPPCfBV1v4=";
++    hash = "sha256-AshQOXB6o1CMByRn9um8E2Y4sexyRu4W8H3NelFe1HM=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname src version;
-+    inherit (finalAttrs) pname src version;
-     hash = "sha256-o9fmecoYGu+UR0/Km6sGq5buVo8qHKnBSuvvfogmkx0=";
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-o9fmecoYGu+UR0/Km6sGq5buVo8qHKnBSuvvfogmkx0=";
++    hash = "sha256-vf6w+oYH3tdxvV5TLSgZOAXlFypCe2swjkw25VWCqB8=";
    };
  
-@@ -50,8 +51,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python bindings to Rust UUID";
-     homepage = "https://github.com/aminalaee/uuid-utils";
--    changelog = "https://github.com/aminalaee/uuid-utils/releases/tag/${src.tag}";
-+    changelog = "https://github.com/aminalaee/uuid-utils/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ sarahec ];
-   };
--}
-+})
+   nativeBuildInputs = with rustPlatform; [
