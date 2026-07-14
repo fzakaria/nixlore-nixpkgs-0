@@ -1,57 +1,50 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanoarrow: fix build with c++20
-Date: Tue, 14 Jul 2026 14:46:54 +0000
-Message-ID: <541822.patch.d3c939d0feca@nixpkgs.nixlore.dev>
-In-Reply-To: <541822@nixpkgs.nixlore.dev>
-References: <541822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-authentication-service.tests: add to passthru.tests
+Date: Tue, 14 Jul 2026 14:46:57 +0000
+Message-ID: <541823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541822/commits/d3c939d0feca66755d86ed5060a3515905041497
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541823
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Doron Behar <doron.behar@gmail.com>
----
- pkgs/by-name/na/nanoarrow/cpp20-arrow-cpp-fix.diff | 13 +++++++++++++
- pkgs/by-name/na/nanoarrow/package.nix              |  6 ++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/na/nanoarrow/cpp20-arrow-cpp-fix.diff
+Follow-up fix for: #536915.
+Depends on: https://github.com/NixOS/nixpkgs/pull/540388
 
-diff --git a/pkgs/by-name/na/nanoarrow/cpp20-arrow-cpp-fix.diff b/pkgs/by-name/na/nanoarrow/cpp20-arrow-cpp-fix.diff
-new file mode 100644
-index 000000000000..ee8d2dcfa412
---- /dev/null
-+++ b/pkgs/by-name/na/nanoarrow/cpp20-arrow-cpp-fix.diff
-@@ -0,0 +1,13 @@
-+diff --git i/meson.build w/meson.build
-+index 5c3032d..5ec2e56 100644
-+--- i/meson.build
-++++ w/meson.build
-+@@ -22,7 +22,7 @@ project(
-+     version: '0.8.0',
-+     license: 'Apache-2.0',
-+     meson_version: '>=0.58.0',
-+-    default_options: ['c_std=c99', 'warning_level=2', 'cpp_std=c++17'],
-++    default_options: ['c_std=c99', 'warning_level=2', 'cpp_std=c++20'],
-+ )
-+ 
-+ cc = meson.get_compiler('c')
-diff --git a/pkgs/by-name/na/nanoarrow/package.nix b/pkgs/by-name/na/nanoarrow/package.nix
-index 07b48bdb0dbf..862f2ce0bff3 100644
---- a/pkgs/by-name/na/nanoarrow/package.nix
-+++ b/pkgs/by-name/na/nanoarrow/package.nix
-@@ -30,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = "apache-arrow-nanoarrow-${finalAttrs.version}";
-     hash = "sha256-1iLbT1eeyZaoB75uYTgg4qns+C7b4DErqMwJ9nQPRls=";
-   };
-+  patches = [
-+    # Fixes an issue between our `arrow-cpp` and this version of `nanoarrow`.
-+    # Not applicable for upstreaming so it seems. See discussion:
-+    # https://github.com/apache/arrow-nanoarrow/issues/902
-+    ./cpp20-arrow-cpp-fix.diff
-+  ];
- 
-   nativeBuildInputs = [
-     meson
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541823
+base-commit: 8598be00d1e21dd1847622232f63f17e6847eaab
