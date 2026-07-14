@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.27.1 -> 2.28.0
-Date: Tue, 14 Jul 2026 18:57:20 +0000
-Message-ID: <541829.merged.1784055440@nixpkgs.nixlore.dev>
-In-Reply-To: <541829@nixpkgs.nixlore.dev>
-References: <541829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender-oneapi: init
+Date: Tue, 14 Jul 2026 18:59:36 +0000
+Message-ID: <541907.r4697597259@nixpkgs.nixlore.dev>
+In-Reply-To: <541907@nixpkgs.nixlore.dev>
+References: <541907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541829
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#pullrequestreview-4697597259
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3889d66586e664adc76aa5c242331d3d71786187.
+May want to test atop https://github.com/NixOS/nixpkgs/pull/541752, not sure if anything has changed in Blender 5.2
+
+Do you have the hardware to actually test rendering works, as opposed to just build? At least HIP has a history of building but not actually working, fwiw.
