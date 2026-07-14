@@ -1,19 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydo: 0.38.0 -> 0.39.0
-Date: Tue, 14 Jul 2026 05:43:23 +0000
-Message-ID: <541692.r4691167569@nixpkgs.nixlore.dev>
-In-Reply-To: <541692@nixpkgs.nixlore.dev>
-References: <541692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] layerx: 1.5.0 -> 1.5.2
+Date: Tue, 14 Jul 2026 05:44:35 +0000
+Message-ID: <541648.c4965783161@nixpkgs.nixlore.dev>
+In-Reply-To: <541648@nixpkgs.nixlore.dev>
+References: <541648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541692#pullrequestreview-4691167569
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541648#issuecomment-4965783161
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kpbaks wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kpbaks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kpbaks is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
