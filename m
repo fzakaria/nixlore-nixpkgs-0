@@ -1,17 +1,27 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-cli: test lua and server features are enabled by default
-Date: Tue, 14 Jul 2026 00:40:17 +0000
-Message-ID: <540913.c4964236144@nixpkgs.nixlore.dev>
-In-Reply-To: <540913@nixpkgs.nixlore.dev>
-References: <540913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentrack: 2026.1.0-unstable-2026-06-18 -> 2026.1.0-unstable-2026-07-09, add macOS support
+Date: Tue, 14 Jul 2026 00:51:06 +0000
+Message-ID: <540739.c4964302887@nixpkgs.nixlore.dev>
+In-Reply-To: <540739@nixpkgs.nixlore.dev>
+References: <540739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540913#issuecomment-4964236144
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540739#issuecomment-4964302887
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the starship error was separate, related to linking; a workaround was applied in #540463. Insofar as pandoc not having lua support, I had a build failure for `fend` on recent nixpkgs-unstable with the log pointing to an issue with pandoc; after applying this PR as apatch, the issue seems to be resolved.
+## `nixpkgs-review` result
 
-Thanks for the good work!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540739`
+Commit: `56ea501f3bae76e95d20268b700800121f70b47d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opentrack
