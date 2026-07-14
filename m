@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_mysql-shell=5F8:_8.4.9_=E2=86=92_8.4.10,_mysql-?= =?utf-8?q?shell=5F9:_9.7.0_=E2=86=92_9.7.1,_mysql-shell-innovation:_alias?= =?utf-8?q?_to_mysql-shell=5F9?=
-Date: Tue, 14 Jul 2026 02:04:54 +0000
-Message-ID: <539828.c4964696783@nixpkgs.nixlore.dev>
-In-Reply-To: <539828@nixpkgs.nixlore.dev>
-References: <539828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-paramiko: 4.0.0.20250822 -> 5.0.0.20260617
+Date: Tue, 14 Jul 2026 03:14:41 +0000
+Message-ID: <539800.c4965049138@nixpkgs.nixlore.dev>
+In-Reply-To: <539800@nixpkgs.nixlore.dev>
+References: <539800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539828#issuecomment-4964696783
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539800#issuecomment-4965049138
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+- Add fixes for skypilot in a separate [PR](https://github.com/NixOS/nixpkgs/pull/541670)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7229
+Still not sure what should be done for `pyinfra`, maybe relax the version dependencies for paramiko ?
