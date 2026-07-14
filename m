@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flytectl: modernize, bump, adopt
-Date: Tue, 14 Jul 2026 15:50:16 +0000
-Message-ID: <541717.c4971161636@nixpkgs.nixlore.dev>
-In-Reply-To: <541717@nixpkgs.nixlore.dev>
-References: <541717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gensim: fix build with python 3.14
+Date: Tue, 14 Jul 2026 15:51:01 +0000
+Message-ID: <541782.rc3580530317@nixpkgs.nixlore.dev>
+In-Reply-To: <541782.patch.e768cd917417@nixpkgs.nixlore.dev>
+References: <541782@nixpkgs.nixlore.dev> <541782.patch.e768cd917417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541717#issuecomment-4971161636
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541782#discussion_r3580530317
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/pyemd/default.nix b/pkgs/development/python-modules/pyemd/default.nix
+> @@ -1,52 +1,43 @@
+> [...]
+> +  pot,
+>    pytestCheckHook,
+> +  pythonOlder,
+>    setuptools-scm,
+>    setuptools,
+>  }:
+>  
+>  buildPythonPackage rec {
+
+convert to finalAttrs
