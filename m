@@ -1,15 +1,33 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] tdlib-purple: init at 2.1.1
-Date: Tue, 14 Jul 2026 10:43:54 +0000
-Message-ID: <536731.c4968287806@nixpkgs.nixlore.dev>
-In-Reply-To: <536731@nixpkgs.nixlore.dev>
-References: <536731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkroot-utils: init at 0.5.3
+Date: Tue, 14 Jul 2026 11:56:22 +0000
+Message-ID: <536717.rc3578715371@nixpkgs.nixlore.dev>
+In-Reply-To: <536717.patch.2974b4a36587@nixpkgs.nixlore.dev>
+References: <536717@nixpkgs.nixlore.dev> <536717.patch.2974b4a36587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536731#issuecomment-4968287806
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536717#discussion_r3578715371
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran nixpkgs-review. It says everything's fine, so this is ready to merge. I don't really know who to ping in this case, so I'll just ping @chocoblocko9
+> diff --git a/pkgs/by-name/mk/mkroot-utils/package.nix b/pkgs/by-name/mk/mkroot-utils/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    cmake
+> +    python3
+> +  ];
+> +
+> +  prePatch = ''
+> +    for f in CMakeLists.txt flash/flash.c pico/picoget.c; do
+> +      substituteInPlace $f --replace-fail '/bin/ash' '${lib.getExe' busybox "ash"}'
+
+```suggestion
+      substituteInPlace CMakeLists.txt flash/flash.c pico/picoget.c --replace-fail '/bin/ash' '${lib.getExe' busybox "ash"}'
+```
+
+It supports passing multiple files, no need for a for loop
+
+https://nixos.org/manual/nixpkgs/stable/#fun-substituteInPlace
