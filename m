@@ -1,49 +1,70 @@
-From: "ncguilbeault" <ncguilbeault@users.noreply.github.com>
+From: "ncguilbeault" <ncguilbeault@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nixos/graphical desktop omit empty xkb options
-Date: Tue, 14 Jul 2026 11:06:24 +0000
-Message-ID: <541764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/graphical-desktop: omit empty xkb options in 00-keyboard.conf
+Date: Tue, 14 Jul 2026 11:06:25 +0000
+Message-ID: <541764.patch.7581a2f10012@nixpkgs.nixlore.dev>
+In-Reply-To: <541764@nixpkgs.nixlore.dev>
+References: <541764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541764/commits/7581a2f10012eec7c29e0c87437b07494a517993
 X-GitHub-Login: ncguilbeault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`00-keyboard.conf` is generated with all four `Option` entries unconditionally, including empty ones such as `Option "XkbVariant" ""` when `services.xserver.xkb.variant` is unset (the default).
+systemd 261 changed string_is_safe() (systemd/systemd@812aa57d2c) so that empty strings are rejected. systemd-localed applies that check to every field parsed from /etc/X11/xorg.conf.d/00-keyboard.conf and discards the entire parsed context when any field fails, so a file containing Option "XkbVariant" "" makes localed report an empty X11Layout on org.freedesktop.locale1. Compositors that read the keymap from locale1, such as kwin_wayland --locale1 used by the SDDM greeter on Plasma 6, then fall back to the us layout, which breaks display manager logins for passwords with layout-dependent characters.
 
-Since systemd 261, `string_is_safe()` rejects empty strings (systemd/systemd@812aa57d2c), and systemd-localed applies it to every field parsed from `00-keyboard.conf`, discarding the entire parsed X11 context when any field fails. As a result `localectl status` reports `X11 Layout: (unset)` and the `X11Layout` property on `org.freedesktop.locale1` is empty, even though the file names a valid layout.
-
-This has a serious user-facing consequence on Plasma 6: the SDDM greeter runs `kwin_wayland --locale1`, which reads the keymap from locale1 and falls back to the `us` layout when the property is empty. Users with a non-us layout and layout-dependent characters in their password cannot log in through the display manager (TTY logins still work since the console keymap does not go through localed).
-
-This change writes only non-empty `Option` values, which is equivalent as far as the X server is concerned and restores correct localed behavior on systemd 261. The generated file is unchanged for configurations where all four xkb settings are non-empty.
-
-The localed regression is also reported upstream: systemd/systemd#43007.
-
-Closes #541408.
-
-Verification: with a minimal NixOS VM (`services.graphical-desktop.enable`, `services.xserver.xkb.layout = "gb"`, systemd 261 from this branch), `localectl status` reports `X11 Layout: gb` with this change and `X11 Layout: (unset)` without it. Rendering the generated file with an empty and a non-empty variant confirms only the empty `Option` line is dropped. This PR adds `nixosTests.localed-keyboard` covering the localed path (fails without the fix, passes with it), and the existing `keymap` tests (`azerty`, `qwertz`, `colemak`) pass against this branch, confirming the X server treats the omitted empty options the same as explicitly empty ones.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+The module wrote all four Option entries unconditionally, so every system with an unset xkb variant (the default) was affected. Write only non-empty values instead; this is equivalent for the X server and sidesteps the localed regression, which is also reported upstream as systemd/systemd#43007.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541764
-base-commit: bb21fb0c3bb13f19bd4185476bb7baecc3446efc
+ .../services/misc/graphical-desktop.nix       | 38 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/misc/graphical-desktop.nix b/nixos/modules/services/misc/graphical-desktop.nix
+index e26050c123de..eecc757848ea 100644
+--- a/nixos/modules/services/misc/graphical-desktop.nix
++++ b/nixos/modules/services/misc/graphical-desktop.nix
+@@ -23,16 +23,34 @@ in
+   config = lib.mkIf cfg.enable {
+     environment = {
+       # localectl looks into 00-keyboard.conf
+-      etc."X11/xorg.conf.d/00-keyboard.conf".text = ''
+-        Section "InputClass"
+-          Identifier "Keyboard catchall"
+-          MatchIsKeyboard "on"
+-          Option "XkbModel" "${xcfg.xkb.model}"
+-          Option "XkbLayout" "${xcfg.xkb.layout}"
+-          Option "XkbOptions" "${xcfg.xkb.options}"
+-          Option "XkbVariant" "${xcfg.xkb.variant}"
+-        EndSection
+-      '';
++      # Empty Option values are omitted: systemd-localed (since v261) considers them invalid and then ignores the whole file, breaking keymap discovery via org.freedesktop.locale1.
++      etc."X11/xorg.conf.d/00-keyboard.conf".text =
++        let
++          options = lib.filter (opt: opt.value != "") [
++            {
++              name = "XkbModel";
++              value = xcfg.xkb.model;
++            }
++            {
++              name = "XkbLayout";
++              value = xcfg.xkb.layout;
++            }
++            {
++              name = "XkbOptions";
++              value = xcfg.xkb.options;
++            }
++            {
++              name = "XkbVariant";
++              value = xcfg.xkb.variant;
++            }
++          ];
++        in
++        ''
++          Section "InputClass"
++            Identifier "Keyboard catchall"
++            MatchIsKeyboard "on"
++          ${lib.concatMapStrings (opt: "  Option \"${opt.name}\" \"${opt.value}\"\n") options}EndSection
++        '';
+       systemPackages = with pkgs; [
+         nixos-icons # needed for gnome and pantheon about dialog, nixos-manual and maybe more
+         xdg-utils
