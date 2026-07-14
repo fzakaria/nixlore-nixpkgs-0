@@ -1,44 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] navidrome: 0.63.1 -> 0.63.2
-Date: Tue, 14 Jul 2026 19:05:22 +0000
-Message-ID: <541908.c4972937039@nixpkgs.nixlore.dev>
-In-Reply-To: <541908@nixpkgs.nixlore.dev>
-References: <541908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] tor-browser: 15.0.17 -> 15.0.18, mullvad-browser: 15.0.16 -> 15.0.18
+Date: Tue, 14 Jul 2026 19:05:49 +0000
+Message-ID: <541895.r4697665850@nixpkgs.nixlore.dev>
+In-Reply-To: <541895@nixpkgs.nixlore.dev>
+References: <541895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541908#issuecomment-4972937039
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541895#pullrequestreview-4697665850
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 541908`
-Commit: [`2ee1e3a33d4fbdaad9536b4b31650e30823ee646`](https://github.com/NixOS/nixpkgs/commit/2ee1e3a33d4fbdaad9536b4b31650e30823ee646) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ee1e3a33d4fbdaad9536b4b31650e30823ee646..pull/541908/head))
-Merge: [`5b770fb5da4d88e93ffd7cf17717ff59ce6aa7f2`](https://github.com/NixOS/nixpkgs/commit/5b770fb5da4d88e93ffd7cf17717ff59ce6aa7f2)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/29359894393/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- navidrome
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- navidrome
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Reviewed-by: felschr <felschr@users.noreply.github.com>
