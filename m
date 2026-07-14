@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop: Video calls only display a black image
-Date: Tue, 14 Jul 2026 19:44:57 +0000
-Message-ID: <540927.c4973295090@nixpkgs.nixlore.dev>
-In-Reply-To: <540927@nixpkgs.nixlore.dev>
-References: <540927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: use env var instead of %d
+Date: Tue, 14 Jul 2026 19:56:31 +0000
+Message-ID: <540984.r4698052534@nixpkgs.nixlore.dev>
+In-Reply-To: <540984@nixpkgs.nixlore.dev>
+References: <540984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540927#issuecomment-4973295090
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540984#pullrequestreview-4698052534
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unable to reproduce this on current unstable, either a group call or direct call.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
