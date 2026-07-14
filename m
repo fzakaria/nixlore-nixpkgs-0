@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdb: 1.2.2 -> 1.2.3
-Date: Tue, 14 Jul 2026 14:50:48 +0000
-Message-ID: <540647.merged.1784040648@nixpkgs.nixlore.dev>
-In-Reply-To: <540647@nixpkgs.nixlore.dev>
-References: <540647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
+Date: Tue, 14 Jul 2026 14:57:37 +0000
+Message-ID: <541022.c4970630682@nixpkgs.nixlore.dev>
+In-Reply-To: <541022@nixpkgs.nixlore.dev>
+References: <541022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540647
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#issuecomment-4970630682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bdf4e6eb22bfef4ab97eea6838a46fcc2567cf08.
+They'd use the fdroidserver package to format something?
