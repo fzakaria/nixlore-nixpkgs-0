@@ -1,27 +1,27 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Tue, 14 Jul 2026 06:07:47 +0000
-Message-ID: <536538.rc3576431338@nixpkgs.nixlore.dev>
-In-Reply-To: <536538.rc3510145061@nixpkgs.nixlore.dev>
-References: <536538@nixpkgs.nixlore.dev> <536538.rc3510145061@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 06:20:26 +0000
+Message-ID: <536538.rc3576500828@nixpkgs.nixlore.dev>
+In-Reply-To: <536538.rc3510265759@nixpkgs.nixlore.dev>
+References: <536538@nixpkgs.nixlore.dev> <536538.rc3510265759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3576431338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3576500828
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -59,6 +57,12 @@
+> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+> @@ -10,107 +9,94 @@ let
 > [...]
->  - `services.timesyncd.extraConfig` has been removed in favor of the structured [](#opt-services.timesyncd.settings.Time) option. Use `services.timesyncd.settings.Time` to set any `timesyncd.conf(5)` option directly. For example, replace `services.timesyncd.extraConfig = "PollIntervalMaxSec=180";` with `services.timesyncd.settings.Time.PollIntervalMaxSec = 180;`.
->  
-> +- `services.journald` has been migrated to the structured [](#opt-services.journald.settings.Journal) option, which accepts any `journald.conf(5)` option directly. As part of this:
-> +  - `services.journald.extraConfig` has been removed. Set the equivalent options under `services.journald.settings.Journal` instead. For example, replace `services.journald.extraConfig = "Storage=volatile";` with `services.journald.settings.Journal.Storage = "volatile";`.
-> +  - `services.journald.storage`, `services.journald.rateLimitInterval`, `services.journald.rateLimitBurst` and `services.journald.forwardToSyslog` have been renamed to `services.journald.settings.Journal.Storage`, `services.journald.settings.Journal.RateLimitIntervalSec`, `services.journald.settings.Journal.RateLimitBurst` and `services.journald.settings.Journal.ForwardToSyslog` respectively.
-> +  - `services.journald.console` has been removed. Set `services.journald.settings.Journal.ForwardToConsole = true;` together with `services.journald.settings.Journal.TTYPath` instead.
-> +  - `services.journald.audit` has been removed. Set `services.journald.settings.Journal.Audit` instead. The previous `"keep"` default corresponds to leaving the setting unset, so the generated configuration no longer emits a literal `Audit=keep` line by default.
-> +
+> +          default = 10000;
+> +          type = lib.types.int;
+> +          description = ''
+> +            Rate limiting burst limit (number of messages per interval) applied
+> +            to all messages generated on the system. See
+> +            {manpage}`journald.conf(5)` for further information.
+> +          '';
+> +        };
 
-Edit: answered to the wrong thing, sorry
+This is controlled by [`journal-storage-default`](https://github.com/systemd/systemd/blob/4e67935b77a0eb8e7d954ba37510355691ed1585/meson_options.txt#L155-L156) meson option, which we currently don't set explicitly in our systemd package. It seems to me it does indeed default to `persistent`, though we may want to consider setting that in the systemd package to make sure it stays that way.
