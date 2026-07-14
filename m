@@ -1,33 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] osquery: 5.23.0 -> 5.23.1
-Date: Tue, 14 Jul 2026 17:02:46 +0000
-Message-ID: <541864.r4696724549@nixpkgs.nixlore.dev>
-In-Reply-To: <541864@nixpkgs.nixlore.dev>
-References: <541864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pihole-web: 6.5.1 -> 6.6
+Date: Tue, 14 Jul 2026 17:03:09 +0000
+Message-ID: <541877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541864#pullrequestreview-4696724549
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #539099.
 
-Looks good.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541864 --additional-package osquery.tests`
-Commit: `b5ab975f836dbf1c9a0dbd9f197fae6353dbd658`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- osquery
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/541877
+base-commit: d09d05ce960a9a4cb434663163e2e023d3ebcf11
