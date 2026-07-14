@@ -1,37 +1,49 @@
-From: "mochie~!" <187453775+mochienya@users.noreply.github.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godsvg: 1.0-alpha15 -> 1.0-alpha16
-Date: Tue, 14 Jul 2026 01:54:39 +0000
-Message-ID: <541656.patch.e28925fd2c9e@nixpkgs.nixlore.dev>
-In-Reply-To: <541656@nixpkgs.nixlore.dev>
-References: <541656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintaners: rename `iniw` to `wini` and update email
+Date: Tue, 14 Jul 2026 01:58:39 +0000
+Message-ID: <541657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541656/commits/e28925fd2c9ebe59645eb658b675112e244edbac
-X-GitHub-Login: mochienya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541657
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/godsvg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/go/godsvg/package.nix b/pkgs/by-name/go/godsvg/package.nix
-index 13affaf2ac5a..de1255ca0c0a 100644
---- a/pkgs/by-name/go/godsvg/package.nix
-+++ b/pkgs/by-name/go/godsvg/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "godsvg";
--  version = "1.0-alpha15";
-+  version = "1.0-alpha16";
-   src = fetchFromGitHub {
-     owner = "MewPurPur";
-     repo = "GodSVG";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vEwkpYMIqiqCFVNE7UzEts/lSS9zR+AgvvSr+vj0Aas=";
-+    hash = "sha256-MuPEPnoBmqAg0vLQ7rQidWHA2DFpfNx7evPYeG311co=";
-   };
- 
-   nativeBuildInputs = [
+When I added myself as a maintainer I used my github handle for my maintainer name but my "proper" alias is `wini`, so I'd like to use that instead :)
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541657
+base-commit: 2d30873d63e595b4128ae4a16e394c32fb432aa6
