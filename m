@@ -1,61 +1,181 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "staticdev" <staticdev-support@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.beets: use lib.pipe for plugins.all (readability)
-Date: Tue, 14 Jul 2026 09:51:15 +0000
-Message-ID: <541746.patch.eb808e50bec5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.beets: add single-plugin passthru tests
+Date: Tue, 14 Jul 2026 09:51:16 +0000
+Message-ID: <541746.patch.79835e4005b4@nixpkgs.nixlore.dev>
 In-Reply-To: <541746@nixpkgs.nixlore.dev>
 References: <541746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746/commits/eb808e50bec53dc9526e2241f8e6a99b9f041bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746/commits/79835e4005b43c1e944dcaf3f642eec41f2b9d35
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use `lib.recursiveUpdate` for future plugin attributes.
+Add a positive `beet --help` check for every functional built-in plugin,
+with only that plugin enabled.
+
+Assisted-by: Codex (GPT-5)
+Co-Authored-By: Doron Behar <doron.behar@gmail.com>
 ---
- .../python-modules/beets/default.nix          | 31 +++++++++----------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ .../python-modules/beets/default.nix          | 105 +++++++++++++++---
+ 1 file changed, 92 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-index 2543b9fdfdf3..aaa19af69e67 100644
+index aaa19af69e67..47269e66701a 100644
 --- a/pkgs/development/python-modules/beets/default.nix
 +++ b/pkgs/development/python-modules/beets/default.nix
-@@ -419,23 +419,20 @@ buildPythonPackage (finalAttrs: {
-         lib.throwIf (finalAttrs.finalPackage.passthru.plugins.builtins.${plugName}.deprecated or false)
-           "beets evaluation error: Plugin ${plugName} was enabled in pluginOverrides, but it has been removed. Remove the override to fix evaluation."
-       ) pluginOverrides;
--      all =
--        lib.mapAttrs
--          (
--            n: a:
--            {
--              name = n;
--              enable = !disableAllPlugins;
--              builtin = false;
--              propagatedBuildInputs = [ ];
--              testPaths = [ "test/plugins/test_${n}.py" ];
--              wrapperBins = [ ];
--            }
--            // a
--          )
--          (
--            lib.recursiveUpdate finalAttrs.finalPackage.passthru.plugins.base finalAttrs.finalPackage.passthru.plugins.overrides
--          );
-+      all = lib.pipe finalAttrs.finalPackage.passthru.plugins.base [
-+        (base: lib.recursiveUpdate base finalAttrs.finalPackage.passthru.plugins.overrides)
-+        (lib.mapAttrs (
-+          n: a:
-+          lib.recursiveUpdate {
-+            name = n;
-+            enable = !disableAllPlugins;
-+            builtin = false;
-+            propagatedBuildInputs = [ ];
-+            testPaths = [ "test/plugins/test_${n}.py" ];
-+            wrapperBins = [ ];
-+          } a
-+        ))
-+      ];
-       enabled = lib.filterAttrs (_: p: p.enable) finalAttrs.finalPackage.passthru.plugins.all;
-       disabled = lib.filterAttrs (_: p: !p.enable) finalAttrs.finalPackage.passthru.plugins.all;
-       disabledTestPaths = lib.flatten (
+@@ -278,7 +278,9 @@ buildPythonPackage (finalAttrs: {
+         bench.testPaths = [ ];
+         bpd = { };
+         bpm.testPaths = [ ];
+-        bpsync.testPaths = [ ];
++        bpsync = {
++          testPaths = [ ];
++        };
+         bucket = { };
+         chroma = {
+           propagatedBuildInputs = [ pyacoustid ];
+@@ -291,10 +293,15 @@ buildPythonPackage (finalAttrs: {
+           propagatedBuildInputs = [ requests ];
+           testPaths = [ ];
+         };
+-        discogs.propagatedBuildInputs = [
+-          discogs-client
+-          requests
+-        ];
++        discogs = {
++          propagatedBuildInputs = [
++            discogs-client
++            requests
++          ];
++          singlePluginTest.config = {
++            user_token = "test";
++          };
++        };
+         duplicates.testPaths = [ ];
+         edit = { };
+         embedart = {
+@@ -337,7 +344,10 @@ buildPythonPackage (finalAttrs: {
+           testPaths = [ ];
+         };
+         limit = { };
+-        listenbrainz = { };
++        listenbrainz.singlePluginTest.config = {
++          token = "test";
++          username = "test";
++        };
+         loadext = {
+           propagatedBuildInputs = [ requests ];
+           testPaths = [ ];
+@@ -366,11 +376,14 @@ buildPythonPackage (finalAttrs: {
+         plexupdate = { };
+         random = { };
+         replace = { };
+-        replaygain.wrapperBins = [
+-          aacgain
+-          ffmpeg
+-          mp3gain
+-        ];
++        replaygain = {
++          singlePluginTest.config.backend = "gstreamer";
++          wrapperBins = [
++            aacgain
++            ffmpeg
++            mp3gain
++          ];
++        };
+         rewrite.testPaths = [ ];
+         scrub.testPaths = [ ];
+         smartplaylist = { };
+@@ -378,7 +391,10 @@ buildPythonPackage (finalAttrs: {
+           propagatedBuildInputs = [ soco ];
+           testPaths = [ ];
+         };
+-        spotify = { };
++        spotify.singlePluginTest.setup = ''
++          mkdir -p $HOME/.config/beets
++          echo '{"access_token":"test"}' > $HOME/.config/beets/spotify_token.json
++        '';
+         subsonicplaylist = {
+           propagatedBuildInputs = [ requests ];
+           testPaths = [ ];
+@@ -428,6 +444,10 @@ buildPythonPackage (finalAttrs: {
+             enable = !disableAllPlugins;
+             builtin = false;
+             propagatedBuildInputs = [ ];
++            singlePluginTest = {
++              config = { };
++              setup = "";
++            };
+             testPaths = [ "test/plugins/test_${n}.py" ];
+             wrapperBins = [ ];
+           } a
+@@ -497,7 +517,66 @@ buildPythonPackage (finalAttrs: {
+           -c $out/config.yaml \
+           mpdstats --help 2> $out/mpdstats-help-stderr || true
+       '';
+-    };
++    }
++    # Build and start beets once for each supported built-in plugin. Keeping the
++    # plugins isolated makes missing optional dependencies visible.
++    // lib.pipe finalAttrs.finalPackage.passthru.plugins.all [
++      # Deprecated plugins are not useful regression targets.
++      (lib.filterAttrs (_: pluginAttrs: !(pluginAttrs.deprecated or false)))
++      (lib.concatMapAttrs (
++        pluginName: pluginAttrs:
++        let
++          testConfig = {
++            plugins = [ pluginName ];
++          }
++          # Some plugins do not accept an empty attribute set as config.
++          // lib.optionalAttrs (pluginAttrs.singlePluginTest.config != { }) {
++            ${pluginName} = pluginAttrs.singlePluginTest.config;
++          };
++          beetsWithSinglePlugin = beets.override {
++            disableAllPlugins = true;
++            pluginOverrides = {
++              ${pluginName}.enable = true;
++            };
++            # The runCommand below is the relevant check; avoid running
++            # the full upstream test suite once per plugin. NOTE that
++            # testing whether any plugin's `testPaths` is incorrect, is
++            # done for all plugins via the `beets-minimal` derivation.
++            doCheck = false;
++          };
++        in
++        {
++          "with-single-plugin-${pluginName}" = beetsWithSinglePlugin;
++          "single-plugin-${pluginName}" = runCommand "beets-single-plugin-${pluginName}-test" { } ''
++            set -euo pipefail
++            export HOME=$(mktemp -d)
++            ${pluginAttrs.singlePluginTest.setup}
++            mkdir $out
++
++            cat <<'EOF' > $out/config.yaml
++            ${lib.generators.toYAML { } testConfig}
++            EOF
++
++            status=0
++            ${lib.getExe beetsWithSinglePlugin} \
++              -c "$out/config.yaml" \
++              --help > "$out/stdout" 2> "$out/stderr" || status=$?
++
++            # beet exits successfully when a plugin fails to load, so its
++            # stderr must also be checked for the diagnostic.
++            if (( status != 0 )) || grep -Fq "error loading plugin" "$out/stderr"; then
++              {
++                printf '%s\n' '----- stdout -----'
++                cat "$out/stdout"
++                printf '%s\n' '----- stderr -----'
++                cat "$out/stderr"
++              } >&2
++              exit 1
++            fi
++          '';
++        }
++      ))
++    ];
+   };
+ 
+   meta = {
