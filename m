@@ -1,15 +1,16 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 40 EOL
-Date: Tue, 14 Jul 2026 16:16:32 +0000
-Message-ID: <537847.closed.1784045792@nixpkgs.nixlore.dev>
-In-Reply-To: <537847@nixpkgs.nixlore.dev>
-References: <537847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-source.electron_40: remove, electron_40-bin: mark as insecure
+Date: Tue, 14 Jul 2026 16:21:32 +0000
+Message-ID: <537854.c4971474045@nixpkgs.nixlore.dev>
+In-Reply-To: <537854@nixpkgs.nixlore.dev>
+References: <537854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537847
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537854#issuecomment-4971474045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #541856
