@@ -1,45 +1,39 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] mdns-scanner: 0.27.3 -> 0.27.4
-Date: Tue, 14 Jul 2026 17:06:49 +0000
-Message-ID: <541878.patch.8f67afe320d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] edhm-ui: 3.0.67 -> 3.0.69
+Date: Tue, 14 Jul 2026 17:06:50 +0000
+Message-ID: <541878.patch.bcad02af5584@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/8f67afe320d416ef8d310aedd92c7999bfc1fd21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/bcad02af5584b3b81d3f4c2808eaa8e8bc8aa0a1
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 06c16ebab7a65da8cb19b082c4474ab706dfcaae)
+(cherry picked from commit 99e90fc2817d3393477baee5144dec5f673ce973)
 ---
- pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index 34ab0e9b72ab..583cce0b15a5 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
+index b5bd92b4f4e3..c3e9f4aebc30 100644
+--- a/pkgs/by-name/ed/edhm-ui/package.nix
++++ b/pkgs/by-name/ed/edhm-ui/package.nix
+@@ -28,13 +28,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "0.27.3";
-+  version = "0.27.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edhm-ui";
+-  version = "3.0.67";
++  version = "3.0.69";
  
-   __structuredAttrs = true;
+   strictDeps = true;
  
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-daJEiYOF1N2m4zVbsBuRl8KGrDs62GGDP9lCok9r/3w=";
-+    hash = "sha256-oEXqaatURQxLnWY1086Gf6AJDpc6q+4Yreffsw2egEI=";
+   src = fetchzip {
+     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
+-    hash = "sha256-JhWHub1YmdSJXZcyOK97/5TnBsKVN0dg7nwqg0EP7H8=";
++    hash = "sha256-t/K8VohJjjP/VgreHZWYtlsMXp1gp9Gme/joHywfeH4=";
    };
  
--  cargoHash = "sha256-eCB5nVEucMFX/wz9zrAKO9d3yI7BK/URpjlU39Y4g4I=";
-+  cargoHash = "sha256-lRxGqNIctckQZioP2jjMEjSyLUlI0wN9nIv0ym3YCrI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+   nativeBuildInputs = [
