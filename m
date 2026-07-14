@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wox: 2.2.0 -> 2.3.0
-Date: Tue, 14 Jul 2026 05:45:42 +0000
-Message-ID: <541522.c4965789194@nixpkgs.nixlore.dev>
-In-Reply-To: <541522@nixpkgs.nixlore.dev>
-References: <541522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs.mdh: mark as broken due to PCRE
+Date: Tue, 14 Jul 2026 06:23:33 +0000
+Message-ID: <541415.r4691394543@nixpkgs.nixlore.dev>
+In-Reply-To: <541415@nixpkgs.nixlore.dev>
+References: <541415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541522#issuecomment-4965789194
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541415#pullrequestreview-4691394543
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll test this either today or tomorrow.
+Approved.
+
+Reviewed-by: fliiiix <fliiiix@users.noreply.github.com>
