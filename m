@@ -1,27 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Tue, 14 Jul 2026 02:57:10 +0000
-Message-ID: <536538.rc3575725910@nixpkgs.nixlore.dev>
-In-Reply-To: <536538.rc3559427986@nixpkgs.nixlore.dev>
-References: <536538@nixpkgs.nixlore.dev> <536538.rc3559427986@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 06:07:47 +0000
+Message-ID: <536538.rc3576431338@nixpkgs.nixlore.dev>
+In-Reply-To: <536538.rc3510145061@nixpkgs.nixlore.dev>
+References: <536538@nixpkgs.nixlore.dev> <536538.rc3510145061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3575725910
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3576431338
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
-> @@ -10,111 +9,68 @@ let
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -59,6 +57,12 @@
 > [...]
+>  - `services.timesyncd.extraConfig` has been removed in favor of the structured [](#opt-services.timesyncd.settings.Time) option. Use `services.timesyncd.settings.Time` to set any `timesyncd.conf(5)` option directly. For example, replace `services.timesyncd.extraConfig = "PollIntervalMaxSec=180";` with `services.timesyncd.settings.Time.PollIntervalMaxSec = 180;`.
 >  
->    config = {
-> +    services.journald.settings.Journal = {
-> +      # create-log-dirs = false in our systemd build means /var/log/journal is
-> +      # absent, so systemd's "auto" default is volatile. Keep it persistent.
-> +      Storage = lib.mkDefault "persistent";
-> +      # "keep" isn't systemd's default since v258, so set it explicitly.
-> +      Audit = lib.mkDefault "keep";
+> +- `services.journald` has been migrated to the structured [](#opt-services.journald.settings.Journal) option, which accepts any `journald.conf(5)` option directly. As part of this:
+> +  - `services.journald.extraConfig` has been removed. Set the equivalent options under `services.journald.settings.Journal` instead. For example, replace `services.journald.extraConfig = "Storage=volatile";` with `services.journald.settings.Journal.Storage = "volatile";`.
+> +  - `services.journald.storage`, `services.journald.rateLimitInterval`, `services.journald.rateLimitBurst` and `services.journald.forwardToSyslog` have been renamed to `services.journald.settings.Journal.Storage`, `services.journald.settings.Journal.RateLimitIntervalSec`, `services.journald.settings.Journal.RateLimitBurst` and `services.journald.settings.Journal.ForwardToSyslog` respectively.
+> +  - `services.journald.console` has been removed. Set `services.journald.settings.Journal.ForwardToConsole = true;` together with `services.journald.settings.Journal.TTYPath` instead.
+> +  - `services.journald.audit` has been removed. Set `services.journald.settings.Journal.Audit` instead. The previous `"keep"` default corresponds to leaving the setting unset, so the generated configuration no longer emits a literal `Audit=keep` line by default.
+> +
 
-I don't mind whether it's `mkDefault` or `mkOption`; I was pointing out that `mkRemovedOptionModule` was incorrect when `mkRenamedOptionModule` can work, and that having a `mkOption` just to use upstream defaults is worse than simply not having it set at all, and that constraining the types of options in `mkOption` is bad when we historically do not keep those constraints up to date. If we have to set a different default than upstream, it can make sense to have a `mkOption` for it, though personally I don't see a point in adding redundancy between our docs and theirs like that when users are expected to look at `journald.conf(5)` for everything else in `settings`.
+Edit: answered to the wrong thing, sorry
