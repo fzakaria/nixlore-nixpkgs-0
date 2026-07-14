@@ -1,97 +1,30 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nvidia-dlprofviewer: init at 1.8.0
-Date: Tue, 14 Jul 2026 09:45:06 +0000
-Message-ID: <541745.patch.f50325059adf@nixpkgs.nixlore.dev>
-In-Reply-To: <541745@nixpkgs.nixlore.dev>
-References: <541745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surfpool: 1.4.0 -> 1.5.0
+Date: Tue, 14 Jul 2026 09:45:17 +0000
+Message-ID: <541684.c4967692202@nixpkgs.nixlore.dev>
+In-Reply-To: <541684@nixpkgs.nixlore.dev>
+References: <541684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541745/commits/f50325059adf7251e8dce7f906a7ebac1e61c6c3
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541684#issuecomment-4967692202
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nvidia-dlprofviewer/default.nix           | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-dlprofviewer/default.nix
+@0xgsvs wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/nvidia-dlprofviewer/default.nix b/pkgs/development/python-modules/nvidia-dlprofviewer/default.nix
-new file mode 100644
-index 000000000000..1ba2c9c8691c
---- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-dlprofviewer/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchurl,
-+  autoAddDriverRunpath,
-+  autoPatchelfHook,
-+  django,
-+  gunicorn,
-+  setuptools,
-+  sqlite,
-+  uvicorn,
-+  whitenoise,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "nvidia-dlprofviewer";
-+  version = "1.8.0";
-+  __structuredAttrs = true;
-+  format = "wheel";
-+
-+  src = fetchurl {
-+    url = "https://pypi.nvidia.com/nvidia-dlprofviewer/nvidia_dlprofviewer-${finalAttrs.version}-py3-none-any.whl";
-+    hash = "sha256-KrfLZ6NdP31qfSfOBl8944ZE2xZ+kgjkyt+QPUblYVA=";
-+  };
-+
-+  pythonImportsCheck = [
-+    "dlprofviewer"
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoAddDriverRunpath
-+    autoPatchelfHook
-+  ];
-+
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libnvidia-ml.so.1"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    django
-+    gunicorn
-+    setuptools
-+    sqlite
-+    uvicorn
-+    whitenoise
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "django"
-+  ];
-+
-+  meta = {
-+    description = "NVIDIA DLProf Viewer";
-+    homepage = "https://docs.nvidia.com/deeplearning/frameworks/dlprof-user-guide/index.html";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ jlesquembre ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ebecb4e6a12..a5e3498b76ba 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11919,6 +11919,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/nvidia-dlprof-pytorch-nvtx
-       { };
- 
-+  nvidia-dlprofviewer = callPackage ../development/python-modules/nvidia-dlprofviewer { };
-+
-   nvidia-ml-py = callPackage ../development/python-modules/nvidia-ml-py { };
- 
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: 0xgsvs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 0xgsvs is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
