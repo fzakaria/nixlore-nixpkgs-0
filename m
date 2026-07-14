@@ -1,32 +1,27 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pocket-id: re-enable a test, now it mocks networking
-Date: Tue, 14 Jul 2026 10:08:37 +0000
-Message-ID: <541751.patch.6fcfc6614bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <541751@nixpkgs.nixlore.dev>
-References: <541751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3packages/django-rest-knox: init at 5.1.0
+Date: Tue, 14 Jul 2026 10:19:50 +0000
+Message-ID: <541733.rc3578110455@nixpkgs.nixlore.dev>
+In-Reply-To: <541733.patch.9b9c984417a6@nixpkgs.nixlore.dev>
+References: <541733@nixpkgs.nixlore.dev> <541733.patch.9b9c984417a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541751/commits/6fcfc6614bd59e2956dab468eb0c510f8309a759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541733#discussion_r3578110455
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a4e3d70fa5ac63357ccb732a660aa87e92d8fa3)
----
- pkgs/by-name/po/pocket-id/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-rest-knox/default.nix b/pkgs/development/python-modules/django-rest-knox/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  nativeCheckInputs = [
+> +    freezegun
+> +    pytest-django
+> +    pytestCheckHook
+> +  ];
+> +
+> +  env.DJANGO_SETTINGS_MODULE = "knox_project.settings";
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index 54e56b62f27c..5a034a1603bc 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -39,8 +39,6 @@ buildGo127Module (finalAttrs: {
- 
-   checkFlags = [
-     "-tags=unit"
--    # requires networking
--    "-skip=TestOidcService_downloadAndSaveLogoFromURL"
-   ];
- 
-   # required for TestIsURLPrivate
+set in preCheck instead.
