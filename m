@@ -1,33 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.python-backoff: ignore pytest 10 deprecations
-Date: Tue, 14 Jul 2026 15:39:11 +0000
-Message-ID: <541843.patch.f3758ad44b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.dio-chacon-wifi-api: fix version metadata
+Date: Tue, 14 Jul 2026 15:39:12 +0000
+Message-ID: <541843.patch.5e287811bcd7@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/f3758ad44b505c81e0265fe407dab92029e29d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/5e287811bcd7491bac89aa1e0245a9937289d0e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-backoff/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../development/python-modules/dio-chacon-wifi-api/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-backoff/default.nix b/pkgs/development/python-modules/python-backoff/default.nix
-index 32b863d24f68..810c0e03fe3f 100644
---- a/pkgs/development/python-modules/python-backoff/default.nix
-+++ b/pkgs/development/python-modules/python-backoff/default.nix
-@@ -32,6 +32,10 @@ buildPythonPackage (finalAttrs: {
-     responses
-   ];
+diff --git a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+index 37d8838ecb18..754e73f08d45 100644
+--- a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
++++ b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pyprojectVersionPatchHook,
  
-+  pytestFlags = [
-+    "-Wignore::pytest.PytestRemovedIn10Warning"
-+  ];
+   # build-system
+   poetry-core,
+@@ -27,6 +28,8 @@ buildPythonPackage rec {
+     hash = "sha256-c91xCrlNpCutZZYO6y0pOaqPCF4exbr7xVxfsf5LI0Q=";
+   };
+ 
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-   meta = {
-     changelog = "https://github.com/python-backoff/backoff/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Python library providing function decorators for configurable backoff and retry";
+   build-system = [ poetry-core ];
+ 
+   dependencies = [ aiohttp ];
