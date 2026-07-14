@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.fifc: 0.1.1 -> 0.3.4
-Date: Tue, 14 Jul 2026 21:55:06 +0000
-Message-ID: <541967.patch.84e6d9fef24d@nixpkgs.nixlore.dev>
-In-Reply-To: <541967@nixpkgs.nixlore.dev>
-References: <541967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 150.0.7871.114 -> 150.0.7871.124
+Date: Tue, 14 Jul 2026 22:00:14 +0000
+Message-ID: <541963.merged.1784066414@nixpkgs.nixlore.dev>
+In-Reply-To: <541963@nixpkgs.nixlore.dev>
+References: <541963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541967/commits/84e6d9fef24d0042c036e0c66636c90beed8aafa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541963
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/fifc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
-index a3b4ae23068b..b216453d52d3 100644
---- a/pkgs/shells/fish/plugins/fifc.nix
-+++ b/pkgs/shells/fish/plugins/fifc.nix
-@@ -5,13 +5,13 @@
- }:
- buildFishPlugin rec {
-   pname = "fifc";
--  version = "0.1.1";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "gazorby";
-     repo = "fifc";
-     rev = "v${version}";
--    hash = "sha256-p5E4Mx6j8hcM1bDbeftikyhfHxQ+qPDanuM1wNqGm6E=";
-+    hash = "sha256-huBcOdjiRztGyqcMX4vnrr8lLjtWBcCYvBLXr1JNNQs=";
-   };
- 
-   meta = {
+Merged into release-26.05 as 12515edb7a0f217b7fb0576415a5971a81eed20d.
