@@ -1,15 +1,24 @@
-From: "frantathefranta" <frantathefranta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] [Backport release-26.05] edhm-ui: 3.0.67 -> 3.0.69 (#540527)
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-appservice-irc: use nodejs-slim_22
 Date: Tue, 14 Jul 2026 17:06:56 +0000
-Message-ID: <541878.patch.5c08fb03dcb3@nixpkgs.nixlore.dev>
-In-Reply-To: <541878@nixpkgs.nixlore.dev>
-References: <541878@nixpkgs.nixlore.dev>
+Message-ID: <541879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/5c08fb03dcb303cd7ad9883cc8b99545d36549b3
-X-GitHub-Login: frantathefranta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5c08fb03dcb303cd7ad9883cc8b99545d36549b3 is a merge and has no patch of its own.]
+Bot-based backport to `release-26.05`, triggered by a label in #541566.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541879
+base-commit: d09d05ce960a9a4cb434663163e2e023d3ebcf11
