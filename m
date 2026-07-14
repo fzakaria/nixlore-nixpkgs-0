@@ -1,15 +1,15 @@
-From: "neila-a" <neila-a@users.noreply.github.com>
+From: "CodeF53" <CodeF53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xmcl: init at 0.59.1
-Date: Mon, 13 Jul 2026 16:05:42 +0000
-Message-ID: <537020.c4959993981@nixpkgs.nixlore.dev>
-In-Reply-To: <537020@nixpkgs.nixlore.dev>
-References: <537020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwhspr-rs: 0.3.31 -> 0.3.32
+Date: Tue, 14 Jul 2026 01:56:30 +0000
+Message-ID: <536958.c4964650820@nixpkgs.nixlore.dev>
+In-Reply-To: <536958@nixpkgs.nixlore.dev>
+References: <536958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537020#issuecomment-4959993981
-X-GitHub-Login: neila-a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536958#issuecomment-4964650820
+X-GitHub-Login: CodeF53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I didn't find the package _glfw3-minecraft_, I have already been trapped and haven't played Minecraft for several days...
+@NixOS/nixpkgs-merge-bot merge
