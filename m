@@ -1,49 +1,46 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchutils: 0.1.0-unstable-2021-03-16 -> 0.1.0-unstable-2025-06-23 (and fix version scheme)
-Date: Tue, 14 Jul 2026 18:09:24 +0000
-Message-ID: <541898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchutils: fix version scheme
+Date: Tue, 14 Jul 2026 18:09:25 +0000
+Message-ID: <541898.patch.a04524c9eac8@nixpkgs.nixlore.dev>
+In-Reply-To: <541898@nixpkgs.nixlore.dev>
+References: <541898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541898/commits/a04524c9eac8ce7f84256090dc430592b1b11205
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix version scheme per #541820, and upgrade package to latest version.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541898
-base-commit: 13d18f03e3944e3ca1af9d8110c27c69c848bc1d
+ pkgs/by-name/fe/fetchutils/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fe/fetchutils/package.nix b/pkgs/by-name/fe/fetchutils/package.nix
+index 6cb10e601254..24738406e8fa 100644
+--- a/pkgs/by-name/fe/fetchutils/package.nix
++++ b/pkgs/by-name/fe/fetchutils/package.nix
+@@ -6,9 +6,9 @@
+   scdoc,
+ }:
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "fetchutils";
+-  version = "unstable-2021-03-16";
++  version = "0.1.0-unstable-2021-03-16";
+ 
+   src = fetchFromGitHub {
+     owner = "kiedtl";
+@@ -33,9 +33,9 @@ stdenvNoCC.mkDerivation {
+ 
+   meta = {
+     description = "Collection of small shell utilities to fetch system information";
+-    homepage = "https://github.com/lptstr/fetchutils";
++    homepage = "https://github.com/kiedtl/fetchutils";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ moni ];
+   };
+-}
++})
