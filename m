@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcluster: 0.35.1 -> 0.38.0
-Date: Tue, 14 Jul 2026 04:03:37 +0000
-Message-ID: <541681.patch.05739d822eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <541681@nixpkgs.nixlore.dev>
-References: <541681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-artwork.wallpapers: add KDE Plasma 6 support
+Date: Tue, 14 Jul 2026 04:03:50 +0000
+Message-ID: <541677.c4965277281@nixpkgs.nixlore.dev>
+In-Reply-To: <541677@nixpkgs.nixlore.dev>
+References: <541677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541681/commits/05739d822eb52b9ede8bf79bf4393f45659621d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541677#issuecomment-4965277281
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vc/vcluster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> this PR rebuilds all NixOS tests
 
-diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
-index d6bc77105e74..3651678f3ba8 100644
---- a/pkgs/by-name/vc/vcluster/package.nix
-+++ b/pkgs/by-name/vc/vcluster/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vcluster";
--  version = "0.35.1";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = "vcluster";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-31PGY6x+D0QJCS8VyTPS2AVEB/aw1hV/miijsqwpALI=";
-+    hash = "sha256-EyYPItwqY+91k8vFD6FO7WC7gU6NHC7VvkoIWOJDLA8=";
-   };
- 
-   vendorHash = null;
+I don't see ***how*** this could reasonably be the case. I can switch this to target the staging branch if a maintainer asks for it, but for now, I'm leaving this alone.
