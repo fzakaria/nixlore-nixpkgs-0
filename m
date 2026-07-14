@@ -1,32 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] domoticz: 2024.7 ->2026.2-unstable-2026-07-09 + add lenny as maintainer
-Date: Mon, 13 Jul 2026 23:55:47 +0000
-Message-ID: <539060.c4963991733@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 00:01:46 +0000
+Message-ID: <539060.merged.1783987306@nixpkgs.nixlore.dev>
 In-Reply-To: <539060@nixpkgs.nixlore.dev>
 References: <539060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539060#issuecomment-4963991733
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539060
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539060`
-Commit: `db491cd7129a237b070a65fe26e17865a7bb1ff3`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- domoticz
-- nixpkgs-manual
+Merged into master as a78974e44f3a180c4e89298b7eb69766975bdb82.
