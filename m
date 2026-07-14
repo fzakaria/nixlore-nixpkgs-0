@@ -1,34 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.python-robock: disable failing test
-Date: Tue, 14 Jul 2026 15:39:40 +0000
-Message-ID: <541843.patch.f6730c976a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.pyprobeplus: fix version metadata
+Date: Tue, 14 Jul 2026 15:39:41 +0000
+Message-ID: <541843.patch.6214bad005a3@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/f6730c976a144600d7109b0dd1c34e14b82b0559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/6214bad005a3f1274fcf824ccd2fe995b97817d0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-roborock/default.nix | 5 +++++
+ pkgs/development/python-modules/pyprobeplus/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index b6a949eb1c7f..30d110bffd14 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -73,6 +73,11 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+diff --git a/pkgs/development/python-modules/pyprobeplus/default.nix b/pkgs/development/python-modules/pyprobeplus/default.nix
+index 2e95175f44a3..33e7774f7a35 100644
+--- a/pkgs/development/python-modules/pyprobeplus/default.nix
++++ b/pkgs/development/python-modules/pyprobeplus/default.nix
+@@ -19,6 +19,11 @@ buildPythonPackage rec {
+     hash = "sha256-CJbQs0xZHdXNPX71G1KrrHHV58gXaQsUHGcX9P8E+iY=";
+   };
  
-+  disabledTests = [
-+    # url mocking mismatch, probably due to yarl update
-+    "test_url_cycling"
-+  ];
++  postPatch = ''
++    substituteInPlace pyprobeplus/__init__.py \
++      --replace-fail "1.0.1" "${version}"
++  '';
 +
-   __darwinAllowLocalNetworking = true;
+   build-system = [ setuptools ];
  
-   pythonImportsCheck = [ "roborock" ];
+   dependencies = [
