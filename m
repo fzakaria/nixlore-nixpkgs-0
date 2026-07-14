@@ -1,49 +1,52 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.rapid: patch bounds
-Date: Tue, 14 Jul 2026 16:58:32 +0000
-Message-ID: <541874.patch.54112f9a6b09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages: regenerate package set based on current config
+Date: Tue, 14 Jul 2026 16:58:33 +0000
+Message-ID: <541874.patch.1c3465fcb7b3@nixpkgs.nixlore.dev>
 In-Reply-To: <541874@nixpkgs.nixlore.dev>
 References: <541874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541874/commits/54112f9a6b09296ae48448e952ec7c5d1befe15e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541874/commits/1c3465fcb7b3587065cbc725c261fcdd1c8e15ea
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ .../configuration-hackage2nix/transitive-broken.yaml           | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix          | 3 +--
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c402f48e86a2..a114d3095ca9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3050,6 +3050,13 @@ with haskellLib;
-       + "/libssh2";
-   } super.libssh2;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index faec34138c29..63b237caff35 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -677,6 +677,7 @@ dont-distribute-packages:
+  - datafix
+  - dataflow
+  - dataframe
++ - dataframe-huggingface
+  - dataframe-lazy
+  - dataframe-parquet
+  - dataframe-parquet-th
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 03c6be9366f7..9928bce2c781 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -186510,6 +186510,7 @@ self: {
+       testHaskellDepends = [ base ];
+       description = "Read Parquet datasets from HuggingFace into dataframes";
+       license = lib.meta.getLicenseFromSpdxId "MIT";
++      hydraPlatforms = lib.platforms.none;
+     }
+   ) { };
  
-+  # 2026-07-14: Hackage release is outdated: https://github.com/eyeinsky/rapid/pull/2
-+  rapid = appendPatch (fetchpatch {
-+    name = "bump-bounds.patch";
-+    url = "https://github.com/eyeinsky/rapid/commit/a441461859d5e28508980707205db13ba9b53161.patch";
-+    sha256 = "sha256-WYtys6Bblr7VDagUGHB5ujzscsSu5WxoIlZQSBQw/hc=";
-+  }) super.rapid;
-+
-   # 2025-8-19: dontCheck because of: https://github.com/ucsd-progsys/liquid-fixpoint/issues/760
-   # i.e. tests assume existence of .git and also fail for some versions of CVC5,
-   # including the current one in nixpkgs.
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index cf14b8c9e10a..8fcec10d0a40 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5232,7 +5232,6 @@ broken-packages:
-   - Range # failure in job https://hydra.nixos.org/build/233235824 at 2023-09-02
-   - rangemin # failure in job https://hydra.nixos.org/build/233244031 at 2023-09-02
-   - rank-product # failure in job https://hydra.nixos.org/build/233239589 at 2023-09-02
--  - rapid # failure in job https://hydra.nixos.org/build/307521428 at 2025-09-19
-   - rapid-term # failure in job https://hydra.nixos.org/build/233251731 at 2023-09-02
-   - Rasenschach # failure in job https://hydra.nixos.org/build/234445901 at 2023-09-13
-   - rating-chgk-info # failure in job https://hydra.nixos.org/build/233598034 at 2023-09-02
+@@ -576232,8 +576233,6 @@ self: {
+       ];
+       description = "Hot reload and reload-surviving values with GHCi";
+       license = lib.licenses.bsd3;
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
