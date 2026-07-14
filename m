@@ -1,158 +1,125 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] navidromePlugins.lyrics-plugin: init at 8.1.0
-Date: Tue, 14 Jul 2026 14:32:24 +0000
-Message-ID: <541813.patch.87900bbdf205@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos.navidrome: introduce manual page
+Date: Tue, 14 Jul 2026 14:32:25 +0000
+Message-ID: <541813.patch.07acb491aa2d@nixpkgs.nixlore.dev>
 In-Reply-To: <541813@nixpkgs.nixlore.dev>
 References: <541813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813/commits/87900bbdf205245a44ab70371a09c845c49385de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813/commits/07acb491aa2da841d1cad719772ddb18b84bf222
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/navidrome.nix                     |  3 ++
- pkgs/by-name/na/navidrome/plugins/README.md   |  5 ++
- .../navidrome/plugins/build-rust-plugin.nix   | 51 +++++++++++++++++++
- .../plugins/lyrics-plugin/package.nix         | 28 ++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 5 files changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
- create mode 100644 pkgs/by-name/na/navidrome/plugins/lyrics-plugin/package.nix
+ nixos/doc/manual/redirects.json            | 15 ++++++
+ nixos/modules/services/audio/navidrome.md  | 59 ++++++++++++++++++++++
+ nixos/modules/services/audio/navidrome.nix |  2 +
+ 3 files changed, 76 insertions(+)
+ create mode 100644 nixos/modules/services/audio/navidrome.md
 
-diff --git a/nixos/tests/navidrome.nix b/nixos/tests/navidrome.nix
-index 133ad83fa213..b2045ee82456 100644
---- a/nixos/tests/navidrome.nix
-+++ b/nixos/tests/navidrome.nix
-@@ -8,9 +8,12 @@
-       services.navidrome = {
-         enable = true;
-         plugins = with pkgs.pkgsCross.wasi32.navidromePlugins; [
-+          # basic go plugin
-           listenbrainz-daily-playlist
-           # uses bundleName instead of pname
-           apple-music
-+          # rust plugin
-+          lyrics-plugin
-         ];
-         settings = {
-           # Disables all external network connections
-diff --git a/pkgs/by-name/na/navidrome/plugins/README.md b/pkgs/by-name/na/navidrome/plugins/README.md
-index 9928ad3771d9..c418582112e2 100644
---- a/pkgs/by-name/na/navidrome/plugins/README.md
-+++ b/pkgs/by-name/na/navidrome/plugins/README.md
-@@ -24,3 +24,8 @@ makes the documentation of a particular plugin easier to follow.
- 
- This builder uses the standard `buildGoModule` under the hood (from within the
- wasi arch's `callPackage`).
-+
-+### `buildNavidromeRustPlugin`
-+
-+This builder uses the standard `buildRustPackage` under the hood (from within the
-+wasi arch's `callPackage`).
-diff --git a/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 57c6a731ac68..95d6c1976494 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -146,6 +146,21 @@
+   "module-services-mautrix-discord-troubleshooting": [
+     "index.html#module-services-mautrix-discord-troubleshooting"
+   ],
++  "module-services-navidrome": [
++    "index.html#module-services-navidrome"
++  ],
++  "module-services-navidrome-basic-usage": [
++    "index.html#module-services-navidrome-basic-usage"
++  ],
++  "module-services-navidrome-configuration-options": [
++    "index.html#module-services-navidrome-configuration-options"
++  ],
++  "module-services-navidrome-plugins": [
++    "index.html#module-services-navidrome-plugins"
++  ],
++  "module-services-navidrome-secrets": [
++    "index.html#module-services-navidrome-secrets"
++  ],
+   "module-services-onedrive": [
+     "index.html#module-services-onedrive"
+   ],
+diff --git a/nixos/modules/services/audio/navidrome.md b/nixos/modules/services/audio/navidrome.md
 new file mode 100644
-index 000000000000..b7eea3022d00
+index 000000000000..5ec4083d6b6b
 --- /dev/null
-+++ b/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
-@@ -0,0 +1,51 @@
++++ b/nixos/modules/services/audio/navidrome.md
+@@ -0,0 +1,59 @@
++# Navidrome {#module-services-navidrome}
++
++[Navidrome](https://www.navidrome.org/) is an open source web-based music collection server and streamer.
++
++## Basic usage {#module-services-navidrome-basic-usage}
++
++A minimal configuration with an existing music directory looks like this:
++```nix
 +{
-+  rustPlatform,
-+  lib,
-+  lld,
-+  zip,
-+  navidrome,
-+  navidromePluginInstallHook,
-+}:
-+lib.extendMkDerivation {
-+  constructDrv = rustPlatform.buildRustPackage;
-+
-+  excludeDrvArgNames = [
-+    "meta"
-+    "passthru"
-+  ];
-+
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      pname,
-+      version,
-+      src,
-+      cargoHash,
-+      meta,
-+      env ? { },
-+      passthru ? { },
-+      ...
-+    }@args:
-+    {
-+      __structuredAttrs = true;
-+      nativeBuildInputs = [
-+        lld
-+        navidromePluginInstallHook
-+      ];
-+
-+      env = {
-+        RUSTFLAGS = "-C linker=wasm-ld";
-+      }
-+      // env;
-+
-+      passthru = {
-+        isNavidromePlugin = true;
-+      }
-+      // passthru;
-+
-+      meta = meta // {
-+        platforms = lib.platforms.wasi;
-+        maintainers = navidrome.meta.maintainers ++ meta.maintainers or [ ];
-+      };
++  services.navidrome = {
++    enable = true;
++    settings = {
++      # This folder will be mounted with BindReadOnlyPaths
++      MusicFolder = "/mnt/share/music";
 +    };
++  };
 +}
-diff --git a/pkgs/by-name/na/navidrome/plugins/lyrics-plugin/package.nix b/pkgs/by-name/na/navidrome/plugins/lyrics-plugin/package.nix
-new file mode 100644
-index 000000000000..f274ed3130ad
---- /dev/null
-+++ b/pkgs/by-name/na/navidrome/plugins/lyrics-plugin/package.nix
-@@ -0,0 +1,28 @@
++```
++
++This will start the Navidrome service on the default port (`4533`) and start
++scanning your music folder to build the library.
++
++## Configuration Options {#module-services-navidrome-configuration-options}
++
++Navidrome's documentation lists all the [available
++options](https://www.navidrome.org/docs/usage/configuration/options/#available-options)
++for configuring your service. The `services.navidrome.settings` option generates
++a JSON file which should serve for nearly all the options. Some defaults are
++already in place in the module (such as opting out of [Anonymous Data
++Collection](https://www.navidrome.org/docs/usage/admin/insights/)) be sure to
++consult the defaults for more information.
++
++## Secrets {#module-services-navidrome-secrets}
++
++You may have some secret values that you do not want exposed in the Nix store.
++Most configuration values in Navidrome have Environment Variable alternatives
++(start with `ND_` see the docs for more). Create a secret file and set
++`services.navidrome.environmentFile` with the path, Navidrome's systemd unit
++will source this before launching.
++
++## Plugins {#module-services-navidrome-plugins}
++
++Navidrome supports externally created
++[plugins](https://www.navidrome.org/docs/usage/features/plugins/). Some of these
++already exist in Nixpkgs and builders exist for Rust (`pkgs.buildNavidromeRustPlugin`) and Go (`pkgs.buildNavidromeGoPlugin`). Plugins are compiled to WASM so you must reference them using `pkgsCross` instead of directly from `pkgs`, like so: `pkgs.pkgsCross.wasi32.navidromePlugins.<name>`. An example of adding plugins to a Navidrome configuration is as follows:
++```nix
 +{
-+  lib,
-+  fetchFromGitHub,
-+  buildNavidromeRustPlugin,
-+}:
-+
-+buildNavidromeRustPlugin (finalAttrs: {
-+  pname = "lyrics-plugin";
-+  bundleName = "nd-lyrics";
-+  version = "8.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "J0R6IT0";
-+    repo = "navidrome-lyrics-plugin";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VSy8W1kkAIk+xidd7fCMmhlvnadF7vXOPRtPNNMXu3s=";
++  services.navidrome = {
++    enable = true;
++    plugins = with pkgs.pkgsCross.wasi32.navidromePlugins; [
++      listenbrainz-daily-playlist
++      lyrics-plugin
++    ];
++    settings = {
++      MusicFolder = "/mnt/share/music";
++    };
 +  };
-+
-+  cargoHash = "sha256-TWI0u0oXj4/OdsXut2HXitGt0UmBcUUfOfhR1pkgW54=";
-+
-+  meta = {
-+    changelog = "https://github.com/J0R6IT0/navidrome-lyrics-plugin/releases/tag/v${finalAttrs.version}";
-+    description = "Fetches lyrics from various sources";
-+    homepage = "https://github.com/J0R6IT0/navidrome-lyrics-plugin";
-+    license = lib.licenses.gpl3Only;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adcd9e5a93a3..b0a6ef09d15a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2312,6 +2312,8 @@ with pkgs;
++}
++```
+diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+index 3f184dc1dd82..c744df6d2323 100644
+--- a/nixos/modules/services/audio/navidrome.nix
++++ b/nixos/modules/services/audio/navidrome.nix
+@@ -236,6 +236,8 @@ in
  
-   buildNavidromeGoPlugin = callPackage ../by-name/na/navidrome/plugins/build-go-plugin.nix { };
- 
-+  buildNavidromeRustPlugin = callPackage ../by-name/na/navidrome/plugins/build-rust-plugin.nix { };
+       networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.settings.Port ];
+     };
 +
-   navidromePlugins = recurseIntoAttrs (
-     lib.makeExtensible (
-       self:
++  meta.doc = ./navidrome.md;
+   meta.maintainers = with maintainers; [
+     fsnkty
+     tebriel
