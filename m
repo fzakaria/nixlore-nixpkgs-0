@@ -1,27 +1,23 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciiquarium-transparent: 1.4 -> 1.6
-Date: Tue, 14 Jul 2026 19:18:32 +0000
-Message-ID: <541724.c4973048414@nixpkgs.nixlore.dev>
-In-Reply-To: <541724@nixpkgs.nixlore.dev>
-References: <541724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: use nodejs-slim_22
+Date: Tue, 14 Jul 2026 19:18:55 +0000
+Message-ID: <541566.rc3581969378@nixpkgs.nixlore.dev>
+In-Reply-To: <541566.rc3581209283@nixpkgs.nixlore.dev>
+References: <541566@nixpkgs.nixlore.dev> <541566.rc3581209283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541724#issuecomment-4973048414
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541566#discussion_r3581969378
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ma/matrix-appservice-irc/package.nix b/pkgs/by-name/ma/matrix-appservice-irc/package.nix
+> @@ -42,7 +42,7 @@ stdenv.mkDerivation {
+>  
+>    nativeBuildInputs = [
+>      fixup-yarn-lock
+> -    nodejs-slim
+> +    nodejs-slim_22
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541724`
-Commit: `d3d63aaad3741aa6f16427efe410e7685e1398fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asciiquarium-transparent
+Yeah, finding that issue was a bit weird though since it states that it breaks on 22 which I don't agree with as it works on 22 but breaks on 24.
