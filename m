@@ -1,32 +1,33 @@
-From: "Yohann Boniface" <edhyjox@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ams: move to SRI-hash
-Date: Tue, 14 Jul 2026 17:02:44 +0000
-Message-ID: <541876.patch.df1ec056f55d@nixpkgs.nixlore.dev>
-In-Reply-To: <541876@nixpkgs.nixlore.dev>
-References: <541876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] osquery: 5.23.0 -> 5.23.1
+Date: Tue, 14 Jul 2026 17:02:46 +0000
+Message-ID: <541864.r4696724549@nixpkgs.nixlore.dev>
+In-Reply-To: <541864@nixpkgs.nixlore.dev>
+References: <541864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541876/commits/df1ec056f55d025247801bc0a8185b6afb39ef7b
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541864#pullrequestreview-4696724549
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Harinn <prinn.dev@pm.me>
----
- pkgs/by-name/am/ams/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/am/ams/package.nix b/pkgs/by-name/am/ams/package.nix
-index 7439111a50f8..a75d0e1e7cd3 100644
---- a/pkgs/by-name/am/ams/package.nix
-+++ b/pkgs/by-name/am/ams/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchgit {
-     url = "https://git.code.sf.net/p/alsamodular/ams.git";
--    sha256 = "0qdyz5llpa94f3qx1xi1mz97vl5jyrj1mqff28p5g9i5rxbbk8z9";
-+    hash = "sha256-6aO5Vs8lplcuEs7hGmT2stB90q8h9tDxcCSpS2n5vmE=";
-     tag = "Release-${finalAttrs.version}";
-   };
- 
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541864 --additional-package osquery.tests`
+Commit: `b5ab975f836dbf1c9a0dbd9f197fae6353dbd658`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osquery
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
