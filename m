@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bthome-ble: 3.23.4 -> 3.23.5
-Date: Tue, 14 Jul 2026 21:05:04 +0000
-Message-ID: <541714.merged.1784063104@nixpkgs.nixlore.dev>
-In-Reply-To: <541714@nixpkgs.nixlore.dev>
-References: <541714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: 0.9.0 -> 0.9.1
+Date: Tue, 14 Jul 2026 21:08:03 +0000
+Message-ID: <541930.merged.1784063283@nixpkgs.nixlore.dev>
+In-Reply-To: <541930@nixpkgs.nixlore.dev>
+References: <541930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541714
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d50deabb34c2451418247eec5c26f047c47402fc.
+Merged into master as 4bda6a49b912b7c9d660d34d7cb886170e2c7e13.
