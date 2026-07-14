@@ -1,42 +1,34 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] angle: add riscv64-linux support
-Date: Tue, 14 Jul 2026 17:08:10 +0000
-Message-ID: <541878.patch.e5267851e8dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] libuv: fix riscv64-linux build
+Date: Tue, 14 Jul 2026 17:08:11 +0000
+Message-ID: <541878.patch.493608d8a88e@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/e5267851e8ddff318acb4c0ea087a85265f8724a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/493608d8a88e229dc0bec442e3514dc187412fe4
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5e3ebaefd56aa0de33c63d3596458bb89189647)
+(cherry picked from commit cd38ee6784e7cd8c785c5dcd2fe42b10aa70bbc1)
 ---
- pkgs/by-name/an/angle/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libuv/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/an/angle/package.nix b/pkgs/by-name/an/angle/package.nix
-index a7920e4b0e94..97dbd2b1ee73 100644
---- a/pkgs/by-name/an/angle/package.nix
-+++ b/pkgs/by-name/an/angle/package.nix
-@@ -26,6 +26,7 @@ let
-   triplet = lib.getAttr arch {
-     "x86_64" = "x86_64-unknown-linux-gnu";
-     "aarch64" = "aarch64-unknown-linux-gnu";
-+    "riscv64" = "riscv64-unknown-linux-gnu";
-   };
- 
-   clang = symlinkJoin {
-@@ -98,6 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # On darwin during linking:
-     # clang++: error: argument unused during compilation: '-stdlib=libc++'
-     "treat_warnings_as_errors=false"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
-+    # Force clang on riscv64 because default gcc toolchain is unavailable.
-+    "is_clang=true"
-   ];
- 
-   patches = [
+diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
+index 187b1ed148c7..e4a48ee8cd04 100644
+--- a/pkgs/by-name/li/libuv/package.nix
++++ b/pkgs/by-name/li/libuv/package.nix
+@@ -129,6 +129,10 @@ stdenv.mkDerivation (finalAttrs: {
+         # https://github.com/libuv/libuv/issues/1871
+         "shutdown_close_pipe"
+       ]
++      ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
++        # Aborts (SIGABRT, exit 134)
++        "poll_nested_epoll"
++      ]
+       ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+         # ENETUNREACH when performed in jailed build env
+         "tcp_connect"
