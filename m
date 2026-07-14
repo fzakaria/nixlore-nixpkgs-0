@@ -1,20 +1,21 @@
-From: "erics118" <erics118@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-sbx: fix the update script, 0.34.0 -> 0.37.0
-Date: Tue, 14 Jul 2026 04:35:56 +0000
-Message-ID: <541547.rc3576045393@nixpkgs.nixlore.dev>
-In-Reply-To: <541547.patch.a53373268680@nixpkgs.nixlore.dev>
-References: <541547@nixpkgs.nixlore.dev> <541547.patch.a53373268680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xset: 1.2.5 -> 1.2.6
+Date: Tue, 14 Jul 2026 04:37:32 +0000
+Message-ID: <541096.r4690874114@nixpkgs.nixlore.dev>
+In-Reply-To: <541096@nixpkgs.nixlore.dev>
+References: <541096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541547#discussion_r3576045393
-X-GitHub-Login: erics118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541096#pullrequestreview-4690874114
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
-> @@ -14,27 +14,30 @@
->    versionCheckHook,
->    nix-update-script,
+Approved.
 
-We can remove this now that it's unused
+Built locally it looks fine I see from changelog. I will need to keep an eye on build with Meson. That's for another day this bump is good
+
+I also added PR #541688 to get xsetroot as well
+
+Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
