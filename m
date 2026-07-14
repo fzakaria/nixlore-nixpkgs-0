@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmdoc: 0.20.0 -> 0.21.0
-Date: Tue, 14 Jul 2026 14:16:39 +0000
-Message-ID: <541807.patch.300c8299e1b4@nixpkgs.nixlore.dev>
-In-Reply-To: <541807@nixpkgs.nixlore.dev>
-References: <541807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
+Date: Tue, 14 Jul 2026 14:17:49 +0000
+Message-ID: <541746.rc3579770903@nixpkgs.nixlore.dev>
+In-Reply-To: <541746.rc3579519004@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev> <541746.rc3579519004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541807/commits/300c8299e1b4892abdfa78680613c58667fc3e45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3579770903
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mm/mmdoc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+> @@ -471,6 +475,14 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +      with-metasync-only = beets.override {
+> +        disableAllPlugins = true;
+> +        pluginOverrides.metasync.enable = true;
+> +      };
+> +      with-tidal-only = beets.override {
+> +        disableAllPlugins = true;
+> +        pluginOverrides.tidal.enable = true;
+> +      };
 
-diff --git a/pkgs/by-name/mm/mmdoc/package.nix b/pkgs/by-name/mm/mmdoc/package.nix
-index dd09c19978ec..c9e678bdb646 100644
---- a/pkgs/by-name/mm/mmdoc/package.nix
-+++ b/pkgs/by-name/mm/mmdoc/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mmdoc";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "ryantm";
-     repo = "mmdoc";
-     rev = finalAttrs.version;
--    hash = "sha256-NS8i5xvCwq0pSdfxnaxnpuwmDAkfH6Tkc4N2F6aGvWY=";
-+    hash = "sha256-GxGYW10GZvDzeeKy9U9iyGvfN3IM/A/pnQivx8xXhHI=";
-   };
- 
-   nativeBuildInputs = [
+@doronbehar thanks for the review.
+
+As requested I splitted the commit to have a separate one for adding maintainer.
+About adding the tests, I understand the trade-off but I believe adding is the only way to catch such problems.
