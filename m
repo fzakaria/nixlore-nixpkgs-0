@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prismlauncher: 11.0.2 -> 11.0.3
-Date: Tue, 14 Jul 2026 04:11:32 +0000
-Message-ID: <541683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: 11.0.2 -> 11.0.3
+Date: Tue, 14 Jul 2026 04:11:33 +0000
+Message-ID: <541683.patch.09058f4d2844@nixpkgs.nixlore.dev>
+In-Reply-To: <541683@nixpkgs.nixlore.dev>
+References: <541683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541683/commits/09058f4d2844723d7791fcc83f7480d4b2b61102
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/PrismLauncher/PrismLauncher/compare/11.0.2...11.0.3
 
 Changelog: https://github.com/PrismLauncher/PrismLauncher/releases/tag/11.0.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541683
-base-commit: 222f8888242d18c30d284f1bb6a2e1bea43b9d76
+ pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+index ded8fff6818d..b5ffa065ab24 100644
+--- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
++++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prismlauncher-unwrapped";
+-  version = "11.0.2";
++  version = "11.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "PrismLauncher";
+     repo = "PrismLauncher";
+     tag = finalAttrs.version;
+-    hash = "sha256-GvAfrZxQSlBnCJ59nvK87jDTVo60D8n25K42SokE1q8=";
++    hash = "sha256-0o31pLKnYY0mulLrZKzZtaTPzCviGsgCnEcBt0Y/aG4=";
+   };
+ 
+   postUnpack = ''
