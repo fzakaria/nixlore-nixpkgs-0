@@ -1,41 +1,127 @@
 From: "Ali Heydari" <aliheidary1381@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] patool: refactor
-Date: Tue, 14 Jul 2026 13:04:53 +0000
-Message-ID: <541791.patch.e3eda6eed60c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] rkward: init at 0.8.3
+Date: Tue, 14 Jul 2026 13:04:54 +0000
+Message-ID: <541791.patch.eca3fb0121c1@nixpkgs.nixlore.dev>
 In-Reply-To: <541791@nixpkgs.nixlore.dev>
 References: <541791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/e3eda6eed60c8aaaa92fba6d690bbc5dcfa67f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/eca3fb0121c144634d50475005771df22556aa56
 X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/patool/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/rk/rkward/package.nix | 102 +++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/rk/rkward/package.nix
 
-diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
-index 72015ea22c5d..530bcae60427 100644
---- a/pkgs/development/python-modules/patool/default.nix
-+++ b/pkgs/development/python-modules/patool/default.nix
-@@ -77,6 +77,18 @@ buildPythonPackage rec {
-     "test_7z_file"
-     "test_7za_file"
-     "test_p7azip"
-+    "test_py_tarfile_bz2"
-+    "test_py_tarfile_bz2_file"
-+    "test_tar_bz2"
-+    "test_tar_bz2_file"
-+    "test_tar_lzip"
-+    "test_tar_lzma"
-+    "test_tar_xz"
-+    "test_tar_xz_file"
-+    "test_tar_lzma"
-+    "test_tar_xz"
-+    "test_mime_file"
-+    "test_mime_file_bzip"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_ar" ];
- 
+diff --git a/pkgs/by-name/rk/rkward/package.nix b/pkgs/by-name/rk/rkward/package.nix
+new file mode 100644
+index 000000000000..db64caa8c1f8
+--- /dev/null
++++ b/pkgs/by-name/rk/rkward/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  cmake,
++  pkg-config,
++  gettext,
++  rWrapper,
++  rPackages,
++  pandoc,
++  kdePackages,
++  qt6,
++  kdsingleapplication,
++  shared-mime-info,
++  rEnv ? rWrapper.override {
++    packages = with rPackages; [
++      R2HTML
++      rmarkdown
++    ];
++  },
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rkward";
++  version = "0.8.3";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/rkward/${version}/rkward-${version}.tar.gz";
++    hash = "sha256-QNKmtt3HfLImzNlwNzUCNcoS06Qi8xsfmuPAG+Qn9eU=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    kdePackages.extra-cmake-modules
++    gettext
++    kdePackages.kdoctools
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    rEnv
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtwebengine
++    qt6.qtwebview
++    qt6.qtsvg
++    kdePackages.breeze-icons
++    kdePackages.karchive
++    kdePackages.kcompletion
++    kdePackages.kconfig
++    kdePackages.kconfigwidgets
++    kdePackages.kcoreaddons
++    kdePackages.kcrash
++    kdePackages.ki18n
++    kdePackages.kio
++    kdePackages.kjobwidgets
++    kdePackages.knotifications
++    kdePackages.kparts
++    kdePackages.kservice
++    kdePackages.ktexteditor
++    kdePackages.kwidgetsaddons
++    kdePackages.kwindowsystem
++    kdePackages.kxmlgui
++    kdsingleapplication
++    shared-mime-info
++  ];
++
++  cmakeFlags = [
++    "-DDLOPEN_RLIB=OFF"
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [ pandoc ]}"
++    # Also missing KBibTeX as runtime dep, but it's deprecated in NixOS
++  ];
++
++  meta = with lib; {
++    description = "Easily extensible and easy-to-use IDE/GUI for R";
++    longDescription = ''
++      RKWard aims to become an easy to use, transparent frontend to R,
++      a powerful system for statistical computation and graphics.
++      Besides a convenient GUI for the most important statistical functions,
++      future versions will also provide seamless integration with an office-suite.
++    '';
++    homepage = "https://rkward.kde.org/";
++    license = with licenses; [
++      gpl2Plus
++      lgpl21Plus
++      mit
++      bsd3
++      cc0
++      fdl12Only
++    ];
++    maintainers = [ maintainers.aliheidary1381 ];
++    mainProgram = "rkward";
++    platforms = platforms.linux;
++  };
++}
