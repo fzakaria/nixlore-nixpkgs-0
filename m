@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.35.2 -> 5.4.1
-Date: Tue, 14 Jul 2026 06:27:38 +0000
-Message-ID: <539076.c4966051465@nixpkgs.nixlore.dev>
-In-Reply-To: <539076@nixpkgs.nixlore.dev>
-References: <539076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-test-rs: 3.0.1 -> 3.2.0
+Date: Tue, 14 Jul 2026 07:47:52 +0000
+Message-ID: <539075.c4966619942@nixpkgs.nixlore.dev>
+In-Reply-To: <539075@nixpkgs.nixlore.dev>
+References: <539075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539076#issuecomment-4966051465
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539075#issuecomment-4966619942
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/acme gentle ping when you have time. This updates `lego` to 5.2.2 and adapts `security.acme`; GitHub Actions and `no PR failures` are green.
+Pushed 3.2.0, which fixes testing for package which require 0.19.1
