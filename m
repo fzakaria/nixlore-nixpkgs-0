@@ -1,27 +1,55 @@
-From: "dotboris" <dotboris@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grimmory: init at 3.3.0, nixos/grimmory: init module, nixos/tests/grimmory: init tests
-Date: Mon, 13 Jul 2026 20:24:09 +0000
-Message-ID: <540077.rc3573889110@nixpkgs.nixlore.dev>
-In-Reply-To: <540077.patch.7f63c4adb539@nixpkgs.nixlore.dev>
-References: <540077@nixpkgs.nixlore.dev> <540077.patch.7f63c4adb539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.6.4 -> 26.7.0
+Date: Tue, 14 Jul 2026 03:02:52 +0000
+Message-ID: <540099.c4964989875@nixpkgs.nixlore.dev>
+In-Reply-To: <540099@nixpkgs.nixlore.dev>
+References: <540099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540077#discussion_r3573889110
-X-GitHub-Login: dotboris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540099#issuecomment-4964989875
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grimmory.nix b/nixos/modules/services/web-apps/grimmory.nix
-> @@ -0,0 +1,289 @@
-> [...]
-> +
-> +    users.groups.${cfg.group} = { };
-> +
-> +    systemd.tmpfiles.rules = [
-> +      "d ${cfg.dataDir} 0700 ${cfg.user} ${cfg.group} -"
-> +      "d ${cfg.booksDir} 0700 ${cfg.user} ${cfg.group} -"
-> +      "d ${cfg.bookdropDir} 0700 ${cfg.user} ${cfg.group} -"
-> +    ];
+## :white_check_mark: `nixpkgs-review` result
 
-suggestion: you might want to only include default values here. What if a user wants to configure a custom bookdrop directory and change its permissions? With this setup I don't believe it's possible. I'm giving this example because that's what I would do. I would put the bookdrop dir somewhere in /srv/bookdrop and have that setup so that it's owned by copyparty for file uploading and management while still accessible to grimmory to read and clean up.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 540099`
+Commit: [`2feb8804f34eab8e0647d860d8f442794826b723`](https://github.com/NixOS/nixpkgs/commit/2feb8804f34eab8e0647d860d8f442794826b723) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2feb8804f34eab8e0647d860d8f442794826b723..pull/540099/head))
+Merge: [`7623f1aa66e984bdb53817adb715815325f0cd44`](https://github.com/NixOS/nixpkgs/commit/7623f1aa66e984bdb53817adb715815325f0cd44)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/29302360293/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- keycloak
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- keycloak
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- keycloak
+- nixpkgs-manual
