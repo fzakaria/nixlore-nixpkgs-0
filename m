@@ -1,57 +1,335 @@
-From: "accelbread" <accelbread@users.noreply.github.com>
+From: "Archit Gupta" <archit@accelbread.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] makeBinaryWrapper: fix read past NUL
-Date: Tue, 14 Jul 2026 02:00:08 +0000
-Message-ID: <541658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeBinaryWrapper: fix out-of-date test C files
+Date: Tue, 14 Jul 2026 02:00:09 +0000
+Message-ID: <541658.patch.22b9c0ac0e0d@nixpkgs.nixlore.dev>
+In-Reply-To: <541658@nixpkgs.nixlore.dev>
+References: <541658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541658/commits/22b9c0ac0e0da5317cdfc2f0036ab6319ce5aec0
 X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a bug in makeBinaryWrapper which corrupts path-like environment variables when using the prefix option and the path had an existing duplicate element in the last element. In this case the nul byte is skipped and the value is overread (likely into the next element).
-
-This bug causes issues as env vars intended values get concatenated with neighboring values.
-
-On my system this causes Gstreamer directories to be appended onto GIO modules path. This causes every GIO application to dlload all gstreamer modules, creating a flood of error logs, and also running initialization code in each of those modules.
-
-This was also interesting to debug as the env variables passed to the program look completely correct since they are corrupted by makeBinaryWrapper; observing what pam outputs or what gets passed to the program look correct. This allows manipulating path-like env vars such that they appear different to the application executing the program and the actual program under the wrapper.
-
-The makeBinaryWrapper tests were also failing (at least since the commit that introduced the above bug), so I have updated those tests to work as a separate commit before my change, and updated them as needed as part of the change commit. I also added a new test for this case.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541658
-base-commit: 2d30873d63e595b4128ae4a16e394c32fb432aa6
+ .../combination/combination.c                 | 83 +++++++++++++++----
+ .../overlength-strings/overlength-strings.c   | 52 ++++++++++--
+ pkgs/test/make-binary-wrapper/prefix/prefix.c | 52 ++++++++++--
+ pkgs/test/make-binary-wrapper/suffix/suffix.c | 54 ++++++++++--
+ 4 files changed, 206 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/test/make-binary-wrapper/combination/combination.c b/pkgs/test/make-binary-wrapper/combination/combination.c
+index 8ce8a4722a0b..ae90263c45a5 100644
+--- a/pkgs/test/make-binary-wrapper/combination/combination.c
++++ b/pkgs/test/make-binary-wrapper/combination/combination.c
+@@ -3,31 +3,86 @@
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <stdio.h>
++#include <string.h>
+ 
+ #define assert_success(e) do { if ((e) < 0) { perror(#e); abort(); } } while (0)
+ 
++int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
++  unsigned long sep_len = strlen(sep);
++
++  // Check left side (if not at start)
++  if (env != ptr) {
++    if (ptr - env < sep_len)
++      return 0;
++    if (strncmp(sep, ptr - sep_len, sep_len) != 0) {
++      return 0;
++    }
++  }
++  // Check right side (if not at end)
++  char *end_ptr = ptr + len;
++  if (*end_ptr != '\0') {
++    if (strncmp(sep, ptr + len, sep_len) != 0) {
++      return 0;
++    }
++  }
++
++  return 1;
++}
++
+ void set_env_prefix(char *env, char *sep, char *prefix) {
+-    char *existing = getenv(env);
+-    if (existing) {
+-        char *val;
+-        assert_success(asprintf(&val, "%s%s%s", prefix, sep, existing));
+-        assert_success(setenv(env, val, 1));
+-        free(val);
++  char *existing_env = getenv(env);
++  if (existing_env) {
++    char *val;
++
++    char *existing_prefix = strstr(existing_env, prefix);
++    unsigned long prefix_len = strlen(prefix);
++    // If the prefix already exists, remove the original
++    if (existing_prefix && is_surrounded_by_sep(existing_env, existing_prefix, prefix_len, sep)) {
++      if (existing_env == existing_prefix) {
++        return;
++      }
++      unsigned long sep_len = strlen(sep);
++      int n_before = existing_prefix - existing_env;
++      assert_success(asprintf(&val, "%s%s%.*s%s", prefix, sep,
++                              n_before, existing_env,
++                              existing_prefix + prefix_len + sep_len));
+     } else {
+-        assert_success(setenv(env, prefix, 1));
++      assert_success(asprintf(&val, "%s%s%s", prefix, sep, existing_env));
+     }
++    assert_success(setenv(env, val, 1));
++    free(val);
++  } else {
++    assert_success(setenv(env, prefix, 1));
++  }
+ }
+ 
+ void set_env_suffix(char *env, char *sep, char *suffix) {
+-    char *existing = getenv(env);
+-    if (existing) {
+-        char *val;
+-        assert_success(asprintf(&val, "%s%s%s", existing, sep, suffix));
+-        assert_success(setenv(env, val, 1));
+-        free(val);
++  char *existing_env = getenv(env);
++  if (existing_env) {
++    char *val;
++
++    char *existing_suffix = strstr(existing_env, suffix);
++    unsigned long suffix_len = strlen(suffix);
++    // If the suffix already exists, remove the original
++    if (existing_suffix && is_surrounded_by_sep(existing_env, existing_suffix, suffix_len, sep)) {
++      char *end_ptr = existing_suffix + suffix_len;
++      if (*end_ptr == '\0') {
++        return;
++      }
++      unsigned long sep_len = strlen(sep);
++      int n_before = existing_suffix - existing_env;
++      assert_success(asprintf(&val, "%.*s%s%s%s",
++                              n_before, existing_env,
++                              existing_suffix + suffix_len + sep_len,
++                              sep, suffix));
+     } else {
+-        assert_success(setenv(env, suffix, 1));
++      assert_success(asprintf(&val, "%s%s%s", existing_env, sep, suffix));
+     }
++    assert_success(setenv(env, val, 1));
++    free(val);
++  } else {
++    assert_success(setenv(env, suffix, 1));
++  }
+ }
+ 
+ int main(int argc, char **argv) {
+diff --git a/pkgs/test/make-binary-wrapper/overlength-strings/overlength-strings.c b/pkgs/test/make-binary-wrapper/overlength-strings/overlength-strings.c
+index 579705d33e94..6a5107d5a4de 100644
+--- a/pkgs/test/make-binary-wrapper/overlength-strings/overlength-strings.c
++++ b/pkgs/test/make-binary-wrapper/overlength-strings/overlength-strings.c
+@@ -3,19 +3,57 @@
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <stdio.h>
++#include <string.h>
+ 
+ #define assert_success(e) do { if ((e) < 0) { perror(#e); abort(); } } while (0)
+ 
++int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
++  unsigned long sep_len = strlen(sep);
++
++  // Check left side (if not at start)
++  if (env != ptr) {
++    if (ptr - env < sep_len)
++      return 0;
++    if (strncmp(sep, ptr - sep_len, sep_len) != 0) {
++      return 0;
++    }
++  }
++  // Check right side (if not at end)
++  char *end_ptr = ptr + len;
++  if (*end_ptr != '\0') {
++    if (strncmp(sep, ptr + len, sep_len) != 0) {
++      return 0;
++    }
++  }
++
++  return 1;
++}
++
+ void set_env_prefix(char *env, char *sep, char *prefix) {
+-    char *existing = getenv(env);
+-    if (existing) {
+-        char *val;
+-        assert_success(asprintf(&val, "%s%s%s", prefix, sep, existing));
+-        assert_success(setenv(env, val, 1));
+-        free(val);
++  char *existing_env = getenv(env);
++  if (existing_env) {
++    char *val;
++
++    char *existing_prefix = strstr(existing_env, prefix);
++    unsigned long prefix_len = strlen(prefix);
++    // If the prefix already exists, remove the original
++    if (existing_prefix && is_surrounded_by_sep(existing_env, existing_prefix, prefix_len, sep)) {
++      if (existing_env == existing_prefix) {
++        return;
++      }
++      unsigned long sep_len = strlen(sep);
++      int n_before = existing_prefix - existing_env;
++      assert_success(asprintf(&val, "%s%s%.*s%s", prefix, sep,
++                              n_before, existing_env,
++                              existing_prefix + prefix_len + sep_len));
+     } else {
+-        assert_success(setenv(env, prefix, 1));
++      assert_success(asprintf(&val, "%s%s%s", prefix, sep, existing_env));
+     }
++    assert_success(setenv(env, val, 1));
++    free(val);
++  } else {
++    assert_success(setenv(env, prefix, 1));
++  }
+ }
+ 
+ int main(int argc, char **argv) {
+diff --git a/pkgs/test/make-binary-wrapper/prefix/prefix.c b/pkgs/test/make-binary-wrapper/prefix/prefix.c
+index ea8fbdc64a84..205ecd0dcaef 100644
+--- a/pkgs/test/make-binary-wrapper/prefix/prefix.c
++++ b/pkgs/test/make-binary-wrapper/prefix/prefix.c
+@@ -3,19 +3,57 @@
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <stdio.h>
++#include <string.h>
+ 
+ #define assert_success(e) do { if ((e) < 0) { perror(#e); abort(); } } while (0)
+ 
++int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
++  unsigned long sep_len = strlen(sep);
++
++  // Check left side (if not at start)
++  if (env != ptr) {
++    if (ptr - env < sep_len)
++      return 0;
++    if (strncmp(sep, ptr - sep_len, sep_len) != 0) {
++      return 0;
++    }
++  }
++  // Check right side (if not at end)
++  char *end_ptr = ptr + len;
++  if (*end_ptr != '\0') {
++    if (strncmp(sep, ptr + len, sep_len) != 0) {
++      return 0;
++    }
++  }
++
++  return 1;
++}
++
+ void set_env_prefix(char *env, char *sep, char *prefix) {
+-    char *existing = getenv(env);
+-    if (existing) {
+-        char *val;
+-        assert_success(asprintf(&val, "%s%s%s", prefix, sep, existing));
+-        assert_success(setenv(env, val, 1));
+-        free(val);
++  char *existing_env = getenv(env);
++  if (existing_env) {
++    char *val;
++
++    char *existing_prefix = strstr(existing_env, prefix);
++    unsigned long prefix_len = strlen(prefix);
++    // If the prefix already exists, remove the original
++    if (existing_prefix && is_surrounded_by_sep(existing_env, existing_prefix, prefix_len, sep)) {
++      if (existing_env == existing_prefix) {
++        return;
++      }
++      unsigned long sep_len = strlen(sep);
++      int n_before = existing_prefix - existing_env;
++      assert_success(asprintf(&val, "%s%s%.*s%s", prefix, sep,
++                              n_before, existing_env,
++                              existing_prefix + prefix_len + sep_len));
+     } else {
+-        assert_success(setenv(env, prefix, 1));
++      assert_success(asprintf(&val, "%s%s%s", prefix, sep, existing_env));
+     }
++    assert_success(setenv(env, val, 1));
++    free(val);
++  } else {
++    assert_success(setenv(env, prefix, 1));
++  }
+ }
+ 
+ int main(int argc, char **argv) {
+diff --git a/pkgs/test/make-binary-wrapper/suffix/suffix.c b/pkgs/test/make-binary-wrapper/suffix/suffix.c
+index d33f86c070ca..d4cb2966704b 100644
+--- a/pkgs/test/make-binary-wrapper/suffix/suffix.c
++++ b/pkgs/test/make-binary-wrapper/suffix/suffix.c
+@@ -3,19 +3,59 @@
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <stdio.h>
++#include <string.h>
+ 
+ #define assert_success(e) do { if ((e) < 0) { perror(#e); abort(); } } while (0)
+ 
++int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
++  unsigned long sep_len = strlen(sep);
++
++  // Check left side (if not at start)
++  if (env != ptr) {
++    if (ptr - env < sep_len)
++      return 0;
++    if (strncmp(sep, ptr - sep_len, sep_len) != 0) {
++      return 0;
++    }
++  }
++  // Check right side (if not at end)
++  char *end_ptr = ptr + len;
++  if (*end_ptr != '\0') {
++    if (strncmp(sep, ptr + len, sep_len) != 0) {
++      return 0;
++    }
++  }
++
++  return 1;
++}
++
+ void set_env_suffix(char *env, char *sep, char *suffix) {
+-    char *existing = getenv(env);
+-    if (existing) {
+-        char *val;
+-        assert_success(asprintf(&val, "%s%s%s", existing, sep, suffix));
+-        assert_success(setenv(env, val, 1));
+-        free(val);
++  char *existing_env = getenv(env);
++  if (existing_env) {
++    char *val;
++
++    char *existing_suffix = strstr(existing_env, suffix);
++    unsigned long suffix_len = strlen(suffix);
++    // If the suffix already exists, remove the original
++    if (existing_suffix && is_surrounded_by_sep(existing_env, existing_suffix, suffix_len, sep)) {
++      char *end_ptr = existing_suffix + suffix_len;
++      if (*end_ptr == '\0') {
++        return;
++      }
++      unsigned long sep_len = strlen(sep);
++      int n_before = existing_suffix - existing_env;
++      assert_success(asprintf(&val, "%.*s%s%s%s",
++                              n_before, existing_env,
++                              existing_suffix + suffix_len + sep_len,
++                              sep, suffix));
+     } else {
+-        assert_success(setenv(env, suffix, 1));
++      assert_success(asprintf(&val, "%s%s%s", existing_env, sep, suffix));
+     }
++    assert_success(setenv(env, val, 1));
++    free(val);
++  } else {
++    assert_success(setenv(env, suffix, 1));
++  }
+ }
+ 
+ int main(int argc, char **argv) {
