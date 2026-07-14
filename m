@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-cli: 0.14.5 -> 0.14.6 (and add update script)
-Date: Tue, 14 Jul 2026 14:14:58 +0000
-Message-ID: <541476.c4970182921@nixpkgs.nixlore.dev>
-In-Reply-To: <541476@nixpkgs.nixlore.dev>
-References: <541476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rage: 0.11.2 -> 0.12.1
+Date: Tue, 14 Jul 2026 14:17:31 +0000
+Message-ID: <541295.c4970208388@nixpkgs.nixlore.dev>
+In-Reply-To: <541295@nixpkgs.nixlore.dev>
+References: <541295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541476#issuecomment-4970182921
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541295#issuecomment-4970208388
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 541476`
-Commit: `0742d998079a26507bd32402a8d46072e8081abd`
+Command: `nixpkgs-review pr 541295`
+Commit: `f3239037f143c0af320882f4dff981aaf04fd66a`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- scli
-- signal-cli
+- age-plugin-ledger
+- rage
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- age-plugin-ledger
+- rage
