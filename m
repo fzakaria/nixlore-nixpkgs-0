@@ -1,35 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osquery: 5.23.0 -> 5.23.1
-Date: Tue, 14 Jul 2026 16:42:23 +0000
-Message-ID: <541864.patch.b5ab975f836d@nixpkgs.nixlore.dev>
-In-Reply-To: <541864@nixpkgs.nixlore.dev>
-References: <541864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bfetch: fix version
+Date: Tue, 14 Jul 2026 16:42:26 +0000
+Message-ID: <541865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541864/commits/b5ab975f836dbf1c9a0dbd9f197fae6353dbd658
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541865
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ce3a6b9281d195b897375ca2839e867835ee86a)
----
- pkgs/by-name/os/osquery/info.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix invalid unstable version scheme, tracked in #541820
 
-diff --git a/pkgs/by-name/os/osquery/info.json b/pkgs/by-name/os/osquery/info.json
-index 4cb76d403cc4..6c92193a4299 100644
---- a/pkgs/by-name/os/osquery/info.json
-+++ b/pkgs/by-name/os/osquery/info.json
-@@ -5,9 +5,9 @@
-     },
-     "osquery": {
-         "fetchSubmodules": true,
--        "hash": "sha256-m66JfsC1+YU1k3BKEwHx6jmqpRleaqP6f8M/NXJU8dg=",
-+        "hash": "sha256-UeA3xnaNkOLFmNq4mgZM4f2BX0cidtantaSxgy/ahlk=",
-         "owner": "osquery",
-         "repo": "osquery",
--        "rev": "5.23.0"
-+        "rev": "5.23.1"
-     }
- }
+Update to latest version, and use finalAttrs.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541865
+base-commit: 4273e88080297216a8993715a6872abab233c353
