@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] keycloak.plugins.keycloak-2fa-sms-authenticator: 26.4.10 -> 26.6.5
-Date: Tue, 14 Jul 2026 09:38:41 +0000
-Message-ID: <541744.patch.089e996b666a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] keycloak.plugins.keycloak-enforce-mfa-authenticator: 26.4.10 -> 26.6.5
+Date: Tue, 14 Jul 2026 09:38:42 +0000
+Message-ID: <541744.patch.b0ec0535e11d@nixpkgs.nixlore.dev>
 In-Reply-To: <541744@nixpkgs.nixlore.dev>
 References: <541744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541744/commits/089e996b666a9ee1e66b106bced2320be74554fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541744/commits/b0ec0535e11d6d0af6128500ad3792ddeeae03d5
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Signed-off-by: Anish Pallati <i@anish.land>
  .../default.nix                               | 22 +++++++++++--------
  1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
-index 20253474f3e0..1012a19a0a6b 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
+index cbbc5e58a903..8e8d0ed8b847 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
 @@ -4,39 +4,43 @@
    lib,
    fetchFromGitHub,
  }:
 -maven.buildMavenPackage rec {
 +maven.buildMavenPackage (finalAttrs: {
-   pname = "keycloak-2fa-sms-authenticator";
+   pname = "keycloak-enforce-mfa-authenticator";
 -  version = "26.4.10";
 +  version = "26.6.5";
  
@@ -59,16 +59,16 @@ index 20253474f3e0..1012a19a0a6b 100644
 +
    installPhase = ''
      runHook preInstall
--    install -Dm644 sms-authenticator/target/netzbegruenung.sms-authenticator-v${version}.jar \
-+    install -Dm644 sms-authenticator/target/netzbegruenung.sms-authenticator-v${finalAttrs.version}.jar \
-       $out/keycloak-2fa-sms-authenticator.jar
+-    install -Dm644 enforce-mfa/target/netzbegruenung.enforce-mfa-v${version}.jar \
++    install -Dm644 enforce-mfa/target/netzbegruenung.enforce-mfa-v${finalAttrs.version}.jar \
+       $out/keycloak-enforce-mfa-authenticator.jar
      runHook postInstall
    '';
  
    meta = {
      homepage = "https://github.com/netzbegruenung/keycloak-mfa-plugins";
 +    changelog = "https://github.com/netzbegruenung/keycloak-mfa-plugins/releases/tag/v${finalAttrs.version}";
-     description = "Keycloak authentication provider for 2FA via SMS";
+     description = "Keycloak authenticator that enforces MFA";
      license = lib.licenses.asl20;
      maintainers = with lib.maintainers; [ anish ];
    };
