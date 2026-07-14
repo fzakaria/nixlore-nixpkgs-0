@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-appservice-irc: use nodejs-slim_22
-Date: Tue, 14 Jul 2026 17:33:56 +0000
-Message-ID: <541879.merged.1784050436@nixpkgs.nixlore.dev>
-In-Reply-To: <541879@nixpkgs.nixlore.dev>
-References: <541879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sox: fix version scheme
+Date: Tue, 14 Jul 2026 17:35:00 +0000
+Message-ID: <541888.r4696980918@nixpkgs.nixlore.dev>
+In-Reply-To: <541888@nixpkgs.nixlore.dev>
+References: <541888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541879
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541888#pullrequestreview-4696980918
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ebeeba2b6393158037bce0ceac5e21b9b24f54d1.
+The PR's base branch is set to `master`, but this PR causes 5028 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
