@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keycloak.plugins: add keycloak-home-idp-discovery, apple-identity-provider-keycloak
-Date: Tue, 14 Jul 2026 19:55:19 +0000
-Message-ID: <541731.merged.1784058919@nixpkgs.nixlore.dev>
-In-Reply-To: <541731@nixpkgs.nixlore.dev>
-References: <541731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: fix dontStrip typo
+Date: Tue, 14 Jul 2026 19:58:42 +0000
+Message-ID: <541918.r4698069425@nixpkgs.nixlore.dev>
+In-Reply-To: <541918@nixpkgs.nixlore.dev>
+References: <541918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541731
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541918#pullrequestreview-4698069425
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d82977ddd7855999b82ba10d4f2bc8c4187848d4.
+Approved.
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
