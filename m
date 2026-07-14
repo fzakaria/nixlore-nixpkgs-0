@@ -1,40 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.rpy2-robjects: pin to pytest 9.0.x
-Date: Tue, 14 Jul 2026 15:39:26 +0000
-Message-ID: <541843.patch.945270e826db@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] remarshal_0_17: relax cbor2 constraint
+Date: Tue, 14 Jul 2026 15:39:27 +0000
+Message-ID: <541843.patch.6ac2df8f6e55@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/945270e826dba842f7c9a1a302750eb9808787a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/6ac2df8f6e5524c908759f85a1fe8ef7baf1157a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rpy2-robjects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/remarshal_0_17/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/rpy2-robjects/default.nix b/pkgs/development/python-modules/rpy2-robjects/default.nix
-index 637a76b82a5e..b8800e813e97 100644
---- a/pkgs/development/python-modules/rpy2-robjects/default.nix
-+++ b/pkgs/development/python-modules/rpy2-robjects/default.nix
-@@ -12,7 +12,7 @@
-   pandas,
-   setuptools,
-   tzlocal,
--  pytestCheckHook,
-+  pytest9_0CheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     tzlocal
+diff --git a/pkgs/by-name/re/remarshal_0_17/package.nix b/pkgs/by-name/re/remarshal_0_17/package.nix
+index 1520b75fa0dc..a4109bad5238 100644
+--- a/pkgs/by-name/re/remarshal_0_17/package.nix
++++ b/pkgs/by-name/re/remarshal_0_17/package.nix
+@@ -59,6 +59,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     u-msgpack-python
    ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytest9_0CheckHook ];
++  pythonRelaxDeps = [ "cbor2" ];
++
+   nativeCheckInputs = [ pythonPackages.pytestCheckHook ];
  
-   pytestFlags = [
-     # https://github.com/rpy2/rpy2/issues/1218
+   # nixpkgs-update: no auto update
