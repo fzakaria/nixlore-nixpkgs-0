@@ -1,17 +1,24 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio-server: 3.5.3 -> 3.6.2
-Date: Tue, 14 Jul 2026 10:36:34 +0000
-Message-ID: <539059.c4968229499@nixpkgs.nixlore.dev>
-In-Reply-To: <539059@nixpkgs.nixlore.dev>
-References: <539059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-web: 6.5.1 -> 6.6
+Date: Tue, 14 Jul 2026 12:00:50 +0000
+Message-ID: <539099.c4968911072@nixpkgs.nixlore.dev>
+In-Reply-To: <539099@nixpkgs.nixlore.dev>
+References: <539099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539059#issuecomment-4968229499
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539099#issuecomment-4968911072
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @pbsds  , sorry for the delay! you were right about the hashes, i ran into a weird issue where nix kept building the old version for some reason, but it's sorted now. 
-i also went ahead and upgraded directly to 3.6.2 as that just released.
-ready for another look if you have a bit of time :)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-539099-to-release-26.05 origin/release-26.05
+cd .worktree/backport-539099-to-release-26.05
+git switch --create backport-539099-to-release-26.05
+git cherry-pick -x 86b56ed39abaaf4662998505e0e915257c42f8c5
+```
