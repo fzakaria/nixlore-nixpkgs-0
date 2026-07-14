@@ -2,14 +2,14 @@ From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gajim: 2.4.7 -> 2.4.7.1+win
 Date: Tue, 14 Jul 2026 04:56:32 +0000
-Message-ID: <541510.c4965531282@nixpkgs.nixlore.dev>
+Message-ID: <541510.closed.1784004992@nixpkgs.nixlore.dev>
 In-Reply-To: <541510@nixpkgs.nixlore.dev>
 References: <541510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541510#issuecomment-4965531282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541510
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing this since https://github.com/NixOS/nixpkgs/pull/541678 was merged.
+Closed without merging.
