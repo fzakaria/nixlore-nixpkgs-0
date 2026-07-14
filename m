@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pihole-web: 6.5.1 -> 6.6
-Date: Tue, 14 Jul 2026 17:03:09 +0000
-Message-ID: <541877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pihole-web: 6.5.1 -> 6.6
+Date: Tue, 14 Jul 2026 17:03:10 +0000
+Message-ID: <541877.patch.3e103dd73fb5@nixpkgs.nixlore.dev>
+In-Reply-To: <541877@nixpkgs.nixlore.dev>
+References: <541877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541877/commits/3e103dd73fb5bc9b9cb5eeaccb4ba5a068507384
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539099.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 86b56ed39abaaf4662998505e0e915257c42f8c5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541877
-base-commit: d09d05ce960a9a4cb434663163e2e023d3ebcf11
+ pkgs/by-name/pi/pihole-web/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pihole-web/package.nix b/pkgs/by-name/pi/pihole-web/package.nix
+index d5db2a26ed15..a803bf68f4d4 100644
+--- a/pkgs/by-name/pi/pihole-web/package.nix
++++ b/pkgs/by-name/pi/pihole-web/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pihole-web";
+-  version = "6.5.1";
++  version = "6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pi-hole";
+     repo = "web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0fTYKaXxS6AWOK8/zrfp3XYjuI7OL62MccQEN3rEiyM=";
++    hash = "sha256-uGkxCa1ErE0uwFyZKfto0YQIRQMnnNAxGEaM6YB8+Ug=";
+   };
+ 
+   propagatedBuildInputs = [
