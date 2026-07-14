@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.6.4 -> 26.7.0
-Date: Tue, 14 Jul 2026 20:14:52 +0000
-Message-ID: <540099.c4973568645@nixpkgs.nixlore.dev>
-In-Reply-To: <540099@nixpkgs.nixlore.dev>
-References: <540099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wheelwizard: 2.4.5 -> 2.4.11
+Date: Tue, 14 Jul 2026 20:29:52 +0000
+Message-ID: <540089.merged.1784060992@nixpkgs.nixlore.dev>
+In-Reply-To: <540089@nixpkgs.nixlore.dev>
+References: <540089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540099#issuecomment-4973568645
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please make a PR applying appropriate patches to 26.05.
-
-We cannot do this due to the missing source, see #328977. We could mark as vulnerable on stable, but I think for this package it would be much me sensible to just update it on stable too.
+Merged into master as 1cf8ab5dc376c143c94248f5193b66ecef0fc2c5.
