@@ -1,28 +1,50 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: update llvmPackages_18 -> llvmPackages
-Date: Tue, 14 Jul 2026 20:46:03 +0000
-Message-ID: <541928.c4973838059@nixpkgs.nixlore.dev>
-In-Reply-To: <541928@nixpkgs.nixlore.dev>
-References: <541928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-enter: set pname and version
+Date: Tue, 14 Jul 2026 20:46:45 +0000
+Message-ID: <541939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541928#issuecomment-4973838059
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541939
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Set `pname` and `version` as part of #485742.
+- Used `lib.trivial.release` as a base version since this is an internal NixOS tool.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 541928`
-Commit: `fd815fffc526e21b986b9d8c579b40168c7ff89e`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- odin
-- ols
+GitHub: https://github.com/NixOS/nixpkgs/pull/541939
+base-commit: 1cf8ab5dc376c143c94248f5193b66ecef0fc2c5
