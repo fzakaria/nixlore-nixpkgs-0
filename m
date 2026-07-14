@@ -1,31 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.aioazuredevops: fix failing test
-Date: Tue, 14 Jul 2026 15:39:09 +0000
-Message-ID: <541843.patch.0fef0ae6d52b@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Revert "python3Packages.azure-eventhub: 5.15.0 -> 39.0.0"
+Date: Tue, 14 Jul 2026 15:39:10 +0000
+Message-ID: <541843.patch.3c9cf6403513@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/0fef0ae6d52b66f5a109be1d58a2fb59539274ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/3c9cf640351334a78feff96ac7acb4397091f11d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioazuredevops/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This reverts commit fca4953a32752bc9997c48b2dc25ebaaa18a3590.
 
-diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
-index 0d3afa5d7746..9d04daf635c5 100644
---- a/pkgs/development/python-modules/aioazuredevops/default.nix
-+++ b/pkgs/development/python-modules/aioazuredevops/default.nix
-@@ -63,6 +63,8 @@ buildPythonPackage rec {
-     "test_get_project"
-     "test_get_builds"
-     "test_get_build"
-+    # something about aiohttp and url mocking, maybe yarl
-+    "test_get_work_items"
-   ];
+Bonkers.
+---
+ pkgs/development/python-modules/azure-eventhub/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-eventhub/default.nix b/pkgs/development/python-modules/azure-eventhub/default.nix
+index 16b464e25073..0d3b8456d40b 100644
+--- a/pkgs/development/python-modules/azure-eventhub/default.nix
++++ b/pkgs/development/python-modules/azure-eventhub/default.nix
+@@ -10,14 +10,14 @@
  
-   disabledTestPaths = [
+ buildPythonPackage rec {
+   pname = "azure-eventhub";
+-  version = "39.0.0";
++  version = "5.15.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = "azure-sdk-for-python";
+-    tag = "azure-mgmt-containerservice_${version}";
+-    hash = "sha256-zufXc8LR4STHi/jjV0bcLsifcHIif2m+3Q/KZlsSkRw=";
++    tag = "azure-eventhub_${version}";
++    hash = "sha256-zpj1DUeFCXgVw44LcBCYtuFcQtA9BnrDKAxKSYzu4ts=";
+   };
+ 
+   sourceRoot = "${src.name}/sdk/eventhub/azure-eventhub";
