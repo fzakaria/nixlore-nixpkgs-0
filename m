@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-enter: set pname and version
-Date: Tue, 14 Jul 2026 20:19:16 +0000
-Message-ID: <541927.closed.1784060356@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 20:19:18 +0000
+Message-ID: <541927.reopened.1784060358@nixpkgs.nixlore.dev>
 In-Reply-To: <541927@nixpkgs.nixlore.dev>
 References: <541927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
