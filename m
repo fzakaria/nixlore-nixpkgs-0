@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-07-12
-Date: Tue, 14 Jul 2026 11:27:49 +0000
-Message-ID: <541370.c4968639981@nixpkgs.nixlore.dev>
-In-Reply-To: <541370@nixpkgs.nixlore.dev>
-References: <541370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-openpyxl: 3.1.5.20250919 -> 3.1.5.20260518
+Date: Tue, 14 Jul 2026 11:43:17 +0000
+Message-ID: <541478.r4693893853@nixpkgs.nixlore.dev>
+In-Reply-To: <541478@nixpkgs.nixlore.dev>
+References: <541478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541370#issuecomment-4968639981
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541478#pullrequestreview-4693893853
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what you want me to do. This PR is about integrating packages that cause heavy rebuilds, like asttokens, so it  is not surprising that the package update is in here already.
+Approved.
+
+LGTM
+
+Reviewed-by: me-and <me-and@users.noreply.github.com>
