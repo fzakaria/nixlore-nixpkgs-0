@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] treewide: drop simple `x86_64-darwin` mentions
-Date: Tue, 14 Jul 2026 16:53:35 +0000
-Message-ID: <541145.r4696231974@nixpkgs.nixlore.dev>
-In-Reply-To: <541145@nixpkgs.nixlore.dev>
-References: <541145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: import matplotlib, numpy and scipy update patches
+Date: Tue, 14 Jul 2026 16:55:18 +0000
+Message-ID: <541462.merged.1784048118@nixpkgs.nixlore.dev>
+In-Reply-To: <541462@nixpkgs.nixlore.dev>
+References: <541462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145#pullrequestreview-4696231974
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541462
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 708d90332ce5e22d7e095b7452035c5483290406.
