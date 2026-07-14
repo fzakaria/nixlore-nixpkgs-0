@@ -1,27 +1,31 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
-Date: Tue, 14 Jul 2026 07:16:22 +0000
-Message-ID: <541354.rc3576792426@nixpkgs.nixlore.dev>
-In-Reply-To: <541354.rc3573019760@nixpkgs.nixlore.dev>
-References: <541354@nixpkgs.nixlore.dev> <541354.rc3573019760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gelly: 1.9.0 -> 1.9.2
+Date: Tue, 14 Jul 2026 07:28:46 +0000
+Message-ID: <541466.r4691853999@nixpkgs.nixlore.dev>
+In-Reply-To: <541466@nixpkgs.nixlore.dev>
+References: <541466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#discussion_r3576792426
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541466#pullrequestreview-4691853999
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/multi-arch-test.nix b/nixos/tests/nixos-test-driver/multi-arch-test.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    virtualisation.qemu.guestAgent.enable = false;
-> +
-> +    # the test is already very slow but we don't need DHCP anyway
-> +    networking.dhcpcd.enable = false;
-> +
-> +    # fix the network-online target, otherwise it doesn't work
-> +    # properly as a synchronization mechanism.
-> +    systemd.targets.network-online = {
+Approved.
 
-Yes, the ping happened before the slow software-emulated VM was ready. adding this dependency fixed it. I am no expert with how NixOS and other distros do the networking dependencies.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541466`
+Commit: `c25f3b460d29b3b8bc84dce000db2c0f76f7cb46`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gelly
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
