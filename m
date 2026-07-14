@@ -1,27 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust-benchmark-tools: init
-Date: Tue, 14 Jul 2026 21:00:31 +0000
-Message-ID: <541934.rc3582589486@nixpkgs.nixlore.dev>
-In-Reply-To: <541934.patch.ac61dddf2ecf@nixpkgs.nixlore.dev>
-References: <541934@nixpkgs.nixlore.dev> <541934.patch.ac61dddf2ecf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: 0.9.0 -> 0.9.1
+Date: Tue, 14 Jul 2026 21:01:23 +0000
+Message-ID: <541930.c4973958104@nixpkgs.nixlore.dev>
+In-Reply-To: <541930@nixpkgs.nixlore.dev>
+References: <541930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541934#discussion_r3582589486
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541930#issuecomment-4973958104
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/faust-benchmark-tools/package.nix b/pkgs/by-name/fa/faust-benchmark-tools/package.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +    # Plain PATH wrap is enough for faust-tester (just calls faust2plot from
-> +    # the propagated faust). faustbench and faust2object compile C++ at
-> +    # runtime, so they get wrapWithBuildEnv treatment via a separate wrapper
-> +    # step below.
-> +    wrapProgram $out/bin/faust-tester \
-> +      --prefix PATH : "$out/bin:${lib.makeBinPath [ faust ]}"
-> +
-> +    # For the two compile-driving scripts, mirror what faust.wrapWithBuildEnv
+@dtomvan wants to merge this PR.
 
-Would be gret if we can reuse that code, but fine...
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
