@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
-Date: Sat, 11 Jul 2026 20:28:38 +0000
-Message-ID: <485742.c4948651125@nixpkgs.nixlore.dev>
-In-Reply-To: <485742@nixpkgs.nixlore.dev>
-References: <485742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spideroak: 7.5.0 -> 7.5.2
+Date: Tue, 14 Jul 2026 12:34:33 +0000
+Message-ID: <486024.closed.1784032473@nixpkgs.nixlore.dev>
+In-Reply-To: <486024@nixpkgs.nixlore.dev>
+References: <486024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-4948651125
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486024
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nim can be marked complete.
+Closed without merging.
