@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {redis,valkey}: move tests to passthru; valkey: disable flaky tests
-Date: Tue, 14 Jul 2026 15:35:13 +0000
-Message-ID: <538982.merged.1784043313@nixpkgs.nixlore.dev>
-In-Reply-To: <538982@nixpkgs.nixlore.dev>
-References: <538982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Various peakrdl cleanups
+Date: Tue, 14 Jul 2026 18:18:19 +0000
+Message-ID: <538786.c4972527269@nixpkgs.nixlore.dev>
+In-Reply-To: <538786@nixpkgs.nixlore.dev>
+References: <538786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538982
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538786#issuecomment-4972527269
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8d6b0653241fbd0b7d358889ae18a0149c9c41ec.
+> Looks good but we should probably add an entry to `pkgs/top-level/python-aliases.nix`.
+
+Sounds good, added alias for `peakrdl`
