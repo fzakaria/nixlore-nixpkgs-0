@@ -1,41 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] whichllm: 0.5.13 -> 0.5.15
-Date: Tue, 14 Jul 2026 17:07:47 +0000
-Message-ID: <541878.patch.27947effdb47@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] nextcloud34: init at 34.0.1
+Date: Tue, 14 Jul 2026 17:07:48 +0000
+Message-ID: <541878.patch.a7134f9a3888@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/27947effdb47e57fd069bc982de595d800909160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/a7134f9a3888ab2f08faf2f628c72b9d87df2e2c
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 87d57c73b976b595f8b6fee7925d0a56e5c322f9)
+Co-authored-by: Jonas Heinrich <757752+onny@users.noreply.github.com>
+Co-Authored-By: Joseph Price <joe@pricey.uk>
+(cherry picked from commit 052cec991b12827c83b9e7fb170c885a53614190)
 ---
- pkgs/by-name/wh/whichllm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.md | 2 +-
+ nixos/tests/nextcloud/default.nix            | 1 +
+ pkgs/servers/nextcloud/default.nix           | 7 +++++++
+ pkgs/top-level/all-packages.nix              | 2 ++
+ 4 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/wh/whichllm/package.nix b/pkgs/by-name/wh/whichllm/package.nix
-index bd1e9d069713..bfe4a629b8ff 100644
---- a/pkgs/by-name/wh/whichllm/package.nix
-+++ b/pkgs/by-name/wh/whichllm/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index 69d7053d1adc..ad2b66ec941c 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -5,7 +5,7 @@ self-hostable cloud platform. The server setup can be automated using
+ [services.nextcloud](#opt-services.nextcloud.enable). A
+ desktop client is packaged at `pkgs.nextcloud-client`.
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "whichllm";
--  version = "0.5.13";
-+  version = "0.5.15";
-   pyproject = true;
-   __structuredAttrs = true;
+-The current default by NixOS is `nextcloud33` which is also the latest
++The current default by NixOS is `nextcloud34` which is also the latest
+ major version available.
  
-@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "Andyyyy64";
-     repo = "whichllm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-54gM7ChlpWjT2L1lQkdnOttdx7TgDZf3SdXzqtRcbQs=";
-+    hash = "sha256-cP9/8Nl3jZJUW1zvyhEEjEHpEWAJ4m6yeGnjXpAkl9U=";
+ ## Basic usage {#module-services-nextcloud-basic-usage}
+diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+index 9a3785f89627..2cb226e353da 100644
+--- a/nixos/tests/nextcloud/default.nix
++++ b/nixos/tests/nextcloud/default.nix
+@@ -149,5 +149,6 @@ listToAttrs (
+   concatMap genTests [
+     32
+     33
++    34
+   ]
+ )
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 392485f78891..71964c995439 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -5,6 +5,7 @@
+   nixosTests,
+   nextcloud32Packages,
+   nextcloud33Packages,
++  nextcloud34Packages,
+ }:
+ 
+ let
+@@ -64,6 +65,12 @@ in
+     packages = nextcloud33Packages;
    };
  
-   build-system = with python3Packages; [ hatchling ];
++  nextcloud34 = generic {
++    version = "34.0.1";
++    hash = "sha256-BOnDL8P+Ofa2qKGJFe9a/SgKVrSn90Thj1+i7/+8SmM=";
++    packages = nextcloud34Packages;
++  };
++
+   # tip: get the sha with:
+   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b70b8212d637..d0e90d3fff8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2765,10 +2765,12 @@ with pkgs;
+   inherit (callPackages ../servers/nextcloud { })
+     nextcloud32
+     nextcloud33
++    nextcloud34
+     ;
+ 
+   nextcloud32Packages = callPackage ../servers/nextcloud/packages { ncVersion = "32"; };
+   nextcloud33Packages = callPackage ../servers/nextcloud/packages { ncVersion = "33"; };
++  nextcloud34Packages = callPackage ../servers/nextcloud/packages { ncVersion = "34"; };
+ 
+   nextcloud-notify_push = callPackage ../servers/nextcloud/notify_push.nix { };
+ 
