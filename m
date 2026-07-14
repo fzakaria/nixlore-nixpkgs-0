@@ -1,17 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
-Date: Tue, 14 Jul 2026 16:29:26 +0000
-Message-ID: <534663.c4971547345@nixpkgs.nixlore.dev>
-In-Reply-To: <534663@nixpkgs.nixlore.dev>
-References: <534663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cattrs: 25.3.0 -> 26.1.0
+Date: Tue, 14 Jul 2026 18:11:40 +0000
+Message-ID: <534685.c4972469273@nixpkgs.nixlore.dev>
+In-Reply-To: <534685@nixpkgs.nixlore.dev>
+References: <534685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#issuecomment-4971547345
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534685#issuecomment-4972469273
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If they don't want to do that for some reason, I think we should be able to remove/loosen the bound in a `postPatch` step with `substituteInPlace`.
+#541370 is doing a lot more thorough job than this PR, including a full set of optional dependencies apparently.
 
-If v6 is not an issue, I say we relax the dependency now (`pythonRelaxDeps` mayhaps) and remove it when upstream allows it instead of waiting for a new release.
+Let's wait for that one to land instead.
