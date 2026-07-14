@@ -1,27 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
-Date: Tue, 14 Jul 2026 14:04:13 +0000
-Message-ID: <541354.rc3579662411@nixpkgs.nixlore.dev>
-In-Reply-To: <541354.patch.02b0484ccce6@nixpkgs.nixlore.dev>
-References: <541354@nixpkgs.nixlore.dev> <541354.patch.02b0484ccce6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-cli: 0.14.5 -> 0.14.6 (and add update script)
+Date: Tue, 14 Jul 2026 14:14:58 +0000
+Message-ID: <541476.c4970182921@nixpkgs.nixlore.dev>
+In-Reply-To: <541476@nixpkgs.nixlore.dev>
+References: <541476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#discussion_r3579662411
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541476#issuecomment-4970182921
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/multi-arch-test.nix b/nixos/tests/nixos-test-driver/multi-arch-test.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    networking.dhcpcd.enable = false;
-> +
-> +    # fix the network-online target, otherwise it doesn't work
-> +    # properly as a synchronization mechanism.
-> +    systemd.targets.network-online = {
-> +      wants = [ "network-addresses-eth1.service" ];
-> +      after = [ "network-addresses-eth1.service" ];
-> +    };
+## `nixpkgs-review` result
 
-I do wonder if we should just do networkd here and set `wait-online.anyInterface = true;`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541476`
+Commit: `0742d998079a26507bd32402a8d46072e8081abd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- scli
+- signal-cli
