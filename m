@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: fix darwin build
-Date: Tue, 14 Jul 2026 14:33:02 +0000
-Message-ID: <540762.c4970368261@nixpkgs.nixlore.dev>
-In-Reply-To: <540762@nixpkgs.nixlore.dev>
-References: <540762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.17.0 -> 1.20.0
+Date: Tue, 14 Jul 2026 14:36:48 +0000
+Message-ID: <540763.r4695420546@nixpkgs.nixlore.dev>
+In-Reply-To: <540763@nixpkgs.nixlore.dev>
+References: <540763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540762#issuecomment-4970368261
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540763#pullrequestreview-4695420546
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/337396242
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
