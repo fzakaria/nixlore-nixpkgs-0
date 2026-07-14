@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddccontrol-db: 20260702 -> 20260714
-Date: Tue, 14 Jul 2026 15:37:20 +0000
-Message-ID: <541842.patch.d5c9ace3ed7b@nixpkgs.nixlore.dev>
-In-Reply-To: <541842@nixpkgs.nixlore.dev>
-References: <541842@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-07-15
+Date: Tue, 14 Jul 2026 15:38:30 +0000
+Message-ID: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541842/commits/d5c9ace3ed7b7d47a3b20703736734effb3c8ac5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddccontrol-db/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/by-name/dd/ddccontrol-db/package.nix b/pkgs/by-name/dd/ddccontrol-db/package.nix
-index 29b822324792..49a6ffce8564 100644
---- a/pkgs/by-name/dd/ddccontrol-db/package.nix
-+++ b/pkgs/by-name/dd/ddccontrol-db/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ddccontrol-db";
--  version = "20260702";
-+  version = "20260714";
- 
-   src = fetchFromGitHub {
-     owner = "ddccontrol";
-     repo = "ddccontrol-db";
-     tag = finalAttrs.version;
--    sha256 = "sha256-Jv/NYaynTvvV9zQLtvRfUBYzORWOCqP82/mVMR4Evjg=";
-+    sha256 = "sha256-9X22Vt1LbaVLrjFqafnPPfsKQdLPBKxQR7cz75yqML0=";
-   };
- 
-   nativeBuildInputs = [
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/535855
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541843
+base-commit: 722299746c961c6681f1f0a4374b761a8dad4f81
