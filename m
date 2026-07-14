@@ -1,26 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] celestia: 1.6.4 -> 1.6.4-unstable-2026-07-02
-Date: Tue, 14 Jul 2026 07:41:49 +0000
-Message-ID: <540555.rc3576953649@nixpkgs.nixlore.dev>
-In-Reply-To: <540555.patch.0d7517afd325@nixpkgs.nixlore.dev>
-References: <540555@nixpkgs.nixlore.dev> <540555.patch.0d7517afd325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts-mod-vault: 2.0.0 -> 2.1.0
+Date: Tue, 14 Jul 2026 08:07:06 +0000
+Message-ID: <540510.c4966763054@nixpkgs.nixlore.dev>
+In-Reply-To: <540510@nixpkgs.nixlore.dev>
+References: <540510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540555#discussion_r3576953649
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540510#issuecomment-4966763054
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-> @@ -382,6 +382,12 @@ lib.mapAttrs mkLicense (
->        free = false;
->      };
->  
-> +    cc-by-nc-30-igo = {
-> +      spdxId = "CC-BY-NC-3.0 IGO";
+## `nixpkgs-review` result
 
-```suggestion
-      # Currently does not have a spdxID will get one in the futer https://github.com/spdx/license-list-XML/issues/2845 
-      # spdxId = "CC-BY-NC-3.0-IGO";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540510`
+Commit: `90d4d0b7cf883923db990f79c6f6ae2b08dcd732`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tts-mod-vault
