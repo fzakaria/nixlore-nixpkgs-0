@@ -1,39 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.jupyter-server: 2.17.0 -> 2.20.0
-Date: Tue, 14 Jul 2026 15:38:45 +0000
-Message-ID: <541843.patch.f8046a76401e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] borgbackup: backport msgspec 1.2.1 support
+Date: Tue, 14 Jul 2026 15:38:46 +0000
+Message-ID: <541843.patch.b724b726edbd@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/f8046a76401eb145544647e25c3fc03ef36e69f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/b724b726edbd4c3f2f4d51aa8375ce7c8f9cd235
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jupyter-server/jupyter_server/blob/v2.20.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/jupyter-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bo/borgbackup/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
-index f041ec23b306..df50cfdf82f9 100644
---- a/pkgs/development/python-modules/jupyter-server/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server/default.nix
-@@ -34,13 +34,13 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-server";
--  version = "2.17.0";
-+  version = "2.20.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "jupyter_server";
-     inherit version;
--    hash = "sha256-w46omFZpZMiItHcq4e1Y7KhFkuiCUdLPxNFx+B9+mdU=";
-+    hash = "sha256-tXeLozfYAVo9wrgIA+zdWsGNN5f932GlDqX7RytOvhQ=";
+diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
+index 9300650bace2..7cb332bdd5c8 100644
+--- a/pkgs/by-name/bo/borgbackup/package.nix
++++ b/pkgs/by-name/bo/borgbackup/package.nix
+@@ -4,6 +4,7 @@
+   acl,
+   e2fsprogs,
+   fetchFromGitHub,
++  fetchpatch,
+   libb2,
+   lz4,
+   openssh,
+@@ -32,6 +33,26 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-pMZr9cVr84b948b5Iuevpy6AtMeYo/Ma8uFLuagAYy4=";
    };
  
-   build-system = [
++  patches = [
++    (fetchpatch {
++      name = "msgspec-1.2.0-compat.patch";
++      url = "https://github.com/borgbackup/borg/commit/364438f58c86aebd157b55bd2202afaf5945e008.patch";
++      excludes = [ "docs/changes.rst" ];
++      hash = "sha256-YhZDD6i2cn7p00Dgmpqi8uGJzFZzixMZmHPcZroB1sE=";
++    })
++    (fetchpatch {
++      name = "msgspec-1.2.1-compat.patch";
++      url = "https://github.com/borgbackup/borg/commit/8abdd3b8bf065dceecd52d2b22d92b3c407a7c1d.patch";
++      excludes = [ "docs/changes.rst" ];
++      hash = "sha256-bvSRxEzNvejG6PQFkeNDuQB7Zd4/EYPEZkrgjpgQ9Ss=";
++    })
++    (fetchpatch {
++      name = "msgspec-1.2.1-unpacker-compat.patch";
++      url = "https://github.com/borgbackup/borg/commit/b09bbed3de095d6ac9d69a42a486ec18523046dc.patch";
++      hash = "sha256-F8CIqOcQOLdYn7srsev2op0pgkgt8zdkc5DQUH1c6xg=";
++    })
++  ];
++
+   postPatch = ''
+     # sandbox does not support setuid/setgid/sticky bits
+     substituteInPlace src/borg/testsuite/archiver.py \
