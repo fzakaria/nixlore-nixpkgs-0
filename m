@@ -1,30 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-07-15
-Date: Tue, 14 Jul 2026 15:38:30 +0000
-Message-ID: <541843@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] paperless-ngx: relax bleach & tqdm constraints
+Date: Tue, 14 Jul 2026 15:38:31 +0000
+Message-ID: <541843.patch.f2c768861007@nixpkgs.nixlore.dev>
+In-Reply-To: <541843@nixpkgs.nixlore.dev>
+References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/f2c768861007e2b17839f6e89073b726b5297223
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/535855
-
-##### Important breakages
-_nothing so far :-)_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541843
-base-commit: 722299746c961c6681f1f0a4374b761a8dad4f81
+ pkgs/by-name/pa/paperless-ngx/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index 93fb9c165ce2..c926b86282bf 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -109,6 +109,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   pythonRelaxDeps = [
++    "bleach"
+     "celery"
+     "django-allauth"
+     "django-auditlog"
+@@ -119,6 +120,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     "redis"
+     "scikit-learn"
+     "tika-client"
++    "tqdm"
+     # requested by maintainer
+     "imap-tools"
+     "ocrmypdf"
