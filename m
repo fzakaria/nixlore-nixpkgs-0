@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-cs20151215: 7.0.1 -> 7.0.2
-Date: Tue, 14 Jul 2026 18:30:51 +0000
-Message-ID: <541639.merged.1784053851@nixpkgs.nixlore.dev>
-In-Reply-To: <541639@nixpkgs.nixlore.dev>
-References: <541639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.16.0 -> 9.17.0
+Date: Tue, 14 Jul 2026 18:31:11 +0000
+Message-ID: <541642.merged.1784053871@nixpkgs.nixlore.dev>
+In-Reply-To: <541642@nixpkgs.nixlore.dev>
+References: <541642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541642
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1c255ef90f78a43b02061b83c0308784fc0cb49.
+Merged into master as ec514ce315ba928b5e71c5bb8ebde508d3ac85e3.
