@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix darwin tests
-Date: Tue, 14 Jul 2026 13:49:44 +0000
-Message-ID: <541551.merged.1784036984@nixpkgs.nixlore.dev>
-In-Reply-To: <541551@nixpkgs.nixlore.dev>
-References: <541551@nixpkgs.nixlore.dev>
+Subject: Re: libffi: trampoline allocation asserts on macOS 27 beta, breaking python "import ctypes"
+Date: Tue, 14 Jul 2026 13:51:42 +0000
+Message-ID: <541367.c4969929657@nixpkgs.nixlore.dev>
+In-Reply-To: <541367@nixpkgs.nixlore.dev>
+References: <541367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541551
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541367#issuecomment-4969929657
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19d8cbf40489b04386f91f2f69f20a5f6c2c3f05.
+I have a fix along with a test that confirms it works. PR should be up for testing later this evening.
