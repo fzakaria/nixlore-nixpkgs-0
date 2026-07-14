@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtop: 0.7.7 -> 0.7.9
-Date: Tue, 14 Jul 2026 16:21:19 +0000
-Message-ID: <541839.merged.1784046079@nixpkgs.nixlore.dev>
-In-Reply-To: <541839@nixpkgs.nixlore.dev>
-References: <541839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] electron-source.electron_40: remove, electron_40-bin: mark as insecure
+Date: Tue, 14 Jul 2026 16:21:30 +0000
+Message-ID: <541856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541856
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 535daa421dd6ea423a3fd5dfd4366055eaa09a51.
+Bot-based backport to `release-26.05`, triggered by a label in #537854.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541856
+base-commit: d09d05ce960a9a4cb434663163e2e023d3ebcf11
