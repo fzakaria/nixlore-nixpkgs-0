@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pcressant" <pcressant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: update from vivaldi 8.1.4087.48 update-ffmpeg
-Date: Tue, 14 Jul 2026 12:24:26 +0000
-Message-ID: <540805.c4969108196@nixpkgs.nixlore.dev>
-In-Reply-To: <540805@nixpkgs.nixlore.dev>
-References: <540805@nixpkgs.nixlore.dev>
+Subject: Re: BRLTTY: missing Polkit support prevents Orca from using BRLAPI
+Date: Tue, 14 Jul 2026 12:30:13 +0000
+Message-ID: <540757.c4969155732@nixpkgs.nixlore.dev>
+In-Reply-To: <540757@nixpkgs.nixlore.dev>
+References: <540757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540805#issuecomment-4969108196
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540757#issuecomment-4969155732
+X-GitHub-Login: pcressant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, apparently this broke down on aarch64-linux:
-https://hydra.nixos.org/job/nixpkgs/unstable/vivaldi-ffmpeg-codecs.aarch64-linux
+Thanks for looking into this and for being willing to test it on real hardware.
+I believe the Polkit integration should be Linux-only. BRLTTY itself supports other platforms, but this particular integration is relevant to Linux desktop sessions and BrlAPI access.
+Yes, I tested this with a real Braille display. I have also used BRLTTY on Arch Linux and Debian, where Orca can access BrlAPI without this issue. So far, the missing Polkit support is the main packaging difference I have identified; I have not noticed another specific missing feature that should be added at the moment.
