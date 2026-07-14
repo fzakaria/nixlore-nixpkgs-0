@@ -1,123 +1,110 @@
 From: "Ali Heydari" <aliheidary1381@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] flacon: 12.0.0 -> 13.0.1
-Date: Tue, 14 Jul 2026 13:04:49 +0000
-Message-ID: <541791.patch.f8bbda113985@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] varia: 2025.10.14-1 -> 2026.3.27
+Date: Tue, 14 Jul 2026 13:04:50 +0000
+Message-ID: <541791.patch.dd885d6b9dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <541791@nixpkgs.nixlore.dev>
 References: <541791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/f8bbda113985f20413c44b3a392dee6c6ceda79d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/dd885d6b9dd67b2ba1831850bf8a8979194907b0
 X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flacon/package.nix | 64 ++++++++++++++++++------------
- 1 file changed, 39 insertions(+), 25 deletions(-)
+ pkgs/by-name/va/varia/package.nix | 42 +++++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flacon/package.nix b/pkgs/by-name/fl/flacon/package.nix
-index 5528bc4b42a5..7841cf35e1f3 100644
---- a/pkgs/by-name/fl/flacon/package.nix
-+++ b/pkgs/by-name/fl/flacon/package.nix
-@@ -5,7 +5,7 @@
-   cmake,
-   libuchardet,
-   pkg-config,
--  shntool,
-+  faac,
-   flac,
-   opus-tools,
-   vorbis-tools,
-@@ -17,53 +17,67 @@
-   monkeys-audio,
-   sox,
-   gtk3,
--  libsForQt5,
-+  qt6,
-+  ttaenc,
-+  withFaac ? false,
+diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
+index 582ed8c48934..8c3e640daab6 100644
+--- a/pkgs/by-name/va/varia/package.nix
++++ b/pkgs/by-name/va/varia/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
++  makeWrapper,
++  glib,
+   aria2,
+   meson,
+   ninja,
+@@ -11,18 +13,19 @@
+   desktop-file-utils,
+   libadwaita,
+   ffmpeg,
++  p7zip,
++  deno,
  }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flacon";
--  version = "12.0.0";
-+  version = "13.0.1";
+-
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "varia";
+-  version = "2025.10.14-1";
++  version = "2026.3.27";
+   pyproject = false;
  
    src = fetchFromGitHub {
-     owner = "flacon";
-     repo = "flacon";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-r9SdQg6JTMoGxO2xUtkkBe5F5cajnsndZEq20BjJGuU=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-OsfgaSC6tji653n2V+bMYIJHatax6GsXZ02PH6hnDpk=";
+     owner = "giantpinkrobots";
+     repo = "varia";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Spx9boNNeOXGr82uVKSpHCbimflKKjbjur+aKsNZFhY=";
++    hash = "sha256-9BH9LL7eSGtjYJKveiJTuC/kWFGmEjNU4qy6JEGpG/4=";
    };
  
    nativeBuildInputs = [
-     cmake
-     pkg-config
--    libsForQt5.wrapQtAppsHook
-+    qt6.wrapQtAppsHook
+@@ -32,6 +35,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     gobject-introspection
+     wrapGAppsHook4
+     desktop-file-utils
++    makeWrapper
++    glib
    ];
+ 
    buildInputs = [
--    libsForQt5.qtbase
--    libsForQt5.qttools
-+    qt6.qtbase
-+    qt6.qttools
-     libuchardet
-     taglib
+@@ -43,23 +48,38 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     aria2p
+     yt-dlp
+     emoji-country-flag
++    dbus-next
    ];
  
--  bin_path = lib.makeBinPath [
--    shntool
--    flac
--    opus-tools
--    vorbis-tools
--    mp3gain
--    lame
--    wavpack
--    monkeys-audio
--    vorbisgain
--    sox
--  ];
-+  bin_path = lib.makeBinPath (
-+    [
-+      flac
-+      opus-tools
-+      vorbis-tools
-+      mp3gain
-+      lame
-+      ttaenc
-+      wavpack
-+      monkeys-audio
-+      vorbisgain
-+      sox
-+    ]
-+    ++ lib.optional withFaac faac
-+  );
+   postInstall = ''
+     rm $out/bin/varia
+-    mv $out/bin/varia-py.py $out/bin/varia
+   '';
  
--  postInstall = ''
--    wrapProgram $out/bin/flacon \
--      --suffix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
--      --prefix PATH : "$bin_path";
--  '';
-+  qtWrapperArgs = [
-+    "--suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}"
-+    "--prefix PATH : ${finalAttrs.bin_path}"
-+  ];
+   dontWrapGApps = true;
+ 
+-  # This replaces original varia wrapper
+   preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}"
+-      --add-flag "${lib.getExe aria2}"
+-      --add-flag "${lib.getExe ffmpeg}"
+-      --add-flag "NOSNAP"
+-    )
++    makeWrapper "$out/bin/varia-py.py" "$out/bin/varia" \
++      ''${gappsWrapperArgs[@]} \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          aria2
++          ffmpeg
++          p7zip
++          deno
++        ]
++      } \
++      --add-flags "${lib.getExe aria2}" \
++      --add-flags "${lib.getExe ffmpeg}" \
++      --add-flags "${lib.getExe p7zip}" \
++      --add-flags "deno" \
++      --add-flags "${lib.getExe deno}" \
++      --add-flags "NOSNAP"
++  '';
++
++  postFixup = ''
++    if [ -d "$out/share/glib-2.0/schemas" ]; then
++      glib-compile-schemas "$out/share/glib-2.0/schemas"
++    fi
+   '';
  
    meta = {
-     description = "Extracts audio tracks from an audio CD image to separate tracks";
-+    longDescription = ''
-+      Flacon extracts individual tracks from one big audio file containing the
-+      entire album of music and saves them as separate audio files. To do this,
-+      it uses information from the appropriate CUE file. Besides, Flacon makes
-+      it possible to conveniently revise or specify tags both for all tracks
-+      at once or for each tag separately.
-+
-+      Supported input formats: WAV, FLAC, APE, WavPack, True Audio (TTA)
-+      Supported output formats: FLAC, WAV, WavPack, AAC, OGG or MP3
-+    '';
-     mainProgram = "flacon";
-     homepage = "https://flacon.github.io/";
-     license = lib.licenses.lgpl21;
