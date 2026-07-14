@@ -1,16 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport staging-26.05] python314: 3.14.4 -> 3.14.6; python313: 3.13.13 -> 3.13.14
-Date: Tue, 14 Jul 2026 12:01:06 +0000
-Message-ID: <531684.c4968913247@nixpkgs.nixlore.dev>
-In-Reply-To: <531684@nixpkgs.nixlore.dev>
-References: <531684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: 11.14.0 -> 11.15.1
+Date: Tue, 14 Jul 2026 14:49:47 +0000
+Message-ID: <531777.merged.1784040587@nixpkgs.nixlore.dev>
+In-Reply-To: <531777@nixpkgs.nixlore.dev>
+References: <531777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531684#issuecomment-4968913247
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531777
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=531684
-https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
+Merged into staging as f13e65b1783b3a0acd5259c74cfa30aa1cc1addd.
