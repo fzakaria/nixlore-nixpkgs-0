@@ -1,64 +1,101 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.paho-mqtt: regenerate certificates for tests
-Date: Tue, 14 Jul 2026 16:17:37 +0000
-Message-ID: <541855.patch.78e3a0877691@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.paho-mqtt_1: init at 1.6.1
+Date: Tue, 14 Jul 2026 16:17:38 +0000
+Message-ID: <541855.patch.fe64ea753d8b@nixpkgs.nixlore.dev>
 In-Reply-To: <541855@nixpkgs.nixlore.dev>
 References: <541855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855/commits/78e3a0877691fac433ce626641597f14de0d06af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855/commits/fe64ea753d8b22a7a440ba102f91d97bdff0ebbc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The certificate tests/ssl/server.crt expired on July 6, 2026, leading to
-
-    ssl.SSLError: [SSL: SSLV3_ALERT_CERTIFICATE_EXPIRED] ssl/tls alert certificate expired (_ssl.c:1032)
-
-in the tests.
 ---
- pkgs/development/python-modules/paho-mqtt/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/paho-mqtt/1.nix            | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/paho-mqtt/1.nix
 
-diff --git a/pkgs/development/python-modules/paho-mqtt/default.nix b/pkgs/development/python-modules/paho-mqtt/default.nix
-index ac25b8275f16..b0ea0015bb42 100644
---- a/pkgs/development/python-modules/paho-mqtt/default.nix
-+++ b/pkgs/development/python-modules/paho-mqtt/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-+  openssl,
-   pytestCheckHook,
- }:
- 
-@@ -27,11 +28,17 @@ buildPythonPackage rec {
-     hash = "sha256-VMq+WTW+njK34QUUTE6fR2j2OmHxVzR0wrC92zYb1rY=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace tests/ssl/gen.sh \
-+      --replace-fail "c_rehash certs" "#c_rehash certs"
+diff --git a/pkgs/development/python-modules/paho-mqtt/1.nix b/pkgs/development/python-modules/paho-mqtt/1.nix
+new file mode 100644
+index 000000000000..6932b26dff79
+--- /dev/null
++++ b/pkgs/development/python-modules/paho-mqtt/1.nix
+@@ -0,0 +1,62 @@
++{
++  buildPythonPackage,
++  esphome,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  setuptools,
++}:
++
++let
++  testing = fetchFromGitHub {
++    owner = "eclipse";
++    repo = "paho.mqtt.testing";
++    rev = "a4dc694010217b291ee78ee13a6d1db812f9babd";
++    hash = "sha256-SQoNdkWMjnasPjpXQF2yV97MUra8gb27pc3rNoA8Rjw=";
++  };
++in
++buildPythonPackage (finalAttrs: {
++  pname = "paho-mqtt";
++  version = "1.6.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "eclipse";
++    repo = "paho.mqtt.python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9nH6xROVpmI+iTKXfwv2Ar1PAmWbEunI3HO0pZyK6Rg=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "paho.mqtt" ];
++
++  doCheck = false;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    ln -s ${testing} paho.mqtt.testing
++
++    # paho.mqtt not in top-level dir to get caught by this
++    export PYTHONPATH=".:$PYTHONPATH"
 +  '';
 +
-   build-system = [
-     hatchling
-   ];
- 
-   nativeCheckInputs = [
-+    openssl
-     pytestCheckHook
-   ];
- 
-@@ -44,6 +51,10 @@ buildPythonPackage rec {
- 
-     # paho.mqtt not in top-level dir to get caught by this
-     export PYTHONPATH=".:$PYTHONPATH"
++  disabledTests = [
++    # Fails during teardown
++    # RuntimeError: Client 01-zero-length-clientid.py exited with code None, expected 0
++    "test_01_zero_length_clientid"
++  ];
 +
-+    pushd tests/ssl
-+    HOME="$(mktemp -d)" ./gen.sh
-+    popd
-   '';
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    changelog = "https://github.com/eclipse/paho.mqtt.python/blob/${finalAttrs.src.tag}/ChangeLog.txt";
++    description = "MQTT version 5.0/3.1.1 client class";
++    homepage = "https://eclipse.org/paho";
++    license = lib.licenses.epl20;
++    inherit (esphome.meta) maintainers;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1ccb3285fe6d..65e76b0ee766 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12713,6 +12713,8 @@ self: super: with self; {
  
-   disabledTests = [
+   paho-mqtt = callPackage ../development/python-modules/paho-mqtt/default.nix { };
+ 
++  paho-mqtt_1 = callPackage ../development/python-modules/paho-mqtt/1.nix { };
++
+   paintcompiler = callPackage ../development/python-modules/paintcompiler { };
+ 
+   pajgps-api = callPackage ../development/python-modules/pajgps-api { };
