@@ -1,15 +1,17 @@
-From: "DiogoAlbq" <DiogoAlbq@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/parsec-host: add remote control compatibility via Sunshine backend
-Date: Tue, 14 Jul 2026 16:20:26 +0000
-Message-ID: <531732.closed.1784046026@nixpkgs.nixlore.dev>
-In-Reply-To: <531732@nixpkgs.nixlore.dev>
-References: <531732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update
+Date: Tue, 14 Jul 2026 19:56:46 +0000
+Message-ID: <531963.c4973408389@nixpkgs.nixlore.dev>
+In-Reply-To: <531963@nixpkgs.nixlore.dev>
+References: <531963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531732
-X-GitHub-Login: DiogoAlbq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531963#issuecomment-4973408389
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Welcome to nixpkgs! 🌟
+
+Mind rebasing and updating the `gnomeExtensions` package set again? I can see myself finding some time to review this PR.
