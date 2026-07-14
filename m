@@ -1,13 +1,13 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.12.22 -> 1.12.23
-Date: Tue, 14 Jul 2026 16:27:07 +0000
-Message-ID: <541804.c4971524609@nixpkgs.nixlore.dev>
-In-Reply-To: <541804@nixpkgs.nixlore.dev>
-References: <541804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-aws: 1.6.1 -> 1.6.2
+Date: Tue, 14 Jul 2026 16:27:11 +0000
+Message-ID: <541669.c4971525293@nixpkgs.nixlore.dev>
+In-Reply-To: <541669@nixpkgs.nixlore.dev>
+References: <541669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541804#issuecomment-4971524609
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541669#issuecomment-4971525293
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 541804`
-Commit: `105d54a0469e0c9eedf87f845acc21479d74a19f`
+Command: `nixpkgs-review pr 541669 --checkout commit`
+Commit: `f4915f5b1ee89ac6a3c89e95acd9405893786f98`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 2 packages built:
 
-- element-desktop
-- element-web (element-web-unwrapped)
+- python313Packages.langchain-aws
+- python314Packages.langchain-aws
