@@ -1,19 +1,17 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] ld64: disable hardening again
-Date: Tue, 14 Jul 2026 21:52:52 +0000
-Message-ID: <536365.c4974338906@nixpkgs.nixlore.dev>
-In-Reply-To: <536365@nixpkgs.nixlore.dev>
-References: <536365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-powershell: 0.26.3 -> 0.26.5
+Date: Tue, 14 Jul 2026 22:08:16 +0000
+Message-ID: <536163.r4698895849@nixpkgs.nixlore.dev>
+In-Reply-To: <536163@nixpkgs.nixlore.dev>
+References: <536163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365#issuecomment-4974338906
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536163#pullrequestreview-4698895849
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a few more reverts
-- https://github.com/NixOS/nixpkgs/pull/541023
-- https://github.com/NixOS/nixpkgs/pull/541621
-- https://github.com/NixOS/nixpkgs/pull/541749
-- https://github.com/NixOS/nixpkgs/pull/541794
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
