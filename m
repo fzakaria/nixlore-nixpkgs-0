@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minify-html: fix build on darwin
-Date: Tue, 14 Jul 2026 21:30:43 +0000
-Message-ID: <541500.r4698682154@nixpkgs.nixlore.dev>
-In-Reply-To: <541500@nixpkgs.nixlore.dev>
-References: <541500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rbenv: install the man page
+Date: Tue, 14 Jul 2026 21:37:46 +0000
+Message-ID: <541542.merged.1784065066@nixpkgs.nixlore.dev>
+In-Reply-To: <541542@nixpkgs.nixlore.dev>
+References: <541542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541500#pullrequestreview-4698682154
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541542
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as d0ff95789bb40c66439db51ab727786fd4ff7eff.
