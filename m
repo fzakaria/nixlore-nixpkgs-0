@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textx: 4.3.0 -> 4.4.0
-Date: Tue, 14 Jul 2026 18:40:52 +0000
-Message-ID: <541718.merged.1784054452@nixpkgs.nixlore.dev>
-In-Reply-To: <541718@nixpkgs.nixlore.dev>
-References: <541718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-switch: use cargo-tauri.hook for Darwin .app bundle
+Date: Tue, 14 Jul 2026 18:40:56 +0000
+Message-ID: <541721.r4697470330@nixpkgs.nixlore.dev>
+In-Reply-To: <541721@nixpkgs.nixlore.dev>
+References: <541721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541718
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541721#pullrequestreview-4697470330
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ab97ded401c487a78e7ae8c85f6ff48e1296efe.
+Overall, things are good for me! But I have some concerns about other unix platforms
