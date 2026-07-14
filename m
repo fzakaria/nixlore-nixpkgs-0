@@ -1,31 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.june-analytics-python: fix version scheme
-Date: Tue, 14 Jul 2026 23:04:00 +0000
-Message-ID: <541987.patch.cd496692a3b5@nixpkgs.nixlore.dev>
-In-Reply-To: <541987@nixpkgs.nixlore.dev>
-References: <541987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] souffle: substituteInPlace replace with replace-fail
+Date: Tue, 14 Jul 2026 23:05:29 +0000
+Message-ID: <541984.rc3583220760@nixpkgs.nixlore.dev>
+In-Reply-To: <541984.patch.0a042e7459eb@nixpkgs.nixlore.dev>
+References: <541984@nixpkgs.nixlore.dev> <541984.patch.0a042e7459eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541987/commits/cd496692a3b57016022b5a83e5d1b218085dc3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541984#discussion_r3583220760
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/june-analytics-python/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/so/souffle/package.nix b/pkgs/by-name/so/souffle/package.nix
+> @@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    postFixup = ''
+>      substituteInPlace "$out/bin/souffle-compile.py" \
+> -        --replace "-IPLACEHOLDER_FOR_INCLUDES_THAT_ARE_SET_BY_NIXPKGS" \
+> +        --replace-fail "-IPLACEHOLDER_FOR_INCLUDES_THAT_ARE_SET_BY_NIXPKGS" \
+>                    "-I${ncurses.dev}/include -I${zlib.dev}/include -I${sqlite.dev}/include -I${libffi.dev}/include -I$out/include"
 
-diff --git a/pkgs/development/python-modules/june-analytics-python/default.nix b/pkgs/development/python-modules/june-analytics-python/default.nix
-index 11866121c9bb..37d0a4c204c4 100644
---- a/pkgs/development/python-modules/june-analytics-python/default.nix
-+++ b/pkgs/development/python-modules/june-analytics-python/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage {
-   pname = "june-analytics-python";
--  version = "unstable-2022-07-26";
-+  version = "2.3.0-unstable-2022-07-26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+can we use `lib.getDev` instead of `.dev` ? :D
