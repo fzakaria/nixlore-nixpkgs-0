@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dbeley" <dbeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] options: mkOption docs update
-Date: Tue, 14 Jul 2026 13:14:45 +0000
-Message-ID: <541773.merged.1784034885@nixpkgs.nixlore.dev>
-In-Reply-To: <541773@nixpkgs.nixlore.dev>
-References: <541773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.21.03 -> 0.21.04
+Date: Tue, 14 Jul 2026 13:14:46 +0000
+Message-ID: <541580.c4969557226@nixpkgs.nixlore.dev>
+In-Reply-To: <541580@nixpkgs.nixlore.dev>
+References: <541580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541773
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541580#issuecomment-4969557226
+X-GitHub-Login: dbeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0f09aca5149c5fb6f5736881e12f8ade2400ce.
+@NixOS/nixpkgs-merge-bot merge
