@@ -1,49 +1,51 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.numexpr: relax thread limit hook
-Date: Tue, 14 Jul 2026 12:30:37 +0000
-Message-ID: <541783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numexpr: relax thread limit hook
+Date: Tue, 14 Jul 2026 12:30:38 +0000
+Message-ID: <541783.patch.0c096610cd8a@nixpkgs.nixlore.dev>
+In-Reply-To: <541783@nixpkgs.nixlore.dev>
+References: <541783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541783/commits/0c096610cd8af4c047e0fc2e330163d35ed5f72a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 and install pytest-run-parallel for pytest thread-unsafe mark.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux atop staging-next-26.05
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541783
-base-commit: 869aa0441e07b34f1a426232605b0fc8c0666fe1
+ pkgs/development/python-modules/numexpr/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/numexpr/default.nix b/pkgs/development/python-modules/numexpr/default.nix
+index 426b53e7814d..39c0a4e673af 100644
+--- a/pkgs/development/python-modules/numexpr/default.nix
++++ b/pkgs/development/python-modules/numexpr/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   numpy,
++  pytest-run-parallel,
+   pytestCheckHook,
+   setuptools,
+   # sets NUMEXPR_NUM_THREADS and OMP_NUM_THREADS for packages
+@@ -34,12 +35,18 @@ buildPythonPackage rec {
+     ln -s ${numpy.cfg} site.cfg
+   '';
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-run-parallel
++    pytestCheckHook
++  ];
+ 
+   propagatedNativeBuildInputs = [
+     checkPhaseThreadLimitHook
+   ];
+ 
++  # tests check for OMP_NUM_THREADS application and complete quick enough
++  env.dontLimitCheckPhaseThreads = 1;
++
+   preCheck = ''
+     pushd $out
+   '';
