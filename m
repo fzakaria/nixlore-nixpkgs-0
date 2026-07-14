@@ -1,17 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flood: pnpm_9 -> pnpm_10
-Date: Tue, 14 Jul 2026 23:39:17 +0000
-Message-ID: <540884.r4699428317@nixpkgs.nixlore.dev>
-In-Reply-To: <540884@nixpkgs.nixlore.dev>
-References: <540884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] tree-sitter-grammars.tree-sitter-*: init various
+Date: Tue, 14 Jul 2026 23:40:27 +0000
+Message-ID: <540679.c4975101688@nixpkgs.nixlore.dev>
+In-Reply-To: <540679@nixpkgs.nixlore.dev>
+References: <540679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540884#pullrequestreview-4699428317
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679#issuecomment-4975101688
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This would lead to braking `diffsitter`, also the C3 grammar does not build.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Fixed, seems to be a mismatched hash.
+
+Not sure what to do with the failed Python packages builds tho.
