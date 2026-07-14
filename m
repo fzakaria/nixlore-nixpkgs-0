@@ -1,40 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] limine-full: 12.4.0 -> 12.4.1
-Date: Tue, 14 Jul 2026 17:07:14 +0000
-Message-ID: <541878.patch.caa7b7c19ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] matrix-synapse-unwrapped: 1.155.0 -> 1.156.0
+Date: Tue, 14 Jul 2026 17:07:15 +0000
+Message-ID: <541878.patch.e72c59fb2ec0@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/caa7b7c19ac40d53a479f8b59416fce99f99852a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/e72c59fb2ec089ec8ca53622ed0d39ccc311881e
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d39918345fb02dc2095957242bc6cf61c74df55)
+(cherry picked from commit 3c12c0889ef9b784293943c61b18108a953c657b)
 ---
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 92f2cddca229..7d96af03f96f 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "12.4.0";
-+  version = "12.4.1";
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index b85e77bcebda..c4cce0f2767e 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -14,19 +14,19 @@
  
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-fDTQuY+WYhyJl5AqP4ZoJ1T7WXgCca35pXHAv/8CjlA=";
-+    hash = "sha256-LcpQkn1WTYCiRvLEmk31ii1KN62jHINb0oAoiF9t5V8=";
+ python3Packages.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.155.0";
++  version = "1.156.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-ka92mJvm/7PaENPkQRWuw8c8BdzMvIuTsc3xSEmEms8=";
++    hash = "sha256-x3EVmNPqcxtvt6ZaPsDCCcr7Z0LIO257s2gO3HCNmKA=";
    };
  
-   enableParallelBuilding = true;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-+Z2GyHlVothtcTKHjbr+iKQG8wi5tgtoZr8+FHYJEFk=";
++    hash = "sha256-N/JWRFz9OKcxigjp86AVVZGK63MdZmEzwHhBgBuWZcY=";
+   };
+ 
+   build-system =
