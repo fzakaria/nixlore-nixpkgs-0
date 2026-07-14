@@ -1,30 +1,40 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Nadim147c" <Nadim147c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: speedtest-tracker: scheduled tests are not shown in UI
-Date: Tue, 14 Jul 2026 08:51:03 +0000
-Message-ID: <528418.c4967122843@nixpkgs.nixlore.dev>
-In-Reply-To: <528418@nixpkgs.nixlore.dev>
-References: <528418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokapi-cli: init at 2.2.4
+Date: Tue, 14 Jul 2026 17:43:33 +0000
+Message-ID: <528534.c4972226044@nixpkgs.nixlore.dev>
+In-Reply-To: <528534@nixpkgs.nixlore.dev>
+References: <528534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528418#issuecomment-4967122843
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528534#issuecomment-4972226044
+X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the one thing I notice is that you aren't setting `SPEEDTEST_SCHEDULE` in your config?
-
-Maybe try a simpler config an see if the issue persists?
-
-```nix
-services.speedtest-tracker = {
-    enable = true;
-    enableNginx = true;
-    settings = {
-      APP_KEY_FILE = toString (
-        pkgs.writeText "app-key" "base64:QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE="
-      );
-      SPEEDTEST_SCHEDULE = "7 * * * *";
-    };
-  };
+There is no need to create a new package. We could do:
+```patch
+diff --git a/pkgs/by-name/go/gokapi/package.nix b/pkgs/by-name/go/gokapi/package.nix
+index d70c6a626bab..689de8190e4c 100644
+--- a/pkgs/by-name/go/gokapi/package.nix
++++ b/pkgs/by-name/go/gokapi/package.nix
+@@ -42,6 +42,7 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   subPackages = [
++    "cmd/cli-uploader"
+     "cmd/gokapi"
+   ];
+ 
+@@ -50,6 +51,10 @@ buildGoModule (finalAttrs: {
+     "-w"
+   ];
+ 
++  postInstall = ''
++    mv $out/bin/cli-uploader $out/bin/gokapi-cli
++  '';
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
 ```
