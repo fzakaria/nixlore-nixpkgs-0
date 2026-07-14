@@ -1,15 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nvidia-dlprofviewer: init at 1.8.0
-Date: Tue, 14 Jul 2026 12:03:01 +0000
-Message-ID: <541745.merged.1784030581@nixpkgs.nixlore.dev>
-In-Reply-To: <541745@nixpkgs.nixlore.dev>
-References: <541745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-session: 0.3 -> 0.4
+Date: Tue, 14 Jul 2026 12:03:03 +0000
+Message-ID: <541609.c4968929524@nixpkgs.nixlore.dev>
+In-Reply-To: <541609@nixpkgs.nixlore.dev>
+References: <541609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541609#issuecomment-4968929524
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2ea7365eb80fe04cdd75f84c5f29c69f4957e3a.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541609`
+Commit: [`aeceb34b5c0ae9f50c9dd75c281ae7995d93af2d`](https://github.com/NixOS/nixpkgs/commit/aeceb34b5c0ae9f50c9dd75c281ae7995d93af2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aeceb34b5c0ae9f50c9dd75c281ae7995d93af2d..pull/541609/head))
+Merge: [`8568ac5718a671093b2424d94de3bd8b54e9afb2`](https://github.com/NixOS/nixpkgs/commit/8568ac5718a671093b2424d94de3bd8b54e9afb2)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29330891471/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lomiri.lomiri-session
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lomiri.lomiri-session
