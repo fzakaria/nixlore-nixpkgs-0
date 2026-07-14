@@ -1,16 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: add extraArgs option for additional step-ca CLI flags
-Date: Tue, 14 Jul 2026 14:17:41 +0000
-Message-ID: <541493.r4695226432@nixpkgs.nixlore.dev>
-In-Reply-To: <541493@nixpkgs.nixlore.dev>
-References: <541493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2026-03-05 -> 0.6.0-unstable-2026-07-05
+Date: Tue, 14 Jul 2026 14:18:59 +0000
+Message-ID: <541291.c4970223195@nixpkgs.nixlore.dev>
+In-Reply-To: <541291@nixpkgs.nixlore.dev>
+References: <541291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541493#pullrequestreview-4695226432
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541291#issuecomment-4970223195
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* I think extraArgs should be a list, as it has better (merge) semantics.
-* Commit message nit: "step-ca: ..." -> "nixos/step-ca: ..."
+@w-lfchen wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: w-lfchen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: w-lfchen is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
