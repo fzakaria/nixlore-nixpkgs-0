@@ -1,39 +1,30 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] telegram-desktop: add cmark-gfm to buildInputs
-Date: Tue, 14 Jul 2026 20:02:46 +0000
-Message-ID: <541925.patch.2f1666002cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <541925@nixpkgs.nixlore.dev>
-References: <541925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] stremio-linux-shell: 1.0.2 -> 1.1.2; install more files
+Date: Tue, 14 Jul 2026 20:04:17 +0000
+Message-ID: <541635.c4973477687@nixpkgs.nixlore.dev>
+In-Reply-To: <541635@nixpkgs.nixlore.dev>
+References: <541635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541925/commits/2f1666002cc49043e81d38f6bbefa71473fd9506
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541635#issuecomment-4973477687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be used instead of the bundled version
----
- .../instant-messengers/telegram/telegram-desktop/unwrapped.nix  | 2 ++
- 1 file changed, 2 insertions(+)
+@thunze wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 28f9d449db8f..b9f2fdbf2e53 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -28,6 +28,7 @@
-   microsoft-gsl,
-   boost,
-   ada,
-+  cmark-gfm,
-   libavif,
-   libheif,
-   libjxl,
-@@ -87,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-     microsoft-gsl
-     boost
-     ada
-+    cmark-gfm
-     (tdlib.override { tde2eOnly = true; })
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thunze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thunze is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
