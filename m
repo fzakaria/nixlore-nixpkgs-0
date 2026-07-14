@@ -1,184 +1,143 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] rocqPackages.stdlib: merge with coqPackages.stdlib
-Date: Tue, 14 Jul 2026 13:28:41 +0000
-Message-ID: <541797.patch.e8ec89d76f69@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] rocqPackages.stdpp: merge with coqPackages.stdpp
+Date: Tue, 14 Jul 2026 13:28:42 +0000
+Message-ID: <541797.patch.8f7f02caade4@nixpkgs.nixlore.dev>
 In-Reply-To: <541797@nixpkgs.nixlore.dev>
 References: <541797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797/commits/e8ec89d76f69364bc3cb3c33568fc75641ebb6f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797/commits/8f7f02caade42f612c7e3b76662fa3d103729d1b
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/stdlib/default.nix            | 55 --------------
- .../rocq-modules/stdlib/default.nix           | 75 ++++++++++++-------
+ .../development/coq-modules/stdpp/default.nix | 65 -------------------
+ .../rocq-modules/stdpp/default.nix            | 18 +++++
  pkgs/top-level/coq-packages.nix               |  2 +-
- 3 files changed, 50 insertions(+), 82 deletions(-)
- delete mode 100644 pkgs/development/coq-modules/stdlib/default.nix
+ 3 files changed, 19 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/development/coq-modules/stdpp/default.nix
 
-diff --git a/pkgs/development/coq-modules/stdlib/default.nix b/pkgs/development/coq-modules/stdlib/default.nix
+diff --git a/pkgs/development/coq-modules/stdpp/default.nix b/pkgs/development/coq-modules/stdpp/default.nix
 deleted file mode 100644
-index 2871b536e839..000000000000
---- a/pkgs/development/coq-modules/stdlib/default.nix
+index 9f61637ce0ce..000000000000
+--- a/pkgs/development/coq-modules/stdpp/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
+@@ -1,65 +0,0 @@
 -{
--  coq,
--  mkCoqDerivation,
 -  lib,
+-  mkCoqDerivation,
+-  coq,
+-  stdlib,
 -  version ? null,
 -}:
 -
 -let
 -  derivation = mkCoqDerivation {
--
--    pname = "stdlib";
--    repo = "stdlib";
--    owner = "coq";
--    opam-name = "coq-stdlib";
--
+-    pname = "stdpp";
 -    inherit version;
+-    domain = "gitlab.mpi-sws.org";
+-    owner = "iris";
 -    defaultVersion =
 -      let
 -        case = case: out: { inherit case out; };
 -      in
 -      with lib.versions;
 -      lib.switch coq.coq-version [
--        (case (isLe "9.1") "9.0.0")
--        # the < 9.0 above is artificial as stdlib was included in Coq before
+-        (case (range "8.19" "9.1") "1.12.0")
+-        (case (range "8.18" "8.19") "1.10.0")
+-        (case (range "8.16" "8.18") "1.9.0")
+-        (case (range "8.13" "8.17") "1.8.0")
+-        (case (range "8.12" "8.14") "1.6.0")
+-        (case (range "8.11" "8.13") "1.5.0")
+-        (case (range "8.8" "8.10") "1.4.0")
 -      ] null;
--    releaseRev = v: "V${v}";
+-    release."1.12.0".hash = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
+-    release."1.11.0".hash = "sha256-yqnkaA5gUdZBJZ3JnvPYh11vKQRl0BAnior1yGowG7k=";
+-    release."1.10.0".hash = "sha256-bfynevIKxAltvt76lsqVxBmifFkzEhyX8lRgTKxr21I=";
+-    release."1.9.0".hash = "sha256-OXeB+XhdyzWMp5Karsz8obp0rTeMKrtG7fu/tmc9aeI=";
+-    release."1.8.0".hash = "sha256-VkIGBPHevHeHCo/Q759Q7y9WyhSF/4SMht4cOPuAXHU=";
+-    release."1.7.0".hash = "sha256:0447wbzm23f9rl8byqf6vglasfn6c1wy6cxrrwagqjwsh3i5lx8y";
+-    release."1.6.0".hash = "sha256:1l1w6srzydjg0h3f4krrfgvz455h56shyy2lbcnwdbzjkahibl7v";
+-    release."1.5.0".hash = "sha256:1ym0fy620imah89p8b6rii8clx2vmnwcrbwxl3630h24k42092nf";
+-    release."1.4.0".hash = "sha256:1m6c7ibwc99jd4cv14v3r327spnfvdf3x2mnq51f9rz99rffk68r";
+-    releaseRev = v: "coq-stdpp-${v}";
 -
--    release."9.0.0".hash = "sha256-2l7ak5Q/NbiNvUzIVXOniEneDXouBMNSSVFbD1Pf8cQ=";
+-    propagatedBuildInputs = [ stdlib ];
 -
--    configurePhase = ''
--      echo no configuration
--    '';
--    buildPhase = ''
--      echo building nothing
--    '';
--    installPhase = ''
--      echo installing nothing
--      # Make an output directory rather than a file, so this is more friendly to buildEnv
--      mkdir $out
+-    preBuild = ''
+-      if [[ -f coq-lint.sh ]]
+-      then patchShebangs coq-lint.sh
+-      fi
 -    '';
 -
 -    meta = {
--      description = "Compatibility metapackage for Coq Stdlib library after the Rocq renaming";
--      license = lib.licenses.lgpl21Only;
+-      description = "Extended “Standard Library” for Coq";
+-      license = lib.licenses.bsd3;
+-      maintainers = [
+-        lib.maintainers.vbgl
+-        lib.maintainers.ineol
+-      ];
 -    };
 -  };
 -in
--# this is just a wrapper for rocqPackages.stdlib for Rocq >= 9.0
--if coq.rocqPackages ? stdlib then
--  coq.rocqPackages.stdlib.override {
--    inherit version;
+-# this is just a wrapper for rocqPackages.stdpp for Rocq >= 9.0
+-if coq.rocqPackages ? stdpp then
+-  coq.rocqPackages.stdpp.override {
+-    inherit version stdlib;
 -    inherit (coq.rocqPackages) rocq-core;
 -  }
 -else
 -  derivation
-diff --git a/pkgs/development/rocq-modules/stdlib/default.nix b/pkgs/development/rocq-modules/stdlib/default.nix
-index b16f2903937f..7e97327c69a4 100644
---- a/pkgs/development/rocq-modules/stdlib/default.nix
-+++ b/pkgs/development/rocq-modules/stdlib/default.nix
-@@ -4,35 +4,58 @@
-   lib,
-   version ? null,
- }:
--mkRocqDerivation {
+diff --git a/pkgs/development/rocq-modules/stdpp/default.nix b/pkgs/development/rocq-modules/stdpp/default.nix
+index 89c1b1eae2c9..2c32d70f171d 100644
+--- a/pkgs/development/rocq-modules/stdpp/default.nix
++++ b/pkgs/development/rocq-modules/stdpp/default.nix
+@@ -18,8 +18,24 @@ mkRocqDerivation {
+     with lib.versions;
+     lib.switch rocq-core.rocq-version [
+       (case (range "9.0" "9.3") "1.13.0")
++      (case (range "8.19" "9.1") "1.12.0")
++      (case (range "8.18" "8.19") "1.10.0")
++      (case (range "8.16" "8.18") "1.9.0")
++      (case (range "8.13" "8.17") "1.8.0")
++      (case (range "8.12" "8.14") "1.6.0")
++      (case (range "8.11" "8.13") "1.5.0")
++      (case (range "8.8" "8.10") "1.4.0")
+     ] null;
+   release."1.13.0".sha256 = "sha256-kj8oBzarsLB4DDQ43yz4ViQbyzuISqext28wC2Fh3Sw=";
++  release."1.12.0".hash = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
++  release."1.11.0".hash = "sha256-yqnkaA5gUdZBJZ3JnvPYh11vKQRl0BAnior1yGowG7k=";
++  release."1.10.0".hash = "sha256-bfynevIKxAltvt76lsqVxBmifFkzEhyX8lRgTKxr21I=";
++  release."1.9.0".hash = "sha256-OXeB+XhdyzWMp5Karsz8obp0rTeMKrtG7fu/tmc9aeI=";
++  release."1.8.0".hash = "sha256-VkIGBPHevHeHCo/Q759Q7y9WyhSF/4SMht4cOPuAXHU=";
++  release."1.7.0".hash = "sha256:0447wbzm23f9rl8byqf6vglasfn6c1wy6cxrrwagqjwsh3i5lx8y";
++  release."1.6.0".hash = "sha256:1l1w6srzydjg0h3f4krrfgvz455h56shyy2lbcnwdbzjkahibl7v";
++  release."1.5.0".hash = "sha256:1ym0fy620imah89p8b6rii8clx2vmnwcrbwxl3630h24k42092nf";
++  release."1.4.0".hash = "sha256:1m6c7ibwc99jd4cv14v3r327spnfvdf3x2mnq51f9rz99rffk68r";
+   releaseRev = v: "stdpp-${v}";
  
--  pname = "stdlib";
--  repo = "stdlib";
--  owner = "rocq-prover";
--  opam-name = "rocq-stdlib";
-+let
-+  derivation = mkRocqDerivation {
+   propagatedBuildInputs = [ stdlib ];
+@@ -30,6 +46,8 @@ mkRocqDerivation {
+     fi
+   '';
  
--  inherit version;
--  defaultVersion =
--    let
--      case = case: out: { inherit case out; };
--    in
--    with lib.versions;
--    lib.switch rocq-core.version [
--      (case (range "9.3" "9.3") "9.2.0")
--      (case (range "9.2" "9.2") "9.1.0")
--      (case (range "9.0" "9.1") "9.0.0")
--    ] null;
--  releaseRev = v: "V${v}";
-+    pname = "stdlib";
-+    repo = "stdlib";
-+    owner = "rocq-prover";
-+    opam-name = "rocq-stdlib";
- 
--  release."9.0.0".sha256 = "sha256-2l7ak5Q/NbiNvUzIVXOniEneDXouBMNSSVFbD1Pf8cQ=";
--  release."9.1.0".sha256 = "sha256-D/kCMsJDg5OnP37GhvXIr2Fi/xCbgCCzoikKx5rL6p4=";
--  release."9.2.0".sha256 = "sha256-ySNY8XUQOH6B1B2p+39jdJ7UjIMrRDl499JJwpLEHuM=";
-+    inherit version;
-+    defaultVersion =
-+      let
-+        case = case: out: { inherit case out; };
-+      in
-+      with lib.versions;
-+      lib.switch rocq-core.version [
-+        (case (range "9.3" "9.3") "9.2.0")
-+        (case (range "9.2" "9.2") "9.1.0")
-+        (case (isLe "9.1") "9.0.0")
-+      ] null;
-+    releaseRev = v: "V${v}";
- 
--  mlPlugin = true;
-+    release."9.0.0".sha256 = "sha256-2l7ak5Q/NbiNvUzIVXOniEneDXouBMNSSVFbD1Pf8cQ=";
-+    release."9.1.0".sha256 = "sha256-D/kCMsJDg5OnP37GhvXIr2Fi/xCbgCCzoikKx5rL6p4=";
-+    release."9.2.0".sha256 = "sha256-ySNY8XUQOH6B1B2p+39jdJ7UjIMrRDl499JJwpLEHuM=";
- 
--  meta = {
--    description = "Rocq Proof Assistant -- Standard Library";
--    license = lib.licenses.lgpl21Only;
--  };
-+    mlPlugin = true;
++  useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "1.12.0" v;
 +
-+    meta = {
-+      description = "Rocq Proof Assistant -- Standard Library";
-+      license = lib.licenses.lgpl21Only;
-+    };
- 
--}
-+  };
-+  # the < 9.0 above is artificial as stdlib was included in Coq before
-+  patched-derivation = derivation.overrideAttrs (
-+    o:
-+    lib.optionalAttrs
-+      (rocq-core.rocq-version != "dev" && lib.versions.isLe "8.20" rocq-core.rocq-version)
-+      {
-+        configurePhase = ''
-+          echo no configuration
-+        '';
-+        buildPhase = ''
-+          echo building nothing
-+        '';
-+        installPhase = ''
-+          echo installing nothing
-+          # Make an output directory rather than a file, so this is more friendly to buildEnv
-+          mkdir $out
-+        '';
-+      }
-+  );
-+in
-+patched-derivation
+   meta = {
+     description = "Extended “Standard Library” for Rocq";
+     license = lib.licenses.bsd3;
 diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index c2b915f0e33c..247c9e09a455 100644
+index 247c9e09a455..79bb123762b3 100644
 --- a/pkgs/top-level/coq-packages.nix
 +++ b/pkgs/top-level/coq-packages.nix
-@@ -230,7 +230,7 @@ let
-       ssprove = callPackage ../development/coq-modules/ssprove { };
+@@ -231,7 +231,7 @@ let
        stalmarck-tactic = callPackage ../development/coq-modules/stalmarck { };
        stalmarck = self.stalmarck-tactic.stalmarck;
--      stdlib = callPackage ../development/coq-modules/stdlib { };
-+      stdlib = callPackage ../development/rocq-modules/stdlib { };
-       stdpp = callPackage ../development/coq-modules/stdpp { };
+       stdlib = callPackage ../development/rocq-modules/stdlib { };
+-      stdpp = callPackage ../development/coq-modules/stdpp { };
++      stdpp = callPackage ../development/rocq-modules/stdpp { };
        StructTact = callPackage ../development/coq-modules/StructTact { };
        tlc = callPackage ../development/coq-modules/tlc { };
+       topology = callPackage ../development/coq-modules/topology { };
