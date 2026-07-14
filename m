@@ -1,31 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme: fix version scheme
-Date: Tue, 14 Jul 2026 16:43:44 +0000
-Message-ID: <541866.patch.2db26c2259ef@nixpkgs.nixlore.dev>
-In-Reply-To: <541866@nixpkgs.nixlore.dev>
-References: <541866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] afew: 3.0.1 -> 4.0.1
+Date: Tue, 14 Jul 2026 16:44:28 +0000
+Message-ID: <541691.rc3580938444@nixpkgs.nixlore.dev>
+In-Reply-To: <541691.patch.45d3f8a55637@nixpkgs.nixlore.dev>
+References: <541691@nixpkgs.nixlore.dev> <541691.patch.45d3f8a55637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541866/commits/2db26c2259efc8a68878dacf83927e2df00f826c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691#discussion_r3580938444
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/acme/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/af/afew/package.nix b/pkgs/by-name/af/afew/package.nix
+> @@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      chardet
+>      dkimpy
+>      notmuch
+> -    setuptools
+> +    setuptools_80
 
-diff --git a/pkgs/by-name/ac/acme/package.nix b/pkgs/by-name/ac/acme/package.nix
-index 8131a6dcdd99..bc3ea21358e7 100644
---- a/pkgs/by-name/ac/acme/package.nix
-+++ b/pkgs/by-name/ac/acme/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "acme";
--  version = "unstable-2021-11-05";
-+  version = "0.97-unstable-2021-11-05";
- 
-   src = fetchsvn {
-     url = "svn://svn.code.sf.net/p/acme-crossass/code-0/trunk";
+I really don't like this solution because there could (even in the future) be another dependency that pulls in the default version of stuptools and then there's a conflict.
+Is there no patch we can use replacing pkg_resources with importlib.metadata?
