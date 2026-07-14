@@ -1,58 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.face-recognition-models: unpin setuptools
-Date: Tue, 14 Jul 2026 11:07:01 +0000
-Message-ID: <541758.c4968477097@nixpkgs.nixlore.dev>
-In-Reply-To: <541758@nixpkgs.nixlore.dev>
-References: <541758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pihole-ftl: 6.6.2 -> 6.7
+Date: Tue, 14 Jul 2026 11:07:07 +0000
+Message-ID: <541559.c4968478072@nixpkgs.nixlore.dev>
+In-Reply-To: <541559@nixpkgs.nixlore.dev>
+References: <541559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541758#issuecomment-4968477097
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541559#issuecomment-4968478072
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Command: `nixpkgs-review pr 541758`
-Commit: [`98780345ace0db335ca79950c57da1a81a10c245`](https://github.com/NixOS/nixpkgs/commit/98780345ace0db335ca79950c57da1a81a10c245) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98780345ace0db335ca79950c57da1a81a10c245..pull/541758/head))
-Merge: [`d6d76c372889ba246d29d75899461b38bee52c17`](https://github.com/NixOS/nixpkgs/commit/d6d76c372889ba246d29d75899461b38bee52c17)
+Command: `nixpkgs-review pr 541559`
+Commit: [`d30dd5abf00053a48fd1d2876fe261eab746bc37`](https://github.com/NixOS/nixpkgs/commit/d30dd5abf00053a48fd1d2876fe261eab746bc37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d30dd5abf00053a48fd1d2876fe261eab746bc37..pull/541559/head))
+Merge: [`8701a02e7b4864f454a3f0f98c9c55366dad6ae2`](https://github.com/NixOS/nixpkgs/commit/8701a02e7b4864f454a3f0f98c9c55366dad6ae2)
 
-Triggered by @HHR2020 (76608828)
-Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/29326921002/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29327565024/attempts/1
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
 
-- howdy
-:white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.face-recognition
-- python313Packages.face-recognition-models
-- python314Packages.face-recognition
-- python314Packages.face-recognition-models
+- pihole
+- pihole-ftl
+- pihole-web
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 4 packages built:
 
-- python313Packages.face-recognition
-- python313Packages.face-recognition-models
-- python314Packages.face-recognition
-- python314Packages.face-recognition-models
+  :white_check_mark: 3 packages built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.face-recognition
-- python313Packages.face-recognition-models
-- python314Packages.face-recognition
-- python314Packages.face-recognition-models
+- pihole
+- pihole-ftl
+- pihole-web
