@@ -1,17 +1,23 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.30.0 -> 4.31.0
-Date: Mon, 13 Jul 2026 20:37:36 +0000
-Message-ID: <538035.c4962455667@nixpkgs.nixlore.dev>
-In-Reply-To: <538035@nixpkgs.nixlore.dev>
-References: <538035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torlink: init at 1.4.1
+Date: Tue, 14 Jul 2026 00:11:53 +0000
+Message-ID: <537974.c4964088388@nixpkgs.nixlore.dev>
+In-Reply-To: <537974@nixpkgs.nixlore.dev>
+References: <537974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538035#issuecomment-4962455667
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537974#issuecomment-4964088388
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xhalo32 Lean 4.32.0 was released so should we skip over 4.31.0 and make this PR update to the 4.32.0 instead?
-
-I made a commit based on this PR but for 4.32.0 but haven't tested it yet: https://github.com/i-love-lean/nixpkgs/tree/lean4-bump2
+now libdatachannel seems to have a hash mismatch?
+```
+error: hash mismatch in fixed-output derivation '/nix/store/h0sq527rsm7mp03r3w4436j2p69z6ffv-source.drv':
+           likely URL: (unknown)
+            specified: sha256-0Yrp9cZL8JvBD5YZYbJdmPpPSBHTM/5WXNNK/s+GkDI=
+                  got: sha256-rr3au3JMqLd/sjNtXtXY2mcuW0CeOgG+Xj2RgEQCWys=
+        expected path: /nix/store/ix35pmq1mmgz8ivdnyr3h1sdmy9sg1k4-source
+             got path: /nix/store/vcvarzd50sdx2b4x3561g7mx53whni50-source
+```
