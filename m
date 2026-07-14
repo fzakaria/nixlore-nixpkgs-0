@@ -1,15 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs.fuse: mark as broken due to fuse2
-Date: Tue, 14 Jul 2026 12:23:25 +0000
-Message-ID: <541420.merged.1784031805@nixpkgs.nixlore.dev>
-In-Reply-To: <541420@nixpkgs.nixlore.dev>
-References: <541420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-duo: 8.89.0 -> 9.3.0
+Date: Tue, 14 Jul 2026 12:25:17 +0000
+Message-ID: <541308.c4969114979@nixpkgs.nixlore.dev>
+In-Reply-To: <541308@nixpkgs.nixlore.dev>
+References: <541308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541420
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541308#issuecomment-4969114979
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fa93c2bead5bdfd7ea669f53b79e952682b4c29.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541308`
+Commit: `134a578a79a90d27d3c19cecf57d16384f54819f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-duo
