@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "agarmu" <agarmu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Tue, 14 Jul 2026 00:06:30 +0000
-Message-ID: <541022.c4964054762@nixpkgs.nixlore.dev>
-In-Reply-To: <541022@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev>
+Subject: Re: pandoc: built without Lua support on aarch64-darwin since apple-sdk_26 26.5
+Date: Tue, 14 Jul 2026 00:35:39 +0000
+Message-ID: <540900.c4964212898@nixpkgs.nixlore.dev>
+In-Reply-To: <540900@nixpkgs.nixlore.dev>
+References: <540900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#issuecomment-4964054762
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540900#issuecomment-4964212898
+X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Created by linsui in https://github.com/NixOS/nixpkgs/pull/477514
-
-Please use `Co-authored-by`.
+FWIW, this also seems to cause a build failure for `fend` on aarch64-linux.
