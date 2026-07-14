@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Tue, 14 Jul 2026 15:09:28 +0000
-Message-ID: <541022.c4970756778@nixpkgs.nixlore.dev>
-In-Reply-To: <541022@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asdf-vm: 0.19.0 -> 0.20.0
+Date: Tue, 14 Jul 2026 15:11:05 +0000
+Message-ID: <540938.merged.1784041865@nixpkgs.nixlore.dev>
+In-Reply-To: <540938@nixpkgs.nixlore.dev>
+References: <540938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#issuecomment-4970756778
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know. :shrug: I myself only use fdroidserver to format the metadata.
+Merged into master as fd7bb5ac81e752694a888f5e567ea12a6bf09139.
