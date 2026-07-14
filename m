@@ -1,41 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 3.23.0 -> 3.24.0
-Date: Tue, 14 Jul 2026 14:56:25 +0000
-Message-ID: <541821.c4970617051@nixpkgs.nixlore.dev>
-In-Reply-To: <541821@nixpkgs.nixlore.dev>
-References: <541821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vuetorrent: 2.34.0 -> 2.34.1
+Date: Tue, 14 Jul 2026 14:56:28 +0000
+Message-ID: <541828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541821#issuecomment-4970617051
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541828
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 541821`
-Commit: `c9797d652900c9f9826c3145e7cac5a0a3a77c61`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bacon
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bacon
+GitHub: https://github.com/NixOS/nixpkgs/pull/541828
+base-commit: bdc2fa0b31525ca93aae2e5ffba0e38e3181faff
