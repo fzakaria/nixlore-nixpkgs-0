@@ -1,21 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empire-compiler: 0.4.3 -> 2.0.0
-Date: Tue, 14 Jul 2026 08:39:01 +0000
-Message-ID: <539461.c4967019459@nixpkgs.nixlore.dev>
-In-Reply-To: <539461@nixpkgs.nixlore.dev>
-References: <539461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-test-rs: 3.0.1 -> 3.2.0
+Date: Tue, 14 Jul 2026 09:01:04 +0000
+Message-ID: <539075.c4967208297@nixpkgs.nixlore.dev>
+In-Reply-To: <539075@nixpkgs.nixlore.dev>
+References: <539075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539461#issuecomment-4967019459
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539075#issuecomment-4967208297
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/6n534r4zlkjc9mkzi464d1bc7ydjibn1-source.drv':
-         specified: sha256-mjB7I9nMNjiypUoGL0lS3u7Ygn1J7QBc//GqA4IRJrM=
-            got:    sha256-/Oapb/Q4rRPxG/5PX8y8gpKCMmGtzBqlT7ar/4D/IFo=
-```
-
-when changing the src, remember to update the hash, otherwise you use the old one in the store ;)
+@turboMaCk yupp. It will grab the compiler version either from `elm.json` (if an application) or the compiler itself (if a package). In fact, this will probably also support 0.19.3 automatically, unless there are changes in the compiler that make it not work for us
