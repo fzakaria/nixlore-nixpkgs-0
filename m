@@ -1,111 +1,90 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.huggingface-hub: 1.10.2 -> 1.23.0
-Date: Tue, 14 Jul 2026 15:38:35 +0000
-Message-ID: <541843.patch.18a55b8b1344@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.hypothesis-jsonschema: init at 0.23.1
+Date: Tue, 14 Jul 2026 15:38:36 +0000
+Message-ID: <541843.patch.31280770c23f@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/18a55b8b13448feb8610adbb83157af673d4b686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/31280770c23ff95c1422ba3ebdd9514d9745fb18
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/huggingface/huggingface_hub/releases/tag/v1.23.0
+New dependency for datamodel-code-generator.
 ---
- .../huggingface-hub/default.nix               | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ .../hypothesis-jsonschema/default.nix         | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hypothesis-jsonschema/default.nix
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 0d9992fe679c..57948a00daf2 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -7,6 +7,7 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/hypothesis-jsonschema/default.nix b/pkgs/development/python-modules/hypothesis-jsonschema/default.nix
+new file mode 100644
+index 000000000000..e57b566a2874
+--- /dev/null
++++ b/pkgs/development/python-modules/hypothesis-jsonschema/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  hypothesis,
++  jsonschema,
++  pytest-cov-stub,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "hypothesis-jsonschema";
++  version = "0.23.1";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  # no git tags
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-9KwDICQ0KkFJoQJTmE9aVza4Kz/ir7CIjzg0oxFT8hU=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    hypothesis
++    jsonschema
++  ];
++
++  doCheck = false; # sdist does not include everything to run the tests
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "hypothesis_jsonschema"
++  ];
++
++  meta = {
++    description = "Generate test data from JSON schemata with Hypothesis";
++    homepage = "https://github.com/Zac-HD/hypothesis-jsonschema";
++    license = lib.licenses.mpl20;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6faae9d6334f..a52056a0ad0b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7800,6 +7800,8 @@ self: super: with self; {
  
-   # dependencies
-+  click,
-   filelock,
-   fsspec,
-   hf-xet,
-@@ -14,7 +15,6 @@
-   packaging,
-   pyyaml,
-   tqdm,
--  typer,
-   typing-extensions,
+   hypothesis-auto = callPackage ../development/python-modules/hypothesis-auto { };
  
-   # optional-dependencies
-@@ -28,6 +28,10 @@
-   # gradio
-   gradio,
-   requests,
-+  # oauth
-+  authlib,
-+  fastapi,
-+  itsdangerous,
-   # mcp
-   mcp,
++  hypothesis-jsonschema = callPackage ../development/python-modules/hypothesis-jsonschema { };
++
+   hypothesis_6_136 = callPackage ../development/python-modules/hypothesis/hypothesis_6_136.nix { };
  
-@@ -37,19 +41,20 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "huggingface-hub";
--  version = "1.10.2";
-+  version = "1.23.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "huggingface_hub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q9N0QnxV8oJcxUsJzv4wX8Z6FkNdEfUH5BEVoZolsRY=";
-+    hash = "sha256-Xl9girALcJw7aeLjFd4d/xITS8bTz9xlmziEQwrOdQ0=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
-+    click
-     filelock
-     fsspec
-     hf-xet
-@@ -57,7 +62,6 @@ buildPythonPackage (finalAttrs: {
-     packaging
-     pyyaml
-     tqdm
--    typer
-     typing-extensions
-   ];
- 
-@@ -65,11 +69,6 @@ buildPythonPackage (finalAttrs: {
-     all = [
- 
-     ];
--    torch = [
--      torch
--      safetensors
--    ]
--    ++ safetensors.optional-dependencies.torch;
-     fastai = [
-       toml
-       fastai
-@@ -85,6 +84,17 @@ buildPythonPackage (finalAttrs: {
-     mcp = [
-       mcp
-     ];
-+    oauth = [
-+      authlib
-+      fastapi
-+      httpx
-+      itsdangerous
-+    ];
-+    torch = [
-+      torch
-+      safetensors
-+    ]
-+    ++ safetensors.optional-dependencies.torch;
-   };
- 
-   nativeCheckInputs = [
+   hypothesmith = callPackage ../development/python-modules/hypothesmith { };
