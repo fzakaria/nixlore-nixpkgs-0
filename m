@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srsran: adjust repo, set structuredAttrs, change description, add maintainer, fix cmake variable for lte rates parameter
-Date: Mon, 13 Jul 2026 22:23:08 +0000
-Message-ID: <526451.merged.1783981388@nixpkgs.nixlore.dev>
-In-Reply-To: <526451@nixpkgs.nixlore.dev>
-References: <526451@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hyprland: wrapper drops TZDIR causing applications to fail to parse time zone
+Date: Tue, 14 Jul 2026 17:17:34 +0000
+Message-ID: <526193.c4971987531@nixpkgs.nixlore.dev>
+In-Reply-To: <526193@nixpkgs.nixlore.dev>
+References: <526193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526451
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526193#issuecomment-4971987531
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d8bdeb5d6685c8ca5315c214699a3f6ab42fe0f.
+I opened https://github.com/hyprwm/Hyprland/pull/15411 to use rtkit to gain real-time.
