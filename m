@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookstack: 26.05.1 -> 26.05.2
-Date: Tue, 14 Jul 2026 15:11:27 +0000
-Message-ID: <538929.c4970776538@nixpkgs.nixlore.dev>
-In-Reply-To: <538929@nixpkgs.nixlore.dev>
-References: <538929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymupdf: 1.27.2.3 -> 1.28.0
+Date: Tue, 14 Jul 2026 15:13:29 +0000
+Message-ID: <539022.r4695781398@nixpkgs.nixlore.dev>
+In-Reply-To: <539022@nixpkgs.nixlore.dev>
+References: <539022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538929#issuecomment-4970776538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539022#pullrequestreview-4695781398
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541834
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
