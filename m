@@ -1,19 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
-Date: Tue, 14 Jul 2026 06:30:56 +0000
-Message-ID: <540863.c4966071623@nixpkgs.nixlore.dev>
-In-Reply-To: <540863@nixpkgs.nixlore.dev>
-References: <540863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngrep: make use of lib.licenses
+Date: Tue, 14 Jul 2026 08:46:30 +0000
+Message-ID: <540728.merged.1784018790@nixpkgs.nixlore.dev>
+In-Reply-To: <540728@nixpkgs.nixlore.dev>
+References: <540728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4966071623
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540728
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> a compatibility layer that is implemented in home-manager to translate the systemd definitions into something that home-manager uses
-
-it has had something hacky like that - then i found that our first modular service, ghostunnel, needs caps a user-level service cannot give, rendering this ostensible portability a treacherous promise.
-
-and that's one example of the larger picture: the various systems aren't trivially interchangeable, as people have argued at our tracking issue, and we're probably best off setting proper expectations there, rather than telling people to go read the source and pray it works on their system.
+Merged into master as c4a4f9aaff736e5b0706dcc501b8f479548a4972.
