@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hubstaff: fix missing desktop icon
-Date: Mon, 13 Jul 2026 20:36:44 +0000
-Message-ID: <500836.c4962448965@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 06:56:28 +0000
+Message-ID: <500836.r4691585346@nixpkgs.nixlore.dev>
 In-Reply-To: <500836@nixpkgs.nixlore.dev>
 References: <500836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500836#issuecomment-4962448965
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500836#pullrequestreview-4691585346
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-in-distress/3604/135
+LGTM.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
