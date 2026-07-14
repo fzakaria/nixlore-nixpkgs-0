@@ -1,19 +1,39 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-enter: set pname and version
-Date: Tue, 14 Jul 2026 20:51:32 +0000
-Message-ID: <541939.r4698438526@nixpkgs.nixlore.dev>
-In-Reply-To: <541939@nixpkgs.nixlore.dev>
-References: <541939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.mypy-boto3-*: updates
+Date: Tue, 14 Jul 2026 20:52:13 +0000
+Message-ID: <541739.c4973887006@nixpkgs.nixlore.dev>
+In-Reply-To: <541739@nixpkgs.nixlore.dev>
+References: <541739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541939#pullrequestreview-4698438526
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541739#issuecomment-4973887006
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Command: `nixpkgs-review pr 541739`
+Commit: `b0c3bc08ed23948fe3990abc0a68bd9783077f21`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-es
+- python313Packages.mypy-boto3-gamelift
+- python313Packages.mypy-boto3-guardduty
+- python313Packages.mypy-boto3-lambda
+- python313Packages.mypy-boto3-redshift-serverless
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-es
+- python314Packages.mypy-boto3-gamelift
+- python314Packages.mypy-boto3-guardduty
+- python314Packages.mypy-boto3-lambda
+- python314Packages.mypy-boto3-redshift-serverless
