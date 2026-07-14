@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yalexs-ble: 3.3.1 -> 3.4.0
-Date: Tue, 14 Jul 2026 18:22:42 +0000
-Message-ID: <541902.patch.f7e936711f40@nixpkgs.nixlore.dev>
-In-Reply-To: <541902@nixpkgs.nixlore.dev>
-References: <541902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collectl: 4.3.20.2 -> 4.3.20.3
+Date: Tue, 14 Jul 2026 18:22:45 +0000
+Message-ID: <541604.merged.1784053365@nixpkgs.nixlore.dev>
+In-Reply-To: <541604@nixpkgs.nixlore.dev>
+References: <541604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541902/commits/f7e936711f40379d082231531c1a7caf0878e811
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541604
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index 6a202d8797c9..24ba441773ff 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "yalexs-ble";
--  version = "3.3.1";
-+  version = "3.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Yale-Libs";
-     repo = "yalexs-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TztulpCpTQefyFURZCjDVAVYTQCEs0KIcFGQGDjj02o=";
-+    hash = "sha256-sNWLyg+ltwFu14QjoboA6r9zR+5jDHIy+F22Q7+GdoY=";
-   };
- 
-   build-system = [ poetry-core ];
+Merged into master as 1bc8ad4e87e7b5663bcf7c87c65ba0f48deb2907.
