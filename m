@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202606302305 -> 202607092306
-Date: Tue, 14 Jul 2026 20:00:36 +0000
-Message-ID: <540301.merged.1784059236@nixpkgs.nixlore.dev>
-In-Reply-To: <540301@nixpkgs.nixlore.dev>
-References: <540301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.pyopengl-accelerate: inherit from pyopengl; python314Packages.pyopengl: fetch from github, cleanup
+Date: Tue, 14 Jul 2026 20:54:34 +0000
+Message-ID: <540146.merged.1784062474@nixpkgs.nixlore.dev>
+In-Reply-To: <540146@nixpkgs.nixlore.dev>
+References: <540146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540301
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc774539cf2af03c614cd2ec4c8d4f0b1c2bbbf8.
+Merged into master as 5e5d744401b775307c11bcb4f37fe163b7a813d2.
