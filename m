@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio-experimental: 2.1.9 -> 2.1.10
-Date: Tue, 14 Jul 2026 11:21:44 +0000
-Message-ID: <541625.merged.1784028104@nixpkgs.nixlore.dev>
-In-Reply-To: <541625@nixpkgs.nixlore.dev>
-References: <541625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak.plugins.keycloak-metrics-spi: drop
+Date: Tue, 14 Jul 2026 11:21:52 +0000
+Message-ID: <541722.rc3578500116@nixpkgs.nixlore.dev>
+In-Reply-To: <541722.patch.edddd2ed0243@nixpkgs.nixlore.dev>
+References: <541722@nixpkgs.nixlore.dev> <541722.patch.edddd2ed0243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541722#discussion_r3578500116
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edf7660e14dcb7f6bb510df69ecb982ceac25ed1.
+> diff --git a/pkgs/by-name/ke/keycloak/all-plugins.nix b/pkgs/by-name/ke/keycloak/all-plugins.nix
+
+Please add an alias gated behind config.allowAliases
