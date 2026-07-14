@@ -1,32 +1,42 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] keycloakPlugins: init
-Date: Tue, 14 Jul 2026 09:38:52 +0000
-Message-ID: <541744.patch.210d0877af34@nixpkgs.nixlore.dev>
-In-Reply-To: <541744@nixpkgs.nixlore.dev>
-References: <541744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-switch: use cargo-tauri.hook for Darwin .app bundle
+Date: Tue, 14 Jul 2026 09:41:32 +0000
+Message-ID: <541721.c4967646324@nixpkgs.nixlore.dev>
+In-Reply-To: <541721@nixpkgs.nixlore.dev>
+References: <541721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541744/commits/210d0877af3478da39d1d1e269a68a38b52b4511
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541721#issuecomment-4967646324
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06ef7f62abba..e23f31f797d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2348,6 +2348,8 @@ with pkgs;
- 
-   keybase-gui = callPackage ../tools/security/keybase/gui.nix { };
- 
-+  keycloakPlugins = recurseIntoAttrs keycloak.plugins;
-+
-   limine-full = limine.override { enableAll = true; };
- 
-   logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 541721`
+Commit: [`9f637053376a38e1739c663df77d2afe364a6163`](https://github.com/NixOS/nixpkgs/commit/9f637053376a38e1739c663df77d2afe364a6163) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f637053376a38e1739c663df77d2afe364a6163..pull/541721/head))
+Merge: [`2920e4f5bf31ba06c3f81174803e707b4def3b17`](https://github.com/NixOS/nixpkgs/commit/2920e4f5bf31ba06c3f81174803e707b4def3b17)
+
+Triggered by @kenis1108 (45393183)
+Logs: https://github.com/kenis1108/nixpkgs-review-gha/actions/runs/29320407904/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cc-switch
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cc-switch
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- cc-switch
