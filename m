@@ -1,47 +1,35 @@
-From: "Fiona42069" <Fiona42069@users.noreply.github.com>
+From: "Fiona Schirm" <meow@fiona.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tree-sitter-grammars.tree-sitter-linkerscript: init at 1.0.0
-Date: Tue, 14 Jul 2026 21:15:22 +0000
-Message-ID: <541950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fiona
+Date: Tue, 14 Jul 2026 21:15:23 +0000
+Message-ID: <541950.patch.2ccf3c931257@nixpkgs.nixlore.dev>
+In-Reply-To: <541950@nixpkgs.nixlore.dev>
+References: <541950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541950/commits/2ccf3c9312578d5abb0e3167c4e2764d675f49ab
 X-GitHub-Login: Fiona42069
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541950
-base-commit: 9178dd9e34c2756f7f5ecb67830d3544a51ff194
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30f8d61a2c70..7412cbfd3f5c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9107,6 +9107,12 @@
+     githubId = 41450706;
+     name = "fin-w";
+   };
++  fiona = {
++    email = "mail@fiona.hamburg";
++    github = "Fiona42069";
++    githubId = 260108682;
++    name = "fiona";
++  };
+   fionera = {
+     email = "nix@fionera.de";
+     github = "fionera";
