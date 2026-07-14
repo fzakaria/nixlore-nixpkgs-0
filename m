@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-web: 6.5.1 -> 6.6
-Date: Tue, 14 Jul 2026 17:03:11 +0000
-Message-ID: <539099.c4971856258@nixpkgs.nixlore.dev>
-In-Reply-To: <539099@nixpkgs.nixlore.dev>
-References: <539099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ttl: 0.19.1 -> 0.21.0
+Date: Tue, 14 Jul 2026 19:37:24 +0000
+Message-ID: <539331.rc3582087075@nixpkgs.nixlore.dev>
+In-Reply-To: <539331.patch.ed7f4ae3f75a@nixpkgs.nixlore.dev>
+References: <539331@nixpkgs.nixlore.dev> <539331.patch.ed7f4ae3f75a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539099#issuecomment-4971856258
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539331#discussion_r3582087075
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541877
+> diff --git a/pkgs/by-name/tt/ttl/package.nix b/pkgs/by-name/tt/ttl/package.nix
+> @@ -9,23 +9,26 @@
+> [...]
+>    nativeBuildInputs = [
+>      installShellFiles
+>      versionCheckHook
+>    ];
+> +
+>    doInstallCheck = true;
+>  
+> +  buildNoDefaultFeatures = true;
+
+please add a comment why this is set
