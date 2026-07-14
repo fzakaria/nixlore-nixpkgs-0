@@ -1,52 +1,82 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.stone: 3.3.9 -> 3.5.2, python3Packages.dropbox: 12.0.2 -> 12.2.0
-Date: Tue, 14 Jul 2026 22:42:18 +0000
-Message-ID: <541970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.stone: 3.3.9 -> 3.5.2
+Date: Tue, 14 Jul 2026 22:42:19 +0000
+Message-ID: <541970.patch.9daa809fe83d@nixpkgs.nixlore.dev>
+In-Reply-To: <541970@nixpkgs.nixlore.dev>
+References: <541970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541970/commits/9daa809fe83d13f2ae75a012d0a82ae0d06344f1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated dropbox needs updated stone
-
-https://github.com/dropbox/stone/compare/v3.3.9...v3.5.2
-https://github.com/dropbox/dropbox-sdk-python/compare/v12.0.2...v12.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541970
-base-commit: ee86b0906c817298203746446ee5ca27e4d1ac35
+ .../python-modules/stone/default.nix          | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stone/default.nix b/pkgs/development/python-modules/stone/default.nix
+index 7fc25bd40763..bc097a2b19e0 100644
+--- a/pkgs/development/python-modules/stone/default.nix
++++ b/pkgs/development/python-modules/stone/default.nix
+@@ -8,33 +8,37 @@
+   ply,
+   pytestCheckHook,
+   setuptools,
+-  six,
++  setuptools-scm,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "stone";
+-  version = "3.3.9";
++  version = "3.5.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dropbox";
+     repo = "stone";
+-    tag = "v${version}";
+-    hash = "sha256-3tUV2JrE3S2Tj/9aHvzfBTkIWUmWzkWNsVLr5yWRE/Q=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-05sAhyQx3IalHqNkSrJgRDJz85M331hF5Crc/gtP6jE=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "'pytest-runner == 5.3.2'," ""
++    # https://github.com/dropbox/stone/pull/373 pins setuptools-scm to <9,
++    # but that version is not in nixpkgs and it seems to work anyway?
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools-scm>=8,<9" "setuptools-scm"
+   '';
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     jinja2
+-    ply
+-    six
+     packaging
++    ply
+   ];
+ 
+   nativeCheckInputs = [
+@@ -47,9 +51,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Official API Spec Language for Dropbox API V2";
+     homepage = "https://github.com/dropbox/stone";
+-    changelog = "https://github.com/dropbox/stone/releases/tag/${src.tag}";
++    changelog = "https://github.com/dropbox/stone/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+     mainProgram = "stone";
+   };
+-}
++})
