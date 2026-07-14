@@ -1,46 +1,32 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Yohann Boniface" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ams: fix use tag version
-Date: Tue, 14 Jul 2026 17:02:43 +0000
-Message-ID: <541876.patch.5b7e95237eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ams: move to SRI-hash
+Date: Tue, 14 Jul 2026 17:02:44 +0000
+Message-ID: <541876.patch.df1ec056f55d@nixpkgs.nixlore.dev>
 In-Reply-To: <541876@nixpkgs.nixlore.dev>
 References: <541876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541876/commits/5b7e95237eedff71f5ea3949eaa6f7585c1e7329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541876/commits/df1ec056f55d025247801bc0a8185b6afb39ef7b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Harinn <prinn.dev@pm.me>
 ---
- pkgs/by-name/am/ams/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/am/ams/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/am/ams/package.nix b/pkgs/by-name/am/ams/package.nix
-index 12770a24f392..7439111a50f8 100644
+index 7439111a50f8..a75d0e1e7cd3 100644
 --- a/pkgs/by-name/am/ams/package.nix
 +++ b/pkgs/by-name/am/ams/package.nix
-@@ -12,14 +12,14 @@
-   autoreconfHook,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ams";
--  version = "unstable-2019-04-27";
-+  version = "220";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchgit {
      url = "https://git.code.sf.net/p/alsamodular/ams.git";
-     sha256 = "0qdyz5llpa94f3qx1xi1mz97vl5jyrj1mqff28p5g9i5rxbbk8z9";
--    rev = "3250bbcfea331c4fcb9845305eebded80054973d";
-+    tag = "Release-${finalAttrs.version}";
+-    sha256 = "0qdyz5llpa94f3qx1xi1mz97vl5jyrj1mqff28p5g9i5rxbbk8z9";
++    hash = "sha256-6aO5Vs8lplcuEs7hGmT2stB90q8h9tDxcCSpS2n5vmE=";
+     tag = "Release-${finalAttrs.version}";
    };
  
-   nativeBuildInputs = [
-@@ -48,4 +48,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ sjfloat ];
-   };
--}
-+})
