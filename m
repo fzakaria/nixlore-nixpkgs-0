@@ -1,15 +1,550 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 261 -> 261.1
-Date: Tue, 14 Jul 2026 05:51:03 +0000
-Message-ID: <540623.c4965818773@nixpkgs.nixlore.dev>
-In-Reply-To: <540623@nixpkgs.nixlore.dev>
-References: <540623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.sqlite-utils: 3.39 -> 4.0;python3Packages.sqlite-migrate: 0.1b -> 0.2
+Date: Tue, 14 Jul 2026 06:21:24 +0000
+Message-ID: <540655.c4966012462@nixpkgs.nixlore.dev>
+In-Reply-To: <540655@nixpkgs.nixlore.dev>
+References: <540655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540623#issuecomment-4965818773
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540655#issuecomment-4966012462
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All `systemd.tests` pass (with #540766) except for `systemd-boot.update`. I thought at first that it could have to do with https://github.com/systemd/systemd/e3e897cf8fe56d5ff48a8cf56fdcfdfc010db0f5, but it passes on v261 and if I'm not mistaken v261 has that commit too. Anyone have any ideas? @JulienMalka?
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 540655`
+Commit: [`47aa26a790372f0fc3f26c3a451e19722ee027d0`](https://github.com/NixOS/nixpkgs/commit/47aa26a790372f0fc3f26c3a451e19722ee027d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47aa26a790372f0fc3f26c3a451e19722ee027d0..pull/540655/head))
+Merge: [`1780e6030ce74236cd9746deb42a8d75068a2147`](https://github.com/NixOS/nixpkgs/commit/1780e6030ce74236cd9746deb42a8d75068a2147)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/29310506748/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/gn7w7dhpqd6c57dyy6isqvs5mm29m9p1-python3.13-llm-mistral-0.15 \
+  /nix/store/21fyaplkfkk3iarnf4i1xqbn04j8fr9b-python3.13-llm-video-frames-0.1-dist \
+  /nix/store/rnj7fn3x9wcqsl6i49zyzhs39h01k4f2-python3.14-llm-lmstudio-0.2.1-dist \
+  /nix/store/mmhcny0mnz0kgrvfc0rxnvrxi6nkmlim-python3.14-llm-deepseek-0.1.6 \
+  /nix/store/37b9j2v1ap0kml8ib9s1l2kycpsbkj4c-python3.13-llm-0.31.1-dist \
+  /nix/store/x86blqps942dwljnxlad3fzcz2j46f9z-python3.13-llm-fragments-reader-0.1 \
+  /nix/store/dpv6mi7p6pi8f6x9z47p44z5nn8hi39j-apm-cli-0.21.0 \
+  /nix/store/43zj7x6j1wz3p58qgvwq7xjd5jpyn8jm-python3.13-llm-fragments-reader-0.1-dist \
+  /nix/store/5xlg8glb1d3qc10ckgmhzdrklc4bi9kx-python3.13-llm-fragments-symbex-0.1-dist \
+  /nix/store/3ywnpcgh9sdxvfpafci7pnnxav6a83pd-python3.13-llm-openai-plugin-0.7-dist \
+  /nix/store/q06yhgqi78nmphrrpb1h9l02113hfw8m-python3.13-github-to-sqlite-2.9-dist \
+  /nix/store/2k9af9kw9syyz5hjxgzyz1sxx2z5s3ix-python3.13-llm-anthropic-0.25.1 \
+  /nix/store/rr01j4igw0qnfp79dwx623yidxf77xmb-python3.13-github-to-sqlite-2.9 \
+  /nix/store/jz2i2ajyjqx8aphspgdr9bhxkd64pfz6-cloudgoat-2.5.0-dist \
+  /nix/store/chnp3qnfhlgxq9lyikvbql91y57nv91z-python3.13-llm-gemini-0.32-dist \
+  /nix/store/d25i0909kf6s74hy08ipinvkrj2jsi16-python3.14-llm-groq-0.9-dist \
+  /nix/store/gsrr8k8n6zvjk1a711wr565cj1b3vva5-python3.14-sqlite-migrate-0.2 \
+  /nix/store/riqwmbr1fab038lbxia0ix4m9cbjvdpd-python3.14-rdbms-connect-1.0.7-dist \
+  /nix/store/yci01gzsjiz29vwmbqmry7z12ign3lpw-python3.14-llm-sentence-transformers-0.3.2-dist \
+  /nix/store/inpv1vqp789zv41psfrb5c1zwl4aac9b-python3.13-sqlite-utils-4.1.1 \
+  /nix/store/5v5fq2ndaab7cma5qfzdn6bs901hyr0g-python3.14-llm-fragments-symbex-0.1-dist \
+  /nix/store/1mxc90v128rw98fbhhhhabdvr1b2wh1c-python3.13-llm-pdf-to-images-0.1 \
+  /nix/store/1asq0as9110jbb5lcs37n118pqwidqlh-python3.14-llm-gemini-0.32-dist \
+  /nix/store/j8i66kn6i7k9f6ghjqm8ch40w87s8891-mycli-1.44.2 \
+  /nix/store/b8r8rm8cq5c051nnjr28d84kxam6j3yg-python3.14-llm-templates-github-0.1-dist \
+  /nix/store/qa2kpfhiw8cc1fas803dd084szvrgnxl-python3.13-llm-hacker-news-0.1.1-dist \
+  /nix/store/w8dr8vrfw9x1444905pjyy9xgac9pf7a-python3.13-llm-fragments-symbex-0.1 \
+  /nix/store/g588wihyymrbpppq8l0y0ik59pd5mvc8-python3.13-llm-templates-fabric-0.2.1 \
+  /nix/store/hpgvqp7zbn78dh1jk5mwcakhxn4r6krx-python3.14-llm-hacker-news-0.1.1 \
+  /nix/store/44n1jyyfjayx5diaawaz2xhabkvqyaji-python3.14-sqlite-migrate-0.2-dist \
+  /nix/store/z8czqdyk45fbqb4r89fn3vlryq00yhbl-mycli-1.44.2-dist \
+  /nix/store/vhn0nfgr55s1k96jb7nr7vbmx7r7w5pz-python3.14-llm-git-0.2.2-dist \
+  /nix/store/7jqmwlv483nk89ry50h0z32whyagh7yy-python3.13-llm-templates-github-0.1 \
+  /nix/store/4pyi1l1b3yc0kl13pv1vq4x8krpzma54-python3.13-llm-command-r-0.3.1 \
+  /nix/store/3wxrbj2xpz3k23jfsarjkj8fjxqhx47l-python3.14-llm-video-frames-0.1 \
+  /nix/store/rljzygqrj0gq2n0ssss16p2qrs2if7di-python3.14-llm-jq-0.1.1 \
+  /nix/store/y48npd99id9r72immky5510rvawhjf2p-python3.14-llm-tools-sqlite-0.1 \
+  /nix/store/x75k96rf1v4kb5zsb8j4992kk9g3dgms-python3.14-llm-pdf-to-images-0.1-dist \
+  /nix/store/3nwld28hl9k86zqshzyihsqa041bmad7-python3.14-llm-openai-plugin-0.7 \
+  /nix/store/s4gwmiadsh69ik35h44m3a0a6lxkd9kh-python3.13-llm-github-copilot-0.3.1 \
+  /nix/store/h91lvnp8wy7ahacg86rp4zqmv02z35hb-python3.13-llm-command-r-0.3.1-dist \
+  /nix/store/2kqjc17091icyfr350xblxzv6zicnw9c-python3.14-llm-ollama-0.16.1-dist \
+  /nix/store/n4z98yr435ca6v8x6yqp8safsf4fvixx-python3.14-llm-anthropic-0.25.1-dist \
+  /nix/store/h79rkifpwagjnmdx8b6npvwrvl8wjm47-python3.14-llm-fragments-reader-0.1-dist \
+  /nix/store/ypwcvlzyj9qxh3h6wzya2q6w1pxssir8-python3.13-llm-echo-0.4-dist \
+  /nix/store/i2rzsajfx7lqgj2y6pvnwmp188svzsdn-python3.13-llm-openai-plugin-0.7 \
+  /nix/store/l49nkb6sm8wwwsqcwgls0n6d2mvjnlk7-python3.14-llm-ollama-0.16.1 \
+  /nix/store/jbrwdg0p3z5lf17y77rsvk158ybzlcmw-python3.14-llm-perplexity-2026.2.1 \
+  /nix/store/0n92ikhadlhh07cw0lg6smm72gcjsy20-python3.14-llm-fragments-github-0.4 \
+  /nix/store/g32dpa518lrq1wrf9xkag94a4nr9skgy-python3.14-llm-command-r-0.3.1-dist \
+  /nix/store/3nmxx31fcli5wa5q1rwgfhxcmhmvb03l-python3.14-llm-jq-0.1.1-dist \
+  /nix/store/9z17zsg3y6dvny7y6pkbmghhpxzyaap4-python3.13-llm-ollama-0.16.1 \
+  /nix/store/l1qdhw88sv46kqsy9la2wan54d0c6rgh-python3.13-sqlite-migrate-0.2 \
+  /nix/store/ml11f047axaqrhns7gbjdgsbp9a2k8wq-python3.13-llm-jq-0.1.1 \
+  /nix/store/clvcf5p5l3d9vs0za17yiwihi1krjnmy-python3.14-llm-fragments-reader-0.1 \
+  /nix/store/ba2lq2rfysjkq2idgdkh35i3vgjz8d70-python3.14-llm-openrouter-0.6-dist \
+  /nix/store/fp3jqqgvng5rl1chdn1qw3if0zx5n978-python3.14-llm-docs-0.2.1-dist \
+  /nix/store/4mjs4jl0w3pmwf87dnlcvyfp358lknfw-python3.14-sqlite-utils-4.1.1 \
+  /nix/store/rlfsx1wqa9i4x4cpiykckghm5kkx1f5c-python3.14-llm-hacker-news-0.1.1-dist \
+  /nix/store/vx3qj2v9cz9n90ja75yxn3ppvgidwbmr-apm-cli-0.21.0-dist \
+  /nix/store/d58ggz53w6rm0sf8j92nc1sg0zz8h4wb-python3.13-llm-tools-datasette-0.1-dist \
+  /nix/store/dwi8jx0rn6b0paz4lzb71nggb57shync-python3.14-llm-0.31.1 \
+  /nix/store/52fvwcpd1y70di2byam4zqvvvmnp1jb4-python3.14-llm-fragments-github-0.4-dist \
+  /nix/store/jsxx4k7pl14a0rm1qarsqfdah38h9jg9-python3.14-github-to-sqlite-2.9-dist \
+  /nix/store/xip5iaz6cd7h7f0anvpqmi0sfjn2kggh-python3.14-llm-grok-1.4.2-dist \
+  /nix/store/gh01fqgqw11lmz6r8jjrsvl0jmxy44l7-python3.14-llm-docs-0.2.1 \
+  /nix/store/j5d3pwsa0l1qr5nigyg9vqx6gkmpnknq-cloudgoat-2.5.0 \
+  /nix/store/dms545q2g3dp2lbipa095h0rpqh5v9xv-python3.14-llm-llama-server-0.2-dist \
+  /nix/store/y8kqy8jaqyhw1rp8nx4hwqcd4wvi845x-python3.13-llm-gguf-0.2-dist \
+  /nix/store/w08xqn25vcva3s6x6dwcpiys87psr7r9-python3.14-llm-github-copilot-0.3.1 \
+  /nix/store/5cd32kwg3pmq92h5zg0288z972m50k38-python3.13-llm-tools-datasette-0.1 \
+  /nix/store/ncf88mxmv7nlx0pj8f33jvsh3lzkmwy7-python3.14-llm-gguf-0.2 \
+  /nix/store/nvmzip7npz6km2158285mihb24ggf8iy-python3.13-llm-ollama-0.16.1-dist \
+  /nix/store/rnb7l0j2raa3gbj37a23f14mxnxxklsm-python3.13-llm-lmstudio-0.2.1 \
+  /nix/store/nvrcyd8wlsyc69mwz9pys2z025m96bk1-python3.13-llm-llama-server-0.2 \
+  /nix/store/8wwn5svj0grghin4rdkq0c5hbijx67hk-python3.13-llm-cmd-0.2a0-dist \
+  /nix/store/rsrl6hppgwiiyx1l143pxf7jwf5rl8l2-python3.14-llm-tools-simpleeval-0.1.1 \
+  /nix/store/5ama547f60skwjy2lc80kkxrr0zm6l4z-python3.14-llm-llama-server-0.2 \
+  /nix/store/pka4lfk35ln8p93dz94i41f6rh09ab8g-python3.13-llm-docs-0.2.1 \
+  /nix/store/2ymgkm66ddsnwi74ng4s5k9jjwl07497-python3.13-llm-cmd-0.2a0 \
+  /nix/store/a5g299pyc1cj0djcvrg94p7m5mpblphf-python3.13-llm-tools-simpleeval-0.1.1-dist \
+  /nix/store/v4mdmx4rb0s1kb80basss3bb3lx1j4xm-python3.13-llm-lmstudio-0.2.1-dist \
+  /nix/store/arh512rjsv7r4lbyzmgw37qzw6x8h1df-python3.13-llm-github-copilot-0.3.1-dist \
+  /nix/store/wjvx9psk292vqdijjr273aa01ma04kgk-python3.14-llm-mistral-0.15 \
+  /nix/store/pq336s9f73s6fjk42r1g32qmdqd197rb-python3.14-llm-command-r-0.3.1 \
+  /nix/store/fya9b6355fx7hjr5933scczcacxxkcgn-python3.14-llm-gemini-0.32 \
+  /nix/store/6n74kid2p90z4cxpbwhqvkskbwmpx4a0-python3.13-llm-pdf-to-images-0.1-dist \
+  /nix/store/8hvp4s1a093qpp40cykq3v2w0l9znr3a-python3.14-llm-openai-plugin-0.7-dist \
+  /nix/store/fnvacknzs1k62lilzmb0hc29s7qf9ykf-python3.14-github-to-sqlite-2.9 \
+  /nix/store/di0qxcimh83vnw56yywcq61gfqw9qny1-python3.14-llm-video-frames-0.1-dist \
+  /nix/store/0kylv3kyir192rl2yih03fbkzvcvcz4s-python3.14-llm-groq-0.9 \
+  /nix/store/bjd4agsfjar9whp7b9y3mpgfr6macaaz-python3.13-llm-sentence-transformers-0.3.2 \
+  /nix/store/xn5pmrzm7wahjq5hykgnj17jn49xb9w8-python3.13-llm-gguf-0.2 \
+  /nix/store/1f6mz4fnsv9vjmcv82m264w5ivqs4azs-python3.14-llm-tools-datasette-0.1-dist \
+  /nix/store/xvdn70g8hcaknnzrrp9jz9p47dlmdyhb-python3.14-llm-gguf-0.2-dist \
+  /nix/store/rc3rz3l7d3gljqyr94pivdigv2kdybl4-python3.13-llm-mistral-0.15-dist \
+  /nix/store/3djamk441ghavcv7zsnfnyqa15i4gfb0-python3.14-llm-templates-fabric-0.2.1 \
+  /nix/store/ms2sn0gfs43yz3zlhhdkzcv7i1q5xk83-python3.14-llm-templates-fabric-0.2.1-dist \
+  /nix/store/xbklcr577plh7mazvng1vbja0dnqlsnc-python3.13-llm-git-0.2.2 \
+  /nix/store/6aw71khsrnc5rhcdcqqxilrmhwm6jl5h-python3.13-llm-deepseek-0.1.6 \
+  /nix/store/vw8kacxidc0y7fz50w0k90am832dh5fs-python3.13-llm-fragments-github-0.4-dist \
+  /nix/store/2lh6zm60nbk7nvqmfhd679pwg581cz7m-python3.13-llm-groq-0.9-dist \
+  /nix/store/i2lsfwwfbbamjii0hw690y3zigv33n1l-python3-3.14.6-llm-0.31.1 \
+  /nix/store/nd2d5ifiajrg8vwjy37l9k1xwkkgazwn-python3.14-llm-perplexity-2026.2.1-dist \
+  /nix/store/n86y1b9shkv7gzilfi2a6llfp463isfh-python3.14-llm-tools-simpleeval-0.1.1-dist \
+  /nix/store/6x7s1qp4yd5l2q5yppdb3pm7sja4md5i-python3.14-llm-fragments-symbex-0.1 \
+  /nix/store/wkm2ywd45snzrbrbgc7raqs2m0s61qdy-python3.13-llm-fragments-github-0.4 \
+  /nix/store/mcwhhxxhaw73sbbzj416acw9qzxpq1hh-python3.13-llm-venice-0.9.0-dist \
+  /nix/store/1zp9xkwdhp37ml72dasb5yl9jx70zaq2-python3.14-llm-deepseek-0.1.6-dist \
+  /nix/store/mf9lk4si5pklw4vjhy7laz77amjd1f82-python3.14-llm-openrouter-0.6 \
+  /nix/store/jks7kanxmhav76immgaidw7rvqzs6yz5-python3.13-sqlite-utils-4.1.1-dist \
+  /nix/store/1z6i6ri5h00z25sn2hq0lfizf3pml4qf-python3.13-llm-openrouter-0.6-dist \
+  /nix/store/xazyy4nl01pwfayw7kph3sn7qpjpz2hs-python3.14-llm-anthropic-0.25.1 \
+  /nix/store/x592lyl25zd13blvl4gwa2l34i2s33yy-python3.14-llm-pdf-to-images-0.1 \
+  /nix/store/4mysff76n2yah6xip8fdd3jv50j1fx6i-python3.14-sqlite-utils-4.1.1-dist \
+  /nix/store/x5v93vi9pbawk6ffcwd9xfcnxya9c672-python3.14-llm-git-0.2.2 \
+  /nix/store/axp4bkd0yrispmmw5md5nrp5wmw9a6pc-python3.14-llm-cmd-0.2a0-dist \
+  /nix/store/41d9jmhizkcqf4hma6i2hnshzs7zbjji-python3.13-llm-grok-1.4.2-dist \
+  /nix/store/d7kvyy55gq7q5703iasazqq58sgj4d61-python3.14-llm-fragments-pypi-0.1.2-dist \
+  /nix/store/ix7cs5k2pc3vihwcx8p8ww8m45n55wrf-python3.13-llm-deepseek-0.1.6-dist \
+  /nix/store/yns7wrmniwhj9d4xxwrvvj1s2yv45a15-python3.14-llm-grok-1.4.2 \
+  /nix/store/dnyr0j32adz01k2wgjisfy9hdx3ra6qn-python3.14-llm-templates-github-0.1 \
+  /nix/store/nfv0y80mjvrqdrhd6rz0m1x06h9j4s1y-python3.13-llm-sentence-transformers-0.3.2-dist \
+  /nix/store/7ihk5x5v4xh24b7kljd94pwv27xqmdhp-python3.13-llm-perplexity-2026.2.1-dist \
+  /nix/store/m22gy6iqsph4pgxsmvi6c42284bnrvqg-python3.13-llm-hacker-news-0.1.1 \
+  /nix/store/nv98gidf0k364r7xf5k1z0gpbbsyd7mj-python3.13-llm-templates-fabric-0.2.1-dist \
+  /nix/store/rvxvy9h1xak4v025rfa2k9hq4h32igw3-python3.13-llm-video-frames-0.1 \
+  /nix/store/glf84zas2cdwv06ihb5siayi8k7g8zsy-python3.14-llm-venice-0.9.0-dist \
+  /nix/store/hb9chqrhy51h49fbzy38d46wmid7i8y6-python3.14-llm-tools-sqlite-0.1-dist \
+  /nix/store/ka0j228dl9m79iwam5z3xqanyhb2g57r-python3.13-llm-tools-simpleeval-0.1.1 \
+  /nix/store/b4r178ifcbpzya1d6vba49lr8an98qmn-python3.14-llm-cmd-0.2a0 \
+  /nix/store/94iyxvagjz0qrqjf7mxwqyak8jqjsy8s-python3.14-llm-echo-0.4-dist \
+  /nix/store/iy0sabdkc09mgpfchnajn7mhd2h4k69s-leet-helix-0-unstable-2026-03-01 \
+  /nix/store/8k2rx2x7w0kq9qbz4g5d99d72jq8sfdc-python3.13-llm-templates-github-0.1-dist \
+  /nix/store/pv50fzlq1hsivrdcjjzxhjj5ybz7n92l-python3.14-llm-mistral-0.15-dist \
+  /nix/store/idikq9r0f2c7vlwwrrjsx8l2iisrk9p0-python3.13-llm-tools-sqlite-0.1-dist \
+  /nix/store/662gzqw72iavy194lqhy6pv051xma6xg-python3.13-llm-perplexity-2026.2.1 \
+  /nix/store/7avrv5v9qxdfh69zmhdvmyfq9rihb99j-python3.14-llm-tools-datasette-0.1 \
+  /nix/store/7rsmfvxnva790rhxdha82jirn1kcjdpa-python3.13-llm-fragments-pypi-0.1.2-dist \
+  /nix/store/nk6ffvlkldr88ym9ah77jqns4x63z92c-python3.13-llm-anthropic-0.25.1-dist \
+  /nix/store/69w8j7dy59m2rqy2ci5dmg4ihhv0k85f-python3.14-llm-fragments-pypi-0.1.2 \
+  /nix/store/kyhgd3lv2j9s7k8da08zfm6llw6nixjd-python3.13-llm-0.31.1 \
+  /nix/store/rh2a8rxw4bp7wk8xb3bsdhcn2xac2hp8-python3.14-llm-lmstudio-0.2.1 \
+  /nix/store/9nx6gmd1m32b32bnlrlxqw383g4pqib6-python3.14-rdbms-connect-1.0.7 \
+  /nix/store/hrp99wj0gla48qnj4hw3gqc6yh4klp9m-python3.14-llm-sentence-transformers-0.3.2 \
+  /nix/store/v47c82fhc9qjmp710g5h9qham81bmncj-python3.14-llm-github-copilot-0.3.1-dist \
+  /nix/store/nyvjyr4r2w47qz37sbdzkgnhma5gkdcf-python3.13-llm-groq-0.9 \
+  /nix/store/il3pgbg2zhlv30ka2p9x9xx9ynmnm097-python3.13-llm-grok-1.4.2 \
+  /nix/store/drbymj95rqn5wfd8c20zqkalcwpqpddw-python3.13-llm-llama-server-0.2-dist \
+  /nix/store/6gy2vk8xl7897v838v4ccbhihxgks0hq-python3.14-llm-venice-0.9.0 \
+  /nix/store/p0jr6hj2wjjh41f0szcxkapi6c03flwb-python3.13-llm-docs-0.2.1-dist \
+  /nix/store/h92qx46pc9arzl1q8a7zhbr7apgylshy-python3.13-llm-venice-0.9.0 \
+  /nix/store/2yzzzzrnq68nxv0z1hi9c9x2xsyjvhgw-python3.13-llm-jq-0.1.1-dist \
+  /nix/store/fzi03109zf82w7c97w6i0gyp80ld362h-python3.14-llm-0.31.1-dist \
+  /nix/store/aa0w019d6g4627zvlkjwsi23wjda36jc-python3.13-sqlite-migrate-0.2-dist \
+  /nix/store/wr7jzi8pnnxmfxhg3admckfsw8lqmx38-python3.13-llm-gemini-0.32 \
+  /nix/store/q561xzk6l2y2h83hm0fw60al0pky9ghl-python3.13-llm-echo-0.4 \
+  /nix/store/zng8qgvjqcwxp7i1cr35ing5n5msg8hw-python3.13-llm-fragments-pypi-0.1.2 \
+  /nix/store/ay5mi4gcspp79dwxg5yiyzni0076hmkp-python3.13-llm-openrouter-0.6 \
+  /nix/store/5skqqvcxnbdra62g1q5sw8lfs321hdyq-python3.13-llm-tools-sqlite-0.1 \
+  /nix/store/6l2gpbimgh0ldifgy48pavkalh6vcjf1-python3.14-llm-echo-0.4 \
+  /nix/store/2sjfb90c23igzb1br72zj2m2d4dd8347-leet-helix-0-unstable-2026-03-01-dist \
+  /nix/store/8clmjyl8biil4k4b88ca30r2h374d7rz-python3.13-llm-git-0.2.2-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/2x2rvpsl9npf2yjnrwmd4jkv5kbl8gl6-python3.14-llm-venice-0.9.0 \
+  /nix/store/x7mqkx2v2z1zm3466494d33xs1zlyfjm-python3.13-llm-anthropic-0.25.1-dist \
+  /nix/store/i4ml3g2s1hj8yzm5n7w12r88mvi19mbn-python3.13-sqlite-migrate-0.2-dist \
+  /nix/store/13d4fm1igfnpg3rq4850p3p71j4yn41n-cloudgoat-2.5.0 \
+  /nix/store/04fvkkgblny2kkc6zn874j59d9339gi1-python3.14-llm-hacker-news-0.1.1 \
+  /nix/store/jwmppz71syqjamcivalv6ax5k7f0xpjm-python3.13-llm-groq-0.9 \
+  /nix/store/qsl6mir4yzz5d5l1wzyaw89ngqg58jn2-apm-cli-0.21.0-dist \
+  /nix/store/q9rfzscxa3dj8zm8vn6h8lxbff3a0d1c-python3.13-llm-video-frames-0.1 \
+  /nix/store/yw1ygqkajkxx339ifbk29yvxya7vn0xm-python3.14-llm-tools-simpleeval-0.1.1-dist \
+  /nix/store/q8ff15vq3ni1xcjdcdbpdk6qrzqajcax-python3.14-llm-fragments-symbex-0.1-dist \
+  /nix/store/lbcr9gk5abkqr9ibbpjybr3za9d42avc-python3.14-sqlite-utils-4.1.1 \
+  /nix/store/2acl9nqmvic5pl7yr3v1d6w1wa5v3vvf-python3.13-llm-llama-server-0.2-dist \
+  /nix/store/jrvkpizklm7ks1ydrk1212n77pj3x7jv-python3.13-llm-pdf-to-images-0.1-dist \
+  /nix/store/w4625phj3lj2bhwcpifl4kmq0zmr1rqb-python3.14-llm-github-copilot-0.3.1-dist \
+  /nix/store/kp37gz5slgh9ji9cr9vl9rnbikhqa1mx-python3.14-llm-echo-0.4 \
+  /nix/store/xrlqrgbbbnp89sh93gis6v3vvr495l4i-python3.13-llm-tools-simpleeval-0.1.1 \
+  /nix/store/wjpimf43z9irsfbx9rz3rf326cdm1xgk-python3.13-llm-docs-0.2.1 \
+  /nix/store/v9ayybls5xrxlm0qnxpbpz0xdh8j56vf-python3.13-llm-venice-0.9.0-dist \
+  /nix/store/wdh9vwg5wmb596zdcn2jssv0rbsh2i89-python3.13-llm-openai-plugin-0.7-dist \
+  /nix/store/p7xd8cgisas756mcazxnad1hpzsi8ffr-python3.14-llm-fragments-reader-0.1 \
+  /nix/store/ql6nsywll33zgqr8xyciygwdyqmkpxr9-python3.14-llm-hacker-news-0.1.1-dist \
+  /nix/store/j06g2x73y2119rlpys70vk229ba9fa9p-python3.14-llm-anthropic-0.25.1-dist \
+  /nix/store/lsy68j6215hjp93p6dsfcxlvcczgd32j-python3.14-llm-templates-github-0.1 \
+  /nix/store/liqs3l55n5874l6b4gya3i83rd3hybyp-python3.14-llm-fragments-github-0.4-dist \
+  /nix/store/23cs2d97mhfbxxwlz4d85ajzx05iyfjs-python3.14-llm-templates-fabric-0.2.1-dist \
+  /nix/store/frzkr605p74s0ik3d474f83gzbk8pffm-python3.14-llm-grok-1.4.2-dist \
+  /nix/store/1lynyd5gwlir8mg3snyn1pvshz4b4d8c-python3-3.14.6-llm-0.31.1 \
+  /nix/store/95xxd60rx8jrfyggf0nnak6jcd7ihhly-python3.13-llm-grok-1.4.2-dist \
+  /nix/store/fziyccgwm1iaxagd679nqv0xbzh808qd-python3.13-sqlite-utils-4.1.1 \
+  /nix/store/b8wsphciqilmcvlapqqajw6715ghdh58-python3.14-llm-mistral-0.15-dist \
+  /nix/store/c2gqxr8kp5v51vh3g0zs3n0y1g54ad7v-python3.13-llm-tools-datasette-0.1 \
+  /nix/store/qjr802hqqy1gsgijnxbx84429abik2ms-python3.14-rdbms-connect-1.0.7-dist \
+  /nix/store/gswvqnwrmcjpcqgj7i2qgi8gbjlvqkf4-python3.13-llm-fragments-github-0.4 \
+  /nix/store/0gi1r73phdra0b7ai4nixjqznzsyrwx8-python3.14-llm-gguf-0.2 \
+  /nix/store/zfmnizq5rk79274cisns3z2sjxgsf67k-python3.14-llm-video-frames-0.1 \
+  /nix/store/mvz7i0wjy2dc23qbgjg56ksxhfppvnqj-python3.14-llm-perplexity-2026.2.1-dist \
+  /nix/store/hdrdncs80djlfx5b0rdr60njn293mw47-python3.13-llm-fragments-reader-0.1-dist \
+  /nix/store/mzxq79d4g5g3fk1fhzz4p4601nnqy9ab-python3.14-llm-gemini-0.32-dist \
+  /nix/store/b30am2zl4zjs598jzjjczk40nc1jghfg-python3.13-llm-0.31.1-dist \
+  /nix/store/d8vx0mvwf6hl8zq0ksh8srw4097kvm85-mycli-1.44.2 \
+  /nix/store/vlvsw88v4jp1g21xz42zjr269v96nnw9-python3.13-llm-lmstudio-0.2.1 \
+  /nix/store/ihb4d37xyvb874wx5fn6141ka93rvv6d-python3.13-llm-cmd-0.2a0-dist \
+  /nix/store/dm0hwqlncccq0fdbygy5iqln9sva7k6j-python3.14-llm-ollama-0.16.1 \
+  /nix/store/1af3lvikwwack2qd85l351r6g3ncfwr6-python3.13-llm-openrouter-0.6-dist \
+  /nix/store/ycl8890n97xb6wym076c7fkc5cx4zd48-python3.13-llm-git-0.2.2-dist \
+  /nix/store/ddxpyyb0rp6yky2j1psn1m3mzw93bwxx-python3.14-llm-0.31.1 \
+  /nix/store/v101jfc0yd1iqpj5y29vn9vikv15jphy-python3.14-llm-llama-server-0.2-dist \
+  /nix/store/p8gq3pwxd9k5rd0wknnlb3vlj6zb3nry-python3.13-llm-gemini-0.32 \
+  /nix/store/6pvf94jgssgjj65wzpvi71hjhnx25n94-python3.14-github-to-sqlite-2.9 \
+  /nix/store/ka42a57h4anns89drgbkvx9j45ifixw0-python3.13-llm-mistral-0.15-dist \
+  /nix/store/06ihk2bb47k5zpv46qg1v5qwdm38is3a-python3.13-llm-0.31.1 \
+  /nix/store/0a90p4fn6wpjh97rl297d99s0nxd26lj-python3.14-llm-ollama-0.16.1-dist \
+  /nix/store/h2g9b8msj2kbql0ylb9m1p7yn4yvsrdb-python3.13-llm-github-copilot-0.3.1-dist \
+  /nix/store/iwkljq7lsawni0sgq1rx8sf3vqj8v188-python3.14-sqlite-migrate-0.2 \
+  /nix/store/5fjfksqmp43bx5vpgjqqaabz6hfw11x0-python3.14-llm-fragments-symbex-0.1 \
+  /nix/store/j0c4f6hgp170mmghbid0nff971yjdm56-python3.13-llm-templates-github-0.1-dist \
+  /nix/store/v37lr3sqqq6226p2farghqfdy4gj7fai-python3.14-llm-gguf-0.2-dist \
+  /nix/store/3cyv7zrirgdkjwilw3pg0f9c9wwiczdk-python3.14-llm-grok-1.4.2 \
+  /nix/store/mq4jzlwa6w0rxn3yp3pd95gx8fkhy2z5-python3.14-sqlite-utils-4.1.1-dist \
+  /nix/store/2wxv0pzr703vq7ahsmcbynwlq6qaq6qs-python3.13-llm-templates-fabric-0.2.1 \
+  /nix/store/rb5db3w4j03x0kjjygpjq4d5vcfpnf8i-python3.13-llm-gguf-0.2-dist \
+  /nix/store/1ppg6xl1m3sysykgfq0www8wmv754f0i-python3.13-llm-anthropic-0.25.1 \
+  /nix/store/iq0j8jk7663r94ryicxrz9sn6lyfk308-python3.14-llm-deepseek-0.1.6 \
+  /nix/store/67gbdcbc2v0b518nhx65d2kifwzmarvj-python3.14-llm-groq-0.9-dist \
+  /nix/store/qki6zs5bkmj5xd3813mg1rg5zyns89sv-python3.14-github-to-sqlite-2.9-dist \
+  /nix/store/n7pf83w0f9z51chwcjsjmvhqg4f1vl3s-python3.13-llm-groq-0.9-dist \
+  /nix/store/lfvxhzarqfc9ff2qw1is12ldf7hvcfsw-python3.14-llm-anthropic-0.25.1 \
+  /nix/store/5dmswp9qv5yzp12qwfxqqrsxzw9dv43m-python3.13-sqlite-migrate-0.2 \
+  /nix/store/1a4r0ylpjnzgbdglfsacin6n945inyss-apm-cli-0.21.0 \
+  /nix/store/qc2i8j0lwjlk79x62h7s26fxp7pvahj6-python3.14-llm-openrouter-0.6 \
+  /nix/store/v7wkh7577b4765yz3glpr9rqwrnkz0q4-python3.13-llm-fragments-pypi-0.1.2 \
+  /nix/store/gv81aiyqqdk2c4rirsj6n0w8sw1pk5i3-python3.13-llm-fragments-github-0.4-dist \
+  /nix/store/nxxjwb0x1x6y5xanl14z1lcr0cvhzl2v-python3.13-llm-templates-fabric-0.2.1-dist \
+  /nix/store/gkvalmwij0009qp6c5aks91q0zf5030g-python3.14-llm-llama-server-0.2 \
+  /nix/store/yq2p7yy3waq0zz8j66nfbpvzi090fndq-python3.13-llm-lmstudio-0.2.1-dist \
+  /nix/store/l2f5jdvf9qq11q6gjn81qbzdmglngd25-python3.13-llm-mistral-0.15 \
+  /nix/store/26an4wmxbbl8681arx28if8hzb62l8j4-python3.14-llm-jq-0.1.1-dist \
+  /nix/store/pj40cwcb0kv8nfhpi0133d4n2nasw8gs-python3.13-llm-echo-0.4 \
+  /nix/store/5nrlrxhprgbgxd0h3s3qrp4j8ny3x68p-python3.14-llm-deepseek-0.1.6-dist \
+  /nix/store/g7dlb87b5ykcppgfghpsjywqnl6pkw6j-python3.14-llm-docs-0.2.1 \
+  /nix/store/kpk040vdnfgvwj9n9qrbsv8n24j28s7x-python3.13-sqlite-utils-4.1.1-dist \
+  /nix/store/47ydqrw4ws16apsy26h6d4lnm8cql660-python3.13-llm-tools-sqlite-0.1-dist \
+  /nix/store/0c7s5slz8pvsk50snfspb8m2m18bixya-python3.14-llm-openai-plugin-0.7 \
+  /nix/store/7zlp33cp9qrxs39s31mazfg762fsnkz1-python3.13-llm-gemini-0.32-dist \
+  /nix/store/spzxvyi0m6skmf92wlh6nr83365pmizh-python3.14-llm-tools-datasette-0.1 \
+  /nix/store/mfdy8c65fg56a6zvqa15x3klc4k6x5x6-python3.13-llm-github-copilot-0.3.1 \
+  /nix/store/h6q4nsqw56m399md243wipzdqnhfr273-python3.14-llm-git-0.2.2-dist \
+  /nix/store/6fqjcv21c7mbgcxjpncv6wl1xgf22739-python3.14-llm-tools-datasette-0.1-dist \
+  /nix/store/g54868bkg4wcr4c36sn8p197sxw96ka6-python3.14-llm-command-r-0.3.1-dist \
+  /nix/store/jbjgs90xcksaafkh5qmgkwr2lkapaigm-python3.14-llm-lmstudio-0.2.1 \
+  /nix/store/f833ni795brbjgwwpp9ydrc9k110k16i-mycli-1.44.2-dist \
+  /nix/store/7dk5q4gsf588ggxqdrz7vg0iah29lfjb-python3.13-llm-openrouter-0.6 \
+  /nix/store/xdvgsn2lg78qxhqrag1pr3jizibc6x8d-python3.14-llm-cmd-0.2a0-dist \
+  /nix/store/47nlcjnzrkfk41d28j8rak4ivmgvy667-python3.13-llm-ollama-0.16.1-dist \
+  /nix/store/c9s6rafla1dv984rxsv4hky4qs28p6iy-python3.13-llm-fragments-symbex-0.1 \
+  /nix/store/n9d8y0g9gvwmfzddbwl9d9nlxbhzcmpf-python3.14-llm-git-0.2.2 \
+  /nix/store/d8lsmnpbc9mi26zvx4v0ypxm51556l7s-python3.14-llm-groq-0.9 \
+  /nix/store/c8d6wzbvfsrhjd7jcjjv28qcnvn077wk-python3.13-llm-fragments-pypi-0.1.2-dist \
+  /nix/store/pd304g0mmpncf18796a879d7kwqdrnd7-python3.14-llm-cmd-0.2a0 \
+  /nix/store/a8li8bij3anvpqgix1v7lv91z9bwfyx2-python3.14-llm-fragments-pypi-0.1.2 \
+  /nix/store/qlsda7ai10fpmvjf63553rljgc4ps4wx-python3.13-llm-tools-simpleeval-0.1.1-dist \
+  /nix/store/9gp4ma544p4fj0ms1w0wmzsakmxyvdfp-cloudgoat-2.5.0-dist \
+  /nix/store/91d7z9qmwjg34yhibkbgrvr55yzzvc4x-python3.14-llm-command-r-0.3.1 \
+  /nix/store/mlgz6cnw62k4k4rq55vzkbxxwd0cywcq-python3.14-rdbms-connect-1.0.7 \
+  /nix/store/sy8dw6s3gvcrplmfj2k2g5wah02v74xr-python3.13-llm-command-r-0.3.1 \
+  /nix/store/1rscji3xdlc01rqcwa1dqwa7w86c1yja-python3.13-llm-fragments-symbex-0.1-dist \
+  /nix/store/a9hr1mifkd012h3s5f4q721wrghzfsva-python3.14-sqlite-migrate-0.2-dist \
+  /nix/store/92w4lf023xh90s9aij7g7sz02iqa67vq-python3.13-llm-pdf-to-images-0.1 \
+  /nix/store/cwm33cnfzwsavi9za7ss1mllr8x5ysyb-python3.13-llm-venice-0.9.0 \
+  /nix/store/lf2c82483ljvaj0qv2nj498y9bn6a1xk-python3.13-llm-video-frames-0.1-dist \
+  /nix/store/29l87cnrw1izkgd4r0z92fna3gq5br8s-python3.13-llm-command-r-0.3.1-dist \
+  /nix/store/y8cs9qslc9l7va0vlh4rhgnp8cxxv716-python3.13-llm-deepseek-0.1.6 \
+  /nix/store/5wfg11qq766bvdib99zscn4gmzy1xazz-python3.14-llm-github-copilot-0.3.1 \
+  /nix/store/298q57a3hj4m0azpii1wnxzvvcx7h4x9-python3.14-llm-templates-fabric-0.2.1 \
+  /nix/store/mj19wgv781da716ivf7a9rx4i4jj4sa3-python3.13-llm-tools-sqlite-0.1 \
+  /nix/store/kgcpmld6234yrj3i7yxa54zdazh76sdj-python3.14-llm-templates-github-0.1-dist \
+  /nix/store/jqiwv6id4nias8n8zfs5bamqp1caank7-python3.14-llm-perplexity-2026.2.1 \
+  /nix/store/mj0y18210l6cmkwc08pixsij3gfvzfrv-python3.14-llm-pdf-to-images-0.1 \
+  /nix/store/sxqj3n7wa1g8qc74g23zgv9jd55znksk-python3.13-llm-hacker-news-0.1.1 \
+  /nix/store/k3y9qyj03539gxr9c2v0k49bkkvwp07l-python3.14-llm-tools-sqlite-0.1-dist \
+  /nix/store/ibxz3mnn36cl8angdvk7hbpadzcnqpjf-python3.14-llm-openai-plugin-0.7-dist \
+  /nix/store/6mcpcmhp4ff0hjh1q74kaqcxmzvl0mdz-python3.13-github-to-sqlite-2.9 \
+  /nix/store/4qcyryxpy634jmi5w4w7afhcbwq4vc5g-python3.14-llm-pdf-to-images-0.1-dist \
+  /nix/store/scw2my6sdnpygk82s8kmyavb99vgjivq-python3.13-llm-llama-server-0.2 \
+  /nix/store/qp5lj3r30kszaa1vr76crpgdygqyvv24-python3.13-llm-perplexity-2026.2.1 \
+  /nix/store/bq4mpk8d1lgib59xa2xzz0ph86f24qzk-python3.13-llm-grok-1.4.2 \
+  /nix/store/bsmmb8f33wki4f3bc2knhglmawdpcgv7-python3.13-llm-jq-0.1.1 \
+  /nix/store/nb2zbjphc396q4q887xndvr50vf00lkx-leet-helix-0-unstable-2026-03-01-dist \
+  /nix/store/xdc2bmcqjvai6k0m8lwyijyaqhb0wjdh-python3.13-llm-git-0.2.2 \
+  /nix/store/92374hj18pkv15qaaxcimrvmmia7s9fv-python3.14-llm-fragments-pypi-0.1.2-dist \
+  /nix/store/rb6qbrzzx3fzylphrhkc5m5fwxc3lk04-python3.13-llm-fragments-reader-0.1 \
+  /nix/store/lyzw512fcklwi42gaq02ly8sfllm730g-python3.13-llm-hacker-news-0.1.1-dist \
+  /nix/store/s5pzi38c7mlgss49kwlgpwf5bp4b3mf7-python3.13-llm-ollama-0.16.1 \
+  /nix/store/6jcq44kgs4i9xk3f1ciiil33wsmx6z4v-python3.13-llm-cmd-0.2a0 \
+  /nix/store/cc976wnzfhwz8bzrfrpz07zagix70lva-python3.14-llm-tools-sqlite-0.1 \
+  /nix/store/2f64c4pa0k7xf6qw4g33xgna6fiqyz7c-python3.13-llm-perplexity-2026.2.1-dist \
+  /nix/store/6bigyyivm7pg4sdyc0crsw8m2rfig921-python3.13-llm-gguf-0.2 \
+  /nix/store/9x9aafznqwhpwrammww6xwl5ww1aivgy-python3.13-github-to-sqlite-2.9-dist \
+  /nix/store/h7x6q8a3yvkbxrax5cxx1dhc47g1nawr-python3.13-llm-openai-plugin-0.7 \
+  /nix/store/99cqr8s04sldxbpjf6qia0kdr28dqiq7-python3.14-llm-venice-0.9.0-dist \
+  /nix/store/bhsb25y5r9mxi8glsd4x29n7n9paddlg-leet-helix-0-unstable-2026-03-01 \
+  /nix/store/jwy3h2qzhidwymddcg0wqvv2a8kphvlh-python3.14-llm-gemini-0.32 \
+  /nix/store/z9crv11v4q46maxdx1gl00gf6cvf9i5m-python3.14-llm-tools-simpleeval-0.1.1 \
+  /nix/store/nlcpkxd8qahn3pzrzd6jqxvprdaj5d7q-python3.13-llm-tools-datasette-0.1-dist \
+  /nix/store/6r764r72gjcs8b4sqmr1w8jdgmjql2as-python3.14-llm-openrouter-0.6-dist \
+  /nix/store/fpnaj4qyb840lsa9f8akgwrj87yl2s3z-python3.14-llm-fragments-github-0.4 \
+  /nix/store/r57dsinj5f4nrdlzqjc55rv786y6dyv2-python3.14-llm-video-frames-0.1-dist \
+  /nix/store/mnrh6larxfgli8jfzs363jzqvns2y2jf-python3.14-llm-docs-0.2.1-dist \
+  /nix/store/5c167bni9ycjijdi6nq7hg11vs50qd9d-python3.13-llm-jq-0.1.1-dist \
+  /nix/store/1596xxg0xh8a412y7926qk4dpm7rwhj3-python3.13-llm-deepseek-0.1.6-dist \
+  /nix/store/vk58nch9c1yy0zckpdh4x6wcygziqkl2-python3.13-llm-docs-0.2.1-dist \
+  /nix/store/74iqg1hhl5697lzi199ihk3q5j4c8qw9-python3.14-llm-mistral-0.15 \
+  /nix/store/5hvbpgnglq5cjdyiqhal1ck2ll0p3fz2-python3.13-llm-templates-github-0.1 \
+  /nix/store/syljnvmw2v3llrswmsxq945np0vfz8sj-python3.14-llm-jq-0.1.1 \
+  /nix/store/4a50rcwbg7s16a25s25lz4bhgp6ng34y-python3.14-llm-0.31.1-dist \
+  /nix/store/4f6bvbkraclzmvwkc6hjqp7dkifhcck3-python3.14-llm-echo-0.4-dist \
+  /nix/store/xcxfkj07sfdyvq9p7f03q3dwqmqmi659-python3.14-llm-lmstudio-0.2.1-dist \
+  /nix/store/l4jc7jz63jrfl0wwi38fwjhs1mf4ka41-python3.13-llm-echo-0.4-dist \
+  /nix/store/6v510j01jc2l1054ndcjnlzxw5sbvnim-python3.14-llm-fragments-reader-0.1-dist
+```
+---
+### `x86_64-linux`
+:fast_forward: 2 packages marked as broken and skipped:
+
+- python313Packages.llm-tools-quickjs
+- python314Packages.llm-tools-quickjs
+:white_check_mark: 82 packages built:
+
+- apm-cli
+- azure-cli-extensions.rdbms-connect
+- cloudgoat
+- github-to-sqlite (python314Packages.github-to-sqlite)
+- leet-helix
+- llm
+- mycli
+- python313Packages.github-to-sqlite
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-cmd
+- python313Packages.llm-command-r
+- python313Packages.llm-deepseek
+- python313Packages.llm-docs
+- python313Packages.llm-echo
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-gemini
+- python313Packages.llm-gguf
+- python313Packages.llm-git
+- python313Packages.llm-github-copilot
+- python313Packages.llm-grok
+- python313Packages.llm-groq
+- python313Packages.llm-hacker-news
+- python313Packages.llm-jq
+- python313Packages.llm-llama-server
+- python313Packages.llm-lmstudio
+- python313Packages.llm-mistral
+- python313Packages.llm-ollama
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openrouter
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-perplexity
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-github
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-venice
+- python313Packages.llm-video-frames
+- python313Packages.sqlite-migrate
+- python313Packages.sqlite-utils
+- python314Packages.llm
+- python314Packages.llm-anthropic
+- python314Packages.llm-cmd
+- python314Packages.llm-command-r
+- python314Packages.llm-deepseek
+- python314Packages.llm-docs
+- python314Packages.llm-echo
+- python314Packages.llm-fragments-github
+- python314Packages.llm-fragments-pypi
+- python314Packages.llm-fragments-reader
+- python314Packages.llm-fragments-symbex
+- python314Packages.llm-gemini
+- python314Packages.llm-gguf
+- python314Packages.llm-git
+- python314Packages.llm-github-copilot
+- python314Packages.llm-grok
+- python314Packages.llm-groq
+- python314Packages.llm-hacker-news
+- python314Packages.llm-jq
+- python314Packages.llm-llama-server
+- python314Packages.llm-lmstudio
+- python314Packages.llm-mistral
+- python314Packages.llm-ollama
+- python314Packages.llm-openai-plugin
+- python314Packages.llm-openrouter
+- python314Packages.llm-pdf-to-images
+- python314Packages.llm-perplexity
+- python314Packages.llm-sentence-transformers
+- python314Packages.llm-templates-fabric
+- python314Packages.llm-templates-github
+- python314Packages.llm-tools-datasette
+- python314Packages.llm-tools-simpleeval
+- python314Packages.llm-tools-sqlite
+- python314Packages.llm-venice
+- python314Packages.llm-video-frames
+- python314Packages.sqlite-migrate
+- sqlite-utils (python314Packages.sqlite-utils)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 2 packages marked as broken and skipped:
+
+- python313Packages.llm-tools-quickjs
+- python314Packages.llm-tools-quickjs
+:white_check_mark: 80 packages built:
+
+- apm-cli
+- azure-cli-extensions.rdbms-connect
+- cloudgoat
+- github-to-sqlite (python314Packages.github-to-sqlite)
+- leet-helix
+- llm
+- mycli
+- python313Packages.github-to-sqlite
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-cmd
+- python313Packages.llm-command-r
+- python313Packages.llm-deepseek
+- python313Packages.llm-docs
+- python313Packages.llm-echo
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-gemini
+- python313Packages.llm-gguf
+- python313Packages.llm-git
+- python313Packages.llm-github-copilot
+- python313Packages.llm-grok
+- python313Packages.llm-groq
+- python313Packages.llm-hacker-news
+- python313Packages.llm-jq
+- python313Packages.llm-llama-server
+- python313Packages.llm-lmstudio
+- python313Packages.llm-mistral
+- python313Packages.llm-ollama
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openrouter
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-perplexity
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-github
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-venice
+- python313Packages.llm-video-frames
+- python313Packages.sqlite-migrate
+- python313Packages.sqlite-utils
+- python314Packages.llm
+- python314Packages.llm-anthropic
+- python314Packages.llm-cmd
+- python314Packages.llm-command-r
+- python314Packages.llm-deepseek
+- python314Packages.llm-docs
+- python314Packages.llm-echo
+- python314Packages.llm-fragments-github
+- python314Packages.llm-fragments-pypi
+- python314Packages.llm-fragments-reader
+- python314Packages.llm-fragments-symbex
+- python314Packages.llm-gemini
+- python314Packages.llm-gguf
+- python314Packages.llm-git
+- python314Packages.llm-github-copilot
+- python314Packages.llm-grok
+- python314Packages.llm-groq
+- python314Packages.llm-hacker-news
+- python314Packages.llm-jq
+- python314Packages.llm-llama-server
+- python314Packages.llm-lmstudio
+- python314Packages.llm-mistral
+- python314Packages.llm-ollama
+- python314Packages.llm-openai-plugin
+- python314Packages.llm-openrouter
+- python314Packages.llm-pdf-to-images
+- python314Packages.llm-perplexity
+- python314Packages.llm-templates-fabric
+- python314Packages.llm-templates-github
+- python314Packages.llm-tools-datasette
+- python314Packages.llm-tools-simpleeval
+- python314Packages.llm-tools-sqlite
+- python314Packages.llm-venice
+- python314Packages.llm-video-frames
+- python314Packages.sqlite-migrate
+- sqlite-utils (python314Packages.sqlite-utils)
