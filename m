@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service.tests: add to passthru.tests
-Date: Tue, 14 Jul 2026 19:44:44 +0000
-Message-ID: <541823.c4973293291@nixpkgs.nixlore.dev>
-In-Reply-To: <541823@nixpkgs.nixlore.dev>
-References: <541823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmdoc: 0.20.0 -> 0.21.0
+Date: Tue, 14 Jul 2026 19:45:13 +0000
+Message-ID: <541807.merged.1784058313@nixpkgs.nixlore.dev>
+In-Reply-To: <541807@nixpkgs.nixlore.dev>
+References: <541807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541823#issuecomment-4973293291
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541807
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw I went the other way and added teams in https://github.com/NixOS/nixpkgs/pull/540388 .
+Merged into master as 6178c1bb0d337a1cbd86f9625c5c30f26aed0eee.
