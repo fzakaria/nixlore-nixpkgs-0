@@ -1,56 +1,27 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: 0.56.0 -> 0.57.0
-Date: Tue, 14 Jul 2026 22:56:31 +0000
-Message-ID: <541980.patch.62893ad18a2f@nixpkgs.nixlore.dev>
-In-Reply-To: <541980@nixpkgs.nixlore.dev>
-References: <541980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust-benchmark-tools: init
+Date: Tue, 14 Jul 2026 22:56:35 +0000
+Message-ID: <541934.rc3583185009@nixpkgs.nixlore.dev>
+In-Reply-To: <541934.rc3582562409@nixpkgs.nixlore.dev>
+References: <541934@nixpkgs.nixlore.dev> <541934.rc3582562409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541980/commits/62893ad18a2f1e1e255542d8b562d5d28ccb3674
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541934#discussion_r3583185009
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/vectordotdev/vector/releases/tag/v0.57.0
----
- pkgs/by-name/ve/vector/package.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/fa/faust-benchmark-tools/package.nix b/pkgs/by-name/fa/faust-benchmark-tools/package.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +    # patchShebangs (both auto and explicit) silently skips these on this
+> +    # derivation — suspected interaction with __structuredAttrs. Rewrite
+> +    # the shebangs in-source so the installed and wrapped versions have a
+> +    # working interpreter.
+> +    ''
+> +      for s in faustbench faust2object faust-tester; do
+> +        substituteInPlace $s \
+> +          --replace-fail '#!/bin/bash' '#!${runtimeShell}'
 
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index 2a378fde56ab..6231748f2359 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -28,16 +28,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vector";
--  version = "0.56.0";
-+  version = "0.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "vectordotdev";
-     repo = "vector";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ge3epfB8xErF+2I1jW3OvHS+mHnGSSU6vOz2v/sSMW4=";
-+    hash = "sha256-x4yfC/qAMRM7X19usonsp8GSJHwIsn0zoX0owLn2EXs=";
-   };
- 
--  cargoHash = "sha256-iwd6GCbI3PiM1ksAxDEZglueGWYCkEbJ3N76wn13TPY=";
-+  cargoHash = "sha256-H26tUF+i/79t7W2BVjh2bVRCGZK8rgazHzlTF4L2jyA=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -86,12 +86,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
-   };
- 
--  # https://github.com/vectordotdev/vector/pull/25406
--  postPatch = ''
--    substituteInPlace lib/vector-config/src/schema/visitors/merge.rs \
--      --replace-fail 'destination.merge(source);' 'Mergeable::merge(destination, source);'
--  '';
--
-   doCheck = true;
-   checkType = "debug";
- 
+``--host`` no-ops under ``strictDeps`` since there's no host bash in scope; using ``--build`` since this package is native-only anyway.
