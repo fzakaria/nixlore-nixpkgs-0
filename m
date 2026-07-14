@@ -1,16 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: use icu78
-Date: Tue, 14 Jul 2026 10:40:49 +0000
-Message-ID: <537160.c4968263617@nixpkgs.nixlore.dev>
-In-Reply-To: <537160@nixpkgs.nixlore.dev>
-References: <537160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iruby: 0.8.2 -> 0.8.3
+Date: Tue, 14 Jul 2026 13:39:14 +0000
+Message-ID: <537195.c4969800818@nixpkgs.nixlore.dev>
+In-Reply-To: <537195@nixpkgs.nixlore.dev>
+References: <537195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537160#issuecomment-4968263617
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537195#issuecomment-4969800818
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We forgot that the problem has been backported to 26.05, too, e.g.:
-https://hydra.nixos.org/job/nixos/release-26.05/nixpkgs.onlyoffice-documentserver.x86_64-linux
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537195`
+Commit: `99fa901462ec81e0803892af24a69e9183025c80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- iruby
+- jupyter-all
