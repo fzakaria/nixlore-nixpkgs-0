@@ -1,46 +1,27 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "syntheit" <syntheit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-podman-exporter: init at 2.0.0
-Date: Tue, 14 Jul 2026 18:22:35 +0000
-Message-ID: <507097.c4972562109@nixpkgs.nixlore.dev>
-In-Reply-To: <507097@nixpkgs.nixlore.dev>
-References: <507097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windscribe: init at 2.23.12
+Date: Tue, 14 Jul 2026 23:34:05 +0000
+Message-ID: <507477.rc3583336529@nixpkgs.nixlore.dev>
+In-Reply-To: <507477.rc3198114884@nixpkgs.nixlore.dev>
+References: <507477@nixpkgs.nixlore.dev> <507477.rc3198114884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-4972562109
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507477#discussion_r3583336529
+X-GitHub-Login: syntheit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/windscribe.nix b/nixos/modules/services/networking/windscribe.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    # The bundled Go binaries (wstunnel, amneziawg, ctrld) cannot be patched
+> +    # by autoPatchelf without crashing, so they retain their original
+> +    # /lib64/ld-linux-x86-64.so.2 interpreter. nix-ld provides this path.
+> +    programs.nix-ld.enable = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507097`
-Commit: `66faee5cf52e2a8723ae267813bac01a60ff5441`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- prometheus-podman-exporter
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- prometheus-podman-exporter
+They're Windscribe forks (Windscribe/wstunnel, Windscribe/amneziawg-go, Windscribe/ctrld), not the upstream projects in nixpkgs. Building from source is doable but not trivial, I can do it later as a follow-up. Lmk what you think
