@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libseccomp: 2.6.0 -> 2.6.1
-Date: Tue, 14 Jul 2026 14:55:14 +0000
-Message-ID: <541136.c4970603920@nixpkgs.nixlore.dev>
-In-Reply-To: <541136@nixpkgs.nixlore.dev>
-References: <541136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-duo: 8.89.0 -> 9.3.0
+Date: Tue, 14 Jul 2026 15:04:17 +0000
+Message-ID: <541308.c4970702766@nixpkgs.nixlore.dev>
+In-Reply-To: <541308@nixpkgs.nixlore.dev>
+References: <541308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541136#issuecomment-4970603920
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541308#issuecomment-4970702766
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #541827
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541308`
+Commit: `134a578a79a90d27d3c19cecf57d16384f54819f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-duo
