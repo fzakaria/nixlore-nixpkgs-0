@@ -1,53 +1,76 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin.libffi: fix crashes loading the trampoline dylib on macOS 27
-Date: Tue, 14 Jul 2026 23:09:56 +0000
-Message-ID: <541990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin.libffi: check that the trampoline dylib is built correctly
+Date: Tue, 14 Jul 2026 23:09:57 +0000
+Message-ID: <541990.patch.db6901988d28@nixpkgs.nixlore.dev>
+In-Reply-To: <541990@nixpkgs.nixlore.dev>
+References: <541990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541990/commits/db6901988d282ba3e309e8bb9260ed90f0261185
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dylib was apparently built with invalid chained fixups. This hasn’t been a problem in the past, but dyld under macOS 27 is apparently stricter now about which binaries it will load. Binaries using the trampolines crash under macOS 27. Disabling them fixes those crashes.
-
-Thanks to @eztakesin for helping troubleshoot.
-
-Fixes #541367.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541990
-base-commit: 80cb85e3e2996fa05607b0c48b0ea7d4364f1028
+ .../darwin/by-name/li/libffi/package.nix      | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/pkgs/os-specific/darwin/by-name/li/libffi/package.nix b/pkgs/os-specific/darwin/by-name/li/libffi/package.nix
+index 0411e61a1f9e..6a46e4cc0a5c 100644
+--- a/pkgs/os-specific/darwin/by-name/li/libffi/package.nix
++++ b/pkgs/os-specific/darwin/by-name/li/libffi/package.nix
+@@ -3,6 +3,9 @@
+   autoreconfHook,
+   dejagnu,
+   mkAppleDerivation,
++  runCommand,
++  dyld,
++  python3,
+   stdenv,
+   testers,
+   texinfo,
+@@ -12,6 +15,10 @@
+   doCheck ? !(stdenv.hostPlatform.isStatic),
+ }:
+ 
++let
++  python3-with-macholib = python3.withPackages (pkgs: [ pkgs.macholib ]);
++in
++
+ mkAppleDerivation (finalAttrs: {
+   releaseName = "libffi";
+ 
+@@ -94,6 +101,32 @@ mkAppleDerivation (finalAttrs: {
+       pkg-config = testers.hasPkgConfigModules {
+         package = finalAttrs.finalPackage;
+       };
++      # Done as a passthru test to avoid pulling dyld into the Darwin bootstrap just for `dyld_info`.
++      # `dyld_info` is needed because `check-trampolines-dylib.py` does not check chained fixups.
++      check-trampolines-dylib =
++        runCommand "check-trampolines-dylib"
++          {
++            inherit (finalAttrs) src version;
++
++            nativeBuildInputs = [
++              dyld
++              python3-with-macholib
++            ];
++            buildInputs = [ finalAttrs.finalPackage ];
++
++            meta = {
++              description = "Test whether the libffi trampoline was built correctly and works on Darwin.";
++              inherit (finalAttrs.meta) license platforms;
++            };
++          }
++          ''
++            runPhase unpackPhase
++            trampolineDylib=${lib.escapeShellArg (lib.getLib finalAttrs.finalPackage)}/lib/libffi-trampolines.dylib
++            patchShebangs check-trampolines-dylib.py
++            ./check-trampolines-dylib.py "$trampolineDylib"
++            dyld_info -fixups "$trampolineDylib" | grep -v "chained fixups, seg_count exceeds number of segments"
++            touch "$out"
++          '';
+     };
+   };
+ 
