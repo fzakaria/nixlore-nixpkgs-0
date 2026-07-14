@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] keycloak.plugins: unbreak maven 3.9.16 builds, modernize, add MFA authenticators
-Date: Tue, 14 Jul 2026 11:55:45 +0000
-Message-ID: <541744.rc3578711471@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 11:55:57 +0000
+Message-ID: <541744.rc3578712755@nixpkgs.nixlore.dev>
 In-Reply-To: <541744.patch.b8e3bc8ec68b@nixpkgs.nixlore.dev>
 References: <541744@nixpkgs.nixlore.dev> <541744.patch.b8e3bc8ec68b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541744#discussion_r3578711471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541744#discussion_r3578712755
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-2fa-sms-authenticator/default.nix
+> diff --git a/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-enforce-mfa-authenticator/default.nix
 > @@ -4,40 +4,43 @@
 > [...]
 >      let
