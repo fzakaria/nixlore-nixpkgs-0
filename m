@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jeidnx" <Jeidnx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-source.electron_40: remove, electron_40-bin: mark as insecure
-Date: Tue, 14 Jul 2026 16:21:32 +0000
-Message-ID: <537854.c4971474045@nixpkgs.nixlore.dev>
-In-Reply-To: <537854@nixpkgs.nixlore.dev>
-References: <537854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.151.0 -> 0.155.0
+Date: Tue, 14 Jul 2026 21:53:07 +0000
+Message-ID: <537571.c4974340688@nixpkgs.nixlore.dev>
+In-Reply-To: <537571@nixpkgs.nixlore.dev>
+References: <537571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537854#issuecomment-4971474045
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537571#issuecomment-4974340688
+X-GitHub-Login: Jeidnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541856
+Thanks for the input! This motivated me to write a working updateScript, so we don't even encounter this in the future.
+Superseeded by #541965
