@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meep: 1.33.0 -> 1.34.0
-Date: Tue, 14 Jul 2026 21:22:27 +0000
-Message-ID: <541312.merged.1784064147@nixpkgs.nixlore.dev>
-In-Reply-To: <541312@nixpkgs.nixlore.dev>
-References: <541312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-sbx: fix the update script, 0.34.0 -> 0.37.0
+Date: Tue, 14 Jul 2026 21:23:05 +0000
+Message-ID: <541547.rc3582715514@nixpkgs.nixlore.dev>
+In-Reply-To: <541547.rc3581380538@nixpkgs.nixlore.dev>
+References: <541547@nixpkgs.nixlore.dev> <541547.rc3581380538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541312
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541547#discussion_r3582715514
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 247964b717b31d7703a5f327198b087b26e0c73e.
+> diff --git a/pkgs/by-name/do/docker-sbx/update.sh b/pkgs/by-name/do/docker-sbx/update.sh
+> @@ -0,0 +1,62 @@
+> [...]
+> +if ! [ -e "$pkg" ]; then
+> +  echo "Unable to find package.nix"
+> +  exit 1
+> +fi
+> +
+> +old_vsn="$(grep --only-matching --perl-regexp 'version = "\K[^"]+' "$pkg")"
+> +
+> +new_vsn="$(curl --silent "https://api.github.com/repos/docker/sbx-releases/releases/latest" | \
+
+I can also just replace the `curl` invocation with the `gh` cli which should automatically use the GITHUB_TOKEN environment variable
