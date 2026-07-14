@@ -1,52 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.calmjs-types: broken with setuptools 82
-Date: Tue, 14 Jul 2026 15:40:03 +0000
-Message-ID: <541843.patch.49233162d692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_094/100]_gawk:_5.4.0_->_5.4.1,_apply_upstream_patch_for_?= =?utf-8?q?bug_when_building_with=E2=80=A6?=
+Date: Tue, 14 Jul 2026 15:40:04 +0000
+Message-ID: <541843.patch.d920d79ef795@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/49233162d692e5c8d9002e37d1317f987a613c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/d920d79ef79571d01ce6be7dda20594c8e1f8e75
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/calmjs-types/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/calmjs-types/default.nix b/pkgs/development/python-modules/calmjs-types/default.nix
-index 1f0d792b4c1d..23385164f450 100644
---- a/pkgs/development/python-modules/calmjs-types/default.nix
-+++ b/pkgs/development/python-modules/calmjs-types/default.nix
-@@ -3,12 +3,13 @@
-   fetchPypi,
-   buildPythonPackage,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "calmjs-types";
-   version = "1.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "calmjs.types";
-@@ -17,11 +18,14 @@ buildPythonPackage rec {
-     extension = "zip";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   checkInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "calmjs.types" ];
- 
-   meta = {
-+    broken = lib.versionAtLeast setuptools.version "82";
-     description = "Types for the calmjs framework";
-     homepage = "https://github.com/calmjs/calmjs.types";
-     license = lib.licenses.mit;
+[nixlore: commit d920d79ef79571d01ce6be7dda20594c8e1f8e75 is a merge and has no patch of its own.]
