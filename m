@@ -1,43 +1,118 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] vivaldi: 8.0.4033.54 -> 8.1.4087.48
-Date: Tue, 14 Jul 2026 17:08:15 +0000
-Message-ID: <541878.patch.85f167237ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] nixos/nfsd: allow exports to be an attrset
+Date: Tue, 14 Jul 2026 17:08:16 +0000
+Message-ID: <541878.patch.eddcf3acbe30@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/85f167237ed455d7fbeb8e2533750f8bcc2a5b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/eddcf3acbe30624168efa62c03f487a6ee59156f
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd79cfd13ce0898ef732916a46780f0087b43cc3)
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is in the spirit of RFC 42.
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index f1f08fc50e47..66f5ac76805c 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -67,7 +67,7 @@
+(cherry picked from commit 7053e317be40117eb5b44087b2cad49131fa5625)
+---
+ .../services/network-filesystems/nfsd.nix     | 24 ++++++++++++++++++-
+ nixos/tests/nfs/kerberos.nix                  | 13 +++++++---
+ nixos/tests/nfs/simple.nix                    | 13 +++++++---
+ 3 files changed, 43 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
+index 9d3c3f9e4188..38986dcd85f8 100644
+--- a/nixos/modules/services/network-filesystems/nfsd.nix
++++ b/nixos/modules/services/network-filesystems/nfsd.nix
+@@ -6,6 +6,14 @@
+ }:
+ let
  
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "8.0.4033.54";
-+  version = "8.1.4087.48";
++  attrsToExports = lib.concatMapAttrsStringSep "\n" (
++    exportPoint: clientsAndOptions:
++    exportPoint
++    + lib.concatMapAttrsStringSep "" (
++      client: options: " ${client}(${lib.concatStringsSep "," options})"
++    ) clientsAndOptions
++  );
++
+   cfg = config.services.nfs.server;
  
-   suffix =
-     {
-@@ -80,8 +80,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-i2FAMp3MFsnXTjQoF4Y/BuB6j+x3ugfsu0ePGI/h5Po=";
--        x86_64-linux = "sha256-a4ZLX/DpygZgPPjt4BQxTuRbFoPmNuRgdZFiI6UclQI=";
-+        aarch64-linux = "sha256-T6mBi4FpHz2iGXeF91giTbuVp4KjFG1DUnPNpKEV06c=";
-+        x86_64-linux = "sha256-/Bgh+Y6DHWe7al9vLsWWH1HM5JQGwv91KUxQ9TNkqjs=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+   exports = pkgs.writeText "exports" cfg.exports;
+@@ -48,12 +56,26 @@ in
+         };
+ 
+         exports = lib.mkOption {
+-          type = lib.types.lines;
++          type = with lib.types; coercedTo (attrsOf (attrsOf (listOf str))) attrsToExports lines;
+           default = "";
+           description = ''
+             Contents of the /etc/exports file.  See
+             {manpage}`exports(5)` for the format.
+           '';
++          example = {
++            "/usr" = {
++              "*.local.domain" = [ "ro" ];
++              "@trusted" = [ "rw" ];
++            };
++            "/home/joe" = {
++              "pc001" = [
++                "rw"
++                "all_squash"
++                "anonuid=150"
++                "anongid=100"
++              ];
++            };
++          };
+         };
+ 
+         hostName = lib.mkOption {
+diff --git a/nixos/tests/nfs/kerberos.nix b/nixos/tests/nfs/kerberos.nix
+index f9720cfb87e2..ae787f8b7436 100644
+--- a/nixos/tests/nfs/kerberos.nix
++++ b/nixos/tests/nfs/kerberos.nix
+@@ -83,9 +83,16 @@ import ../make-test-python.nix (
+ 
+           services.nfs.server.enable = true;
+           services.nfs.server.createMountPoints = true;
+-          services.nfs.server.exports = ''
+-            /data *(rw,no_root_squash,fsid=0,sec=krb5p)
+-          '';
++          services.nfs.server.exports = {
++            "/data" = {
++              "*" = [
++                "rw"
++                "no_root_squash"
++                "fsid=0"
++                "sec=krb5p"
++              ];
++            };
++          };
+         };
+     };
+ 
+diff --git a/nixos/tests/nfs/simple.nix b/nixos/tests/nfs/simple.nix
+index 3f2b8d3bbb1c..eebcb36cc0a5 100644
+--- a/nixos/tests/nfs/simple.nix
++++ b/nixos/tests/nfs/simple.nix
+@@ -37,9 +37,16 @@ import ../make-test-python.nix (
+         { ... }:
+         {
+           services.nfs.server.enable = true;
+-          services.nfs.server.exports = ''
+-            /data 192.168.1.0/255.255.255.0(rw,no_root_squash,no_subtree_check,fsid=0)
+-          '';
++          services.nfs.server.exports = {
++            "/data" = {
++              "192.168.1.0/255.255.255.0" = [
++                "rw"
++                "no_root_squash"
++                "no_subtree_check"
++                "fsid=0"
++              ];
++            };
++          };
+           services.nfs.server.createMountPoints = true;
+           networking.firewall.enable = false; # FIXME: figure out what ports need to be allowed
+         };
