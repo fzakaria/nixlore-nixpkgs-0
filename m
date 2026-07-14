@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli 2.44.0 fix for build artifacts
-Date: Tue, 14 Jul 2026 08:33:16 +0000
-Message-ID: <540416.merged.1784017996@nixpkgs.nixlore.dev>
-In-Reply-To: <540416@nixpkgs.nixlore.dev>
-References: <540416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.simanneal: migrate to pyproject
+Date: Tue, 14 Jul 2026 08:59:38 +0000
+Message-ID: <540240.r4692526450@nixpkgs.nixlore.dev>
+In-Reply-To: <540240@nixpkgs.nixlore.dev>
+References: <540240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540416
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540240#pullrequestreview-4692526450
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24bf1b3b3651a28ec266be37b35f8ee773fa556a.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
