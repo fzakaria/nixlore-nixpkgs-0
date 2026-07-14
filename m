@@ -1,49 +1,41 @@
-From: "K900" <me@0upti.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencloud.web: 7.1.2 -> 7.2.0
-Date: Tue, 14 Jul 2026 17:58:03 +0000
-Message-ID: <541897.patch.0f718c1de397@nixpkgs.nixlore.dev>
-In-Reply-To: <541897@nixpkgs.nixlore.dev>
-References: <541897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: fix build with LLVM 21
+Date: Tue, 14 Jul 2026 17:59:02 +0000
+Message-ID: <541607.c4972361348@nixpkgs.nixlore.dev>
+In-Reply-To: <541607@nixpkgs.nixlore.dev>
+References: <541607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541897/commits/0f718c1de397cfca76e6d5e1345a20202e8e5153
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541607#issuecomment-4972361348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/web/compare/v7.1.2...v7.2.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/opencloud-eu/web/blob/v7.2.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541607`
+Commit: `292b81408e1702eff0a887f2c8a80a707ff443de`
+
 ---
- pkgs/by-name/op/opencloud/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index 63367385af39..13e0d4a25879 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -10,20 +10,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "7.1.2";
-+  version = "7.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zwD/Mn7jL960EVaG3gVqFo6FPPMhQTMz3LKy8ZnOObk=";
-+    hash = "sha256-BiOue8+zQ3+6RLiDbLMnxKEen2aav3bljji4d+0Hr5c=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-YEdZ5B11I6U140qam7e1TMOacRqUeINhr/TI13ddAa0=";
-+    hash = "sha256-gCsgnOEi9rvtwTZy8J/i63D92Gl2V9ZihxCJ+Y5hLUE=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- mistral-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
