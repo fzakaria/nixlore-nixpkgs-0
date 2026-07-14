@@ -1,27 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/apparmor: Fix broken teardown procedure
-Date: Tue, 14 Jul 2026 10:39:40 +0000
-Message-ID: <541614.rc3578234997@nixpkgs.nixlore.dev>
-In-Reply-To: <541614.rc3578163280@nixpkgs.nixlore.dev>
-References: <541614@nixpkgs.nixlore.dev> <541614.rc3578163280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] onlyoffice-documentserver: use icu78
+Date: Tue, 14 Jul 2026 10:39:58 +0000
+Message-ID: <541755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541614#discussion_r3578234997
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apparmor-init/package.nix b/pkgs/by-name/ap/apparmor-init/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "apparmor-init";
-> +  inherit (libapparmor) version src;
-> +
-> +  sourceRoot = "${finalAttrs.src.name}/init";
-> +
-> +  patches = [
-> +    (substitute {
+Bot-based backport to `release-26.05`, triggered by a label in #537160.
 
-true, i was looking for that but had forgotten the name, didn't find it by code search. Ty!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541755
+base-commit: 96f74a7199df92dfe5b67ebd9703e159e7300a99
