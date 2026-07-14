@@ -1,15 +1,26 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
-Date: Tue, 14 Jul 2026 07:23:54 +0000
-Message-ID: <540274.merged.1784013834@nixpkgs.nixlore.dev>
-In-Reply-To: <540274@nixpkgs.nixlore.dev>
-References: <540274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] celestia: 1.6.4 -> 1.6.4-unstable-2026-07-02
+Date: Tue, 14 Jul 2026 07:41:49 +0000
+Message-ID: <540555.rc3576953649@nixpkgs.nixlore.dev>
+In-Reply-To: <540555.patch.0d7517afd325@nixpkgs.nixlore.dev>
+References: <540555@nixpkgs.nixlore.dev> <540555.patch.0d7517afd325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540274
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540555#discussion_r3576953649
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8a99387faf018be0b1e15a81683b9e47c2232d5e.
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -382,6 +382,12 @@ lib.mapAttrs mkLicense (
+>        free = false;
+>      };
+>  
+> +    cc-by-nc-30-igo = {
+> +      spdxId = "CC-BY-NC-3.0 IGO";
+
+```suggestion
+      # Currently does not have a spdxID will get one in the futer https://github.com/spdx/license-list-XML/issues/2845 
+      # spdxId = "CC-BY-NC-3.0-IGO";
+```
