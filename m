@@ -1,27 +1,27 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "vinnybod" <vinnybod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: switch to extendMkDerivation
-Date: Tue, 14 Jul 2026 00:11:56 +0000
-Message-ID: <539137.rc3575173398@nixpkgs.nixlore.dev>
-In-Reply-To: <539137.rc3549988737@nixpkgs.nixlore.dev>
-References: <539137@nixpkgs.nixlore.dev> <539137.rc3549988737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empire-compiler: 0.4.3 -> 2.0.0
+Date: Tue, 14 Jul 2026 05:43:59 +0000
+Message-ID: <539461.c4965779987@nixpkgs.nixlore.dev>
+In-Reply-To: <539461@nixpkgs.nixlore.dev>
+References: <539461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539137#discussion_r3575173398
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539461#issuecomment-4965779987
+X-GitHub-Login: vinnybod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/bundler-app/default.nix b/pkgs/development/ruby-modules/bundler-app/default.nix
-> @@ -1,66 +1,105 @@
-> [...]
-> +      allowSubstitutes ? false,
-> +      installManpages ? true,
-> +      meta ? { },
-> +      nativeBuildInputs ? [ ],
-> +      buildInputs ? [ ],
-> +      gemConfig ? null,
-> +      passthru ? { },
-> +      ...
+## `nixpkgs-review` result
 
-I wasn't intending to change the effect of postBuild in this PR; i thought that was handled by including it in `excludeDrvArgNames` [here](https://github.com/NixOS/nixpkgs/pull/539137/changes#diff-c206dbcbf518a34d122a6d436e89c58d582c4ff795472157078cf187268e9b16R32).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539461`
+Commit: `6d20185bfca2cec4aaf6c399e51fd489e5c98b57`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- empire-compiler
