@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mcuste" <github@muratcanuste.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] flytectl: init at 0.9.8
-Date: Tue, 14 Jul 2026 07:16:35 +0000
-Message-ID: <541720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add mcuste
+Date: Tue, 14 Jul 2026 07:16:36 +0000
+Message-ID: <541720.patch.745fe474da3b@nixpkgs.nixlore.dev>
+In-Reply-To: <541720@nixpkgs.nixlore.dev>
+References: <541720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541720/commits/745fe474da3be4f8eff25c2bd5d2ceff77b874b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #432031.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 48fbfc7974917e455c54a83c6ec62b9a031780a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541720
-base-commit: 8eeec934ae0dbeca3d7868c059568a65c08b2fc3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 95bb80a939d1..2b20e2630124 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17500,6 +17500,12 @@
+       { fingerprint = "838A FE0D 55DC 074E 360F  943A 84B6 9CE6 F3F6 B767"; }
+     ];
+   };
++  mcuste = {
++    email = "github@muratcanuste.com";
++    github = "mcuste";
++    githubId = 10829864;
++    name = "Murat Can Üste";
++  };
+   mcwitt = {
+     email = "mcwitt@gmail.com";
+     github = "mcwitt";
