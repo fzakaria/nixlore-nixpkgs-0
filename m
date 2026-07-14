@@ -1,110 +1,190 @@
 From: "Ali Heydari" <aliheidary1381@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] varia: 2025.10.14-1 -> 2026.3.27
-Date: Tue, 14 Jul 2026 13:04:50 +0000
-Message-ID: <541791.patch.dd885d6b9dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] tabby-terminal: init at 1.0.230
+Date: Tue, 14 Jul 2026 13:04:51 +0000
+Message-ID: <541791.patch.9ef16762ac58@nixpkgs.nixlore.dev>
 In-Reply-To: <541791@nixpkgs.nixlore.dev>
 References: <541791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/dd885d6b9dd67b2ba1831850bf8a8979194907b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541791/commits/9ef16762ac58a474db30a0d94fffea8089d44690
 X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/varia/package.nix | 42 +++++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 11 deletions(-)
+ maintainers/maintainer-list.nix            |   6 +
+ pkgs/by-name/ta/tabby-terminal/package.nix | 147 +++++++++++++++++++++
+ 2 files changed, 153 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tabby-terminal/package.nix
 
-diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
-index 582ed8c48934..8c3e640daab6 100644
---- a/pkgs/by-name/va/varia/package.nix
-+++ b/pkgs/by-name/va/varia/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  makeWrapper,
-+  glib,
-   aria2,
-   meson,
-   ninja,
-@@ -11,18 +13,19 @@
-   desktop-file-utils,
-   libadwaita,
-   ffmpeg,
-+  p7zip,
-+  deno,
- }:
--
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "varia";
--  version = "2025.10.14-1";
-+  version = "2026.3.27";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "giantpinkrobots";
-     repo = "varia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Spx9boNNeOXGr82uVKSpHCbimflKKjbjur+aKsNZFhY=";
-+    hash = "sha256-9BH9LL7eSGtjYJKveiJTuC/kWFGmEjNU4qy6JEGpG/4=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 54ad875454f3..e4516b3f7c3e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1411,6 +1411,12 @@
+     githubId = 30437811;
+     name = "Alex Andrews";
    };
- 
-   nativeBuildInputs = [
-@@ -32,6 +35,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     gobject-introspection
-     wrapGAppsHook4
-     desktop-file-utils
-+    makeWrapper
++  aliheidary1381 = {
++    email = "aliheidary1381@gmail.com";
++    github = "aliheidary1381";
++    githubId = 31212739;
++    name = "Ali Heydari";
++  };
+   alikindsys = {
+     email = "alice@blocovermelho.org";
+     github = "alikindsys";
+diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
+new file mode 100644
+index 000000000000..d5cb384c9d76
+--- /dev/null
++++ b/pkgs/by-name/ta/tabby-terminal/package.nix
+@@ -0,0 +1,147 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  dpkg,
++  autoPatchelfHook,
++  wrapGAppsHook3,
++  glib,
++  gtk3,
++  gsettings-desktop-schemas,
++  nss,
++  nspr,
++  dbus,
++  at-spi2-atk,
++  cups,
++  cairo,
++  pango,
++  atk,
++  libdrm,
++  mesa,
++  libglvnd,
++  libxkbcommon,
++  alsa-lib,
++  expat,
++  libnotify,
++  libsecret,
++  libappindicator-gtk3,
++  libx11,
++  libxcomposite,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxrandr,
++  libxcb,
++  libxtst,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "tabby";
++  version = "1.0.230";
++
++  src = fetchurl {
++    url =
++      if stdenv.hostPlatform.system == "x86_64-linux" then
++        "https://github.com/Eugeny/${pname}/releases/download/v${version}/${pname}-${version}-linux-x64.deb"
++      else if stdenv.hostPlatform.system == "aarch64-linux" then
++        "https://github.com/Eugeny/${pname}/releases/download/v${version}/${pname}-${version}-linux-arm64.deb"
++      else
++        throw "Unsupported platform: ${stdenv.hostPlatform.system}";
++
++    hash =
++      if stdenv.hostPlatform.system == "x86_64-linux" then
++        "sha256-ZDyUIADOS2vvfRX485ae7Q7fhtGG24vsDRRMnlAqnQk="
++      else if stdenv.hostPlatform.system == "aarch64-linux" then
++        "sha256-HjSW9oaFVI7Pb+dYX0Yd6wFQX9DkZ6nKic3KZ+6RSmQ="
++      else
++        throw "Unsupported platform: ${stdenv.hostPlatform.system}";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
 +    glib
-   ];
- 
-   buildInputs = [
-@@ -43,23 +48,38 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     aria2p
-     yt-dlp
-     emoji-country-flag
-+    dbus-next
-   ];
- 
-   postInstall = ''
-     rm $out/bin/varia
--    mv $out/bin/varia-py.py $out/bin/varia
-   '';
- 
-   dontWrapGApps = true;
- 
--  # This replaces original varia wrapper
-   preFixup = ''
--    makeWrapperArgs+=(
--      "''${gappsWrapperArgs[@]}"
--      --add-flag "${lib.getExe aria2}"
--      --add-flag "${lib.getExe ffmpeg}"
--      --add-flag "NOSNAP"
--    )
-+    makeWrapper "$out/bin/varia-py.py" "$out/bin/varia" \
-+      ''${gappsWrapperArgs[@]} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          aria2
-+          ffmpeg
-+          p7zip
-+          deno
-+        ]
-+      } \
-+      --add-flags "${lib.getExe aria2}" \
-+      --add-flags "${lib.getExe ffmpeg}" \
-+      --add-flags "${lib.getExe p7zip}" \
-+      --add-flags "deno" \
-+      --add-flags "${lib.getExe deno}" \
-+      --add-flags "NOSNAP"
++    gtk3
++    gsettings-desktop-schemas
++    nss
++    nspr
++    dbus
++    at-spi2-atk
++    cups
++    cairo
++    pango
++    atk
++    libdrm
++    mesa
++    libglvnd
++    libxkbcommon
++    alsa-lib
++    expat
++    libnotify
++    libsecret
++    libappindicator-gtk3
++    libx11
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxrandr
++    libxcb
++    libxtst
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++    dpkg-deb -x $src .
++    runHook postUnpack
 +  '';
 +
-+  postFixup = ''
-+    if [ -d "$out/share/glib-2.0/schemas" ]; then
-+      glib-compile-schemas "$out/share/glib-2.0/schemas"
-+    fi
-   '';
- 
-   meta = {
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/opt
++    cp -r opt/Tabby $out/opt/
++
++    mkdir -p $out/share
++    cp -r usr/share/applications $out/share/
++    cp -r usr/share/icons $out/share/
++
++    mkdir -p $out/bin
++    ln -s $out/opt/Tabby/tabby $out/bin/tabby
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    rm -f $out/opt/Tabby/resources/app.asar.unpacked/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64/node.napi.musl.node
++    substituteInPlace $out/share/applications/tabby.desktop --replace "/opt/Tabby/tabby" "$out/bin/tabby"
++  '';
++
++  gappsWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${
++      lib.makeLibraryPath [
++        mesa
++        libglvnd
++      ]
++    }"
++  ];
++
++  meta = with lib; {
++    description = "A terminal for a modern age";
++    homepage = "https://tabby.sh/";
++    license = licenses.mit;
++    maintainers = [ maintainers.aliheidary1381 ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "tabby";
++  };
++}
