@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga-cli: 0.7.17 -> 0.7.19
-Date: Tue, 14 Jul 2026 16:47:50 +0000
-Message-ID: <541591.c4971725988@nixpkgs.nixlore.dev>
-In-Reply-To: <541591@nixpkgs.nixlore.dev>
-References: <541591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.7.2 -> 1.8.0
+Date: Tue, 14 Jul 2026 16:47:52 +0000
+Message-ID: <541702.c4971726263@nixpkgs.nixlore.dev>
+In-Reply-To: <541702@nixpkgs.nixlore.dev>
+References: <541702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541591#issuecomment-4971725988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541702#issuecomment-4971726263
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
