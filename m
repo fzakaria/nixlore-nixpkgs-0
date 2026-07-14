@@ -1,49 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.pyicloud: fix build
-Date: Tue, 14 Jul 2026 15:39:50 +0000
-Message-ID: <541843.patch.a4cb2a936f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Revert "python3Packages.typer: 0.25.1 -> 0.26.8"
+Date: Tue, 14 Jul 2026 15:39:51 +0000
+Message-ID: <541843.patch.1719162d8237@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/a4cb2a936f3b0d3066fddede59b5e27fe1045bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/1719162d8237130b00a67cca1020fd11614f24a7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyicloud/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This reverts commit 8a8a740ccdca82275a508df31b1bf5ddf5044676.
 
-diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
-index 6b5464f6ee97..6be7d79f1194 100644
---- a/pkgs/development/python-modules/pyicloud/default.nix
-+++ b/pkgs/development/python-modules/pyicloud/default.nix
-@@ -15,7 +15,7 @@
-   pythonAtLeast,
-   requests,
+This release drops the click dependency and vendors it instead and the
+ecosystem is not quite ready yet.
+---
+ pkgs/development/python-modules/typer/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 80f3ac75dbbc..65a0772135ad 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -9,6 +9,7 @@
+ 
+   # dependencies
+   annotated-doc,
++  click,
+ 
+   # optional-dependencies
    rich,
--  setuptools,
-+  setuptools_80,
-   setuptools-scm,
-   srp,
-   tinyhtml,
-@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
+@@ -23,14 +24,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "typer";
+-  version = "0.26.8";
++  version = "0.25.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fastapi";
+     repo = "typer";
+     tag = version;
+-    hash = "sha256-VkqvlWLzmtbQPaplx/YRdSNN1xq/UMRl8EZVIEm97Lk=";
++    hash = "sha256-HIvXseuR7zUXFuTWzntDfHhAp8BcFjxo35gn0i4+03w=";
    };
  
-   build-system = [
--    setuptools
-+    setuptools_80
-     setuptools-scm
-   ];
+   postPatch = ''
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
  
-@@ -54,6 +54,8 @@ buildPythonPackage (finalAttrs: {
-     tzlocal
+   dependencies = [
+     annotated-doc
++    click
+     rich
+     shellingham
    ];
- 
-+  pythonRelaxDeps = [ "tzlocal" ];
-+
-   optional-dependencies = {
-     cli = [
-       rich
+@@ -65,10 +67,6 @@ buildPythonPackage rec {
+     # fails also on Linux
+     "test_show_completion"
+     "test_install_completion"
+-    # error message mismatch
+-    "test_file_error"
+-    # test invokes test_types_file.py and fails to import .../tests
+-    "test_binary_stderr"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     "test_install_completion"
