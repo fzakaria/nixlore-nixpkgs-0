@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pyopengl-accelerate: inherit from pyopengl; python314Packages.pyopengl: fetch from github, cleanup
-Date: Tue, 14 Jul 2026 20:54:34 +0000
-Message-ID: <540146.merged.1784062474@nixpkgs.nixlore.dev>
-In-Reply-To: <540146@nixpkgs.nixlore.dev>
-References: <540146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: 5.4.0 -> 5.4.1
+Date: Tue, 14 Jul 2026 20:55:23 +0000
+Message-ID: <540158.c4973911516@nixpkgs.nixlore.dev>
+In-Reply-To: <540158@nixpkgs.nixlore.dev>
+References: <540158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540146
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540158#issuecomment-4973911516
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e5d744401b775307c11bcb4f37fe163b7a813d2.
+reapplied with a patch from gawk's repository that fixes `libpng` and `gcc16` in #541941
