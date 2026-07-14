@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.pandas: unpin cython
-Date: Tue, 14 Jul 2026 15:39:54 +0000
-Message-ID: <541843.patch.b99ab211db7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.cython_3_1: kill
+Date: Tue, 14 Jul 2026 15:39:55 +0000
+Message-ID: <541843.patch.3c1cb4721b3b@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/b99ab211db7eda7660842b542389c93733b5d162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/3c1cb4721b3b970597038c3ca542a02cdf9f92bb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index a0519d35c2ab..ddc10d53eb8f 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4a4ad548c202..89d5536817eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3887,17 +3887,6 @@ self: super: with self; {
  
-   # build-system
--  cython_3_1,
-+  cython,
-   meson-python,
-   meson,
-   pkg-config,
-@@ -93,7 +93,7 @@ let
-     '';
+   cython_0 = callPackage ../development/python-modules/cython/0.nix { };
  
-     build-system = [
--      cython_3_1
-+      cython
-       meson-python
-       meson
-       numpy
+-  cython_3_1 = self.cython.overrideAttrs rec {
+-    version = "3.1.8";
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "cython";
+-      repo = "cython";
+-      tag = version;
+-      hash = "sha256-U/vxKpLT4BvjpIfwvZTJ93oiZJT7fvh+doz51KPRGAs=";
+-    };
+-  };
+-
+   cytoolz = callPackage ../development/python-modules/cytoolz { };
+ 
+   cyvest = callPackage ../development/python-modules/cyvest { };
