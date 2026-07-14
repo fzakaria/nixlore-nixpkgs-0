@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 12.4.1 -> 12.4.2
-Date: Tue, 14 Jul 2026 03:57:13 +0000
-Message-ID: <540936.merged.1784001433@nixpkgs.nixlore.dev>
-In-Reply-To: <540936@nixpkgs.nixlore.dev>
-References: <540936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalamine: modernize
+Date: Tue, 14 Jul 2026 05:48:28 +0000
+Message-ID: <540637.c4965804442@nixpkgs.nixlore.dev>
+In-Reply-To: <540637@nixpkgs.nixlore.dev>
+References: <540637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540936
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637#issuecomment-4965804442
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 222f8888242d18c30d284f1bb6a2e1bea43b9d76.
+Yeah a bit out of scope. I'm not a user of `kalamine` so I don't think I'd be the right person to do this. I just wanted to clean the derivation up a little bit.
