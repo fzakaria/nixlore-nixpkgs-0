@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] matrix-appservice-irc: use nodejs-slim_22
-Date: Tue, 14 Jul 2026 17:06:56 +0000
-Message-ID: <541879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_016/100]_[Backport_release-26.05]_nvibrant:_1.1.0_->_1.2?= =?utf-8?q?.0-unstable-595.58.03,=E2=80=A6?=
+Date: Tue, 14 Jul 2026 17:06:57 +0000
+Message-ID: <541878.patch.5c97a9aaf4cd@nixpkgs.nixlore.dev>
+In-Reply-To: <541878@nixpkgs.nixlore.dev>
+References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541879
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/5c97a9aaf4cd5257c214776f48d1c55c8cefcc94
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541566.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/541879
-base-commit: d09d05ce960a9a4cb434663163e2e023d3ebcf11
+[nixlore: commit 5c97a9aaf4cd5257c214776f48d1c55c8cefcc94 is a merge and has no patch of its own.]
