@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nail-parquet: 1.6.5 -> 1.9.0
-Date: Fri, 10 Jul 2026 17:29:51 +0000
-Message-ID: <512397.merged.1783704591@nixpkgs.nixlore.dev>
-In-Reply-To: <512397@nixpkgs.nixlore.dev>
-References: <512397@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: Can't do an Element Call
+Date: Tue, 14 Jul 2026 09:45:46 +0000
+Message-ID: <512307.c4967698742@nixpkgs.nixlore.dev>
+In-Reply-To: <512307@nixpkgs.nixlore.dev>
+References: <512307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512397
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512307#issuecomment-4967698742
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40cf89fa9715c5449265731fa9a6b76ac386a1b2.
+I face the same problem.
+Did not find the real root cause, but a quick and dirty fix is to go to dev tools (ctrl+shit+i) and paste `mxSettingsStore.setValue("feature_group_calls", null, "device", true)` in console.
