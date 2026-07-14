@@ -1,39 +1,54 @@
 From: "Tom Oostveen" <tomoostveen.06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/xandikos: use getExe
-Date: Tue, 14 Jul 2026 22:03:25 +0000
-Message-ID: <541968.patch.fb7068ad59df@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixosTests.xandikos: update to reflect module refactorings
+Date: Tue, 14 Jul 2026 22:03:26 +0000
+Message-ID: <541968.patch.056494b2651e@nixpkgs.nixlore.dev>
 In-Reply-To: <541968@nixpkgs.nixlore.dev>
 References: <541968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541968/commits/fb7068ad59dfc286424b9e38113eb3f91d8e8314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541968/commits/056494b2651e0703a072a1bffea044aad313a15e
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xandikos.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/tests/xandikos.nix | 23 ++++++++---------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/networking/xandikos.nix b/nixos/modules/services/networking/xandikos.nix
-index ad2b5a5f082b..b2a425a81cd0 100644
---- a/nixos/modules/services/networking/xandikos.nix
-+++ b/nixos/modules/services/networking/xandikos.nix
-@@ -10,6 +10,7 @@ let
-   cfg = config.services.xandikos;
- 
-   inherit (lib)
-+    getExe
-     mkDefault
-     mkEnableOption
-     mkIf
-@@ -173,7 +174,7 @@ in
-         RestrictRealtime = true;
-         RestrictSUIDSGID = true;
-         ExecStart = ''
--          ${cfg.package}/bin/xandikos ${
-+          ${getExe cfg.package} ${
-             toCommandLineShell (optionName: {
-               option = if (builtins.stringLength optionName) > 1 then "--${optionName}" else "-${optionName}";
-               sep = null;
+diff --git a/nixos/tests/xandikos.nix b/nixos/tests/xandikos.nix
+index 5952009c1e00..6807ba6c32d6 100644
+--- a/nixos/tests/xandikos.nix
++++ b/nixos/tests/xandikos.nix
+@@ -16,23 +16,16 @@
+         80
+         8080
+       ];
+-      services.xandikos.enable = true;
+-      services.xandikos.address = "localhost";
+-      services.xandikos.port = 8080;
+-      services.xandikos.routePrefix = "/xandikos-prefix/";
+-      services.xandikos.extraOptions = [
+-        "--defaults"
+-      ];
+-      services.nginx = {
++      services.xandikos = {
+         enable = true;
+-        recommendedProxySettings = true;
+-        virtualHosts."xandikos" = {
+-          serverName = "xandikos.local";
+-          basicAuth.xandikos = "snakeOilPassword";
+-          locations."/xandikos/" = {
+-            proxyPass = "http://localhost:8080/xandikos-prefix/";
+-          };
++        settings = {
++          listen-address = "localhost";
++          port = 8080;
++          route-prefix = "/xandikos/";
++          defaults = true;
+         };
++        domain = "xandikos.local";
++        nginx.basicAuth.xandikos = "snakeOilPassword";
+       };
+     };
+   };
