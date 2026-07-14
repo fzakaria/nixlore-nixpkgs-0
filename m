@@ -1,46 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zensical: 0.0.46 -> 0.0.50
-Date: Tue, 14 Jul 2026 01:14:35 +0000
-Message-ID: <541652.patch.3803da710737@nixpkgs.nixlore.dev>
-In-Reply-To: <541652@nixpkgs.nixlore.dev>
-References: <541652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/codechecker-server: init
+Date: Tue, 14 Jul 2026 01:15:44 +0000
+Message-ID: <541618.rc3575391664@nixpkgs.nixlore.dev>
+In-Reply-To: <541618.rc3575328423@nixpkgs.nixlore.dev>
+References: <541618@nixpkgs.nixlore.dev> <541618.rc3575328423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541652/commits/3803da710737c60b215c045746d8998151b5c8d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541618#discussion_r3575391664
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zensical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/codechecker-server.nix b/nixos/modules/services/misc/codechecker-server.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +
+> +        stateDir = lib.mkOption {
+> +          type = lib.types.path;
+> +          default = "/var/lib/codechecker-server";
+> +          description = "";
+> +        };
+> +
+> +        verbosity = lib.mkOption {
 
-diff --git a/pkgs/by-name/ze/zensical/package.nix b/pkgs/by-name/ze/zensical/package.nix
-index d6b758b881e8..3a8d0de45d54 100644
---- a/pkgs/by-name/ze/zensical/package.nix
-+++ b/pkgs/by-name/ze/zensical/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zensical";
--  version = "0.0.46";
-+  version = "0.0.50";
-   pyproject = true;
- 
-   # We fetch from PyPi, because GitHub repo does not contain all sources.
-@@ -16,12 +16,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # We could combine sources, but then nix-update won't work.
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-PsIfT7HnjNfA1rB64zawR3Die6Ag2rxFeyeQ5dNPGXg=";
-+    hash = "sha256-cEDlLr5eaideTt6zUb8rwxTQB/P7V1DxeKONhAcj5pw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-RNd7C6dRfH59ah2rbwYuwJGU+mDZKqXUwFX8+NfLkgY=";
-+    hash = "sha256-4f2nd+amOD6A8XX1470Z7PFXXpd+xFQdx7iepCKzTq0=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Will rename it to `logLevel`
