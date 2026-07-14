@@ -1,106 +1,66 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] stremio-linux-shell: 1.0.2 -> 1.1.1
-Date: Tue, 14 Jul 2026 00:04:51 +0000
-Message-ID: <541635.patch.f2d9d941741d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] stremio-linux-shell: install more files to match upstream packaging
+Date: Tue, 14 Jul 2026 00:04:52 +0000
+Message-ID: <541635.patch.985cd6a3bab5@nixpkgs.nixlore.dev>
 In-Reply-To: <541635@nixpkgs.nixlore.dev>
 References: <541635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541635/commits/f2d9d941741d88481a97bf9cbbb6ea958c53a5f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541635/commits/985cd6a3bab557f17579deec5356ef06e3a24272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.0.3
-- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.1.0
-- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.1.1
-
-Diff: https://github.com/Stremio/stremio-linux-shell/compare/v1.0.2...v1.1.1
-(cherry picked from commit 4bc82db07926f2d4eabb965461409f9208dc6c5f)
+https://github.com/Stremio/stremio-linux-shell/blob/v1.1.1/flatpak/com.stremio.Stremio.Devel.json
+(cherry picked from commit 6effa7d92700d98234307f571c3cde2b8e632b2a)
 ---
- .../st/stremio-linux-shell/out-path.patch     | 33 +++++++++++++++++++
- .../st/stremio-linux-shell/package.nix        | 17 +++++-----
- 2 files changed, 42 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/st/stremio-linux-shell/out-path.patch
+ pkgs/by-name/st/stremio-linux-shell/out-path.patch | 13 +++++++++++--
+ pkgs/by-name/st/stremio-linux-shell/package.nix    |  2 ++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/st/stremio-linux-shell/out-path.patch b/pkgs/by-name/st/stremio-linux-shell/out-path.patch
-new file mode 100644
-index 000000000000..537098321f45
---- /dev/null
+index 537098321f45..db60b233ce0b 100644
+--- a/pkgs/by-name/st/stremio-linux-shell/out-path.patch
 +++ b/pkgs/by-name/st/stremio-linux-shell/out-path.patch
-@@ -0,0 +1,33 @@
-+diff --git a/build.rs b/build.rs
-+index aa2bec5..f37a94d 100644
-+--- a/build.rs
-++++ b/build.rs
-+@@ -46,7 +46,7 @@ fn setup_po() -> Result<()> {
-+ fn setup_schemas(filename: &str) -> Result<()> {
-+     println!("cargo:rerun-if-changed={DATA_DIR}");
+@@ -1,13 +1,22 @@
+ diff --git a/build.rs b/build.rs
+-index aa2bec5..f37a94d 100644
++index aa2bec5..d512a42 100644
+ --- a/build.rs
+ +++ b/build.rs
++@@ -26,7 +26,7 @@ fn setup_po() -> Result<()> {
++             && extension == "po"
++             && let Some(po_lang) = path.file_stem()
++         {
++-            let mo_dir = po_dir.join(po_lang).join("LC_MESSAGES");
+++            let mo_dir = Path::new("@out@/share/locale").join(po_lang).join("LC_MESSAGES");
 + 
-+-    let out_dir = dirs::data_dir().expect("Failed to get data dir");
-++    let out_dir = std::path::PathBuf::from("@out@/share");
-+     let out_dir = out_dir.join("glib-2.0/schemas");
++             fs::create_dir_all(&mo_dir)?;
 + 
-+     fs::create_dir_all(&out_dir)?;
-+diff --git a/data/com.stremio.Stremio.service b/data/com.stremio.Stremio.service
-+index 7cfb139..7491969 100644
-+--- a/data/com.stremio.Stremio.service
-++++ b/data/com.stremio.Stremio.service
-+@@ -1,3 +1,3 @@
-+ [D-BUS Service]
-+ Name=com.stremio.Stremio
-+-Exec=/app/bin/stremio --gapplication-service
-++Exec=@out@/bin/stremio --gapplication-service
-+diff --git a/data/stremio.sh b/data/stremio.sh
-+index 161bada..37373b0 100644
-+--- a/data/stremio.sh
-++++ b/data/stremio.sh
-+@@ -5,4 +5,4 @@ if ls /dev/nvidia0 &>/dev/null 2>&1; then
-+     export GSK_RENDERER=opengl
-+ fi
-+ 
-+-exec /app/libexec/stremio/stremio "$@"
-+\ No newline at end of file
-++exec @out@/libexec/stremio/stremio "$@"
+ @@ -46,7 +46,7 @@ fn setup_po() -> Result<()> {
+  fn setup_schemas(filename: &str) -> Result<()> {
+      println!("cargo:rerun-if-changed={DATA_DIR}");
+  
+ -    let out_dir = dirs::data_dir().expect("Failed to get data dir");
+-+    let out_dir = std::path::PathBuf::from("@out@/share");
+++    let out_dir = Path::new("@out@/share");
+      let out_dir = out_dir.join("glib-2.0/schemas");
+  
+      fs::create_dir_all(&out_dir)?;
 diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
-index 6cafbeee84d2..37de914a75a8 100644
+index 37de914a75a8..a2cf7b934ba5 100644
 --- a/pkgs/by-name/st/stremio-linux-shell/package.nix
 +++ b/pkgs/by-name/st/stremio-linux-shell/package.nix
-@@ -26,7 +26,7 @@
+@@ -68,9 +68,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     install -Dm644 data/icons/com.stremio.Stremio.svg $out/share/icons/hicolor/scalable/apps/com.stremio.Stremio.svg
+     install -Dm644 data/com.stremio.Stremio.desktop $out/share/applications/com.stremio.Stremio.desktop
++    install -Dm644 data/com.stremio.Stremio.metainfo.xml $out/share/metainfo/com.stremio.Stremio.metainfo.xml
+     install -Dm644 data/com.stremio.Stremio.service $out/share/dbus-1/services/com.stremio.Stremio.service
+     install -Dm644 data/server.js $out/libexec/stremio/server.js
+     install -Dm755 data/stremio.sh $out/bin/stremio
++    install -Dm644 LICENSE $out/share/licenses/stremio/LICENSE
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stremio-linux-shell";
--  version = "1.0.2";
-+  version = "1.1.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -35,17 +35,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Stremio";
-     repo = "stremio-linux-shell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NbzUAv/L8xzdepqn677nlROumjlliZIHzPXIToHHeTU=";
-+    hash = "sha256-L4axAO+Ky0QKC/WiGvpvSAsqld60znknxbSnSDCxPnY=";
-   };
- 
--  cargoHash = "sha256-yafkD7D0E+lbFV7MlLwQM4iWC8Glo/Tn2F+TFff6GoM=";
-+  cargoHash = "sha256-fI3HplELOl0EG8JIZYnPi9Nm0K1F7eA13gIsP3AKTjQ=";
- 
--  postPatch = ''
--    substituteInPlace data/com.stremio.Stremio.service \
--      --replace-fail "Exec=/app/bin/stremio" "Exec=$out/bin/stremio"
-+  patches = [
-+    ./out-path.patch
-+  ];
- 
--    substituteInPlace data/stremio.sh \
--      --replace-fail "/app/libexec/stremio/stremio" "$out/libexec/stremio/stremio"
-+  postPatch = ''
-+    substituteInPlace data/com.stremio.Stremio.service data/stremio.sh build.rs \
-+      --subst-var out
+     mv $out/bin/stremio-linux-shell $out/libexec/stremio/stremio
    '';
- 
-   nativeBuildInputs = [
