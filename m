@@ -1,49 +1,67 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "Pui Yong Qing" <puiyongqing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bilibili-tui: 1.0.9 -> 1.0.12
-Date: Tue, 14 Jul 2026 16:52:06 +0000
-Message-ID: <541872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bilibili-tui: 1.0.9 -> 1.0.12
+Date: Tue, 14 Jul 2026 16:52:07 +0000
+Message-ID: <541872.patch.a46a9f400be3@nixpkgs.nixlore.dev>
+In-Reply-To: <541872@nixpkgs.nixlore.dev>
+References: <541872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541872/commits/a46a9f400be3e2e674a410e2fcb8a6d4a453f63f
 X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MareDevi/bilibili-tui/blob/main/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/541872
-base-commit: aa507eda2b2d7bd698a7315f3373b78d153d36c2
+ pkgs/by-name/bi/bilibili-tui/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bilibili-tui/package.nix b/pkgs/by-name/bi/bilibili-tui/package.nix
+index c582a809336d..258f6f9a9549 100644
+--- a/pkgs/by-name/bi/bilibili-tui/package.nix
++++ b/pkgs/by-name/bi/bilibili-tui/package.nix
+@@ -5,8 +5,9 @@
+   nix-update-script,
+   stdenv,
+   pkg-config,
+-  makeWrapper,
++  makeBinaryWrapper,
+   openssl,
++  cacert,
+   mpv-unwrapped,
+   yt-dlp-light,
+ 
+@@ -14,23 +15,28 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bilibili-tui";
+-  version = "1.0.9";
++  version = "1.0.12";
+ 
+   src = fetchFromGitHub {
+     owner = "MareDevi";
+     repo = "bilibili-tui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LACNDpVhlYEgT3fN+Ff2MVipblUqPlqwOUpTLaXSCbk=";
++    hash = "sha256-G2aoPw8SMu3ytHbxcQrf1iH6i+b9viM+/EYorv6j5bg=";
+   };
+ 
+-  cargoHash = "sha256-q3jRjmzQA64sZjVShoEmu1x2CFOAgBGgZYyTq7Lg4is=";
++  cargoHash = "sha256-ojAN98of7vZp/F1n0a/88e6k4nBPG9HPKyTO1xc8o4Q=";
+ 
+-  nativeBuildInputs = [ makeWrapper ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ]
++  ++ lib.optional (!stdenv.hostPlatform.isDarwin) pkg-config;
+ 
+-  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ openssl ];
++  buildInputs = lib.optional (!stdenv.hostPlatform.isDarwin) openssl;
+ 
+   env.OPENSSL_NO_VENDOR = true;
+ 
++  nativeCheckInputs = [ cacert ];
++
+   # Wrap mpv as fallback; users should prefer their system's mpv in PATH
+   postInstall = lib.optionalString withMpv ''
+     wrapProgram $out/bin/bilibili-tui \
