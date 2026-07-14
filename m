@@ -1,76 +1,57 @@
-From: "Vinicius Deolindo" <git@vini.cat>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintaners: rename `iniw` to `wini` and update email
-Date: Tue, 14 Jul 2026 01:58:40 +0000
-Message-ID: <541657.patch.d42ebe9b0d33@nixpkgs.nixlore.dev>
-In-Reply-To: <541657@nixpkgs.nixlore.dev>
-References: <541657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] makeBinaryWrapper: fix read past NUL
+Date: Tue, 14 Jul 2026 02:00:08 +0000
+Message-ID: <541658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541657/commits/d42ebe9b0d33792508d985162bc11ecb0e04e0e9
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541658
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        | 12 ++++++------
- pkgs/by-name/li/linear/package.nix     |  2 +-
- pkgs/by-name/re/reflex-app/package.nix |  2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+This fixes a bug in makeBinaryWrapper which corrupts path-like environment variables when using the prefix option and the path had an existing duplicate element in the last element. In this case the nul byte is skipped and the value is overread (likely into the next element).
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7667360d7624..084fe0812f6a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11890,12 +11890,6 @@
-     name = "Silvan Mosberger";
-     keys = [ { fingerprint = "6C2B 55D4 4E04 8266 6B7D  DA1A 422E 9EDA E015 7170"; } ];
-   };
--  iniw = {
--    email = "git@vini.cat";
--    github = "iniw";
--    githubId = 30220881;
--    name = "Vinicius Deolindo";
--  };
-   insipx = {
-     email = "github@andrewplaza.dev";
-     github = "insipx";
-@@ -30300,6 +30294,12 @@
-     githubId = 22803888;
-     name = "Lu Hongxu";
-   };
-+  wini = {
-+    email = "dev@vini.cat";
-+    github = "iniw";
-+    githubId = 30220881;
-+    name = "Vinicius Deolindo";
-+  };
-   winpat = {
-     email = "patrickwinter@posteo.ch";
-     github = "winpat";
-diff --git a/pkgs/by-name/li/linear/package.nix b/pkgs/by-name/li/linear/package.nix
-index f8a2122dd09e..c7052fffb023 100644
---- a/pkgs/by-name/li/linear/package.nix
-+++ b/pkgs/by-name/li/linear/package.nix
-@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://linear.app/";
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
--      iniw
-+      wini
-       pradyuman
-     ];
-     platforms = lib.platforms.darwin;
-diff --git a/pkgs/by-name/re/reflex-app/package.nix b/pkgs/by-name/re/reflex-app/package.nix
-index 2a166e14e9cb..2a3519f751d0 100644
---- a/pkgs/by-name/re/reflex-app/package.nix
-+++ b/pkgs/by-name/re/reflex-app/package.nix
-@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Media key forwarder for Music and Spotify";
-     homepage = "https://stuntsoftware.com/reflex/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ iniw ];
-+    maintainers = with lib.maintainers; [ wini ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+This bug causes issues as env vars intended values get concatenated with neighboring values.
+
+On my system this causes Gstreamer directories to be appended onto GIO modules path. This causes every GIO application to dlload all gstreamer modules, creating a flood of error logs, and also running initialization code in each of those modules.
+
+This was also interesting to debug as the env variables passed to the program look completely correct since they are corrupted by makeBinaryWrapper; observing what pam outputs or what gets passed to the program look correct. This allows manipulating path-like env vars such that they appear different to the application executing the program and the actual program under the wrapper.
+
+The makeBinaryWrapper tests were also failing (at least since the commit that introduced the above bug), so I have updated those tests to work as a separate commit before my change, and updated them as needed as part of the change commit. I also added a new test for this case.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541658
+base-commit: 2d30873d63e595b4128ae4a16e394c32fb432aa6
