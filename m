@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geant4: 11.3.2 -> 11.4.0
-Date: Mon, 06 Jul 2026 00:50:20 +0000
-Message-ID: <481817.closed.1783299020@nixpkgs.nixlore.dev>
-In-Reply-To: <481817@nixpkgs.nixlore.dev>
-References: <481817@nixpkgs.nixlore.dev>
+Subject: Re: Address /nix/store recursive lookup/syscall overhead
+Date: Tue, 14 Jul 2026 21:50:05 +0000
+Message-ID: <481620.c4974319103@nixpkgs.nixlore.dev>
+In-Reply-To: <481620@nixpkgs.nixlore.dev>
+References: <481620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481817
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481620#issuecomment-4974319103
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/error-loading-libstdc-so-6/78934/4
