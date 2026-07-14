@@ -1,38 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] paperless-ngx: relax bleach & tqdm constraints
-Date: Tue, 14 Jul 2026 15:38:31 +0000
-Message-ID: <541843.patch.f2c768861007@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.paste: mark broken with setuptools>=82
+Date: Tue, 14 Jul 2026 15:38:32 +0000
+Message-ID: <541843.patch.e1a93c635e02@nixpkgs.nixlore.dev>
 In-Reply-To: <541843@nixpkgs.nixlore.dev>
 References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/f2c768861007e2b17839f6e89073b726b5297223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843/commits/e1a93c635e02c2cb4573ba305564cb3b56e9798b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/paste/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 93fb9c165ce2..c926b86282bf 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -109,6 +109,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   ];
+diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
+index 1759412e5cb6..98ccf15cbd62 100644
+--- a/pkgs/development/python-modules/paste/default.nix
++++ b/pkgs/development/python-modules/paste/default.nix
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+   pythonNamespaces = [ "paste" ];
  
-   pythonRelaxDeps = [
-+    "bleach"
-     "celery"
-     "django-allauth"
-     "django-auditlog"
-@@ -119,6 +120,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     "redis"
-     "scikit-learn"
-     "tika-client"
-+    "tqdm"
-     # requested by maintainer
-     "imap-tools"
-     "ocrmypdf"
+   meta = {
++    broken = lib.versionAtLeast setuptools.version "82"; # pkg_resources at runtime
+     description = "Tools for using a Web Server Gateway Interface stack";
+     homepage = "https://pythonpaste.readthedocs.io/";
+     changelog = "https://github.com/pasteorg/paste/blob/${version}/docs/news.txt";
