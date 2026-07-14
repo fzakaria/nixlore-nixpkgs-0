@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlc: 2.0.1 -> 2.1.0
-Date: Tue, 14 Jul 2026 16:23:51 +0000
-Message-ID: <541857.patch.6f39ac6c3d33@nixpkgs.nixlore.dev>
-In-Reply-To: <541857@nixpkgs.nixlore.dev>
-References: <541857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otf2: 3.1.1 -> 3.2
+Date: Tue, 14 Jul 2026 16:26:17 +0000
+Message-ID: <541838.r4696430637@nixpkgs.nixlore.dev>
+In-Reply-To: <541838@nixpkgs.nixlore.dev>
+References: <541838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541857/commits/6f39ac6c3d33a22750ab37e3b8b28c48883ff630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541838#pullrequestreview-4696430637
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wl/wlc/package.nix b/pkgs/by-name/wl/wlc/package.nix
-index fb49acc45ad7..2368b6c7f951 100644
---- a/pkgs/by-name/wl/wlc/package.nix
-+++ b/pkgs/by-name/wl/wlc/package.nix
-@@ -6,12 +6,12 @@
- 
- python3.pkgs.buildPythonPackage rec {
-   pname = "wlc";
--  version = "2.0.1";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2g6TDcX5AXLjWKSlIGTt6J1RRuZvxmAUX9lSKCAwYnY=";
-+    hash = "sha256-aljCKtVrVyHCz6jd6XtBbhi1xm207lc25DU+1bqJYos=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Seems fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541838`
+Commit: `c46b1a84a79bab2b00edfea9f2e67af855494e8c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- eztrace
+- otf2
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
