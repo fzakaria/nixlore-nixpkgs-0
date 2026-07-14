@@ -1,27 +1,15 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "naotoo1" <naotoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: disable ntl threading on darwin
-Date: Tue, 14 Jul 2026 11:50:56 +0000
-Message-ID: <541155.rc3578681854@nixpkgs.nixlore.dev>
-In-Reply-To: <541155.rc3568203870@nixpkgs.nixlore.dev>
-References: <541155@nixpkgs.nixlore.dev> <541155.rc3568203870@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: iscan-gt-x770-bundle
+Date: Tue, 14 Jul 2026 11:54:39 +0000
+Message-ID: <541364.c4968861931@nixpkgs.nixlore.dev>
+In-Reply-To: <541364@nixpkgs.nixlore.dev>
+References: <541364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541155#discussion_r3578681854
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541364#issuecomment-4968861931
+X-GitHub-Login: naotoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sage/sage-env.nix b/pkgs/by-name/sa/sage/sage-env.nix
-> @@ -179,12 +181,17 @@ writeTextFile rec {
-> [...]
-> +        [
-> +          stdenv.cc.libc
-> +          singular
-> +          giac
-> +          gap
-> +        ]
-> +        ++ lib.optionals isDarwinAarch64 [
-> +          maxima.lisp-compiler
-
-Yes I can look into it.
+@io12  I just tried building it again and it succeeds now. The exit code 141 (SIGPIPE) was likely transient.
