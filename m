@@ -1,55 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencloud: 7.2.0 -> 7.3.0
-Date: Tue, 14 Jul 2026 17:58:02 +0000
-Message-ID: <541897.patch.cb603799f430@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencloud.web: 7.1.2 -> 7.2.0
+Date: Tue, 14 Jul 2026 17:58:03 +0000
+Message-ID: <541897.patch.0f718c1de397@nixpkgs.nixlore.dev>
 In-Reply-To: <541897@nixpkgs.nixlore.dev>
 References: <541897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541897/commits/cb603799f430d0d740f7f20a9f15aef4a780a705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541897/commits/0f718c1de397cfca76e6d5e1345a20202e8e5153
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/opencloud/compare/v7.2.0...v7.3.0
+Diff: https://github.com/opencloud-eu/web/compare/v7.1.2...v7.2.0
 
-Changelog: https://github.com/opencloud-eu/opencloud/blob/v7.3.0/CHANGELOG.md
+Changelog: https://github.com/opencloud-eu/web/blob/v7.2.0/CHANGELOG.md
 ---
- pkgs/by-name/op/opencloud/idp-web.nix | 2 +-
- pkgs/by-name/op/opencloud/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencloud/web.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
-index 1d7f65bda3e5..46e322e7424f 100644
---- a/pkgs/by-name/op/opencloud/idp-web.nix
-+++ b/pkgs/by-name/op/opencloud/idp-web.nix
-@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     pnpm = pnpm_11;
-     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
-     fetcherVersion = 4;
--    hash = "sha256-pQ01vBvC29B5oxDWtt7anI5QtFbvQFFBVamQtA2WTNo=";
-+    hash = "sha256-buDYvRw4NTLxFSdDRZHiuXMVe9fJbe2iu5hr+zh6KLs=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index 983299455638..6f9b665171fd 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "opencloud";
--  version = "7.2.0";
-+  version = "7.3.0";
+diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+index 63367385af39..13e0d4a25879 100644
+--- a/pkgs/by-name/op/opencloud/web.nix
++++ b/pkgs/by-name/op/opencloud/web.nix
+@@ -10,20 +10,20 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencloud-web";
+-  version = "7.1.2";
++  version = "7.2.0";
  
    src = fetchFromGitHub {
      owner = "opencloud-eu";
-     repo = "opencloud";
+     repo = "web";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-GAoDEXk7sBN7N0V/msi/fcJS72RqqlF6Qb5B9hArmvk=";
-+    hash = "sha256-2YwDH4qD4PCbfi/nNGPqwtJIpf8MPMGrVRslNWOoDPM=";
+-    hash = "sha256-zwD/Mn7jL960EVaG3gVqFo6FPPMhQTMz3LKy8ZnOObk=";
++    hash = "sha256-BiOue8+zQ3+6RLiDbLMnxKEen2aav3bljji4d+0Hr5c=";
    };
  
-   postPatch = ''
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-YEdZ5B11I6U140qam7e1TMOacRqUeINhr/TI13ddAa0=";
++    hash = "sha256-gCsgnOEi9rvtwTZy8J/i63D92Gl2V9ZihxCJ+Y5hLUE=";
+   };
+ 
+   nativeBuildInputs = [
