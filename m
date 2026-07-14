@@ -1,48 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] ghostfolio: 3.18.0 -> 3.22.0
-Date: Tue, 14 Jul 2026 17:07:08 +0000
-Message-ID: <541878.patch.1da3faec1206@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nezha-theme-user: 2.3.1 -> 2.4.0
+Date: Tue, 14 Jul 2026 17:07:09 +0000
+Message-ID: <541878.patch.885ed28bc48c@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/1da3faec1206250e725e7ce1363f99be2b85c4bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/885ed28bc48c396b578587f586ce90acf9e8d03e
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36f4fbe4c5bc49269356ba9263b41a31777cb2c9)
+(cherry picked from commit 98aa7b619e5017509c6a2902a45036614cda1b49)
 ---
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
+ pkgs/by-name/ne/nezha-theme-user/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 11b14a9bcb6d..8e3553840b3f 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -12,13 +12,13 @@
- 
+diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
+index e230c6c10b85..ab249772459c 100644
+--- a/pkgs/by-name/ne/nezha-theme-user/package.nix
++++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
+@@ -13,13 +13,13 @@ let
+ in
  buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.18.0";
-+  version = "3.22.0";
+   pname = "nezha-theme-user";
+-  version = "2.3.1";
++  version = "2.4.0";
  
    src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-BSH7NQV2iTmfGE6dHQEeObQQ5CkKZxsgHAbrjElHHHE=";
-+    hash = "sha256-zKXq6juvxaPJ7h/2HDzh7lREFj0ni5HsAyhEbZ09K3M=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     '';
+     owner = "hamster1963";
+     repo = "nezha-dash-v2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/2G0KhlXIvVM8db4nATJHiwPsvKXh8SNE+9DpllfSTs=";
++    hash = "sha256-ikrRkYrJnTRaBk3u6Ju0csRW9K3Udydh/JFTi/GxVOs=";
    };
  
--  npmDepsHash = "sha256-0Si+3zHyGoMbgEpNWdZVp+obNE0oqM8ghYDZvloJU5g=";
-+  npmDepsHash = "sha256-r/LaDTd4TvoPll2w0It0cVOBniMnlZf1jg5mL9wII7I=";
- 
    postPatch = ''
-     substituteInPlace replace.build.mjs \
+@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-k/05ccqV72kC9E9MX+os8R0wmgIhnDYIwRNmIbedL1I=";
++    hash = "sha256-5lzMFY+PYHSQTWSewfLaspgeRq5PwWnU0ZzHYPzSMwE=";
+   };
+   npmConfigHook = pnpmConfigHook;
+ 
