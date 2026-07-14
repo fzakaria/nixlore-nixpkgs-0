@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tzlocal: 5.3.1 -> 5.4.4
-Date: Tue, 14 Jul 2026 23:38:49 +0000
-Message-ID: <541107.reopened.1784072329@nixpkgs.nixlore.dev>
-In-Reply-To: <541107@nixpkgs.nixlore.dev>
-References: <541107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parla: 0.6.4 -> 0.6.6
+Date: Tue, 14 Jul 2026 23:39:08 +0000
+Message-ID: <541143.merged.1784072348@nixpkgs.nixlore.dev>
+In-Reply-To: <541143@nixpkgs.nixlore.dev>
+References: <541143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541107
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541143
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 15c082707b92e6c9006515f9e167bfd6ba24a4c1.
