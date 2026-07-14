@@ -1,57 +1,43 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pdfding: fix build on darwin
-Date: Tue, 14 Jul 2026 17:07:19 +0000
-Message-ID: <541878.patch.1e22edf6470f@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] tui-journal: 0.16.1 -> 0.17.0
+Date: Tue, 14 Jul 2026 17:07:20 +0000
+Message-ID: <541878.patch.7a4e858cb34a@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/1e22edf6470f731e6d99a0bdb7a567d26fc846e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/7a4e858cb34aaa6013a6b60313de6f0a07bd42e0
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 14be8178d92f3bb9ec2d0735d42c62293fa7ef37)
+(cherry picked from commit 5151988682746c61f11a9909ea81ae95ba834ed1)
 ---
- pkgs/by-name/pd/pdfding/frontend.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/tu/tui-journal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
-index 5a1c5566b523..76090903d5e0 100644
---- a/pkgs/by-name/pd/pdfding/frontend.nix
-+++ b/pkgs/by-name/pd/pdfding/frontend.nix
-@@ -4,9 +4,7 @@
-   fetchzip,
-   npmHooks,
+diff --git a/pkgs/by-name/tu/tui-journal/package.nix b/pkgs/by-name/tu/tui-journal/package.nix
+index 1f8c85e31b3b..c9e4fc9b535a 100644
+--- a/pkgs/by-name/tu/tui-journal/package.nix
++++ b/pkgs/by-name/tu/tui-journal/package.nix
+@@ -10,16 +10,16 @@
  
--  tailwindcss_4,
-   nodejs,
--
-   pdfding,
- }:
- let
-@@ -39,8 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tui-journal";
+-  version = "0.16.1";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AmmarAbouZor";
+     repo = "tui-journal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-crrh7lV5ZMKaxsrFmhXsUgBMbN5nmbf8wQ6croTqUKI=";
++    hash = "sha256-ahjCfSodq4foBV3aBbU0FsSUrEo3wgvFYSBr/OClmpc=";
+   };
+ 
+-  cargoHash = "sha256-PmQDLGOXvI0OJ+gMsYa/XLc0WgSH6++23X/b1+iU3JQ=";
++  cargoHash = "sha256-hbRSQ9iVmp0oKEK53y4IuU34WNgq+pRefNxFbP1DPVQ=";
+ 
    nativeBuildInputs = [
-     nodejs
-     npmHooks.npmConfigHook
--    # it is in package.json and thus node_modules but no cli executable
--    tailwindcss_4
-   ];
- 
-   strictDeps = true;
-@@ -53,7 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r --no-preserve=mode pdfding/static $out/pdfding/static
-     cp -r --no-preserve=mode ${finalAttrs.passthru.pdfjs} $out/pdfding/static/pdfjs
- 
--    tailwindcss -i $out/pdfding/static/css/input.css -o $out/pdfding/static/css/tailwind.css --minify
-+    # NOTE: Directly using tailwindcss package from nixpkgs gave a `Trace/BPT trap: 5` error on darwin
-+    # Trace/BPT trap: 5 tailwindcss -i $out/pdfding/static/css/input.css -o $out/pdfding/static/css/tailwind.css --minify
-+    # It didn't occur when building the package in an interactive ssh session but on nixpkgs-review-gha it failed consistently
-+    # https://github.com/NixOS/nixpkgs/pull/540436#issuecomment-4942029413
-+
-+    node node_modules/@tailwindcss/cli/dist/index.mjs -i pdfding/static/css/input.css -o $out/pdfding/static/css/tailwind.css --minify
-     rm $out/pdfding/static/css/input.css
- 
-     for i in build/pdf.mjs build/pdf.sandbox.mjs build/pdf.worker.mjs web/viewer.mjs;
+     pkg-config
