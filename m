@@ -1,118 +1,91 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "3L0C" <141392286+3L0C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/nfsd: allow exports to be an attrset
-Date: Tue, 14 Jul 2026 17:08:16 +0000
-Message-ID: <541878.patch.eddcf3acbe30@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] deadlock-mod-manager: 0.18.0 -> 1.0.0
+Date: Tue, 14 Jul 2026 17:08:17 +0000
+Message-ID: <541878.patch.80b76e2f2944@nixpkgs.nixlore.dev>
 In-Reply-To: <541878@nixpkgs.nixlore.dev>
 References: <541878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/eddcf3acbe30624168efa62c03f487a6ee59156f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541878/commits/80b76e2f294441cbd13124429dfb54a151c06449
 X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in the spirit of RFC 42.
-
-(cherry picked from commit 7053e317be40117eb5b44087b2cad49131fa5625)
+(cherry picked from commit 62d06da64d5d8ee7945eea973f7225db056891c9)
 ---
- .../services/network-filesystems/nfsd.nix     | 24 ++++++++++++++++++-
- nixos/tests/nfs/kerberos.nix                  | 13 +++++++---
- nixos/tests/nfs/simple.nix                    | 13 +++++++---
- 3 files changed, 43 insertions(+), 7 deletions(-)
+ .../de/deadlock-mod-manager/package.nix       | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
-index 9d3c3f9e4188..38986dcd85f8 100644
---- a/nixos/modules/services/network-filesystems/nfsd.nix
-+++ b/nixos/modules/services/network-filesystems/nfsd.nix
-@@ -6,6 +6,14 @@
+diff --git a/pkgs/by-name/de/deadlock-mod-manager/package.nix b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+index ef4317966003..f7484213e01b 100644
+--- a/pkgs/by-name/de/deadlock-mod-manager/package.nix
++++ b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+@@ -4,7 +4,7 @@
+   rustPlatform,
+   cargo-tauri,
+   nodejs,
+-  pnpm_9,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pkg-config,
+@@ -27,26 +27,26 @@
  }:
- let
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "deadlock-mod-manager";
+-  version = "0.18.0";
++  version = "1.0.0";
  
-+  attrsToExports = lib.concatMapAttrsStringSep "\n" (
-+    exportPoint: clientsAndOptions:
-+    exportPoint
-+    + lib.concatMapAttrsStringSep "" (
-+      client: options: " ${client}(${lib.concatStringsSep "," options})"
-+    ) clientsAndOptions
-+  );
-+
-   cfg = config.services.nfs.server;
+   src = fetchFromGitHub {
+     owner = "deadlock-mod-manager";
+     repo = "deadlock-mod-manager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+64Y6BFwgQIQhmFzZXOeJ/IGFn+OXV58I/ZdARVFt4w=";
++    hash = "sha256-tSOSjapAlAd63Xkc+MNFVKn1k4+AtW3w3GhicRTV9Pg=";
+   };
  
-   exports = pkgs.writeText "exports" cfg.exports;
-@@ -48,12 +56,26 @@ in
-         };
+   cargoRoot = "apps/desktop";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
  
-         exports = lib.mkOption {
--          type = lib.types.lines;
-+          type = with lib.types; coercedTo (attrsOf (attrsOf (listOf str))) attrsToExports lines;
-           default = "";
-           description = ''
-             Contents of the /etc/exports file.  See
-             {manpage}`exports(5)` for the format.
-           '';
-+          example = {
-+            "/usr" = {
-+              "*.local.domain" = [ "ro" ];
-+              "@trusted" = [ "rw" ];
-+            };
-+            "/home/joe" = {
-+              "pc001" = [
-+                "rw"
-+                "all_squash"
-+                "anonuid=150"
-+                "anongid=100"
-+              ];
-+            };
-+          };
-         };
+-  cargoHash = "sha256-6ljyPdobcoBaYyarc7Iin5N24y1YXPafrYAk2xvBtvY=";
++  cargoHash = "sha256-x0lhn8nAV9xTgWbRAabJscATSCNpkKpzWvdnuZ4BEvw=";
  
-         hostName = lib.mkOption {
-diff --git a/nixos/tests/nfs/kerberos.nix b/nixos/tests/nfs/kerberos.nix
-index f9720cfb87e2..ae787f8b7436 100644
---- a/nixos/tests/nfs/kerberos.nix
-+++ b/nixos/tests/nfs/kerberos.nix
-@@ -83,9 +83,16 @@ import ../make-test-python.nix (
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+     cargo-tauri.hook
+     nodejs
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_11
+     pkg-config
+     wrapGAppsHook3
+   ];
+@@ -76,10 +76,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       version
+       src
+       ;
+-    pnpm = pnpm_9;
++    pnpm = pnpm_11;
+     fetcherVersion = 3;
+     sourceRoot = "source";
+-    hash = "sha256-6lMTvlkIeM9kkbFhHzS9jJsHk2bVZWZs6GPgn+X3Rss=";
++    hash = "sha256-zl+ZrI21EnMBeMInKvEkUObiZ0OA5SJLJjnHwu/Dagc=";
+   };
  
-           services.nfs.server.enable = true;
-           services.nfs.server.createMountPoints = true;
--          services.nfs.server.exports = ''
--            /data *(rw,no_root_squash,fsid=0,sec=krb5p)
--          '';
-+          services.nfs.server.exports = {
-+            "/data" = {
-+              "*" = [
-+                "rw"
-+                "no_root_squash"
-+                "fsid=0"
-+                "sec=krb5p"
-+              ];
-+            };
-+          };
-         };
-     };
+   patches = [
+@@ -88,9 +88,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-diff --git a/nixos/tests/nfs/simple.nix b/nixos/tests/nfs/simple.nix
-index 3f2b8d3bbb1c..eebcb36cc0a5 100644
---- a/nixos/tests/nfs/simple.nix
-+++ b/nixos/tests/nfs/simple.nix
-@@ -37,9 +37,16 @@ import ../make-test-python.nix (
-         { ... }:
-         {
-           services.nfs.server.enable = true;
--          services.nfs.server.exports = ''
--            /data 192.168.1.0/255.255.255.0(rw,no_root_squash,no_subtree_check,fsid=0)
--          '';
-+          services.nfs.server.exports = {
-+            "/data" = {
-+              "192.168.1.0/255.255.255.0" = [
-+                "rw"
-+                "no_root_squash"
-+                "no_subtree_check"
-+                "fsid=0"
-+              ];
-+            };
-+          };
-           services.nfs.server.createMountPoints = true;
-           networking.firewall.enable = false; # FIXME: figure out what ports need to be allowed
-         };
+   env.VITE_API_URL = "https://api.deadlockmods.app";
+ 
+-  # Skip tests that require network access
+   checkFlags = [
++    # Requires network access
+     "--skip=download_manager::downloader::tests::test_download_file"
++    # Asserts that set_steam_dir rejects a non-Steam directory, but steamlocate
++    # 2.1.0's SteamDir::from_dir only checks that the path is a directory
++    # (further validation is an upstream TODO), so this fails in any environment.
++    "--skip=mod_manager::steam_manager::tests::set_steam_dir_rejects_invalid_directory"
+   ];
+ 
+   preFixup = ''
