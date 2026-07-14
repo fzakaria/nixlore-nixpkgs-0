@@ -1,41 +1,24 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mpvScripts.mpv-osc-tethys: set passthru.dontCollideCheck
-Date: Tue, 14 Jul 2026 14:34:30 +0000
-Message-ID: <541816.patch.e09e9785e847@nixpkgs.nixlore.dev>
-In-Reply-To: <541816@nixpkgs.nixlore.dev>
-References: <541816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] incus-lts: 7.0.0 -> 7.0.1
+Date: Tue, 14 Jul 2026 14:38:19 +0000
+Message-ID: <541817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541816/commits/e09e9785e847443677922269accf0157a867cc60
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes mpv.tests.mpv-scripts-should-not-collide when allowUnfree=true
----
- pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #540421.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix b/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix
-index fe8908ba09d3..974a1a7125ad 100644
---- a/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildLua,
-   fetchFromGitHub,
-+  mpvScripts,
- }:
- buildLua (finalAttrs: {
-   pname = "mpv-osc-tethys";
-@@ -11,6 +12,9 @@ buildLua (finalAttrs: {
-   extraScriptsToCopy = [ "mpv_thumbnail_script_server.lua" ];
-   extraScriptsToLoad = [ "mpv_thumbnail_script_server.lua" ];
- 
-+  # FIXME?: collides with mpvScripts.thumbnail, this one yields since it is unfree
-+  passthru.dontCollideCheck = lib.hasAttr "thumbnail" mpvScripts;
-+
-   src = fetchFromGitHub {
-     owner = "Zren";
-     repo = "mpv-osc-tethys";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/541817
+base-commit: caae2294b05f611ea83107c88f0ef8b4308bb63e
