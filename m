@@ -1,48 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authentik: unpin structlog in django-{channels,dramatiq}-postgres
-Date: Tue, 14 Jul 2026 16:31:19 +0000
-Message-ID: <541860.patch.4e21b7029ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <541860@nixpkgs.nixlore.dev>
-References: <541860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otf2: 3.1.1 -> 3.2
+Date: Tue, 14 Jul 2026 16:31:27 +0000
+Message-ID: <541838.merged.1784046687@nixpkgs.nixlore.dev>
+In-Reply-To: <541838@nixpkgs.nixlore.dev>
+References: <541838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541860/commits/4e21b7029ef0bef224c2c1347f449eee8fee13e8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541838
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/authentik/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index f1a75fdd3fea..13b363cbded6 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -307,7 +307,11 @@ let
- 
-         build-system = with final; [ hatchling ];
- 
--        propagatedBuildInputs =
-+        pythonRelaxDeps = [
-+          "structlog"
-+        ];
-+
-+        dependencies =
-           with final;
-           [
-             channels
-@@ -329,7 +333,11 @@ let
- 
-         build-system = with final; [ hatchling ];
- 
--        propagatedBuildInputs =
-+        pythonRelaxDeps = [
-+          "structlog"
-+        ];
-+
-+        dependencies =
-           with final;
-           [
-             cron-converter
+Merged into master as 34f21fb4e6c88102ae3f5c459d1bf3a6aa6d6000.
