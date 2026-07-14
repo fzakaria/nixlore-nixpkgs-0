@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] sequoia-sop: 0.37.3 -> 0.38.0
-Date: Tue, 14 Jul 2026 02:26:21 +0000
-Message-ID: <541664.patch.4ec7e7cd4c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] sequoia-sop: write build assets to target dir
+Date: Tue, 14 Jul 2026 02:26:22 +0000
+Message-ID: <541664.patch.c0a8af02fba9@nixpkgs.nixlore.dev>
 In-Reply-To: <541664@nixpkgs.nixlore.dev>
 References: <541664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541664/commits/4ec7e7cd4c6a1afe240fec2297fdabbb5eb8959b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541664/commits/c0a8af02fba98cdc9dfb76ed38a2c4fe1da08730
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/se/sequoia-sop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/se/sequoia-sop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
-index ec64a9a8a39d..7625477777f2 100644
+index 7625477777f2..e9c95640b17e 100644
 --- a/pkgs/by-name/se/sequoia-sop/package.nix
 +++ b/pkgs/by-name/se/sequoia-sop/package.nix
-@@ -11,16 +11,16 @@
+@@ -35,15 +35,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sequoia-sop";
--  version = "0.37.3";
-+  version = "0.38.0";
+   buildFeatures = [ "cli" ];
  
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = "sequoia-sop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7fyItwtzNia97fbLJ1YkpkS7KmCo3I81uksh3lNvxwU=";
-+    hash = "sha256-3PxUXMLRBqw9GO0+wRiwI7P6/RH9vuAkSN4OnSxV0SQ=";
-   };
+-  env.ASSET_OUT_DIR = "/tmp/";
++  env.ASSET_OUT_DIR = "target";
  
--  cargoHash = "sha256-NrJYFf2bK/QwfFpIrPD8Zc9N/tKVbN2I48jA2B0rNWk=";
-+  cargoHash = "sha256-iKC6vIT8fVFv/Yx3YJUSCHyTOZ7X860Ak0l/+7lrU9Y=";
+   # Install manual pages
+   postInstall = ''
+-    installManPage /tmp/man-pages/*.*
++    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.*
+     installShellCompletion --cmd sqop \
+-      --bash /tmp/shell-completions/sqop.bash \
+-      --fish /tmp/shell-completions/sqop.fish \
+-      --zsh /tmp/shell-completions/_sqop
++      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sqop.bash \
++      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sqop.fish \
++      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_sqop
+     # Also elv and powershell are generated there
+   '';
  
-   nativeBuildInputs = [
-     pkg-config
