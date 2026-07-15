@@ -1,42 +1,39 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] skalibs: 2.15.0.0 -> 2.15.1.0
-Date: Wed, 15 Jul 2026 12:24:20 +0000
-Message-ID: <542222.patch.5ff3683a69af@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] execline: 2.9.9.1 -> 2.9.9.2
+Date: Wed, 15 Jul 2026 12:24:21 +0000
+Message-ID: <542222.patch.6f57884abc37@nixpkgs.nixlore.dev>
 In-Reply-To: <542222@nixpkgs.nixlore.dev>
 References: <542222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542222/commits/5ff3683a69af51c0bd206e9591e9875e32c93573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542222/commits/6f57884abc37d750c90c2010d0b7edb0a3fdc52f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/skalibs/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/skaware-packages/execline/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
-index 9d0c622612dd..1a3ee89624c8 100644
---- a/pkgs/development/skaware-packages/skalibs/default.nix
-+++ b/pkgs/development/skaware-packages/skalibs/default.nix
-@@ -7,8 +7,8 @@
+diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+index f47dd73b295f..f49e79712c38 100644
+--- a/pkgs/development/skaware-packages/execline/default.nix
++++ b/pkgs/development/skaware-packages/execline/default.nix
+@@ -7,14 +7,14 @@
+ }:
  
+ let
+-  version = "2.9.9.1";
++  version = "2.9.9.2";
+ in
  skawarePackages.buildPackage {
-   pname = "skalibs";
--  version = "2.15.0.0";
--  sha256 = "sha256-f96W6K+0GRWToVMoiD6cdybJaJHPBxIiFGgh6Mh/gAc=";
-+  version = "2.15.1.0";
-+  sha256 = "sha256-+ckF50k1xv6RHH40Tj6J1fvSAUwaBGULUksVzptWNdE=";
+   inherit version;
  
-   description = "Set of general-purpose C programming libraries";
+   pname = "execline";
+   # ATTN: also check whether there is a new manpages version
+-  sha256 = "sha256-vmNTMpepPDb9JnGVEXtOZoaHpSb4NFF6jbR9hbbH7Go=";
++  sha256 = "sha256-kI7U2zprOiOiBdj9TPKnEIkVbyrq4PVGVgRar60t7jI=";
  
-@@ -50,6 +50,8 @@ skawarePackages.buildPackage {
-     # child has successfully exec'ed. That happens with old glibcs
-     # and some virtual platforms.
-     "--with-sysdep-posixspawnearlyreturn=no"
-+
-+    "--with-sysdep-selectinfinite=${if stdenv.hostPlatform.isDarwin then "no" else "yes"}"
-   ];
- 
-   postInstall = ''
+   # Maintainer of manpages uses following versioning scheme: for every
+   # upstream $version he tags manpages release as ${version}.1, and,
