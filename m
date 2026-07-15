@@ -1,15 +1,15 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh: 5.9.1 -> 5.9.2
-Date: Wed, 15 Jul 2026 14:27:56 +0000
-Message-ID: <541282.merged.1784125676@nixpkgs.nixlore.dev>
-In-Reply-To: <541282@nixpkgs.nixlore.dev>
-References: <541282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: move to by-name/
+Date: Wed, 15 Jul 2026 14:30:21 +0000
+Message-ID: <541277.merged.1784125821@nixpkgs.nixlore.dev>
+In-Reply-To: <541277@nixpkgs.nixlore.dev>
+References: <541277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541277
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c35f5ba8c89529735e86bed98b56bde134a591.
+Merged into master as 11adce97b2dd1b5dad68aaa0a7608335b38d6a06.
