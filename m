@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dateutils: migrate to pyproject
-Date: Wed, 15 Jul 2026 14:43:24 +0000
-Message-ID: <542075.merged.1784126604@nixpkgs.nixlore.dev>
-In-Reply-To: <542075@nixpkgs.nixlore.dev>
-References: <542075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nono: 0.61.0 -> 0.68.0
+Date: Wed, 15 Jul 2026 14:43:42 +0000
+Message-ID: <542243.rc3588237117@nixpkgs.nixlore.dev>
+In-Reply-To: <542243.patch.8455bcf34d6d@nixpkgs.nixlore.dev>
+References: <542243@nixpkgs.nixlore.dev> <542243.patch.8455bcf34d6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542075
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542243#discussion_r3588237117
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0402d756570a97087c73d816541990dffffa8f0.
+> diff --git a/pkgs/by-name/no/nono/package.nix b/pkgs/by-name/no/nono/package.nix
+> @@ -9,21 +9,23 @@
+>    dbus,
+>  
+>    writableTmpDirAsHomeHook,
+> +  git,
+
+```suggestion
+  gitMinimal,
+```
