@@ -1,42 +1,44 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.27.1 -> 3.29.0
-Date: Wed, 15 Jul 2026 13:11:58 +0000
-Message-ID: <542231.patch.7bbb33f48c39@nixpkgs.nixlore.dev>
-In-Reply-To: <542231@nixpkgs.nixlore.dev>
-References: <542231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.40.1 -> 1.40.2
+Date: Wed, 15 Jul 2026 13:12:54 +0000
+Message-ID: <542230.c4980968264@nixpkgs.nixlore.dev>
+In-Reply-To: <542230@nixpkgs.nixlore.dev>
+References: <542230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542231/commits/7bbb33f48c390831fcfeffb981f5a55ff9aca95a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542230#issuecomment-4980968264
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FreeRDP/FreeRDP/compare/3.27.1...3.29.0
+## :white_check_mark: `nixpkgs-review` result for [#542230](https://github.com/NixOS/nixpkgs/pull/542230)
 
-Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.28.0
-Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.29.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1fb44f6`](https://github.com/Defelo/nixpkgs-review-gha/commit/1fb44f6d73990b9df0733c1ab6be28ee8d8860ed))
+
+Command: `nixpkgs-review pr 542230`
+Commit: [`5d242469b627b4f44f673b9e2d1eb6cbec33023a`](https://github.com/NixOS/nixpkgs/commit/5d242469b627b4f44f673b9e2d1eb6cbec33023a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d242469b627b4f44f673b9e2d1eb6cbec33023a..pull/542230/head))
+Merge: [`e1fbce43dbddcaa36882580d9b1a0f9043a68663`](https://github.com/NixOS/nixpkgs/commit/e1fbce43dbddcaa36882580d9b1a0f9043a68663)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/29417861439/attempts/1
+
 ---
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 994be73f4e3a..d6ef4cb0bf35 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -72,13 +72,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.27.1";
-+  version = "3.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-4U3QC1hka+qTQ0F7GqKPiMVwkkFeJvbjNtom5A7V/Sg=";
-+    hash = "sha256-LTRV1vRTMR8015iFXZIEjz6ApN5kg1+T2nGZWJ873zY=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 1 package built:
+
+- nerva
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerva
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nerva
