@@ -1,15 +1,15 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] slimevr: use pnpm 10 and `fetcherVersion` 4
-Date: Wed, 15 Jul 2026 00:00:50 +0000
-Message-ID: <540896.r4699563723@nixpkgs.nixlore.dev>
-In-Reply-To: <540896@nixpkgs.nixlore.dev>
-References: <540896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sketchybar-app-font: migrate to pnpm_11
+Date: Wed, 15 Jul 2026 00:01:16 +0000
+Message-ID: <540895.merged.1784073676@nixpkgs.nixlore.dev>
+In-Reply-To: <540895@nixpkgs.nixlore.dev>
+References: <540895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540896#pullrequestreview-4699563723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540895
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-26.05 as 714155f69e07d42287f2ebda038975a9180c7b88.
