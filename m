@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistralai: 2.5.2 -> 2.6.0
-Date: Wed, 15 Jul 2026 19:30:07 +0000
-Message-ID: <542056.r4707490915@nixpkgs.nixlore.dev>
-In-Reply-To: <542056@nixpkgs.nixlore.dev>
-References: <542056@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.106.0_=E2=86=92_1.108.0?=
+Date: Wed, 15 Jul 2026 19:31:04 +0000
+Message-ID: <542135.merged.1784143864@nixpkgs.nixlore.dev>
+In-Reply-To: <542135@nixpkgs.nixlore.dev>
+References: <542135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542056#pullrequestreview-4707490915
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542135
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ffda5d74c483bdbeadf4ddb9100a2a38572b49d9.
