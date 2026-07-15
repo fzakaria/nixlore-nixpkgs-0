@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mcuste" <mcuste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: 3.4.22 -> 3.4.23
-Date: Wed, 15 Jul 2026 16:45:35 +0000
-Message-ID: <542028.merged.1784133935@nixpkgs.nixlore.dev>
-In-Reply-To: <542028@nixpkgs.nixlore.dev>
-References: <542028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flytectl: modernize, bump, adopt
+Date: Wed, 15 Jul 2026 16:46:22 +0000
+Message-ID: <541717.rc3589162423@nixpkgs.nixlore.dev>
+In-Reply-To: <541717.patch.a62c15c6a660@nixpkgs.nixlore.dev>
+References: <541717@nixpkgs.nixlore.dev> <541717.patch.a62c15c6a660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542028
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541717#discussion_r3589162423
+X-GitHub-Login: mcuste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c5993a5e61cdf8f022d62fab222a5f05cb3999.
+> diff --git a/pkgs/by-name/fl/flytectl/package.nix b/pkgs/by-name/fl/flytectl/package.nix
+> @@ -1,64 +1,63 @@
+> [...]
+> -  flytectl,
+> +  versionCheckHook,
+>  }:
+> +
+>  buildGoModule (finalAttrs: {
+>    pname = "flytectl";
+> -  version = "0.9.8";
+> +  version = "1.16.8";
+
+there is no such `flytectl` tag.
