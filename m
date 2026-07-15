@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.stone: 3.3.9 -> 3.5.2, python3Packages.dropbox: 12.0.2 -> 12.2.0
-Date: Wed, 15 Jul 2026 19:49:41 +0000
-Message-ID: <541970.merged.1784144981@nixpkgs.nixlore.dev>
-In-Reply-To: <541970@nixpkgs.nixlore.dev>
-References: <541970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rauthy: 0.35.2 -> 0.36.0
+Date: Wed, 15 Jul 2026 19:58:26 +0000
+Message-ID: <541589.r4707690290@nixpkgs.nixlore.dev>
+In-Reply-To: <541589@nixpkgs.nixlore.dev>
+References: <541589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541970
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541589#pullrequestreview-4707690290
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 873f710a2bcfd68c8a15b2f056d7716a34dbf9a7.
+Approved.
+
+The only "breaking" change seems to be made to the config parser, which doesn't seem like a major change.
+
+Rauthy 0.36.0 support secrets from a separate file now which is very useful for NixOS.
+
+Reviewed-by: ungeskriptet <ungeskriptet@users.noreply.github.com>
