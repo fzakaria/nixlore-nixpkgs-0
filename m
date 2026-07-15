@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitea: 1.26.4 -> 1.27
-Date: Wed, 15 Jul 2026 20:25:06 +0000
-Message-ID: <541964.merged.1784147106@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 20:26:01 +0000
+Message-ID: <541964.c4984965198@nixpkgs.nixlore.dev>
 In-Reply-To: <541964@nixpkgs.nixlore.dev>
 References: <541964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541964
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541964#issuecomment-4984965198
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37c948cc7607b9d964157ef05976ee7304923869.
+Successfully created backport PR for `release-26.05`:
+- #542345
