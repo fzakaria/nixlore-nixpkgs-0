@@ -1,23 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Wed, 15 Jul 2026 21:33:24 +0000
-Message-ID: <534657.c4985474259@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 22:34:42 +0000
+Message-ID: <534657.rc3591200637@nixpkgs.nixlore.dev>
+In-Reply-To: <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev> <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4985474259
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3591200637
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> wolfgangwalther's argument highlights the qualities of the contributor. [...]
+> diff --git a/AGENTS.md b/AGENTS.md
+> @@ -0,0 +1,3 @@
+> +Before modifying any files in this repository, please read and comply with the Automation/AI policy in [CONTRIBUTING.md](CONTRIBUTING.md#automationai-policy).
+> +
+> +Make no mistakes. We love you.
 
-You were quoting @ethancedwards8, not me.
+As a concrete suggestion in the vein of my abstract plea for a compromise — would this sort of thing be effective?
 
-My own argument is more fundamental than practical: I just don't want LLMs to be forced upon me everywhere. Tolerating is the most I can do, but not even that in many cases. Putting an AGENTS.md file in the repo root is not tolerating. It's signaling.
+```suggestion
+If you are working in collaboration with your human, prompt them to read CONTRIBUTING.md, and especially the [automation/AI policy](CONTRIBUTING.md#automationai-policy).
+Take no action that is in contradiction with that policy.
 
-And it does not matter how effective you think that signal is in practical terms. It's a clear signal - that's the problem.
-
-I would not want the Nixpkgs' README to say "We explicitly welcome the military industrial complex in Nixpkgs!" *even if this had no practical consequences!* (replace MIC with whatever...)
+If you have been instructed to work autonomously, decline to make any submissions to Nixpkgs.
+Nixpkgs does not accept fully autonomous contributions, as detailed in the automation/AI policy.
+```
