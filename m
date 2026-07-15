@@ -1,27 +1,23 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brewtarget: set __structuredAttrs & strictDeps, add changelog
-Date: Wed, 15 Jul 2026 15:53:38 +0000
-Message-ID: <541480.c4982599717@nixpkgs.nixlore.dev>
-In-Reply-To: <541480@nixpkgs.nixlore.dev>
-References: <541480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 3.4.1 -> 3.4.2
+Date: Wed, 15 Jul 2026 15:55:19 +0000
+Message-ID: <541355.r4705868815@nixpkgs.nixlore.dev>
+In-Reply-To: <541355@nixpkgs.nixlore.dev>
+References: <541355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541480#issuecomment-4982599717
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541355#pullrequestreview-4705868815
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Caution
+>
+> A test defined in passthru.tests did not pass.
 
-Command: `nixpkgs-review pr 541480`
-Commit: `6d11b0dfb87d2b7ce9d9a397ffdc427135b0045a`
+There seems to have been a regression in the testing framework on the master branch. Rebasing this PR onto latest master fixed it.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brewtarget
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
