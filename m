@@ -1,51 +1,62 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cliphist: Handle contrib/ files properly and adopt
-Date: Wed, 15 Jul 2026 06:25:57 +0000
-Message-ID: <542097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cliphist: Handle contrib files
+Date: Wed, 15 Jul 2026 06:25:58 +0000
+Message-ID: <542097.patch.f36c560ebde1@nixpkgs.nixlore.dev>
+In-Reply-To: <542097@nixpkgs.nixlore.dev>
+References: <542097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542097/commits/f36c560ebde1c2d2f836f9cac15986df464b7ea6
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Instead of copying stuff from `${finalAttrs.src}/contrib` copy from the working directory, to let patches work.
-- Only copy binaries
-- Patch the contrib binaries so they reference full store paths.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Added substitutions for contrib files, which were previously included
+without full paths to the store.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542097
-base-commit: 6d7e4652efb6966312774d4926493195ae532f88
+ pkgs/by-name/cl/cliphist/package.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/cl/cliphist/package.nix b/pkgs/by-name/cl/cliphist/package.nix
+index 583912d7d693..2928afb2c258 100644
+--- a/pkgs/by-name/cl/cliphist/package.nix
++++ b/pkgs/by-name/cl/cliphist/package.nix
+@@ -4,6 +4,12 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
++  gawk,
++  wl-clipboard,
++  fuzzel,
++  fzf,
++  chafa,
++  wofi,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -19,8 +25,23 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-4XyDLOJHdre/1BpjgFt/W6gOlPOvKztE+MsbwE3JAaQ=";
+ 
++  postPatch = ''
++    substituteInPlace contrib/cliphist-{fuzzel,rofi,wofi}-img \
++      --replace-fail "gawk" "${lib.getExe gawk}"
++    substituteInPlace contrib/cliphist-{fuzzel-img,fzf,fzf-sixel,rofi,rofi-img,wofi-img} \
++      --replace-fail "wl-copy" "${lib.getExe' wl-clipboard "wl-copy"}"
++    substituteInPlace contrib/cliphist-fuzzel-img \
++      --replace-fail "fuzzel " "${lib.getExe fuzzel} "
++    substituteInPlace contrib/cliphist-fzf{,-sixel} \
++      --replace-fail "fzf " "${lib.getExe fzf} "
++    substituteInPlace contrib/cliphist-fzf-sixel \
++      --replace-fail "chafa " "${lib.getExe chafa} "
++    substituteInPlace contrib/cliphist-wofi-img \
++      --replace-fail "| wofi" "| ${lib.getExe wofi}"
++  '';
++
+   postInstall = ''
+-    cp ${finalAttrs.src}/contrib/* $out/bin/
++    cp ./contrib/cliphist-{fuzzel-img,fzf,fzf-sixel,rofi,rofi-img,wofi-img} $out/bin/
+   '';
+ 
+   passthru = {
