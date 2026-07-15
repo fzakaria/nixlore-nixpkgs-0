@@ -1,15 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firezone-gui-client: 1.5.1 -> 1.5.2
-Date: Wed, 15 Jul 2026 22:05:46 +0000
-Message-ID: <540879.merged.1784153146@nixpkgs.nixlore.dev>
-In-Reply-To: <540879@nixpkgs.nixlore.dev>
-References: <540879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalamine: modernize
+Date: Wed, 15 Jul 2026 22:11:50 +0000
+Message-ID: <540637.c4985773898@nixpkgs.nixlore.dev>
+In-Reply-To: <540637@nixpkgs.nixlore.dev>
+References: <540637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540879
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637#issuecomment-4985773898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d60df0f8c208c573a0c2e4fa0e3fd8bd2d6ff15f.
+@xaltsc wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xaltsc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xaltsc is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
