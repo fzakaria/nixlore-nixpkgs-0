@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ansible-vault: 2.1.0 -> 4.1.0
-Date: Wed, 15 Jul 2026 13:45:05 +0000
-Message-ID: <542178.c4981287115@nixpkgs.nixlore.dev>
-In-Reply-To: <542178@nixpkgs.nixlore.dev>
-References: <542178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtmux: 0.61.0 -> 0.62.0
+Date: Wed, 15 Jul 2026 13:46:35 +0000
+Message-ID: <542167.c4981301392@nixpkgs.nixlore.dev>
+In-Reply-To: <542167@nixpkgs.nixlore.dev>
+References: <542167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542178#issuecomment-4981287115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542167#issuecomment-4981301392
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why was the -rw suffix there to begin with?
+hmmm, tmuxp should not fail https://hydra.nixos.org/build/337388728
