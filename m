@@ -1,12 +1,12 @@
 From: "aoli-al" <aoli.al@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gstreamer.icamerasrc: add ipu7x and ipu75xa variants
-Date: Wed, 15 Jul 2026 05:37:22 +0000
-Message-ID: <542085.patch.10ea7605e7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/hardware.ipu7: init
+Date: Wed, 15 Jul 2026 05:37:23 +0000
+Message-ID: <542085.patch.90f018f31dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <542085@nixpkgs.nixlore.dev>
 References: <542085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085/commits/10ea7605e7ec277f444518a514a3f69a6ec215f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085/commits/90f018f31dd63d192e1e30015a73f5f056839c7c
 X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,105 +15,109 @@ Content-Transfer-Encoding: 8bit
 Co-Authored-By: Ao Li <aoli.al@hotmail.com>
 Co-Authored-By: Atlas Yu <pseudoc@163.com>
 ---
- .../libraries/gstreamer/default.nix           |  9 +++++++
- .../gstreamer/icamerasrc/default.nix          | 26 +++++++++++++------
- 2 files changed, 27 insertions(+), 8 deletions(-)
+ nixos/modules/hardware/video/webcam/ipu7.nix | 83 ++++++++++++++++++++
+ nixos/modules/module-list.nix                |  1 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 nixos/modules/hardware/video/webcam/ipu7.nix
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index 21712e04da55..33195e8dec01 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -5,6 +5,7 @@
-   apple-sdk,
-   ipu6ep-camera-hal,
-   ipu6epmtl-camera-hal,
-+  ipu75xa-camera-hal,
- }:
- 
- lib.makeScope newScope (
-@@ -45,6 +46,14 @@ lib.makeScope newScope (
-       ipu6-camera-hal = ipu6epmtl-camera-hal;
-     };
- 
-+    icamerasrc-ipu7x = callPackage ./icamerasrc {
-+      ipuVariant = "ipu7";
-+    };
-+    icamerasrc-ipu75xa = callPackage ./icamerasrc {
-+      ipuVariant = "ipu7";
-+      ipu7x-camera-hal = ipu75xa-camera-hal;
-+    };
-+
-     # note: gst-python is in ../../python-modules/gst-python - called under python3Packages
-   }
-   // lib.optionalAttrs config.allowAliases {
-diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-index e17ad896758f..6f734ae68aca 100644
---- a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-+++ b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-@@ -6,13 +6,22 @@
-   pkg-config,
-   gst_all_1,
-   ipu6-camera-hal,
-+  ipu7x-camera-hal,
-+  ipuVariant ? "ipu6",
-   libdrm,
-   libva,
-   apple-sdk_gstreamer,
- }:
--
+diff --git a/nixos/modules/hardware/video/webcam/ipu7.nix b/nixos/modules/hardware/video/webcam/ipu7.nix
+new file mode 100644
+index 000000000000..f3d5136bb3b5
+--- /dev/null
++++ b/nixos/modules/hardware/video/webcam/ipu7.nix
+@@ -0,0 +1,83 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +let
-+  ipu-camera-hal =
-+    {
-+      ipu6 = ipu6-camera-hal;
-+      ipu7 = ipu7x-camera-hal;
-+    }
-+    .${ipuVariant};
-+in
- stdenv.mkDerivation (finalAttrs: {
--  pname = "icamerasrc-${ipu6-camera-hal.ipuVersion}";
-+  pname = "icamerasrc-${ipu-camera-hal.ipuVersion}";
-   version = "20251226_1140_191_PTL_PV_IoT";
- 
-   src = fetchFromGitHub {
-@@ -28,10 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   preConfigure = ''
--    # https://github.com/intel/ipu6-camera-hal/issues/1
-     export CHROME_SLIM_CAMHAL=ON
--    # https://github.com/intel/icamerasrc/issues/22
--    export STRIP_VIRTUAL_CHANNEL_CAMHAL=ON
-   '';
- 
-   separateDebugInfo = true;
-@@ -39,11 +45,15 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-+  configureFlags = [
-+    "--enable-gstdrmformat=yes"
-+  ];
 +
-   buildInputs = [
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-bad
--    ipu6-camera-hal
-+    ipu-camera-hal
-     libdrm
-     libva
-   ]
-@@ -60,11 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   passthru = {
--    inherit (ipu6-camera-hal) ipuVersion;
-+    inherit (ipu-camera-hal) ipuVersion;
-   };
- 
-   meta = {
--    description = "GStreamer Plugin for MIPI camera support through the IPU6/IPU6EP/IPU6SE on Intel Tigerlake/Alderlake/Jasperlake platforms";
-+    description = "GStreamer Plugin for MIPI camera support through the IPU6/IPU7 on Intel platforms";
-     homepage = "https://github.com/intel/icamerasrc/tree/icamerasrc_slim_api";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = [ ];
++  inherit (lib)
++    mkDefault
++    mkEnableOption
++    mkIf
++    mkOption
++    optional
++    types
++    ;
++
++  cfg = config.hardware.ipu7;
++
++in
++{
++
++  options.hardware.ipu7 = {
++
++    enable = mkEnableOption "support for Intel IPU7/MIPI cameras";
++
++    platform = mkOption {
++      type = types.enum [
++        "ipu7x"
++        "ipu75xa"
++      ];
++      description = ''
++        Choose the version for your hardware platform. The IPU reports which one
++        it is through its PCI ID, visible as the Multimedia controller in lspci.
++
++        - ipu7x (Lunar Lake, PCI 8086:645d)
++          Sensor list: https://github.com/intel/ipu7-camera-hal/tree/main/config/linux/ipu7x/sensors
++        - ipu75xa (Panther Lake, PCI 8086:b05d)
++          Sensor list: https://github.com/intel/ipu7-camera-hal/tree/main/config/linux/ipu75xa/sensors
++      '';
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++
++    # Kernels >= 6.17 ship an IPU7 core and ISys in drivers/staging/media/ipu7,
++    # but no PSys, so they cannot drive the hardware ISP that the camera HAL
++    # needs. ipu7-drivers supplies just the PSys module (intel-ipu7-psys), which
++    # has no in-tree counterpart, and links it against the in-tree core and ISys
++    # that already enumerate the sensor.
++    boot.extraModulePackages = with config.boot.kernelPackages; [
++      ipu7-drivers
++    ];
++
++    hardware.firmware = with pkgs; [
++      ipu7-camera-bins
++      ivsc-firmware
++    ];
++
++    services.udev.extraRules = ''
++      SUBSYSTEM=="intel-ipu7-psys", MODE="0660", GROUP="video"
++    '';
++
++    services.v4l2-relayd.instances.ipu7 = {
++      enable = mkDefault true;
++
++      cardLabel = mkDefault "Intel MIPI Camera";
++
++      extraPackages =
++        with pkgs.gst_all_1;
++        optional (cfg.platform == "ipu7x") icamerasrc-ipu7x
++        ++ optional (cfg.platform == "ipu75xa") icamerasrc-ipu75xa;
++
++      input = {
++        pipeline = "icamerasrc";
++        # REVIEW from https://edc.intel.com/content/www/us/en/secure/design/confidential/products/platforms/details/lunar-lake-mx/core-ultra-200v-series-processors-datasheet-volume-1-of-2/camera-integrated-isp/
++        # Output Formats - NV12, NV16, I420, M420, YUY2, YUYV, P010, P016
++        format = "NV12";
++      };
++    };
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 79d0b3c8ffd1..f32749525200 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -130,6 +130,7 @@
+   ./hardware/video/virtualbox.nix
+   ./hardware/video/webcam/facetimehd.nix
+   ./hardware/video/webcam/ipu6.nix
++  ./hardware/video/webcam/ipu7.nix
+   ./hardware/wooting.nix
+   ./hardware/xone.nix
+   ./hardware/xpad-noone.nix
