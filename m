@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpwgraph: 1.0.2 -> 1.0.3
-Date: Wed, 15 Jul 2026 00:38:41 +0000
-Message-ID: <542012.patch.72cda5d985e5@nixpkgs.nixlore.dev>
-In-Reply-To: <542012@nixpkgs.nixlore.dev>
-References: <542012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.V8: unpin icu
+Date: Wed, 15 Jul 2026 00:40:27 +0000
+Message-ID: <541719.rc3583640570@nixpkgs.nixlore.dev>
+In-Reply-To: <541719.rc3578571953@nixpkgs.nixlore.dev>
+References: <541719@nixpkgs.nixlore.dev> <541719.rc3578571953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542012/commits/72cda5d985e5ad32b2a02471122d884c8702c791
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541719#discussion_r3583640570
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qp/qpwgraph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1122,7 +1122,9 @@ let
+>      ];
+>      V8 = with pkgs; [
+>        nodejs-slim_22.libv8
 
-diff --git a/pkgs/by-name/qp/qpwgraph/package.nix b/pkgs/by-name/qp/qpwgraph/package.nix
-index c11000e8c3cb..54bb292c8227 100644
---- a/pkgs/by-name/qp/qpwgraph/package.nix
-+++ b/pkgs/by-name/qp/qpwgraph/package.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpwgraph";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "rncbc";
-     repo = "qpwgraph";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-mCsjNkQw4yalwZvkMzEmK/NVviVZCLxkROtaNrgEAUo=";
-+    sha256 = "sha256-xzAnZG9tPeVKgOBIX0PdB6bWlK49nMLZWpfDJpnjP4o=";
-   };
- 
-   nativeBuildInputs = [
+> We could do that, but maybe propagation is better? I don't really know, because I never work with static libs.
+
+I think this is the best solution, propagating it only for the `libv8` output.
