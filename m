@@ -1,61 +1,52 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] wordpress_7_0: init at 7.0, wordpressPackages: update plugins and themes, wordpress_*: modernize, wordpress_*: add bartoostveen as a maintainer
-Date: Wed, 15 Jul 2026 21:00:40 +0000
-Message-ID: <542360.c4985232103@nixpkgs.nixlore.dev>
-In-Reply-To: <542360@nixpkgs.nixlore.dev>
-References: <542360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyprland: use packaged udis86, udis86: update
+Date: Wed, 15 Jul 2026 21:00:48 +0000
+Message-ID: <542362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542360#issuecomment-4985232103
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542362
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Switches udis86 to somewhat mantained fork instead of abandoned upstream
+Uses it to build hyprland without submodules. python3 still needed for `meta/generateLuaStubs.py`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Assisted-by: codex with gpt-5.6-sol-high
 
-Command: `nixpkgs-review pr 542360`
-Commit: `083bc21dff03bacd6ccbe59105d7ecf7c7256465`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 35 packages built:
-
-- wordpress (wordpress_6_9)
-- wordpressPackages.languages.de_DE
-- wordpressPackages.languages.fr_FR
-- wordpressPackages.languages.ro_RO
-- wordpressPackages.languages.ru_RU
-- wordpressPackages.plugins.akismet
-- wordpressPackages.plugins.antispam-bee
-- wordpressPackages.plugins.breeze
-- wordpressPackages.plugins.co-authors-plus
-- wordpressPackages.plugins.cookie-notice
-- wordpressPackages.plugins.gutenberg
-- wordpressPackages.plugins.hcaptcha-for-forms-and-more
-- wordpressPackages.plugins.jetpack
-- wordpressPackages.plugins.lightbox-photoswipe
-- wordpressPackages.plugins.login-lockdown
-- wordpressPackages.plugins.mailpoet
-- wordpressPackages.plugins.sqlite-database-integration
-- wordpressPackages.plugins.surge
-- wordpressPackages.plugins.webp-converter-for-media
-- wordpressPackages.plugins.wordpress-seo
-- wordpressPackages.plugins.worker
-- wordpressPackages.plugins.wp-change-email-sender
-- wordpressPackages.plugins.wp-fastest-cache
-- wordpressPackages.plugins.wp-mail-smtp
-- wordpressPackages.plugins.wp-statistics
-- wordpressPackages.plugins.wp-user-avatars
-- wordpressPackages.plugins.wpforms-lite
-- wordpressPackages.themes.twentynineteen
-- wordpressPackages.themes.twentytwenty
-- wordpressPackages.themes.twentytwentyfive
-- wordpressPackages.themes.twentytwentyfour
-- wordpressPackages.themes.twentytwentyone
-- wordpress_6_7
-- wordpress_6_8
-- wordpress_7_0
+GitHub: https://github.com/NixOS/nixpkgs/pull/542362
+base-commit: fa71f588ffd04787733e2e12d33d4dc93da513ff
