@@ -1,16 +1,30 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: fix build on aarch64-darwin
-Date: Wed, 15 Jul 2026 17:13:14 +0000
-Message-ID: <541557.c4983351742@nixpkgs.nixlore.dev>
-In-Reply-To: <541557@nixpkgs.nixlore.dev>
-References: <541557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 1.0.2 -> 1.0.3
+Date: Wed, 15 Jul 2026 17:13:37 +0000
+Message-ID: <542012.c4983355217@nixpkgs.nixlore.dev>
+In-Reply-To: <542012@nixpkgs.nixlore.dev>
+References: <542012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541557#issuecomment-4983351742
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542012#issuecomment-4983355217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interesting. Verible never includes any arm headers directly, but maybe ther is some leakage in system headers ?
-Do you have a direct link to a CI failure with that error ?
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
