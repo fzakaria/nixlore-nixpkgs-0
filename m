@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitsubishi-comfort: 0.3.2 -> 0.4.0
-Date: Wed, 15 Jul 2026 11:20:35 +0000
-Message-ID: <542200.patch.1be655200481@nixpkgs.nixlore.dev>
-In-Reply-To: <542200@nixpkgs.nixlore.dev>
-References: <542200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firefly-iii-data-importer: 2.3.2 -> 2.3.4
+Date: Wed, 15 Jul 2026 11:24:00 +0000
+Message-ID: <542201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542200/commits/1be655200481af6ac69cdcd15ad5441b79c29327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mitsubishi-comfort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #538649.
 
-diff --git a/pkgs/development/python-modules/mitsubishi-comfort/default.nix b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-index f0ab7ac2cd8a..d5a718b1fc4c 100644
---- a/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-+++ b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mitsubishi-comfort";
--  version = "0.3.2";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nikolairahimi";
-     repo = "mitsubishi-comfort";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fdP2E6ICxuaOUlNJxAa7k0WICWmxKtRFfB2eKRdanG8=";
-+    hash = "sha256-/JP9I5QZYRgQelsJzRyawsCO3xNc/lQu4m5j8CNDX5A=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542201
+base-commit: 489b2361bda37b7ee35e04ddf4be96048fe12cce
