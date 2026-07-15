@@ -1,15 +1,15 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexy: 0.6.0 -> 0.6.3
-Date: Wed, 15 Jul 2026 07:54:16 +0000
-Message-ID: <541931.c4978176911@nixpkgs.nixlore.dev>
-In-Reply-To: <541931@nixpkgs.nixlore.dev>
-References: <541931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtmacextras: fix build
+Date: Wed, 15 Jul 2026 07:54:22 +0000
+Message-ID: <542036.merged.1784102062@nixpkgs.nixlore.dev>
+In-Reply-To: <542036@nixpkgs.nixlore.dev>
+References: <542036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541931#issuecomment-4978176911
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542036
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b7e3303154d3bf1ba09d4e595de5b4ca535f8676.
