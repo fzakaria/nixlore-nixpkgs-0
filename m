@@ -1,72 +1,67 @@
 From: "yesseruser" <yesseruseryt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yesser-todo-cli: init at 1.4.0
-Date: Wed, 15 Jul 2026 09:54:23 +0000
-Message-ID: <542174.patch.c71236cda8d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yesser-todo-server: init at 2.0.1
+Date: Wed, 15 Jul 2026 09:54:24 +0000
+Message-ID: <542174.patch.2efb9eb46bb7@nixpkgs.nixlore.dev>
 In-Reply-To: <542174@nixpkgs.nixlore.dev>
 References: <542174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542174/commits/c71236cda8d2b047908247b1be3b0d961525c773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542174/commits/2efb9eb46bb7eab38d739f2d8f30b24603d6bdda
 X-GitHub-Login: yesseruser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Repo: https://github.com/yesser-studios/yesser-todo-cli
-Changelog: https://github.com/yesser-studios/yesser-todo-cli/releases/tag/yesser-todo-cli-v1.4.0
+README: https://github.com/yesser-studios/yesser-todo-cli#server
+Changelog: https://github.com/yesser-studios/yesser-todo-cli/compare/yesser-todo-server-v2.0.0...yesser-todo-server-v2.0.1
 ---
- pkgs/by-name/ye/yesser-todo-cli/package.nix | 45 +++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/ye/yesser-todo-cli/package.nix
+ .../by-name/ye/yesser-todo-server/package.nix | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ye/yesser-todo-server/package.nix
 
-diff --git a/pkgs/by-name/ye/yesser-todo-cli/package.nix b/pkgs/by-name/ye/yesser-todo-cli/package.nix
+diff --git a/pkgs/by-name/ye/yesser-todo-server/package.nix b/pkgs/by-name/ye/yesser-todo-server/package.nix
 new file mode 100644
-index 000000000000..a059c0b45e4b
+index 000000000000..9aa28af8f31f
 --- /dev/null
-+++ b/pkgs/by-name/ye/yesser-todo-cli/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/ye/yesser-todo-server/package.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  rustPlatform,
-+  openssl,
-+  pkg-config,
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "yesser-todo-cli";
-+  version = "1.4.0";
++  pname = "yesser-todo-server";
++  version = "2.0.1";
 +  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ];
 +
 +  src = fetchFromGitHub {
 +    owner = "yesser-studios";
 +    repo = "yesser-todo-cli";
-+    tag = "yesser-todo-cli-v${finalAttrs.version}";
-+    hash = "sha256-e1Zstezojdk9FibY0kH58+LybdNrjIfp3gfIqWkAlK0=";
++    tag = "yesser-todo-server-v${finalAttrs.version}";
++    hash = "sha256-YRuTbVbKXNGkwdImrLfpEBH+ij6dK3n84Bm8fUw057I=";
 +  };
 +
-+  cargoHash = "sha256-4pA9oilXItjU8Wmwwd5lV+dXKMOt9RywGxpqGu3G4OU=";
++  cargoHash = "sha256-/EoB6aRUHNZKJeK/IwwzO8tzbrm5cnUCBHaO1gMv2cE=";
 +
 +  cargoTestFlags = [
 +    "--package"
-+    "yesser-todo-cli"
++    "yesser-todo-server"
 +  ];
 +  cargoBuildFlags = [
 +    "--package"
-+    "yesser-todo-cli"
++    "yesser-todo-server"
 +  ];
 +
 +  meta = {
-+    description = "CLI app for managing your tasks";
++    description = "Server for yesser-todo-cli";
 +    homepage = "https://github.com/yesser-studios/yesser-todo-cli";
-+    changelog = "https://github.com/yesser-studios/yesser-todo-cli/releases/tag/yesser-todo-cli-v${finalAttrs.version}";
++    changelog = "https://github.com/yesser-studios/yesser-todo-cli/commits/yesser-todo-server-${finalAttrs.version}/";
 +    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [
 +      yesseruser
 +    ];
-+    mainProgram = "todo";
++    mainProgram = "yesser-todo-server";
 +  };
 +})
