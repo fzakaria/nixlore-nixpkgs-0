@@ -1,19 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Wed, 15 Jul 2026 20:29:48 +0000
-Message-ID: <534657.c4984996156@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 20:41:22 +0000
+Message-ID: <534657.c4985088461@nixpkgs.nixlore.dev>
 In-Reply-To: <534657@nixpkgs.nixlore.dev>
 References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4984996156
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4985088461
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In it's current form just directing agents to review the human-oriented contributing guidelines misses the best chance you have to inject some LLM-oriented guidelines. Rather than just wave hands at them and hope for the best that they follow the rest of the guidelines, if you do introduce these files I think it would be good to use the chance and spell out exactly what they may not do: they may not speak for the user in any public communication, they may not open PRs without the controlling user having reviewed the contents, etc.
-> 
-> After spelling out what things LLMs are expected _not_ to do, then direct them to review the other more general guidelines.
+> The biggest problem that led to the policy effort was the increase in automated [extractive contributions](https://llvm.org/docs/AIToolPolicy.html#extractive-contributions).
 
-This is something that we thought about. As we said in our review, we think that the best way to approach this would be to amend the policy to make it clearer what LLMs are not allowed to do, if it's insufficiently clear at present. If we see evidence that pointing to the policy is inadequate, or to be honest even if it helps reassure people about the message our AGENTS.md file sends, though, it could be worth considering.  We would be interested to hear opinions on this.
+Correct, and when someone sees an AGENTS.md in the repo, they think the project is more LLM-friendly, leading to more extractive contributions from people too lazy to read a couple paragraphs. The malicious AI users would create extractive PRs anyway, but now we're encouraging more of that from more polite AI users, _as if that is a valid kind of contribution to nixpkgs_.
+
+There is practically zero barrier to contributing to nixpkgs, there's nothing to lower here. We don't block PRs from people who don't read the guidelines for their first contribution (nor should we), we simply point them to said guidelines and help them along. With this PR and the whole AI guideline faffery, we're just wasting reviewers' time on reviewing slop when reviewers don't even review complex human PRs anyway.
