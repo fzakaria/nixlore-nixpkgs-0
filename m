@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.envisage
-Date: Wed, 15 Jul 2026 15:20:36 +0000
-Message-ID: <542236.c4982262626@nixpkgs.nixlore.dev>
-In-Reply-To: <542236@nixpkgs.nixlore.dev>
-References: <542236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport staging-26.05] gst_all_1.gst-plugins-good: fix GStreamer-SA-2026-0021 and GStreamer-SA-2026-0022
+Date: Wed, 15 Jul 2026 15:23:12 +0000
+Message-ID: <542245.c4982289737@nixpkgs.nixlore.dev>
+In-Reply-To: <542245@nixpkgs.nixlore.dev>
+References: <542245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542236#issuecomment-4982262626
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542245#issuecomment-4982289737
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ModuleNotFoundError: No module named 'pkg_resources'` is due to setuptools update. envisage itself will need to be patched to use alternatives.
+I added `Not-cherry-picked-because:` footers to the commits.
