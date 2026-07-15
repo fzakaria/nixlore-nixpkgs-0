@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxKernel.kernels.linux_zen: 7.1.2 -> 7.1.3
-Date: Wed, 15 Jul 2026 17:18:25 +0000
-Message-ID: <542295.merged.1784135905@nixpkgs.nixlore.dev>
-In-Reply-To: <542295@nixpkgs.nixlore.dev>
-References: <542295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-diet: 1.3.0 -> 1.3.2
+Date: Wed, 15 Jul 2026 17:18:39 +0000
+Message-ID: <542105.merged.1784135919@nixpkgs.nixlore.dev>
+In-Reply-To: <542105@nixpkgs.nixlore.dev>
+References: <542105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542295
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 39c94c25aa664f2828aca03f34f04b3900de7442.
+Merged into master as 86c47568324a85ec6e08c920a778ba0c886152a9.
