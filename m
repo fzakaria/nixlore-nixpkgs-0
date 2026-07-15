@@ -1,15 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 15.1.0 -> 15.2.0
-Date: Wed, 15 Jul 2026 22:15:06 +0000
-Message-ID: <542337.merged.1784153706@nixpkgs.nixlore.dev>
-In-Reply-To: <542337@nixpkgs.nixlore.dev>
-References: <542337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprlandPlugins.*: fix builds and update scripts
+Date: Wed, 15 Jul 2026 22:15:14 +0000
+Message-ID: <542385.c4985796176@nixpkgs.nixlore.dev>
+In-Reply-To: <542385@nixpkgs.nixlore.dev>
+References: <542385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542337
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542385#issuecomment-4985796176
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c39ee0e3a2c73de0adc19e846d4332dae0d6a8ba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542385`
+Commit: `7a9c1e3ccc135a3a8570a65dc6f1fcff2ed5becb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.imgborders
