@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 150.0.7871.114-1 -> 150.0.7871.124-1
-Date: Wed, 15 Jul 2026 19:05:41 +0000
-Message-ID: <542326.c4984318330@nixpkgs.nixlore.dev>
-In-Reply-To: <542326@nixpkgs.nixlore.dev>
-References: <542326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ansible-vault: 2.1.0 -> 4.1.0
+Date: Wed, 15 Jul 2026 19:06:12 +0000
+Message-ID: <542178.merged.1784142372@nixpkgs.nixlore.dev>
+In-Reply-To: <542178@nixpkgs.nixlore.dev>
+References: <542178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542326#issuecomment-4984318330
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542178
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #542330
+Merged into master as a183d1aef3bd434d9191025217090c2022354521.
