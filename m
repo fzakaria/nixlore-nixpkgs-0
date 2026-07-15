@@ -1,15 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Slint viewer: Fix macos build, compile with gettext feature
-Date: Wed, 15 Jul 2026 11:05:28 +0000
-Message-ID: <541996.c4979831542@nixpkgs.nixlore.dev>
-In-Reply-To: <541996@nixpkgs.nixlore.dev>
-References: <541996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.5.5 -> 2.6.0
+Date: Wed, 15 Jul 2026 11:06:23 +0000
+Message-ID: <541922.merged.1784113583@nixpkgs.nixlore.dev>
+In-Reply-To: <541922@nixpkgs.nixlore.dev>
+References: <541922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541996#issuecomment-4979831542
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541922
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've confirmed that it works on macos locally (running nix build on this PR on my mac and running the resulting binary works), so I'm not sure what those overrides are about. It might be outdated - the comment dates 2020, and the override dates 2023.
+Merged into master as d6742e0de1a692eda958c703409f2f16340c9ea1.
