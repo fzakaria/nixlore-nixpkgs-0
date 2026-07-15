@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: 26.6.1 -> 26.6.2
-Date: Wed, 15 Jul 2026 15:59:06 +0000
-Message-ID: <541887.c4982649651@nixpkgs.nixlore.dev>
-In-Reply-To: <541887@nixpkgs.nixlore.dev>
-References: <541887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flytectl: modernize, bump, adopt
+Date: Wed, 15 Jul 2026 16:04:50 +0000
+Message-ID: <541717.r4705947856@nixpkgs.nixlore.dev>
+In-Reply-To: <541717@nixpkgs.nixlore.dev>
+References: <541717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541887#issuecomment-4982649651
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541717#pullrequestreview-4705947856
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #542278
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
