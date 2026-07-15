@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplotask: 1.20.0 -> 1.20.1
-Date: Wed, 15 Jul 2026 12:24:41 +0000
-Message-ID: <542163.merged.1784118281@nixpkgs.nixlore.dev>
-In-Reply-To: <542163@nixpkgs.nixlore.dev>
-References: <542163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.048 -> 5.050
+Date: Wed, 15 Jul 2026 12:24:50 +0000
+Message-ID: <542186.r4704012748@nixpkgs.nixlore.dev>
+In-Reply-To: <542186@nixpkgs.nixlore.dev>
+References: <542186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542163
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542186#pullrequestreview-4704012748
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190494439b14f801caf5a9841fb542986a1c7cfe.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
