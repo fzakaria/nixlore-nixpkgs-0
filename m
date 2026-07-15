@@ -1,17 +1,15 @@
-From: "yanmaani" <yanmaani@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ida-pro: init at `9.2.250908`
-Date: Mon, 13 Jul 2026 08:15:10 +0000
-Message-ID: <504229.c4955851026@nixpkgs.nixlore.dev>
-In-Reply-To: <504229@nixpkgs.nixlore.dev>
-References: <504229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-find-cursor: init at 0-unstable-2026-02-03
+Date: Wed, 15 Jul 2026 08:49:56 +0000
+Message-ID: <504085.merged.1784105396@nixpkgs.nixlore.dev>
+In-Reply-To: <504085@nixpkgs.nixlore.dev>
+References: <504085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504229#issuecomment-4955851026
-X-GitHub-Login: yanmaani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504085
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jys1670
-
-Nice catch! Your suggested fix looks good.
+Merged into master as fae0dd09d147ecd1931e64e7a549eb3f9a107623.
