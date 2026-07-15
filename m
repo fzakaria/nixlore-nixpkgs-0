@@ -1,36 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwproton-bin: dwproton-11.0-5 -> dwproton-11.0-7
-Date: Wed, 15 Jul 2026 04:14:15 +0000
-Message-ID: <542064.patch.d95510967393@nixpkgs.nixlore.dev>
-In-Reply-To: <542064@nixpkgs.nixlore.dev>
-References: <542064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Wed, 15 Jul 2026 04:16:13 +0000
+Message-ID: <542063.c4976804813@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542064/commits/d95510967393924c06934764509813fb1dc82fdb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-4976804813
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwproton-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If anyone is interested in testing the updated packages in their own systems, I'll leave here an overlay to get the packages from this pr
 
-diff --git a/pkgs/by-name/dw/dwproton-bin/package.nix b/pkgs/by-name/dw/dwproton-bin/package.nix
-index 0d10c39ca128..350041457939 100644
---- a/pkgs/by-name/dw/dwproton-bin/package.nix
-+++ b/pkgs/by-name/dw/dwproton-bin/package.nix
-@@ -11,11 +11,11 @@ proton-ge-bin.overrideAttrs (
-     inherit steamDisplayName;
- 
-     pname = "dwproton-bin";
--    version = "dwproton-11.0-5";
-+    version = "dwproton-11.0-7";
- 
-     src = fetchzip {
-       url = "https://dawn.wine/dawn-winery/dwproton/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.xz";
--      hash = "sha256-2x4xotJ2aJYbg+G2TDPqyU7uuoc/hZQon9CA6SFGin0=";
-+      hash = "sha256-M8wcC7pKFs0Qena5NN9ylq2TykRfPK7JiHnzP6DkZv0=";
-     };
- 
-     preFixup = ''
+Update: The sound issue should be fixed now, please update the overlay to pull the latest changes
+
+```nix
+nixpkgs.overlays = [
+        (
+          final: prev:
+          let
+            src = prev.fetchFromGitHub {
+              owner = "salva09";
+              repo = "nixpkgs";
+              rev = "789991c4867f1391fdf4be69e9f3fa07a39958c9";
+              hash = "sha256-9h1rdPN/doJ6ldWg93baGw+Q3w8ATTgFf7C8tAQr2xI=";
+            };
+
+            byName = name: "${src}/pkgs/by-name/${builtins.substring 0 2 name}/${name}/package.nix";
+
+            pkgNames = [
+              "cosmic-applets"
+              "cosmic-app-library"
+              "cosmic-bg"
+              "cosmic-comp"
+              "cosmic-edit"
+              "cosmic-files"
+              "cosmic-greeter"
+              "cosmic-icons"
+              "cosmic-idle"
+              "cosmic-initial-setup"
+              "cosmic-launcher"
+              "cosmic-notifications"
+              "cosmic-osd"
+              "cosmic-panel"
+              "cosmic-player"
+              "cosmic-randr"
+              "cosmic-screenshot"
+              "cosmic-session"
+              "cosmic-settings"
+              "cosmic-settings-daemon"
+              "cosmic-store"
+              "cosmic-term"
+              "cosmic-wallpapers"
+              "cosmic-workspaces-epoch"
+              "xdg-desktop-portal-cosmic"
+              "cosmic-protocols"
+              "cosmic-monitor"
+            ];
+          in
+          prev.lib.genAttrs pkgNames (
+            name:
+            (final.callPackage (byName name) { }).overrideAttrs (_: {
+              doCheck = false;
+            })
+          )
+        )
+      ];
+```
