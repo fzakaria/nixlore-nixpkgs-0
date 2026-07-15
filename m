@@ -1,24 +1,19 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
-Date: Wed, 15 Jul 2026 13:01:47 +0000
-Message-ID: <541022.rc3587432137@nixpkgs.nixlore.dev>
-In-Reply-To: <541022.rc3580876776@nixpkgs.nixlore.dev>
-References: <541022@nixpkgs.nixlore.dev> <541022.rc3580876776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: add license information
+Date: Wed, 15 Jul 2026 13:07:32 +0000
+Message-ID: <540767.c4980917544@nixpkgs.nixlore.dev>
+In-Reply-To: <540767@nixpkgs.nixlore.dev>
+References: <540767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#discussion_r3587432137
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540767#issuecomment-4980917544
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
-> @@ -23,6 +24,20 @@ buildPythonPackage rec {
->      sha256 = "sha256-qnWVQEG1Ri0z4RYmmG/fxYrlIFFf/6PnP5Dnv0cZb5I=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/mwclient/mwclient/commit/c84daef36f44dd542ab0f126d11053fe579c991a.patch";
+> * I noticed some very popular packages that have only  `+file LICENSE` defined, and they are marked as non-free, while they look free to me at first blink.
 
-Let me know if its better now
+Does CRAN/BioC allow unfree? I don't think they do, but even so we can't default to unlimited so I'm not sure what to suggest.
+
+In general this PR looks pretty good to me, and it's good timing in that we're bumping the package tree currently. Can we merge this into the r-updates branch instead of master?
