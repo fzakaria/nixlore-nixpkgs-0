@@ -1,20 +1,55 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dateutils: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:35:48 +0000
-Message-ID: <542075.c4977215741@nixpkgs.nixlore.dev>
-In-Reply-To: <542075@nixpkgs.nixlore.dev>
-References: <542075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lttng-tools: 2.14.1 -> 2.15.1
+Date: Wed, 15 Jul 2026 05:36:45 +0000
+Message-ID: <542084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542075#issuecomment-4977215741
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542084
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[![](https://hydra-banner.harinn.dev/build/337487149)](https://hydra.nixos.org/build/337487149)
-[![](https://hydra-banner.harinn.dev/build/336987455)](https://hydra.nixos.org/build/336987455)
-[![](https://hydra-banner.harinn.dev/build/336987473)](https://hydra.nixos.org/build/336987473)
-[![](https://hydra-banner.harinn.dev/build/336987472)](https://hydra.nixos.org/build/336987472)
-[![](https://hydra-banner.harinn.dev/build/336987475)](https://hydra.nixos.org/build/336987475)
-[![](https://hydra-banner.harinn.dev/build/336987503)](https://hydra.nixos.org/build/336987503)
+Update `lttng-tools` to 2.15.1 to match `lttng-ust` 2.15.1 and restore build compatibility. Add Python for the test source generator introduced in 2.15.
+
+Changelog: https://github.com/lttng/lttng-tools/releases/tag/v2.15.1
+
+Closes #542041
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542084
+base-commit: 365117efff2258153d8f4a5578d92b25aa8ac728
