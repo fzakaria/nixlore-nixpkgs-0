@@ -1,15 +1,15 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.2.0 -> 0.3.0
-Date: Wed, 15 Jul 2026 18:23:12 +0000
-Message-ID: <542318.c4983958387@nixpkgs.nixlore.dev>
-In-Reply-To: <542318@nixpkgs.nixlore.dev>
-References: <542318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: 25.3.3 -> 25.3.8
+Date: Wed, 15 Jul 2026 18:24:11 +0000
+Message-ID: <542297.c4983966806@nixpkgs.nixlore.dev>
+In-Reply-To: <542297@nixpkgs.nixlore.dev>
+References: <542297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542318#issuecomment-4983958387
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542297#issuecomment-4983966806
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Diff looks good, can we get a nixpkgs-review ?
