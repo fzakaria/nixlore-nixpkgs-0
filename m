@@ -1,38 +1,56 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.cn_farms: fix build by dropping patch
-Date: Wed, 15 Jul 2026 20:53:48 +0000
-Message-ID: <542359.patch.cd634ab009f3@nixpkgs.nixlore.dev>
-In-Reply-To: <542359@nixpkgs.nixlore.dev>
-References: <542359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [26.05] wordpress_7_0: init at 7.0, wordpressPackages: update plugins and themes, wordpress_*: modernize, wordpress_*: add bartoostveen as a maintainer
+Date: Wed, 15 Jul 2026 20:53:53 +0000
+Message-ID: <542360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542359/commits/cd634ab009f3b1b3099c36a36c1647176ac50187
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542360
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+- **wordpress_7_0: init at 7.0**
+- **wordpressPackages: update plugins and themes**
+- **wordpress_\*: modernize**
+- **wordpress_\*: add bartoostveen as a maintainer**
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d8393cdcf898..e98d9f4b7096 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -2393,15 +2393,6 @@ let
-       preConfigure = "patchShebangs configure";
-     });
- 
--    cn_farms = old.cn_farms.overrideAttrs (attrs: {
--      postPatch = ''
--        # https://developer.r-project.org/blosxom.cgi/R-devel/NEWS/2025/01/08#n2025-01-08
--        substituteInPlace "src/sparse_farms.c" \
--        --replace-fail "Calloc" "R_Calloc" \
--        --replace-fail "Free" "R_Free"
--      '';
--    });
--
-     covidsymptom = old.covidsymptom.overrideAttrs (attrs: {
-       preConfigure = "rm R/covidsymptomdata.R";
-     });
+Manual (partial) backport of #523127.
+
+See also: https://github.com/NixOS/nixpkgs/pull/539351#issuecomment-4985134573
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542360
+base-commit: e71c030b34b4579acb97e3a7e0b7ca196fb6b7c2
