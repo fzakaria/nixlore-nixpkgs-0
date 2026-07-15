@@ -1,71 +1,43 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ocamlPackages.libabsolute: init at 0.3
-Date: Wed, 15 Jul 2026 07:46:43 +0000
-Message-ID: <542141.patch.335ff4070b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] absolute: init at 0.3
+Date: Wed, 15 Jul 2026 07:46:44 +0000
+Message-ID: <542141.patch.8e3406366228@nixpkgs.nixlore.dev>
 In-Reply-To: <542141@nixpkgs.nixlore.dev>
 References: <542141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542141/commits/335ff4070b2d7100f238e4433539b1ff3b4142f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542141/commits/8e340636622809bc81a0e0725e13568f7f836a0d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/libabsolute/default.nix     | 32 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/libabsolute/default.nix
+ pkgs/by-name/ab/absolute/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/ab/absolute/package.nix
 
-diff --git a/pkgs/development/ocaml-modules/libabsolute/default.nix b/pkgs/development/ocaml-modules/libabsolute/default.nix
+diff --git a/pkgs/by-name/ab/absolute/package.nix b/pkgs/by-name/ab/absolute/package.nix
 new file mode 100644
-index 000000000000..478022b3ba72
+index 000000000000..b1f3a53cb152
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/libabsolute/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildDunePackage,
-+  menhir,
-+  apronext,
-+  picasso,
-+}:
++++ b/pkgs/by-name/ab/absolute/package.nix
+@@ -0,0 +1,18 @@
++{ lib, ocamlPackages }:
 +
-+buildDunePackage (finalAttrs: {
-+  pname = "libabsolute";
-+  version = "0.3";
++let
++  inherit (ocamlPackages) buildDunePackage libabsolute;
++in
 +
-+  src = fetchFromGitHub {
-+    owner = "mpelleau";
-+    repo = "absolute";
-+    tag = finalAttrs.version;
-+    hash = "sha256-q2QxqZJn71MODJ1+Yf9m33qu8xERTqExMANqgk7aksQ=";
++buildDunePackage {
++  pname = "absolute";
++  inherit (libabsolute) src version;
++
++  __structuredAttrs = true;
++
++  buildInputs = [ libabsolute ];
++
++  meta = libabsolute.meta // {
++    description = "A constraint solver based on abstract domains from the theory of abstract interpretation";
 +  };
-+
-+  nativeBuildInputs = [ menhir ];
-+
-+  propagatedBuildInputs = [
-+    apronext
-+    picasso
-+  ];
-+  meta = {
-+    license = lib.licenses.lgpl3Plus;
-+    homepage = "https://github.com/mpelleau/AbSolute";
-+    description = "A constraint programming library based on abstract domains";
-+  };
-+})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0ae533c78035..faf7fc054217 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1127,6 +1127,8 @@ let
- 
-         letters = callPackage ../development/ocaml-modules/letters { };
- 
-+        libabsolute = callPackage ../development/ocaml-modules/libabsolute { };
-+
-         libc = callPackage ../development/ocaml-modules/libc { };
- 
-         lilv = callPackage ../development/ocaml-modules/lilv {
++}
