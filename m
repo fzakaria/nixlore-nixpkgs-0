@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcp: 0.25.2 -> 0.25.5
-Date: Wed, 15 Jul 2026 11:18:54 +0000
-Message-ID: <542002.c4979939953@nixpkgs.nixlore.dev>
-In-Reply-To: <542002@nixpkgs.nixlore.dev>
-References: <542002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Slint viewer: Fix macos build, compile with gettext feature
+Date: Wed, 15 Jul 2026 11:20:19 +0000
+Message-ID: <541996.c4979951644@nixpkgs.nixlore.dev>
+In-Reply-To: <541996@nixpkgs.nixlore.dev>
+References: <541996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542002#issuecomment-4979939953
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541996#issuecomment-4979951644
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schonfinkel wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: schonfinkel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: schonfinkel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cc0a0e4`](https://github.com/Defelo/nixpkgs-review-gha/commit/cc0a0e49fab63778efdf1a518b8d80dfa4cafe60))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 541996`
+Commit: [`55049a1992f45e133862d34010d0e80cdc6e2e33`](https://github.com/NixOS/nixpkgs/commit/55049a1992f45e133862d34010d0e80cdc6e2e33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55049a1992f45e133862d34010d0e80cdc6e2e33..pull/541996/head))
+Merge: [`365050a41159e3ccb4503efb24962c32ac2d4b17`](https://github.com/NixOS/nixpkgs/commit/365050a41159e3ccb4503efb24962c32ac2d4b17)
+
+Triggered by @dtomvan (51440893)
+Logs: https://github.com/dtomvan/nixpkgs-review-gha/actions/runs/29410560499/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- slint-viewer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- slint-viewer
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- slint-viewer
