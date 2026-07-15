@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy: drop
-Date: Wed, 15 Jul 2026 15:25:08 +0000
-Message-ID: <541881.r4705590450@nixpkgs.nixlore.dev>
-In-Reply-To: <541881@nixpkgs.nixlore.dev>
-References: <541881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-wii-backup-manager: 6.0.7 -> 6.0.8
+Date: Wed, 15 Jul 2026 15:26:58 +0000
+Message-ID: <541766.merged.1784129218@nixpkgs.nixlore.dev>
+In-Reply-To: <541766@nixpkgs.nixlore.dev>
+References: <541766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541881#pullrequestreview-4705590450
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541766
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as 5dbce4ffcbd88d2ee41ff242c4e5925bf8c671cb.
