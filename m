@@ -1,15 +1,36 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] tpnote: 1.26.4 -> 1.26.6 (#541900)
-Date: Wed, 15 Jul 2026 07:57:01 +0000
-Message-ID: <542144.patch.c552e6d492ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] dwproton-bin: dwproton-11.0-5 -> dwproton-11.0-7
+Date: Wed, 15 Jul 2026 07:57:02 +0000
+Message-ID: <542144.patch.d95510967393@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/c552e6d492ac42d6039dc92a4dd7d608aced167a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/d95510967393924c06934764509813fb1dc82fdb
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c552e6d492ac42d6039dc92a4dd7d608aced167a is a merge and has no patch of its own.]
+---
+ pkgs/by-name/dw/dwproton-bin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dw/dwproton-bin/package.nix b/pkgs/by-name/dw/dwproton-bin/package.nix
+index 0d10c39ca128..350041457939 100644
+--- a/pkgs/by-name/dw/dwproton-bin/package.nix
++++ b/pkgs/by-name/dw/dwproton-bin/package.nix
+@@ -11,11 +11,11 @@ proton-ge-bin.overrideAttrs (
+     inherit steamDisplayName;
+ 
+     pname = "dwproton-bin";
+-    version = "dwproton-11.0-5";
++    version = "dwproton-11.0-7";
+ 
+     src = fetchzip {
+       url = "https://dawn.wine/dawn-winery/dwproton/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.xz";
+-      hash = "sha256-2x4xotJ2aJYbg+G2TDPqyU7uuoc/hZQon9CA6SFGin0=";
++      hash = "sha256-M8wcC7pKFs0Qena5NN9ylq2TykRfPK7JiHnzP6DkZv0=";
+     };
+ 
+     preFixup = ''
