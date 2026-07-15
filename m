@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.niquests: 3.20.0 -> 3.20.1
-Date: Wed, 15 Jul 2026 13:54:46 +0000
-Message-ID: <542242.patch.54c3d1eda6a5@nixpkgs.nixlore.dev>
-In-Reply-To: <542242@nixpkgs.nixlore.dev>
-References: <542242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 2.1.10 -> 2.1.11
+Date: Wed, 15 Jul 2026 13:56:50 +0000
+Message-ID: <542225.r4704787369@nixpkgs.nixlore.dev>
+In-Reply-To: <542225@nixpkgs.nixlore.dev>
+References: <542225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542242/commits/54c3d1eda6a5e18ec85b3bda6e078ab527025497
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542225#pullrequestreview-4704787369
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/niquests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/niquests/default.nix b/pkgs/development/python-modules/niquests/default.nix
-index 162539ae98cf..cc20a284f81c 100644
---- a/pkgs/development/python-modules/niquests/default.nix
-+++ b/pkgs/development/python-modules/niquests/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "niquests";
--  version = "3.20.0";
-+  version = "3.20.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "niquests";
-     tag = "v${version}";
--    hash = "sha256-9zBo59l/zDIMKnYX1jOMOCec+oRnCkqJjjJmjbAzoPM=";
-+    hash = "sha256-ux0Nypp3gvf//vNyTt/BygkneEfX2Z3wHaLpbb3TGyI=";
-   };
- 
-   build-system = [ hatchling ];
+Thanks!
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
