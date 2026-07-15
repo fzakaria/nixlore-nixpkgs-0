@@ -1,15 +1,17 @@
-From: "steelman" <steelman@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-generate-config: reorder LUKS and LVM
-Date: Tue, 14 Jul 2026 19:48:58 +0000
-Message-ID: <501317.c4973335530@nixpkgs.nixlore.dev>
-In-Reply-To: <501317@nixpkgs.nixlore.dev>
-References: <501317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: fix missing system tray and window icons
+Date: Wed, 15 Jul 2026 06:01:09 +0000
+Message-ID: <501219.c4977397736@nixpkgs.nixlore.dev>
+In-Reply-To: <501219@nixpkgs.nixlore.dev>
+References: <501219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501317#issuecomment-4973335530
-X-GitHub-Login: steelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501219#issuecomment-4977397736
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping?
+> Could you rebase your PR with a fresh version and test it?
+
+@aaravrav I mean rebase this PR to check how your patch work with newer version
