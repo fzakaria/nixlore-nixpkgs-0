@@ -1,23 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoarrow: fix build
-Date: Wed, 15 Jul 2026 07:56:48 +0000
-Message-ID: <541822.rc3585464542@nixpkgs.nixlore.dev>
-In-Reply-To: <541822.rc3585418365@nixpkgs.nixlore.dev>
-References: <541822@nixpkgs.nixlore.dev> <541822.rc3585418365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.80.6 -> 0.80.7
+Date: Wed, 15 Jul 2026 07:57:25 +0000
+Message-ID: <541891.r4702072826@nixpkgs.nixlore.dev>
+In-Reply-To: <541891@nixpkgs.nixlore.dev>
+References: <541891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541822#discussion_r3585464542
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541891#pullrequestreview-4702072826
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nanoarrow/package.nix b/pkgs/by-name/na/nanoarrow/package.nix
-> @@ -53,6 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
->    postPatch = ''
->      cp -r --no-preserve=mode ${finalAttrs.finalPackage.passthru.flatcc-src} ${finalAttrs.finalPackage.passthru.flatcc-src-dest}
->      cp subprojects/packagefiles/flatcc/meson.build ${finalAttrs.finalPackage.passthru.flatcc-src-dest}/
-> +
-> +    # std::span requires C++20 or later
+Approved.
 
-Thank you for upstream issue work. I made this PR draft.
+Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>
