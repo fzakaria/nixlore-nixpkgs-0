@@ -1,21 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.22.3 -> 0.23.1
-Date: Wed, 15 Jul 2026 19:44:29 +0000
-Message-ID: <542102.r4707588940@nixpkgs.nixlore.dev>
-In-Reply-To: <542102@nixpkgs.nixlore.dev>
-References: <542102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2495 -> 2.0.2503
+Date: Wed, 15 Jul 2026 19:44:35 +0000
+Message-ID: <542154.merged.1784144675@nixpkgs.nixlore.dev>
+In-Reply-To: <542154@nixpkgs.nixlore.dev>
+References: <542154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542102#pullrequestreview-4707588940
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542154
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-built and tested on x86_64-linux, seems fine
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into master as c0b22ffa743e098860de612cc4859d55758254ba.
