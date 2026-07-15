@@ -1,17 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flytectl: modernize, bump, adopt
-Date: Wed, 15 Jul 2026 16:04:50 +0000
-Message-ID: <541717.r4705947856@nixpkgs.nixlore.dev>
-In-Reply-To: <541717@nixpkgs.nixlore.dev>
-References: <541717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
+Date: Wed, 15 Jul 2026 16:07:26 +0000
+Message-ID: <541746.rc3588887805@nixpkgs.nixlore.dev>
+In-Reply-To: <541746.patch.5c0ea6b2d536@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev> <541746.patch.5c0ea6b2d536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541717#pullrequestreview-4705947856
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3588887805
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+> @@ -497,7 +523,62 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +                  disableAllPlugins = true;
+> +                  pluginOverrides = {
+> +                    ${pluginName}.enable = true;
+> +                  };
+> +                }).overridePythonAttrs
+> +                  (_: {
+> +                    # The runCommand below is the relevant check; avoid running
+> +                    # the full upstream test suite once per plugin.
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+```suggestion
+                    # the full upstream test suite once per plugin. NOTE that
+                    # testing whether any plugin's `testPaths` is incorrect, is
+                    # done for all plugins via the `beets-minimal` derivation.
+```
