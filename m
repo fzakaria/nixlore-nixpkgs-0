@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kleabot" <kleabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-diet: 1.3.0 -> 1.3.2
-Date: Wed, 15 Jul 2026 06:41:08 +0000
-Message-ID: <542105.patch.63eb066f5860@nixpkgs.nixlore.dev>
-In-Reply-To: <542105@nixpkgs.nixlore.dev>
-References: <542105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cliphist: Handle contrib/ files properly and adopt
+Date: Wed, 15 Jul 2026 06:41:37 +0000
+Message-ID: <542097.c4977652729@nixpkgs.nixlore.dev>
+In-Reply-To: <542097@nixpkgs.nixlore.dev>
+References: <542097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542105/commits/63eb066f5860015c2c4e2648453ce73f03187888
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542097#issuecomment-4977652729
+X-GitHub-Login: kleabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-diet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-diet/package.nix b/pkgs/by-name/ca/cargo-diet/package.nix
-index fc5f821f6f60..3c55e294ef75 100644
---- a/pkgs/by-name/ca/cargo-diet/package.nix
-+++ b/pkgs/by-name/ca/cargo-diet/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-diet";
--  version = "1.3.0";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "the-lean-crate";
-     repo = "cargo-diet";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YjUO8UUXWZvZZZ2Y0py5LQdVBpq8jjwvGimVAWC8Gr8=";
-+    hash = "sha256-/f5GbNWkx/pOQgsaxg+HeI4Z9joX3pCL8u4Pu7VZg08=";
-   };
- 
--  cargoHash = "sha256-CnaeS7mh+QDPcQgeKzNV5Vey3zsiD10NdlfdQ1kcDB8=";
-+  cargoHash = "sha256-PK5Ru/Slz1MTD9DxVY0zratzAeXAokJZ+Kz/MznaeB0=";
- 
-   meta = {
-     description = "Help computing optimal include directives for your Cargo.toml manifest";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542097`
+Commit: `7c3d03bd98850e09a17cc383b1e7efd777c46ff9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cliphist
+- noctalia-shell
+- nwg-clipman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cliphist
+- noctalia-shell
+- nwg-clipman
