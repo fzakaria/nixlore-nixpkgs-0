@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] rage: 0.11.2 -> 0.11.4
-Date: Wed, 15 Jul 2026 16:16:35 +0000
-Message-ID: <541809.merged.1784132195@nixpkgs.nixlore.dev>
-In-Reply-To: <541809@nixpkgs.nixlore.dev>
-References: <541809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
+Date: Wed, 15 Jul 2026 16:17:07 +0000
+Message-ID: <541746.rc3588957822@nixpkgs.nixlore.dev>
+In-Reply-To: <541746.patch.5c0ea6b2d536@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev> <541746.patch.5c0ea6b2d536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541809
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3588957822
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7cb56bdcdf04eb72b9dfe2bfa6a9ed6411b2a22c.
+> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+> @@ -497,7 +523,62 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +              ${pluginAttrs.singlePluginTestSetup}
+> +              mkdir $out
+> +
+> +              cat << EOF > $out/config.yaml
+> +              plugins:
+> +                - ${pluginName}
+> +              ${pluginAttrs.singlePluginTestConfig}
+> +              EOF
+
+Do this using https://noogle.dev/f/lib/generators/toYAML/ and create the `plugins = [ pluginName ];` key before passing the attrset to this function.
