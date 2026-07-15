@@ -1,61 +1,79 @@
-From: "Triforcey" <Triforcey@users.noreply.github.com>
+From: "JD Flamm" <judsonwebdesign@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swift: strip -mtls-dialect=gnu2 from clang wrapper
-Date: Wed, 15 Jul 2026 19:10:54 +0000
-Message-ID: <542332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swift: strip -mtls-dialect=gnu2 from clang wrapper
+Date: Wed, 15 Jul 2026 19:10:55 +0000
+Message-ID: <542332.patch.0c841ee8dacc@nixpkgs.nixlore.dev>
+In-Reply-To: <542332@nixpkgs.nixlore.dev>
+References: <542332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542332/commits/0c841ee8dacc0a85a9bd35df38b66a74d76fb8c0
 X-GitHub-Login: Triforcey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Swift bundles its own Clang 16, which does not support the -mtls-dialect=gnu2 flag (added in Clang 19.1). The cc-wrapper adds this flag based on the *system* Clang version, not Swift's bundled Clang, causing build failures:
+Guard the substituteInPlace that strips -mtls-dialect=gnu2 with
+lib.optionalString so it only runs when the flag could actually
+be present:
 
-  clang-16-unwrapped: error: unknown argument: '-mtls-dialect=gnu2'
+  targetPlatform.isLinux && targetPlatform.isx86
+  && lib.versionAtLeast (lib.getVersion clang) "19.1"
 
-Strip the flag in the existing clangForWrappers extraBuildCommands block, following the same pattern as the existing -resource-dir strip.
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/540320
+This matches the condition the cc-wrapper uses when adding the
+flag, preventing breakage on Darwin and aarch64-linux where the
+option does not exist in the wrapper scripts.
 
 Assisted-by: OpenClaw (friendli/zai-org/GLM-5.2)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Note:
-
-> Instead of stripping the flag in the swift module, cc-wrapper could expose a function argument to handle this — e.g. a disableTLSDialect flag or a cc-version override that controls which flags get injected. My initial approach was to handle it in the swift module since it's overriding the cc-wrapper, so the override seemed responsible for the flag mismatch. Open to feedback on which approach is preferred here.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542332
-base-commit: 0e97ca5a534b7fa992e7bed28d2c66c3daeafb22
+ .../compilers/swift/compiler/default.nix           | 12 +++++++++++-
+ .../compilers/swift/wrapper/default.nix            | 14 ++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+index 2f6fa2a9450f..4c81afa231d7 100644
+--- a/pkgs/development/compilers/swift/compiler/default.nix
++++ b/pkgs/development/compilers/swift/compiler/default.nix
+@@ -120,7 +120,17 @@ let
+       + ''
+         substituteInPlace $out/nix-support/cc-cflags \
+           --replace-fail " -resource-dir=$out/resource-root" ""
+-      '';
++      ''
++      +
++        lib.optionalString
++          (targetPlatform.isLinux && targetPlatform.isx86 && lib.versionAtLeast (lib.getVersion clang) "19.1")
++          ''
++            # Swift bundles Clang 16, which predates -mtls-dialect=gnu2
++            # support (added in Clang 19.1). The cc-wrapper adds it based
++            # on the system Clang version, so strip it here.
++            substituteInPlace $out/nix-support/add-local-cc-cflags-before.sh \
++              --replace-fail "'-mtls-dialect=gnu2'" ""
++          '';
+   });
+ 
+   # Build a tool used during the build to create a custom clang wrapper, with
+diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
+index e446bec66868..3c04735b806d 100644
+--- a/pkgs/development/compilers/swift/wrapper/default.nix
++++ b/pkgs/development/compilers/swift/wrapper/default.nix
+@@ -42,6 +42,20 @@ stdenv.mkDerivation (
+               "-resource-dir=$out/resource-root" \
+               "-resource-dir=${lib.getLib swift}/lib/swift/clang"
+         ''
++        +
++          lib.optionalString
++            (
++              stdenv.targetPlatform.isLinux
++              && stdenv.targetPlatform.isx86
++              && lib.versionAtLeast (lib.getVersion clang) "19.1"
++            )
++            ''
++              # Swift bundles Clang 16, which predates -mtls-dialect=gnu2
++              # support (added in Clang 19.1). The cc-wrapper adds it based
++              # on the system Clang version, so strip it here.
++              substituteInPlace $out/nix-support/add-local-cc-cflags-before.sh \
++                --replace-fail "'-mtls-dialect=gnu2'" ""
++            ''
+         # We need the libc++ headers corresponding to the LLVM version of
+         # Swift’s Clang.
+         + lib.optionalString (clang.libcxx != null) ''
