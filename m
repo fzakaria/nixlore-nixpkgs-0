@@ -1,75 +1,66 @@
 From: "Daniel Trnka" <daniel.trnka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] octoprint: octoprint-pisupport 2023.10.10 -> 2025.7.23
-Date: Wed, 15 Jul 2026 21:13:06 +0000
-Message-ID: <542368.patch.e218f8500e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] octoprint: remove vendored dep class-doc from propagatedBuildInputs
+Date: Wed, 15 Jul 2026 21:13:07 +0000
+Message-ID: <542368.patch.d7a0424a1ee5@nixpkgs.nixlore.dev>
 In-Reply-To: <542368@nixpkgs.nixlore.dev>
 References: <542368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542368/commits/e218f8500e9324e9b2065d5a12fabb60d185f548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542368/commits/d7a0424a1ee58f0713f0fea9df5e2bbba583e3a9
 X-GitHub-Login: trnila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The older version doesn't build:
+The class-doc is not compatible with python 3.14:
 
-error: Cannot build
-'/nix/store/s105k9arnp4rrakzf1rfw5jkxiic46vz-python3.14-OctoPrint-PiSupport-2023.10.10.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/231pqjx651jfczhl2cg6l1ci327g36q2-python3.14-OctoPrint-PiSupport-2023.10.10
-         /nix/store/46w03kvf241j85kq68jsmswy4anshcw9-python3.14-OctoPrint-PiSupport-2023.10.10-dist
-       Last 25 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/y0iq0xvcb5jdv9mg0cka76qrydlz9w27-source
-       > source root is source
-       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/translations/messages.pot"
-       > Running phase: patchPhase
-       > substituteStream() in derivation python3.14-OctoPrint-PiSupport-2023.10.10: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'octoprint_pi_support/__init__.py')
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > Executing setuptoolsBuildPhase
-       > setup.py build flags: ''
-       > Traceback (most recent call last):
-       >   File "/build/source/nix_run_setup", line 8, in <module>
-       >     exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-       > ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-       >   File "setup.py", line 735, in <module>
-       >     setup_parameters = create_plugin_setup_parameters(
-       >         identifier=plugin_identifier,
-       >     ...<21 lines>...
-       >         },
-       >     )
-       >   File "setup.py", line 616, in create_plugin_setup_parameters
-       >     import pkg_resources
-       > ModuleNotFoundError: No module named 'pkg_resources'
+/nix/store/6339q18g3hcpy4rva7imigshkjz80ljn-python3.14-class-doc-0.2.6
+/nix/store/lq7p5r0sxa80x2qlhksy03df5fz184h9-python3.14-class-doc-0.2.6-dist
+Last 25 log lines:
+ >       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ > class_doc.py:227: in extract_all_attr_docstrings
+ >     for node, comments in (
+ > _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ __ _ _ _ _ _ _ _
+ >
+ > .0 = <generator object windowed at 0x7ffff57db940>
+ >
+ >         for node, comments in (
+ >             (node, inspect.cleandoc(next_node.value.s).split('\n'))
+ >             for node, next_node in mitertools.windowed(cls_def.body, 2)
+ >             if isinstance(node, (ast.Assign, ast.AnnAssign))
+ > >           if isinstance(next_node, ast.Expr) and isinstance(next_node.value, ast.Str)
+ >                                                                                ^^^^^^^
+ >             if _ast_tools.count_neighbor_newlines(lines, node, next_node) == 0
+ >         )
+ >         for target in _get_assign_targets(node)
+ >     }
+ > E   AttributeError: module 'ast' has no attribute 'Str'
+ >
+ > class_doc.py:231: AttributeError
+ > =========================== short test summary info ============================
+ > FAILED test_class_doc.py::test_attr_docstring_extraction - AttributeError: module 'ast' has no attribute 'Str'
+ > FAILED test_class_doc.py::test_docs_extracting_for_nested_cls[Inner2-result0] - AttributeError: module 'ast' has no attribute 'Str'
+ > FAILED test_class_doc.py::test_docs_extracting_for_nested_cls[Inner-result1] - AttributeError: module 'ast' has no attribute 'Str'
+ > =================== 3 failed, 14 passed, 2 xpassed in 0.09s ====================
 
-The newer version doesnt use deprecated `pkg_resources` anymore.
+The class-doc dependency was copied into the upstream octoprint repository,
+so it was removed from propagatedBuildInputs.
+Its dependency more-itertools is added instead:
+https://github.com/OctoPrint/OctoPrint/blob/4bef84e2966fc2eee8c8e7eed2c4f21be6a9c159/setup.py#L105
 ---
- pkgs/by-name/oc/octoprint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/oc/octoprint/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index 499cb7a8f5e6..f32213a12e5f 100644
+index f32213a12e5f..134f24e82e76 100644
 --- a/pkgs/by-name/oc/octoprint/package.nix
 +++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -70,14 +70,14 @@ let
-       (self: super: {
-         octoprint-pisupport = self.buildPythonPackage rec {
-           pname = "OctoPrint-PiSupport";
--          version = "2023.10.10";
-+          version = "2025.7.23";
-           format = "setuptools";
- 
-           src = fetchFromGitHub {
-             owner = "OctoPrint";
-             repo = "OctoPrint-PiSupport";
-             rev = version;
--            hash = "sha256-VSzDoFq4Yn6KOn+RNi1uVJHzH44973kd/VoMjqzyBRA=";
-+            hash = "sha256-bXjRGxIwi+UnVts2HO9viOJqa2AmZ/CL7wuoyzRbAEw=";
-           };
- 
-           # requires octoprint itself during tests
+@@ -151,7 +151,7 @@ let
+               wrapt
+               zeroconf
+               zipstream-ng
+-              class-doc
++              more-itertools
+               pydantic
+             ]
+             ++ lib.optionals stdenv.hostPlatform.isDarwin [ py.pkgs.appdirs ]
