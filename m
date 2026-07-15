@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mongodb.mongodb-vscode: 1.16.0 -> 1.16.1
-Date: Wed, 15 Jul 2026 19:27:54 +0000
-Message-ID: <542019.merged.1784143674@nixpkgs.nixlore.dev>
-In-Reply-To: <542019@nixpkgs.nixlore.dev>
-References: <542019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starlark: 0-unstable-2026-06-30 -> 0-unstable-2026-07-08
+Date: Wed, 15 Jul 2026 19:29:08 +0000
+Message-ID: <542032.r4707484550@nixpkgs.nixlore.dev>
+In-Reply-To: <542032@nixpkgs.nixlore.dev>
+References: <542032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542032#pullrequestreview-4707484550
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfcf47604d0f47f09698ed07a6a6f8f08c8a6eab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
