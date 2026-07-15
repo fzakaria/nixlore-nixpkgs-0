@@ -1,19 +1,80 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsidplayfp: 2.16.1 -> 3.0.2
-Date: Wed, 15 Jul 2026 18:29:08 +0000
-Message-ID: <517074.c4984010971@nixpkgs.nixlore.dev>
-In-Reply-To: <517074@nixpkgs.nixlore.dev>
-References: <517074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidyaml: 0.11.1 -> 0.16.0
+Date: Wed, 15 Jul 2026 20:11:16 +0000
+Message-ID: <517494.c4984847895@nixpkgs.nixlore.dev>
+In-Reply-To: <517494@nixpkgs.nixlore.dev>
+References: <517494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517074#issuecomment-4984010971
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517494#issuecomment-4984847895
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RamKromberg, you are listed as a maintainer for `libsidplayfp`. `libresidfp` has been split out of `libsidplayfp` into its own package. I've only added myself as a maintainer for `libresidfp` right now.
+## :white_check_mark: `nixpkgs-review` result
 
-I don't remember… *ever?* seeing you respond to PRs about this package, and you don't seem to be in the nixpkgs packge maintainers group either.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Do you want to be included in the `meta.maintainers` of `libresidfp`? Or would you instead be fine with me removing you from `libsidplayfp`'s `meta.maintainers` maybe? Prolly no point in pinging you all the time if you're no longer interested in maintaining this.
+Command: `nixpkgs-review pr 517494`
+Commit: [`283560b6be32e4fdc43e3f95a0afc8d64d9ed256`](https://github.com/NixOS/nixpkgs/commit/283560b6be32e4fdc43e3f95a0afc8d64d9ed256) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/283560b6be32e4fdc43e3f95a0afc8d64d9ed256..pull/517494/head))
+Merge: [`54e61a52434af29cbffc34f747745bcd54bd8750`](https://github.com/NixOS/nixpkgs/commit/54e61a52434af29cbffc34f747745bcd54bd8750)
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/29446981977/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/pl9zfvkxn5i8zlv8wqd9h2jk314ys406-rapidyaml-0.15.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/wn5ybirnfz2i20cla9piinwsjikk48j4-rapidyaml-0.15.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    jonhermansen.cachix.org-1:qr03m1ASykrCFP9VVzC6ZBzOvAU6IkuAYzMqsEky2jM=
+  ' \
+  /nix/store/y9ij2sah91k05j3ycw022wza62zm3qjm-rapidyaml-0.15.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rapidyaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rapidyaml
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- rapidyaml
