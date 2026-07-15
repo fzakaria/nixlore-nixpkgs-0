@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.paho-mqtt: regenerate certificates for tests
-Date: Wed, 15 Jul 2026 11:29:58 +0000
-Message-ID: <541855.c4980034032@nixpkgs.nixlore.dev>
-In-Reply-To: <541855@nixpkgs.nixlore.dev>
-References: <541855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ralphex: 1.5.1 -> 1.6.0
+Date: Wed, 15 Jul 2026 11:34:10 +0000
+Message-ID: <541851.merged.1784115250@nixpkgs.nixlore.dev>
+In-Reply-To: <541851@nixpkgs.nixlore.dev>
+References: <541851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4980034032
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541851
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While this PR seems to work well on 26.05
-
-Oh, it works well on `release-26.05` but we get this error also on `staging-next-26.05`.  Bad luck here.
+Merged into master as 48aef9b14cfbcd7661794da7a3fb2d205c55375f.
