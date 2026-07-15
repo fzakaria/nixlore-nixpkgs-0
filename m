@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_leo3-bin_1.2_=E2=86=92_1.7.18?=
-Date: Wed, 15 Jul 2026 06:52:11 +0000
-Message-ID: <541540.closed.1784098331@nixpkgs.nixlore.dev>
-In-Reply-To: <541540@nixpkgs.nixlore.dev>
-References: <541540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
+Date: Wed, 15 Jul 2026 07:17:11 +0000
+Message-ID: <541354.c4977903345@nixpkgs.nixlore.dev>
+In-Reply-To: <541354@nixpkgs.nixlore.dev>
+References: <541354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541540
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#issuecomment-4977903345
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> In the build-graph we have nodes with different systems, so they get scheduled to different builders.
+
+I see no evidence in https://github.com/NixOS/infra/tree/main/builders that we configure our hydra build machines with remote builders. It's possible I'm missing it, here's one thing I checked:
+
+```console
+$ nix repl github:NixOS/infra
+...
+nix-repl> nixosConfigurations.elated-minsky.config.nix.distributedBuilds
+false
+
+nix-repl> nixosConfigurations.elated-minsky.config.nix.buildMachines
+[ ]
+```
