@@ -1,29 +1,32 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.schwifty:_2026.07.0_=E2=86=92_2?= =?utf-8?q?026.07.1?=
-Date: Wed, 15 Jul 2026 13:23:44 +0000
-Message-ID: <542189.c4981071709@nixpkgs.nixlore.dev>
-In-Reply-To: <542189@nixpkgs.nixlore.dev>
-References: <542189@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Wed, 15 Jul 2026 13:24:07 +0000
+Message-ID: <542206.c4981075375@nixpkgs.nixlore.dev>
+In-Reply-To: <542206@nixpkgs.nixlore.dev>
+References: <542206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542189#issuecomment-4981071709
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542206#issuecomment-4981075375
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Quick fix ([may or may not build successfully](https://hydra.cloud.bsocat.net/build/1255502)) overlay for anyone in need of a quick fix (i.e. *samba4Full* people):
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542189`
-Commit: `9ac72d2b8d5a250ac7be4139d61f278fbf7f8937`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.schwifty
-- python314Packages.schwifty
-- saldo
+```nix
+# horrible formatting is optional, the code will also work if you make it look okay
+final: prev:
+{
+  ceph = (prev.ceph.overrideScope (_: prev:
+  {
+    # not sure if needed or effective
+    arrow-cpp = null;
+    ceph = prev.ceph.overrideAttrs ({ cmakeFlags ? [], ... }: { cmakeFlags = cmakeFlags ++
+    [
+      (final.lib.cmakeBool "WITH_RADOSGW_SELECT_PARQUET" false)
+      (final.lib.cmakeBool "WITH_RADOSGW_ARROW_FLIGHT" false)
+    ]; });
+  })).ceph;
+}
+```
