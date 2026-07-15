@@ -1,24 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gajim: 2.4.7 -> 2.4.7.1
-Date: Wed, 15 Jul 2026 08:21:54 +0000
-Message-ID: <541678.c4978427780@nixpkgs.nixlore.dev>
-In-Reply-To: <541678@nixpkgs.nixlore.dev>
-References: <541678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexy: 0.6.0 -> 0.6.3
+Date: Wed, 15 Jul 2026 08:23:35 +0000
+Message-ID: <541931.c4978448179@nixpkgs.nixlore.dev>
+In-Reply-To: <541931@nixpkgs.nixlore.dev>
+References: <541931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541678#issuecomment-4978427780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541931#issuecomment-4978448179
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+@puiyq wants to merge this PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-541678-to-release-26.05 origin/release-26.05
-cd .worktree/backport-541678-to-release-26.05
-git switch --create backport-541678-to-release-26.05
-git cherry-pick -x e7725b83f898a4bcc7cfe1c61f1d6b49ff1e63f6
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: puiyq is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: puiyq is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
