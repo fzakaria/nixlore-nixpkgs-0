@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 3.10.0 -> 3.11.0
-Date: Wed, 15 Jul 2026 16:50:25 +0000
-Message-ID: <542292.patch.1d74d3537f0e@nixpkgs.nixlore.dev>
-In-Reply-To: <542292@nixpkgs.nixlore.dev>
-References: <542292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Wed, 15 Jul 2026 16:52:09 +0000
+Message-ID: <542063.c4983164478@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542292/commits/1d74d3537f0e50491152a7df2a3c0813a7a8996d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-4983164478
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcsfuse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> That is weird, maybe your XDG_DATA_DIRS variable has another value with share/backgrounds that is empty and before /run/current-system/sw/share, really not sure why this is happening
 
-diff --git a/pkgs/by-name/gc/gcsfuse/package.nix b/pkgs/by-name/gc/gcsfuse/package.nix
-index 6eb0b0bf6f7a..b32232d2ac71 100644
---- a/pkgs/by-name/gc/gcsfuse/package.nix
-+++ b/pkgs/by-name/gc/gcsfuse/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gcsfuse";
--  version = "3.10.0";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6eaBMCw1FH+H3QwZBSDM3nr7qy4Sb23GguNKwcYdJJc=";
-+    hash = "sha256-T+HzH8hdtCzYiXz6eA1IbGNZwAqvE2fLQkAqatV6nzY=";
-   };
- 
--  vendorHash = "sha256-iY0+iCIExTcYZP7ob1yAXd6zBhGMzK0pyFThAfgN4Yc=";
-+  vendorHash = "sha256-olkKP8z6E+wYm8f5LMEZqWy/RDFlRJtts/zpJwJDoPc=";
- 
-   subPackages = [
-     "."
+https://github.com/user-attachments/assets/9fa37ab0-712b-4b7e-8a3e-9f22202e2ba7
+here the env
