@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-linkerscript: init at 1.0.0
-Date: Wed, 15 Jul 2026 08:36:28 +0000
-Message-ID: <541950.merged.1784104588@nixpkgs.nixlore.dev>
-In-Reply-To: <541950@nixpkgs.nixlore.dev>
-References: <541950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsurface: 6.0.5504 -> 6.0.5576
+Date: Wed, 15 Jul 2026 08:41:10 +0000
+Message-ID: <541633.r4702399319@nixpkgs.nixlore.dev>
+In-Reply-To: <541633@nixpkgs.nixlore.dev>
+References: <541633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541950
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541633#pullrequestreview-4702399319
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 362f7c3865c6de164f4ed981f5b53374d7145995.
+Approved.
+
+Reviewed-by: mguentner <mguentner@users.noreply.github.com>
