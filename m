@@ -1,49 +1,66 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@lelgenio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] material-maker: 1.6 -> 1.7
-Date: Wed, 15 Jul 2026 14:50:17 +0000
-Message-ID: <542259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] material-maker: 1.6 -> 1.7
+Date: Wed, 15 Jul 2026 14:50:18 +0000
+Message-ID: <542259.patch.5379109baf18@nixpkgs.nixlore.dev>
+In-Reply-To: <542259@nixpkgs.nixlore.dev>
+References: <542259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542259/commits/5379109baf185c6ffbff1b5bb8d795bb4b3df665
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed to bump godot to 4.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542259
-base-commit: bd19aeda1956237641d5a79a3d4adc8ad1ef0ef7
+ pkgs/by-name/ma/material-maker/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+index 2fe3edc95452..557f54970743 100644
+--- a/pkgs/by-name/ma/material-maker/package.nix
++++ b/pkgs/by-name/ma/material-maker/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  godot_4_6,
++  godot_4_7,
+   vulkan-headers,
+   vulkan-loader,
+   libx11,
+@@ -15,19 +15,21 @@
+   libxrender,
+   nix-update-script,
+ }:
+-
++let
++  godot = godot_4_7;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "material-maker";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "RodZill4";
+     repo = "material-maker";
+     rev = finalAttrs.version;
+-    hash = "sha256-jSbauK9eXoTW2xjZsipWcPs/8qmK8ztmT+doCgu8zrU=";
++    hash = "sha256-/oBAbdYNfIeNKnv1NGP05Nk5G8gov1yqRsG0jnFMW/Y=";
+   };
+ 
+-  nativeBuildInputs = [ godot_4_6 ];
++  nativeBuildInputs = [ godot ];
+ 
+   buildInputs = [
+     vulkan-headers
+@@ -48,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     export HOME=$TMPDIR
+     mkdir -p "$HOME/.local/share/godot"
+-    ln -s "${godot_4_6.export-templates-bin}/share/godot/export_templates" "$HOME/.local/share/godot/export_templates"
++    ln -s "${godot.export-templates-bin}/share/godot/export_templates" "$HOME/.local/share/godot/export_templates"
+ 
+     mkdir -vp build
+     godot4 -v --headless --export-release 'Linux/X11' build/material-maker
