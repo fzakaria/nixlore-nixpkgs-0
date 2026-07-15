@@ -1,48 +1,43 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/26] cosmic-initial-setup: 1.2.0 -> 1.3.0
-Date: Wed, 15 Jul 2026 04:12:31 +0000
-Message-ID: <542063.patch.ad222515cb5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/26] cosmic-launcher: 1.2.0 -> 1.3.0
+Date: Wed, 15 Jul 2026 04:12:32 +0000
+Message-ID: <542063.patch.bc4822a2edd1@nixpkgs.nixlore.dev>
 In-Reply-To: <542063@nixpkgs.nixlore.dev>
 References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063/commits/ad222515cb5a2bb31ed2d24c4c4209c4578e55a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063/commits/bc4822a2edd1fd5e8b2eecff32d2d0d5982a521a
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-initial-setup/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-launcher/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-index aff99a5238e2..b05d3433d837 100644
---- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
-+++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
-@@ -14,14 +14,14 @@
- }:
+diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
+index 3c3c6922aedc..e9c190e92ea3 100644
+--- a/pkgs/by-name/co/cosmic-launcher/package.nix
++++ b/pkgs/by-name/co/cosmic-launcher/package.nix
+@@ -11,17 +11,17 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-initial-setup";
+   pname = "cosmic-launcher";
 -  version = "1.2.0";
 +  version = "1.3.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-initial-setup";
+     repo = "cosmic-launcher";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-UABqbmbwW2ZBOO7mq16/h0s55VCWRF2yyf/1TaubC88=";
-+    hash = "sha256-bTy/e60nInZCKulsNm9QmgeT6eSLRRCv0D+yP3oTQ1U=";
+-    hash = "sha256-Dy1sOEe/Cb1wyXHETZ5wJt8IcJMGw19OeDGOhuv4kQg=";
++    hash = "sha256-7UqBeyXyttJh620366/kd7RnV0VmP4WCKIKayOT8yEk=";
    };
  
-   postPatch = ''
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "autostart-dst := prefix / 'etc' / 'xdg' / 'autostart' / desktop-entry"
-   '';
+-  cargoHash = "sha256-WnZAPQR8hGGNC5S7hPmcGSMs9HrOw4/wqJR151eIgHY=";
++  cargoHash = "sha256-TCgQ1WMvyqa+YdpUWDPaWzbkQDNX1YEIxqx2M+ENKH0=";
  
--  cargoHash = "sha256-DESnl5NjakU4++Ep6CHxDZzHn+o0Gi0eREpXk5BN5iY=";
-+  cargoHash = "sha256-pQmWdt53G/JJN37jTkGBYb1lfOT6aiwwNXKZGA9Es7w=";
- 
-   buildFeatures = [ "nixos" ];
- 
+   separateDebugInfo = true;
+   __structuredAttrs = true;
