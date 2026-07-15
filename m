@@ -1,36 +1,50 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.seekpath: 2.2.0 -> 2.2.1
-Date: Wed, 15 Jul 2026 11:24:28 +0000
-Message-ID: <542202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.seekpath: 2.2.0 -> 2.2.1
+Date: Wed, 15 Jul 2026 11:24:29 +0000
+Message-ID: <542202.patch.ba67162c8a48@nixpkgs.nixlore.dev>
+In-Reply-To: <542202@nixpkgs.nixlore.dev>
+References: <542202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542202/commits/ba67162c8a4837f6f0604c5c15dfe676f07df451
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates seekpath to 2.2.1 and follows the upstream repository transfer to `materialscloud-org`.
-
-Changelog: https://github.com/materialscloud-org/seekpath/blob/v2.2.1/CHANGELOG.md#v221
-
-Supersedes #502993 by addressing the requested repository-owner change.
-
-## Things done
-
-- [x] Built on x86_64-linux with `nix build .#python3Packages.seekpath`.
-- [x] Package test suite: 76 tests passed; runtime dependency and import checks passed.
-- [x] `nixpkgs-review rev HEAD -b master -p python3Packages.seekpath --no-shell`: 1 package built.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542202
-base-commit: d86d5e157fcfdaa2d9ec0adfbeb32fa179fe89d0
+ pkgs/development/python-modules/seekpath/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/seekpath/default.nix b/pkgs/development/python-modules/seekpath/default.nix
+index 45b2b2eef4a0..e526b3c01bf3 100644
+--- a/pkgs/development/python-modules/seekpath/default.nix
++++ b/pkgs/development/python-modules/seekpath/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "seekpath";
+-  version = "2.2.0";
++  version = "2.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "giovannipizzi";
++    owner = "materialscloud-org";
+     repo = "seekpath";
+     tag = "v${version}";
+-    hash = "sha256-mrutQCSSiiLPt0KEohZeYcQ8aw2Jhy02bEvn6Of8w6U=";
++    hash = "sha256-yz9IX68AmFP8P8uzZMKa4d/pdzbOm0IcQsZMvC7MuSU=";
+   };
+ 
+   env.LC_ALL = "en_US.utf-8";
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Module to obtain and visualize band paths in the Brillouin zone of crystal structures";
+-    homepage = "https://github.com/giovannipizzi/seekpath";
++    homepage = "https://github.com/materialscloud-org/seekpath";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ psyanticy ];
+   };
