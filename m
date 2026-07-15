@@ -1,55 +1,35 @@
-From: "Anntoin" <Anntoin@users.noreply.github.com>
+From: =?utf-8?q?Annt=C3=B3in_Wilkinson?= <anntoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keymapper: 5.3.1 -> 5.6.0
-Date: Wed, 15 Jul 2026 21:05:03 +0000
-Message-ID: <542364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add anntoin
+Date: Wed, 15 Jul 2026 21:05:04 +0000
+Message-ID: <542364.patch.e5d790afb343@nixpkgs.nixlore.dev>
+In-Reply-To: <542364@nixpkgs.nixlore.dev>
+References: <542364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542364/commits/e5d790afb3439380bfa5eec6ca2fead714d00f78
 X-GitHub-Login: Anntoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Update keymapper from 5.3.1 to 5.6.0. Add anntoin as maintainer.
-
-Changelog: https://github.com/houmain/keymapper/blob/5.6.0/CHANGELOG.md
-
-Notable changes across 5.3.2 → 5.6.0:
-- **5.6.0**: Timeouts in input expressions with `?` prefix (#372); tray menu sync fix on Linux (#370)
-- **5.5.1**: xwayland detection robustness, tray icon fixes, keymapperd reconnection fix
-- **5.5.0**: Mouse support on macOS (#228); `keymapperctl --type-stdin` (#356); action limit raised to 1024
-- **5.4.2**: `keymapperctl --wait` timeout fix (#355)
-- **5.4.1**: `Any` expression fix, empty string comparison fixes
-- **5.4.0**: (see changelog)
-- **5.3.2**: Concurrent output fix, empty strings in context filters
-
-## Checklist
-
-- [x] Tested using sandboxing
-- [x] Built on platform(s): x86_64-linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Meets Nixpkgs contribution standards
-
-## nixpkgs-review
-
-```
-1 package built:
-keymapper
-```
-
-No broken dependents (keymapper is a leaf package).
-
-## Additional notes
-
-- `nix-build -A keymapper` succeeds
-- All three binaries (`keymapper`, `keymapperctl`, `keymapperd`) execute correctly
-- `nix fmt` passes clean
-- No existing NixOS tests for this package
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542364
-base-commit: ad7ce0fdb67ca4a7c47aed9319c7430b70d62b03
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7667360d7624..3d8066162237 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1948,6 +1948,12 @@
+     githubId = 51257127;
+     name = "anntnzrb";
+   };
++  anntoin = {
++    email = "anntoin@gmail.com";
++    github = "Anntoin";
++    githubId = 3289027;
++    name = "Anntóin Wilkinson";
++  };
+   anoa = {
+     matrix = "@andrewm:amorgan.xyz";
+     email = "andrew@amorgan.xyz";
