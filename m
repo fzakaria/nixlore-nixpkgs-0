@@ -1,42 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ohorsey" <ohorsey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bumble: 0.0.232 -> 0.0.233
-Date: Wed, 15 Jul 2026 19:55:53 +0000
-Message-ID: <542341.patch.773d9fcd72dd@nixpkgs.nixlore.dev>
-In-Reply-To: <542341@nixpkgs.nixlore.dev>
-References: <542341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs/tmux: fix newSession option
+Date: Wed, 15 Jul 2026 19:59:35 +0000
+Message-ID: <542324.c4984755369@nixpkgs.nixlore.dev>
+In-Reply-To: <542324@nixpkgs.nixlore.dev>
+References: <542324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542341/commits/773d9fcd72dd9d49d37f146decb34ef2f99787f5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542324#issuecomment-4984755369
+X-GitHub-Login: ohorsey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/bumble/compare/v0.0.232...v0.0.233
+NP!  I just got tired of tmux constantly spawning extraneous sessions.  My core issue is that as it stands newSession doesn't do what the current description says.  It never appends to any session, it just keeps iterating upwards.
 
-Changelog: https://github.com/google/bumble/releases/tag/v0.0.233
----
- pkgs/development/python-modules/bumble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+My optimal outcome is entering 'tmux' attaches to any current local tmux session, starting a new one if there aren't any available.
 
-diff --git a/pkgs/development/python-modules/bumble/default.nix b/pkgs/development/python-modules/bumble/default.nix
-index b19ce91259b4..6f4e267702ab 100644
---- a/pkgs/development/python-modules/bumble/default.nix
-+++ b/pkgs/development/python-modules/bumble/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "bumble";
--  version = "0.0.232";
-+  version = "0.0.233";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "bumble";
-     tag = "v${version}";
--    hash = "sha256-NT8WNfkYHorjNfsZWry63Uuxk7zyOQDOHTqxZxJNypI=";
-+    hash = "sha256-WTikxDp+V+H2RPN+myWg+CRgqncJY5v3zhwotfa8CCU=";
-   };
- 
-   build-system = [
+Can you confirm that ~/.config/tmux/tmux.conf only contains one line starting with 'new-session', and that line terminates after "new-session -A", prior to opening a new terminal window and running 'tmux' ?
