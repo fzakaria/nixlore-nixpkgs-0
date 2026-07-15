@@ -1,47 +1,33 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 2.1.10 -> 2.1.11
-Date: Wed, 15 Jul 2026 12:55:35 +0000
-Message-ID: <542225.c4980803743@nixpkgs.nixlore.dev>
-In-Reply-To: <542225@nixpkgs.nixlore.dev>
-References: <542225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 15.0.4 -> 15.0.5
+Date: Wed, 15 Jul 2026 12:59:02 +0000
+Message-ID: <542224.c4980834743@nixpkgs.nixlore.dev>
+In-Reply-To: <542224@nixpkgs.nixlore.dev>
+References: <542224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542225#issuecomment-4980803743
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542224#issuecomment-4980834743
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#542225](https://github.com/NixOS/nixpkgs/pull/542225)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1fb44f6`](https://github.com/Defelo/nixpkgs-review-gha/commit/1fb44f6d73990b9df0733c1ab6be28ee8d8860ed))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 542225`
-Commit: [`b8145bbead06fe509c12bd79f68af8981dae1461`](https://github.com/NixOS/nixpkgs/commit/b8145bbead06fe509c12bd79f68af8981dae1461) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8145bbead06fe509c12bd79f68af8981dae1461..pull/542225/head))
-Merge: [`1a36547960f1361c1c7b0cafe3799881959a06b5`](https://github.com/NixOS/nixpkgs/commit/1a36547960f1361c1c7b0cafe3799881959a06b5)
-
-Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/29416220702/attempts/1
+Command: `nixpkgs-review pr 542224 --additional-package nixosTests.forgejo`
+Commit: `31833bb654f2778f8de6b78ebce5c25aed5e4c63`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 tests built:
 
-- beads
-- dolt
+- nixosTests.forgejo.mysql
+- nixosTests.forgejo.postgres
+- nixosTests.forgejo.sqlite3
 
----
-### `aarch64-linux`
+  :white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- beads
-- dolt
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- beads
-- dolt
+- forgejo (forgejo-lts)
