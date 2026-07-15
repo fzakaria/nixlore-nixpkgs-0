@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 261 -> 261.1
-Date: Wed, 15 Jul 2026 05:16:38 +0000
-Message-ID: <540623.c4977107571@nixpkgs.nixlore.dev>
-In-Reply-To: <540623@nixpkgs.nixlore.dev>
-References: <540623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/graphical-desktop: remove empty X11 keyboard options
+Date: Wed, 15 Jul 2026 05:25:20 +0000
+Message-ID: <540827.c4977156485@nixpkgs.nixlore.dev>
+In-Reply-To: <540827@nixpkgs.nixlore.dev>
+References: <540827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540623#issuecomment-4977107571
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540827#issuecomment-4977156485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the faulty logic did exist in the 261 version, but the issue was about preserving the length of the version number, which 222 happens to do with 261 but not 261.1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7235
