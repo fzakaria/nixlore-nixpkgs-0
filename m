@@ -1,28 +1,16 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: Default-disable AltiVec with powerpc64-linux LLVM
-Date: Wed, 15 Jul 2026 20:52:40 +0000
-Message-ID: <542358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: Default-disable AltiVec with powerpc64-linux LLVM
+Date: Wed, 15 Jul 2026 20:52:41 +0000
+Message-ID: <542358.patch.57f55719d4f5@nixpkgs.nixlore.dev>
+In-Reply-To: <542358@nixpkgs.nixlore.dev>
+References: <542358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542358/commits/57f55719d4f5ead2e1f1d5ebf3df31d6eaaf5685
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Closes #517759 (which is one example of a project being unhappy with the current state of things)
-
-On my Nixpkgs branch with various ppc64 PRs cherry-picked, this fixes `webkitgtk_6_0` when built on hardware (with a plethora of other PRs for software built along the way…). Cross fails in other places rn (at least `libgudev`, needs #528844).
-
-Also built another minimal ISO with this (and other submitted PRs) applied, and everything builds and boots fine.
-
-https://github.com/user-attachments/assets/695e427e-97ec-45ea-adbc-55f156313edf
-
-(yes, this CPU happens to have AltiVec, but other CPUs don't)
-
-Hope this is acceptable for a review…
-
----
 
 GCC is very conservative about enabling AltiVec. The default target has it disabled, and it requires either:
 
@@ -34,42 +22,28 @@ LLVM default-enables AltiVec, and has it marked as supported on CPUs that histor
 Inconsistency aside, this leads to issues when building things with Clang that do not expect just AltiVec to be enabled, like webkitgtk.
 
 To make things more consistent, if no gcc.cpu is configured, pass -mno-altivec to Clang.
-
-Alternatively, we'd have to patch all packaged LLVM versions…
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (no change)
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux (native)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542358
-base-commit: 338c31e07a9a50729d1206c95ceb2c37333d4594
+ pkgs/build-support/cc-wrapper/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index bf079f1b0e53..4d94cac369f6 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -370,7 +370,15 @@ let
+     # Aarch64 uses TLSDESC by default and the option is completely ignored (at least on LLVM).
+     # TODO: Enable by default in GCC via --with-tls since https://gcc.gnu.org/cgit/gcc/commit/?id=96a291c4bb0b8a00b0a125e6a60f60072ffe53a7 (GCC 16).
+     # No equivalent build-time option for LLVM yet.
+-    ++ optional (tlsDialect != null) "-mtls-dialect=${tlsDialect}";
++    ++ optional (tlsDialect != null) "-mtls-dialect=${tlsDialect}"
++    # LLVM default-enables AltiVec for powerpc64, and for many CPU targets that didn't actually have it.
++    # https://github.com/llvm/llvm-project/blob/40977001fcb190a509897aee592819cdd7e83740/llvm/lib/Target/PowerPC/PPC.td#L791-L796
++    # GCC is more conservative: Requires selecting POWER7 or higher for auto-enable, or opting into it on older ones.
++    # If no CPU is specified, disable AltiVec like GCC does.
++    # TODO: Specify CPU + AltiVec preference?
++    ++ optional (
++      (targetPlatform.isPower64 && targetPlatform.isBigEndian) && isClang && !(targetPlatform ? gcc.cpu)
++    ) "-mno-altivec";
+ 
+   defaultHardeningFlags = bintools.defaultHardeningFlags or [ ];
+ 
