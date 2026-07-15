@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 2025092700 -> 2026071500
-Date: Sun, 05 Jul 2026 21:04:15 +0000
-Message-ID: <461111.c4887585575@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 09:46:42 +0000
+Message-ID: <461111.c4979198799@nixpkgs.nixlore.dev>
 In-Reply-To: <461111@nixpkgs.nixlore.dev>
 References: <461111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461111#issuecomment-4887585575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461111#issuecomment-4979198799
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for graphene-hardened-malloc is: https://github.com/GrapheneOS/har
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/GrapheneOS/hardened_malloc/compare/2025092700...2026062800)
+- [Compare changes on GitHub](https://github.com/GrapheneOS/hardened_malloc/compare/2025092700...2026071100)
 
 ###### Impact
 
@@ -35,7 +35,7 @@ meta.homepage for graphene-hardened-malloc is: https://github.com/GrapheneOS/har
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 2026062800 in filename of file in /nix/store/lhai2xc9px9klnv91q1bq77821dzcabp-graphene-hardened-malloc-2026062800
+- found 2026071100 in filename of file in /nix/store/5x7y2965v931g9dg696wbva4jpbipym8-graphene-hardened-malloc-2026071100
 
 ---
 
@@ -54,7 +54,7 @@ graphene-hardened-malloc
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/lhai2xc9px9klnv91q1bq77821dzcabp-graphene-hardened-malloc-2026062800 \
+nix-store -r /nix/store/5x7y2965v931g9dg696wbva4jpbipym8-graphene-hardened-malloc-2026071100 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A graphene-hardened-malloc https://github.com/r-ryantm/nixpkgs/archive/dd59dea977ea4045195aa2a32d9534c544c165e7.tar.gz
+nix-build -A graphene-hardened-malloc https://github.com/r-ryantm/nixpkgs/archive/8a56235dde4b5dce1292b3cca23f7fb480f0eae0.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/dd59dea977ea4045195aa2a32d9534c544c165e7#graphene-hardened-malloc
+nix build github:r-ryantm/nixpkgs/8a56235dde4b5dce1292b3cca23f7fb480f0eae0#graphene-hardened-malloc
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/lhai2xc9px9klnv91q1bq77821dzcabp-graphene-hardened-malloc-2026062800
-ls -la /nix/store/lhai2xc9px9klnv91q1bq77821dzcabp-graphene-hardened-malloc-2026062800/bin
+ls -la /nix/store/5x7y2965v931g9dg696wbva4jpbipym8-graphene-hardened-malloc-2026071100
+ls -la /nix/store/5x7y2965v931g9dg696wbva4jpbipym8-graphene-hardened-malloc-2026071100/bin
 ```
 ---
 
@@ -93,7 +93,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `dd59dea977ea4045195aa2a32d9534c544c165e7`
+Commit: `8a56235dde4b5dce1292b3cca23f7fb480f0eae0`
 
 ---
 ### `x86_64-linux`
