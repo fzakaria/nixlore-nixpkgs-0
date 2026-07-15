@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] generate-answer-file: init at 2.2
-Date: Thu, 09 Jul 2026 13:50:26 +0000
-Message-ID: <489390.rc3552107325@nixpkgs.nixlore.dev>
-In-Reply-To: <489390.rc2793683809@nixpkgs.nixlore.dev>
-References: <489390@nixpkgs.nixlore.dev> <489390.rc2793683809@nixpkgs.nixlore.dev>
+Subject: Re: ungoogled-chromium: missing chinese chars
+Date: Wed, 15 Jul 2026 11:24:39 +0000
+Message-ID: <489088.c4979983677@nixpkgs.nixlore.dev>
+In-Reply-To: <489088@nixpkgs.nixlore.dev>
+References: <489088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489390#discussion_r3552107325
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489088#issuecomment-4979983677
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/generate-answer-file/package.nix b/pkgs/by-name/ge/generate-answer-file/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  combinePackages = dotnetCorePackages.combinePackages [
-> +    sdk_8_0
-> +    sdk_9_0
-> +  ];
-> +
-> +  version = "2.2";
-> +in
-> +buildDotnetModule {
-
-This should still be done. Right now the version is repeated in `version` and `src.rev` which is suboptimal.
+I believe this has been fixed for all chromium derivatives in #521738. If not, feel free to reopen this issue.
