@@ -1,38 +1,26 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switch-to-configuration-ng: Die less
-Date: Wed, 15 Jul 2026 12:10:08 +0000
-Message-ID: <542218.patch.d3b3cf523e00@nixpkgs.nixlore.dev>
-In-Reply-To: <542218@nixpkgs.nixlore.dev>
-References: <542218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dbf: migrate to pyproject
+Date: Wed, 15 Jul 2026 12:10:22 +0000
+Message-ID: <542077.rc3587088372@nixpkgs.nixlore.dev>
+In-Reply-To: <542077.patch.958b882e67d0@nixpkgs.nixlore.dev>
+References: <542077@nixpkgs.nixlore.dev> <542077.patch.958b882e67d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542218/commits/d3b3cf523e000a55f8be048d987a49c155efd320
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542077#discussion_r3587088372
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is horrible when logind fails (for any reason) and the services
-that were stopped already do not get started anymore because stc-ng
-died. This replaces the die() with the exit code so regular tooling
-should pick up that something failed without the catastrophic events of
-services like sshd not running.
+> diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
 
-(cherry picked from commit 309086ac7cb1b574c2fa54cc7ab2b622fced6a37)
----
- pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We can replace the `checkPhase` with this:
+```suggestion
+  nativeCheckInputs = [ pytestCheckHook ];
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-index 6dd05161628f..2d582a7d479c 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/main.rs
-@@ -2381,7 +2381,7 @@ won't take effect until you reboot the system.
-     match logind.list_users() {
-         Err(err) => {
-             eprintln!("Unable to list users with logind: {err}");
--            die();
-+            exit_code = 4;
-         }
-         Ok(users) => {
-             for (uid, name, user_dbus_path) in users {
+  enabledTestPaths = [ "dbf/test.py" ];
+
+  preCheck = ''
+    sed -i '10itempdir = tempfile.mkdtemp()' dbf/test.py
+  '';
+```
