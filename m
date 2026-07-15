@@ -1,49 +1,59 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.user-agents: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:05:41 +0000
-Message-ID: <542079.patch.6a6c65e3ccb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.user-agents: modernize
+Date: Wed, 15 Jul 2026 05:05:42 +0000
+Message-ID: <542079.patch.d2c83d7c51d2@nixpkgs.nixlore.dev>
 In-Reply-To: <542079@nixpkgs.nixlore.dev>
 References: <542079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542079/commits/6a6c65e3ccb665b64e4a528206c72ff2fb1cf41e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542079/commits/d2c83d7c51d2885e9c1660e236e7532bd44de89f
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/user-agents/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/user-agents/default.nix           | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/user-agents/default.nix b/pkgs/development/python-modules/user-agents/default.nix
-index 072c3185b234..7945a349b167 100644
+index 7945a349b167..4695bdb13acc 100644
 --- a/pkgs/development/python-modules/user-agents/default.nix
 +++ b/pkgs/development/python-modules/user-agents/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
+@@ -6,23 +6,27 @@
    ua-parser,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "user-agents";
    version = "2.2.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    # PyPI is missing devices.json
    src = fetchFromGitHub {
-@@ -18,7 +19,9 @@ buildPythonPackage rec {
-     sha256 = "0pcbjqj21c2ixhl414bh2h8khi8y1igzfpkyqwan1pakix0lq45a";
+     owner = "selwin";
+     repo = "python-user-agents";
+-    rev = "v${version}";
+-    sha256 = "0pcbjqj21c2ixhl414bh2h8khi8y1igzfpkyqwan1pakix0lq45a";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qhBMQY9T3WAVx35e918MHkU4ERRwkUAo7FGwICSWi10=";
    };
  
--  propagatedBuildInputs = [ ua-parser ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ ua-parser ];
+   build-system = [ setuptools ];
  
+   dependencies = [ ua-parser ];
+ 
++  pythonImportsCheck = [ "user_agents" ];
++
    meta = {
      description = "Python library to identify devices by parsing user agent strings";
+     homepage = "https://github.com/selwin/python-user-agents";
+@@ -30,4 +34,4 @@ buildPythonPackage rec {
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
