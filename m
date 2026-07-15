@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] vikunja: Set version metadata at build time
-Date: Wed, 15 Jul 2026 01:19:16 +0000
-Message-ID: <542024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vikunja: Set version metadata at build time
+Date: Wed, 15 Jul 2026 01:19:17 +0000
+Message-ID: <542024.patch.dc1b74336895@nixpkgs.nixlore.dev>
+In-Reply-To: <542024@nixpkgs.nixlore.dev>
+References: <542024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542024/commits/dc1b74336895c362b47eacbdea8813f6e6fa9983
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541650.
+Otherwise About modal shows the frontend version as "dev".
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex gpt-5.6-sol high
+(cherry picked from commit 962708f17c4aef6598e0651c534d3e9d05849461)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542024
-base-commit: 5113a96ca81038990528f6791b240c29e82279f1
+ pkgs/by-name/vi/vikunja/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index 0f1bbf22d5f6..5d0aa4dcef05 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -47,6 +47,11 @@ let
+       pnpm_10
+     ];
+ 
++    postPatch = ''
++      substituteInPlace src/version.json \
++        --replace-fail '"dev"' '"${finalAttrs.version}"'
++    '';
++
+     doCheck = true;
+ 
+     postBuild = ''
