@@ -1,51 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bean-add: fix version scheme
-Date: Wed, 15 Jul 2026 23:37:58 +0000
-Message-ID: <542405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bean-add: fix version scheme
+Date: Wed, 15 Jul 2026 23:37:59 +0000
+Message-ID: <542405.patch.2f52c1f99122@nixpkgs.nixlore.dev>
+In-Reply-To: <542405@nixpkgs.nixlore.dev>
+References: <542405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542405/commits/2f52c1f991222d59d667f19889513e3aa78fc0ec
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/541820
-
-There is no version anywhere within the upstream repo
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542405
-base-commit: d4a57f162b50db6d7e49580a772ccbdb3a1605a4
+ pkgs/applications/office/beancount/bean-add.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
+index e3e80e2cbef5..ca6203a771fd 100644
+--- a/pkgs/applications/office/beancount/bean-add.nix
++++ b/pkgs/applications/office/beancount/bean-add.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "bean-add";
+-  version = "unstable-2018-01-08";
++  version = "0-unstable-2018-01-08";
+ 
+   src = fetchFromGitHub {
+     owner = "simon-v";
