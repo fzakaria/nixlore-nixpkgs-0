@@ -1,40 +1,35 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ivpn-service: 3.15.6 -> 3.15.13
-Date: Wed, 15 Jul 2026 17:29:03 +0000
-Message-ID: <542306.patch.bcc95dfe4b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ivpn: 3.15.6 -> 3.15.13
+Date: Wed, 15 Jul 2026 17:29:04 +0000
+Message-ID: <542306.patch.b34dd15c6a79@nixpkgs.nixlore.dev>
 In-Reply-To: <542306@nixpkgs.nixlore.dev>
 References: <542306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542306/commits/bcc95dfe4b8d71eaf6bb136d36a421ff8846d98c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542306/commits/b34dd15c6a7980a204825a71d1449d1a78d1508e
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/iv/ivpn-service/package.nix | 37 +++---------------------
- 1 file changed, 4 insertions(+), 33 deletions(-)
+ pkgs/by-name/iv/ivpn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
-index f318607f304c..7eae387ebe1a 100644
---- a/pkgs/by-name/iv/ivpn-service/package.nix
-+++ b/pkgs/by-name/iv/ivpn-service/package.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/by-name/iv/ivpn/package.nix b/pkgs/by-name/iv/ivpn/package.nix
+index 1667c623677c..bd802836e0cc 100644
+--- a/pkgs/by-name/iv/ivpn/package.nix
++++ b/pkgs/by-name/iv/ivpn/package.nix
+@@ -7,7 +7,7 @@
  }:
  buildGoModule (finalAttrs: {
-   pname = "ivpn-service";
+   pname = "ivpn";
 -  version = "3.15.6";
 +  version = "3.15.13";
  
-   buildInputs = [
-     wirelesstools
--    (finalAttrs.passthru.liboqs)
-+    liboqs
-   ];
-   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ wirelesstools ];
  
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+@@ -15,13 +15,13 @@ buildGoModule (finalAttrs: {
      owner = "ivpn";
      repo = "desktop-app";
      tag = "v${finalAttrs.version}";
@@ -42,49 +37,11 @@ index f318607f304c..7eae387ebe1a 100644
 +    hash = "sha256-F5MhJ09ioqL4Xf4r2cdXUKmkK8ebj/qRFWfxKuodH3k=";
    };
  
-   strictDeps = true;
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
  
-   modRoot = "daemon";
-   subPackages = [ "." ];
--  vendorHash = "sha256-YDvZVmResoieSBIp/yuZDvI9GSz3M6Bi5KksHOljuR0=";
-+  vendorHash = "sha256-tygPc2hyKfiA3mTOlQMi97Zd/Ka1AtYbZqYOTmHZISA=";
+   modRoot = "cli";
+-  vendorHash = "sha256-Qm3OZq3W8GyfkYP674Jzse7wDPWgXfc0bi8ZpYl4T1I=";
++  vendorHash = "sha256-Q3CbeKrenZr1kGFhSrXW7dcnn3iGKWhWO2qofqAFwgk=";
  
    proxyVendor = true; # .c file
  
-@@ -108,35 +108,6 @@ buildGoModule (finalAttrs: {
-       }
-   '';
- 
--  # IVPN pins this to an older incompatible version, so we vendor it at that
--  # Lives in passthru so end-users can override it
--  passthru.liboqs = liboqs.overrideAttrs (
--    final: prev: {
--      version = "0.10.0";
--      src = fetchFromGitHub {
--        owner = "open-quantum-safe";
--        repo = "liboqs";
--        tag = "${final.version}";
--        hash = "sha256-BFDa5NUr02lFPcT4Hnb2rjGAi+2cXvh1SHLfqX/zLlI=";
--      };
--      # the main derivations patches don't apply onto the older version
--      patches = [ ];
--      # manually do what the main derivations pkg-config patch does (unbreak invalid path)
--      postPatch = ''
--        substituteInPlace src/liboqs.pc.in \
--          --replace-fail 'libdir=''${prefix}/@CMAKE_INSTALL_LIBDIR@' \
--          'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
--          --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' \
--          'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
--      '';
--      # This matches IVPNs build script at $src/daemon/References/common/kem-helper/build.sh
--      cmakeFlags = (prev.cmakeFlags or [ ]) ++ [
--        "-DOQS_USE_OPENSSL=OFF"
--        "-DOQS_MINIMAL_BUILD=KEM_kyber_1024;KEM_classic_mceliece_348864"
--      ];
--    }
--  );
--
-   meta = {
-     description = "Official IVPN Desktop app service daemon";
-     homepage = "https://www.ivpn.net/apps";
