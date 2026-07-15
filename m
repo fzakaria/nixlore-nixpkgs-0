@@ -1,15 +1,15 @@
-From: "syntheit" <syntheit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windscribe: init at 2.23.12
-Date: Tue, 14 Jul 2026 23:34:14 +0000
-Message-ID: <507477.c4975054248@nixpkgs.nixlore.dev>
-In-Reply-To: <507477@nixpkgs.nixlore.dev>
-References: <507477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpmml-evaluator: init at 1.7.7
+Date: Wed, 15 Jul 2026 18:54:00 +0000
+Message-ID: <507555.merged.1784141640@nixpkgs.nixlore.dev>
+In-Reply-To: <507555@nixpkgs.nixlore.dev>
+References: <507555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507477#issuecomment-4975054248
-X-GitHub-Login: syntheit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507555
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the long delay everyone, life's been busy, @SuperSandro2000 I addressed everything you mentioned + bumped to the latest version, do you mind giving this another look through when you have the chance? Thank you
+Merged into master as 95b616e4e1cb36090b83e75b754abf09b16759a7.
