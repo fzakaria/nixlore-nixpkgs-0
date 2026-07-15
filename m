@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoprefixer: 10.5.0 -> 10.5.3
-Date: Wed, 15 Jul 2026 19:31:23 +0000
-Message-ID: <542069.r4707499276@nixpkgs.nixlore.dev>
-In-Reply-To: <542069@nixpkgs.nixlore.dev>
-References: <542069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui: 1.5.1 -> 1.5.2
+Date: Wed, 15 Jul 2026 19:32:53 +0000
+Message-ID: <542090.r4707508397@nixpkgs.nixlore.dev>
+In-Reply-To: <542090@nixpkgs.nixlore.dev>
+References: <542090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542069#pullrequestreview-4707499276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542090#pullrequestreview-4707508397
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
