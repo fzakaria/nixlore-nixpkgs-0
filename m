@@ -1,65 +1,30 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ansible-vault: 2.1.0 -> 4.1.0
-Date: Wed, 15 Jul 2026 10:12:48 +0000
-Message-ID: <542178.c4979415751@nixpkgs.nixlore.dev>
-In-Reply-To: <542178@nixpkgs.nixlore.dev>
-References: <542178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gotenberg: 8.33.0 -> 8.34.0
+Date: Wed, 15 Jul 2026 10:16:26 +0000
+Message-ID: <542183.c4979444848@nixpkgs.nixlore.dev>
+In-Reply-To: <542183@nixpkgs.nixlore.dev>
+References: <542183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542178#issuecomment-4979415751
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542183#issuecomment-4979444848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@MiniHarinn wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 542178`
-Commit: [`f7b42cafc617a6a20794d0030b027f2fbc935694`](https://github.com/NixOS/nixpkgs/commit/f7b42cafc617a6a20794d0030b027f2fbc935694) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7b42cafc617a6a20794d0030b027f2fbc935694..pull/542178/head))
-Merge: [`fff69bcbc81de7ed63aead5527aa983a52853065`](https://github.com/NixOS/nixpkgs/commit/fff69bcbc81de7ed63aead5527aa983a52853065)
-
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/29406461300/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- btcli (python314Packages.bittensor-cli)
-- python313Packages.ansible-vault
-- python313Packages.bittensor
-- python313Packages.bittensor-cli
-- python313Packages.bittensor-wallet
-- python314Packages.ansible-vault
-- python314Packages.bittensor
-- python314Packages.bittensor-wallet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- btcli (python314Packages.bittensor-cli)
-- python313Packages.ansible-vault
-- python313Packages.bittensor
-- python313Packages.bittensor-cli
-- python313Packages.bittensor-wallet
-- python314Packages.ansible-vault
-- python314Packages.bittensor
-- python314Packages.bittensor-wallet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- btcli (python314Packages.bittensor-cli)
-- python313Packages.ansible-vault
-- python313Packages.bittensor
-- python313Packages.bittensor-cli
-- python313Packages.bittensor-wallet
-- python314Packages.ansible-vault
-- python314Packages.bittensor
-- python314Packages.bittensor-wallet
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
