@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtiofsd: 1.13.3 -> 1.14.0
-Date: Wed, 15 Jul 2026 11:58:19 +0000
-Message-ID: <539115.merged.1784116699@nixpkgs.nixlore.dev>
-In-Reply-To: <539115@nixpkgs.nixlore.dev>
-References: <539115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: Use null for IMAGE_VERSION
+Date: Wed, 15 Jul 2026 13:30:40 +0000
+Message-ID: <539257.c4981137817@nixpkgs.nixlore.dev>
+In-Reply-To: <539257@nixpkgs.nixlore.dev>
+References: <539257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539115
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539257#issuecomment-4981137817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdcdca044b1739e848737a5d45075f06feeb494f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7241
