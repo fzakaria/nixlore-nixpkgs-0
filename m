@@ -1,98 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.26.4 -> 1.27
-Date: Wed, 15 Jul 2026 20:26:00 +0000
-Message-ID: <542345.patch.d48770d8ab5e@nixpkgs.nixlore.dev>
-In-Reply-To: <542345@nixpkgs.nixlore.dev>
-References: <542345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.jaraco-test: 5.6.0 -> 5.7.0
+Date: Wed, 15 Jul 2026 20:27:21 +0000
+Message-ID: <542346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542345/commits/d48770d8ab5e1e6d9c7987eea8f791dd018d186f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542346
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.27.0
-Diff: https://github.com/go-gitea/gitea/compare/v1.26.4...v1.27.0
-(cherry picked from commit bd73e09597f5ea15382d270ab28093d627203e01)
----
- pkgs/by-name/gi/gitea/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Diff: https://github.com/jaraco/jaraco.test/compare/v5.6.0...v5.7.0
 
-diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index dfae5dbc37ec..1191c645692f 100644
---- a/pkgs/by-name/gi/gitea/package.nix
-+++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -13,14 +13,14 @@
-   openssh,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_10,
-+  pnpm_11,
-   stdenv,
-   sqliteSupport ? true,
-   nixosTests,
- }:
- 
- let
--  pnpm = pnpm_10;
-+  pnpm = pnpm_11;
- 
-   frontend = stdenv.mkDerivation (finalAttrs: {
-     pname = "gitea-frontend";
-@@ -30,7 +30,7 @@ let
-       inherit (finalAttrs) pname version src;
-       inherit pnpm;
-       fetcherVersion = 4;
--      hash = "sha256-FroVRhNzCLtbW9Z0s6xr4l0mIX+hY4KOomZAhPILWlY=";
-+      hash = "sha256-VAXSj+AYV6uEdCAD/sEzeydqn4cqNL+ITfrGq41jaLI=";
-     };
- 
-     nativeBuildInputs = [
-@@ -53,18 +53,18 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "gitea";
--  version = "1.26.4";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xfLhiQMygYKgSMrvmH2V/LIMeaA4ovOeUDT4RUwhvgo=";
-+    hash = "sha256-Pn1V4U43d4lTKRO7AftgKDDWls2z+3IeZgPBaKZlbow=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-VyzfBZnxnubNIdf+xwLav4W4DgapcLLKN1aKrZ9NbDg=";
-+  vendorHash = "sha256-YRBMGWKIZgMxOXaXG2bIBj1XzkhSwiMyfRy+yQGw+Bo=";
- 
-   outputs = [
-     "out"
-@@ -79,14 +79,14 @@ buildGoModule (finalAttrs: {
-   overrideModAttrs = _: {
-     postPatch = ''
-       substituteInPlace go.mod \
--        --replace-fail "go 1.26.3" "go 1.26"
-+        --replace-fail "go 1.26.4" "go 1.26.0"
-     '';
-   };
- 
-   postPatch = ''
-     substituteInPlace modules/setting/server.go --subst-var data
-     substituteInPlace go.mod \
--      --replace-fail "go 1.26.3" "go 1.26"
-+      --replace-fail "go 1.26.4" "go 1.26.0"
-   '';
- 
-   subPackages = [ "." ];
-@@ -112,6 +112,7 @@ buildGoModule (finalAttrs: {
-     mkdir -p $out
-     cp -R ./options/locale $out/locale
- 
-+    mv $out/bin/gitea{.dev,}
-     wrapProgram $out/bin/gitea \
-       --prefix PATH : ${
-         lib.makeBinPath [
+Changelog: https://github.com/jaraco/jaraco.test/blob/v5.7.0/NEWS.rst
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542346
+base-commit: a1c5f6dcc50a0d481afb715eb0a17d3e11d7e000
