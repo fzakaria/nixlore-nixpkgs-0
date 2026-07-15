@@ -1,42 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.13.1 -> 2.13.2
-Date: Wed, 15 Jul 2026 07:02:35 +0000
-Message-ID: <542108.c4977799747@nixpkgs.nixlore.dev>
-In-Reply-To: <542108@nixpkgs.nixlore.dev>
-References: <542108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_dovi-tool:_2.3.2_=E2=86=92_2.3.3?=
+Date: Wed, 15 Jul 2026 07:02:55 +0000
+Message-ID: <542114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542108#issuecomment-4977799747
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542114
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/quietvoid/dovi_tool/releases/tag/2.3.3
+Commits: https://github.com/quietvoid/dovi_tool/compare/2.3.2...2.3.3
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8edbb88`](https://github.com/Defelo/nixpkgs-review-gha/commit/8edbb886bee84e2771f1a6de42bcc059e058fdcb))
+## Things done
 
-Command: `nixpkgs-review pr 542108`
-Commit: [`b5910857f79a37593ff0789cf5af43988c13ec34`](https://github.com/NixOS/nixpkgs/commit/b5910857f79a37593ff0789cf5af43988c13ec34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5910857f79a37593ff0789cf5af43988c13ec34..pull/542108/head))
-Merge: [`9c569878c9b8a5531f288b9cb9eddde4d5b987b8`](https://github.com/NixOS/nixpkgs/commit/9c569878c9b8a5531f288b9cb9eddde4d5b987b8)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @Br1ght0ne (12615679)
-Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/29395661126/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- zennotes-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zennotes-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zennotes-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/542114
+base-commit: c291d32f05c83765311498ce6fa6bc51c2a30fad
