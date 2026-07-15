@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
-Date: Wed, 15 Jul 2026 07:40:17 +0000
-Message-ID: <539946.c4978069503@nixpkgs.nixlore.dev>
-In-Reply-To: <539946@nixpkgs.nixlore.dev>
-References: <539946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: fix runtime error on aarch64
+Date: Wed, 15 Jul 2026 08:02:47 +0000
+Message-ID: <539708.merged.1784102567@nixpkgs.nixlore.dev>
+In-Reply-To: <539708@nixpkgs.nixlore.dev>
+References: <539708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#issuecomment-4978069503
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539708
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7237
+Merged into master as 29a76b8c0eb0fdaaf31ccc6dc41b6b2723608204.
