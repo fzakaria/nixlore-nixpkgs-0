@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mbwilding" <mbwilding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-r: 1.2.0 -> 1.3.0
-Date: Tue, 14 Jul 2026 22:16:17 +0000
-Message-ID: <533388.merged.1784067377@nixpkgs.nixlore.dev>
-In-Reply-To: <533388@nixpkgs.nixlore.dev>
-References: <533388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mbwilding packages: init dtctl, github-copilot, open-ecc, power-platform-toolbox, steam-achievement-manager
+Date: Wed, 15 Jul 2026 00:49:27 +0000
+Message-ID: <533232.closed.1784076567@nixpkgs.nixlore.dev>
+In-Reply-To: <533232@nixpkgs.nixlore.dev>
+References: <533232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533388
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533232
+X-GitHub-Login: mbwilding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6846e0a2ca5f1d66c99883871e401a0912f1e685.
+Closed without merging.
