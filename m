@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.paho-mqtt: regenerate certificates for tests
-Date: Wed, 15 Jul 2026 08:05:22 +0000
-Message-ID: <541855.c4978268464@nixpkgs.nixlore.dev>
-In-Reply-To: <541855@nixpkgs.nixlore.dev>
-References: <541855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: fix riscv cross-compilation
+Date: Wed, 15 Jul 2026 08:07:48 +0000
+Message-ID: <541598.c4978286978@nixpkgs.nixlore.dev>
+In-Reply-To: <541598@nixpkgs.nixlore.dev>
+References: <541598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4978268464
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541598#issuecomment-4978286978
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More precisely this particular failure
-> XFAIL tests/lib/test_03_publish_fill_inflight.py::test_03_publish_fill_inflight
+> Only if you have time, can you check whether this is also fixing etlegacy ?
 
-seems unaffected by this PR, and this PR caused a rebuild which caused this failure to materialize on Hydra.  (apparently it's also some impurity)
+i'll have a look :)
