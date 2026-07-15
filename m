@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: 0.113.1 -> 0.114.1
-Date: Wed, 15 Jul 2026 07:21:46 +0000
-Message-ID: <540993.merged.1784100106@nixpkgs.nixlore.dev>
-In-Reply-To: <540993@nixpkgs.nixlore.dev>
-References: <540993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-ghostty: 1.3.1-unstable-2026-06-03 -> 1.3.1-unstable-2026-07-07
+Date: Wed, 15 Jul 2026 08:18:52 +0000
+Message-ID: <541000.r4702229919@nixpkgs.nixlore.dev>
+In-Reply-To: <541000@nixpkgs.nixlore.dev>
+References: <541000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540993
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541000#pullrequestreview-4702229919
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fa5e76c1791265c71833c4234a19a124d31c482.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
