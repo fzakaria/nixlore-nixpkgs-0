@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboard: fix build with poppler 26+
-Date: Wed, 15 Jul 2026 13:06:12 +0000
-Message-ID: <541219.c4980904955@nixpkgs.nixlore.dev>
-In-Reply-To: <541219@nixpkgs.nixlore.dev>
-References: <541219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: disable ntl threading on darwin
+Date: Wed, 15 Jul 2026 13:08:35 +0000
+Message-ID: <541155.c4980928235@nixpkgs.nixlore.dev>
+In-Reply-To: <541155@nixpkgs.nixlore.dev>
+References: <541155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541219#issuecomment-4980904955
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541155#issuecomment-4980928235
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Personally, I think cargo-culting upstream options is a bad idea given that NTL threading hasn't caused problems on x86_64-linux. It seems like this was introduced in https://github.com/sagemath/sage/issues/20590, back in 2016, due to lack of widespread C++11 support.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541219`
-Commit: `2d7b93f85c58384f9691c7986ad605f40b3d2c82`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openboard
+Sorry to ask for one more round of review, but can this be scoped to platforms for which we know disabling threads provides tangible benefits? Thanks!
