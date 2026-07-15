@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor-utils: fix aa-remove-unknown
-Date: Wed, 15 Jul 2026 20:12:52 +0000
-Message-ID: <542328.merged.1784146372@nixpkgs.nixlore.dev>
-In-Reply-To: <542328@nixpkgs.nixlore.dev>
-References: <542328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: 0.3.2 -> 0.3.3
+Date: Wed, 15 Jul 2026 20:14:53 +0000
+Message-ID: <542286.r4707792485@nixpkgs.nixlore.dev>
+In-Reply-To: <542286@nixpkgs.nixlore.dev>
+References: <542286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542328
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542286#pullrequestreview-4707792485
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25126fb902735c063df36276a29b6708ff895894.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
