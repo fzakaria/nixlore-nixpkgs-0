@@ -1,75 +1,47 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] daqp: init at 0.9.1
-Date: Wed, 15 Jul 2026 12:40:33 +0000
-Message-ID: <542223.patch.ab1d2a2e33eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.daqp: 0.8.4 -> 0.9.1
+Date: Wed, 15 Jul 2026 12:40:34 +0000
+Message-ID: <542223.patch.deb4bc8dd7d1@nixpkgs.nixlore.dev>
 In-Reply-To: <542223@nixpkgs.nixlore.dev>
 References: <542223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542223/commits/ab1d2a2e33eba259bdf148a3d72d16af978e68a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542223/commits/deb4bc8dd7d17a0ca9ffad5460edb17aae25248e
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/daqp/package.nix | 50 ++++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/da/daqp/package.nix
+ pkgs/development/python-modules/daqp/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/da/daqp/package.nix b/pkgs/by-name/da/daqp/package.nix
-new file mode 100644
-index 000000000000..607d0ff217ea
---- /dev/null
-+++ b/pkgs/by-name/da/daqp/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  eigen,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "daqp";
+diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
+index 8bb73ad78bda..64400265384f 100644
+--- a/pkgs/development/python-modules/daqp/default.nix
++++ b/pkgs/development/python-modules/daqp/default.nix
+@@ -9,21 +9,20 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "daqp";
+-  version = "0.8.4";
 +  version = "0.9.1";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "darnstrom";
-+    repo = "daqp";
-+    tag = "v${finalAttrs.version}";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "darnstrom";
+     repo = "daqp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UakuHHsz4LXDfI7+VT5TO+jg90gpgu3lTJL8RGhtODQ=";
 +    hash = "sha256-ms+N/m33zqO0qgtQykOI++eCkDPf50qf8lbi+tO5ae0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    eigen
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "EIGEN" true)
-+  ];
-+
-+  doCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/darnstrom/daqp/releases/tag/${finalAttrs.src.tag}";
-+    description = "Dual active-set algorithm for convex quadratic programming";
-+    homepage = "https://github.com/darnstrom/daqp";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      nim65s
-+      renesat
-+    ];
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+  };
-+})
+   };
+ 
+   # Don't try to `rmtree` to "Cleanup C-source"
+-  # TODO: to update on next release, master already has `if daqp_src_exists:`
+   postPatch = ''
+     substituteInPlace setup.py --replace-fail \
+-      "if src_path.exists():" \
++      "if daqp_src_exists:" \
+       "if False:"
+   '';
+ 
