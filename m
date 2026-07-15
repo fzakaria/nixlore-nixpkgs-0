@@ -1,43 +1,19 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "0x-xnum" <0x-xnum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aver: 0.26.0 -> 0.27.0
+Subject: [PATCH 0/1] qtkeychain: fix build on Qt6
 Date: Wed, 15 Jul 2026 15:28:19 +0000
-Message-ID: <542270.patch.bb0a60a69359@nixpkgs.nixlore.dev>
-In-Reply-To: <542270@nixpkgs.nixlore.dev>
-References: <542270@nixpkgs.nixlore.dev>
+Message-ID: <542271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542270/commits/bb0a60a69359b43c53a5c49651559cf03046675f
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542271
+X-GitHub-Login: 0x-xnum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/av/aver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves #542249
 
-diff --git a/pkgs/by-name/av/aver/package.nix b/pkgs/by-name/av/aver/package.nix
-index 2174d4d5f268..ab28492ef5f7 100644
---- a/pkgs/by-name/av/aver/package.nix
-+++ b/pkgs/by-name/av/aver/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "aver";
--  version = "0.26.0";
-+  version = "0.27.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jasisz";
-     repo = "aver";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LeI6qy+z8azrrgoskRq/hsk5t0PDydQ/yJNxYIB7I68=";
-+    hash = "sha256-jVXkHdTSTvHVKHe1jIYqISvm2oUolBWNLBxHt3KDpWk=";
-   };
- 
--  cargoHash = "sha256-Zqu56tBbKjWZmpRpPuK9JMexcajRcDzBW4AfTRAkPbs=";
-+  cargoHash = "sha256-3ekeWs2o2TVe2SZgMKTGANTucSiR3aXaqOzJIaoAuK4=";
- 
-   cargoBuildFlags = [
-     "--workspace"
+The upstream version 0.17.0 replaced the `BUILD_WITH_QT6` option with a `BUILD_WITH_QT5` option, defaulting to Qt6. The Nixpkgs derivation was still passing the old flag, causing the Qt6 build to fail. This PR updates the CMake flags to properly set `BUILD_WITH_QT5` based on the target Qt version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542271
+base-commit: 81fbb8bf0c7e8936afe9eb49e1f7b32eb5f1e9d2
