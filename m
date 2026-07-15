@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpwgraph: 1.0.2 -> 1.0.3
-Date: Wed, 15 Jul 2026 17:13:37 +0000
-Message-ID: <542012.c4983355217@nixpkgs.nixlore.dev>
-In-Reply-To: <542012@nixpkgs.nixlore.dev>
-References: <542012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: 1.8.6 -> 1.8.7
+Date: Wed, 15 Jul 2026 17:13:38 +0000
+Message-ID: <541982.c4983355365@nixpkgs.nixlore.dev>
+In-Reply-To: <541982@nixpkgs.nixlore.dev>
+References: <541982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542012#issuecomment-4983355217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541982#issuecomment-4983355365
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
