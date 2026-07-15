@@ -1,66 +1,82 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] config.system.build.toplevel: Make assertions lazier
-Date: Wed, 15 Jul 2026 17:48:53 +0000
-Message-ID: <542309.patch.b88efb6a3b22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.nixos-functions: check that toplevel assertions are lazy
+Date: Wed, 15 Jul 2026 17:48:54 +0000
+Message-ID: <542309.patch.348a40d1f78e@nixpkgs.nixlore.dev>
 In-Reply-To: <542309@nixpkgs.nixlore.dev>
 References: <542309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542309/commits/b88efb6a3b22394712b96922828c4f65331c44ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542309/commits/348a40d1f78e6e06e42da6746440a6a098d80a4d
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evaluating the name attribute (e.g. in `nix flake show`) shouldn't
-trigger the instantiation of thousands of derivations, but checking
-the module system assertions as a dependency of the WHNF of `toplevel`
-causes that to happen. So move those assertions under an arbitrary
-non-name, non-meta attribute (obviously they will still be checked
-when actually instantiating the system).
----
- nixos/modules/system/activation/top-level.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Evaluating cheap attributes of config.system.build.toplevel, such as
+its name (which `nix flake show` does), must not force the module
+system assertions, since those can instantiate thousands of
+derivations. The assertions must still fail the evaluation when the
+toplevel derivation itself is instantiated.
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 7ada1c4ae29f..c374e45a66b0 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -60,7 +60,8 @@ let
-       name = "nixos-system-${config.system.name}-${config.system.nixos.label}";
-       preferLocalBuild = true;
-       allowSubstitutes = false;
--      buildCommand = systemBuilder;
-+      # We handle assertions here so that merely evaluating the name attribute (e.g. in `nix flake show`) doesn't trigger heavy instantiations.
-+      buildCommand = lib.asserts.checkAssertWarn config.assertions config.warnings systemBuilder;
- 
-       systemd = config.systemd.package;
- 
-@@ -74,9 +75,6 @@ let
-     }
-   );
- 
--  # Handle assertions and warnings
--  baseSystemAssertWarn = lib.asserts.checkAssertWarn config.assertions config.warnings baseSystem;
--
-   # Replace runtime dependencies
-   system =
-     let
-@@ -84,7 +82,7 @@ let
-     in
-     if replacements == [ ] then
-       # Avoid IFD if possible, by sidestepping replaceDependencies if no replacements are specified.
--      baseSystemAssertWarn
-+      baseSystem
-     else
-       (pkgs.replaceDependencies.override {
-         replaceDirectDependencies = pkgs.replaceDirectDependencies.override {
-@@ -92,7 +90,7 @@ let
+Assisted-by: claude-code with claude-opus-4-8[1m]-high
+---
+ pkgs/test/nixos-functions/default.nix | 40 +++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/test/nixos-functions/default.nix b/pkgs/test/nixos-functions/default.nix
+index f6c73a712607..8bac6406cba4 100644
+--- a/pkgs/test/nixos-functions/default.nix
++++ b/pkgs/test/nixos-functions/default.nix
+@@ -20,11 +20,11 @@ let
+     versionSuffix = "test";
+     label = "test";
+   };
+-in
+-lib.optionalAttrs (stdenv.hostPlatform.isLinux) (
+-  lib.recurseIntoAttrs {
+-    nixos-test =
+-      (pkgs.nixos {
++
++  minimalSystem =
++    module:
++    pkgs.nixos [
++      {
+         system.nixos = dummyVersioning;
+         boot.loader.grub.enable = false;
+         fileSystems."/" = {
+@@ -32,6 +32,34 @@ lib.optionalAttrs (stdenv.hostPlatform.isLinux) (
+           fsType = "none";
          };
-       })
-         {
--          drv = baseSystemAssertWarn;
-+          drv = baseSystem;
-           inherit replacements cutoffPackages;
-         };
- 
+         system.stateVersion = lib.trivial.release;
+-      }).toplevel;
++      }
++      module
++    ];
++in
++lib.optionalAttrs (stdenv.hostPlatform.isLinux) (
++  lib.recurseIntoAttrs {
++    nixos-test = (minimalSystem { }).toplevel;
++
++    # Cheap attributes of the toplevel derivation, such as its name (which
++    # `nix flake show` evaluates), must be accessible without checking
++    # assertions, since those force large parts of the configuration and can
++    # instantiate thousands of derivations. The assertions must still be
++    # checked when the derivation itself is instantiated.
++    nixos-toplevel-assertions-are-lazy =
++      let
++        toplevel =
++          (minimalSystem {
++            assertions = [
++              {
++                assertion = false;
++                message = "failed assertions must not block evaluation of the system name";
++              }
++            ];
++          }).toplevel;
++      in
++      assert (builtins.tryEval toplevel.name).success;
++      assert lib.hasPrefix "nixos-system-" toplevel.name;
++      assert !(builtins.tryEval toplevel.drvPath).success;
++      pkgs.emptyFile;
+   }
+ )
