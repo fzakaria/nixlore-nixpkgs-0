@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.106.0_=E2=86=92_1.108.0?=
-Date: Wed, 15 Jul 2026 07:24:56 +0000
-Message-ID: <542135.c4977959359@nixpkgs.nixlore.dev>
-In-Reply-To: <542135@nixpkgs.nixlore.dev>
-References: <542135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 6.2.1.10461 -> 6.3.0.10514
+Date: Wed, 15 Jul 2026 07:25:23 +0000
+Message-ID: <542104.c4977962363@nixpkgs.nixlore.dev>
+In-Reply-To: <542104@nixpkgs.nixlore.dev>
+References: <542104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542135#issuecomment-4977959359
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542104#issuecomment-4977962363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@karaolidis wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: karaolidis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: karaolidis is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 542135`
-Commit: [`11c5319861a052e22b50508523514f9f572e594f`](https://github.com/NixOS/nixpkgs/commit/11c5319861a052e22b50508523514f9f572e594f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11c5319861a052e22b50508523514f9f572e594f..pull/542135/head))
-Merge: [`4c47ff930a534a3746fbf1a0ed6b97e2bcd8253d`](https://github.com/NixOS/nixpkgs/commit/4c47ff930a534a3746fbf1a0ed6b97e2bcd8253d)
-
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/29396744775/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- glab
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
