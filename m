@@ -1,23 +1,17 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: drop simple `x86_64-darwin` mentions
-Date: Wed, 15 Jul 2026 02:59:59 +0000
-Message-ID: <541145.rc3584175295@nixpkgs.nixlore.dev>
-In-Reply-To: <541145.rc3580637345@nixpkgs.nixlore.dev>
-References: <541145@nixpkgs.nixlore.dev> <541145.rc3580637345@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 03:00:58 +0000
+Message-ID: <541145.c4976434985@nixpkgs.nixlore.dev>
+In-Reply-To: <541145@nixpkgs.nixlore.dev>
+References: <541145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145#discussion_r3584175295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541145#issuecomment-4976434985
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/notion-app/source.json b/pkgs/by-name/no/notion-app/source.json
-> @@ -0,0 +1,5 @@
-> +{
-> +  "version": "7.25.1",
-> +  "url": "https://desktop-release.notion-static.com/Notion-7.25.1.zip",
-> +  "hash": "sha512-HBhe2onWY44JbMVIfiLglyNDk1tqepwCerqbgUuI56mstBlg+B0KuepTl+plJODoTVtRasmrg/WRBw+ESWpEeg=="
-> +}
+I think those are all fixed already in https://github.com/NixOS/nixpkgs/pull/541168 and https://github.com/NixOS/nixpkgs/pull/541156 ^^
 
-Thanks; rebase mishap. I had already noticed the unexpected rebuild here but hadn’t taken the time to look at what happened. Fixed.
+(In an ideal world we wouldn’t have the wonky in‐between state, but it’s easy to put this hellish conflict‐prone automated PR first before the manual clean‐ups that will require more review.)
