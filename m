@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pana: 0.23.13 -> 0.23.14
-Date: Wed, 15 Jul 2026 12:40:31 +0000
-Message-ID: <540172.c4980670770@nixpkgs.nixlore.dev>
-In-Reply-To: <540172@nixpkgs.nixlore.dev>
-References: <540172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.twitch-chat: 0-unstable-2026-06-13 -> 0-unstable-2026-07-02
+Date: Wed, 15 Jul 2026 12:44:36 +0000
+Message-ID: <540532.r4704153056@nixpkgs.nixlore.dev>
+In-Reply-To: <540532@nixpkgs.nixlore.dev>
+References: <540532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540172#issuecomment-4980670770
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540532#pullrequestreview-4704153056
+X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KristijanZic wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: KristijanZic is a maintainer of all touched packages on the master branch.
+> ###### To inspect upstream changes
+> * [Compare changes on GitHub](https://github.com/CrendKing/mpv-twitch-chat/compare/1e9d2dfcd8ab9c343cc6a3c55363994dbafe5b58...72d97a02fae1045dedc44979e60403a198bbef1c)
+>
+> [...]
+>
+> ###### Maintainer pings
+> cc @trueNAHO for [testing](https://github.com/nix-community/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+LGTM. I have not tested this PR, but I reviewed and approve the pulled upstream changes.
+
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: trueNAHO <trueNAHO@users.noreply.github.com>
