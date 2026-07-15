@@ -1,15 +1,15 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-psw: 2.27 -> 2.28; nixos/aesmd: update
-Date: Thu, 09 Jul 2026 18:54:00 +0000
-Message-ID: <505172.closed.1783623240@nixpkgs.nixlore.dev>
-In-Reply-To: <505172@nixpkgs.nixlore.dev>
-References: <505172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak-config-cli: 6.4.0 -> 6.5.0
+Date: Wed, 15 Jul 2026 14:16:55 +0000
+Message-ID: <505242.c4981606952@nixpkgs.nixlore.dev>
+In-Reply-To: <505242@nixpkgs.nixlore.dev>
+References: <505242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505172
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505242#issuecomment-4981606952
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+superseded by https://github.com/NixOS/nixpkgs/pull/542251
