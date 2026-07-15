@@ -1,15 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jsiegel-supplyframe" <jsiegel-supplyframe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Claude Code: Out-of-Band Data Exfiltration via Pre-Approved HuggingFace Domain in WebFetch
-Date: Wed, 15 Jul 2026 16:49:57 +0000
-Message-ID: <534936.closed.1784134197@nixpkgs.nixlore.dev>
-In-Reply-To: <534936@nixpkgs.nixlore.dev>
-References: <534936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
+Date: Wed, 15 Jul 2026 18:04:59 +0000
+Message-ID: <534657.rc3589669259@nixpkgs.nixlore.dev>
+In-Reply-To: <534657.rc3588942029@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev> <534657.rc3588942029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534936
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3589669259
+X-GitHub-Login: jsiegel-supplyframe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/AGENTS.md b/AGENTS.md
+> @@ -0,0 +1,3 @@
+> +Before modifying any files in this repository, please read and comply with the Automation/AI policy in [CONTRIBUTING.md](CONTRIBUTING.md#automationai-policy).
+> +
+> +Make no mistakes. We love you.
+
+Thank you for the thoughtful and thorough reply. This change makes sense and follows the spirit of the initial request.
