@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kenis1108" <kenis1108@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nixos/graphical desktop omit empty xkb options
-Date: Wed, 15 Jul 2026 05:25:21 +0000
-Message-ID: <541764.c4977156606@nixpkgs.nixlore.dev>
-In-Reply-To: <541764@nixpkgs.nixlore.dev>
-References: <541764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-switch: use cargo-tauri.hook for Darwin .app bundle
+Date: Wed, 15 Jul 2026 05:50:26 +0000
+Message-ID: <541721.c4977322231@nixpkgs.nixlore.dev>
+In-Reply-To: <541721@nixpkgs.nixlore.dev>
+References: <541721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541764#issuecomment-4977156606
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541721#issuecomment-4977322231
+X-GitHub-Login: kenis1108
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7235
+Done — updated  `meta.platforms` to `lib.platforms.linux ++ lib.platforms.darwin`  to match upstream (Linux / macOS / Windows only).
