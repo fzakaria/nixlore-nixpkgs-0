@@ -1,19 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.contexttimer: fix version scheme
-Date: Wed, 15 Jul 2026 13:55:32 +0000
-Message-ID: <541981.r4704775136@nixpkgs.nixlore.dev>
-In-Reply-To: <541981@nixpkgs.nixlore.dev>
-References: <541981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rtorrent: remove deprecated commands from default config
+Date: Wed, 15 Jul 2026 14:12:29 +0000
+Message-ID: <541947.merged.1784124749@nixpkgs.nixlore.dev>
+In-Reply-To: <541947@nixpkgs.nixlore.dev>
+References: <541947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541981#pullrequestreview-4704775136
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541947
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM 🎉
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Merged into master as 748620ffc79b9b57ebf5073790b4d3bf9f0b5ae3.
