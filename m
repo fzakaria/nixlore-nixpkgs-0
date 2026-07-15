@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.utils: migrate to pyproject
-Date: Wed, 15 Jul 2026 12:01:11 +0000
-Message-ID: <542080.r4703833393@nixpkgs.nixlore.dev>
-In-Reply-To: <542080@nixpkgs.nixlore.dev>
-References: <542080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] radarr: 6.2.1.10461 -> 6.3.0.10514
+Date: Wed, 15 Jul 2026 12:03:22 +0000
+Message-ID: <542198.merged.1784117002@nixpkgs.nixlore.dev>
+In-Reply-To: <542198@nixpkgs.nixlore.dev>
+References: <542198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542080#pullrequestreview-4703833393
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542198
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into release-26.05 as 2b0cc8dd9c2187ee301fd39bd52dfbf418d01180.
