@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-sdk-for-cpp.core: 1.16.3 -> 1.16.5
-Date: Wed, 15 Jul 2026 12:05:01 +0000
-Message-ID: <542216.patch.7389157af83b@nixpkgs.nixlore.dev>
-In-Reply-To: <542216@nixpkgs.nixlore.dev>
-References: <542216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.vcversioner: migrate to pyproject
+Date: Wed, 15 Jul 2026 12:06:07 +0000
+Message-ID: <542087.merged.1784117167@nixpkgs.nixlore.dev>
+In-Reply-To: <542087@nixpkgs.nixlore.dev>
+References: <542087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542216/commits/7389157af83b370dfd159cf3dcb9b097fedf53ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542087
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/azure-sdk-for-cpp/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/core.nix b/pkgs/development/libraries/azure-sdk-for-cpp/core.nix
-index d986815ceef3..5af680361043 100644
---- a/pkgs/development/libraries/azure-sdk-for-cpp/core.nix
-+++ b/pkgs/development/libraries/azure-sdk-for-cpp/core.nix
-@@ -10,7 +10,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "azure-sdk-for-cpp-core";
--  version = "1.16.3";
-+  version = "1.16.5";
-   outputs = [
-     "out"
-     "dev"
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Azure";
-     repo = "azure-sdk-for-cpp";
-     tag = "azure-core_${finalAttrs.version}";
--    hash = "sha256-1OLyTwjfSunwvDMbMTNw0w8txhJxXthtAVeFf7abrIs=";
-+    hash = "sha256-BlbK2pMQKT+kF/7Ecwu9VeC+uEhvrGfRuzR+OSttWrk=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/sdk/core/azure-core";
- 
+Merged into master as b34414aec2bf5b8c154ad71fb7c5f9a7c84aa5fd.
