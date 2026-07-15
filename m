@@ -1,50 +1,41 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] Revert "qt5.qtmacextras: fix build"
-Date: Wed, 15 Jul 2026 03:11:55 +0000
-Message-ID: <542046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "qt5.qtmacextras: fix build"
+Date: Wed, 15 Jul 2026 03:11:56 +0000
+Message-ID: <542046.patch.b0860ef130a6@nixpkgs.nixlore.dev>
+In-Reply-To: <542046@nixpkgs.nixlore.dev>
+References: <542046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542046/commits/b0860ef130a66ee933e7e45e8592c3c802b31afc
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be merged after #542036 hits `staging-next`.
-Reference: #536365
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 064a1797835e5291cb68a3f2341a4cb5a88e88cf.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542046
-base-commit: dd7af89e2f1db32dbc4c5759e80e30e1d1cd81c1
+ pkgs/development/libraries/qt-5/modules/qtmacextras.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmacextras.nix b/pkgs/development/libraries/qt-5/modules/qtmacextras.nix
+index d54096a0ea31..38fc7d0caae1 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtmacextras.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtmacextras.nix
+@@ -2,17 +2,11 @@
+   lib,
+   qtModule,
+   qtbase,
+-  llvmPackages,
+ }:
+ 
+ qtModule {
+   pname = "qtmacextras";
+   propagatedBuildInputs = [ qtbase ];
+-
+-  # TODO: Remove once #536365 reaches this branch
+-  nativeBuildInputs = [ llvmPackages.lld ];
+-  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
+-
+   meta = {
+     maintainers = [ ];
+     platforms = lib.platforms.darwin;
