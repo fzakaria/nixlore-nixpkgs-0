@@ -1,24 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gajim: 2.4.7 -> 2.4.7.1
-Date: Wed, 15 Jul 2026 07:59:00 +0000
-Message-ID: <541678.c4978214080@nixpkgs.nixlore.dev>
-In-Reply-To: <541678@nixpkgs.nixlore.dev>
-References: <541678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.paho-mqtt: regenerate certificates for tests
+Date: Wed, 15 Jul 2026 07:59:08 +0000
+Message-ID: <541855.c4978215206@nixpkgs.nixlore.dev>
+In-Reply-To: <541855@nixpkgs.nixlore.dev>
+References: <541855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541678#issuecomment-4978214080
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4978215206
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+While this PR seems to work well on 26.05, surprisingly it broke build of `python3Packages.paho-mqtt` on unstable/master, e.g. see  
+https://hydra.nixos.org/build/337732239/nixlog/2/tail
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-541678-to-release-26.05 origin/release-26.05
-cd .worktree/backport-541678-to-release-26.05
-git switch --create backport-541678-to-release-26.05
-git cherry-pick -x e7725b83f898a4bcc7cfe1c61f1d6b49ff1e63f6
-```
+_Retrying doesn't seem to help.  I also reproduce the issue locally._
