@@ -1,54 +1,81 @@
-From: "9R" <9R@users.noreply.github.com>
+From: "9R" <git@9-r.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-component.hochwasserportal: init at 1.0.8
-Date: Wed, 15 Jul 2026 12:46:21 +0000
-Message-ID: <542228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lhpapi: init at 1.0.10
+Date: Wed, 15 Jul 2026 12:46:22 +0000
+Message-ID: <542228.patch.fb4fb00531b4@nixpkgs.nixlore.dev>
+In-Reply-To: <542228@nixpkgs.nixlore.dev>
+References: <542228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542228/commits/fb4fb00531b48f524380972cb4515b4bff588c7c
 X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the home-assistant custom component hochwasserportal and it's missing dependency, the python library lhpapi. The integration allows monitoring of river levels in Germany as well as some neighbouring countries.
-
-https://github.com/stephan192/hochwasserportal
 https://github.com/stephan192/lhpapi
-
-Functionality was tested and it works as expected.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542228
-base-commit: f54cde29dcccfe80be740e37cfaada292fe31479
+ .../python-modules/lhpapi/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lhpapi/default.nix
+
+diff --git a/pkgs/development/python-modules/lhpapi/default.nix b/pkgs/development/python-modules/lhpapi/default.nix
+new file mode 100644
+index 000000000000..04cde62792f9
+--- /dev/null
++++ b/pkgs/development/python-modules/lhpapi/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  beautifulsoup4,
++  lxml,
++  hatchling,
++  requests,
++  tzdata,
++  buildPythonPackage,
++  fetchFromGitHub,
++}:
++
++buildPythonPackage rec {
++  pname = "lhpapi";
++  version = "1.0.10";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "stephan192";
++    repo = "lhpapi";
++    tag = "v${version}";
++    hash = "sha256-Q9X1STaWWbWWy8wmCQ3Cx+z19+X3EcGl0u/Mmc49rAM=";
++  };
++
++  dependencies = [
++    beautifulsoup4
++    lxml
++    requests
++    tzdata
++  ];
++
++  build-system = [ hatchling ];
++
++  pythonImportsCheck = [ "lhpapi" ];
++
++  meta = {
++    description = "API to retrieve data from the Länderübergreifendes Hochwasser Portal (LHP)";
++    homepage = "https://github.com/stephan192/lhpapi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ _9R ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a951003c2f95..1c023e45f38c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9178,6 +9178,8 @@ self: super: with self; {
+ 
+   lhapdf = toPythonModule (pkgs.lhapdf.override { python3 = python; });
+ 
++  lhpapi = callPackage ../development/python-modules/lhpapi { };
++
+   lib4package = callPackage ../development/python-modules/lib4package { };
+ 
+   lib4sbom = callPackage ../development/python-modules/lib4sbom { };
