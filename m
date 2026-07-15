@@ -1,19 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-plz: 0.3.159 -> 0.3.160
-Date: Wed, 15 Jul 2026 09:31:37 +0000
-Message-ID: <542014.r4702787068@nixpkgs.nixlore.dev>
-In-Reply-To: <542014@nixpkgs.nixlore.dev>
-References: <542014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] six-sines: 1.1.0 -> 1.2.0
+Date: Wed, 15 Jul 2026 09:31:55 +0000
+Message-ID: <541961.merged.1784107915@nixpkgs.nixlore.dev>
+In-Reply-To: <541961@nixpkgs.nixlore.dev>
+References: <541961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542014#pullrequestreview-4702787068
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541961
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Merged into master as f11dc4aa75cbf03f20a9220b695e694bf9c773cb.
