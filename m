@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qalculate-qt: 5.11.0 -> 5.12.0, add maintainer magicquark, set __structuredAttrs = true
-Date: Wed, 15 Jul 2026 14:48:31 +0000
-Message-ID: <541882.merged.1784126911@nixpkgs.nixlore.dev>
-In-Reply-To: <541882@nixpkgs.nixlore.dev>
-References: <541882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-maker: 1.6 -> 1.7
+Date: Wed, 15 Jul 2026 14:50:37 +0000
+Message-ID: <541976.c4981959499@nixpkgs.nixlore.dev>
+In-Reply-To: <541976@nixpkgs.nixlore.dev>
+References: <541976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541882
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541976#issuecomment-4981959499
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c3409b5d100f6f53b765f2e2b5d414c0aa96193.
+closing in favor of https://github.com/NixOS/nixpkgs/pull/542259
