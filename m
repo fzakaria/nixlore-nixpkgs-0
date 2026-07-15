@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] go_1_26: 1.26.4 -> 1.26.5
-Date: Wed, 15 Jul 2026 08:01:01 +0000
-Message-ID: <542144.r4702095828@nixpkgs.nixlore.dev>
-In-Reply-To: <542144@nixpkgs.nixlore.dev>
-References: <542144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sone: 0.20.0 -> 0.21.0
+Date: Wed, 15 Jul 2026 08:01:11 +0000
+Message-ID: <542143.c4978233536@nixpkgs.nixlore.dev>
+In-Reply-To: <542143@nixpkgs.nixlore.dev>
+References: <542143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144#pullrequestreview-4702095828
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542143#issuecomment-4978233536
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 19714 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542143`
+Commit: `32ae5c7bd3e369bb3d01b2b6d489e919b887507a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sone
