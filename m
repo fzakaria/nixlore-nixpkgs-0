@@ -1,75 +1,64 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RustDesk before 1.4.9 Missing Session Scope Enforcement Allows Out-of-Scope Control Message Injection
-Date: Wed, 15 Jul 2026 07:08:45 +0000
-Message-ID: <542124@nixpkgs.nixlore.dev>
+Subject: Prowler: SAML Domain Claiming Enables Cross-Tenant Account Takeover
+Date: Wed, 15 Jul 2026 07:08:47 +0000
+Message-ID: <542125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542125
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2161)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2162)
 
-## [CVE-2026-57850](https://nvd.nist.gov/vuln/detail/CVE-2026-57850)
+## [CVE-2026-59151](https://nvd.nist.gov/vuln/detail/CVE-2026-59151)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**9.6 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**RustDesk before 1.4.9 Missing Session Scope Enforcement Allows Out-of-Scope Control Message Injection**
-RustDesk before 1.4.9 does not enforce a session's authorized connection scope on the server side, so a peer granted a limited session type (FileTransfer, PortForward, ViewCamera, or Terminal) can send control messages and login options reserved for a full Remote session. An authenticated remote peer can exploit this missing scope check to act outside its granted scope, injecting out-of-scope control messages to observe and control the host beyond the permissions it was given.
+**Prowler: SAML Domain Claiming Enables Cross-Tenant Account Takeover**
+Prowler is a cloud security platform. Prior to 5.30.3, Prowler's SAML authentication flow trusted the email domain asserted in a SAMLResponse when deciding which tenant should receive the final token, and the ACS finish logic in api/src/backend/api/v1/views.py recalculated the tenant from user.email instead of binding token issuance to the validated SAML configuration. An authenticated attacker with a controlled SAML IdP could complete a valid SAML flow for an attacker-controlled domain while asserting an email address from another configured domain, causing a SAMLToken and tenant-scoped JWT to be issued for the wrong tenant and enabling cross-tenant account takeover. This issue is fixed in version 5.30.3.
 
 ### References
 
-- [Fix Pull Request #15469](https://github.com/rustdesk/rustdesk/pull/15469) (`issue-tracking`)
-- [Patch Commit](https://github.com/rustdesk/rustdesk/commit/493b14ba78abc3dfb33f109c7f93c1c95a1dabc4) (`patch`)
-- [RustDesk 1.4.9 Release](https://github.com/rustdesk/rustdesk/releases/tag/1.4.9) (`release-notes`)
-- [Product](https://github.com/rustdesk/rustdesk) (`product`)
+- [https://github.com/prowler-cloud/prowler/security/advisories/GHSA-h8m9-jgf8-vwvp](https://github.com/prowler-cloud/prowler/security/advisories/GHSA-h8m9-jgf8-vwvp) (`x_refsource_CONFIRM`)
+- [https://github.com/prowler-cloud/prowler/pull/11650](https://github.com/prowler-cloud/prowler/pull/11650) (`x_refsource_MISC`)
+- [https://github.com/prowler-cloud/prowler/commit/bf3b5c2ba713e533014927141b64948c82c8f32e](https://github.com/prowler-cloud/prowler/commit/bf3b5c2ba713e533014927141b64948c82c8f32e) (`x_refsource_MISC`)
+- [https://github.com/prowler-cloud/prowler/commit/f5ff30ad175bd2edf02cd28872653c1cda5867b7](https://github.com/prowler-cloud/prowler/commit/f5ff30ad175bd2edf02cd28872653c1cda5867b7) (`x_refsource_MISC`)
+- [https://github.com/prowler-cloud/prowler/releases/tag/5.30.3](https://github.com/prowler-cloud/prowler/releases/tag/5.30.3) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `rustdesk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rustdesk+in%3Atitle+-%3E+in%3Atitle))
-  - 1.4.7@nixos-26.05
-  - 1.4.8@nixos-unstable
-Affected package maintainers: cc @ocfox, @Leixb
+- `prowler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+prowler+in%3Atitle+-%3E+in%3Atitle))
+  - 5.12.3@nixos-26.05
+  - 5.12.3@nixos-unstable
+Affected package maintainers: cc @fabaff
 
+### Additional comment
+```
+Needs a port to stable.
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/542124
+GitHub: https://github.com/NixOS/nixpkgs/issues/542125
