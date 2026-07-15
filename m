@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kapow: 1.5.10 -> 1.7.0
-Date: Tue, 14 Jul 2026 19:31:40 +0000
-Message-ID: <514157.merged.1784057500@nixpkgs.nixlore.dev>
-In-Reply-To: <514157@nixpkgs.nixlore.dev>
-References: <514157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/authelia: Make secrets available to the service even if not readable by the authelia user
+Date: Wed, 15 Jul 2026 09:05:16 +0000
+Message-ID: <514097.c4978830209@nixpkgs.nixlore.dev>
+In-Reply-To: <514097@nixpkgs.nixlore.dev>
+References: <514097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514157
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514097#issuecomment-4978830209
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16ea2996011566b4bc997ea6c5ce000ed68e2f09.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3163
