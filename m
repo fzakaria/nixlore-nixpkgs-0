@@ -1,35 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.6.1 -> 2026.7.0
-Date: Wed, 15 Jul 2026 10:43:51 +0000
-Message-ID: <540816.c4979661504@nixpkgs.nixlore.dev>
-In-Reply-To: <540816@nixpkgs.nixlore.dev>
-References: <540816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/services: fix reload/readiness bugs and add compliance coverage
+Date: Wed, 15 Jul 2026 11:06:41 +0000
+Message-ID: <540857.rc3586695360@nixpkgs.nixlore.dev>
+In-Reply-To: <540857.patch.ae9994806ca9@nixpkgs.nixlore.dev>
+References: <540857@nixpkgs.nixlore.dev> <540857.patch.ae9994806ca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540816#issuecomment-4979661504
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540857#discussion_r3586695360
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spk wants to merge this PR.
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -72,15 +73,22 @@ in
+> [...]
+> -          "systemd"
+> -          "s6"
+> -        ]
+> -      );
+> -
+> -      default = [ ];
+> -      apply = v: lib.unique v;
+> +      type = types.submodule {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: spk is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
-> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
-> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
+do we gain anything from keeping this a submodule? just seems like an extra evaluation to me... we have the opportunity to drop that here
