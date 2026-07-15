@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] llama-cpp: bring back `llama` binary
-Date: Wed, 15 Jul 2026 09:48:35 +0000
-Message-ID: <541723.r4702918469@nixpkgs.nixlore.dev>
-In-Reply-To: <541723@nixpkgs.nixlore.dev>
-References: <541723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.517.0 -> 1.521.0
+Date: Wed, 15 Jul 2026 09:51:36 +0000
+Message-ID: <542039.c4979239047@nixpkgs.nixlore.dev>
+In-Reply-To: <542039@nixpkgs.nixlore.dev>
+References: <542039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541723#pullrequestreview-4702918469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542039#issuecomment-4979239047
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
