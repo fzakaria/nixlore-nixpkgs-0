@@ -1,60 +1,35 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lttng-tools: 2.14.1 -> 2.15.1
-Date: Wed, 15 Jul 2026 05:36:46 +0000
-Message-ID: <542084.patch.3f5812175506@nixpkgs.nixlore.dev>
-In-Reply-To: <542084@nixpkgs.nixlore.dev>
-References: <542084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioredis: migrate to pyproject
+Date: Wed, 15 Jul 2026 05:37:12 +0000
+Message-ID: <542072.c4977224244@nixpkgs.nixlore.dev>
+In-Reply-To: <542072@nixpkgs.nixlore.dev>
+References: <542072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542084/commits/3f58121755064e4b0844cc13b93d6be2d7960860
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542072#issuecomment-4977224244
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lttng/lttng-tools/releases/tag/v2.15.1
+Flaky tests on `python3Packages.pytelegrambotapi`
 
-Align with lttng-ust 2.15 and provide Python for the 2.15 test source generator.
+## :white_check_mark: `nixpkgs-review` result for [#542072](https://github.com/NixOS/nixpkgs/pull/542072)
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 542072`
+Commit: [`94c7b8660d17feed27b3afed09f6939ccbcddd71`](https://github.com/NixOS/nixpkgs/commit/94c7b8660d17feed27b3afed09f6939ccbcddd71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94c7b8660d17feed27b3afed09f6939ccbcddd71..pull/542072/head))
+Merge: [`b7b39a3d4c41431c95b65e7d3be97a6658bc5525`](https://github.com/NixOS/nixpkgs/commit/b7b39a3d4c41431c95b65e7d3be97a6658bc5525)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29391048973/attempts/1
+
 ---
- pkgs/by-name/lt/lttng-tools/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+### `aarch64-darwin` (sandbox = relaxed)
 
-diff --git a/pkgs/by-name/lt/lttng-tools/package.nix b/pkgs/by-name/lt/lttng-tools/package.nix
-index ffe2ed82880b..e91b33e858fb 100644
---- a/pkgs/by-name/lt/lttng-tools/package.nix
-+++ b/pkgs/by-name/lt/lttng-tools/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   pkg-config,
-+  python3,
-   babeltrace2,
-   popt,
-   libuuid,
-@@ -14,14 +15,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lttng-tools";
--  version = "2.14.1";
-+  version = "2.15.1";
- 
-   src = fetchurl {
-     url = "https://lttng.org/files/lttng-tools/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-DmjrJ5I2IcS8Enz85AQi0oz35HP+32IprmwyulxbfG0=";
-+    sha256 = "sha256-i21Lp64sA299r7tOKXF2d0EQePmp2WGy3HwboWJz6ek=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    python3
-+  ];
-+
-+  # Used by the test source generator during the build.
-+  makeFlags = [ "PYTHON=${lib.getExe python3}" ];
-+
-   buildInputs = [
-     babeltrace2
-     popt
+  :white_check_mark: 4 packages built:
+
+- python313Packages.aioredis
+- python313Packages.pytelegrambotapi
+- python314Packages.aioredis
+- python314Packages.pytelegrambotapi
