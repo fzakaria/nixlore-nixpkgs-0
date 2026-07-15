@@ -1,52 +1,47 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.dbf: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:04:29 +0000
-Message-ID: <542077.patch.d893e2d05cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.dbf: modernize
+Date: Wed, 15 Jul 2026 05:04:30 +0000
+Message-ID: <542077.patch.2fb12d051112@nixpkgs.nixlore.dev>
 In-Reply-To: <542077@nixpkgs.nixlore.dev>
 References: <542077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542077/commits/d893e2d05cb75b0a0a97341d161b5745ba41431d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542077/commits/2fb12d05111252aa237dbd146f7348fc3a6d5e8a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dbf/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dbf/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
-index e08da118e6ae..5a8779bf4356 100644
+index 5a8779bf4356..3eef542370a1 100644
 --- a/pkgs/development/python-modules/dbf/default.nix
 +++ b/pkgs/development/python-modules/dbf/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchPypi,
-   buildPythonPackage,
-+  setuptools,
-   aenum,
+@@ -7,13 +7,16 @@
    python,
  }:
-@@ -9,17 +10,19 @@
- buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "dbf";
    version = "0.99.11";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    pname = "dbf";
++    inherit (finalAttrs) version;
      hash = "sha256-IWnAUlLA776JfzRvBoMybsJYVL6rHQxkMN9ukDpXsxU=";
    };
  
-+  build-system = [ setuptools ];
-+
-   # Workaround for https://github.com/ethanfurman/dbf/issues/48
-   patches = lib.optional python.stdenv.hostPlatform.isDarwin ./darwin.patch;
- 
--  propagatedBuildInputs = [ aenum ];
-+  dependencies = [ aenum ];
- 
-   checkPhase = ''
-     runHook preCheck
+@@ -38,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = [ ];
+   };
+-}
++})
