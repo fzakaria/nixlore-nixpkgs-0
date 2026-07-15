@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 26.05.1.1 -> 26-05-2-1
-Date: Wed, 15 Jul 2026 16:21:42 +0000
-Message-ID: <541932.merged.1784132502@nixpkgs.nixlore.dev>
-In-Reply-To: <541932@nixpkgs.nixlore.dev>
-References: <541932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: 3.4.22 -> 3.4.23
+Date: Wed, 15 Jul 2026 16:23:47 +0000
+Message-ID: <542028.c4982883411@nixpkgs.nixlore.dev>
+In-Reply-To: <542028@nixpkgs.nixlore.dev>
+References: <542028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541932
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542028#issuecomment-4982883411
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 726a2d03619686bbba8c20b5f82ac8e4918ceebc.
+@NixOS/nixpkgs-merge-bot merge
