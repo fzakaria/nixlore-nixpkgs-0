@@ -1,27 +1,15 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] losslesscut: create a custom `updateScript`, 3.68.0 -> 3.69.0
-Date: Wed, 15 Jul 2026 11:03:51 +0000
-Message-ID: <541784.c4979819220@nixpkgs.nixlore.dev>
-In-Reply-To: <541784@nixpkgs.nixlore.dev>
-References: <541784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Slint viewer: Fix macos build, compile with gettext feature
+Date: Wed, 15 Jul 2026 11:05:28 +0000
+Message-ID: <541996.c4979831542@nixpkgs.nixlore.dev>
+In-Reply-To: <541996@nixpkgs.nixlore.dev>
+References: <541996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541784#issuecomment-4979819220
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541996#issuecomment-4979831542
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541784`
-Commit: `b9d2b5c59d266a2c8bd8eff927015f463ebd0021`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- losslesscut
+I've confirmed that it works on macos locally (running nix build on this PR on my mac and running the resulting binary works), so I'm not sure what those overrides are about. It might be outdated - the comment dates 2020, and the override dates 2023.
