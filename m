@@ -1,35 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "csanthiago" <csanthiago@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.rocqnavi: 0.5.0 -> 0.5.1
-Date: Wed, 15 Jul 2026 08:50:52 +0000
-Message-ID: <542161.patch.d7cc6326a672@nixpkgs.nixlore.dev>
-In-Reply-To: <542161@nixpkgs.nixlore.dev>
-References: <542161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.250.0 -> 3.253.0
+Date: Wed, 15 Jul 2026 08:52:17 +0000
+Message-ID: <542162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542161/commits/d7cc6326a67209e9fa2592edf98226527a358f87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542162
+X-GitHub-Login: csanthiago
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/rocqnavi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/rocq-modules/rocqnavi/default.nix b/pkgs/development/rocq-modules/rocqnavi/default.nix
-index 1aa8484bd6ba..21457ac8515c 100644
---- a/pkgs/development/rocq-modules/rocqnavi/default.nix
-+++ b/pkgs/development/rocq-modules/rocqnavi/default.nix
-@@ -17,10 +17,10 @@ mkRocqDerivation {
-     in
-     with versions;
-     switch rocq-core.rocq-version [
--      (case (range "9.0" "9.2") "0.5.0")
-+      (case (range "9.0" "9.2") "0.5.1")
-     ] null;
-   release = {
--    "0.5.0".hash = "sha256-pmK4gD5ccerjr2UVgwGIVbjH/RiXdYQq79/XFetiHZg=";
-+    "0.5.1".hash = "sha256-QfEP4qBbP0FLoxnjLe26tmZCpMg7Xu/gk6OXxL6Fdc4=";
-   };
-   releaseRev = v: "rocqnavi." + v;
- 
+Updated `pulumi-bin` from 3.250.0 to [3.253.0](https://github.com/pulumi/pulumi/releases/tag/v3.253.0).
+
+Also removed the `x86_64-darwin` platform from `update.sh`, because Nixpkgs 26.11 dropped support for it (see `pkgs/top-level/default.nix` and `doc/release-notes/rl-2611.section.md`).
+
+> This change was prepared with assistance from Crush (kimi-for-coding-highspeed); the commit includes the required `Assisted-by:` trailer per `CONTRIBUTING.md`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - NixOS tests (none exist for `pulumi-bin`)
+- [ ] Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
+- [x] Tested execution of binary files: `./result/bin/pulumi version` reports `v3.253.0`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @jlesquembre @cpcloud @wrbbz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542162
+base-commit: fae0dd09d147ecd1931e64e7a549eb3f9a107623
