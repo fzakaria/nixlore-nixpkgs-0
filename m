@@ -1,19 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 9.10.0 -> 9.11.0
-Date: Wed, 15 Jul 2026 07:49:38 +0000
-Message-ID: <539357.r4702021001@nixpkgs.nixlore.dev>
-In-Reply-To: <539357@nixpkgs.nixlore.dev>
-References: <539357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtiofsd: 1.13.3 -> 1.14.0
+Date: Wed, 15 Jul 2026 11:58:19 +0000
+Message-ID: <539115.merged.1784116699@nixpkgs.nixlore.dev>
+In-Reply-To: <539115@nixpkgs.nixlore.dev>
+References: <539115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539357#pullrequestreview-4702021001
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539115
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+Merged into master as cdcdca044b1739e848737a5d45075f06feeb494f.
