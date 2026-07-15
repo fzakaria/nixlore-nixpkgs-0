@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nushellPlugins.desktop_notifications: 0.113.1 -> 0.114.1
-Date: Wed, 15 Jul 2026 07:55:58 +0000
-Message-ID: <542144.patch.6d7ec600a496@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] codexbar: 0.42.0 -> 0.42.1
+Date: Wed, 15 Jul 2026 07:55:59 +0000
+Message-ID: <542144.patch.8ae443a994b2@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/6d7ec600a496b8343ad490cd956a30db829dedc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/8ae443a994b2a83cc06b2250d5c4d22aaaaac2cb
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nu/nushell-plugin-desktop_notifications/package.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/codexbar/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix b/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix
-index cd4d1026ea33..76cc59030954 100644
---- a/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix
-+++ b/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/co/codexbar/package.nix b/pkgs/by-name/co/codexbar/package.nix
+index e6c441f2a2b4..ad9647c26197 100644
+--- a/pkgs/by-name/co/codexbar/package.nix
++++ b/pkgs/by-name/co/codexbar/package.nix
+@@ -9,18 +9,21 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_desktop_notifications";
--  version = "0.113.1";
-+  version = "0.114.1";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "codexbar";
+-  version = "0.42.0";
++  version = "0.42.1";
+   __structuredAttrs = true;
+   strictDeps = true;
  
-   src = fetchFromGitHub {
-     owner = "FMotalleb";
-     repo = "nu_plugin_desktop_notifications";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aA47T3Fxo2eH0JclZRC7zY4RK8eRnAqj712LhgXEMpU=";
-+    hash = "sha256-/41DHPv9UKHUY551UppiauEiwoB0qQnkSrl6pHytwLs=";
+   src = fetchurl {
+     url = "https://github.com/steipete/CodexBar/releases/download/v${finalAttrs.version}/CodexBar-macos-universal-${finalAttrs.version}.zip";
+-    hash = "sha256-R5l4R9E564p9ILFV5A5ZyoQceLhEc1kL2h6eB7hImOU=";
++    hash = "sha256-PXzuRhlQUwqc6ftC8UKpnNY6EK8r9DKPeVbItiGnL64=";
    };
  
--  cargoHash = "sha256-e/q/X0Temmkoj6DcPLUC+QfN9lVDrE4esVEx9LF4bHc=";
-+  cargoHash = "sha256-csBlo1Gly1LbvMxfmydmLlzhQh7ul2haLr7IAq/GlbI=";
+   sourceRoot = ".";
  
-   passthru.updateScript = nix-update-script { };
+-  nativeBuildInputs = [ makeWrapper unzip ];
++  nativeBuildInputs = [
++    makeWrapper
++    unzip
++  ];
  
+   installPhase = ''
+     runHook preInstall
