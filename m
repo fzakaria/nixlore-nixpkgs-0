@@ -1,15 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openbao: 2.5.5 -> 2.6.0
-Date: Wed, 15 Jul 2026 11:06:23 +0000
-Message-ID: <541922.merged.1784113583@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 11:07:09 +0000
+Message-ID: <541922.c4979844817@nixpkgs.nixlore.dev>
 In-Reply-To: <541922@nixpkgs.nixlore.dev>
 References: <541922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541922
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541922#issuecomment-4979844817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6742e0de1a692eda958c703409f2f16340c9ea1.
+Successfully created backport PR for `release-26.05`:
+- #542196
