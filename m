@@ -1,16 +1,27 @@
-From: "KitsuneDev" <KitsuneDev@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-panel-colorizer: fix presets not being listed, take 2
-Date: Tue, 14 Jul 2026 20:48:09 +0000
-Message-ID: <531830.c4973854843@nixpkgs.nixlore.dev>
-In-Reply-To: <531830@nixpkgs.nixlore.dev>
-References: <531830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rush-lyrics: init at 6.5.1
+Date: Wed, 15 Jul 2026 12:49:21 +0000
+Message-ID: <531990.c4980748744@nixpkgs.nixlore.dev>
+In-Reply-To: <531990@nixpkgs.nixlore.dev>
+References: <531990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531830#issuecomment-4973854843
-X-GitHub-Login: KitsuneDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531990#issuecomment-4980748744
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there, this is a pretty good PR! Thank you for fixing this issue.
-You may have to properly squash your commits in order to get this merged. I recommend taking a look at the commit conventions [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) and [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) for examples.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531990`
+Commit: `f7c7b9abcb401b537ab807239fd20481ed15f288`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rush-lyrics
