@@ -1,15 +1,18 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: use packaged udis86, udis86: update
-Date: Wed, 15 Jul 2026 21:29:52 +0000
-Message-ID: <542362.c4985449416@nixpkgs.nixlore.dev>
-In-Reply-To: <542362@nixpkgs.nixlore.dev>
-References: <542362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swagger-spec-validator: replace importlib_resources with importlib.resources
+Date: Wed, 15 Jul 2026 21:30:27 +0000
+Message-ID: <542372.r4708263165@nixpkgs.nixlore.dev>
+In-Reply-To: <542372@nixpkgs.nixlore.dev>
+References: <542372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542362#issuecomment-4985449416
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542372#pullrequestreview-4708263165
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All failing builds already failing in https://github.com/NixOS/nixpkgs/pull/519692#issuecomment-4438978203
+The PR's base branch is set to `master`, and this PR causes 588 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
