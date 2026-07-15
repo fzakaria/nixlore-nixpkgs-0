@@ -1,48 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyxel: 2.9.7 -> 2.9.8
-Date: Wed, 15 Jul 2026 12:54:27 +0000
-Message-ID: <542229.patch.a715fa761f9d@nixpkgs.nixlore.dev>
-In-Reply-To: <542229@nixpkgs.nixlore.dev>
-References: <542229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 2.1.10 -> 2.1.11
+Date: Wed, 15 Jul 2026 12:55:35 +0000
+Message-ID: <542225.c4980803743@nixpkgs.nixlore.dev>
+In-Reply-To: <542225@nixpkgs.nixlore.dev>
+References: <542225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542229/commits/a715fa761f9dfeb20a480da35a5d727a3eddfbcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542225#issuecomment-4980803743
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyxel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#542225](https://github.com/NixOS/nixpkgs/pull/542225)
 
-diff --git a/pkgs/by-name/py/pyxel/package.nix b/pkgs/by-name/py/pyxel/package.nix
-index 456378be116f..bad93f02dff0 100644
---- a/pkgs/by-name/py/pyxel/package.nix
-+++ b/pkgs/by-name/py/pyxel/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pyxel";
--  version = "2.9.7";
-+  version = "2.9.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kitao";
-     repo = "pyxel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k86VRX25yVNZvsnsWl0EYGd8njhx9yl6gkqI7mznjEs=";
-+    hash = "sha256-yn02IBzasB3zhWCGWITHHamF1ZNKZVfbmQVz28h/3PI=";
-   };
- 
-   cargoRoot = "crates";
-@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       version
-       cargoRoot
-       ;
--    hash = "sha256-tpJSUdjdXwXK/n1nyMga5uTk7TAz/JLQVN0rSdbKxGk=";
-+    hash = "sha256-GiU+e6GgDzomNx11mWb9gHFWVFO4X3meTqeMovSOffc=";
-   };
- 
-   buildAndTestSubdir = "python";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1fb44f6`](https://github.com/Defelo/nixpkgs-review-gha/commit/1fb44f6d73990b9df0733c1ab6be28ee8d8860ed))
+
+Command: `nixpkgs-review pr 542225`
+Commit: [`b8145bbead06fe509c12bd79f68af8981dae1461`](https://github.com/NixOS/nixpkgs/commit/b8145bbead06fe509c12bd79f68af8981dae1461) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8145bbead06fe509c12bd79f68af8981dae1461..pull/542225/head))
+Merge: [`1a36547960f1361c1c7b0cafe3799881959a06b5`](https://github.com/NixOS/nixpkgs/commit/1a36547960f1361c1c7b0cafe3799881959a06b5)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/29416220702/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beads
+- dolt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beads
+- dolt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- beads
+- dolt
