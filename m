@@ -1,25 +1,26 @@
-From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio-experimental: 2.1.10 -> 2.1.11
+Subject: [PATCH 0/2] python3Packages.pyiceberg: allow rich 15
 Date: Wed, 15 Jul 2026 00:24:38 +0000
-Message-ID: <542006@nixpkgs.nixlore.dev>
+Message-ID: <542007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542006
-X-GitHub-Login: ulic-youthlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542007
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
@@ -43,5 +44,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542006
+GitHub: https://github.com/NixOS/nixpkgs/pull/542007
 base-commit: 2c726dc78229a0c58385dd634bf70d5e5455786a
