@@ -1,46 +1,30 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tsid: enable daqp
-Date: Wed, 15 Jul 2026 12:40:35 +0000
-Message-ID: <542223.patch.b97abb7615df@nixpkgs.nixlore.dev>
-In-Reply-To: <542223@nixpkgs.nixlore.dev>
-References: <542223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.9-unstable-2026-06-27 -> 11.9-unstable-2026-07-10
+Date: Wed, 15 Jul 2026 12:40:37 +0000
+Message-ID: <542142.c4980671570@nixpkgs.nixlore.dev>
+In-Reply-To: <542142@nixpkgs.nixlore.dev>
+References: <542142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542223/commits/b97abb7615df063319d1a3db64e3c8f02b20eba3
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542142#issuecomment-4980671570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/tsid/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@rc-zb wants to merge this PR.
 
-diff --git a/pkgs/by-name/ts/tsid/package.nix b/pkgs/by-name/ts/tsid/package.nix
-index 0f2be1591577..94990693cd2c 100644
---- a/pkgs/by-name/ts/tsid/package.nix
-+++ b/pkgs/by-name/ts/tsid/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   jrl-cmakemodules,
-   lib,
-+  daqp,
-   llvmPackages,
-   osqp-eigen,
-   pinocchio,
-@@ -23,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
-+    (lib.cmakeBool "BUILD_WITH_DAQP" true)
-     (lib.cmakeBool "BUILD_WITH_OSQP" true)
-     (lib.cmakeBool "BUILD_WITH_PROXQP" true)
-     (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-@@ -41,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
- 
-   propagatedBuildInputs = [
-+    daqp
-     eiquadprog
-     osqp-eigen
-     pinocchio
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
