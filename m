@@ -1,27 +1,23 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslviewer: fix audio device handling
-Date: Wed, 15 Jul 2026 23:37:58 +0000
-Message-ID: <541951.c4986314647@nixpkgs.nixlore.dev>
-In-Reply-To: <541951@nixpkgs.nixlore.dev>
-References: <541951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] afew: 3.0.1 -> 4.0.1
+Date: Wed, 15 Jul 2026 23:43:38 +0000
+Message-ID: <541691.rc3591493130@nixpkgs.nixlore.dev>
+In-Reply-To: <541691.rc3580938444@nixpkgs.nixlore.dev>
+References: <541691@nixpkgs.nixlore.dev> <541691.rc3580938444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541951#issuecomment-4986314647
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691#discussion_r3591493130
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/af/afew/package.nix b/pkgs/by-name/af/afew/package.nix
+> @@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      chardet
+>      dkimpy
+>      notmuch
+> -    setuptools
+> +    setuptools_80
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541951`
-Commit: `edf64598243419f3834cab09359bf0574454f0f7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glslviewer
+afew 4.0.0 has been tagged and is on PyPi. Can you update this PR to just bump to 4.0.0 instead?
