@@ -1,129 +1,57 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rust/import-cargo-lock: move some logic to higher scope
-Date: Wed, 15 Jul 2026 01:49:06 +0000
-Message-ID: <542030.patch.ec85d0850204@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] rust/import-cargo-lock: only perform prefix checks once
+Date: Wed, 15 Jul 2026 01:49:07 +0000
+Message-ID: <542030.patch.36250059ace1@nixpkgs.nixlore.dev>
 In-Reply-To: <542030@nixpkgs.nixlore.dev>
 References: <542030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542030/commits/ec85d08502046548ea0a2d41577f46e4609e1706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542030/commits/36250059ace1b53ec87940bc17770dd057e6f10a
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/import-cargo-lock.nix | 79 ++++++++++---------
- 1 file changed, 40 insertions(+), 39 deletions(-)
+ pkgs/build-support/rust/import-cargo-lock.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-index 703ab54fdeb3..3fd728fbbe9d 100644
+index 3fd728fbbe9d..3672666cbfab 100644
 --- a/pkgs/build-support/rust/import-cargo-lock.nix
 +++ b/pkgs/build-support/rust/import-cargo-lock.nix
-@@ -26,6 +26,46 @@ let
-     readFile
+@@ -27,6 +27,11 @@ let
      removePrefix
      ;
-+
-+  # Parse a git source into different components.
-+  parseGit =
-+    src:
-+    let
-+      parts = match ''git\+([^?]+)(\?(rev|tag|branch)=(.*))?#(.*)'' src;
-+      type = elemAt parts 2; # rev, tag or branch
-+      value = elemAt parts 3;
-+    in
-+    if parts == null then
-+      null
-+    else
-+      {
-+        url = elemAt parts 0;
-+        sha = elemAt parts 4;
-+      }
-+      // optionalAttrs (type != null) { inherit type value; };
-+
-+  nameGitSha =
-+    pkg:
-+    let
-+      gitParts = parseGit pkg.source;
-+    in
-+    {
-+      name = "${pkg.name}-${pkg.version}";
-+      value = gitParts.sha;
-+    };
-+
-+  # Replaces values inherited by workspace members.
-+  replaceWorkspaceValues = writers.writePython3 "replace-workspace-values" {
-+    libraries = with python3Packages; [
-+      tomli
-+      tomli-w
-+    ];
-+    flakeIgnore = [
-+      "E501"
-+      "W503"
-+    ];
-+  } (readFile ./replace-workspace-values.py);
-+
- in
- {
-   # Cargo lock file
-@@ -55,23 +95,6 @@ in
- assert (lockFile == null) != (lockFileContents == null);
  
- let
--  # Parse a git source into different components.
--  parseGit =
--    src:
--    let
--      parts = match ''git\+([^?]+)(\?(rev|tag|branch)=(.*))?#(.*)'' src;
--      type = elemAt parts 2; # rev, tag or branch
--      value = elemAt parts 3;
--    in
--    if parts == null then
--      null
--    else
--      {
--        url = elemAt parts 0;
--        sha = elemAt parts 4;
--      }
--      // optionalAttrs (type != null) { inherit type value; };
--
-   # shadows args.lockFileContents
-   lockFileContents = if lockFile != null then readFile lockFile else args.lockFileContents;
++  hasGitPrefix = hasPrefix "git+";
++  hasSparsePrefix = hasPrefix "sparse+";
++  hasRegistryPrefix = hasPrefix "registry+";
++  removeRegistryPrefix = removePrefix "registry+";
++
+   # Parse a git source into different components.
+   parseGit =
+     src:
+@@ -119,7 +124,7 @@ let
+   depCrates = deepSeq gitShaOutputHash (map mkCrate depPackages);
  
-@@ -98,16 +121,6 @@ let
    # Map package name + version to git commit SHA for packages with a git source.
-   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasPrefix "git+" pkg.source) depPackages));
+-  namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasPrefix "git+" pkg.source) depPackages));
++  namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
  
--  nameGitSha =
--    pkg:
--    let
--      gitParts = parseGit pkg.source;
--    in
--    {
--      name = "${pkg.name}-${pkg.version}";
--      value = gitParts.sha;
--    };
--
    # Convert the attrset provided through the `outputHashes` argument to a
    # a mapping from git commit SHA -> output hash.
-   #
-@@ -155,18 +168,6 @@ let
-   }
-   // extraRegistries;
- 
--  # Replaces values inherited by workspace members.
--  replaceWorkspaceValues = writers.writePython3 "replace-workspace-values" {
--    libraries = with python3Packages; [
--      tomli
--      tomli-w
--    ];
--    flakeIgnore = [
--      "E501"
--      "W503"
--    ];
--  } (readFile ./replace-workspace-values.py);
--
-   # Fetch and unpack a crate.
-   mkCrate =
+@@ -173,11 +178,10 @@ let
      pkg:
+     let
+       gitParts = parseGit pkg.source;
+-      registryIndexUrl = removePrefix "registry+" pkg.source;
++      registryIndexUrl = removeRegistryPrefix pkg.source;
+     in
+     if
+-      (hasPrefix "registry+" pkg.source || hasPrefix "sparse+" pkg.source)
+-      && hasAttr registryIndexUrl registries
++      (hasRegistryPrefix pkg.source || hasSparsePrefix pkg.source) && hasAttr registryIndexUrl registries
+     then
+       let
+         crateTarball = fetchCrate pkg registries.${registryIndexUrl};
