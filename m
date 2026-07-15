@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rura: init at 1.3.0
-Date: Tue, 14 Jul 2026 17:16:22 +0000
-Message-ID: <523056.c4971975615@nixpkgs.nixlore.dev>
-In-Reply-To: <523056@nixpkgs.nixlore.dev>
-References: <523056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brscan5: fix pkg and nixos module
+Date: Wed, 15 Jul 2026 07:05:03 +0000
+Message-ID: <523273.c4977817395@nixpkgs.nixlore.dev>
+In-Reply-To: <523273@nixpkgs.nixlore.dev>
+References: <523273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523056#issuecomment-4971975615
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523273#issuecomment-4977817395
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #541883
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7236
