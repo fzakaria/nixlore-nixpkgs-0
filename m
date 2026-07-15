@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: fix darwin build
-Date: Wed, 15 Jul 2026 02:00:20 +0000
-Message-ID: <540769.merged.1784080820@nixpkgs.nixlore.dev>
-In-Reply-To: <540769@nixpkgs.nixlore.dev>
-References: <540769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 261 -> 261.1
+Date: Wed, 15 Jul 2026 05:16:38 +0000
+Message-ID: <540623.c4977107571@nixpkgs.nixlore.dev>
+In-Reply-To: <540623@nixpkgs.nixlore.dev>
+References: <540623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540769
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540623#issuecomment-4977107571
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b744915077b76f8480e935320c1cf5d813925ef6.
+Seems like the faulty logic did exist in the 261 version, but the issue was about preserving the length of the version number, which 222 happens to do with 261 but not 261.1
