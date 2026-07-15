@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pkpbynum" <pkpbynum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonarqube-cli: init at 1.2.0
-Date: Wed, 15 Jul 2026 17:32:51 +0000
-Message-ID: <536967.c4983524092@nixpkgs.nixlore.dev>
-In-Reply-To: <536967@nixpkgs.nixlore.dev>
-References: <536967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nix: Support local-only store
+Date: Wed, 15 Jul 2026 17:36:49 +0000
+Message-ID: <536721.c4983559098@nixpkgs.nixlore.dev>
+In-Reply-To: <536721@nixpkgs.nixlore.dev>
+References: <536721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536967#issuecomment-4983524092
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536721#issuecomment-4983559098
+X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7245
+@roberth Could I get another round of review on this one? thanks in advance :)
