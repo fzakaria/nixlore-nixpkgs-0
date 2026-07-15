@@ -1,39 +1,51 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.JavaScriptMinifierXS: 0.15 -> 0.16
-Date: Wed, 15 Jul 2026 20:29:48 +0000
-Message-ID: <542349.patch.82257ad240bd@nixpkgs.nixlore.dev>
-In-Reply-To: <542349@nixpkgs.nixlore.dev>
-References: <542349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.132 -> 3.1.133
+Date: Wed, 15 Jul 2026 20:30:12 +0000
+Message-ID: <542350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542349/commits/82257ad240bded1aa597a522b51bd8533dda43c6
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://metacpan.org/release/GTERMARS/JavaScript-Minifier-XS-0.16/changes
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.132...3.1.133
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.133/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 059b36670216..6b166ee6490f 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18399,10 +18399,10 @@ with self;
- 
-   JavaScriptMinifierXS = buildPerlPackage {
-     pname = "JavaScript-Minifier-XS";
--    version = "0.15";
-+    version = "0.16";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GT/GTERMARS/JavaScript-Minifier-XS-0.15.tar.gz";
--      hash = "sha256-XZsDT1jwtv9bZGR708WpzgWypw7e4zn7wxc67nR8wFA=";
-+      url = "mirror://cpan/authors/id/G/GT/GTERMARS/JavaScript-Minifier-XS-0.16.tar.gz";
-+      hash = "sha256-dQNOh2k568PdSM4uuvBgRLBu1XqzoYY/BT+VDphNmVQ=";
-     };
-     buildInputs = [ TestDiagINC ];
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/542350
+base-commit: 37c948cc7607b9d964157ef05976ee7304923869
