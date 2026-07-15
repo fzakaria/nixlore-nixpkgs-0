@@ -1,36 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspi-utils: init at 0-unstable-2026-07-08
-Date: Wed, 15 Jul 2026 16:04:37 +0000
-Message-ID: <542262.c4982707797@nixpkgs.nixlore.dev>
-In-Reply-To: <542262@nixpkgs.nixlore.dev>
-References: <542262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] versitygw: 1.6.0 -> 1.7.0
+Date: Wed, 15 Jul 2026 16:05:13 +0000
+Message-ID: <542280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542262#issuecomment-4982707797
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542280
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/versity/versitygw/releases/tag/v1.7.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+## Things done
 
-Command: `nixpkgs-review pr 542262`
-Commit: [`7c447c32bd1f5c692f412b3f38b661d62e21b6ff`](https://github.com/NixOS/nixpkgs/commit/7c447c32bd1f5c692f412b3f38b661d62e21b6ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c447c32bd1f5c692f412b3f38b661d62e21b6ff..pull/542262/head))
-Merge: [`34ad2d3e3d3dabac334c0ca923f1b24076d06380`](https://github.com/NixOS/nixpkgs/commit/34ad2d3e3d3dabac334c0ca923f1b24076d06380)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/29430725857/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- raspi-utils
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- raspi-utils
+GitHub: https://github.com/NixOS/nixpkgs/pull/542280
+base-commit: d5104dee39267e0f91fda7f3befc499ff1cbf459
