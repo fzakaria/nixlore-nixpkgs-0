@@ -1,69 +1,75 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apprise forwards configured auth headers across cross-origin HTTP redirects
-Date: Wed, 15 Jul 2026 07:08:43 +0000
-Message-ID: <542123@nixpkgs.nixlore.dev>
+Subject: RustDesk before 1.4.9 Missing Session Scope Enforcement Allows Out-of-Scope Control Message Injection
+Date: Wed, 15 Jul 2026 07:08:45 +0000
+Message-ID: <542124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542124
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2160)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2161)
 
-## [CVE-2026-59180](https://nvd.nist.gov/vuln/detail/CVE-2026-59180)
+## [CVE-2026-57850](https://nvd.nist.gov/vuln/detail/CVE-2026-57850)
 
-**3.1 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N
-- CVSS version (CVSS): 3.1
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Apprise forwards configured auth headers across cross-origin HTTP redirects**
-Apprise is an open source library which allows you to send a notification to almost all of the most popular notification services available. Prior to 1.11.0, Apprise HTTP-based notification plugins and HTTP attachment and config loaders in apprise/attachment/http.py and apprise/config/http.py follow HTTP redirects by default and resend user-configured auth headers and query parameters on the redirected request, allowing a compromised trusted destination or on-path attacker to receive secrets such as Authorization headers, bearer tokens, custom headers, and service keys. This issue is fixed in version 1.11.0.
+**RustDesk before 1.4.9 Missing Session Scope Enforcement Allows Out-of-Scope Control Message Injection**
+RustDesk before 1.4.9 does not enforce a session's authorized connection scope on the server side, so a peer granted a limited session type (FileTransfer, PortForward, ViewCamera, or Terminal) can send control messages and login options reserved for a full Remote session. An authenticated remote peer can exploit this missing scope check to act outside its granted scope, injecting out-of-scope control messages to observe and control the host beyond the permissions it was given.
 
 ### References
 
-- [https://github.com/caronc/apprise/security/advisories/GHSA-856c-92hv-3vxx](https://github.com/caronc/apprise/security/advisories/GHSA-856c-92hv-3vxx) (`x_refsource_CONFIRM`, `exploit`)
-- [https://github.com/caronc/apprise/pull/1610](https://github.com/caronc/apprise/pull/1610) (`x_refsource_MISC`)
-- [https://github.com/caronc/apprise/commit/68c0aef218055e4586cf4605fd6b56358f5f462d](https://github.com/caronc/apprise/commit/68c0aef218055e4586cf4605fd6b56358f5f462d) (`x_refsource_MISC`)
-- [https://github.com/caronc/apprise/releases/tag/v1.11.0](https://github.com/caronc/apprise/releases/tag/v1.11.0) (`x_refsource_MISC`)
+- [Fix Pull Request #15469](https://github.com/rustdesk/rustdesk/pull/15469) (`issue-tracking`)
+- [Patch Commit](https://github.com/rustdesk/rustdesk/commit/493b14ba78abc3dfb33f109c7f93c1c95a1dabc4) (`patch`)
+- [RustDesk 1.4.9 Release](https://github.com/rustdesk/rustdesk/releases/tag/1.4.9) (`release-notes`)
+- [Product](https://github.com/rustdesk/rustdesk) (`product`)
 
 ### Affected packages
 
-- `apprise` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+apprise+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.0@nixos-26.05
-  - 1.11.0@nixos-unstable
-- `python313Packages.apprise` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.apprise+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.0@nixos-26.05
-  - 1.11.0@nixos-unstable
-- `python314Packages.apprise` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.apprise+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.0@nixos-26.05
-  - 1.11.0@nixos-unstable
-Affected package maintainers: cc @getchoo
+- `rustdesk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rustdesk+in%3Atitle+-%3E+in%3Atitle))
+  - 1.4.7@nixos-26.05
+  - 1.4.8@nixos-unstable
+Affected package maintainers: cc @ocfox, @Leixb
 
-### Additional comment
-```
-Needs a backport.
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/542123
+GitHub: https://github.com/NixOS/nixpkgs/issues/542124
