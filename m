@@ -1,56 +1,57 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [26.05] wordpress_7_0: init at 7.0, wordpressPackages: update plugins and themes, wordpress_*: modernize, wordpress_*: add bartoostveen as a maintainer
-Date: Wed, 15 Jul 2026 20:53:53 +0000
-Message-ID: <542360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wordpress_7_0: init at 7.0
+Date: Wed, 15 Jul 2026 20:53:54 +0000
+Message-ID: <542360.patch.ea14c61e2b1c@nixpkgs.nixlore.dev>
+In-Reply-To: <542360@nixpkgs.nixlore.dev>
+References: <542360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542360/commits/ea14c61e2b1c36722ac66a9d5d471e22c2f44238
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **wordpress_7_0: init at 7.0**
-- **wordpressPackages: update plugins and themes**
-- **wordpress_\*: modernize**
-- **wordpress_\*: add bartoostveen as a maintainer**
-
-Manual (partial) backport of #523127.
-
-See also: https://github.com/NixOS/nixpkgs/pull/539351#issuecomment-4985134573
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542360
-base-commit: e71c030b34b4579acb97e3a7e0b7ca196fb6b7c2
+ nixos/tests/wordpress.nix                   | 1 +
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix             | 1 +
+ 3 files changed, 6 insertions(+)
+
+diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+index edf59fa23368..131b45b01af3 100644
+--- a/nixos/tests/wordpress.nix
++++ b/nixos/tests/wordpress.nix
+@@ -90,6 +90,7 @@ rec {
+         "6_7"
+         "6_8"
+         "6_9"
++        "7_0"
+       ];
+ 
+   testScript = ''
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 7c75e9b90816..5074569acb15 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -13,4 +13,8 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
+     version = "6.9.4";
+     hash = "sha256-22EK2fVJ4Ku1rz49XGcpxY2HRDllTN8K/qQlsuqJXzU=";
+   };
++  wordpress_7_0 = {
++    version = "7.0";
++    hash = "sha256-UwyP3rFvsK/9tT63J7agS7jRZmIcIAKeOJyrsBoPqSE=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad80a543d4be..292e97c7914d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11514,6 +11514,7 @@ with pkgs;
+     wordpress_6_7
+     wordpress_6_8
+     wordpress_6_9
++    wordpress_7_0
+     ;
+ 
+   wordpressPackages = recurseIntoAttrs (
