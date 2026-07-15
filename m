@@ -1,13 +1,13 @@
-From: "shellhazard" <shellhazard@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rmfakecloud: add dataDir option
-Date: Tue, 14 Jul 2026 23:14:57 +0000
-Message-ID: <496769.rc3583262372@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 00:16:53 +0000
+Message-ID: <496769.rc3583537808@nixpkgs.nixlore.dev>
 In-Reply-To: <496769.rc2909874004@nixpkgs.nixlore.dev>
 References: <496769@nixpkgs.nixlore.dev> <496769.rc2909874004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496769#discussion_r3583262372
-X-GitHub-Login: shellhazard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496769#discussion_r3583537808
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,22 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      mounts = lib.optional isCustomDataDir {
 
-Alright, I ran some tests with this, disabling the mount and setting the following under `serviceConfig`:
+My understanding is that, StateDirectory should be chowned by systemd on service start (but since it didn't work for you I might be misremembering), and BindPaths is "you're on your own" (so with DynamicUser that means world-writeable? Or perhaps a PreStart could use the dynamic user somehow to chown, I didn't check)
+
+I'd need to run some tests...
+Ah, well, apparently StateDirectories can't be absolute paths so that wouldn't work for you?
+
 ```
-BindPaths = lib.mkIf isCustomDataDir [
-  "${cfg.dataDir}:/var/lib/private/rmfakecloud"
-];
-```
-Permission denied on the pre-existing directory and won't start at all on a fresh path:
-```
-rmfakecloud-start[1165045]: time="2026-07-14T23:38:21+01:00" level=fatal msg="cannot create the user path /var/lib/rmfakecloud/users"
+# systemd-run -p DynamicUser=yes -p StateDirectory=/opt/foo -P /bin/sh
+Failed to start transient service unit: StateDirectory= path is absolute: /opt/foo
+ systemd-run -p DynamicUser=yes -p StateDirectory=../../../../opt/foo -P /bin/sh
+Failed to start transient service unit: StateDirectory= path is not normalized: ../../../../opt/foo
 ```
 
-...but after switching back to using the mount I started getting permission errors. And after a full reboot, it's now owned by root again and won't start. I guess the only reason this was working initially is because the directory already existed. I'm beginning to wonder if it's even possible to make a custom `dataDir` option work without caveats while `DynamicUser` is enabled.
+ExecStartPre does seem to work (note the `+` making it run as root, but `$USER` env is set)
+```
+systemd-run -p DynamicUser=yes -pExecStartPre='+/usr/bin/sh -c "mkdir -p /opt/foo; chown -R $USER: /opt/foo"' -P /bin/sh -c 'ls -ld /opt/foo'
+drwxr-xr-x 1 run-p3762000-i3762300 run-p3762000-i3762300 0 Jul 15 09:15 /opt/foo
+```
 
-Is there something obvious I'm missing with the way bind paths are meant to be used? If not, I'll likely just close this PR.
+I'm honestly not fond of ExecStartPre, but it'd only be set if datadir is configured, so that's fine with me.
