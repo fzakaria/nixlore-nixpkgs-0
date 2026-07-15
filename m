@@ -1,74 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sipeed PicoClaw Launcher access_control.go IPAllowlist access control
-Date: Wed, 15 Jul 2026 07:08:37 +0000
-Message-ID: <542120@nixpkgs.nixlore.dev>
+Subject: Libarchive: heap overflow oob read while parsing a tar archive contains a pax extended header
+Date: Wed, 15 Jul 2026 07:08:39 +0000
+Message-ID: <542121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542121
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2157)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2158)
 
-## [CVE-2026-15319](https://nvd.nist.gov/vuln/detail/CVE-2026-15319)
+## [CVE-2026-15028](https://nvd.nist.gov/vuln/detail/CVE-2026-15028)
 
-**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**3.9 LOW** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
-- Modified Attack Vector (MAV): Network (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): Low (L)
 
-**Sipeed PicoClaw Launcher access_control.go IPAllowlist access control**
-A security vulnerability has been detected in Sipeed PicoClaw up to 0.2.9. This affects the function IPAllowlist of the file web/backend/middleware/access_control.go of the component Launcher. Such manipulation leads to improper access controls. The attack may be performed from remote. The exploit has been disclosed publicly and may be used. The name of the patch is 3126. A patch should be applied to remediate this issue.
+**Libarchive: heap overflow oob read while parsing a tar archive contains a pax extended header**
+A flaw was found in libarchive. This vulnerability allows a remote attacker to trigger a heap overflow by providing a specially crafted tar archive. The issue occurs during the parsing of a PAX extended header containing a malformed SUN.holesdata sparse-file attribute. Successful exploitation could lead to a denial of service, making the system unavailable, or potentially allow for arbitrary code execution, giving the attacker control over the affected system.
 
 ### References
 
-- [VDB-377259 | Sipeed PicoClaw Launcher access_control.go IPAllowlist access control](https://vuldb.com/vuln/377259) (`technical-description`, `vdb-entry`)
-- https://github.com/sipeed/picoclaw/issues/3069 (`issue-tracking`, `exploit`)
-- https://github.com/sipeed/picoclaw/pull/3126 (`issue-tracking`, `patch`)
+- https://access.redhat.com/security/cve/CVE-2026-15028 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2497970](https://bugzilla.redhat.com/show_bug.cgi?id=2497970) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://github.com/libarchive/libarchive/issues/3251
+- https://github.com/libarchive/libarchive/pull/3253
 
 ### Affected packages
 
-- `picoclaw` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+picoclaw+in%3Atitle+-%3E+in%3Atitle))
-  - 0.2.1@nixos-26.05
-  - 0.2.9@nixos-unstable
-Affected package maintainers: cc @drupol, @manfredmacx
+- `libarchive` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libarchive+in%3Atitle+-%3E+in%3Atitle))
+  - 3.8.7@nixos-26.05
+  - 3.8.7@nixos-unstable
+Affected package maintainers: cc @jcumming
 
 ### Additional comment
 ```
-Patch: https://github.com/sipeed/picoclaw/commit/42ece2aceb9d351e426d2ec828b17616278f39ae
-Fixed in 0.3.0
+Patch: https://github.com/libarchive/libarchive/commit/c16162083a247efd4a2bc71401489bec3090ae7c
 ```
 # Next steps
 
@@ -76,4 +60,4 @@ Fixed in 0.3.0
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/542120
+GitHub: https://github.com/NixOS/nixpkgs/issues/542121
