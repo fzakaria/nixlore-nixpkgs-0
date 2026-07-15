@@ -1,16 +1,15 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: stop adding `x-scheme-handler/clash{,-verge}=clash-verge.desktop` to `~/.config/mimeapps.list` while launching
-Date: Wed, 15 Jul 2026 03:29:57 +0000
-Message-ID: <539637.c4976579919@nixpkgs.nixlore.dev>
-In-Reply-To: <539637@nixpkgs.nixlore.dev>
-References: <539637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress: 53.14 -> 53.15
+Date: Wed, 15 Jul 2026 03:38:40 +0000
+Message-ID: <539912.c4976621066@nixpkgs.nixlore.dev>
+In-Reply-To: <539912@nixpkgs.nixlore.dev>
+References: <539912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539637#issuecomment-4976579919
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539912#issuecomment-4976621066
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added these URL scheme to allow some proxy provider put `clash://` in their website: https://github.com/clash-verge-rev/clash-verge-rev/issues/2487#issuecomment-2567001807.
-I don't think upstream would remove this feature or just skip adding when `~/.config/mimeapps.list` is a symlink.
+Basically the exact same as #541111 but that one has more 1s in it so merging that one.
