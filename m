@@ -1,19 +1,58 @@
-From: "akrito" <akrito@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
-Date: Wed, 15 Jul 2026 17:05:36 +0000
-Message-ID: <542063.c4983283435@nixpkgs.nixlore.dev>
-In-Reply-To: <542063@nixpkgs.nixlore.dev>
-References: <542063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.redatamx: fix build, set unfree
+Date: Wed, 15 Jul 2026 17:07:06 +0000
+Message-ID: <542296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-4983283435
-X-GitHub-Login: akrito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542296
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible regressions:
-1. After applying the overlay above, I'm no longer able to use keyboard shortcuts to change the screen brightness, but brightnessctl still works as expected.
-2. My internal audio device and mic are no longer detected. I am able to use audio, but cannot change the volume, either through volume keys or settings panels.
+Targeting: https://github.com/NixOS/nixpkgs/pull/539315
 
-Edit: updating to the latest rev and hash fixed both issues; thanks!
+The old url used was outdated, and probably has been yanked.
+
+Added a mechanism to specify hashes for multiple platforms:
+You can build `rPackages.redatamx.redatam-core-per-system` to regenerate hashes for both supported platforms.
+
+Since we download some unfree stuff, I set the license as unfree.
+
+Also, I opened an upstream issue: https://github.com/ideasybits/redatamx4r/issues/2
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542296
+base-commit: 5670f37295da230dcb9c47adfd90170cb180c92d
