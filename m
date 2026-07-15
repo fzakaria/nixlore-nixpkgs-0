@@ -1,27 +1,17 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
-Date: Wed, 15 Jul 2026 09:01:31 +0000
-Message-ID: <541354.rc3585879802@nixpkgs.nixlore.dev>
-In-Reply-To: <541354.rc3579662411@nixpkgs.nixlore.dev>
-References: <541354@nixpkgs.nixlore.dev> <541354.rc3579662411@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 09:14:17 +0000
+Message-ID: <541354.c4978905869@nixpkgs.nixlore.dev>
+In-Reply-To: <541354@nixpkgs.nixlore.dev>
+References: <541354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#discussion_r3585879802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#issuecomment-4978905869
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/multi-arch-test.nix b/nixos/tests/nixos-test-driver/multi-arch-test.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    networking.dhcpcd.enable = false;
-> +
-> +    # fix the network-online target, otherwise it doesn't work
-> +    # properly as a synchronization mechanism.
-> +    systemd.targets.network-online = {
-> +      wants = [ "network-addresses-eth1.service" ];
-> +      after = [ "network-addresses-eth1.service" ];
-> +    };
+@Ma27: I changed the networking deps as you suggested. it seems to work well!
 
-Thank you for the pointer. i incorporated that!
+@Ma27 and @jfly it seems like the way these machines are set up for compilation is uncontroversial then?
