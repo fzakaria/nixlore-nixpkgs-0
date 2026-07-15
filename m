@@ -1,49 +1,47 @@
-From: "sleiner" <sleiner@users.noreply.github.com>
+From: "Simon Leiner" <simon@leiner.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helm-secrets: Fix CLI compatibility with Helm v4
-Date: Wed, 15 Jul 2026 11:46:02 +0000
-Message-ID: <542211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helm-secrets: Fix CLI compatibility with Helm v4
+Date: Wed, 15 Jul 2026 11:46:03 +0000
+Message-ID: <542211.patch.5b3fb02758de@nixpkgs.nixlore.dev>
+In-Reply-To: <542211@nixpkgs.nixlore.dev>
+References: <542211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542211/commits/5b3fb02758dea3d89da7afbeadf9d3484fa87ac3
 X-GitHub-Login: sleiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #536239, patch as discussed there with @yurrriq.
+While introducing support for Helm v4, helm-secrets has split
+up into multiple plugins [1], with the the v4-compatible
+manifest residing at "plugins/helm-secrets-cli/plugin.yaml"
+[2] in the source repo, while the manifest in the root
+directory [3] is compatible to Helm v3, not v4.
 
-## Things done
+This patch is minimally invasive and only restores the CLI;
+getter and post-renderer do not become available through this.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+[1]: https://github.com/jkroepke/helm-secrets/wiki/Installation#helm-4
+[2]: https://github.com/jkroepke/helm-secrets/blob/main/plugins/helm-secrets-cli/plugin.yaml
+[3]: https://github.com/jkroepke/helm-secrets/blob/main/plugin.yaml
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: https://github.com/NixOS/nixpkgs/issues/536239
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542211
-base-commit: 35d3407a3816f3b341d8cf1d60abaf2b7b8166ac
+ .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+index 6395244fe708..7b23822646e0 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     install -dm755 $out/helm-secrets $out/helm-secrets/scripts
+-    install -m644 -Dt $out/helm-secrets plugin.yaml
+-    cp -r scripts/* $out/helm-secrets/scripts
++    install -m644 -Dt $out/helm-secrets plugins/helm-secrets-cli/plugin.yaml
++    cp -r plugins/helm-secrets-cli/scripts/* $out/helm-secrets/scripts
+     wrapProgram $out/helm-secrets/scripts/run.sh \
+         --prefix PATH : ${
+           lib.makeBinPath [
