@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: filebrowser before 2.63.17 Stale Public Share via Trailing-Slash Delete
-Date: Wed, 15 Jul 2026 07:08:57 +0000
-Message-ID: <542128@nixpkgs.nixlore.dev>
+Subject: GNU LibreDWG R2004 Section Decompression decode.c decompress_R2004_section heap-based overflow
+Date: Wed, 15 Jul 2026 07:09:00 +0000
+Message-ID: <542129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542129
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2165)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2166)
 
-## [CVE-2026-61874](https://nvd.nist.gov/vuln/detail/CVE-2026-61874)
+## [CVE-2026-15520](https://nvd.nist.gov/vuln/detail/CVE-2026-15520)
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**1.9 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,23 +48,31 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**filebrowser before 2.63.17 Stale Public Share via Trailing-Slash Delete**
-filebrowser versions before 2.63.17 fail to normalize paths before querying the share index in DeleteWithPathPrefix, allowing authenticated users to leave stale public shares behind. Attackers can delete a shared directory using a trailing-slash path, then recreate the same directory to expose new contents through the dormant public share URL.
+**GNU LibreDWG R2004 Section Decompression decode.c decompress_R2004_section heap-based overflow**
+A vulnerability was determined in GNU LibreDWG 0.13.4-154-g0b573035. This impacts the function decompress_R2004_section of the file src/decode.c of the component R2004 Section Decompression. Executing a manipulation can lead to heap-based buffer overflow. The attack requires local access. The exploit has been publicly disclosed and may be utilized. Upgrading to version 0.14.8396 will fix this issue. This patch is called 3d0f9fc2eddbd6579c99af3111c37c98f03475d0. You should upgrade the affected component.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-pp88-jhwj-5qh5)](https://github.com/filebrowser/filebrowser/security/advisories/GHSA-pp88-jhwj-5qh5) (`vendor-advisory`)
-- [https://github.com/filebrowser/filebrowser/commit/be23ab3a15bf957928ecfed88de5ab67850c1b9c](https://github.com/filebrowser/filebrowser/commit/be23ab3a15bf957928ecfed88de5ab67850c1b9c) (`patch`)
-- [VulnCheck Advisory: filebrowser before 2.63.17 Stale Public Share via Trailing-Slash Delete](https://www.vulncheck.com/advisories/filebrowser-before-stale-public-share-via-trailing-slash-delete) (`third-party-advisory`)
+- [VDB-377849 | GNU LibreDWG R2004 Section Decompression decode.c decompress_R2004_section heap-based overflow](https://vuldb.com/vuln/377849) (`technical-description`, `vdb-entry`)
+- https://github.com/LibreDWG/libredwg/issues/1251 (`issue-tracking`, `exploit`)
+- https://github.com/advisories/GHSA-qg2f-8389-w95j (`issue-tracking`, `broken-link`)
+- https://github.com/HackC0der/CVE-Repos/blob/main/libredwg/libredwg_0b57303_heap_overflow_decompress_R2004_section.dwg (`exploit`)
+- https://github.com/LibreDWG/libredwg/commit/3d0f9fc2eddbd6579c99af3111c37c98f03475d0 (`patch`)
+- https://github.com/LibreDWG/libredwg/releases/tag/0.14.8396 (`patch`)
 
 ### Affected packages
 
-- `filebrowser` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+filebrowser+in%3Atitle+-%3E+in%3Atitle))
-  - 2.63.14@nixos-26.05
-  - 2.63.15@nixos-unstable
-Affected package maintainers: cc @HritwikSinghal
+- `libredwg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libredwg+in%3Atitle+-%3E+in%3Atitle))
+  - 0.13.4.8200@nixos-26.05
+  - 0.13.4.8200@nixos-unstable
+- `python313Packages.libredwg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.libredwg+in%3Atitle+-%3E+in%3Atitle))
+  - 0.13.4.8200@nixos-26.05
+  - 0.13.4.8200@nixos-unstable
+- `python314Packages.libredwg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.libredwg+in%3Atitle+-%3E+in%3Atitle))
+  - 0.13.4.8200@nixos-26.05
+  - 0.13.4.8200@nixos-unstable
+Affected package maintainers: cc @thorstenweber83
 
 # Next steps
 
@@ -71,4 +80,4 @@ Affected package maintainers: cc @HritwikSinghal
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/542128
+GitHub: https://github.com/NixOS/nixpkgs/issues/542129
