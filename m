@@ -1,38 +1,30 @@
-From: "ohorsey" <152931159+ohorsey@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix prograns/tmux.nix newSession option
-Date: Wed, 15 Jul 2026 18:45:48 +0000
-Message-ID: <542324.patch.fb483e6e0cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <542324@nixpkgs.nixlore.dev>
-References: <542324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridtracker2: 2.260705.2 -> 2.260714.0
+Date: Wed, 15 Jul 2026 18:47:27 +0000
+Message-ID: <542302.c4984167421@nixpkgs.nixlore.dev>
+In-Reply-To: <542302@nixpkgs.nixlore.dev>
+References: <542302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542324/commits/fb483e6e0cc432770622cfc489dcb37bbe7c6d70
-X-GitHub-Login: ohorsey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542302#issuecomment-4984167421
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove -s 0 from newSession option to restore intended behaviour.
----
- nixos/modules/programs/tmux.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+@Cryolitia wants to merge this PR.
 
-diff --git a/nixos/modules/programs/tmux.nix b/nixos/modules/programs/tmux.nix
-index 713cc69b0040..aca28a3a8145 100644
---- a/nixos/modules/programs/tmux.nix
-+++ b/nixos/modules/programs/tmux.nix
-@@ -30,10 +30,11 @@ let
-     set  -g history-limit   ${toString cfg.historyLimit}
- 
-     ${optionalString cfg.newSession ''
--      # Use -A to make new-session idempotent: attach if session "0" exists,
--      # otherwise create it. This prevents duplicate sessions when multiple
-+      # Use -A to make new-session idempotent: attach if tmux
-+      # is running and,there is an existing session, otherwise
-+      # create one.  This prevents duplicate sessions when multiple
-       # configs (e.g., system and user) both enable newSession.
--      new-session -A -s 0
-+      new-session -A
-     ''}
- 
-     ${optionalString cfg.reverseSplit ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Cryolitia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Cryolitia is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
