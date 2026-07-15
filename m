@@ -1,45 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "janek555" <janek555@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bead-add: use installBin
-Date: Wed, 15 Jul 2026 23:38:00 +0000
-Message-ID: <542405.patch.e8852a21809f@nixpkgs.nixlore.dev>
-In-Reply-To: <542405@nixpkgs.nixlore.dev>
-References: <542405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscodium: 1.121.03429 -> 1.126.04524
+Date: Wed, 15 Jul 2026 23:40:54 +0000
+Message-ID: <542406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542405/commits/e8852a21809fa17e467a70cbde013650848f8b6e
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542406
+X-GitHub-Login: janek555
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/beancount/bean-add.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-index ca6203a771fd..91ed7e4894ef 100644
---- a/pkgs/applications/office/beancount/bean-add.nix
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   python3Packages,
-+  installShellFiles,
- }:
- 
- stdenv.mkDerivation {
-@@ -18,10 +19,10 @@ stdenv.mkDerivation {
- 
-   propagatedBuildInputs = with python3Packages; [ python ];
- 
--  installPhase = ''
--    mkdir -p $out/bin/
--    cp bean-add $out/bin/bean-add
--    chmod +x $out/bin/bean-add
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installBin bean-add
-   '';
- 
-   meta = {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542406
+base-commit: d4a57f162b50db6d7e49580a772ccbdb3a1605a4
