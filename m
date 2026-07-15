@@ -1,19 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aritim-dark: fix version scheme
-Date: Wed, 15 Jul 2026 04:52:15 +0000
-Message-ID: <541971.r4700914842@nixpkgs.nixlore.dev>
-In-Reply-To: <541971@nixpkgs.nixlore.dev>
-References: <541971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.5.1 -> 0.5.2
+Date: Wed, 15 Jul 2026 04:53:08 +0000
+Message-ID: <542001.merged.1784091188@nixpkgs.nixlore.dev>
+In-Reply-To: <542001@nixpkgs.nixlore.dev>
+References: <542001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541971#pullrequestreview-4700914842
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542001
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Upstream has only 1 tag, and our `src.rev` seems newer. Thanks!
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Merged into master as 7a1953c60d5ccc1e92ccaa958f6913e8cc1b7381.
