@@ -1,34 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] s6: 2.15.0.0 -> 2.15.1.0
-Date: Wed, 15 Jul 2026 12:24:22 +0000
-Message-ID: <542222.patch.911b4c771eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] nsss: 0.2.1.2 -> 0.2.1.3
+Date: Wed, 15 Jul 2026 12:24:23 +0000
+Message-ID: <542222.patch.ce53fe45eb3e@nixpkgs.nixlore.dev>
 In-Reply-To: <542222@nixpkgs.nixlore.dev>
 References: <542222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542222/commits/911b4c771eb5596e4e5380470f36b5812dd1a59c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542222/commits/ce53fe45eb3e32a94bd9d5c4bc65b55d21a55c0d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: https://github.com/NixOS/nixpkgs/issues/529958
 ---
- pkgs/development/skaware-packages/s6/default.nix | 4 ++--
+ pkgs/development/skaware-packages/nsss/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/s6/default.nix b/pkgs/development/skaware-packages/s6/default.nix
-index d88a808762db..8fb427878dae 100644
---- a/pkgs/development/skaware-packages/s6/default.nix
-+++ b/pkgs/development/skaware-packages/s6/default.nix
-@@ -7,8 +7,8 @@
+diff --git a/pkgs/development/skaware-packages/nsss/default.nix b/pkgs/development/skaware-packages/nsss/default.nix
+index 9432e8293649..f10e1cc4454a 100644
+--- a/pkgs/development/skaware-packages/nsss/default.nix
++++ b/pkgs/development/skaware-packages/nsss/default.nix
+@@ -2,8 +2,8 @@
  
  skawarePackages.buildPackage {
-   pname = "s6";
--  version = "2.15.0.0";
--  sha256 = "sha256-J9/3PWJihVQBM+B151iHCH9RF/1R3llQPvfSnpb2nkw=";
-+  version = "2.15.1.0";
-+  sha256 = "sha256-6rnEbiK2axYTX5oF7Gig6ih9kGC4TRDe+qosqtFYq1I=";
+   pname = "nsss";
+-  version = "0.2.1.2";
+-  sha256 = "sha256-zKpz6QUJ8/pbUq+F2QIDumKMFsna7TTFQmea52gfEGc=";
++  version = "0.2.1.3";
++  sha256 = "sha256-FNpESoNtJLaihvrIilAr2qKWpNMo8J1Sl1aK07PgJoU=";
  
-   manpages = skawarePackages.buildManPages {
-     pname = "s6-man-pages";
+   description = "Implementation of a subset of the pwd.h, group.h and shadow.h family of functions";
+ 
