@@ -1,58 +1,40 @@
-From: "Tomasz Feliksik" <tomasz.feliksik@gmail.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] jedi-language-server: 0.46.0 -> 0.47.0
-Date: Wed, 15 Jul 2026 07:56:20 +0000
-Message-ID: <542144.patch.d4e6c3485e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] CI/owners: remove llakala from lib/systems and lib/licenses
+Date: Wed, 15 Jul 2026 07:56:21 +0000
+Message-ID: <542144.patch.ac8397ea4d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/d4e6c3485e1a7db1dbd23c68aea2490cc1de0e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/ac8397ea4d7d8397b572b5cd667bc977be9c1c3b
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.47.0 switched its build backend from poetry-core to hatchling; update
-build-system to match. Upstream also relaxed the jedi bound to <0.21,
-which nixpkgs' jedi 0.20.0 and pygls 2.1.1 satisfy.
-
-Assisted-by: Claude Opus 4.8 (via Claude Code)
 ---
- .../python-modules/jedi-language-server/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ ci/OWNERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
-index ee63c0a81d29..67906be1a8f5 100644
---- a/pkgs/development/python-modules/jedi-language-server/default.nix
-+++ b/pkgs/development/python-modules/jedi-language-server/default.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
+diff --git a/ci/OWNERS b/ci/OWNERS
+index e6e3bb388348..01571baa6d09 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -41,7 +41,7 @@
+ /lib/meta.nix               @alyssais @NixOS/stdenv @llakala
+ /lib/meta-types.nix         @infinisil @adisbladis @NixOS/stdenv @llakala
+ /lib/source-types.nix       @alyssais @NixOS/stdenv @llakala
+-/lib/systems                @alyssais @NixOS/stdenv @llakala
++/lib/systems                @alyssais @NixOS/stdenv
+ ## Libraries / Module system
+ /lib/modules.nix            @infinisil @roberth @hsjobeki @llakala
+ /lib/types.nix              @infinisil @roberth @hsjobeki @llakala
+@@ -260,7 +260,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/applications/editors/jetbrains @leona-ya @theCapypara
  
-   # build-system
--  poetry-core,
-+  hatchling,
+ # Licenses
+-/lib/licenses @alyssais @emilazy @jopejoe1 @llakala
++/lib/licenses @alyssais @emilazy @jopejoe1
  
-   # dependencies
-   docstring-to-markdown,
-@@ -23,18 +23,18 @@
- 
- buildPythonPackage rec {
-   pname = "jedi-language-server";
--  version = "0.46.0";
-+  version = "0.47.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pappasam";
-     repo = "jedi-language-server";
-     tag = "v${version}";
--    hash = "sha256-8B/FYktdWtZvB8Us6zQ3gvx1MxJTzP2xyj1VhnM+Viw=";
-+    hash = "sha256-UXFIVj2g/s669vgS9uLH+5qFjNFoIFhS5S6XDbzRYwU=";
-   };
- 
-   build-system = [
--    poetry-core
-+    hatchling
-   ];
- 
-   pythonRelaxDeps = [
+ # Qt
+ /pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000
