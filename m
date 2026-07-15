@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hxtmdev" <hxtmdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vicinae: 0.22.3 -> 0.23.1
-Date: Wed, 15 Jul 2026 20:24:21 +0000
-Message-ID: <542342.c4984951633@nixpkgs.nixlore.dev>
-In-Reply-To: <542342@nixpkgs.nixlore.dev>
-References: <542342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs/tmux: fix newSession option
+Date: Wed, 15 Jul 2026 20:24:33 +0000
+Message-ID: <542324.c4984953189@nixpkgs.nixlore.dev>
+In-Reply-To: <542324@nixpkgs.nixlore.dev>
+References: <542324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542342#issuecomment-4984951633
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542324#issuecomment-4984953189
+X-GitHub-Login: hxtmdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@whispersofthedawn wants to merge this PR.
+> My core issue is that as it stands newSession doesn't do what the current description says. It never appends to any session, it just keeps iterating upwards.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: whispersofthedawn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: whispersofthedawn is a maintainer of all touched packages on the release-26.05 branch.
+The [description of the option](https://search.nixos.org/options?channel=26.05&query=newsession&type=options#show=option%253Aprograms.tmux.newSession) says "Automatically spawn a session if trying to attach and none are running.".
+So this is about `tmux attach`, if you don't `attach`, the man page says "When tmux is started, it creates a new session with a single window and displays it on screen.", so I suppose this is to be expected.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+> My optimal outcome is entering 'tmux' attaches to any current local tmux session, starting a new one if there aren't any available.
+
+I think this is what the option already enables: without it, a `tmux attach` would fail without a session, with it, the session is created if it does not exist.
+
+> Can you confirm that ~/.config/tmux/tmux.conf only contains one line starting with 'new-session', and that line terminates after "new-session -A", prior to opening a new terminal window and running 'tmux' ?
+
+This is about the NixOS module, the module creates `/etc/tmux.conf`, there is a home-manager option that manages the user-specific configs. #468337 was done in a similar way to the PR in home-manager https://github.com/nix-community/home-manager/pull/8307/changes  
+`~/.config/tmux/tmux.conf` does not exist on my system.
+
+Would using `tmux attach` to attach to a session (that may be implicitly created) work for you?
