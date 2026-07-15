@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fishPlugins.done: 1.20.0 -> 1.20.1
-Date: Wed, 01 Jul 2026 11:29:21 +0000
-Message-ID: <468454.closed.1782905361@nixpkgs.nixlore.dev>
-In-Reply-To: <468454@nixpkgs.nixlore.dev>
-References: <468454@nixpkgs.nixlore.dev>
+Subject: Re: pypy2 and 3 exception probably wrong
+Date: Wed, 15 Jul 2026 14:14:41 +0000
+Message-ID: <468459.closed.1784124881@nixpkgs.nixlore.dev>
+In-Reply-To: <468459@nixpkgs.nixlore.dev>
+References: <468459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468454
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468459
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
