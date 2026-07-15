@@ -1,16 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
-Date: Wed, 15 Jul 2026 21:36:52 +0000
-Message-ID: <540863.c4985500266@nixpkgs.nixlore.dev>
-In-Reply-To: <540863@nixpkgs.nixlore.dev>
-References: <540863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalamine: modernize
+Date: Wed, 15 Jul 2026 21:55:13 +0000
+Message-ID: <540637.r4708423242@nixpkgs.nixlore.dev>
+In-Reply-To: <540637@nixpkgs.nixlore.dev>
+References: <540637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4985500266
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637#pullrequestreview-4708423242
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i _think_ @roberth's concerns at least could be addressed by having distinct generic references to the raw vs implemented versions of the services.
-i'll await #540857 first tho, as it seems blocking for test purposes.
+Approved.
+
+Reviewed-by: xaltsc <xaltsc@users.noreply.github.com>
