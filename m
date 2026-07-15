@@ -1,48 +1,84 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ulic-youthlic" <ulic.youthlic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyiceberg: allow rich 15
-Date: Wed, 15 Jul 2026 00:24:38 +0000
-Message-ID: <542007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio-experimental: 2.1.10 -> 2.1.11
+Date: Wed, 15 Jul 2026 00:24:39 +0000
+Message-ID: <542006.patch.ccb49ccc9f99@nixpkgs.nixlore.dev>
+In-Reply-To: <542006@nixpkgs.nixlore.dev>
+References: <542006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542007
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542006/commits/ccb49ccc9f9925eea99952623c26bfa20d0811fe
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542007
-base-commit: 2c726dc78229a0c58385dd634bf70d5e5455786a
+ pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
+index 13296e1da5bb..2e6614cd3507 100644
+--- a/pkgs/by-name/fa/factorio/versions.json
++++ b/pkgs/by-name/fa/factorio/versions.json
+@@ -3,14 +3,14 @@
+     "alpha": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.1.10.tar.xz"
++          "factorio_linux_2.1.11.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.1.10.tar.xz",
++        "name": "factorio_alpha_x64-2.1.11.tar.xz",
+         "needsAuth": true,
+-        "sha256": "3c3f885061fe3f066574797edd5e59bd9e848f0373dcd944c59d2b79bfbfb6b3",
++        "sha256": "da45e9d77b1824a04c1962f568351ed2adc84ea5f54c47a71c9888bb2e586669",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.1.10/alpha/linux64",
+-        "version": "2.1.10"
++        "url": "https://factorio.com/get-download/2.1.11/alpha/linux64",
++        "version": "2.1.11"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+@@ -51,14 +51,14 @@
+     "expansion": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.1.10.tar.xz"
++          "factorio-space-age_linux_2.1.11.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.1.10.tar.xz",
++        "name": "factorio_expansion_x64-2.1.11.tar.xz",
+         "needsAuth": true,
+-        "sha256": "35e42240a70c56e046489cb1cca8b6c7e17cf5fd4bdfb52c08422497bb57bb6c",
++        "sha256": "6366cdfb2816d8aaddfc872fe99810e8a08c198bc0d3fe266abb16c63718d003",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.1.10/expansion/linux64",
+-        "version": "2.1.10"
++        "url": "https://factorio.com/get-download/2.1.11/expansion/linux64",
++        "version": "2.1.11"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+@@ -75,15 +75,15 @@
+     "headless": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.1.10.tar.xz",
+-          "factorio_headless_x64_2.1.10.tar.xz"
++          "factorio-headless_linux_2.1.11.tar.xz",
++          "factorio_headless_x64_2.1.11.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.1.10.tar.xz",
++        "name": "factorio_headless_x64-2.1.11.tar.xz",
+         "needsAuth": false,
+-        "sha256": "5aab961c026a35d5ee28b2846260812098ed8b362b1251edf6bbd15c7355cb6c",
++        "sha256": "a11c63ccf7fc56538254b16df2640f6caead8abe1b87a3f7c970e33b60926196",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.1.10/headless/linux64",
+-        "version": "2.1.10"
++        "url": "https://factorio.com/get-download/2.1.11/headless/linux64",
++        "version": "2.1.11"
+       },
+       "stable": {
+         "candidateHashFilenames": [
