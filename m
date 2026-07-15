@@ -1,49 +1,47 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dateutils: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:03:42 +0000
-Message-ID: <542075.patch.9ff2dfbc96bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.dateutils: modernize
+Date: Wed, 15 Jul 2026 05:03:43 +0000
+Message-ID: <542075.patch.467e6ca1dffe@nixpkgs.nixlore.dev>
 In-Reply-To: <542075@nixpkgs.nixlore.dev>
 References: <542075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542075/commits/9ff2dfbc96bb50c73d6b7974e0cb5ab02f1eb613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542075/commits/467e6ca1dffec6529c18447844dd356063fd2ac6
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dateutils/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dateutils/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dateutils/default.nix b/pkgs/development/python-modules/dateutils/default.nix
-index 323a4e05ec32..0e19d5c46103 100644
+index 0e19d5c46103..193cc01e797b 100644
 --- a/pkgs/development/python-modules/dateutils/default.nix
 +++ b/pkgs/development/python-modules/dateutils/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   python-dateutil,
+@@ -7,13 +7,16 @@
    pytz,
  }:
-@@ -9,14 +10,16 @@
- buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "dateutils";
    version = "0.6.12";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    pname = "dateutils";
++    inherit (finalAttrs) version;
      hash = "sha256-A92QvLIVQb1OtLATY35PG1+USIHEbMbktnpgWeNw4/E=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     python-dateutil
-     pytz
-   ];
+@@ -32,4 +35,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd0;
+     maintainers = [ ];
+   };
+-}
++})
