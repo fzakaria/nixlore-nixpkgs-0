@@ -1,65 +1,71 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.picasso: init at 0.4
-Date: Wed, 15 Jul 2026 07:46:42 +0000
-Message-ID: <542141.patch.ef4335d4017c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ocamlPackages.libabsolute: init at 0.3
+Date: Wed, 15 Jul 2026 07:46:43 +0000
+Message-ID: <542141.patch.335ff4070b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <542141@nixpkgs.nixlore.dev>
 References: <542141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542141/commits/ef4335d4017c0f1dae2837456d6f205bb1c12504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542141/commits/335ff4070b2d7100f238e4433539b1ff3b4142f6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/picasso/default.nix         | 26 +++++++++++++++++++
+ .../ocaml-modules/libabsolute/default.nix     | 32 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/picasso/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/libabsolute/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/picasso/default.nix b/pkgs/development/ocaml-modules/picasso/default.nix
+diff --git a/pkgs/development/ocaml-modules/libabsolute/default.nix b/pkgs/development/ocaml-modules/libabsolute/default.nix
 new file mode 100644
-index 000000000000..b67dce0fee10
+index 000000000000..478022b3ba72
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/picasso/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/ocaml-modules/libabsolute/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildDunePackage,
++  menhir,
 +  apronext,
++  picasso,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "picasso";
-+  version = "0.4";
++  pname = "libabsolute";
++  version = "0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "ghilesZ";
-+    repo = "picasso";
++    owner = "mpelleau";
++    repo = "absolute";
 +    tag = finalAttrs.version;
-+    hash = "sha256-VYrN77IVXPdzPV1CNe5N4D2jgrVIHJFMvfRP6cQq/eI=";
++    hash = "sha256-q2QxqZJn71MODJ1+Yf9m33qu8xERTqExMANqgk7aksQ=";
 +  };
 +
-+  propagatedBuildInputs = [ apronext ];
++  nativeBuildInputs = [ menhir ];
 +
++  propagatedBuildInputs = [
++    apronext
++    picasso
++  ];
 +  meta = {
-+    description = "An Abstract element drawing library";
-+    license = lib.licenses.lgpl2Plus;
-+    homepage = "https://github.com/ghilesZ/picasso";
++    license = lib.licenses.lgpl3Plus;
++    homepage = "https://github.com/mpelleau/AbSolute";
++    description = "A constraint programming library based on abstract domains";
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index aa39bdfb9244..0ae533c78035 100644
+index 0ae533c78035..faf7fc054217 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1765,6 +1765,8 @@ let
+@@ -1127,6 +1127,8 @@ let
  
-         piaf = callPackage ../development/ocaml-modules/piaf { };
+         letters = callPackage ../development/ocaml-modules/letters { };
  
-+        picasso = callPackage ../development/ocaml-modules/picasso { };
++        libabsolute = callPackage ../development/ocaml-modules/libabsolute { };
 +
-         piqi = callPackage ../development/ocaml-modules/piqi { };
+         libc = callPackage ../development/ocaml-modules/libc { };
  
-         piqi-ocaml = callPackage ../development/ocaml-modules/piqi-ocaml { };
+         lilv = callPackage ../development/ocaml-modules/lilv {
