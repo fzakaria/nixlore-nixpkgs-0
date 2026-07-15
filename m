@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 150.0.7871.114-1 -> 150.0.7871.124-1
-Date: Wed, 15 Jul 2026 21:28:43 +0000
-Message-ID: <542330.c4985441603@nixpkgs.nixlore.dev>
-In-Reply-To: <542330@nixpkgs.nixlore.dev>
-References: <542330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] veilid: 0.5.5 -> 0.5.6
+Date: Wed, 15 Jul 2026 21:28:51 +0000
+Message-ID: <542373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542330#issuecomment-4985441603
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542373
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien huh?
+Bot-based backport to `release-26.05`, triggered by a label in #541509.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542373
+base-commit: a53c0e5485592d15747d430586ea5d93d9ea96fd
