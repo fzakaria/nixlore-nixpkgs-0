@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyprusalink: 3.0.0 -> 3.1.0
-Date: Wed, 15 Jul 2026 19:43:22 +0000
-Message-ID: <542152.merged.1784144602@nixpkgs.nixlore.dev>
-In-Reply-To: <542152@nixpkgs.nixlore.dev>
-References: <542152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.22.3 -> 0.23.1
+Date: Wed, 15 Jul 2026 19:44:29 +0000
+Message-ID: <542102.r4707588940@nixpkgs.nixlore.dev>
+In-Reply-To: <542102@nixpkgs.nixlore.dev>
+References: <542102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542152
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542102#pullrequestreview-4707588940
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9df1aaf85e9d99d9e65845ef1f1a384f55f144be.
+Approved.
+
+built and tested on x86_64-linux, seems fine
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
