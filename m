@@ -1,84 +1,45 @@
-From: "ulic-youthlic" <ulic.youthlic@gmail.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio-experimental: 2.1.10 -> 2.1.11
+Subject: [PATCH 1/2] python3Packages.pyiceberg: allow rich 15
 Date: Wed, 15 Jul 2026 00:24:39 +0000
-Message-ID: <542006.patch.ccb49ccc9f99@nixpkgs.nixlore.dev>
-In-Reply-To: <542006@nixpkgs.nixlore.dev>
-References: <542006@nixpkgs.nixlore.dev>
+Message-ID: <542007.patch.8890d563486b@nixpkgs.nixlore.dev>
+In-Reply-To: <542007@nixpkgs.nixlore.dev>
+References: <542007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542006/commits/ccb49ccc9f9925eea99952623c26bfa20d0811fe
-X-GitHub-Login: ulic-youthlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542007/commits/8890d563486b4fbd8c71c384f6dfa1fb001b0574
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/pyiceberg/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index 13296e1da5bb..2e6614cd3507 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,14 +3,14 @@
-     "alpha": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.1.10.tar.xz"
-+          "factorio_linux_2.1.11.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.1.10.tar.xz",
-+        "name": "factorio_alpha_x64-2.1.11.tar.xz",
-         "needsAuth": true,
--        "sha256": "3c3f885061fe3f066574797edd5e59bd9e848f0373dcd944c59d2b79bfbfb6b3",
-+        "sha256": "da45e9d77b1824a04c1962f568351ed2adc84ea5f54c47a71c9888bb2e586669",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.1.10/alpha/linux64",
--        "version": "2.1.10"
-+        "url": "https://factorio.com/get-download/2.1.11/alpha/linux64",
-+        "version": "2.1.11"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -51,14 +51,14 @@
-     "expansion": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.1.10.tar.xz"
-+          "factorio-space-age_linux_2.1.11.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.1.10.tar.xz",
-+        "name": "factorio_expansion_x64-2.1.11.tar.xz",
-         "needsAuth": true,
--        "sha256": "35e42240a70c56e046489cb1cca8b6c7e17cf5fd4bdfb52c08422497bb57bb6c",
-+        "sha256": "6366cdfb2816d8aaddfc872fe99810e8a08c198bc0d3fe266abb16c63718d003",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.1.10/expansion/linux64",
--        "version": "2.1.10"
-+        "url": "https://factorio.com/get-download/2.1.11/expansion/linux64",
-+        "version": "2.1.11"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -75,15 +75,15 @@
-     "headless": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.1.10.tar.xz",
--          "factorio_headless_x64_2.1.10.tar.xz"
-+          "factorio-headless_linux_2.1.11.tar.xz",
-+          "factorio_headless_x64_2.1.11.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.1.10.tar.xz",
-+        "name": "factorio_headless_x64-2.1.11.tar.xz",
-         "needsAuth": false,
--        "sha256": "5aab961c026a35d5ee28b2846260812098ed8b362b1251edf6bbd15c7355cb6c",
-+        "sha256": "a11c63ccf7fc56538254b16df2640f6caead8abe1b87a3f7c970e33b60926196",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.1.10/headless/linux64",
--        "version": "2.1.10"
-+        "url": "https://factorio.com/get-download/2.1.11/headless/linux64",
-+        "version": "2.1.11"
-       },
-       "stable": {
-         "candidateHashFilenames": [
+diff --git a/pkgs/development/python-modules/pyiceberg/default.nix b/pkgs/development/python-modules/pyiceberg/default.nix
+index da85a22cde01..bbe20d0dd4b3 100644
+--- a/pkgs/development/python-modules/pyiceberg/default.nix
++++ b/pkgs/development/python-modules/pyiceberg/default.nix
+@@ -79,6 +79,11 @@ buildPythonPackage (finalAttrs: {
+   # Prevents the cython build to fail silently
+   env.CIBUILDWHEEL = "1";
+ 
++  pythonRelaxDeps = [
++    # rich<15.0.0,>=10.11.0 not satisfied by version 15.0.0
++    "rich"
++  ];
++
+   dependencies = [
+     cachetools
+     click
+@@ -289,6 +294,10 @@ buildPythonPackage (finalAttrs: {
+     # Timing sensitive
+     # AssertionError: assert 8 == 5
+     "test_hive_wait_for_lock"
++
++    # Schema comparison faildue to `string` becoming `large_string`
++    "test_read_map "
++    "test_projection_maps_of_structs"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # ImportError: The pyarrow installation is not built with support for 'GcsFileSystem'
