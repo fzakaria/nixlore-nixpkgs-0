@@ -1,63 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libarchive: heap overflow oob read while parsing a tar archive contains a pax extended header
-Date: Wed, 15 Jul 2026 07:08:39 +0000
-Message-ID: <542121@nixpkgs.nixlore.dev>
+Subject: Gotenberg: SSRF via LibreOffice document processing
+Date: Wed, 15 Jul 2026 07:08:41 +0000
+Message-ID: <542122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542122
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2158)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2159)
 
-## [CVE-2026-15028](https://nvd.nist.gov/vuln/detail/CVE-2026-15028)
+## [CVE-2026-55229](https://nvd.nist.gov/vuln/detail/CVE-2026-55229)
 
-**3.9 LOW** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:L
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
+- Confidentiality (C): High (H)
 - Integrity (I): None (N)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Local (L)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
 - Modified Integrity (MI): None (N)
-- Modified Availability (MA): Low (L)
+- Modified Availability (MA): None (N)
 
-**Libarchive: heap overflow oob read while parsing a tar archive contains a pax extended header**
-A flaw was found in libarchive. This vulnerability allows a remote attacker to trigger a heap overflow by providing a specially crafted tar archive. The issue occurs during the parsing of a PAX extended header containing a malformed SUN.holesdata sparse-file attribute. Successful exploitation could lead to a denial of service, making the system unavailable, or potentially allow for arbitrary code execution, giving the attacker control over the affected system.
+**Gotenberg: SSRF via LibreOffice document processing**
+Gotenberg is a Docker-powered stateless API for PDF files. Prior to 8.34.0, Gotenberg's /forms/libreoffice/convert endpoint allows a specially crafted document to cause LibreOffice to automatically retrieve external HTTP(S) resources and local file resources during document conversion, enabling blind SSRF and limited local file disclosure via linked image resource loading. This issue is fixed in version 8.34.0.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-15028 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2497970](https://bugzilla.redhat.com/show_bug.cgi?id=2497970) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://github.com/libarchive/libarchive/issues/3251
-- https://github.com/libarchive/libarchive/pull/3253
+- [https://github.com/gotenberg/gotenberg/security/advisories/GHSA-2mrg-35hw-x3x9](https://github.com/gotenberg/gotenberg/security/advisories/GHSA-2mrg-35hw-x3x9) (`x_refsource_CONFIRM`)
+- [https://github.com/gotenberg/gotenberg/commit/98fc40347885ad510a311b990a73397c6d4143db](https://github.com/gotenberg/gotenberg/commit/98fc40347885ad510a311b990a73397c6d4143db) (`x_refsource_MISC`)
+- [https://github.com/gotenberg/gotenberg/releases/tag/v8.34.0](https://github.com/gotenberg/gotenberg/releases/tag/v8.34.0) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `libarchive` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libarchive+in%3Atitle+-%3E+in%3Atitle))
-  - 3.8.7@nixos-26.05
-  - 3.8.7@nixos-unstable
-Affected package maintainers: cc @jcumming
+- `gotenberg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gotenberg+in%3Atitle+-%3E+in%3Atitle))
+  - 8.32.0@nixos-26.05
+  - 8.33.0@nixos-unstable
+Affected package maintainers: cc @MiniHarinn
 
-### Additional comment
-```
-Patch: https://github.com/libarchive/libarchive/commit/c16162083a247efd4a2bc71401489bec3090ae7c
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/542121
+GitHub: https://github.com/NixOS/nixpkgs/issues/542122
