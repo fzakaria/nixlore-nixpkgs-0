@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torch: make overriding cudaPackages easier
-Date: Wed, 15 Jul 2026 20:37:45 +0000
-Message-ID: <540915.merged.1784147865@nixpkgs.nixlore.dev>
-In-Reply-To: <540915@nixpkgs.nixlore.dev>
-References: <540915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: make use of lib.licenses
+Date: Wed, 15 Jul 2026 21:09:21 +0000
+Message-ID: <540725.merged.1784149761@nixpkgs.nixlore.dev>
+In-Reply-To: <540725@nixpkgs.nixlore.dev>
+References: <540725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540915
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540725
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf889932f6bbc51437501a8d901957c12d2f99d.
+Merged into master as 1beb6d7a9373adefe9a3e00db9f6d65fc1fa40db.
