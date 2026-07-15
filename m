@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gonzo: 0.3.0 -> 0.4.3
+Subject: [PATCH 1/1] apparmor-utils: fix aa-remove-unknown
 Date: Wed, 15 Jul 2026 18:58:56 +0000
-Message-ID: <542327.patch.2005dea3ffe2@nixpkgs.nixlore.dev>
-In-Reply-To: <542327@nixpkgs.nixlore.dev>
-References: <542327@nixpkgs.nixlore.dev>
+Message-ID: <542328.patch.6bea8bbfd01f@nixpkgs.nixlore.dev>
+In-Reply-To: <542328@nixpkgs.nixlore.dev>
+References: <542328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542327/commits/2005dea3ffe243e4ccf788bb0a192ac20f0df937
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542328/commits/6bea8bbfd01f70bb5fc3b2f10948b743242b7c19
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+it seems this was linking against apparmor-parser whilst the file
+doesn't actually exist there but rather apparmor-init
 ---
- pkgs/by-name/go/gonzo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/apparmor-utils/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/gonzo/package.nix b/pkgs/by-name/go/gonzo/package.nix
-index 499706db3437..c1badba6d00c 100644
---- a/pkgs/by-name/go/gonzo/package.nix
-+++ b/pkgs/by-name/go/gonzo/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/ap/apparmor-utils/package.nix b/pkgs/by-name/ap/apparmor-utils/package.nix
+index ac360b87646a..3ec57fde8ebe 100644
+--- a/pkgs/by-name/ap/apparmor-utils/package.nix
++++ b/pkgs/by-name/ap/apparmor-utils/package.nix
+@@ -11,7 +11,7 @@
+   buildPackages,
  
- buildGoModule (finalAttrs: {
-   pname = "gonzo";
--  version = "0.3.0";
-+  version = "0.4.3";
+   # apparmor deps
+-  apparmor-parser,
++  apparmor-init,
+ }:
+ let
+   inherit (python3Packages) libapparmor;
+@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication {
+     cd utils
  
-   src = fetchFromGitHub {
-     owner = "control-theory";
-     repo = "gonzo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fLTZwxZcwh7y83GfuOvG0R6vm/TgKIJjBWbt39mV6H8=";
-+    hash = "sha256-YbKn3rvWTqdUzqegnIkPJRwllXv9BtbGXlss6nceiZw=";
-   };
- 
--  vendorHash = "sha256-uYQlZvsLUOmy7P/goNpwTGQrGFMW6LSILC6VjGbNrjI=";
-+  vendorHash = "sha256-8ATB57qiEc6ANBrt1mbqtsFQlIO9p3b4qdZX2ua7EMY=";
- 
-   ldflags = [
-     "-s"
+     substituteInPlace aa-remove-unknown \
+-      --replace-fail "/lib/apparmor/rc.apparmor.functions" "${apparmor-parser}/lib/apparmor/rc.apparmor.functions"
++      --replace-fail "/lib/apparmor/rc.apparmor.functions" "${apparmor-init}/lib/apparmor/rc.apparmor.functions"
+     substituteInPlace Makefile \
+       --replace-fail "/usr/include/linux/capability.h" "${linuxHeaders}/include/linux/capability.h"
+     sed -i -E 's/^(DESTDIR|BINDIR|PYPREFIX)=.*//g' Makefile
