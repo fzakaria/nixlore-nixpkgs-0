@@ -1,49 +1,50 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] trivial-builders: minor performance cleanups
-Date: Wed, 15 Jul 2026 02:09:33 +0000
-Message-ID: <542035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] runCommandWith: move default lists to higher scope
+Date: Wed, 15 Jul 2026 02:09:34 +0000
+Message-ID: <542035.patch.3bd37f85e2b9@nixpkgs.nixlore.dev>
+In-Reply-To: <542035@nixpkgs.nixlore.dev>
+References: <542035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542035/commits/3bd37f85e2b936bd9a018dafd037446de2760464
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed a no-op merge, and decided to just take a wander down the file.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Saves some memory.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542035
-base-commit: 0d017f44f453438d4f8ad3bb779f30365b29a50e
+ pkgs/build-support/trivial-builders/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index d69c5f484959..a5ea92735963 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -62,6 +62,8 @@ rec {
+     let
+       # prevent infinite recursion for the default stdenv value
+       defaultStdenv = stdenv;
++      defaultPassAsFile = [ "buildCommand" ];
++      removedNames = [ "passAsFile" ];
+     in
+     {
+       # which stdenv to use, defaults to a stdenv with a C compiler, pkgs.stdenv
+@@ -79,7 +81,7 @@ rec {
+       {
+         enableParallelBuilding = true;
+         inherit buildCommand name;
+-        passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
++        passAsFile = defaultPassAsFile ++ (derivationArgs.passAsFile or [ ]);
+       }
+       // {
+         ${if !derivationArgs ? meta then "pos" else null} =
+@@ -93,7 +95,7 @@ rec {
+         ${if runLocal then "preferLocalBuild" else null} = true;
+         ${if runLocal then "allowSubstitutes" else null} = false;
+       }
+-      // removeAttrs derivationArgs [ "passAsFile" ]
++      // removeAttrs derivationArgs removedNames
+     );
+ 
+   # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
