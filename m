@@ -1,15 +1,16 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: Use fetcherVersion=4 to fix broken darwin build
-Date: Wed, 15 Jul 2026 08:48:27 +0000
-Message-ID: <535997.closed.1784105307@nixpkgs.nixlore.dev>
-In-Reply-To: <535997@nixpkgs.nixlore.dev>
-References: <535997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotenberg: 8.33.0 -> 8.34.0
+Date: Wed, 15 Jul 2026 10:10:24 +0000
+Message-ID: <535881.c4979396201@nixpkgs.nixlore.dev>
+In-Reply-To: <535881@nixpkgs.nixlore.dev>
+References: <535881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535997
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535881#issuecomment-4979396201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #542183
