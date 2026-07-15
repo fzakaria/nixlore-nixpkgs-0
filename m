@@ -1,27 +1,45 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stopit: fix build
-Date: Wed, 15 Jul 2026 14:58:48 +0000
-Message-ID: <541858.rc3588358976@nixpkgs.nixlore.dev>
-In-Reply-To: <541858.rc3587744176@nixpkgs.nixlore.dev>
-References: <541858@nixpkgs.nixlore.dev> <541858.rc3587744176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: 5.1.2 -> 5.2.0, various fixes
+Date: Wed, 15 Jul 2026 15:03:25 +0000
+Message-ID: <541752.c4982090500@nixpkgs.nixlore.dev>
+In-Reply-To: <541752@nixpkgs.nixlore.dev>
+References: <541752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541858#discussion_r3588358976
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541752#issuecomment-4982090500
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stopit/default.nix b/pkgs/development/python-modules/stopit/default.nix
-> @@ -6,29 +6,36 @@
-> [...]
-> -  propagatedBuildInputs = [
-> +  build-system = [
->      setuptools # for pkg_resources
->    ];
->  
-> +  patches = [
-> +    # https://github.com/glenfant/stopit/pull/34
-> +    ./import_lib.patch
+all failures appear to be already failing on nixos-unstable on Hydra.
 
-No the content may differ when for example rebase happened. We can only vendor (or ask upstream to merge obviously) the patch.
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `fab8604004f3fad618e0ac36e236b0d845d8edba`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- exhibit
+- f3d
+- python313Packages.f3d
+- python314Packages.f3d
+- vtk_9_6
+
+  :white_check_mark: 7 packages built:
+
+- blender
+- blendfarm
+- openshadinglanguage (python314Packages.openshadinglanguage)
+- openusd
+- python313Packages.openshadinglanguage
+- python313Packages.openusd
+- python314Packages.openusd
