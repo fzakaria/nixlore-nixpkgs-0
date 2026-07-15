@@ -1,66 +1,24 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.systemair: 1.0.28 -> 1.0.29
-Date: Wed, 15 Jul 2026 09:57:33 +0000
-Message-ID: <542176.patch.54d0774e4677@nixpkgs.nixlore.dev>
-In-Reply-To: <542176@nixpkgs.nixlore.dev>
-References: <542176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gotenberg: 8.32.0 -> 8.33.0
+Date: Wed, 15 Jul 2026 09:57:55 +0000
+Message-ID: <542177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542176/commits/54d0774e467786420f887edab9ebbfd09281d386
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542177
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing dependencies and enable tests.
----
- .../custom-components/systemair/package.nix   | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #526189.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/systemair/package.nix b/pkgs/servers/home-assistant/custom-components/systemair/package.nix
-index be387f0dd7aa..c9436486048b 100644
---- a/pkgs/servers/home-assistant/custom-components/systemair/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/systemair/package.nix
-@@ -5,18 +5,22 @@
-   fetchFromGitHub,
-   async-timeout,
-   aiohttp,
-+  websocket-client,
-+  beautifulsoup4,
-+  pytestCheckHook,
-+  pytest-homeassistant-custom-component,
- }:
- 
- buildHomeAssistantComponent rec {
-   owner = "AN3Orik";
-   domain = "systemair";
--  version = "1.0.28";
-+  version = "1.0.29";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "systemair";
-     tag = "v${version}";
--    hash = "sha256-6JLcWBZU5YXgdcZUuCIs2KAJJJ8U7nawYwOgSjsNajc=";
-+    hash = "sha256-qpwF1HZZ8pEDywkFij9ipF3BPFe3oAj8wQKILNuKoHc=";
-   };
- 
-   ignoreVersionRequirement = [
-@@ -27,6 +31,17 @@ buildHomeAssistantComponent rec {
-     pymodbus
-     async-timeout
-     aiohttp
-+    websocket-client
-+    beautifulsoup4
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-homeassistant-custom-component
-+  ];
-+
-+  pytestFlags = [
-+    "-Wignore::pytest.PytestRemovedIn9Warning"
-   ];
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542177
+base-commit: a33dd30a9966e48fbde5da6cb3f4d0d1dfaa9258
