@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 6.0 -> 6.1
-Date: Wed, 15 Jul 2026 16:34:21 +0000
-Message-ID: <540029.merged.1784133261@nixpkgs.nixlore.dev>
-In-Reply-To: <540029@nixpkgs.nixlore.dev>
-References: <540029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/beszel-hub: fix "unknown command" for migration
+Date: Wed, 15 Jul 2026 17:51:13 +0000
+Message-ID: <539583.r4706798265@nixpkgs.nixlore.dev>
+In-Reply-To: <539583@nixpkgs.nixlore.dev>
+References: <539583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540029
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539583#pullrequestreview-4706798265
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67444ec6d2bc6f4232266472834114ad8d6a700a.
+Approved.
+
+Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
