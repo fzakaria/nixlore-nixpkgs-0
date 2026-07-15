@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 15.0.4 -> 15.0.5
-Date: Wed, 15 Jul 2026 15:08:07 +0000
-Message-ID: <542224.c4982138629@nixpkgs.nixlore.dev>
-In-Reply-To: <542224@nixpkgs.nixlore.dev>
-References: <542224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm_22: pick patch for selectiondag freeze condition miscompile
+Date: Wed, 15 Jul 2026 15:09:46 +0000
+Message-ID: <542255.merged.1784128186@nixpkgs.nixlore.dev>
+In-Reply-To: <542255@nixpkgs.nixlore.dev>
+References: <542255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542224#issuecomment-4982138629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542255
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #542266
+Merged into staging-next as 1aa365ef5041bb978998c280546e908b97f99854.
