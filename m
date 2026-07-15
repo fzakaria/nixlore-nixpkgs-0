@@ -1,32 +1,29 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/vnstat: add RFC-42 settings and NixOS test
-Date: Wed, 15 Jul 2026 12:03:52 +0000
-Message-ID: <514050.rc3587044256@nixpkgs.nixlore.dev>
-In-Reply-To: <514050.patch.6d3c620fa6d2@nixpkgs.nixlore.dev>
-References: <514050@nixpkgs.nixlore.dev> <514050.patch.6d3c620fa6d2@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 12:05:34 +0000
+Message-ID: <514050.rc3587055735@nixpkgs.nixlore.dev>
+In-Reply-To: <514050.patch.4b1a16ac0bd1@nixpkgs.nixlore.dev>
+References: <514050@nixpkgs.nixlore.dev> <514050.patch.4b1a16ac0bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514050#discussion_r3587044256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514050#discussion_r3587055735
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/vnstat.nix b/nixos/modules/services/monitoring/vnstat.nix
-> @@ -6,17 +6,32 @@
+> diff --git a/nixos/tests/vnstat.nix b/nixos/tests/vnstat.nix
+> @@ -0,0 +1,25 @@
 > [...]
->      package = lib.mkPackageOption pkgs "vnstat" { };
-> +    settings = lib.mkOption {
-> +      type = lib.types.submodule { freeformType = settingsFormat.type; };
-> +      default = { };
-> +      description = ''
-> +        Configuration for vnstat. Refer to
-> +        [https://humdi.net/vnstat/man/vnstat.conf.html](https://humdi.net/vnstat/man/vnstat.conf.html)
-> +        or {manpage}`vnstat.conf(5)` for more information.
+> +    start_all()
+> +
+> +    machine.wait_for_unit("vnstat.service")
+> +
+> +    machine.succeed("vnstat --iflist")
+> +    machine.succeed("ip link add dummy0 type dummy")
+> +    machine.succeed("ip link set dummy0 up")
+> +    machine.wait_until_succeeds("vnstat --iflist | grep -F dummy0", timeout=10)
 
-```suggestion
-        [https://humdi.net/vnstat/man/vnstat.conf.html]
-        or {manpage}`vnstat.conf(5)` for more information.
-```
+How does that exercise the configuration?
 
-nit: markdown will generate a link of the same name already like that
+I see all my local interfaces with link speed in `nix run nixpkgs#vnstat -- --iflist`, too.
