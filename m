@@ -1,51 +1,115 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages: fix dependencies of broken packages
-Date: Wed, 15 Jul 2026 22:42:54 +0000
-Message-ID: <542393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages: fix dependencies of broken packages
+Date: Wed, 15 Jul 2026 22:42:55 +0000
+Message-ID: <542393.patch.694b8a691f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <542393@nixpkgs.nixlore.dev>
+References: <542393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542393/commits/694b8a691f7ca8bf4523011902344f3e462e4946
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting: https://github.com/NixOS/nixpkgs/pull/539315
-
-These were missed because they were marked as broken.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542393
-base-commit: 5670f37295da230dcb9c47adfd90170cb180c92d
+ pkgs/development/r-modules/default.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index d8393cdcf898..29f6264d15be 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -432,6 +432,7 @@ let
+       pkg-config
+       which
+     ];
++    JMcmprsk = [ pkgs.gsl ]; # for gsl-config
+     KSgeneral = with pkgs; [ pkg-config ];
+     LCMCR = [ pkgs.gsl ]; # for gsl-config
+     ModelMetrics = lib.optional stdenv.hostPlatform.isDarwin pkgs.llvmPackages.openmp;
+@@ -444,6 +445,7 @@ let
+     RDieHarder = [ pkgs.gsl ]; # for gsl-config
+     RGtk2 = [ pkgs.pkg-config ];
+     RJMCMCNucleosomes = [ pkgs.gsl ]; # for gsl-config
++    RKHSMetaMod = [ pkgs.gsl ]; # for gsl-config via RcppGSL
+     RMariaDB = [ pkgs.libmysqlclient ]; # for mysql_config
+     RMySQL = [ pkgs.libmysqlclient ]; # for mysql_config
+     RNetCDF = [ pkgs.pkg-config ];
+@@ -614,6 +616,7 @@ let
+     diversitree = [ pkgs.gsl ]; # for gsl-config
+     dynr = [ pkgs.gsl ]; # for gsl-config
+     eaf = [ pkgs.gsl ]; # for gsl-config
++    econetwork = [ pkgs.gsl ]; # for gsl-config via RcppGSL
+     enderecobr = with pkgs; [
+       cargo
+       rustc
+@@ -669,10 +672,7 @@ let
+       rustc
+     ];
+     git2r = [ pkgs.pkg-config ];
+-    glpkAPI = with pkgs; [
+-      gmp
+-      glpk
+-    ];
++    glpkAPI = [ pkgs.glpk ]; # detects prefix from glpsol binary
+     gsl = [ pkgs.gsl ]; # for gsl-config
+     gslnls = [ pkgs.gsl ]; # for gsl-config
+     h3o = with pkgs; [
+@@ -779,6 +779,7 @@ let
+       cargo
+       rustc
+     ];
++    rcontroll = [ pkgs.gsl ]; # for gsl-config
+     redux = [ pkgs.pkg-config ];
+     reprex = [ pkgs.which ];
+     resultant = [ pkgs.pkg-config ];
+@@ -786,7 +787,11 @@ let
+     rgeos = [ pkgs.geos ]; # for geos-config
+     ridge = [ pkgs.gsl ]; # for gsl-config
+     rjags = [ pkgs.pkg-config ];
+-    rlas = [ pkgs.pkg-config ];
++    rlas = with pkgs; [
++      pkg-config
++      gdal # for gdal-config
++      geos # for geos-config
++    ];
+     rmatio = [ pkgs.pkg-config ];
+     rnetcarto = [ pkgs.gsl ]; # for gsl-config
+     roxigraph = with pkgs; [
+@@ -980,7 +985,6 @@ let
+     HiCParser = [ pkgs.zlib ];
+     HiCseg = [ pkgs.gsl ];
+     HilbertVisGUI = [ pkgs.gtkmm2.dev ];
+-    JMcmprsk = [ pkgs.gsl ];
+     KFKSDS = [ pkgs.gsl ];
+     KSgeneral = [ pkgs.fftw.dev ];
+     LOMAR = [ pkgs.gmp ];
+@@ -1262,6 +1266,7 @@ let
+     gfilogisreg = [ pkgs.gmp.dev ];
+     ggiraph = [ pkgs.libpng ];
+     git2r = [ pkgs.libgit2 ];
++    glpkAPI = [ pkgs.gmp ];
+     gmapR = [ pkgs.zlib ];
+     gmp = [ pkgs.gmp ];
+     gpg = [ pkgs.gpgme ];
+@@ -1462,7 +1467,6 @@ let
+     rawrr = [ pkgs.mono ];
+     rbedrock = [ pkgs.zlib ];
+     rcdd = [ pkgs.gmp ];
+-    rcontroll = [ pkgs.gsl.dev ];
+     redux = [ pkgs.hiredis ];
+     registr = with pkgs; [
+       icu.dev
+@@ -1491,11 +1495,8 @@ let
+     ridge = [ pkgs.gsl ];
+     rjags = [ pkgs.jags ];
+     rlas = with pkgs; [
+-      boost
+-      gdal
+       proj
+       sqlite
+-      geos
+     ];
+     rmatio = [ pkgs.zlib ];
+     rmumps = with pkgs; [ zlib.dev ];
