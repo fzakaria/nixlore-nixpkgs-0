@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lehtlau" <lehtlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/graphical-desktop: avoid writing empty Option values to 00-keyboard.conf
-Date: Wed, 15 Jul 2026 05:25:20 +0000
-Message-ID: <540934.c4977156543@nixpkgs.nixlore.dev>
-In-Reply-To: <540934@nixpkgs.nixlore.dev>
-References: <540934@nixpkgs.nixlore.dev>
+Subject: Re: unityhub: Unity editor modules fail to install because unzip library is missing
+Date: Wed, 15 Jul 2026 06:13:22 +0000
+Message-ID: <540573.c4977472276@nixpkgs.nixlore.dev>
+In-Reply-To: <540573@nixpkgs.nixlore.dev>
+References: <540573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540934#issuecomment-4977156543
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540573#issuecomment-4977472276
+X-GitHub-Login: lehtlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7235
+This has been fixed in [#540781](https://github.com/NixOS/nixpkgs/pull/540781)
