@@ -1,41 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.63.0 -> 0.63.1
-Date: Wed, 15 Jul 2026 17:02:18 +0000
-Message-ID: <542210.c4983255195@nixpkgs.nixlore.dev>
-In-Reply-To: <542210@nixpkgs.nixlore.dev>
-References: <542210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitsubishi-comfort: 0.3.2 -> 0.4.0
+Date: Wed, 15 Jul 2026 17:04:25 +0000
+Message-ID: <542200.r4706448165@nixpkgs.nixlore.dev>
+In-Reply-To: <542200@nixpkgs.nixlore.dev>
+References: <542200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542210#issuecomment-4983255195
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542200#pullrequestreview-4706448165
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542210`
-Commit: `defc71f0efe7829845c0f93b272285874c83aed8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lazygit
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
