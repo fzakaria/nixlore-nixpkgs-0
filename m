@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
-Date: Wed, 15 Jul 2026 08:10:27 +0000
-Message-ID: <541354.c4978312364@nixpkgs.nixlore.dev>
-In-Reply-To: <541354@nixpkgs.nixlore.dev>
-References: <541354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-gitattributes: 0-unstable-2025-08-17 -> 0.1.6-unstable-2025-08-17
+Date: Wed, 15 Jul 2026 08:18:00 +0000
+Message-ID: <541348.r4702223350@nixpkgs.nixlore.dev>
+In-Reply-To: <541348@nixpkgs.nixlore.dev>
+References: <541348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#issuecomment-4978312364
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541348#pullrequestreview-4702223350
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure it isn't and my whole point is that I don't think it matters.
-The Hydra queue-runner decides (similarily to the remote-build mechanism) where to schedule based on the systems a machine claims to have (well, and other things like system-features).
-In the binfmt-case you just add `aarch64-linux` as additional system to your x86_64-linux.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
