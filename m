@@ -1,17 +1,24 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.80.6 -> 0.80.7
-Date: Wed, 15 Jul 2026 07:57:25 +0000
-Message-ID: <541891.r4702072826@nixpkgs.nixlore.dev>
-In-Reply-To: <541891@nixpkgs.nixlore.dev>
-References: <541891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gajim: 2.4.7 -> 2.4.7.1
+Date: Wed, 15 Jul 2026 07:59:00 +0000
+Message-ID: <541678.c4978214080@nixpkgs.nixlore.dev>
+In-Reply-To: <541678@nixpkgs.nixlore.dev>
+References: <541678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541891#pullrequestreview-4702072826
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541678#issuecomment-4978214080
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-541678-to-release-26.05 origin/release-26.05
+cd .worktree/backport-541678-to-release-26.05
+git switch --create backport-541678-to-release-26.05
+git cherry-pick -x e7725b83f898a4bcc7cfe1c61f1d6b49ff1e63f6
+```
