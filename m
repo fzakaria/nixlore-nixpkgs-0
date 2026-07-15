@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyworxcloud: 6.4.1 -> 6.4.2
-Date: Wed, 15 Jul 2026 20:43:33 +0000
-Message-ID: <541958.c4985104438@nixpkgs.nixlore.dev>
-In-Reply-To: <541958@nixpkgs.nixlore.dev>
-References: <541958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_11: 11.11.0 -> 11.13.0
+Date: Wed, 15 Jul 2026 20:49:55 +0000
+Message-ID: <541992.c4985152112@nixpkgs.nixlore.dev>
+In-Reply-To: <541992@nixpkgs.nixlore.dev>
+References: <541992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541958#issuecomment-4985104438
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541992#issuecomment-4985152112
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,70 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 541958`
-Commit: `dd32abcf4fc7d6b4d1922da18c0aaa3dd591f8b7`
+Command: `nixpkgs-review pr 541992`
+Commit: `b309785e1dddf1e4cd07f039c7bff3e198fd6c5b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 59 packages built:
 
-- python313Packages.pyworxcloud
-- python314Packages.pyworxcloud
+- ansible-language-server
+- astro-language-server
+- authelia
+- autobrr
+- backrest
+- chiri
+- deadlock-mod-manager
+- element-desktop
+- element-web (element-web-unwrapped)
+- emmet-language-server
+- folo
+- home-assistant-custom-lovelace-modules.atomic-calendar-revive
+- home-assistant-custom-lovelace-modules.weather-forecast-card
+- immich
+- immich-cli
+- it-tools
+- kulala-fmt
+- lemmy-ui
+- lessc
+- matrix-authentication-service
+- misskey
+- murmure
+- nezha
+- nezha-theme-user
+- openlist
+- openspec
+- papra
+- pear-desktop
+- pgrok
+- pnpm
+- prometheus
+- qui
+- readest
+- rmfakecloud
+- siyuan
+- sketchybar-app-font
+- sone
+- sparkle
+- styx
+- tabby-agent
+- taler-challenger
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- taze
+- tests.pnpm.opencloud.idp-web
+- tests.pnpm.opencloud.web
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v4
+- tranquil-pds-frontend
+- vimPlugins.nvim-vtsls
+- vtsls
+- vue-language-server
+- woodpecker-server
+- wox
+- your_spotify
+- zulip
