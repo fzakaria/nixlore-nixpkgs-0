@@ -1,31 +1,65 @@
-From: "Sergei Mishin" <sergei.a.mishin@gmail.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dasel: fix version check
-Date: Wed, 15 Jul 2026 21:03:54 +0000
-Message-ID: <542363.patch.d0188b94750e@nixpkgs.nixlore.dev>
-In-Reply-To: <542363@nixpkgs.nixlore.dev>
-References: <542363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] wordpress_7_0: init at 7.0, wordpressPackages: update plugins and themes, wordpress_*: modernize, wordpress_*: add bartoostveen as a maintainer
+Date: Wed, 15 Jul 2026 21:04:52 +0000
+Message-ID: <542360.c4985261711@nixpkgs.nixlore.dev>
+In-Reply-To: <542360@nixpkgs.nixlore.dev>
+References: <542360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542363/commits/d0188b94750e46b57c20fc80e374a7876c79a1f2
-X-GitHub-Login: qezz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542360#issuecomment-4985261711
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dasel/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/dasel/package.nix b/pkgs/by-name/da/dasel/package.nix
-index 5867793d16b4..ea328179b371 100644
---- a/pkgs/by-name/da/dasel/package.nix
-+++ b/pkgs/by-name/da/dasel/package.nix
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-   installCheckPhase = ''
-     runHook preInstallCheck
--    if [[ $($out/bin/dasel version) == "v${finalAttrs.version}" ]]; then
-+    if [[ $($out/bin/dasel version) == "${finalAttrs.version}" ]]; then
-       echo '{ "my": { "favourites": { "colour": "blue" } } }' \
-         | $out/bin/dasel -i json 'my.favourites.colour = "red"' \
-         | grep "red"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542360 --additional-package nixosTests.wordpress`
+Commit: `083bc21dff03bacd6ccbe59105d7ecf7c7256465`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.wordpress
+
+  :white_check_mark: 35 packages built:
+
+- wordpress (wordpress_6_9)
+- wordpressPackages.languages.de_DE
+- wordpressPackages.languages.fr_FR
+- wordpressPackages.languages.ro_RO
+- wordpressPackages.languages.ru_RU
+- wordpressPackages.plugins.akismet
+- wordpressPackages.plugins.antispam-bee
+- wordpressPackages.plugins.breeze
+- wordpressPackages.plugins.co-authors-plus
+- wordpressPackages.plugins.cookie-notice
+- wordpressPackages.plugins.gutenberg
+- wordpressPackages.plugins.hcaptcha-for-forms-and-more
+- wordpressPackages.plugins.jetpack
+- wordpressPackages.plugins.lightbox-photoswipe
+- wordpressPackages.plugins.login-lockdown
+- wordpressPackages.plugins.mailpoet
+- wordpressPackages.plugins.sqlite-database-integration
+- wordpressPackages.plugins.surge
+- wordpressPackages.plugins.webp-converter-for-media
+- wordpressPackages.plugins.wordpress-seo
+- wordpressPackages.plugins.worker
+- wordpressPackages.plugins.wp-change-email-sender
+- wordpressPackages.plugins.wp-fastest-cache
+- wordpressPackages.plugins.wp-mail-smtp
+- wordpressPackages.plugins.wp-statistics
+- wordpressPackages.plugins.wp-user-avatars
+- wordpressPackages.plugins.wpforms-lite
+- wordpressPackages.themes.twentynineteen
+- wordpressPackages.themes.twentytwenty
+- wordpressPackages.themes.twentytwentyfive
+- wordpressPackages.themes.twentytwentyfour
+- wordpressPackages.themes.twentytwentyone
+- wordpress_6_7
+- wordpress_6_8
+- wordpress_7_0
