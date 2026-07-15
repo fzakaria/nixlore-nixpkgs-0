@@ -1,15 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "sinanmohd" <sinanmohd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spread: 0-unstable-2025-02-06 -> 2026.07.12
-Date: Wed, 15 Jul 2026 12:49:36 +0000
-Message-ID: <542212.merged.1784119776@nixpkgs.nixlore.dev>
-In-Reply-To: <542212@nixpkgs.nixlore.dev>
-References: <542212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Skaware summer 2026
+Date: Wed, 15 Jul 2026 12:54:24 +0000
+Message-ID: <542222.r4704228068@nixpkgs.nixlore.dev>
+In-Reply-To: <542222@nixpkgs.nixlore.dev>
+References: <542222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542212
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542222#pullrequestreview-4704228068
+X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e27b98bbc2a26141f51caaee88afc3c21dd8c56.
+Approved.
+
+lgtm
+
+Reviewed-by: sinanmohd <sinanmohd@users.noreply.github.com>
