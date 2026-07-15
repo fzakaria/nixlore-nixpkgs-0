@@ -1,64 +1,50 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.user-agents: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:44:15 +0000
-Message-ID: <542079.c4977271885@nixpkgs.nixlore.dev>
-In-Reply-To: <542079@nixpkgs.nixlore.dev>
-References: <542079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.vcversioner: migrate to pyproject
+Date: Wed, 15 Jul 2026 05:45:21 +0000
+Message-ID: <542087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542079#issuecomment-4977271885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542087
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+- #515974 (Part Of)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 542079`
-Commit: [`ab02fef15331277091704965465f87b16123d01a`](https://github.com/NixOS/nixpkgs/commit/ab02fef15331277091704965465f87b16123d01a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab02fef15331277091704965465f87b16123d01a..pull/542079/head))
-Merge: [`9fe5f20812e7625fbb1101a4b93a8aa1fc17f2a9`](https://github.com/NixOS/nixpkgs/commit/9fe5f20812e7625fbb1101a4b93a8aa1fc17f2a9)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29390570132/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- glitchtip
-- pgadmin4
-- pgadmin4-desktopmode
-- python313Packages.user-agents
-- python314Packages.user-agents
-- weblate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- glitchtip
-- pgadmin4
-- pgadmin4-desktopmode
-- python313Packages.user-agents
-- python314Packages.user-agents
-- weblate
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- pgadmin4
-
-  :white_check_mark: 3 packages built:
-
-- pgadmin4-desktopmode
-- python313Packages.user-agents
-- python314Packages.user-agents
+GitHub: https://github.com/NixOS/nixpkgs/pull/542087
+base-commit: 365117efff2258153d8f4a5578d92b25aa8ac728
