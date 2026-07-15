@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch-unwrapped: 2.65.2 -> 2.66.0
-Date: Wed, 15 Jul 2026 04:47:43 +0000
-Message-ID: <542070.patch.07c11810b9ff@nixpkgs.nixlore.dev>
-In-Reply-To: <542070@nixpkgs.nixlore.dev>
-References: <542070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Wed, 15 Jul 2026 04:48:07 +0000
+Message-ID: <542063.c4976958626@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542070/commits/07c11810b9ff09d8fedae19dd7111ec29e1c7dd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-4976958626
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nyabinary  I have it, but  it is because I'm using a custom wallpapers folder and it'll appear black if cosmic settings opens the wallpaper page on the default folder like this:
+https://github.com/user-attachments/assets/9e83c4ad-7f45-4a11-9985-f0ecac3fdca1
 
-diff --git a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-index 3fe6b67b2fa9..cae780fd2c07 100644
---- a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-+++ b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-@@ -47,7 +47,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch-unwrapped";
--  version = "2.65.2";
-+  version = "2.66.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-yRKxETZEIlpl42y+adp9wpQhD6ZDebdfGj4SL1zxr3w=";
-+    hash = "sha256-ttszEPEywszDGHoYKZYXM2WAUcuOSIj589LeEWxtRaU=";
-   };
- 
-   outputs = [
+Also, I remember in a past changelog that error you have was mentioned and I think it was supposed to be fixed already
