@@ -1,32 +1,30 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] luau-lsp: clean up `badPlatforms`
-Date: Wed, 15 Jul 2026 07:56:44 +0000
-Message-ID: <542144.patch.9b6c174ce8ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] sqlpkg-cli: clean up `badPlatforms`
+Date: Wed, 15 Jul 2026 07:56:45 +0000
+Message-ID: <542144.patch.1b08df48975a@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/9b6c174ce8ab6c24fc16533c80707b6f2c14e5b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/1b08df48975a33d181814316d48a68d1c6e42124
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/luau-lsp/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/sq/sqlpkg-cli/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-index 149392825566..a2c108728a95 100644
---- a/pkgs/by-name/lu/luau-lsp/package.nix
-+++ b/pkgs/by-name/lu/luau-lsp/package.nix
-@@ -57,9 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ HeitorAugustoLN ];
-     mainProgram = "luau-lsp";
-     platforms = lib.platforms.all;
--    badPlatforms = [
--      # Could not find a package configuration file provided by "Protobuf"
--      # It is unclear why this is only happening on x86_64-darwin
--    ];
+diff --git a/pkgs/by-name/sq/sqlpkg-cli/package.nix b/pkgs/by-name/sq/sqlpkg-cli/package.nix
+index 830f5619cc2c..6453c513a6db 100644
+--- a/pkgs/by-name/sq/sqlpkg-cli/package.nix
++++ b/pkgs/by-name/sq/sqlpkg-cli/package.nix
+@@ -40,7 +40,6 @@ buildGoModule (finalAttrs: {
+     platforms = lib.platforms.unix;
+     badPlatforms = [
+       "aarch64-linux" # assets_test.go:44: BuildAssetPath: unexpected error unsupported platform: linux-arm64
+-      # assets_test.go:44: BuildAssetPath: unexpected error unsupported platform: darwin-amd64
+       "aarch64-darwin" # install_test.go:22: installation error: failed to dequarantine files: exec: "xattr": executable file not found in $PATH
+     ];
    };
- })
