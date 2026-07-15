@@ -1,34 +1,49 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ansible-vault: 2.1.0 -> 4.1.0
-Date: Wed, 15 Jul 2026 19:00:05 +0000
-Message-ID: <542178.c4984272007@nixpkgs.nixlore.dev>
-In-Reply-To: <542178@nixpkgs.nixlore.dev>
-References: <542178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.tokyo-night-tmux: 1.6.6 -> 1.8.1
+Date: Wed, 15 Jul 2026 19:00:16 +0000
+Message-ID: <542329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542178#issuecomment-4984272007
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542329
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+pbsds edit: closes https://github.com/NixOS/nixpkgs/pull/537785
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 542178`
-Commit: `f7b42cafc617a6a20794d0030b027f2fbc935694`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- btcli (python314Packages.bittensor-cli)
-- python313Packages.ansible-vault
-- python313Packages.bittensor
-- python313Packages.bittensor-cli
-- python313Packages.bittensor-wallet
-- python314Packages.ansible-vault
-- python314Packages.bittensor
-- python314Packages.bittensor-wallet
+GitHub: https://github.com/NixOS/nixpkgs/pull/542329
+base-commit: 95b616e4e1cb36090b83e75b754abf09b16759a7
