@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] switch-to-configuration-ng: Die less
-Date: Wed, 15 Jul 2026 12:28:28 +0000
-Message-ID: <542218.r4704038224@nixpkgs.nixlore.dev>
-In-Reply-To: <542218@nixpkgs.nixlore.dev>
-References: <542218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dbf: migrate to pyproject
+Date: Wed, 15 Jul 2026 12:28:42 +0000
+Message-ID: <542077.r4704039838@nixpkgs.nixlore.dev>
+In-Reply-To: <542077@nixpkgs.nixlore.dev>
+References: <542077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542218#pullrequestreview-4704038224
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542077#pullrequestreview-4704039838
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
