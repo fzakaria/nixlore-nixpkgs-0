@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.libffi: fix crashes loading the trampoline dylib on macOS 27
-Date: Wed, 15 Jul 2026 02:29:12 +0000
-Message-ID: <541990.reopened.1784082552@nixpkgs.nixlore.dev>
-In-Reply-To: <541990@nixpkgs.nixlore.dev>
-References: <541990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskreen: 2.0.4 -> 3.2.16
+Date: Wed, 15 Jul 2026 02:32:50 +0000
+Message-ID: <542033.c4976289447@nixpkgs.nixlore.dev>
+In-Reply-To: <542033@nixpkgs.nixlore.dev>
+References: <542033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541990
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542033#issuecomment-4976289447
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Please check this pr @DieracDelta .
