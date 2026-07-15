@@ -1,74 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aube: 1.26.0 -> 1.27.0
-Date: Wed, 15 Jul 2026 03:24:36 +0000
-Message-ID: <542042.c4976555513@nixpkgs.nixlore.dev>
-In-Reply-To: <542042@nixpkgs.nixlore.dev>
-References: <542042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskreen: 2.0.4 -> 3.2.16
+Date: Wed, 15 Jul 2026 03:26:56 +0000
+Message-ID: <542033.c4976565994@nixpkgs.nixlore.dev>
+In-Reply-To: <542033@nixpkgs.nixlore.dev>
+References: <542033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542042#issuecomment-4976555513
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542033#issuecomment-4976565994
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## srcbot: Full Evaluation Results for PR #542033
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+compared base commit `07fa19ba` against head of PR commit `a1f1ce91`
 
-Command: `nixpkgs-review pr 542042`
-Commit: [`4793cf6ba4e35720f3a01da2b5a38ac3e1151566`](https://github.com/NixOS/nixpkgs/commit/4793cf6ba4e35720f3a01da2b5a38ac3e1151566) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4793cf6ba4e35720f3a01da2b5a38ac3e1151566..pull/542042/head))
-Merge: [`3879d7c9156e79490c8bbe130df023dc9db3260a`](https://github.com/NixOS/nixpkgs/commit/3879d7c9156e79490c8bbe130df023dc9db3260a)
-
-Triggered by @chillcicada (116548943)
-Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/29385093897/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
-  ' \
-  /nix/store/9bvwic8gn3p9g9hl6pnii1lxd7h8qmhv-aube-1.27.0
+Command
+```bash
+target/release/srcbot verify \
+  --full-eval \
+  --prs 542033 \
+  --aggressively-check-fods true \
+  --nixpkgs /home/jrestivo/dev/nixpkgs \
+  --remote-builder jrestivo@100.104.74.94 \
+  --remote-system aarch64-linux \
+  --remote-build-jobs 2 \
+  --build-jobs 2 \
+  --eval-workers 1 \
+  --false-positive \
+  --verify-full-drvs \
+  --save-location /srv/srcbot \
+  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
+  --remote-gc-threshold 100G \
+  --remote-gc-keep-days 1
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
-  ' \
-  /nix/store/iwqbrgwpcm82bk1090dhr2dkiiljdjln-aube-1.27.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
-  ' \
-  /nix/store/7lckyqlk8699jxjc74806lkgkdw9y38r-aube-1.27.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+**Status**: 1/2 packages passed, 1 failed (1 pre-existing) across 2 architectures
 
-- aube
+### x86_64-linux
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+1 packages passed
+| Package | Steps Built | Tests |
+|---------|-------------|-------|
+| deskreen | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/542033/x86_64-linux.deskreen.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/542033/x86_64-linux.deskreen.package.log) | - |
 
-- aube
+### aarch64-linux
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+Pre-existing Failures (false positives) - 1 packages
+These packages also fail on the base branch (`07fa19ba`).
 
-- aube
+| Package | Steps |
+|---------|-------|
+| deskreen | src (failed): [before](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/542033/aarch64-linux.deskreen.src.base-07fa19ba.log), [after](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/542033/aarch64-linux.deskreen.src.log) · package (failed): [before](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/542033/aarch64-linux.deskreen.package.base-07fa19ba.log), [after](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/542033/aarch64-linux.deskreen.package.log) |
