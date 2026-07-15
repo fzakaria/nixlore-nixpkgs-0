@@ -1,49 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.seekpath: 2.2.0 -> 2.2.1
-Date: Wed, 15 Jul 2026 20:24:39 +0000
-Message-ID: <542202.c4984953930@nixpkgs.nixlore.dev>
-In-Reply-To: <542202@nixpkgs.nixlore.dev>
-References: <542202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitea: 1.26.4 -> 1.27
+Date: Wed, 15 Jul 2026 20:25:59 +0000
+Message-ID: <542345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542202#issuecomment-4984953930
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #541964.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 542202`
-Commit: [`ba67162c8a4837f6f0604c5c15dfe676f07df451`](https://github.com/NixOS/nixpkgs/commit/ba67162c8a4837f6f0604c5c15dfe676f07df451) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba67162c8a4837f6f0604c5c15dfe676f07df451..pull/542202/head))
-Merge: [`fdac90cb77e63d133a1180f74837ba72a0eeb05b`](https://github.com/NixOS/nixpkgs/commit/fdac90cb77e63d133a1180f74837ba72a0eeb05b)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/29447849273/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.seekpath
-- python314Packages.seekpath
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.seekpath
-- python314Packages.seekpath
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.seekpath
-- python314Packages.seekpath
+GitHub: https://github.com/NixOS/nixpkgs/pull/542345
+base-commit: 3e8de3ced68a68c10a1380dd8d077e6fee27fa5c
