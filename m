@@ -1,27 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Wed, 15 Jul 2026 04:55:10 +0000
-Message-ID: <536538.rc3584560088@nixpkgs.nixlore.dev>
-In-Reply-To: <536538.rc3510145061@nixpkgs.nixlore.dev>
-References: <536538@nixpkgs.nixlore.dev> <536538.rc3510145061@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 07:33:23 +0000
+Message-ID: <536538.rc3585325043@nixpkgs.nixlore.dev>
+In-Reply-To: <536538.patch.337890d592b1@nixpkgs.nixlore.dev>
+References: <536538@nixpkgs.nixlore.dev> <536538.patch.337890d592b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3584560088
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3585325043
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -59,6 +57,12 @@
+> diff --git a/nixos/tests/rsyslogd.nix b/nixos/tests/rsyslogd.nix
+> @@ -13,10 +13,10 @@ with pkgs.lib;
 > [...]
->  - `services.timesyncd.extraConfig` has been removed in favor of the structured [](#opt-services.timesyncd.settings.Time) option. Use `services.timesyncd.settings.Time` to set any `timesyncd.conf(5)` option directly. For example, replace `services.timesyncd.extraConfig = "PollIntervalMaxSec=180";` with `services.timesyncd.settings.Time.PollIntervalMaxSec = 180;`.
 >  
-> +- `services.journald` has been migrated to the structured [](#opt-services.journald.settings.Journal) option, which accepts any `journald.conf(5)` option directly. As part of this:
-> +  - `services.journald.extraConfig` has been removed. Set the equivalent options under `services.journald.settings.Journal` instead. For example, replace `services.journald.extraConfig = "Storage=volatile";` with `services.journald.settings.Journal.Storage = "volatile";`.
-> +  - `services.journald.storage`, `services.journald.rateLimitInterval`, `services.journald.rateLimitBurst` and `services.journald.forwardToSyslog` have been renamed to `services.journald.settings.Journal.Storage`, `services.journald.settings.Journal.RateLimitIntervalSec`, `services.journald.settings.Journal.RateLimitBurst` and `services.journald.settings.Journal.ForwardToSyslog` respectively.
-> +  - `services.journald.console` has been removed. Set `services.journald.settings.Journal.ForwardToConsole = true;` together with `services.journald.settings.Journal.TTYPath` instead.
-> +  - `services.journald.audit` has been removed. Set `services.journald.settings.Journal.Audit` instead. The previous `"keep"` default corresponds to leaving the setting unset, so the generated configuration no longer emits a literal `Audit=keep` line by default.
-> +
+>      nodes.machine =
+> -      { config, pkgs, ... }:
+> +      { lib, ... }:
+>        {
+>          services.rsyslogd.enable = true;
+> -        services.journald.forwardToSyslog = false;
+> +        services.journald.settings.Journal.ForwardToSyslog = lib.mkDefault false;
 
-Okay, I've removed all the release notes changes.
+Why is `lib.mkDefault` used here?
