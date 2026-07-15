@@ -1,19 +1,24 @@
-From: "Dietrich Daroch" <Dietrich@Daroch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diesel-guard: init at 0.12.0
-Date: Wed, 15 Jul 2026 18:00:15 +0000
-Message-ID: <542312.patch.53b49ff08967@nixpkgs.nixlore.dev>
-In-Reply-To: <542312@nixpkgs.nixlore.dev>
-References: <542312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.httplib2: 0.31.1 -> 0.32.0
+Date: Wed, 15 Jul 2026 18:00:35 +0000
+Message-ID: <542313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542312/commits/53b49ff08967e9bdcf071c7f804ff1ac3da96b5c
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-26.05`, triggered by a label in #540067.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-[nixlore: this commit changes 53449 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/53b49ff08967e9bdcf071c7f804ff1ac3da96b5c.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/542313
+base-commit: 87f5a76f2fc39bb4022e0f48c3d390bb0b76f079
