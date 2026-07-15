@@ -1,15 +1,15 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ivpn*: 3.15.6 -> 3.15.13
-Date: Wed, 15 Jul 2026 23:06:00 +0000
-Message-ID: <542306.c4986123439@nixpkgs.nixlore.dev>
-In-Reply-To: <542306@nixpkgs.nixlore.dev>
-References: <542306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.airly: migrate to pyproject
+Date: Wed, 15 Jul 2026 23:06:20 +0000
+Message-ID: <542073.merged.1784156780@nixpkgs.nixlore.dev>
+In-Reply-To: <542073@nixpkgs.nixlore.dev>
+References: <542073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542306#issuecomment-4986123439
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542073
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilyanni I overlayed this and connected with `ivpn connect -last` and all seems to be working.
+Merged into master as f207b400be69fa3ea3ed8c7e1f78b0e4fa04d5bc.
