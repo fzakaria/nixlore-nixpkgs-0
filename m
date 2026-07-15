@@ -1,17 +1,15 @@
-From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdal-2.9.3
-Date: Wed, 15 Jul 2026 19:44:26 +0000
-Message-ID: <541085.c4984632755@nixpkgs.nixlore.dev>
-In-Reply-To: <541085@nixpkgs.nixlore.dev>
-References: <541085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: clean up after `x86_64-darwin` drop
+Date: Wed, 15 Jul 2026 20:32:54 +0000
+Message-ID: <541168.merged.1784147574@nixpkgs.nixlore.dev>
+In-Reply-To: <541168@nixpkgs.nixlore.dev>
+References: <541168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541085#issuecomment-4984632755
-X-GitHub-Login: gregorywaynepower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541168
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `qgis-ltr` is affected too.
-
-@hustodemon  It looks like you may still be affected once Hydra is done cooking--at least according to this comment: https://github.com/NixOS/nixpkgs/pull/541146#issuecomment-4981567479
+Merged into master as d59516748ce82a114970aea096684f599632a21d.
