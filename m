@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisp: init at 1.6.1
-Date: Wed, 15 Jul 2026 05:18:31 +0000
-Message-ID: <542081.c4977119987@nixpkgs.nixlore.dev>
-In-Reply-To: <542081@nixpkgs.nixlore.dev>
-References: <542081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Wed, 15 Jul 2026 05:21:40 +0000
+Message-ID: <542063.c4977137226@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542081#issuecomment-4977119987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-4977137226
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It checks for XDG_DATA_DIRS, which contains /run/current-system/sw/share, so it should work just fine. The wallpaper not displaying I am not sure, it worked for me last I checked (was in an older version quite sometime ago).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7234
+We can probably submit a fix upstream and then apply it using a build feature just like in cosmic-initial-setup
