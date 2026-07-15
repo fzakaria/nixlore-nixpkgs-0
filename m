@@ -1,15 +1,27 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtdeclarative: QML disk cache still serves stale bytecode for content loaded via /run/current-system (sddm greeter)
-Date: Wed, 15 Jul 2026 08:56:34 +0000
-Message-ID: <541178.c4978758562@nixpkgs.nixlore.dev>
-In-Reply-To: <541178@nixpkgs.nixlore.dev>
-References: <541178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu_test: Remove hostCpuOnly flag
+Date: Wed, 15 Jul 2026 09:01:31 +0000
+Message-ID: <541354.rc3585879802@nixpkgs.nixlore.dev>
+In-Reply-To: <541354.rc3579662411@nixpkgs.nixlore.dev>
+References: <541354@nixpkgs.nixlore.dev> <541354.rc3579662411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541178#issuecomment-4978758562
-X-GitHub-Login: outfoxxed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541354#discussion_r3585879802
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have a patch, still need to test with sddm
+> diff --git a/nixos/tests/nixos-test-driver/multi-arch-test.nix b/nixos/tests/nixos-test-driver/multi-arch-test.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    networking.dhcpcd.enable = false;
+> +
+> +    # fix the network-online target, otherwise it doesn't work
+> +    # properly as a synchronization mechanism.
+> +    systemd.targets.network-online = {
+> +      wants = [ "network-addresses-eth1.service" ];
+> +      after = [ "network-addresses-eth1.service" ];
+> +    };
+
+Thank you for the pointer. i incorporated that!
