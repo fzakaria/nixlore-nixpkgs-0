@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyxel: 2.8.10 -> 2.9.7, fix build
-Date: Wed, 15 Jul 2026 00:29:52 +0000
-Message-ID: <541232.merged.1784075392@nixpkgs.nixlore.dev>
-In-Reply-To: <541232@nixpkgs.nixlore.dev>
-References: <541232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-sbx: fix the update script, 0.34.0 -> 0.37.0
+Date: Wed, 15 Jul 2026 01:27:44 +0000
+Message-ID: <541547.rc3583840153@nixpkgs.nixlore.dev>
+In-Reply-To: <541547.rc3581386880@nixpkgs.nixlore.dev>
+References: <541547@nixpkgs.nixlore.dev> <541547.rc3581386880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541232
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541547#discussion_r3583840153
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6372a3165bb7b5080eb2c173588d5e767ad3c338.
+> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+> @@ -12,29 +12,31 @@
+> [...]
+>    zstd,
+>    versionCheckHook,
+> -  nix-update-script,
+>  }:
+> +let
+> +  hashes = {
+> +    "x86_64-linux" = "sha256-FG2q69lI8ru45GwxwTm3lTHJp4D5T5FaD8TKwuvPsFs=";
+> +    "aarch64-linux" = null;
+
+Or do you just mean that this attribute set shouldn't have the key `aarch64-linux` at all if the given version doesn't have a build for it, and that I should try to avoid setting it to `null`?
