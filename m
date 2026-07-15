@@ -1,15 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: fix darwin build
-Date: Wed, 15 Jul 2026 02:10:36 +0000
-Message-ID: <541786.merged.1784081436@nixpkgs.nixlore.dev>
-In-Reply-To: <541786@nixpkgs.nixlore.dev>
-References: <541786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgrc: 0.6.13 -> 0.6.14
+Date: Wed, 15 Jul 2026 02:13:52 +0000
+Message-ID: <541999.r4700296433@nixpkgs.nixlore.dev>
+In-Reply-To: <541999@nixpkgs.nixlore.dev>
+References: <541999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541786
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541999#pullrequestreview-4700296433
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a6bfb4390c4b74732eb399f4d20dea720503296.
+Approved.
+
+verified works
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sedlund <sedlund@users.noreply.github.com>
