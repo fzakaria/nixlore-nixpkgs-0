@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.httplib2: 0.31.1 -> 0.32.0
-Date: Wed, 15 Jul 2026 18:00:35 +0000
-Message-ID: <542313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httplib2: 0.31.1 -> 0.32.0
+Date: Wed, 15 Jul 2026 18:00:36 +0000
+Message-ID: <542313.patch.e551145d97d8@nixpkgs.nixlore.dev>
+In-Reply-To: <542313@nixpkgs.nixlore.dev>
+References: <542313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542313/commits/e551145d97d810065f9d38265f1c642834242e18
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540067.
+Diff: https://github.com/httplib2/httplib2/compare/v0.31.1...v0.32.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/httplib2/httplib2/blob/v0.32.0/CHANGELOG
+(cherry picked from commit 8cdacbe386ebd5c6d95fc05d4a7f8096a15aadf5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542313
-base-commit: 87f5a76f2fc39bb4022e0f48c3d390bb0b76f079
+ pkgs/development/python-modules/httplib2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+index 5d5156adb042..bd7d596cecdc 100644
+--- a/pkgs/development/python-modules/httplib2/default.nix
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "httplib2";
+-  version = "0.31.1";
++  version = "0.32.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "httplib2";
+     repo = "httplib2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1OO3BNtOGJxV9L34C60CHv95LLH9Ih1lY0zQUD4wrnc=";
++    hash = "sha256-l+E3cADVb81SN3ME8qUqI8dfmT2e7S6p0nWOCu3CQWE=";
+   };
+ 
+   build-system = [ setuptools ];
