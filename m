@@ -1,27 +1,15 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Wed, 15 Jul 2026 18:28:04 +0000
-Message-ID: <542319.c4984000828@nixpkgs.nixlore.dev>
-In-Reply-To: <542319@nixpkgs.nixlore.dev>
-References: <542319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.2.0 -> 0.3.0
+Date: Wed, 15 Jul 2026 18:30:13 +0000
+Message-ID: <542318.merged.1784140213@nixpkgs.nixlore.dev>
+In-Reply-To: <542318@nixpkgs.nixlore.dev>
+References: <542318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542319#issuecomment-4984000828
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542318
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542319`
-Commit: `93ab1354c9f6b0beb264d4667992a9e44a9616f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diesel-guard
+Merged into master as aff8c168ab6f46310eef6eb66b500c9798c67f26.
