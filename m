@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kalamine: modernize
-Date: Wed, 15 Jul 2026 22:11:50 +0000
-Message-ID: <540637.c4985773898@nixpkgs.nixlore.dev>
-In-Reply-To: <540637@nixpkgs.nixlore.dev>
-References: <540637@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 22:39:20 +0000
+Message-ID: <540637.rc3591223760@nixpkgs.nixlore.dev>
+In-Reply-To: <540637.patch.1caabe30b421@nixpkgs.nixlore.dev>
+References: <540637@nixpkgs.nixlore.dev> <540637.patch.1caabe30b421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637#issuecomment-4985773898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637#discussion_r3591223760
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaltsc wants to merge this PR.
+> diff --git a/pkgs/by-name/ka/kalamine/package.nix b/pkgs/by-name/ka/kalamine/package.nix
+> @@ -1,26 +1,30 @@
+> [...]
+>  
+> -python3.pkgs.buildPythonApplication (finalAttrs: {
+> +python3Packages.buildPythonApplication (finalAttrs: {
+>    pname = "kalamine";
+>    version = "0.40";
+>    pyproject = true;
+>  
+> +  __structuredAttrs = true;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: xaltsc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xaltsc is a maintainer of all touched packages on the master branch.
+```suggestion
+  __structuredAttrs = true;
+  strictDeps = true;
+```
 
-:x: Pull Request could not be merged (#305350)
+While you're at it, why not add `strictDeps = true` as well?
