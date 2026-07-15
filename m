@@ -1,67 +1,48 @@
-From: "yesseruser" <yesseruseryt@gmail.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yesser-todo-server: init at 2.0.1
-Date: Wed, 15 Jul 2026 09:54:24 +0000
-Message-ID: <542174.patch.2efb9eb46bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <542174@nixpkgs.nixlore.dev>
-References: <542174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gepa: init at 0.1.3
+Date: Wed, 15 Jul 2026 09:54:57 +0000
+Message-ID: <542175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542174/commits/2efb9eb46bb7eab38d739f2d8f30b24603d6bdda
-X-GitHub-Login: yesseruser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542175
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-README: https://github.com/yesser-studios/yesser-todo-cli#server
-Changelog: https://github.com/yesser-studios/yesser-todo-cli/compare/yesser-todo-server-v2.0.0...yesser-todo-server-v2.0.1
----
- .../by-name/ye/yesser-todo-server/package.nix | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ye/yesser-todo-server/package.nix
 
-diff --git a/pkgs/by-name/ye/yesser-todo-server/package.nix b/pkgs/by-name/ye/yesser-todo-server/package.nix
-new file mode 100644
-index 000000000000..9aa28af8f31f
---- /dev/null
-+++ b/pkgs/by-name/ye/yesser-todo-server/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "yesser-todo-server";
-+  version = "2.0.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "yesser-studios";
-+    repo = "yesser-todo-cli";
-+    tag = "yesser-todo-server-v${finalAttrs.version}";
-+    hash = "sha256-YRuTbVbKXNGkwdImrLfpEBH+ij6dK3n84Bm8fUw057I=";
-+  };
-+
-+  cargoHash = "sha256-/EoB6aRUHNZKJeK/IwwzO8tzbrm5cnUCBHaO1gMv2cE=";
-+
-+  cargoTestFlags = [
-+    "--package"
-+    "yesser-todo-server"
-+  ];
-+  cargoBuildFlags = [
-+    "--package"
-+    "yesser-todo-server"
-+  ];
-+
-+  meta = {
-+    description = "Server for yesser-todo-cli";
-+    homepage = "https://github.com/yesser-studios/yesser-todo-cli";
-+    changelog = "https://github.com/yesser-studios/yesser-todo-cli/commits/yesser-todo-server-${finalAttrs.version}/";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      yesseruser
-+    ];
-+    mainProgram = "yesser-todo-server";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542175
+base-commit: 94f12be79cb7f961726a0157b4168bc722befeac
