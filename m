@@ -1,60 +1,110 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aube: 1.26.0 -> 1.27.0
-Date: Wed, 15 Jul 2026 02:45:04 +0000
-Message-ID: <542042.patch.4793cf6ba4e3@nixpkgs.nixlore.dev>
-In-Reply-To: <542042@nixpkgs.nixlore.dev>
-References: <542042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skops: Disable tests throwing a deprecation warning
+Date: Wed, 15 Jul 2026 02:48:57 +0000
+Message-ID: <542005.c4976364955@nixpkgs.nixlore.dev>
+In-Reply-To: <542005@nixpkgs.nixlore.dev>
+References: <542005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542042/commits/4793cf6ba4e35720f3a01da2b5a38ac3e1151566
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542005#issuecomment-4976364955
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aube/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
-index acac055e65eb..2d507db55606 100644
---- a/pkgs/by-name/au/aube/package.nix
-+++ b/pkgs/by-name/au/aube/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "aube";
--  version = "1.26.0";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "aube";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bQDDLgO5dG9kMF9VDnHGwuMZjWrbNT5Ia90rJrERDaE=";
-+    hash = "sha256-lnW5ZLcdkpt662wDSj5YsnL7wILkJw3xoBs+3n7XWGY=";
-   };
- 
--  cargoHash = "sha256-L9UiSO9UL8kBOebFXrZqbIJ/V4tobl1NYAdlktmX2lY=";
-+  cargoHash = "sha256-Ox3l2VqtHfrAICTj7CL99EL5dXF43snPu7/X1ZFYceM=";
- 
-   nativeBuildInputs = [ cmake ]; # libz-ng-sys
- 
-@@ -33,6 +33,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   checkFlags = [
-     # failed on x86_64-linux
-     "--skip=http::ticket_cache::tests::max_per_host_evicts_oldest"
-+    "--skip=http::ticket_cache::tests::invalidate_removes_all_for_host"
-+    # require network access
-+    "--skip=http::ticket_cache::tests::roundtrip_persists_across_open"
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -44,6 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
- 
-+  strictDeps = true;
-   __structuredAttrs = true;
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542005 --checkout commit`
+Commit: `179fd56002df5c25bc437571743e5061a0acda86`
+
+---
+### `aarch64-darwin`
+
+  :x: 7 packages failed to build:
+
+- mlflow-server
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.sagemaker-mlflow
+- python313Packages.skops
+- python314Packages.sagemaker-mlflow
+- python314Packages.skops
+
+---
+
+Error logs: `aarch64-darwin`
+
+mlflow-server
+<pre>Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+/nix/var/nix/b/2cb46f137d8038fb5icffq1706/dist /nix/var/nix/b/2cb46f137d8038fb5icffq1706
+Unpacking to: unpacked/mlflow-3.14.0...OK
+Repacking wheel as ./mlflow-3.14.0-py3-none-any.whl...OK
+/nix/var/nix/b/2cb46f137d8038fb5icffq1706
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for mlflow-3.14.0-py3-none-any.whl
+  - pandas&lt;3 not satisfied by version 3.0.4</pre>
+
+python313Packages.mlflow
+<pre>Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+/nix/var/nix/b/4cxmz4iw8jpsahgsyl6vsj6v82/dist /nix/var/nix/b/4cxmz4iw8jpsahgsyl6vsj6v82
+Unpacking to: unpacked/mlflow-3.14.0...OK
+Repacking wheel as ./mlflow-3.14.0-py3-none-any.whl...OK
+/nix/var/nix/b/4cxmz4iw8jpsahgsyl6vsj6v82
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for mlflow-3.14.0-py3-none-any.whl
+  - pandas&lt;3 not satisfied by version 3.0.4</pre>
+
+python314Packages.mlflow
+<pre>Finished executing wheelUnpackPhase
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+no Makefile or custom buildPhase, doing nothing
+/nix/var/nix/b/6zsk4qydrnddwk5hm413iy135y/dist /nix/var/nix/b/6zsk4qydrnddwk5hm413iy135y
+Unpacking to: unpacked/mlflow-3.14.0...OK
+Repacking wheel as ./mlflow-3.14.0-py3-none-any.whl...OK
+/nix/var/nix/b/6zsk4qydrnddwk5hm413iy135y
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for mlflow-3.14.0-py3-none-any.whl
+  - pandas&lt;3 not satisfied by version 3.0.4</pre>
