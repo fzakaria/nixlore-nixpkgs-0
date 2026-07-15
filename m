@@ -1,49 +1,43 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lazr-{delegates,config}: pin setuptools
-Date: Wed, 15 Jul 2026 14:56:17 +0000
-Message-ID: <542261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.lazr-delegates: pin setuptools
+Date: Wed, 15 Jul 2026 14:56:18 +0000
+Message-ID: <542261.patch.6d63426db069@nixpkgs.nixlore.dev>
+In-Reply-To: <542261@nixpkgs.nixlore.dev>
+References: <542261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542261/commits/6d63426db06913d90b267de2960055f378d1f89a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Following upstream.](https://git.launchpad.net/lazr.delegates/commit/?id=7d44413b9e14085b53d462fc842760853ef5042e)
+Following upstream.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Link: https://git.launchpad.net/lazr.delegates/commit/?id=7d44413b9e14085b53d462fc842760853ef5042e
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542261
-base-commit: ea0d9ed7275408fd952c61167256bccde49700e1
+ pkgs/development/python-modules/lazr-delegates/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lazr-delegates/default.nix b/pkgs/development/python-modules/lazr-delegates/default.nix
+index a2a922b8ddf2..6bc463c2fcc9 100644
+--- a/pkgs/development/python-modules/lazr-delegates/default.nix
++++ b/pkgs/development/python-modules/lazr-delegates/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  setuptools,
++  setuptools_80,
+   zope-interface,
+   pytestCheckHook,
+ }:
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     hash = "sha256-rs6yYW5Rtz8yf78SxOwrfXZwy4IL1eT2hRIV+3lsAtw=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ setuptools_80 ];
+ 
+   dependencies = [ zope-interface ];
+ 
