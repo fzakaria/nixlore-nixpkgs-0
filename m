@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntp: make use of lib.licenses
-Date: Wed, 15 Jul 2026 21:09:21 +0000
-Message-ID: <540725.merged.1784149761@nixpkgs.nixlore.dev>
-In-Reply-To: <540725@nixpkgs.nixlore.dev>
-References: <540725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modular-services: split system-specific config out of `pkgs.<pkg>.services.<service>`
+Date: Wed, 15 Jul 2026 21:36:52 +0000
+Message-ID: <540863.c4985500266@nixpkgs.nixlore.dev>
+In-Reply-To: <540863@nixpkgs.nixlore.dev>
+References: <540863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540725
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540863#issuecomment-4985500266
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1beb6d7a9373adefe9a3e00db9f6d65fc1fa40db.
+i _think_ @roberth's concerns at least could be addressed by having distinct generic references to the raw vs implemented versions of the services.
+i'll await #540857 first tho, as it seems blocking for test purposes.
