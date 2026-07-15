@@ -1,21 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robot-descriptions: 2.0.0 -> 3.0.0
-Date: Wed, 15 Jul 2026 13:30:30 +0000
-Message-ID: <542045.c4981136175@nixpkgs.nixlore.dev>
-In-Reply-To: <542045@nixpkgs.nixlore.dev>
-References: <542045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subsurface: 6.0.5504 -> 6.0.5576
+Date: Wed, 15 Jul 2026 13:31:45 +0000
+Message-ID: <541633.merged.1784122305@nixpkgs.nixlore.dev>
+In-Reply-To: <541633@nixpkgs.nixlore.dev>
+References: <541633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542045#issuecomment-4981136175
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541633
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also still have rich 15 issue. 
-It looks like this is because nixpkgs-review does not have the fix yet:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-542045]$ grep rich nixpkgs/pkgs/development/python-modules/viser/default.nix 
-  rich,
-    rich
-```
+Merged into master as 35da174819b829f6305a7fcced75bf0a055e017d.
