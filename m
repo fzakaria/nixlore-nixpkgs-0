@@ -1,15 +1,15 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: face-recognition
-Date: Wed, 15 Jul 2026 03:07:53 +0000
-Message-ID: <541849.c4976473570@nixpkgs.nixlore.dev>
-In-Reply-To: <541849@nixpkgs.nixlore.dev>
-References: <541849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.26.4 -> 1.26.6
+Date: Wed, 15 Jul 2026 03:07:54 +0000
+Message-ID: <541900.c4976473673@nixpkgs.nixlore.dev>
+In-Reply-To: <541900@nixpkgs.nixlore.dev>
+References: <541900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541849#issuecomment-4976473570
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541900#issuecomment-4976473673
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#541758 should fix `face-recognition`.
+@NixOS/nixpkgs-merge-bot merge
