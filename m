@@ -1,17 +1,30 @@
-From: "mcuste" <mcuste@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flytectl: modernize, bump, adopt
-Date: Wed, 15 Jul 2026 16:39:24 +0000
-Message-ID: <541717.c4983035880@nixpkgs.nixlore.dev>
-In-Reply-To: <541717@nixpkgs.nixlore.dev>
-References: <541717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: 3.4.22 -> 3.4.23
+Date: Wed, 15 Jul 2026 16:40:48 +0000
+Message-ID: <542028.c4983050334@nixpkgs.nixlore.dev>
+In-Reply-To: <542028@nixpkgs.nixlore.dev>
+References: <542028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541717#issuecomment-4983035880
-X-GitHub-Login: mcuste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542028#issuecomment-4983050334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this, but I think there may be some confusion. [`v1.16.8` is a Flyte *platform* release](https://github.com/flyteorg/flyte/releases/tag/v1.16.8), not a `flytectl` release. Flyte is a monorepo whose components are versioned separately. The latest and last `flytectl` release is [flytectl/v0.9.8](https://github.com/flyteorg/flyte/releases/tag/flytectl%2Fv0.9.8). Although Flyte v2 no longer uses it, Flyte v1 users still rely on it. There is no [flytectl/v1.16.8 tag](https://github.com/flyteorg/flyte/releases/tag/flytectl%2Fv1.16.8), and the [flyte/v1.16.8](https://github.com/flyteorg/flyte/releases/tag/v1.16.8) only mentions flytectl but doesn't release a new version for it.
+@r4v3n6101 wants to merge this PR.
 
-[Here](https://github.com/flyteorg/flyte/releases?q=flytectl&expanded=true) is the releases filtered by `flytectl` and you can see latest release was `v0.9.8`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
