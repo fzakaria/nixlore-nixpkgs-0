@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.13.3 -> 1.13.4
-Date: Wed, 15 Jul 2026 22:01:15 +0000
-Message-ID: <542384.patch.25be3bae9d19@nixpkgs.nixlore.dev>
-In-Reply-To: <542384@nixpkgs.nixlore.dev>
-References: <542384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apispec: update dependencies
+Date: Wed, 15 Jul 2026 22:02:35 +0000
+Message-ID: <542378.c4985710229@nixpkgs.nixlore.dev>
+In-Reply-To: <542378@nixpkgs.nixlore.dev>
+References: <542378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542384/commits/25be3bae9d19558f76993317bed7937b38cf272f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542378#issuecomment-4985710229
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clusterctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clusterctl/package.nix b/pkgs/by-name/cl/clusterctl/package.nix
-index 385ff7aff0e8..047d640963a7 100644
---- a/pkgs/by-name/cl/clusterctl/package.nix
-+++ b/pkgs/by-name/cl/clusterctl/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "clusterctl";
--  version = "1.13.3";
-+  version = "1.13.4";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ValaeZiYlSXydMwmcGMcBXETWweu3d4XRb+fHnangp4=";
-+    hash = "sha256-x/u4lWacCz3GpUCyC8ty4nPPQblEs9G7vucqSJSupEQ=";
-   };
- 
--  vendorHash = "sha256-GeZUJozumnxXGIJ4moXxuLDATeJDRbTeGDdscZIvjh0=";
-+  vendorHash = "sha256-73hCBGzE9LB59L+GurlZeTV6K/FLJgtjQc3ku4JR+iM=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542378`
+Commit: `18b168517592a2235a50215b2de9a07840b2bf67`
+
+---
+### `x86_64-linux`
+
+  :x: 7 packages failed to build:
+
+- python313Packages.aiohttp-apispec
+- python313Packages.apiflask
+- python313Packages.pyipv8
+- python314Packages.aiohttp-apispec
+- python314Packages.apiflask
+- python314Packages.pyipv8
+- tribler
+
+  :white_check_mark: 5 packages built:
+
+- localstack
+- python313Packages.apispec
+- python313Packages.apispec-webframeworks
+- python314Packages.apispec
+- python314Packages.apispec-webframeworks
