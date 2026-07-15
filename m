@@ -1,44 +1,26 @@
-From: "Aietes" <stefan@standa.de>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smux: 0.4.0 -> 0.6.0
-Date: Wed, 15 Jul 2026 14:46:02 +0000
-Message-ID: <542258.patch.85ba3905f125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smux: 0.4.0 -> 0.6.0
+Date: Wed, 15 Jul 2026 14:47:17 +0000
+Message-ID: <542258.r4705250507@nixpkgs.nixlore.dev>
 In-Reply-To: <542258@nixpkgs.nixlore.dev>
 References: <542258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542258/commits/85ba3905f12510aa4304ed2ab3dbb8e10fe13e39
-X-GitHub-Login: Aietes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542258#pullrequestreview-4705250507
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Aietes/smux/releases/tag/v0.5.0
-https://github.com/Aietes/smux/releases/tag/v0.6.0
----
- pkgs/by-name/sm/smux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/sm/smux/package.nix b/pkgs/by-name/sm/smux/package.nix
-index 96532da7251b..f27f4cff7af8 100644
---- a/pkgs/by-name/sm/smux/package.nix
-+++ b/pkgs/by-name/sm/smux/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "smux";
--  version = "0.4.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "Aietes";
-     repo = "smux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oEnlxIRk41hqkoIqcJAIqm5VcGvXJ29M1pfz2tj+S48=";
-+    hash = "sha256-W8EAWYBYlXjXfa3+JLRGQInqGesl1QbDcQXTKJWRZ88=";
-   };
- 
--  cargoHash = "sha256-P4uzdP4eOlL6TDOSzVf8s6U9DyO0HbAdGIcObDC06fU=";
-+  cargoHash = "sha256-zH9XMVluagzJQZz0Ensoci5KR6jGQqCzvbFDopbIcsI=";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
+This PR bumps the `smux` package in nixpkgs to the upstream `v0.5.0` release by updating the version and fixed-output hashes, keeping the existing packaging logic intact.
+
+**Changes:**
+- Update `smux` version from `0.4.0` to `0.5.0`.
+- Refresh `fetchFromGitHub` source hash for the new tag.
+- Refresh `cargoHash` for the updated Rust dependency closure.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
