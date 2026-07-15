@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] dprint: 0.55.1 -> 0.55.2
-Date: Wed, 15 Jul 2026 07:56:59 +0000
-Message-ID: <542144.patch.2aa87d6f7ca2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_dwarf-fortress-packages.dwarf-fortress-original?= =?utf-8?q?:_53.14_->_53.15_(#541=E2=80=A6?=
+Date: Wed, 15 Jul 2026 07:57:00 +0000
+Message-ID: <542144.patch.440bfcc2a776@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/2aa87d6f7ca24a2173559316e1da5e759fc2f143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/440bfcc2a776689c029bb89694efcf7274486df8
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 00d6545bc097..4af408029750 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.55.1";
-+  version = "0.55.2";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-OXXLpKgP2cUuPl7ikgZVPFgJiLY0Zy8MmBkz8Kp2+XM=";
-+    hash = "sha256-80YdmDyyofBoHhLcldI9l1chpI6NKScyLQneJ068q/U=";
-   };
- 
--  cargoHash = "sha256-IDxJPicTq0/7LI/07QfJrteaKAHDoeKdzpbEv871xxE=";
-+  cargoHash = "sha256-b6N4cKzsYRJEhvxVAtc+kfQJeDJMD7IpkGm14e9Icuo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit 440bfcc2a776689c029bb89694efcf7274486df8 is a merge and has no patch of its own.]
