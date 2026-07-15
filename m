@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context-mode: init at 1.0.143
-Date: Mon, 13 Jul 2026 17:42:02 +0000
-Message-ID: <524065.c4960871427@nixpkgs.nixlore.dev>
-In-Reply-To: <524065@nixpkgs.nixlore.dev>
-References: <524065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 23.0.0 -> 24.0.0
+Date: Wed, 15 Jul 2026 14:53:08 +0000
+Message-ID: <524340.r4705303343@nixpkgs.nixlore.dev>
+In-Reply-To: <524340@nixpkgs.nixlore.dev>
+References: <524340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524065#issuecomment-4960871427
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524340#pullrequestreview-4705303343
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7225
+This PR and commit are still titled `arrow-cpp: 23.0.0 -> 24.0.0` when no such change is in it anymore. Please update accordingly.
