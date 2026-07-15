@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260710 -> 1.0.2.20260715
-Date: Wed, 15 Jul 2026 19:47:24 +0000
-Message-ID: <542166.merged.1784144844@nixpkgs.nixlore.dev>
-In-Reply-To: <542166@nixpkgs.nixlore.dev>
-References: <542166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.957 -> 4.2.985
+Date: Wed, 15 Jul 2026 19:47:51 +0000
+Message-ID: <542338.c4984660792@nixpkgs.nixlore.dev>
+In-Reply-To: <542338@nixpkgs.nixlore.dev>
+References: <542338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542338#issuecomment-4984660792
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c22098bc8c434fdb5ab8096a77ad8e4259e9060.
+Beeper has support for arm64 linux release. 
+I've covered that here. 
+This PR is a pre-requisite for supporting macOS as a Beeper target. https://github.com/NixOS/nixpkgs/pull/542339
+
+I have not tested running this on aarch64-linux yet, only build.
