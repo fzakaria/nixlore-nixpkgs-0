@@ -1,52 +1,64 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "roland-bless" <roland-bless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] versitygw: re-enable tests
-Date: Wed, 15 Jul 2026 16:05:16 +0000
-Message-ID: <542280.patch.e55ac21e86f1@nixpkgs.nixlore.dev>
-In-Reply-To: <542280@nixpkgs.nixlore.dev>
-References: <542280@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_virtualbox_7.2.10_=E2=86=92_7.2.12?=
+Date: Wed, 15 Jul 2026 16:06:19 +0000
+Message-ID: <542281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542280/commits/e55ac21e86f162fd4fd4a9130675902e11cf9397
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542281
+X-GitHub-Login: roland-bless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/versitygw/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index 1b569b45971c..df2c75f61e10 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -19,10 +19,11 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-8WrGFLIoXmHQmyFGhOjBAFkaYZ1xhx0aldpyZULfAL4=";
- 
--  subPackages = [ "./cmd/versitygw" ];
--
--  # Require access to online S3 services
--  doCheck = false;
-+  excludedPackages = [
-+    "plugins/noop"
-+    "tests/checker"
-+    "tests/rest_scripts"
-+  ];
- 
-   # Needed for "versitygw --version" to not show placeholders
-   ldflags = [
-@@ -31,10 +32,11 @@ buildGoModule (finalAttrs: {
-     "-X main.Version=v${finalAttrs.version}"
-   ];
- 
--  doInstallCheck = true;
-+  # requires real s3
-+  checkFlags = [ "-skip=^TestIntegration$" ];
- 
-+  doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
--
-   versionCheckProgramArg = "--version";
- 
-   passthru = {
+- Stable (26.05)
+
+### Package name
+
+virtualbox
+
+### Upstream version
+
+virtualbox
+
+### Nixpkgs version
+
+7.2.10
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+This is urgent as 7.2.10 causes the kernel to freeze / panic. The current 7.2.10 freezes my system every time I try to start the VM. See [changelog](https://www.virtualbox.org/wiki/Changelog-7.2) for 7.2.12
+"Linux Host: Fixed kernel panic"
+
+
+
+### Notify maintainers
+
+@FriedrichAltheide
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/542281
