@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.datamodel-code-generator: 0.55.0 -> 0.68.1
-Date: Wed, 15 Jul 2026 23:09:48 +0000
-Message-ID: <542396.reopened.1784156988@nixpkgs.nixlore.dev>
-In-Reply-To: <542396@nixpkgs.nixlore.dev>
-References: <542396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.usbrelay-py: migrate to pyproject
+Date: Wed, 15 Jul 2026 23:09:56 +0000
+Message-ID: <542078.r4708831182@nixpkgs.nixlore.dev>
+In-Reply-To: <542078@nixpkgs.nixlore.dev>
+References: <542078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542078#pullrequestreview-4708831182
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
