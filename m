@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wassima: 2.1.1 -> 2.1.2
-Date: Wed, 15 Jul 2026 00:49:41 +0000
-Message-ID: <542016.patch.67aa48f9df3f@nixpkgs.nixlore.dev>
-In-Reply-To: <542016@nixpkgs.nixlore.dev>
-References: <542016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.V8: unpin icu
+Date: Wed, 15 Jul 2026 00:50:23 +0000
+Message-ID: <541719.rc3583685680@nixpkgs.nixlore.dev>
+In-Reply-To: <541719.rc3578571953@nixpkgs.nixlore.dev>
+References: <541719@nixpkgs.nixlore.dev> <541719.rc3578571953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542016/commits/67aa48f9df3f364c1777cc0867b1c4736ff706a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541719#discussion_r3583685680
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wassima/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1122,7 +1122,9 @@ let
+>      ];
+>      V8 = with pkgs; [
+>        nodejs-slim_22.libv8
 
-diff --git a/pkgs/development/python-modules/wassima/default.nix b/pkgs/development/python-modules/wassima/default.nix
-index b39234226445..270fe5121bd6 100644
---- a/pkgs/development/python-modules/wassima/default.nix
-+++ b/pkgs/development/python-modules/wassima/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "wassima";
--  version = "2.1.1";
-+  version = "2.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "wassima";
-     tag = finalAttrs.version;
--    hash = "sha256-uH8UBsdqnPbGyQX/Tn5Ct3vcbfLEyUC8pDSCM4PwWZg=";
-+    hash = "sha256-19y1dohS1WikfxRGOrgIqwdfBdGe7MDo9MTSXnNjfWA=";
-   };
- 
-   build-system = [ hatchling ];
+That'll take a while to work through staging though, so if we do that instead of passthru we can merge this into r-updates now and clean it up later.
