@@ -1,83 +1,42 @@
-From: "Tyce Herrman" <Tyce.Herrman@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] whatcable: init at 1.1.9
-Date: Wed, 15 Jul 2026 07:56:12 +0000
-Message-ID: <542144.patch.17e12191bdac@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] tpnote: 1.26.4 -> 1.26.6
+Date: Wed, 15 Jul 2026 07:56:13 +0000
+Message-ID: <542144.patch.cf114a2eda5e@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/17e12191bdacabcbb74986e93f3483346140a9b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/cf114a2eda5ecf2d03fee73777eabfd11f0c62d8
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
 ---
- pkgs/by-name/wh/whatcable/package.nix | 57 +++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/wh/whatcable/package.nix
+ pkgs/by-name/tp/tpnote/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wh/whatcable/package.nix b/pkgs/by-name/wh/whatcable/package.nix
-new file mode 100644
-index 000000000000..32f8ee2cf091
---- /dev/null
-+++ b/pkgs/by-name/wh/whatcable/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  fetchzip,
-+  lib,
-+  nix-update-script,
-+  re-plistbuddy,
-+  stdenvNoCC,
-+  versionCheckHook,
-+  writeShellScript,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "whatcable";
-+  version = "1.1.9";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchzip {
-+    url = "https://github.com/darrylmorley/whatcable/releases/download/v${finalAttrs.version}/WhatCable.zip";
-+    hash = "sha256-0taHQE4aUJrbRdWXZZyHfJ+2EzpEiXpsj8HWg04lgXg=";
-+  };
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/Applications/WhatCable.app" "$out/bin"
-+    cp -R . "$out/Applications/WhatCable.app"
-+    ln -s "$out/Applications/WhatCable.app/Contents/Helpers/whatcable" "$out/bin/whatcable"
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = writeShellScript "whatcable-version-check" ''
-+    ${lib.getExe' re-plistbuddy "PlistBuddy"} -c "Print :CFBundleShortVersionString" "$1"
-+  '';
-+  versionCheckProgramArg = [ "${placeholder "out"}/Applications/WhatCable.app/Contents/Info.plist" ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "macOS menu bar app that explains USB-C cable capabilities";
-+    homepage = "https://whatcable.uk";
-+    changelog = "https://github.com/darrylmorley/whatcable/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ tyceherrman ];
-+    mainProgram = "whatcable";
-+    platforms = [ "aarch64-darwin" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
+index 5de922579090..8fc231900d75 100644
+--- a/pkgs/by-name/tp/tpnote/package.nix
++++ b/pkgs/by-name/tp/tpnote/package.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tpnote";
+-  version = "1.26.4";
++  version = "1.26.6";
+ 
+   src = fetchFromGitHub {
+     owner = "getreu";
+     repo = "tp-note";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RoFamyNkUkB+94ZcVcyIJ6OvX0T9NAzkYido5sU6IAc=";
++    hash = "sha256-ELRR2nIbkbD/WWS93lyHHYoPY/KLUBO9+/13UUFhA6Y=";
+   };
+ 
+-  cargoHash = "sha256-kJCp285pQCUtHCUEDehNFlz87K72XmYp5z6vJD790sQ=";
++  cargoHash = "sha256-gFfESz0yn9AJ4QCujaUyXrFnxyHzqi3IX5Gg0Gma0DQ=";
+ 
+   nativeBuildInputs = [
+     cmake
