@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyrus-imapd: 3.12.2 -> 3.12.3
-Date: Wed, 15 Jul 2026 12:44:58 +0000
-Message-ID: <542227.patch.583578595d51@nixpkgs.nixlore.dev>
-In-Reply-To: <542227@nixpkgs.nixlore.dev>
-References: <542227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant-custom-component.hochwasserportal: init at 1.0.8
+Date: Wed, 15 Jul 2026 12:46:21 +0000
+Message-ID: <542228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542227/commits/583578595d518a2dad9b9dacc0bb0cd2b31896e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542228
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyrus-imapd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR adds the home-assistant custom component hochwasserportal and it's missing dependency, the python library lhpapi. The integration allows monitoring of river levels in Germany as well as some neighbouring countries.
 
-diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
-index 8e95b5a449a5..0d777e1251bd 100644
---- a/pkgs/by-name/cy/cyrus-imapd/package.nix
-+++ b/pkgs/by-name/cy/cyrus-imapd/package.nix
-@@ -66,13 +66,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cyrus-imapd";
--  version = "3.12.2";
-+  version = "3.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "cyrusimap";
-     repo = "cyrus-imapd";
-     tag = "cyrus-imapd-${finalAttrs.version}";
--    hash = "sha256-zPEaxETzG4Aj8JYP/aZpN2xXrD+O22io/HzI4LK+s/o=";
-+    hash = "sha256-2HTrFjFlFFqF1TWtClPSOJSCgmomjSgEU7o2UPgd/Cs=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/stephan192/hochwasserportal
+https://github.com/stephan192/lhpapi
+
+Functionality was tested and it works as expected.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542228
+base-commit: f54cde29dcccfe80be740e37cfaada292fe31479
