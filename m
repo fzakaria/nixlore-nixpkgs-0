@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] undocker: fix upstream URLs
-Date: Wed, 15 Jul 2026 14:36:02 +0000
-Message-ID: <539202.merged.1784126162@nixpkgs.nixlore.dev>
-In-Reply-To: <539202@nixpkgs.nixlore.dev>
-References: <539202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: use nodejs_latest to fix Darwin build
+Date: Wed, 15 Jul 2026 16:48:07 +0000
+Message-ID: <539291.c4983128175@nixpkgs.nixlore.dev>
+In-Reply-To: <539291@nixpkgs.nixlore.dev>
+References: <539291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539202
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539291#issuecomment-4983128175
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2e415e698c39e848d6ca61ac246c0bc009db16d9.
+That fixes things for me on Darwin!
