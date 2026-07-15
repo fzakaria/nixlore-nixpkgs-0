@@ -1,46 +1,46 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dawg-python: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:04:01 +0000
-Message-ID: <542076.patch.d8c2da55d62c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.dawg-python: modernize
+Date: Wed, 15 Jul 2026 05:04:02 +0000
+Message-ID: <542076.patch.9fe1bcd1a6d5@nixpkgs.nixlore.dev>
 In-Reply-To: <542076@nixpkgs.nixlore.dev>
 References: <542076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542076/commits/d8c2da55d62c555d486575525017c3d6d4d44a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542076/commits/9fe1bcd1a6d565f1966dd105e9b92a98fded3f12
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dawg-python/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/dawg-python/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dawg-python/default.nix b/pkgs/development/python-modules/dawg-python/default.nix
-index eab79418b8b5..65e5642ec3b9 100644
+index 65e5642ec3b9..cef1c82cd2ee 100644
 --- a/pkgs/development/python-modules/dawg-python/default.nix
 +++ b/pkgs/development/python-modules/dawg-python/default.nix
-@@ -2,12 +2,13 @@
-   lib,
-   fetchPypi,
-   buildPythonPackage,
-+  setuptools,
+@@ -5,13 +5,15 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "dawg-python";
    version = "0.7.2";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit version;
-@@ -15,6 +16,8 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
+     pname = "DAWG-Python";
      hash = "sha256-Sl4yhuYmHMoC8gXP1VFqerEBkPowxRwo00WAj1leNCE=";
    };
- 
-+  build-system = [ setuptools ];
-+
-   pythonImportsCheck = [ "dawg_python" ];
- 
-   meta = {
+@@ -26,4 +28,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
