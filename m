@@ -1,13 +1,13 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Wed, 15 Jul 2026 07:40:55 +0000
-Message-ID: <536538.rc3585368103@nixpkgs.nixlore.dev>
+Date: Wed, 15 Jul 2026 07:47:58 +0000
+Message-ID: <536538.rc3585412282@nixpkgs.nixlore.dev>
 In-Reply-To: <536538.rc3585327636@nixpkgs.nixlore.dev>
 References: <536538@nixpkgs.nixlore.dev> <536538.rc3585327636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3585368103
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3585412282
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    services.journald.audit = true;
 > +    services.journald.settings.Journal.Audit = lib.mkDefault true;
 
-`mkDefault true` verifies that another module can override the `Audit = keep` option default. A plain `true` would pass even if the priorities were wrong.
+So we are not sure if other modules in these tests may set `Audit` to something else? Why is it even needed to set `Audit` for these tests?
