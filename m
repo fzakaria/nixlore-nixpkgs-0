@@ -1,15 +1,30 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: fix build on aarch64-darwin
-Date: Wed, 15 Jul 2026 17:35:59 +0000
-Message-ID: <541557.c4983551349@nixpkgs.nixlore.dev>
-In-Reply-To: <541557@nixpkgs.nixlore.dev>
-References: <541557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggmorse: 0.1.0-unstable-2024-05-31 -> 0-unstable-2024-05-31
+Date: Wed, 15 Jul 2026 17:46:21 +0000
+Message-ID: <541814.c4983642900@nixpkgs.nixlore.dev>
+In-Reply-To: <541814@nixpkgs.nixlore.dev>
+References: <541814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541557#issuecomment-4983551349
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541814#issuecomment-4983642900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll leave it up to you if you want this band-aid fix applied in nixpkgs to get things working or if you want to investigate this further and solve this the "right" way; feel free to push changes to this branch or open a new PR. I would be happy to test any changes you make.
+@nekowinston wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
