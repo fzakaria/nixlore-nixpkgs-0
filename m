@@ -1,50 +1,45 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.vcversioner: migrate to pyproject
-Date: Wed, 15 Jul 2026 05:45:21 +0000
-Message-ID: <542087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.vcversioner: migrate to pyproject
+Date: Wed, 15 Jul 2026 05:45:22 +0000
+Message-ID: <542087.patch.dded97b006b6@nixpkgs.nixlore.dev>
+In-Reply-To: <542087@nixpkgs.nixlore.dev>
+References: <542087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542087/commits/dded97b006b6bcfcfa189d8ce2a14c1f8ad084a9
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974 (Part Of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542087
-base-commit: 365117efff2258153d8f4a5578d92b25aa8ac728
+ pkgs/development/python-modules/vcversioner/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/vcversioner/default.nix b/pkgs/development/python-modules/vcversioner/default.nix
+index d0f69829980e..58ccc5999959 100644
+--- a/pkgs/development/python-modules/vcversioner/default.nix
++++ b/pkgs/development/python-modules/vcversioner/default.nix
+@@ -2,18 +2,21 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "vcversioner";
+   version = "2.16.0.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "16z10sm78jd7ca3jbkgc3q5i8a8q7y1h21q1li21yy3rlhbhrrns";
+   };
+ 
++  build-system = [ setuptools ];
++
+   meta = {
+     description = "Take version numbers from version control";
+     homepage = "https://github.com/habnabit/vcversioner";
