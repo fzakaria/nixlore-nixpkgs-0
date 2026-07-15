@@ -1,17 +1,40 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CI/owners: remove llakala from lib/systems and lib/licenses
-Date: Wed, 15 Jul 2026 01:02:11 +0000
-Message-ID: <542020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CI/owners: remove llakala from lib/systems and lib/licenses
+Date: Wed, 15 Jul 2026 01:02:12 +0000
+Message-ID: <542020.patch.ac8397ea4d7d@nixpkgs.nixlore.dev>
+In-Reply-To: <542020@nixpkgs.nixlore.dev>
+References: <542020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542020/commits/ac8397ea4d7d8397b572b5cd667bc977be9c1c3b
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These ping me a bit too much for my taste.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542020
-base-commit: 8ac9488fa5d221ac37ab7c7f437737b2ebb90838
+ ci/OWNERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index e6e3bb388348..01571baa6d09 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -41,7 +41,7 @@
+ /lib/meta.nix               @alyssais @NixOS/stdenv @llakala
+ /lib/meta-types.nix         @infinisil @adisbladis @NixOS/stdenv @llakala
+ /lib/source-types.nix       @alyssais @NixOS/stdenv @llakala
+-/lib/systems                @alyssais @NixOS/stdenv @llakala
++/lib/systems                @alyssais @NixOS/stdenv
+ ## Libraries / Module system
+ /lib/modules.nix            @infinisil @roberth @hsjobeki @llakala
+ /lib/types.nix              @infinisil @roberth @hsjobeki @llakala
+@@ -260,7 +260,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/applications/editors/jetbrains @leona-ya @theCapypara
+ 
+ # Licenses
+-/lib/licenses @alyssais @emilazy @jopejoe1 @llakala
++/lib/licenses @alyssais @emilazy @jopejoe1
+ 
+ # Qt
+ /pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000
