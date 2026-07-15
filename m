@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenResty: Buffer overflow when writing PROXY protocol v2 header to upstream
-Date: Wed, 15 Jul 2026 07:08:33 +0000
-Message-ID: <542118@nixpkgs.nixlore.dev>
+Subject: h2o: musl libc stack overflow (QPACK)
+Date: Wed, 15 Jul 2026 07:08:35 +0000
+Message-ID: <542119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542119
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2155)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2156)
 
-## [CVE-2026-55233](https://nvd.nist.gov/vuln/detail/CVE-2026-55233)
+## [CVE-2026-55213](https://nvd.nist.gov/vuln/detail/CVE-2026-55213)
 
 **7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -33,20 +33,20 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**OpenResty: Buffer overflow when writing PROXY protocol v2 header to upstream**
-OpenResty is a high performance web platform. From 1.29.2.1 to before 1.29.2.5, an out-of-bounds write vulnerability exists in the upstream PROXY protocol v2 implementation. When OpenResty is configured to send PROXY protocol version 2 headers to upstream servers, constructing the header in the stream proxy protocol v2 patch can write beyond the bounds of the allocated buffer, causing the worker process to crash and resulting in a denial of service. Only configurations that explicitly enable PROXY protocol v2 for upstream connections are impacted. This issue is fixed in version 1.29.2.5.
+**h2o: musl libc stack overflow (QPACK)**
+h2o is an HTTP server with support for HTTP/1.x, HTTP/2 and HTTP/3. Prior to commit edd7a120bfc4af11ac0cbebce2a43cc1f93f9af1, when h2o processes a QPACK instruction sent from the peer over HTTP/3, lib/http3/qpack.c might allocate an on-stack buffer as large as approximately 800 KB by calling alloca, which exceeds the default pthread stack size used by musl libc and causes the h2o server to crash with a segmentation fault while touching the guard page. This issue is fixed in commit edd7a120bfc4af11ac0cbebce2a43cc1f93f9af1.
 
 ### References
 
-- [https://github.com/openresty/openresty/security/advisories/GHSA-wx83-v28q-68gx](https://github.com/openresty/openresty/security/advisories/GHSA-wx83-v28q-68gx) (`x_refsource_CONFIRM`)
-- [https://github.com/openresty/openresty/commit/5c56ad2958a2dad8b2cc99f4987b8642cbc647d1](https://github.com/openresty/openresty/commit/5c56ad2958a2dad8b2cc99f4987b8642cbc647d1) (`x_refsource_MISC`)
+- [https://github.com/h2o/h2o/security/advisories/GHSA-432c-8xmj-frmq](https://github.com/h2o/h2o/security/advisories/GHSA-432c-8xmj-frmq) (`x_refsource_CONFIRM`)
+- [https://github.com/h2o/h2o/commit/edd7a120bfc4af11ac0cbebce2a43cc1f93f9af1](https://github.com/h2o/h2o/commit/edd7a120bfc4af11ac0cbebce2a43cc1f93f9af1) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `openresty` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openresty+in%3Atitle+-%3E+in%3Atitle))
-  - 1.27.1.2@nixos-26.05
-  - 1.27.1.2@nixos-unstable
-Affected package maintainers: cc @lblasc, @thoughtpolice
+- `h2o` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+h2o+in%3Atitle+-%3E+in%3Atitle))
+  - 2.3.0-rolling-2026-05-15@nixos-26.05
+  - 2.3.0-rolling-2026-06-25@nixos-unstable
+Affected package maintainers: cc @thoughtpolice, @toastal
 
 # Next steps
 
@@ -54,4 +54,4 @@ Affected package maintainers: cc @lblasc, @thoughtpolice
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/542118
+GitHub: https://github.com/NixOS/nixpkgs/issues/542119
