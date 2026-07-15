@@ -1,89 +1,61 @@
-From: "thomas725" <thomas725@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dendron: fails to load, EROFS: read-only file system, open '/nix/store/...dendron-0.124.0/share/vscode/extensions/dendron.server.log'
-Date: Wed, 15 Jul 2026 20:59:17 +0000
-Message-ID: <542361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] wordpress_7_0: init at 7.0, wordpressPackages: update plugins and themes, wordpress_*: modernize, wordpress_*: add bartoostveen as a maintainer
+Date: Wed, 15 Jul 2026 21:00:40 +0000
+Message-ID: <542360.c4985232103@nixpkgs.nixlore.dev>
+In-Reply-To: <542360@nixpkgs.nixlore.dev>
+References: <542360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542361
-X-GitHub-Login: thomas725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542360#issuecomment-4985232103
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Dendron extension doesn't load, I can only see the workspace selection but can't create notes anymore.
-I see errors like:
-> EROFS: read-only file system, open '/nix/store/m24i6zxs4xwa6d0c9dv08bqzzynyymrv-vscode-extension-dendron-dendron-0.124.0/share/vscode/extensions/dendron.server.log'
-
-
-And:
-> DendronError: no engine set
-
-### Steps to reproduce
-
-install dendron by listing the nixpkgs version in the programs.vscodium.profiles.name.extensions array. Codium tries to load it but fails as described
-
-### Expected behaviour
-
-it should work, allowing to open workspaces and create notes
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-[error] [Window] no engine set: DendronError: no engine set
-	at get engine (/nix/store/0l4r34n9907vbk59lw3v7bj9p9qx65im-vscode-extension-dendron-dendron-0.124.0/share/vscode/extensions/dendron.dendron/dist/extension.js:8:3267728)
-	at /nix/store/0l4r34n9907vbk59lw3v7bj9p9qx65im-vscode-extension-dendron-dendron-0.124.0/share/vscode/extensions/dendron.dendron/dist/extension.js:8:3445547
-	at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-	at async a1.provideCodeActions (file:///nix/store/8y1bgcq8l47bqvxzz3qhg904mhgjsdq7-vscodium-1.116.02821/lib/vscode/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:144:138418)
-
-EROFS: read-only file system, open '/nix/store/0l4r34n9907vbk59lw3v7bj9p9qx65im-vscode-extension-dendron-dendron-0.124.0/share/vscode/extensions/dendron.server.log'
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.37, NixOS, 26.05 (Yarara), 26.05.20260704.a50de1b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - channels(root): `"nixos-26.05"`
- - nixpkgs: `/nix/store/dglci4hwjqyasa8lkl7ppljmv5aw1viz-source`
-
-### Notify maintainers
-
-@hexadecimalDinosaur
+Command: `nixpkgs-review pr 542360`
+Commit: `083bc21dff03bacd6ccbe59105d7ecf7c7256465`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 35 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/542361
+- wordpress (wordpress_6_9)
+- wordpressPackages.languages.de_DE
+- wordpressPackages.languages.fr_FR
+- wordpressPackages.languages.ro_RO
+- wordpressPackages.languages.ru_RU
+- wordpressPackages.plugins.akismet
+- wordpressPackages.plugins.antispam-bee
+- wordpressPackages.plugins.breeze
+- wordpressPackages.plugins.co-authors-plus
+- wordpressPackages.plugins.cookie-notice
+- wordpressPackages.plugins.gutenberg
+- wordpressPackages.plugins.hcaptcha-for-forms-and-more
+- wordpressPackages.plugins.jetpack
+- wordpressPackages.plugins.lightbox-photoswipe
+- wordpressPackages.plugins.login-lockdown
+- wordpressPackages.plugins.mailpoet
+- wordpressPackages.plugins.sqlite-database-integration
+- wordpressPackages.plugins.surge
+- wordpressPackages.plugins.webp-converter-for-media
+- wordpressPackages.plugins.wordpress-seo
+- wordpressPackages.plugins.worker
+- wordpressPackages.plugins.wp-change-email-sender
+- wordpressPackages.plugins.wp-fastest-cache
+- wordpressPackages.plugins.wp-mail-smtp
+- wordpressPackages.plugins.wp-statistics
+- wordpressPackages.plugins.wp-user-avatars
+- wordpressPackages.plugins.wpforms-lite
+- wordpressPackages.themes.twentynineteen
+- wordpressPackages.themes.twentytwenty
+- wordpressPackages.themes.twentytwentyfive
+- wordpressPackages.themes.twentytwentyfour
+- wordpressPackages.themes.twentytwentyone
+- wordpress_6_7
+- wordpress_6_8
+- wordpress_7_0
