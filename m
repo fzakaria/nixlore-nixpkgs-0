@@ -1,58 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] radarr: 6.2.1.10461 -> 6.3.0.10514
-Date: Wed, 15 Jul 2026 07:57:19 +0000
-Message-ID: <542144.patch.62f69a8c388d@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] codexbar: 0.42.1 -> 0.43.0
+Date: Wed, 15 Jul 2026 07:57:20 +0000
+Message-ID: <542144.patch.b815be4125f9@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/62f69a8c388dfff331ec963636fc20e83e0421b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/b815be4125f96f44f73ae64691e77fbbb39887af
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/radarr/deps.json   | 6 +++---
- pkgs/by-name/ra/radarr/package.nix | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/co/codexbar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radarr/deps.json b/pkgs/by-name/ra/radarr/deps.json
-index 85245045429c..993445ebd52e 100644
---- a/pkgs/by-name/ra/radarr/deps.json
-+++ b/pkgs/by-name/ra/radarr/deps.json
-@@ -808,9 +808,9 @@
-   },
-   {
-     "pname": "Servarr.FFprobe",
--    "version": "5.1.4.112",
--    "hash": "sha256-OdPIvZcrGj0XaqFJQCnrPt0zgPPvB5nd7WpYFF9Bnh0=",
--    "url": "https://pkgs.dev.azure.com/Servarr/7ab38f4e-5a57-4d70-84f4-94dd9bc5d6df/_packaging/783c2dce-dbc3-4218-8816-4a5e12af4d84/nuget/v3/flat2/servarr.ffprobe/5.1.4.112/servarr.ffprobe.5.1.4.112.nupkg"
-+    "version": "5.1.10.124",
-+    "hash": "sha256-7/xXsQNQGIAF+KtVln2x5QnLs0L1zyDmusyJESOsNP8=",
-+    "url": "https://pkgs.dev.azure.com/Servarr/7ab38f4e-5a57-4d70-84f4-94dd9bc5d6df/_packaging/783c2dce-dbc3-4218-8816-4a5e12af4d84/nuget/v3/flat2/servarr.ffprobe/5.1.10.124/servarr.ffprobe.5.1.10.124.nupkg"
-   },
-   {
-     "pname": "SharpZipLib",
-diff --git a/pkgs/by-name/ra/radarr/package.nix b/pkgs/by-name/ra/radarr/package.nix
-index 15c4af170792..571bd6e1abe2 100644
---- a/pkgs/by-name/ra/radarr/package.nix
-+++ b/pkgs/by-name/ra/radarr/package.nix
-@@ -21,7 +21,7 @@
-   applyPatches,
- }:
- let
--  version = "6.2.1.10461";
-+  version = "6.3.0.10514";
-   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
-   # the already patched lockfile to `fetchYarnDeps`.
-   src = applyPatches {
-@@ -29,7 +29,7 @@ let
-       owner = "Radarr";
-       repo = "Radarr";
-       tag = "v${version}";
--      hash = "sha256-gDEMahF0uhwlOisD0gWzY3M17mXftKBm9gN5Uaatqsk=";
-+      hash = "sha256-1CAcsqhdAH2dOcOMVyIlaqEmCKDwXNUJf3SuVuJEZ7E=";
-     };
-     postPatch = ''
-       mv src/NuGet.config NuGet.Config
+diff --git a/pkgs/by-name/co/codexbar/package.nix b/pkgs/by-name/co/codexbar/package.nix
+index ad9647c26197..62684d7c3540 100644
+--- a/pkgs/by-name/co/codexbar/package.nix
++++ b/pkgs/by-name/co/codexbar/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "codexbar";
+-  version = "0.42.1";
++  version = "0.43.0";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/steipete/CodexBar/releases/download/v${finalAttrs.version}/CodexBar-macos-universal-${finalAttrs.version}.zip";
+-    hash = "sha256-PXzuRhlQUwqc6ftC8UKpnNY6EK8r9DKPeVbItiGnL64=";
++    hash = "sha256-dKr5/7HzgqDXUwkHGj1z534ekTajyUFNSrpg+vK/4Yw=";
+   };
+ 
+   sourceRoot = ".";
