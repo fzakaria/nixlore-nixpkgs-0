@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1129.0 -> 2.1131.0
-Date: Wed, 15 Jul 2026 21:37:34 +0000
-Message-ID: <542314.c4985505961@nixpkgs.nixlore.dev>
-In-Reply-To: <542314@nixpkgs.nixlore.dev>
-References: <542314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Wed, 15 Jul 2026 21:39:13 +0000
+Message-ID: <542063.c4985517509@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542314#issuecomment-4985505961
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-4985517509
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7246
+Hi, everyone who is using the overlay and having issues with the audio, could you please make sure you are using the latest overlay? You have to update the hash and rev values to pull the latest changes. 
+And If you still have issues, I would appreciate if you could share logs for cosmic-settings-daemon
