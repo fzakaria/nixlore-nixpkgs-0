@@ -1,49 +1,75 @@
-From: "trnila" <trnila@users.noreply.github.com>
+From: "Daniel Trnka" <daniel.trnka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] octoprint: update built-in plugins and remove failing class-doc dependency
-Date: Wed, 15 Jul 2026 21:13:03 +0000
-Message-ID: <542368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] octoprint: octoprint-filecheck 2024.11.12 -> 2025.7.23
+Date: Wed, 15 Jul 2026 21:13:04 +0000
+Message-ID: <542368.patch.06456c552015@nixpkgs.nixlore.dev>
+In-Reply-To: <542368@nixpkgs.nixlore.dev>
+References: <542368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542368/commits/06456c552015334cbf48916fe2e41bf63a994f62
 X-GitHub-Login: trnila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- upgrade built-in octoprint dependencies (`octoprint-filecheck`, `octoprint-firmwarecheck` and `octoprint-pisupport`) that are no longer using legacy `pkg_resources` that fails the build
-- removed `class-doc` (failing build when using removed symbol in `ast`) as its vendored in the octoprint, but add its `more-itertools` dependency
+The older version doesn't build:
 
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+error: Cannot build
+'/nix/store/yyh8p4jshjcdr7g5id58rq9nwmf7cflj-python3.14-OctoPrint-FileCheck-2024.11.12.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/2pbqcazafmw2iplarsxndqdz61df83mz-python3.14-OctoPrint-FileCheck-2024.11.12-dist
+         /nix/store/ryyd2dkfqn1mh96xiskvhqsxxdmx8awp-python3.14-OctoPrint-FileCheck-2024.11.12
+       Last 25 log lines:
+       > Sourcing python-catch-conflicts-hook.sh
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/v30pa69hcf6ksklsqi3lmzhji8wfsrnf-source
+       > source root is source
+       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/translations/messages.pot"
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Executing setuptoolsBuildPhase
+       > setup.py build flags: ''
+       > Traceback (most recent call last):
+       >   File "/build/source/nix_run_setup", line 8, in <module>
+       >     exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+       > ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       >   File "setup.py", line 745, in <module>
+       >     setup_parameters = create_plugin_setup_parameters(
+       >         identifier=plugin_identifier,
+       >     ...<16 lines>...
+       >         },
+       >     )
+       >   File "setup.py", line 626, in create_plugin_setup_parameters
+       >     import pkg_resources
+       > ModuleNotFoundError: No module named 'pkg_resources'
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The newer version doesn't use deprecated `pkg_resources` anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542368
-base-commit: b9328df3127b2f5685ca712eee42aa030e66a0d8
+ pkgs/by-name/oc/octoprint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
+index cc85ad38a780..2d8ef38811cf 100644
+--- a/pkgs/by-name/oc/octoprint/package.nix
++++ b/pkgs/by-name/oc/octoprint/package.nix
+@@ -37,14 +37,14 @@ let
+       (self: super: {
+         octoprint-filecheck = self.buildPythonPackage rec {
+           pname = "OctoPrint-FileCheck";
+-          version = "2024.11.12";
++          version = "2025.7.23";
+           format = "setuptools";
+ 
+           src = fetchFromGitHub {
+             owner = "OctoPrint";
+             repo = "OctoPrint-FileCheck";
+             rev = version;
+-            sha256 = "sha256-Y7yvImnYahmrf5GC4c8Ki8IsOZ8r9I4uk8mYBhEQZ28=";
++            sha256 = "sha256-Y3JVfbe+bZz2t65OqdjvVVqTSa0VUPoCaxvE+zQ+Qts=";
+           };
+           doCheck = false;
+         };
