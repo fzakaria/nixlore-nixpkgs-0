@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/services: fix reload/readiness bugs and add compliance coverage
-Date: Wed, 15 Jul 2026 14:33:27 +0000
-Message-ID: <540857.c4981775690@nixpkgs.nixlore.dev>
-In-Reply-To: <540857@nixpkgs.nixlore.dev>
-References: <540857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flufl-bounce: 4.0 -> 5.0.1
+Date: Wed, 15 Jul 2026 14:46:55 +0000
+Message-ID: <540595.merged.1784126815@nixpkgs.nixlore.dev>
+In-Reply-To: <540595@nixpkgs.nixlore.dev>
+References: <540595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540857#issuecomment-4981775690
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540595
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the test is good yeah (`nix-build -A nixosTests.system-services-compliance`). looks like rebase on master here dropped the ghostunnel bits, so that leaves the PR cleaner now as well.
+Merged into master as d199ee610131e0a6e6517480fb3e94162f234920.
