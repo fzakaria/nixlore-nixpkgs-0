@@ -1,40 +1,17 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ausweisapp: 2.5.3 -> 2.5.4
-Date: Wed, 15 Jul 2026 11:42:56 +0000
-Message-ID: <542208.patch.d14ec64548c4@nixpkgs.nixlore.dev>
-In-Reply-To: <542208@nixpkgs.nixlore.dev>
-References: <542208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tclPackages.expect: 5.45.4 -> 6.0a2 (top-level expect stays at version 5)
+Date: Wed, 15 Jul 2026 11:44:04 +0000
+Message-ID: <542204.rc3586920012@nixpkgs.nixlore.dev>
+In-Reply-To: <542204.patch.e8f0867158f4@nixpkgs.nixlore.dev>
+References: <542204@nixpkgs.nixlore.dev> <542204.patch.e8f0867158f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542208/commits/d14ec64548c403f0105987a2fc03c152b7f2ca28
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542204#discussion_r3586920012
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Governikus/AusweisApp/releases/tag/2.5.4
-Diff: https://github.com/Governikus/AusweisApp/compare/2.5.3...2.5.4
----
- pkgs/by-name/au/ausweisapp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tcl-modules/by-name/ex/expect/package.nix b/pkgs/development/tcl-modules/by-name/ex/expect/package.nix
 
-diff --git a/pkgs/by-name/au/ausweisapp/package.nix b/pkgs/by-name/au/ausweisapp/package.nix
-index 02c0b05123f4..9a610a0684bd 100644
---- a/pkgs/by-name/au/ausweisapp/package.nix
-+++ b/pkgs/by-name/au/ausweisapp/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ausweisapp";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "Governikus";
-     repo = "AusweisApp";
-     rev = finalAttrs.version;
--    hash = "sha256-pr41KbejZCOvfXH2uHO5MA/VklSNU38EL6AgznvGqeY=";
-+    hash = "sha256-y9F/dQZHbUFDRZDpdGtNCjTIypS2l4XJLbUZHjliEDA=";
-   };
- 
-   postPatch = ''
+https://github.com/tcltk-depot/expect/commit/5d9024b7d5eb077502d48fdc84689afa2d86ba74 fixes the issue with dejagnu
