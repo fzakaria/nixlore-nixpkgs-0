@@ -1,69 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] open-webui: 0.9.6 -> 0.10.1
-Date: Wed, 15 Jul 2026 04:01:58 +0000
-Message-ID: <542060.patch.2b409c43bc1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-webui: 0.10.1 -> 0.10.2
+Date: Wed, 15 Jul 2026 04:01:59 +0000
+Message-ID: <542060.patch.21c1791af424@nixpkgs.nixlore.dev>
 In-Reply-To: <542060@nixpkgs.nixlore.dev>
 References: <542060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542060/commits/2b409c43bc1dd16ee84065a3d9832eb6da21fb06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542060/commits/21c1791af424024e2f017ddce481fa2e7cad07e4
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.9.6...v0.10.1
-
-Changelog: https://github.com/open-webui/open-webui/blob/v0.10.0/CHANGELOG.md
-Changelog: https://github.com/open-webui/open-webui/blob/v0.10.1/CHANGELOG.md
-(cherry picked from commit 01c36952b2fb01091e5d645e4caff3753760427a)
+(cherry picked from commit 47ae899700580ea975c3aa01a8379a62d3fe301d)
 ---
- pkgs/by-name/op/open-webui/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index f5366a570a6e..225007c43a2c 100644
+index 225007c43a2c..2a402879ce3f 100644
 --- a/pkgs/by-name/op/open-webui/package.nix
 +++ b/pkgs/by-name/op/open-webui/package.nix
 @@ -9,13 +9,13 @@
  }:
  let
    pname = "open-webui";
--  version = "0.9.6";
-+  version = "0.10.1";
+-  version = "0.10.1";
++  version = "0.10.2";
  
    src = fetchFromGitHub {
      owner = "open-webui";
      repo = "open-webui";
      tag = "v${version}";
--    hash = "sha256-0d9GfBQY6YtsUbHeO6NTFPFHV6WE51D4fq+NfsM7J5g=";
-+    hash = "sha256-ec/pmmjuFDYsL4MwHbTiw8PxG9iMHM/ntGfJIm3OpH8=";
+-    hash = "sha256-ec/pmmjuFDYsL4MwHbTiw8PxG9iMHM/ntGfJIm3OpH8=";
++    hash = "sha256-tJ9b5up5FoX5TrmpwMWevyA/o3Ai/lKsHu+nahc2Ttc=";
    };
  
    frontend = buildNpmPackage rec {
-@@ -23,14 +23,14 @@ let
-     inherit version src;
- 
-     # the backend for run-on-client-browser python execution
--    # must match lock file in open-webui
-+    # must match the version that is locked in package-lock.json
-     pyodideVersion = "0.28.3";
-     pyodide = fetchurl {
-       hash = "sha256-fcqubT8VmGoJ8PnmxHE6DA8kv/DJDHToWoFyPxvGCUA=";
+@@ -30,7 +30,7 @@ let
        url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
      };
  
--    npmDepsHash = "sha256-NhDsqfP95RAbSarM07OSII8vbPYWScRMxtWt+gRQ/4c=";
-+    npmDepsHash = "sha256-hHBTbiEaZsyfZWpwiNNbGOJTt6Bor0FKClYrCY5mjzE=";
+-    npmDepsHash = "sha256-hHBTbiEaZsyfZWpwiNNbGOJTt6Bor0FKClYrCY5mjzE=";
++    npmDepsHash = "sha256-yw/1n1jBCUtt8wUqJmIkB3W53wsXTKuAFG/EMwcTpx8=";
  
      npmFlags = [ "--force" ];
  
-@@ -150,8 +150,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       openpyxl
-       opensearch-py
-       pandas
--      peewee
--      peewee-migrate
-       pillow
-       psutil
-       psycopg
