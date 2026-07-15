@@ -1,92 +1,110 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hypothesis-jsonschema: init at 0.23.1
-Date: Wed, 15 Jul 2026 23:04:08 +0000
-Message-ID: <542396.patch.13cea212eb51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.datamodel-code-generator: 0.55.0 -> 0.68.1
+Date: Wed, 15 Jul 2026 23:04:09 +0000
+Message-ID: <542396.patch.992fc729e225@nixpkgs.nixlore.dev>
 In-Reply-To: <542396@nixpkgs.nixlore.dev>
 References: <542396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542396/commits/13cea212eb51017743678f9b7b9ed55f2399c370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542396/commits/992fc729e22590f135c482599b167c025c455215
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hypothesis-jsonschema/default.nix         | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/hypothesis-jsonschema/default.nix
+Diff: https://github.com/koxudaxi/datamodel-code-generator/compare/0.55.0...0.68.1
 
-diff --git a/pkgs/development/python-modules/hypothesis-jsonschema/default.nix b/pkgs/development/python-modules/hypothesis-jsonschema/default.nix
-new file mode 100644
-index 000000000000..3e1d55b32a3b
---- /dev/null
-+++ b/pkgs/development/python-modules/hypothesis-jsonschema/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  buildPythonPackage,
-+  fetchPypi,
+Changelog: https://github.com/koxudaxi/datamodel-code-generator/blob/0.68.1/CHANGELOG.md
+---
+ .../datamodel-code-generator/default.nix       | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+index 03a7611f9453..be1c407668fd 100644
+--- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
++++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+@@ -3,16 +3,21 @@
+   argcomplete,
+   black,
+   buildPythonPackage,
++  email-validator,
+   fetchFromGitHub,
+   genson,
+   graphql-core,
++  grpcio-tools,
+   hatch-vcs,
+   hatchling,
+   httpx,
 +  hypothesis,
-+  jsonschema,
-+  lib,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "hypothesis-jsonschema";
-+  version = "0.23.1";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  # no tags on GitHub
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9KwDICQ0KkFJoQJTmE9aVza4Kz/ir7CIjzg0oxFT8hU=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
++  hypothesis-jsonschema,
+   inflect,
+   inline-snapshot,
+   isort,
+   jinja2,
++  msgspec,
+   openapi-spec-validator,
+   packaging,
+   prance,
+@@ -20,6 +25,7 @@
+   pydantic,
+   pysnooper,
+   pytest-mock,
++  pytest-timeout,
+   pytestCheckHook,
+   pyyaml,
+   time-machine,
+@@ -28,14 +34,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "datamodel-code-generator";
+-  version = "0.55.0";
++  version = "0.68.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "koxudaxi";
+     repo = "datamodel-code-generator";
+     tag = version;
+-    hash = "sha256-zsLJv7gKhmnEIS/AUvnBzm+07QFQoMdiFo/PkfRyHek=";
++    hash = "sha256-fYnI7S4FJ927qZXyAsWQzxhLTrcpscYqJunmcSt/gkk=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -52,6 +58,8 @@ buildPythonPackage rec {
+     argcomplete
+     black
+     genson
 +    hypothesis
-+    jsonschema
-+  ];
-+
-+  pythonImportsCheck = [ "hypothesis_jsonschema" ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # imports gen_schemas.py, which is missing from sdist
-+    "tests/test_canonicalise.py"
-+    "tests/test_from_schema.py"
-+    # reads CHANGELOD.md, which is missing from sdist
-+    "tests/test_version.py"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/Zac-HD/hypothesis-jsonschema/blob/master/CHANGELOG.md";
-+    description = "Generate test data from JSON schemata with Hypothesis";
-+    homepage = "https://github.com/Zac-HD/hypothesis-jsonschema";
-+    license = lib.licenses.mpl20;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a951003c2f95..4f9b09cf7784 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7806,6 +7806,8 @@ self: super: with self; {
++    hypothesis-jsonschema
+     inflect
+     isort
+     jinja2
+@@ -65,6 +73,7 @@ buildPythonPackage rec {
+     debug = [ pysnooper ];
+     graphql = [ graphql-core ];
+     http = [ httpx ];
++    protobuf = [ grpcio-tools ];
+     ruff = [ ruff ];
+     validation = [
+       openapi-spec-validator
+@@ -76,8 +85,11 @@ buildPythonPackage rec {
+   };
  
-   hypothesis-auto = callPackage ../development/python-modules/hypothesis-auto { };
- 
-+  hypothesis-jsonschema = callPackage ../development/python-modules/hypothesis-jsonschema { };
-+
-   hypothesis_6_136 = callPackage ../development/python-modules/hypothesis/hypothesis_6_136.nix { };
- 
-   hypothesmith = callPackage ../development/python-modules/hypothesmith { };
+   nativeCheckInputs = [
++    email-validator
+     inline-snapshot
++    msgspec
+     pytest-mock
++    pytest-timeout
+     pytestCheckHook
+     time-machine
+   ]
+@@ -93,7 +105,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Pydantic model and dataclasses.dataclass generator for easy conversion of JSON, OpenAPI, JSON Schema, and YAML data sources";
+     homepage = "https://github.com/koxudaxi/datamodel-code-generator";
+-    changelog = "https://github.com/koxudaxi/datamodel-code-generator/releases/tag/${src.tag}";
++    changelog = "https://github.com/koxudaxi/datamodel-code-generator/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tochiaha ];
+     mainProgram = "datamodel-code-generator";
