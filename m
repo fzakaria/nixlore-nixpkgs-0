@@ -1,31 +1,17 @@
-From: "thbemme" <thbemme@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 152.0.5-1 -> 152.0.6-1
-Date: Wed, 15 Jul 2026 19:28:58 +0000
-Message-ID: <542293.c4984505751@nixpkgs.nixlore.dev>
-In-Reply-To: <542293@nixpkgs.nixlore.dev>
-References: <542293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mistralai: 2.5.2 -> 2.6.0
+Date: Wed, 15 Jul 2026 19:30:07 +0000
+Message-ID: <542056.r4707490915@nixpkgs.nixlore.dev>
+In-Reply-To: <542056@nixpkgs.nixlore.dev>
+References: <542056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542293#issuecomment-4984505751
-X-GitHub-Login: thbemme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542056#pullrequestreview-4707490915
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542293`
-Commit: `fff21ef8f43ee1d2e339eaf00dd3f8debf8876f5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- librewolf-unwrapped
-
-LGTM on x68_64
-
-https://github.com/user-attachments/assets/efc7499c-901e-4f91-a575-b4e7d1167c55
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
