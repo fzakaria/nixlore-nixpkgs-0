@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nethogs: 0.8.8 -> 0.9.0
-Date: Wed, 15 Jul 2026 07:55:57 +0000
-Message-ID: <542144.patch.e190092b9338@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nushellPlugins.desktop_notifications: 0.113.1 -> 0.114.1
+Date: Wed, 15 Jul 2026 07:55:58 +0000
+Message-ID: <542144.patch.6d7ec600a496@nixpkgs.nixlore.dev>
 In-Reply-To: <542144@nixpkgs.nixlore.dev>
 References: <542144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/e190092b9338df15adc6d94e789495c508ee8900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542144/commits/6d7ec600a496b8343ad490cd956a30db829dedc0
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nethogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../nu/nushell-plugin-desktop_notifications/package.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nethogs/package.nix b/pkgs/by-name/ne/nethogs/package.nix
-index 006122654ec5..2fe67b8d5fee 100644
---- a/pkgs/by-name/ne/nethogs/package.nix
-+++ b/pkgs/by-name/ne/nethogs/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix b/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix
+index cd4d1026ea33..76cc59030954 100644
+--- a/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix
++++ b/pkgs/by-name/nu/nushell-plugin-desktop_notifications/package.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nethogs";
--  version = "0.8.8";
-+  version = "0.9.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_desktop_notifications";
+-  version = "0.113.1";
++  version = "0.114.1";
  
    src = fetchFromGitHub {
-     owner = "raboof";
-     repo = "nethogs";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-+yVMyGSBIBWYjA9jaGWvrcsNPbJ6S4ax9H1BhWHYUUU=";
-+    sha256 = "sha256-ojbsCoJ8fOaHgm1tWyM59siTDYmCllXOUNqNQJwRhws=";
+     owner = "FMotalleb";
+     repo = "nu_plugin_desktop_notifications";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aA47T3Fxo2eH0JclZRC7zY4RK8eRnAqj712LhgXEMpU=";
++    hash = "sha256-/41DHPv9UKHUY551UppiauEiwoB0qQnkSrl6pHytwLs=";
    };
  
-   buildInputs = [
+-  cargoHash = "sha256-e/q/X0Temmkoj6DcPLUC+QfN9lVDrE4esVEx9LF4bHc=";
++  cargoHash = "sha256-csBlo1Gly1LbvMxfmydmLlzhQh7ul2haLr7IAq/GlbI=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
