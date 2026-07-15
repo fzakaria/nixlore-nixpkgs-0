@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cloudflare: 5.4.0 -> 5.5.0
-Date: Wed, 15 Jul 2026 07:12:58 +0000
-Message-ID: <541668.merged.1784099578@nixpkgs.nixlore.dev>
-In-Reply-To: <541668@nixpkgs.nixlore.dev>
-References: <541668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jedi-language-server: 0.46.0 -> 0.47.0
+Date: Wed, 15 Jul 2026 07:13:15 +0000
+Message-ID: <542018.merged.1784099595@nixpkgs.nixlore.dev>
+In-Reply-To: <542018@nixpkgs.nixlore.dev>
+References: <542018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541668
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542018
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfa24bab7756f6c463a1a504bc4b2b796b5fb644.
+Merged into master as 43f9363a475f81bfa0e588d82a8791f50e6ce772.
