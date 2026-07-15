@@ -1,46 +1,21 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages: prune packagesToSkipCheck
-Date: Wed, 15 Jul 2026 20:44:50 +0000
-Message-ID: <542356.patch.5e3a5298b1a6@nixpkgs.nixlore.dev>
-In-Reply-To: <542356@nixpkgs.nixlore.dev>
-References: <542356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jaraco-test: 5.6.0 -> 5.7.0
+Date: Wed, 15 Jul 2026 20:45:20 +0000
+Message-ID: <542346.c4985117678@nixpkgs.nixlore.dev>
+In-Reply-To: <542346@nixpkgs.nixlore.dev>
+References: <542346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542356/commits/5e3a5298b1a68a28fea7cb64008587da8e7594fc
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542346#issuecomment-4985117678
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+This shouldn't be causing so many rebuilds. Most of them are due to packages unnecessarily importing `importlib_resources` rather than `importlib.resources`, e.g.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 78cb4ebc1502..533648320e6b 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1778,6 +1778,7 @@ let
-     "PKbioanalysis"
-     "PSCBS"
-     "Patterns"
-+    "PhIPData"
-     "Quartet"
-     "RKorAPClient"
-     "R_cache"
-@@ -1842,15 +1843,9 @@ let
- 
-   packagesToSkipCheck = [
-     # keep-sorted start
--    "CTdata" # tries to connect to ExperimentHub
--    "MsDataHub" # tries to connect to ExperimentHub
--    "PhIPData" # tries to download something from a DB
-     "ReactomeContentService4R" # tries to connect to Reactome
--    "Rmpi" # tries to run MPI processes
-     "coMethDMR" # tries to connect to ExperimentHub
--    "data_table" # fails to rename shared library before check
-     "multiMiR" # tries to connect to DB
--    "pbdMPI" # tries to run MPI processes
-     "rfaRm" # tries to connect to Ebi
-     "snapcount" # tries to connect to snaptron.cs.jhu.edu
-     # keep-sorted end
+* [ ] python3Packages.chromadb @fabaff @sarahec 
+* [x] python3Packages.jaraco-net https://github.com/NixOS/nixpkgs/pull/542355
+* [ ] python3Packages.limits @sarahec 
+* [ ] python3Packages.pyocd 
+* [x] python3Packages.swagger-spec-validator @vanschelven https://github.com/NixOS/nixpkgs/pull/542372
