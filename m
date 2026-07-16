@@ -1,17 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redmine: Drop pidfile
-Date: Thu, 16 Jul 2026 23:44:38 +0000
-Message-ID: <542469.c4997509366@nixpkgs.nixlore.dev>
-In-Reply-To: <542469@nixpkgs.nixlore.dev>
-References: <542469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.cucumber-expressions: 19.0.1 -> 20.0.0
+Date: Thu, 16 Jul 2026 23:53:50 +0000
+Message-ID: <542456.merged.1784246030@nixpkgs.nixlore.dev>
+In-Reply-To: <542456@nixpkgs.nixlore.dev>
+References: <542456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542469#issuecomment-4997509366
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542456
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there a particular reason we need a pid given that `systemd` runs the process in the foreground and has no use for the pid file? could we simply drop this `-P` flag?
-
-Uh, very good question. I actually just assumed that it is needed. I will do a few tests and get back here.
+Merged into master as 478aef50638ef4116fa3bc108a59e2b4464d92b7.
