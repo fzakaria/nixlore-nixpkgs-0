@@ -1,17 +1,27 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3packages.mutf8:_1.0.6_=E2=86=92_1.1.?= =?utf-8?q?1?=
-Date: Thu, 16 Jul 2026 13:35:41 +0000
-Message-ID: <541572.c4992530677@nixpkgs.nixlore.dev>
-In-Reply-To: <541572@nixpkgs.nixlore.dev>
-References: <541572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
+Date: Thu, 16 Jul 2026 13:47:06 +0000
+Message-ID: <541746.rc3595990565@nixpkgs.nixlore.dev>
+In-Reply-To: <541746.rc3595699114@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev> <541746.rc3595699114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541572#issuecomment-4992530677
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3595990565
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Please edit the title such that it has the package version. Thanks!
+> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+> @@ -497,7 +519,75 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +            '';
+> +          }
+> +        )
+> +        (
+> +          # Deprecated plugins are not useful regression targets. Other
+> +          # non-functional plugins can explicitly opt out as well.
+> +          lib.filterAttrs (
+> +            _: pluginAttrs: !(pluginAttrs.deprecated or false) && (pluginAttrs.singlePluginTest or true)
 
-I blame the heat outside and lack of active brain cooling. My apologies!
+@doronbehar this is some old code. I had this removed already.
