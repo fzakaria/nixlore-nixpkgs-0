@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: Fix building with Lua
-Date: Thu, 16 Jul 2026 07:18:50 +0000
-Message-ID: <539913.c4989226493@nixpkgs.nixlore.dev>
-In-Reply-To: <539913@nixpkgs.nixlore.dev>
-References: <539913@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen-toolkit:_4.2.0_=E2=86=92_?= =?utf-8?q?4.3.0?=
+Date: Thu, 16 Jul 2026 07:51:34 +0000
+Message-ID: <539961.merged.1784188294@nixpkgs.nixlore.dev>
+In-Reply-To: <539961@nixpkgs.nixlore.dev>
+References: <539961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539913#issuecomment-4989226493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539961
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #542490
+Merged into master as 120b31dcc754f889a38c02601ea10be96a5681c4.
