@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litmusctl: 1.26.0 -> 1.27.0
-Date: Thu, 16 Jul 2026 07:58:04 +0000
-Message-ID: <542500.patch.75610b07a183@nixpkgs.nixlore.dev>
-In-Reply-To: <542500@nixpkgs.nixlore.dev>
-References: <542500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy: use setuptools_80 at runtime
+Date: Thu, 16 Jul 2026 08:00:58 +0000
+Message-ID: <542501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542500/commits/75610b07a1830f82d70eb215e8f88a70166f6e4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542501
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/litmusctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Mopidy 3.4.2 and its extensions still import `pkg_resources`, which setuptools 82 removed. Use `setuptools_80` only for Mopidy's runtime dependency while keeping the current setuptools build system.
 
-diff --git a/pkgs/by-name/li/litmusctl/package.nix b/pkgs/by-name/li/litmusctl/package.nix
-index b752a5686ce2..81905c937951 100644
---- a/pkgs/by-name/li/litmusctl/package.nix
-+++ b/pkgs/by-name/li/litmusctl/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "litmusctl";
--  version = "1.26.0";
-+  version = "1.27.0";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
-     owner = "litmuschaos";
-     repo = "litmusctl";
-     rev = "${finalAttrs.version}";
--    hash = "sha256-Zo21QH6uO1uKcLbuirLiIXS4qOI40zbamt1G9sL0IWg=";
-+    hash = "sha256-jVbWgwW7qkGLY2T0SbK0Y/GItLj1BfLn1cloPyItpvI=";
-   };
- 
-   vendorHash = "sha256-Lkvc8dBr/nvKczx83/KXKLe5FskGpI/17GIrl2y/E1I=";
+Closes #542409
+Closes #542411
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542501
+base-commit: 61b7c44c4073f0b827768aff0049561b5110ea5a
