@@ -1,19 +1,15 @@
-From: "squarepear" <squarepear@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdscript-formatter: 0.20.1 -> 0.21.0
-Date: Thu, 16 Jul 2026 22:16:47 +0000
-Message-ID: <542729.r4718100321@nixpkgs.nixlore.dev>
-In-Reply-To: <542729@nixpkgs.nixlore.dev>
-References: <542729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
+Date: Thu, 16 Jul 2026 22:18:25 +0000
+Message-ID: <542647.c4997124041@nixpkgs.nixlore.dev>
+In-Reply-To: <542647@nixpkgs.nixlore.dev>
+References: <542647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542729#pullrequestreview-4718100321
-X-GitHub-Login: squarepear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647#issuecomment-4997124041
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: squarepear <squarepear@users.noreply.github.com>
+Ah, I actually didn't realise `coqPackages.coq-lsp` packaged `pet` (for free)!
