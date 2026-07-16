@@ -1,15 +1,18 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi: 26.05 8.1.4087.48 undefined symbol: av_dynamic_hdr_smpte2094_app5_to_t35
-Date: Thu, 16 Jul 2026 05:14:36 +0000
-Message-ID: <542284.c4988450156@nixpkgs.nixlore.dev>
-In-Reply-To: <542284@nixpkgs.nixlore.dev>
-References: <542284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datalab: add wayland support
+Date: Thu, 16 Jul 2026 05:29:34 +0000
+Message-ID: <542344.c4988530809@nixpkgs.nixlore.dev>
+In-Reply-To: <542344@nixpkgs.nixlore.dev>
+References: <542344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542284#issuecomment-4988450156
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542344#issuecomment-4988530809
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could try https://github.com/NixOS/nixpkgs/pull/542467; it should solve the problem.
+> ### `aarch64-darwin` (sandbox = relaxed)
+> ❌ 8 packages failed to build:
+
+Apparently, this fails because of pyqt6 on darwin (see [comment](https://github.com/NixOS/nixpkgs/pull/542269#issuecomment-4982603234)).
