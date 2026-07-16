@@ -1,15 +1,19 @@
-From: "kaichaosun" <kaichaosun@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.wrapQtAppsHook: preset LANG to avoid bash 5.3 fixup-loop segfault on Darwin
-Date: Thu, 16 Jul 2026 06:32:19 +0000
-Message-ID: <542479.c4988904037@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 06:33:16 +0000
+Message-ID: <542479.r4711087123@nixpkgs.nixlore.dev>
 In-Reply-To: <542479@nixpkgs.nixlore.dev>
 References: <542479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542479#issuecomment-4988904037
-X-GitHub-Login: kaichaosun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542479#pullrequestreview-4711087123
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 It's same patch in https://github.com/NixOS/nixpkgs/pull/542476, just with rebased master. I thought this may help with build and review.
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 1732 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
