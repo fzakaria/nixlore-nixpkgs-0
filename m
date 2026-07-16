@@ -1,49 +1,107 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] remark42: 1.15.0 -> 1.16.4, switch to pnpm_10
-Date: Thu, 16 Jul 2026 00:42:02 +0000
-Message-ID: <542423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remark42: switch to pnpm_9
+Date: Thu, 16 Jul 2026 00:42:03 +0000
+Message-ID: <542423.patch.27a724e7e6e3@nixpkgs.nixlore.dev>
+In-Reply-To: <542423@nixpkgs.nixlore.dev>
+References: <542423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542423/commits/27a724e7e6e366cb93ea905996d89313a8bb4660
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/539222/changes/5f7a35a9b36bfc2a6d41a568bb797e46bd237abd and https://github.com/NixOS/nixpkgs/pull/540515 to fix the insecure warning.
+pnpm_10 and later do not support the old lockfile format used by remark42.
 
-## Things done
+A future version will be compatible with pnpm 10 at least: https://github.com/umputun/remark42/commit/f5ccfaa0e1f6f9107ad1e21bcc3ef56cba192595
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 5f7a35a9b36bfc2a6d41a568bb797e46bd237abd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542423
-base-commit: 4382ed2b7a6839d4280a9b386db49cbc5907414d
+ pkgs/by-name/re/remark42/package.nix | 42 +++++++++++++++++++---------
+ 1 file changed, 29 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/re/remark42/package.nix b/pkgs/by-name/re/remark42/package.nix
+index df1192589b50..c461a9aae6d5 100644
+--- a/pkgs/by-name/re/remark42/package.nix
++++ b/pkgs/by-name/re/remark42/package.nix
+@@ -3,14 +3,15 @@
+   stdenv,
+   fetchFromGitHub,
+   buildGoModule,
+-  nodejs_22,
+-  pnpm_8,
++  nodejs-slim_22,
++  pnpm_9,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   testers,
+ }:
+ 
+ let
++  pnpm = pnpm_9.override { nodejs-slim = nodejs-slim_22; };
+   version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+@@ -26,34 +27,49 @@ let
+ 
+     strictDeps = true;
+ 
+-    pnpmRoot = "frontend";
++    sourceRoot = "${src.name}/frontend";
+ 
+     nativeBuildInputs = [
+-      nodejs_22
+-      pnpm_8
++      nodejs-slim_22
++      pnpm
+       pnpmConfigHook
+     ];
+ 
+     pnpmDeps = fetchPnpmDeps {
+-      inherit (finalAttrs) pname version src;
+-      sourceRoot = "${finalAttrs.src.name}/frontend";
+-      pnpm = pnpm_8;
+-      fetcherVersion = 3;
+-      hash = "sha256-E2tUZXhcufuztXS+Z//uZk9omvaPrevNbGqVd41Lwhw=";
++      inherit (finalAttrs)
++        pname
++        version
++        src
++        sourceRoot
++        postPatch
++        ;
++      inherit pnpm;
++      fetcherVersion = 4;
++      hash = "sha256-wFrMoSeD87H1yfMD0jBcw60DKDeh4yjka5aWyHuQssA=";
+     };
+ 
++    postPatch = ''
++      substituteInPlace "package.json" "apps/remark42/package.json" \
++        --replace-fail "pnpm@8.15.9" "pnpm@${pnpm.version}"
++
++      substituteInPlace "apps/remark42/package.json" \
++        --replace-fail '"pnpm": "8.*"' '"pnpm": "9.*"'
++    '';
++
+     buildPhase = ''
+       runHook preBuild
+-      pushd "$pnpmRoot"
++
+       pnpm --filter ./apps/remark42 --fail-if-no-match run build
+-      popd
++
+       runHook postBuild
+     '';
+ 
+     installPhase = ''
+       runHook preInstall
++
+       mkdir -p $out/web
+-      cp -r "$pnpmRoot/apps/remark42/public/." $out/web/
++      cp -r "apps/remark42/public/." $out/web/
++
+       runHook postInstall
+     '';
+   });
