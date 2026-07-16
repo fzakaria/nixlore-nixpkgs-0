@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xcaplib: 2.0.2-unstable-2026-01-23 -> 2.0.2-unstable-2026-07-09
-Date: Thu, 16 Jul 2026 10:28:51 +0000
-Message-ID: <542525.patch.da0f840372dd@nixpkgs.nixlore.dev>
-In-Reply-To: <542525@nixpkgs.nixlore.dev>
-References: <542525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.44.6 -> 0.46.4
+Date: Thu, 16 Jul 2026 10:31:38 +0000
+Message-ID: <542445.c4990833614@nixpkgs.nixlore.dev>
+In-Reply-To: <542445@nixpkgs.nixlore.dev>
+References: <542445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542525/commits/da0f840372ddcad083ab115c0ce06232b6ffa550
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542445#issuecomment-4990833614
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xcaplib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/xcaplib/default.nix b/pkgs/development/python-modules/xcaplib/default.nix
-index 791f466bc9e7..12f4947f726d 100644
---- a/pkgs/development/python-modules/xcaplib/default.nix
-+++ b/pkgs/development/python-modules/xcaplib/default.nix
-@@ -12,14 +12,14 @@
- buildPythonPackage {
-   pname = "xcaplib";
-   # latest commit is needed for python 3.13 compat.
--  version = "2.0.2-unstable-2026-01-23";
-+  version = "2.0.2-unstable-2026-07-09";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AGProjects";
-     repo = "python3-xcaplib";
--    rev = "2bdce48bcec6c80618da1b04cd9a437297993e56";
--    hash = "sha256-/htvXj9rLlJxcgJoUh4OG8PcCVIJ46ghzzqLZicONVc=";
-+    rev = "73cc7f405f2a10fd113b5cbbc80e4b3fc5537236";
-+    hash = "sha256-67go56VUKbZOyaofpurfN50acpzBrzzmjrGqh7mUKZg=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d6f8fa5`](https://github.com/Defelo/nixpkgs-review-gha/commit/d6f8fa542b67942b2542d1337ec1ea574d009d60))
+
+Command: `nixpkgs-review pr 542445`
+Commit: [`527e9b1055d3e1e66395281bb21b206a36504aa2`](https://github.com/NixOS/nixpkgs/commit/527e9b1055d3e1e66395281bb21b206a36504aa2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/527e9b1055d3e1e66395281bb21b206a36504aa2..pull/542445/head))
+Merge: [`7ee8e07eccd416791ad51bd2fcf85cfcc4a182b8`](https://github.com/NixOS/nixpkgs/commit/7ee8e07eccd416791ad51bd2fcf85cfcc4a182b8)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/29490572512/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
