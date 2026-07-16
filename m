@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgcrypt: fix riscv64-linux build
-Date: Thu, 16 Jul 2026 20:03:59 +0000
-Message-ID: <542494.merged.1784232239@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 20:04:53 +0000
+Message-ID: <542494.c4996088457@nixpkgs.nixlore.dev>
 In-Reply-To: <542494@nixpkgs.nixlore.dev>
 References: <542494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542494
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542494#issuecomment-4996088457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5546d76cb903705ce9e55a8abe0b90d8c8af110.
+Successfully created backport PR for `release-26.05`:
+- #542694
