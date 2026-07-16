@@ -1,53 +1,117 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p4c: fix build
-Date: Thu, 16 Jul 2026 15:08:37 +0000
-Message-ID: <542616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p4c: fix build
+Date: Thu, 16 Jul 2026 15:08:38 +0000
+Message-ID: <542616.patch.e40243fbd2f0@nixpkgs.nixlore.dev>
+In-Reply-To: <542616@nixpkgs.nixlore.dev>
+References: <542616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542616/commits/e40243fbd2f0a040ee753a8a90ecd3ae6529953f
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the missing `<cstdint>` include required by GCC 15 and wraps the `p4c` driver with its Python and C compiler runtime dependencies. Documentation builds also receive a declarative Fontconfig configuration and writable cache for Graphviz.
+Add the cstdint header required by GCC 15 and wrap the driver with its Python and C compiler runtime dependencies.
 
-Closes #542520
+Configure Fontconfig for Graphviz and provide a writable cache while Doxygen generates documentation.
 
+Suggested-by: Shreyas Pals <71091209+Shreyas-Pals@users.noreply.github.com>
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542616
-base-commit: c48218210bfec1c8da81414476591fbc3eb5898b
+ pkgs/development/compilers/p4c/default.nix  | 21 +++++++++++++++++++++
+ pkgs/development/compilers/p4c/gcc-15.patch | 12 ++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/compilers/p4c/gcc-15.patch
+
+diff --git a/pkgs/development/compilers/p4c/default.nix b/pkgs/development/compilers/p4c/default.nix
+index 2bb196df1263..93265114e913 100644
+--- a/pkgs/development/compilers/p4c/default.nix
++++ b/pkgs/development/compilers/p4c/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   cmake,
++  makeWrapper,
+   boehmgc,
+   bison,
+   flex,
+@@ -13,6 +14,8 @@
+   python3,
+   doxygen,
+   graphviz,
++  makeFontsConf,
++  writableTmpDirAsHomeHook,
+   libbpf,
+   libllvm,
+   enableDocumentation ? true,
+@@ -47,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/p4lang/p4c/commit/6756816100b7c51e3bf717ec55114a8e8575ba1d.patch";
+       hash = "sha256-wWM1qjgQCNMPdrhQF38jzFgODUsAcaHTajdbV7L3y8o=";
+     })
++    # Fix gcc-15 build by including cstdint directly.
++    ./gcc-15.patch
+   ];
+ 
+   postFetch = ''
+@@ -54,6 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -rf control-plane/p4runtime
+   '';
+ 
++  env = lib.optionalAttrs enableDocumentation {
++    FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++  };
++
+   cmakeFlags = [
+     "-DENABLE_BMV2=${toCMakeBoolean enableBMV2}"
+     "-DENABLE_EBPF=${toCMakeBoolean enableBPF}"
+@@ -77,12 +86,14 @@ stdenv.mkDerivation (finalAttrs: {
+     bison
+     flex
+     cmake
++    makeWrapper
+     protobuf
+     python3
+   ]
+   ++ lib.optionals enableDocumentation [
+     doxygen
+     graphviz
++    writableTmpDirAsHomeHook
+   ]
+   ++ lib.optionals enableBPF [
+     libllvm
+@@ -97,6 +108,16 @@ stdenv.mkDerivation (finalAttrs: {
+     flex
+   ];
+ 
++  postInstall = ''
++    wrapProgram $out/bin/p4c \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          python3
++          stdenv.cc
++        ]
++      }
++  '';
++
+   meta = {
+     changelog = "https://github.com/p4lang/p4c/releases";
+     description = "Reference compiler for the P4 programming language";
+diff --git a/pkgs/development/compilers/p4c/gcc-15.patch b/pkgs/development/compilers/p4c/gcc-15.patch
+new file mode 100644
+index 000000000000..b6ae7d4764a3
+--- /dev/null
++++ b/pkgs/development/compilers/p4c/gcc-15.patch
+@@ -0,0 +1,12 @@
++diff --git a/lib/log.cpp b/lib/log.cpp
++index c85962822..7b1bc1ae7 100644
++--- a/lib/log.cpp
+++++ b/lib/log.cpp
++@@ -22,6 +22,7 @@ limitations under the License.
++ #define NOGC_ARGS
++ #endif /* HAVE_LIBGC */
++ 
+++#include <cstdint>
++ #include <cstring>
++ #include <fstream>  // IWYU pragma: keep
++ #include <iomanip>
