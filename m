@@ -1,17 +1,23 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation/Feature: Preferred install option for packages
-Date: Thu, 16 Jul 2026 09:46:53 +0000
-Message-ID: <540501.c4990443401@nixpkgs.nixlore.dev>
-In-Reply-To: <540501@nixpkgs.nixlore.dev>
-References: <540501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] celestia: 1.6.4 -> 1.6.4-unstable-2026-07-02
+Date: Thu, 16 Jul 2026 10:02:12 +0000
+Message-ID: <540555.rc3594456851@nixpkgs.nixlore.dev>
+In-Reply-To: <540555.rc3576953649@nixpkgs.nixlore.dev>
+References: <540555@nixpkgs.nixlore.dev> <540555.rc3576953649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540501#issuecomment-4990443401
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540555#discussion_r3594456851
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Indeed nixos-search should say "how to use" instead of "how to install" ; a better attribute name would be `preferred` (**optionally** if we keep the "preferred" and not hard checked usage way, but since packages/programs don't have a `.description` / `.meta.description` attribute, I don't think it would be acceptable) + `Usage` (or "Use" / "Consume", not "Install") + `Options` (if `"run"` / `"shell"` should not be supported). it being NixOS specific (while Home Manger is soon going to be official too) seems weird to me
-2. 
-3. If it is an arbitrary string, a per package/program `description` / `meta.description` feels like a natural precedence. if we want a structured doc, I don't know if we should instead go with a listOf str / str enum if that was to be accepted
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -382,6 +382,12 @@ lib.mapAttrs mkLicense (
+>        free = false;
+>      };
+>  
+> +    cc-by-nc-30-igo = {
+> +      spdxId = "CC-BY-NC-3.0 IGO";
+
+Got this merged into spdx a few hours ago https://github.com/spdx/license-list-XML/pull/3031 spdxId is now [`CC-BY-NC-3.0-IGO`](https://spdx.github.io/license-list-data/CC-BY-NC-3.0-IGO.html)
