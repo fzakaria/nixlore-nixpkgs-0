@@ -1,42 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.coverage: 7.14.1 -> 7.15.2
-Date: Thu, 16 Jul 2026 03:42:35 +0000
-Message-ID: <542455.patch.7e9e7179fb90@nixpkgs.nixlore.dev>
-In-Reply-To: <542455@nixpkgs.nixlore.dev>
-References: <542455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfs3g: 2026.2.25 -> 2026.7.7
+Date: Thu, 16 Jul 2026 03:45:23 +0000
+Message-ID: <542370.c4987937153@nixpkgs.nixlore.dev>
+In-Reply-To: <542370@nixpkgs.nixlore.dev>
+References: <542370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542455/commits/7e9e7179fb90c6ed0d109900f42fd1338269e947
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542370#issuecomment-4987937153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coveragepy/coveragepy/compare/7.14.1...7.15.2
+@ryand56 wants to merge this PR.
 
-Changelog: https://github.com/coveragepy/coveragepy/blob/7.15.2/CHANGES.rst
----
- pkgs/development/python-modules/coverage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/coverage/default.nix b/pkgs/development/python-modules/coverage/default.nix
-index 7b3f87af3b58..5393245ba843 100644
---- a/pkgs/development/python-modules/coverage/default.nix
-+++ b/pkgs/development/python-modules/coverage/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "coverage";
--  version = "7.14.1";
-+  version = "7.15.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "coveragepy";
-     repo = "coveragepy";
-     tag = finalAttrs.version;
--    hash = "sha256-3/Q6TQfoZNM7bHjviw/C70i2ZgjobHnynmqX9qvreYQ=";
-+    hash = "sha256-ZkZ2TAq1JoI1Sl8gPSBEvLX6yP/uf0Lfc4vaWfjCNEY=";
-   };
- 
-   build-system = [ setuptools ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
