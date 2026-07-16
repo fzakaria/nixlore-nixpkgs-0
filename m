@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nono: 0.61.0 -> 0.68.0
-Date: Thu, 16 Jul 2026 12:31:24 +0000
-Message-ID: <542243.merged.1784205084@nixpkgs.nixlore.dev>
-In-Reply-To: <542243@nixpkgs.nixlore.dev>
-References: <542243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: fix build with poppler 26.06
+Date: Thu, 16 Jul 2026 12:33:31 +0000
+Message-ID: <542526.merged.1784205211@nixpkgs.nixlore.dev>
+In-Reply-To: <542526@nixpkgs.nixlore.dev>
+References: <542526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542243
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542526
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1191de36517814c364744fd376fcf44aebc0354.
+Merged into staging-next-26.05 as 960dac0eac94f04330b8b6a1bf4af4a935333b50.
