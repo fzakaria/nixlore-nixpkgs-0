@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fluidsynth: 2.5.5 -> 2.5.6
-Date: Thu, 16 Jul 2026 00:59:09 +0000
-Message-ID: <542426.patch.33f1076b16c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fluidsync: add meta.changelog
+Date: Thu, 16 Jul 2026 00:59:10 +0000
+Message-ID: <542426.patch.68a131f652e8@nixpkgs.nixlore.dev>
 In-Reply-To: <542426@nixpkgs.nixlore.dev>
 References: <542426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542426/commits/33f1076b16c9ee1ffe9e8b7c667b231e1cd2620d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542426/commits/68a131f652e821c0f26995927e686448b590bfda
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/fluidsynth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fl/fluidsynth/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-index d292b8ac7a60..2516e6884814 100644
+index 2516e6884814..13b0587b9f22 100644
 --- a/pkgs/by-name/fl/fluidsynth/package.nix
 +++ b/pkgs/by-name/fl/fluidsynth/package.nix
-@@ -13,13 +13,13 @@
+@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fluidsynth";
--  version = "2.5.5";
-+  version = "2.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "FluidSynth";
-     repo = "fluidsynth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WEzOYHtPIUkPZu3v4dWcCh3dOJUyG1xRxDuoSXqiGbk=";
-+    hash = "sha256-q4NdfemCprYEYCrKlHumeRM8TyNz8eJcFM18EsB0p0c=";
-     fetchSubmodules = true;
-   };
- 
+   meta = {
++    changelog = "https://github.com/FluidSynth/fluidsynth/blob/${finalAttrs.src.tag}/doc/wiki/ChangeLog.md";
+     description = "Real-time software synthesizer based on the SoundFont 2 specifications";
+     homepage = "https://www.fluidsynth.org";
+     license = lib.licenses.lgpl21Plus;
