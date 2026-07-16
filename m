@@ -1,15 +1,21 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.V8: unpin icu
-Date: Thu, 16 Jul 2026 01:00:06 +0000
-Message-ID: <541719.merged.1784163606@nixpkgs.nixlore.dev>
-In-Reply-To: <541719@nixpkgs.nixlore.dev>
-References: <541719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.paho-mqtt: regenerate certificates for tests
+Date: Thu, 16 Jul 2026 01:36:56 +0000
+Message-ID: <541855.c4987169762@nixpkgs.nixlore.dev>
+In-Reply-To: <541855@nixpkgs.nixlore.dev>
+References: <541855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541719
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4987169762
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 341eb8f20c998ca27d744f483d170dcc3e0c5857.
+> More precisely this particular failure
+> 
+> > XFAIL tests/lib/test_03_publish_fill_inflight.py::test_03_publish_fill_inflight
+> 
+> seems unaffected by this PR
+
+That's not a failure. That one is expected to fail.
