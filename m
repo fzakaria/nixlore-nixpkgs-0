@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.charon: 2026.07.01 -> 2026.07.10
-Date: Thu, 16 Jul 2026 21:04:24 +0000
-Message-ID: <540526.merged.1784235864@nixpkgs.nixlore.dev>
-In-Reply-To: <540526@nixpkgs.nixlore.dev>
-References: <540526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xpadneo: 0.10.2 -> 0.10.4
+Date: Thu, 16 Jul 2026 23:05:46 +0000
+Message-ID: <540316.merged.1784243146@nixpkgs.nixlore.dev>
+In-Reply-To: <540316@nixpkgs.nixlore.dev>
+References: <540316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540526
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540316
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3e871972508a567336241e5c0d97b9a0d65ea06.
+Merged into master as 2827b3618991a2154bacc35062b2d69a13314213.
