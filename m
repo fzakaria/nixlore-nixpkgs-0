@@ -1,27 +1,17 @@
 From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Thu, 16 Jul 2026 08:21:56 +0000
-Message-ID: <541746.rc3593764252@nixpkgs.nixlore.dev>
-In-Reply-To: <541746.rc3588971491@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev> <541746.rc3588971491@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 08:24:09 +0000
+Message-ID: <541746.c4989729703@nixpkgs.nixlore.dev>
+In-Reply-To: <541746@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3593764252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#issuecomment-4989729703
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-> @@ -497,7 +523,62 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +                --help > $out/stdout 2> $out/stderr
-> +
-> +              # beet exits successfully when a plugin fails to load, so its
-> +              # stderr must also be checked for the diagnostic.
-> +              if grep -Fq "error loading plugin" $out/stderr; then
-> +                cat $out/stderr >&2
-> +                exit 1
-> +              fi
+Thank you for your review @doronbehar I incorporated all your suggestions. Could you please check again?
 
-I improved the output in a separate commit as well.
+When we merge it, I was thinking this is also a good opportunity to backport to stable 26.05, since beets 2.12.0 [incorporates many fixes](https://github.com/beetbox/beets/releases/tag/v2.12.0) that make it more reliable over 2.11.0 (currently on stable). Do you agree?
