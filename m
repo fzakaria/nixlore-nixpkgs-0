@@ -1,28 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.132 -> 3.1.133
-Date: Thu, 16 Jul 2026 16:19:45 +0000
-Message-ID: <542350.c4994163644@nixpkgs.nixlore.dev>
-In-Reply-To: <542350@nixpkgs.nixlore.dev>
-References: <542350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geographiclib: fix multi-output CMake import prefix
+Date: Thu, 16 Jul 2026 16:21:49 +0000
+Message-ID: <542288.rc3597166515@nixpkgs.nixlore.dev>
+In-Reply-To: <542288.rc3596278518@nixpkgs.nixlore.dev>
+References: <542288@nixpkgs.nixlore.dev> <542288.rc3596278518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542350#issuecomment-4994163644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542288#discussion_r3597166515
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ge/geographiclib/package.nix b/pkgs/by-name/ge/geographiclib/package.nix
+> @@ -33,6 +32,35 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+>    ];
+>  
+> +  passthru.tests.cmake-consumer = stdenv.mkDerivation {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> What do you think about `testers.hasCmakeConfigModules` instead ?
 
-Command: `nixpkgs-review pr 542350`
-Commit: `9421183a6909af00afd5093c6ddee7261d9af9ca`
+why not? 
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+But please don't rely too much on my opinion here. I'm not the most familiar with the cmake ecosystem. If you feel more comfortable keeping that test, I'm ok with that.
