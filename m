@@ -1,50 +1,40 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.amaranth: 0.5.8 -> 0.5.9
-Date: Thu, 16 Jul 2026 13:19:28 +0000
-Message-ID: <542573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.amaranth: 0.5.8 -> 0.5.9
+Date: Thu, 16 Jul 2026 13:19:29 +0000
+Message-ID: <542573.patch.f6cf38182b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <542573@nixpkgs.nixlore.dev>
+References: <542573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542573/commits/f6cf38182b0ec42e5e319081094b0b35ffa659c5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/amaranth-lang/amaranth/blob/v0.5.9/docs/changes.rst
-Diff: https://github.com/amaranth-lang/amaranth/compare/v0.5.8...v0.5.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542573
-base-commit: f2827160d29441b5984b631f9fe18e3dcea9d90a
+ pkgs/development/python-modules/amaranth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
+index 83764d4dc228..e3a8e3191cbe 100644
+--- a/pkgs/development/python-modules/amaranth/default.nix
++++ b/pkgs/development/python-modules/amaranth/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "amaranth";
+-  version = "0.5.8";
++  version = "0.5.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "amaranth-lang";
+     repo = "amaranth";
+     tag = "v${version}";
+-    hash = "sha256-hqMgyQJRz1/5C9KB3nAI2RKPZXZUl3zhfZbk9M1hTxs=";
++    hash = "sha256-FwRraLPTzRKpdmzHpoAI0V/qTigT89VP+B3ue++t+Vg=";
+   };
+ 
+   postPatch = ''
