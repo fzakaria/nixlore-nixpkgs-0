@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_safeupdate: 1.6-unstable-2026-06-29 -> 1.7
-Date: Thu, 16 Jul 2026 14:46:45 +0000
-Message-ID: <542607.patch.4048e0a65a90@nixpkgs.nixlore.dev>
-In-Reply-To: <542607@nixpkgs.nixlore.dev>
-References: <542607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-shear: 1.13.1 -> 1.13.2
+Date: Thu, 16 Jul 2026 14:50:40 +0000
+Message-ID: <542606.c4993292917@nixpkgs.nixlore.dev>
+In-Reply-To: <542606@nixpkgs.nixlore.dev>
+References: <542606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542607/commits/4048e0a65a90a83bec6cea87b30e48c36e7e7a3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542606#issuecomment-4993292917
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-index a517e7a62c45..6c20a7e14b15 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg-safeupdate";
--  version = "1.6-unstable-2026-06-29";
-+  version = "1.7";
- 
-   src = fetchFromGitHub {
-     owner = "eradman";
-     repo = "pg-safeupdate";
--    rev = "404fcd265f3242b432a16756bfdd078e3a4b6e0f";
--    hash = "sha256-8Y27TfcY6+QO2Fb9wi6zlKzHlDdlIB38/RffMV7MPF0=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-V1P6gdFHwAFd4g8CrSRdRrL1wKs3bFfin8LLDNhZcUI=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 542606`
+Commit: [`bf21e0e63357c8d38fc34e792aacae9323a90e3e`](https://github.com/NixOS/nixpkgs/commit/bf21e0e63357c8d38fc34e792aacae9323a90e3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf21e0e63357c8d38fc34e792aacae9323a90e3e..pull/542606/head))
+Merge: [`51c80b416ba6e1827416247c49da0f760900bdb0`](https://github.com/NixOS/nixpkgs/commit/51c80b416ba6e1827416247c49da0f760900bdb0)
+
+Triggered by @CathalMullan (37139470)
+Logs: https://github.com/CathalMullan/nixpkgs-review-gha/actions/runs/29507614997/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-shear
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-shear
+
+---
+### `x86_64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- cargo-shear
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- cargo-shear
