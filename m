@@ -1,31 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookworm: fix version scheme
-Date: Thu, 16 Jul 2026 00:04:53 +0000
-Message-ID: <542412.patch.02c6bf43d816@nixpkgs.nixlore.dev>
-In-Reply-To: <542412@nixpkgs.nixlore.dev>
-References: <542412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.redatamx: fix build, set unfree
+Date: Thu, 16 Jul 2026 00:05:29 +0000
+Message-ID: <542296.rc3591580451@nixpkgs.nixlore.dev>
+In-Reply-To: <542296.patch.fe61be702fb3@nixpkgs.nixlore.dev>
+References: <542296@nixpkgs.nixlore.dev> <542296.patch.fe61be702fb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542412/commits/02c6bf43d81692d1e1f10edd771b8ded7eb4ede0
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542296#discussion_r3591580451
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bookworm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -2863,19 +2863,50 @@ let
+> [...]
+> +          redatam-core = finalAttrs.passthru.redatam-core-per-system.${stdenv.hostPlatform.system};
+> +        };
+> +
+> +        # upstream is checking for the wrong filename, so it tries and fails to download redatam-core
+> +        # even if it's already installed to the target location, so let's just disable the check
+> +        postPatch = ''
+> +          substituteInPlace configure \
+> +            --replace-fail '[ ! -e inst/redengine/$engine_file ]' 'false'
 
-diff --git a/pkgs/by-name/bo/bookworm/package.nix b/pkgs/by-name/bo/bookworm/package.nix
-index 3bb6790f0574..3378df6a5ef3 100644
---- a/pkgs/by-name/bo/bookworm/package.nix
-+++ b/pkgs/by-name/bo/bookworm/package.nix
-@@ -30,7 +30,7 @@
- 
- stdenv.mkDerivation {
-   pname = "bookworm";
--  version = "unstable-2026-05-28";
-+  version = "1.1.2-unstable-2026-05-28";
- 
-   src = fetchFromGitHub {
-     owner = "babluboy";
+Pedantic: do we violate their license by doing this?
