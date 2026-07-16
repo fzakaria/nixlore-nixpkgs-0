@@ -1,15 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2026.6.1 -> 2026.7.2
-Date: Thu, 16 Jul 2026 05:05:07 +0000
-Message-ID: <542437.c4988388163@nixpkgs.nixlore.dev>
-In-Reply-To: <542437@nixpkgs.nixlore.dev>
-References: <542437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.11.26 -> 0.11.28
+Date: Thu, 16 Jul 2026 05:08:09 +0000
+Message-ID: <542136.r4710603241@nixpkgs.nixlore.dev>
+In-Reply-To: <542136@nixpkgs.nixlore.dev>
+References: <542136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542437#issuecomment-4988388163
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542136#pullrequestreview-4710603241
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
