@@ -1,15 +1,15 @@
-From: "scottrknight" <scottrknight@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gasket: fails to build with Linux 7.1 (zap_vma_ptes removed)
-Date: Wed, 15 Jul 2026 20:24:25 +0000
-Message-ID: <535359.c4984952083@nixpkgs.nixlore.dev>
-In-Reply-To: <535359@nixpkgs.nixlore.dev>
-References: <535359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argc: use `pkgsCross.gnu64` for cross test on Darwin too
+Date: Thu, 16 Jul 2026 01:32:32 +0000
+Message-ID: <535513.merged.1784165552@nixpkgs.nixlore.dev>
+In-Reply-To: <535513@nixpkgs.nixlore.dev>
+References: <535513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535359#issuecomment-4984952083
-X-GitHub-Login: scottrknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535513
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for documenting this.  I am using the KyleGospo DKMS package on fedora and just edited locally to get it working until (if) that package get fixed.
+Merged into master as 3f3e05db7c727a56b92c2f73495e3f13e5593637.
