@@ -1,15 +1,27 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.11.1 -> 1.11.2
-Date: Thu, 16 Jul 2026 17:14:04 +0000
-Message-ID: <541043.merged.1784222044@nixpkgs.nixlore.dev>
-In-Reply-To: <541043@nixpkgs.nixlore.dev>
-References: <541043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.64.0 -> 0.67.0
+Date: Thu, 16 Jul 2026 17:14:15 +0000
+Message-ID: <540920.rc3597502293@nixpkgs.nixlore.dev>
+In-Reply-To: <540920.rc3590281705@nixpkgs.nixlore.dev>
+References: <540920@nixpkgs.nixlore.dev> <540920.rc3590281705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541043
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540920#discussion_r3597502293
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eac142167f53cca271465f82684113cba47058c.
+> diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
+> @@ -8,13 +8,12 @@
+> [...]
+> -  makeWrapper,
+>    openssl,
+>    pcre2,
+>    pony-corral,
+>    python3,
+>    zlib,
+> -  # Not really used for anything real, just at build time.
+> +  ##  # Not really used for anything real, just at build time.
+
+Ready for review @numinit @vavakado
