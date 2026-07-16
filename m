@@ -1,17 +1,24 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glasgow: print error message in case of firmware mismatch
-Date: Thu, 16 Jul 2026 20:04:18 +0000
-Message-ID: <542691.rc3598561962@nixpkgs.nixlore.dev>
-In-Reply-To: <542691.patch.3a707e29d60d@nixpkgs.nixlore.dev>
-References: <542691@nixpkgs.nixlore.dev> <542691.patch.3a707e29d60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libgcrypt: fix riscv64-linux build
+Date: Thu, 16 Jul 2026 20:04:51 +0000
+Message-ID: <542694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542691#discussion_r3598561962
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glasgow/package.nix b/pkgs/by-name/gl/glasgow/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #542494.
 
-Please be aware Glasgow will soon start requiring ecppack and nextpnr-ecp5, for the upcoming revD devices. Parts of the infrastructure have been present for a while, but it's finally getting hooked up in https://github.com/GlasgowEmbedded/glasgow/pull/1181.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542694
+base-commit: 6464c4885eb04f633d75ef0225e33d9d53da7e1e
