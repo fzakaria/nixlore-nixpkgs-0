@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.general-sam: 1.0.3 -> 1.0.4.post0
-Date: Thu, 16 Jul 2026 15:19:14 +0000
-Message-ID: <542619.patch.aea32a03a492@nixpkgs.nixlore.dev>
-In-Reply-To: <542619@nixpkgs.nixlore.dev>
-References: <542619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.34.3 -> 2.35.0
+Date: Thu, 16 Jul 2026 15:19:32 +0000
+Message-ID: <542571.c4993589953@nixpkgs.nixlore.dev>
+In-Reply-To: <542571@nixpkgs.nixlore.dev>
+References: <542571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542619/commits/aea32a03a4928172b803256a694bd7a059894726
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542571#issuecomment-4993589953
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/general-sam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/general-sam/default.nix b/pkgs/development/python-modules/general-sam/default.nix
-index 9611dfaf988d..955c9df7a6cb 100644
---- a/pkgs/development/python-modules/general-sam/default.nix
-+++ b/pkgs/development/python-modules/general-sam/default.nix
-@@ -10,19 +10,19 @@
- 
- buildPythonPackage rec {
-   pname = "general-sam";
--  version = "1.0.3";
-+  version = "1.0.4.post0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ModelTC";
-     repo = "general-sam-py";
-     rev = "v${version}";
--    hash = "sha256-++6Z9Ocee4QFN1u0nK/g9uGdmB1UYnfHhhJj74zboCE=";
-+    hash = "sha256-bpJL6kpcpMWNNUOSLUnRLsAi7yp3fl0WKzvfXiGwYeE=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-8HHIM1Abz5KxnVphFFNJp6L3D6iPeoB7qVmxy11CUZs=";
-+    hash = "sha256-kmc1sGlSTQHdLaW7fDk0AmkEDmttEEljVEsc6inLRuw=";
-   };
- 
-   build-system = [
+This would be a regression on `hydra`.
