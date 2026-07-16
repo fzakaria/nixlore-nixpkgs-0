@@ -1,27 +1,15 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Thu, 16 Jul 2026 11:32:33 +0000
-Message-ID: <541746.rc3595029196@nixpkgs.nixlore.dev>
-In-Reply-To: <541746.rc3594393573@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev> <541746.rc3594393573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.paho-mqtt: regenerate certificates for tests
+Date: Thu, 16 Jul 2026 11:37:58 +0000
+Message-ID: <541855.c4991372650@nixpkgs.nixlore.dev>
+In-Reply-To: <541855@nixpkgs.nixlore.dev>
+References: <541855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3595029196
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4991372650
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-> @@ -497,7 +518,69 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +              testConfig = {
-> +                plugins = [ pluginName ];
-> +              }
-> +              # Some plugins do not accept an empty attribute set as config.
-> +              // lib.optionalAttrs (pluginAttrs.singlePluginTestConfig != { }) {
-> +                ${pluginName} = pluginAttrs.singlePluginTestConfig;
-> +              };
-> +              beetsWithSinglePlugin =
-
-Done.
+Both `nixos-unstable` and `nixos-26.05` channels now "suffer" from this already (reliably failing Hydra builds).
