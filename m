@@ -1,33 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.sh: ignore timing sensitive tests
-Date: Thu, 16 Jul 2026 15:16:23 +0000
-Message-ID: <542618.patch.4c4644e487e2@nixpkgs.nixlore.dev>
-In-Reply-To: <542618@nixpkgs.nixlore.dev>
-References: <542618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 17.7.0 -> 17.8.0
+Date: Thu, 16 Jul 2026 15:16:37 +0000
+Message-ID: <542600.c4993561485@nixpkgs.nixlore.dev>
+In-Reply-To: <542600@nixpkgs.nixlore.dev>
+References: <542600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542618/commits/4c4644e487e28df2400e148cba2858e1f18659f7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542600#issuecomment-4993561485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sh/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@XYenon wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
-index 4f473cfb0268..797847b527fb 100644
---- a/pkgs/development/python-modules/sh/default.nix
-+++ b/pkgs/development/python-modules/sh/default.nix
-@@ -38,7 +38,9 @@ buildPythonPackage rec {
-     "test_unicode_path"
-     # fails to import itself after modifying the environment
-     "test_environment"
--    # timing sensitive through usage of sleep(1) and signal handling
-+    # timing sensitive due to strict timeouts
-+    "test_done_callback_no_deadlock"
-+    "test_timeout_overstep"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # Disable tests that fail on Darwin sandbox
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
