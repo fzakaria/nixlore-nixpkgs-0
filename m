@@ -1,26 +1,19 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Thu, 16 Jul 2026 11:14:05 +0000
-Message-ID: <541746.rc3594915570@nixpkgs.nixlore.dev>
-In-Reply-To: <541746.rc3594162357@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev> <541746.rc3594162357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] electron-source.electron_40: remove, electron_40-bin: mark as insecure
+Date: Thu, 16 Jul 2026 11:15:32 +0000
+Message-ID: <541856.c4991179871@nixpkgs.nixlore.dev>
+In-Reply-To: <541856@nixpkgs.nixlore.dev>
+References: <541856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3594915570
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541856#issuecomment-4991179871
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-> @@ -275,7 +275,12 @@ buildPythonPackage (finalAttrs: {
->          bench.testPaths = [ ];
->          bpd = { };
->          bpm.testPaths = [ ];
-> -        bpsync.testPaths = [ ];
-> +        bpsync = {
-> +          # The plugin is non-functional because the Beatport API it uses has
-> +          # been retired. See https://github.com/beetbox/beets/issues/3862.
-> +          singlePluginTest = false;
-
-Already fixed.
+- `cherry-studio`, `vesktop`, `winboat` don't have a fix on master yet.
+- `trilium-desktop` update in #520094 contains breaking changes.
+- `rocketchat-desktop` backport PR: #542538
+- `picgo` backport https://github.com/NixOS/nixpkgs/pull/542868
+- `appium-inspector` backport PR: https://github.com/NixOS/nixpkgs/pull/542536
