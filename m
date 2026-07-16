@@ -1,434 +1,837 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dart: support sqlite3 3.4.0
-Date: Thu, 16 Jul 2026 13:48:15 +0000
-Message-ID: <542585.patch.5b5082d1194e@nixpkgs.nixlore.dev>
-In-Reply-To: <542585@nixpkgs.nixlore.dev>
-References: <542585@nixpkgs.nixlore.dev>
+Subject: Build failure: python314Packages.paho-mqtt
+Date: Thu, 16 Jul 2026 13:49:38 +0000
+Message-ID: <542586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542585/commits/5b5082d1194ef1a8b886d332c93853ccbb6f8102
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542586
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- .../sqlcipher_flutter_libs/default.nix        |   4 +
- .../sqlite3/default.nix                       |   2 +-
- .../sqlite3_flutter_libs/default.nix          |   3 +-
- pkgs/test/dart/default.nix                    |   5 +
- pkgs/test/dart/sqlite3/bin/main.dart          |  11 +
- pkgs/test/dart/sqlite3/default.nix            |  37 +++
- pkgs/test/dart/sqlite3/pubspec.lock.json      | 237 ++++++++++++++++++
- pkgs/test/dart/sqlite3/pubspec.yaml           |  15 ++
- pkgs/test/default.nix                         |   2 +
- 9 files changed, 314 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/test/dart/default.nix
- create mode 100644 pkgs/test/dart/sqlite3/bin/main.dart
- create mode 100644 pkgs/test/dart/sqlite3/default.nix
- create mode 100644 pkgs/test/dart/sqlite3/pubspec.lock.json
- create mode 100644 pkgs/test/dart/sqlite3/pubspec.yaml
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-index ee889802b835..d34ba675e411 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-@@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     cp -r "$src" "$out"
-+  ''
-+  + lib.optionalString (lib.versionOlder version "0.7.0") ''
-     _replace() {
-       # --replace-fail messes with the file if it fails (is empty afterwards) so we do this instead
-       if cat "$out/linux/CMakeLists.txt" | grep "$1" >/dev/null 2>/dev/null; then
-@@ -49,6 +51,8 @@ stdenv.mkDerivation rec {
-     ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
-     (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
- 
-+  ''
-+  + ''
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-index 84d62d41674f..819cfc0d1e9c 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   postPatch =
--    if lib.versionAtLeast version "3.5.0" then
-+    if lib.versionAtLeast version "3.4.0" then
-       ''
-         substituteInPlace lib/src/hook/compile/description.dart \
-           --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
-diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
-index 7584e0c1eeae..1a25574fe992 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenv,
- }:
- 
-@@ -9,7 +10,7 @@ stdenv.mkDerivation {
-   inherit version src;
-   inherit (src) passthru;
- 
--  postPatch = ''
-+  postPatch = lib.optionalString (lib.versionOlder version "0.6.0") ''
-     cp ${./CMakeLists.txt} linux/CMakeLists.txt
-   '';
- 
-diff --git a/pkgs/test/dart/default.nix b/pkgs/test/dart/default.nix
-new file mode 100644
-index 000000000000..fd089df9df2d
---- /dev/null
-+++ b/pkgs/test/dart/default.nix
-@@ -0,0 +1,5 @@
-+{ callPackage }:
-+
-+{
-+  sqlite3 = callPackage ./sqlite3 { };
-+}
-diff --git a/pkgs/test/dart/sqlite3/bin/main.dart b/pkgs/test/dart/sqlite3/bin/main.dart
-new file mode 100644
-index 000000000000..0016d21e299e
---- /dev/null
-+++ b/pkgs/test/dart/sqlite3/bin/main.dart
-@@ -0,0 +1,11 @@
-+import 'package:sqlite3/sqlite3.dart';
-+
-+void main() {
-+  final database = sqlite3.openInMemory();
-+  try {
-+    final result = database.select('SELECT 40 + 2 AS answer');
-+    print(result.single['answer']);
-+  } finally {
-+    database.dispose();
-+  }
-+}
-diff --git a/pkgs/test/dart/sqlite3/default.nix b/pkgs/test/dart/sqlite3/default.nix
-new file mode 100644
-index 000000000000..cfc8e770429d
---- /dev/null
-+++ b/pkgs/test/dart/sqlite3/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  buildDartApplication,
-+  lib,
-+  runCommand,
-+}:
-+
-+let
-+  application = buildDartApplication {
-+    pname = "dart-sqlite3-test";
-+    version = "0.0.1";
-+
-+    src = ./.;
-+    pubspecLock = lib.importJSON ./pubspec.lock.json;
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      dart build cli --output build/cli --target bin/main.dart
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p "$out"
-+      cp -r build/cli/bundle/. "$out"
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+runCommand "test-dart-sqlite3" { } ''
-+  result=$(${application}/bin/main)
-+  test "$result" = 42
-+  touch "$out"
-+''
-diff --git a/pkgs/test/dart/sqlite3/pubspec.lock.json b/pkgs/test/dart/sqlite3/pubspec.lock.json
-new file mode 100644
-index 000000000000..f4a06dc4015f
---- /dev/null
-+++ b/pkgs/test/dart/sqlite3/pubspec.lock.json
-@@ -0,0 +1,237 @@
-+{
-+  "packages": {
-+    "async": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "async",
-+        "sha256": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "2.13.1"
-+    },
-+    "code_assets": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "code_assets",
-+        "sha256": "bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.2.1"
-+    },
-+    "collection": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "collection",
-+        "sha256": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.19.1"
-+    },
-+    "crypto": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "crypto",
-+        "sha256": "c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "3.0.7"
-+    },
-+    "ffi": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "ffi",
-+        "sha256": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "2.2.0"
-+    },
-+    "file": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "file",
-+        "sha256": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "7.0.1"
-+    },
-+    "glob": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "glob",
-+        "sha256": "c3f1ee72c96f8f78935e18aa8cecced9ab132419e8625dc187e1c2408efc20de",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "2.1.3"
-+    },
-+    "hooks": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "hooks",
-+        "sha256": "03a564c3704524ee0f7fc56fc621e8796cc2eb8c24d1f1a33b34979815b285c4",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "2.1.0"
-+    },
-+    "logging": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "logging",
-+        "sha256": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.3.0"
-+    },
-+    "meta": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "meta",
-+        "sha256": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.19.0"
-+    },
-+    "native_toolchain_c": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "native_toolchain_c",
-+        "sha256": "a1c26117c48cebe5677b0cf0e33a980a79a7c5577effc86f52e5a0d309cdcb60",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "0.19.3"
-+    },
-+    "path": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "path",
-+        "sha256": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.9.1"
-+    },
-+    "pub_semver": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "pub_semver",
-+        "sha256": "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "2.2.0"
-+    },
-+    "record_use": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "record_use",
-+        "sha256": "af37186ff9ede46fa32f152526c48f46c5b3ad7d3d5a566140cb5df3dc4ed737",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.0.0"
-+    },
-+    "source_span": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "source_span",
-+        "sha256": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.10.2"
-+    },
-+    "sqlcipher_flutter_libs": {
-+      "dependency": "direct main",
-+      "description": {
-+        "name": "sqlcipher_flutter_libs",
-+        "sha256": "38d62d659d2fb8739bf25a42c9a350d1fdd6c29a5a61f13a946778ec75d27929",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "0.7.0+eol"
-+    },
-+    "sqlite3": {
-+      "dependency": "direct main",
-+      "description": {
-+        "name": "sqlite3",
-+        "sha256": "61c7930bebf32c552ac5808c91bf33802e66711c9216090d3b5579c9f862e80c",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "3.4.0"
-+    },
-+    "sqlite3_flutter_libs": {
-+      "dependency": "direct main",
-+      "description": {
-+        "name": "sqlite3_flutter_libs",
-+        "sha256": "3ed7553eee7bb368f8950f58ba29f634e06e813c029aff6a0d60862b96de8454",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "0.6.0+eol"
-+    },
-+    "string_scanner": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "string_scanner",
-+        "sha256": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.4.1"
-+    },
-+    "term_glyph": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "term_glyph",
-+        "sha256": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.2.2"
-+    },
-+    "typed_data": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "typed_data",
-+        "sha256": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.4.0"
-+    },
-+    "web": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "web",
-+        "sha256": "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "1.1.1"
-+    },
-+    "yaml": {
-+      "dependency": "transitive",
-+      "description": {
-+        "name": "yaml",
-+        "sha256": "b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce",
-+        "url": "https://pub.dev"
-+      },
-+      "source": "hosted",
-+      "version": "3.1.3"
-+    }
-+  },
-+  "sdks": {
-+    "dart": ">=3.10.0 <4.0.0"
-+  }
-+}
-diff --git a/pkgs/test/dart/sqlite3/pubspec.yaml b/pkgs/test/dart/sqlite3/pubspec.yaml
-new file mode 100644
-index 000000000000..189315eb74f1
---- /dev/null
-+++ b/pkgs/test/dart/sqlite3/pubspec.yaml
-@@ -0,0 +1,15 @@
-+name: dart_sqlite3_test
-+description: Integration test for nixpkgs Dart SQLite source builders.
-+version: 0.0.1
-+publish_to: none
-+
-+environment:
-+  sdk: '>=3.9.0 <4.0.0'
-+
-+dependencies:
-+  sqlite3: 3.4.0
-+  sqlite3_flutter_libs: 0.6.0+eol
-+  sqlcipher_flutter_libs: 0.7.0+eol
-+
-+executables:
-+  dart-sqlite3-test: main
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index d02f45fb4884..5ef44f0bf1ef 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -111,6 +111,8 @@ in
- 
-   devShellTools = callPackage ../build-support/dev-shell-tools/tests { };
- 
-+  dart = recurseIntoAttrs (callPackage ./dart { });
-+
-   stdenv-inputs = callPackage ./stdenv-inputs { };
-   stdenv = recurseIntoAttrs (callPackage ./stdenv { });
- 
+- Unstable (26.11)
+
+### Steps to reproduce
+
+Updated and rebuilt to the latest version.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/337977848
+
+### Relevant log output
+```console
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/ln215zfhwvzn80425jbpfi7shd7kdilw-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tox.ini"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built paho_mqtt-2.1.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for paho_mqtt-2.1.0-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+Executing pypaInstallPhase
+Successfully installed paho_mqtt-2.1.0-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+@nix { "action": "setPhase", "phase": "pythonOutputDistPhase" }
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+shrinking RPATHs of ELF executables and libraries in /nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0
+checking for references to /build/ in /nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0...
+patching script interpreter paths in /nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0
+stripping (with command strip and flags -S -p) in  /nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib
+shrinking RPATHs of ELF executables and libraries in /nix/store/inqm9nfs2fhafag0c94nh3kphlgdnxax-python3.14-paho-mqtt-2.1.0-dist
+checking for references to /build/ in /nix/store/inqm9nfs2fhafag0c94nh3kphlgdnxax-python3.14-paho-mqtt-2.1.0-dist...
+patching script interpreter paths in /nix/store/inqm9nfs2fhafag0c94nh3kphlgdnxax-python3.14-paho-mqtt-2.1.0-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { "action": "setPhase", "phase": "installCheckPhase" }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { "action": "setPhase", "phase": "pythonCatchConflictsPhase" }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { "action": "setPhase", "phase": "pythonRemoveBinBytecodePhase" }
+Running phase: pythonImportsCheckPhase
+@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: paho.mqtt
+Running phase: pytestCheckPhase
+@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
+Executing pytestCheckPhase
+/build/source/tests/ssl /build/source
+Can't load /build/tmp.ccvH30DFKh/.rnd into RNG
+4017E9F7FF7F0000:error:12000079:random number generator:RAND_load_file:Cannot open file:crypto/rand/randfile.c:106:Filename=/build/tmp.ccvH30DFKh/.rnd
+Using configuration from openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 1 (0x1)
+        Validity
+            Not Before: Jul 16 13:34:49 2026 GMT
+            Not After : Jul 15 13:34:49 2031 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Derbyshire
+            organizationName          = Paho Project
+            organizationalUnitName    = Testing
+            commonName                = Signing CA
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+            X509v3 Authority Key Identifier: 
+                D7:67:71:7B:D2:9D:39:22:BC:6C:94:56:C5:AD:CF:98:F1:87:1A:77
+            X509v3 Basic Constraints: 
+                CA:TRUE
+Certificate is to be certified until Jul 15 13:34:49 2031 GMT (1825 days)
+
+Write out database with 1 new entries
+Database updated
+Using configuration from openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 2 (0x2)
+        Validity
+            Not Before: Jul 16 13:34:49 2026 GMT
+            Not After : Jul 15 13:34:49 2031 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Derbyshire
+            organizationName          = Paho Project
+            organizationalUnitName    = Testing
+            commonName                = Alternative Signing CA
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                E1:70:44:B0:1D:1A:29:E9:BD:AB:06:2B:56:2C:72:63:A7:69:6B:87
+            X509v3 Authority Key Identifier: 
+                D7:67:71:7B:D2:9D:39:22:BC:6C:94:56:C5:AD:CF:98:F1:87:1A:77
+            X509v3 Basic Constraints: 
+                CA:TRUE
+Certificate is to be certified until Jul 15 13:34:49 2031 GMT (1825 days)
+
+Write out database with 1 new entries
+Database updated
+Using configuration from openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 1 (0x1)
+        Validity
+            Not Before: Jul 16 13:34:50 2026 GMT
+            Not After : Jul 15 13:34:50 2031 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Nottinghamshire
+            localityName              = Nottingham
+            organizationName          = Server
+            organizationalUnitName    = Production
+            commonName                = localhost
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                E7:4B:06:C2:0F:C8:93:B4:5D:A7:78:56:B2:79:61:BA:F1:A1:9E:51
+            X509v3 Authority Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+Certificate is to be certified until Jul 15 13:34:50 2031 GMT (1825 days)
+
+Write out database with 1 new entries
+Database updated
+Warning: Ignoring -days without -x509; not generating a certificate
+Using configuration from openssl.cnf
+Warning: -enddate or -not_after option overriding -days option
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 1 (0x1)
+        Validity
+            Not Before: Aug 20 00:00:00 2012 GMT
+            Not After : Aug 21 00:00:00 2012 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Nottinghamshire
+            localityName              = Nottingham
+            organizationName          = Server
+            organizationalUnitName    = Production
+            commonName                = localhost
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                E7:4B:06:C2:0F:C8:93:B4:5D:A7:78:56:B2:79:61:BA:F1:A1:9E:51
+            X509v3 Authority Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+Certificate is to be certified until Aug 21 00:00:00 2012 GMT (-5077 days)
+
+Write out database with 1 new entries
+Database updated
+Using configuration from openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 2 (0x2)
+        Validity
+            Not Before: Jul 16 13:34:51 2026 GMT
+            Not After : Jul 15 13:34:51 2031 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Nottinghamshire
+            localityName              = Nottingham
+            organizationName          = Server
+            organizationalUnitName    = Production
+            commonName                = test client
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                62:BB:4A:7A:AD:29:49:48:C0:D9:79:D0:0C:D9:62:77:BE:1D:B9:15
+            X509v3 Authority Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+Certificate is to be certified until Jul 15 13:34:51 2031 GMT (1825 days)
+
+Write out database with 1 new entries
+Database updated
+Warning: Ignoring -days without -x509; not generating a certificate
+Using configuration from openssl.cnf
+Warning: -enddate or -not_after option overriding -days option
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 3 (0x3)
+        Validity
+            Not Before: Aug 20 00:00:00 2012 GMT
+            Not After : Aug 21 00:00:00 2012 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Nottinghamshire
+            localityName              = Nottingham
+            organizationName          = Server
+            organizationalUnitName    = Production
+            commonName                = test client expired
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                62:BB:4A:7A:AD:29:49:48:C0:D9:79:D0:0C:D9:62:77:BE:1D:B9:15
+            X509v3 Authority Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+Certificate is to be certified until Aug 21 00:00:00 2012 GMT (-5077 days)
+
+Write out database with 1 new entries
+Database updated
+Using configuration from openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 4 (0x4)
+        Validity
+            Not Before: Jul 16 13:34:51 2026 GMT
+            Not After : Jul 15 13:34:51 2031 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Nottinghamshire
+            localityName              = Nottingham
+            organizationName          = Server
+            organizationalUnitName    = Production
+            commonName                = test client with password
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                B9:E1:C8:14:5E:55:81:67:E5:9A:23:AC:B4:CE:46:F5:17:D7:B8:4B
+            X509v3 Authority Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+Certificate is to be certified until Jul 15 13:34:51 2031 GMT (1825 days)
+
+Write out database with 1 new entries
+Database updated
+Warning: Ignoring -days without -x509; not generating a certificate
+Using configuration from openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 5 (0x5)
+        Validity
+            Not Before: Jul 16 13:34:52 2026 GMT
+            Not After : Jul 15 13:34:52 2031 GMT
+        Subject:
+            countryName               = GB
+            stateOrProvinceName       = Nottinghamshire
+            localityName              = Nottingham
+            organizationName          = Server
+            organizationalUnitName    = Production
+            commonName                = test client revoked
+        X509v3 extensions:
+            X509v3 Basic Constraints: 
+                CA:FALSE
+            Netscape Comment: 
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier: 
+                78:95:DC:43:B6:28:94:BC:86:DD:5E:CC:2A:A7:6F:92:7D:D2:50:7F
+            X509v3 Authority Key Identifier: 
+                82:54:F5:60:94:23:86:19:CC:67:E8:14:DB:48:18:88:21:55:A8:08
+Certificate is to be certified until Jul 15 13:34:52 2031 GMT (1825 days)
+
+Write out database with 1 new entries
+Database updated
+Using configuration from openssl.cnf
+Revoking Certificate 05.
+Database updated
+Using configuration from openssl.cnf
+/build/source
+pytest flags: -m pytest -k not\ \(test_01_zero_length_clientid\)
+============================= test session starts ==============================
+platform linux -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0
+rootdir: /build/source
+configfile: pyproject.toml
+testpaths: tests, src
+collected 163 items / 1 deselected / 162 selected                              
+
+tests/lib/test_01_asyncio.py .                                           [  0%]
+tests/lib/test_01_decorators.py .                                        [  1%]
+tests/lib/test_01_keepalive_pingreq.py .                                 [  1%]
+tests/lib/test_01_no_clean_session.py .                                  [  2%]
+tests/lib/test_01_reconnect_on_failure.py ..                             [  3%]
+tests/lib/test_01_unpwd_empty_password_set.py .                          [  4%]
+tests/lib/test_01_unpwd_empty_set.py .                                   [  4%]
+tests/lib/test_01_unpwd_set.py .                                         [  5%]
+tests/lib/test_01_unpwd_unicode_set.py .                                 [  6%]
+tests/lib/test_01_will_set.py .                                          [  6%]
+tests/lib/test_01_will_unpwd_set.py .                                    [  7%]
+tests/lib/test_02_subscribe_qos0.py .                                    [  8%]
+tests/lib/test_02_subscribe_qos1.py .                                    [  8%]
+tests/lib/test_02_subscribe_qos2.py .                                    [  9%]
+tests/lib/test_02_unsubscribe.py .                                       [  9%]
+tests/lib/test_03_publish_b2c_qos1.py .                                  [ 10%]
+tests/lib/test_03_publish_b2c_qos2.py .                                  [ 11%]
+tests/lib/test_03_publish_c2b_qos1_disconnect.py .                       [ 11%]
+tests/lib/test_03_publish_c2b_qos2_disconnect.py .                       [ 12%]
+tests/lib/test_03_publish_fill_inflight.py x                             [ 12%]
+tests/lib/test_03_publish_helper_qos0.py .E                              [ 13%]
+tests/lib/test_03_publish_helper_qos0_v5.py .E                           [ 14%]
+tests/lib/test_03_publish_helper_qos1_disconnect.py .                    [ 14%]
+tests/lib/test_03_publish_qos0.py .                                      [ 15%]
+tests/lib/test_03_publish_qos0_no_payload.py .                           [ 16%]
+tests/lib/test_04_retain_qos0.py .                                       [ 16%]
+tests/lib/test_08_ssl_bad_cacert.py .                                    [ 17%]
+tests/lib/test_08_ssl_connect_alpn.py .                                  [ 17%]
+tests/lib/test_08_ssl_connect_cert_auth.py .                             [ 18%]
+tests/lib/test_08_ssl_connect_cert_auth_pw.py .                          [ 19%]
+tests/lib/test_08_ssl_connect_no_auth.py .                               [ 19%]
+tests/lib/test_08_ssl_fake_cacert.py .E                                  [ 20%]
+tests/test_client.py ................................................... [ 51%]
+............FF.                                                          [ 61%]
+tests/test_matcher.py .................                                  [ 71%]
+tests/test_mqttv5.py .....................                               [ 84%]
+tests/test_reasoncodes.py ...                                            [ 86%]
+tests/test_websocket_integration.py ..................                   [ 97%]
+tests/test_websockets.py ....                                            [100%]
+
+==================================== ERRORS ====================================
+_______________ ERROR at teardown of test_03_publish_helper_qos0 _______________
+
+    def fin():
+        stop_process(proc)
+        if proc.returncode != expected_returncode:
+>           raise RuntimeError(f"Client {name} exited with code {proc.returncode}, expected {expected_returncode}")
+E           RuntimeError: Client 03-publish-helper-qos0.py exited with code -2, expected 0
+
+tests/lib/conftest.py:75: RuntimeError
+--------------------------- Captured stderr teardown ---------------------------
+Traceback (most recent call last):
+  File "/build/source/tests/lib/clients/03-publish-helper-qos0.py", line 6, in <module>
+    paho.mqtt.publish.single(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        "pub/qos0/test",
+        ^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        client_id="publish-helper-qos0-test",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/publish.py", line 305, in single
+    multiple([msg], hostname, port, client_id, keepalive, will, auth, tls,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             protocol, transport, proxy_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/publish.py", line 228, in multiple
+    client.loop_forever()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 1703, in _loop
+    rc = self.loop_write()
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 2121, in loop_write
+    rc = self._packet_write()
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 3230, in _packet_write
+    self._sock_close()
+    ~~~~~~~~~~~~~~~~^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 1135, in _sock_close
+    sock.close()
+    ~~~~~~~~~~^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/socket.py", line 511, in close
+    self._real_close()
+    ~~~~~~~~~~~~~~~~^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/socket.py", line 505, in _real_close
+    _ss.close(self)
+    ~~~~~~~~~^^^^^^
+KeyboardInterrupt
+_____________ ERROR at teardown of test_03_publish_helper_qos0_v5 ______________
+
+    def fin():
+        stop_process(proc)
+        if proc.returncode != expected_returncode:
+>           raise RuntimeError(f"Client {name} exited with code {proc.returncode}, expected {expected_returncode}")
+E           RuntimeError: Client 03-publish-helper-qos0-v5.py exited with code -2, expected 0
+
+tests/lib/conftest.py:75: RuntimeError
+--------------------------- Captured stderr teardown ---------------------------
+Traceback (most recent call last):
+  File "/build/source/tests/lib/clients/03-publish-helper-qos0-v5.py", line 7, in <module>
+    paho.mqtt.publish.single(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        "pub/qos0/test",
+        ^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        protocol=paho.mqtt.client.MQTTv5,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/publish.py", line 305, in single
+    multiple([msg], hostname, port, client_id, keepalive, will, auth, tls,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             protocol, transport, proxy_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/publish.py", line 228, in multiple
+    client.loop_forever()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 2297, in loop_forever
+    rc = self._loop(timeout)
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 1703, in _loop
+    rc = self.loop_write()
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 2121, in loop_write
+    rc = self._packet_write()
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 3230, in _packet_write
+    self._sock_close()
+    ~~~~~~~~~~~~~~~~^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 1135, in _sock_close
+    sock.close()
+    ~~~~~~~~~~^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/socket.py", line 511, in close
+    self._real_close()
+    ~~~~~~~~~~~~~~~~^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/socket.py", line 505, in _real_close
+    _ss.close(self)
+    ~~~~~~~~~^^^^^^
+KeyboardInterrupt
+_________________ ERROR at teardown of test_08_ssl_fake_cacert _________________
+
+    def fin():
+        stop_process(proc)
+        if proc.returncode != expected_returncode:
+>           raise RuntimeError(f"Client {name} exited with code {proc.returncode}, expected {expected_returncode}")
+E           RuntimeError: Client 08-ssl-fake-cacert.py exited with code -2, expected 0
+
+tests/lib/conftest.py:75: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+/build/source/tests/lib/clients/08-ssl-fake-cacert.py:13: DeprecationWarning: Callback API version 1 is deprecated, update to latest version
+  mqttc = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, "08-ssl-fake-cacert")
+--------------------------- Captured stderr teardown ---------------------------
+Traceback (most recent call last):
+  File "/build/source/tests/lib/clients/08-ssl-fake-cacert.py", line 23, in <module>
+    mqttc.connect("localhost", get_test_server_port())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 1435, in connect
+    return self.reconnect()
+           ~~~~~~~~~~~~~~^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 1598, in reconnect
+    self._sock = self._create_socket()
+                 ~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 4612, in _create_socket
+    sock = self._ssl_wrap_socket(sock)
+  File "/nix/store/sbj26lca8mgrvgfwmzgmbxd28vnsbiz8-python3.14-paho-mqtt-2.1.0/lib/python3.14/site-packages/paho/mqtt/client.py", line 4671, in _ssl_wrap_socket
+    ssl_sock.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/ssl.py", line 1372, in do_handshake
+    self._sslobj.do_handshake()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+=================================== FAILURES ===================================
+________________ TestCompatibility.test_callback_v1_mqtt3[unix] ________________
+
+self = <tests.test_client.TestCompatibility object at 0x7ffff5557820>
+fake_broker = <tests.testsupport.broker.FakeBroker object at 0x7ffff4fce2e0>
+
+    def test_callback_v1_mqtt3(self, fake_broker):
+        callback_called = []
+        with pytest.deprecated_call():
+            mqttc = client.Client(
+                CallbackAPIVersion.VERSION1,
+                "client-id",
+                userdata=callback_called,
+                transport=fake_broker.transport,
+            )
+    
+        def on_connect(cl, userdata, flags, rc):
+            assert isinstance(cl, client.Client)
+            assert isinstance(flags, dict)
+            assert isinstance(flags["session present"], int)
+            assert isinstance(rc, int)
+            userdata.append("on_connect")
+            cl.subscribe([("topic", 0)])
+    
+        def on_subscribe(cl, userdata, mid, granted_qos):
+            assert isinstance(cl, client.Client)
+            assert isinstance(mid, int)
+            assert isinstance(granted_qos, tuple)
+            assert isinstance(granted_qos[0], int)
+            userdata.append("on_subscribe")
+            cl.publish("topic", "payload", 2)
+    
+        def on_publish(cl, userdata, mid):
+            assert isinstance(cl, client.Client)
+            assert isinstance(mid, int)
+            userdata.append("on_publish")
+    
+        def on_message(cl, userdata, message):
+            assert isinstance(cl, client.Client)
+            assert isinstance(message, client.MQTTMessage)
+            userdata.append("on_message")
+            cl.unsubscribe("topic")
+    
+        def on_unsubscribe(cl, userdata, mid):
+            assert isinstance(cl, client.Client)
+            assert isinstance(mid, int)
+            userdata.append("on_unsubscribe")
+            cl.disconnect()
+    
+        def on_disconnect(cl, userdata, rc):
+            assert isinstance(cl, client.Client)
+            assert isinstance(rc, int)
+            userdata.append("on_disconnect")
+    
+        mqttc.on_connect = on_connect
+        mqttc.on_subscribe = on_subscribe
+        mqttc.on_publish = on_publish
+        mqttc.on_message = on_message
+        mqttc.on_unsubscribe = on_unsubscribe
+        mqttc.on_disconnect = on_disconnect
+    
+        mqttc.enable_logger()
+        mqttc.connect_async("localhost", fake_broker.port)
+        mqttc.loop_start()
+    
+        try:
+            fake_broker.start()
+    
+            connect_packet = paho_test.gen_connect(
+                "client-id", keepalive=60)
+            fake_broker.expect_packet("connect", connect_packet)
+    
+            connack_packet = paho_test.gen_connack(rc=0)
+            count = fake_broker.send_packet(connack_packet)
+            assert count  # Check connection was not closed
+            assert count == len(connack_packet)
+    
+            subscribe_packet = paho_test.gen_subscribe(1, "topic", 0)
+            fake_broker.expect_packet("subscribe", subscribe_packet)
+    
+            suback_packet = paho_test.gen_suback(1, 0)
+            count = fake_broker.send_packet(suback_packet)
+            assert count  # Check connection was not closed
+            assert count == len(suback_packet)
+    
+            publish_packet = paho_test.gen_publish("topic", 2, "payload", mid=2)
+            fake_broker.expect_packet("publish", publish_packet)
+    
+            pubrec_packet = paho_test.gen_pubrec(mid=2)
+            count = fake_broker.send_packet(pubrec_packet)
+            assert count  # Check connection was not closed
+            assert count == len(pubrec_packet)
+    
+            pubrel_packet = paho_test.gen_pubrel(mid=2)
+            fake_broker.expect_packet("pubrel", pubrel_packet)
+    
+            pubcomp_packet = paho_test.gen_pubcomp(mid=2)
+            count = fake_broker.send_packet(pubcomp_packet)
+            assert count  # Check connection was not closed
+            assert count == len(pubcomp_packet)
+    
+            publish_from_broker_packet = paho_test.gen_publish("topic", qos=0, payload="payload", mid=99)
+            count = fake_broker.send_packet(publish_from_broker_packet)
+            assert count  # Check connection was not closed
+            assert count == len(publish_from_broker_packet)
+    
+            unsubscribe_packet = paho_test.gen_unsubscribe(mid=3, topic="topic")
+            fake_broker.expect_packet("unsubscribe", unsubscribe_packet)
+    
+            suback_packet = paho_test.gen_unsuback(mid=3)
+            count = fake_broker.send_packet(suback_packet)
+            assert count  # Check connection was not closed
+            assert count == len(suback_packet)
+    
+            disconnect_packet = paho_test.gen_disconnect()
+            fake_broker.expect_packet("disconnect", disconnect_packet)
+    
+>           assert callback_called == [
+                "on_connect",
+                "on_subscribe",
+                "on_publish",
+                "on_message",
+                "on_unsubscribe",
+                "on_disconnect",
+            ]
+E           AssertionError: assert ['on_connect'..._unsubscribe'] == ['on_connect'...n_disconnect']
+E             
+E             Right contains one more item: 'on_disconnect'
+E             Use -v to get more diff
+
+tests/test_client.py:867: AssertionError
+________________ TestCompatibility.test_callback_v2_mqtt3[tcp] _________________
+
+self = <tests.test_client.TestCompatibility object at 0x7ffff4e59010>
+fake_broker = <tests.testsupport.broker.FakeBroker object at 0x7ffff5434fa0>
+
+    def test_callback_v2_mqtt3(self, fake_broker):
+        callback_called = []
+        mqttc = client.Client(
+            CallbackAPIVersion.VERSION2,
+            "client-id",
+            userdata=callback_called,
+            transport=fake_broker.transport,
+        )
+    
+        def on_connect(cl, userdata, flags, reason, properties):
+            assert isinstance(cl, client.Client)
+            assert isinstance(flags, client.ConnectFlags)
+            assert isinstance(reason, ReasonCode)
+            assert isinstance(properties, Properties)
+            assert reason == 0
+            assert properties.isEmpty()
+            userdata.append("on_connect")
+            cl.subscribe([("topic", 0)])
+    
+        def on_subscribe(cl, userdata, mid, reason_code_list, properties):
+            assert isinstance(cl, client.Client)
+            assert isinstance(mid, int)
+            assert isinstance(reason_code_list, list)
+            assert isinstance(reason_code_list[0], ReasonCode)
+            assert isinstance(properties, Properties)
+            assert properties.isEmpty()
+            userdata.append("on_subscribe")
+            cl.publish("topic", "payload", 2)
+    
+        def on_publish(cl, userdata, mid, reason_code, properties):
+            assert isinstance(cl, client.Client)
+            assert isinstance(mid, int)
+            assert isinstance(reason_code, ReasonCode)
+            assert isinstance(properties, Properties)
+            assert properties.isEmpty()
+            userdata.append("on_publish")
+    
+        def on_message(cl, userdata, message):
+            assert isinstance(cl, client.Client)
+            assert isinstance(message, client.MQTTMessage)
+            userdata.append("on_message")
+            cl.unsubscribe("topic")
+    
+        def on_unsubscribe(cl, userdata, mid, reason_code_list, properties):
+            assert isinstance(cl, client.Client)
+            assert isinstance(mid, int)
+            assert isinstance(reason_code_list, list)
+            assert len(reason_code_list) == 0
+            assert isinstance(properties, Properties)
+            assert properties.isEmpty()
+            userdata.append("on_unsubscribe")
+            cl.disconnect()
+    
+        def on_disconnect(cl, userdata, flags, reason_code, properties):
+            assert isinstance(cl, client.Client)
+            assert isinstance(flags, client.DisconnectFlags)
+            assert isinstance(reason_code, ReasonCode)
+            assert isinstance(properties, Properties)
+            assert properties.isEmpty()
+            userdata.append("on_disconnect")
+    
+        mqttc.on_connect = on_connect
+        mqttc.on_subscribe = on_subscribe
+        mqttc.on_publish = on_publish
+        mqttc.on_message = on_message
+        mqttc.on_unsubscribe = on_unsubscribe
+        mqttc.on_disconnect = on_disconnect
+    
+        mqttc.enable_logger()
+        mqttc.connect_async("localhost", fake_broker.port)
+        mqttc.loop_start()
+    
+        try:
+            fake_broker.start()
+    
+            connect_packet = paho_test.gen_connect(
+                "client-id", keepalive=60)
+            fake_broker.expect_packet("connect", connect_packet)
+    
+            connack_packet = paho_test.gen_connack(rc=0)
+            count = fake_broker.send_packet(connack_packet)
+            assert count  # Check connection was not closed
+            assert count == len(connack_packet)
+    
+            subscribe_packet = paho_test.gen_subscribe(1, "topic", 0)
+            fake_broker.expect_packet("subscribe", subscribe_packet)
+    
+            suback_packet = paho_test.gen_suback(1, 0)
+            count = fake_broker.send_packet(suback_packet)
+            assert count  # Check connection was not closed
+            assert count == len(suback_packet)
+    
+            publish_packet = paho_test.gen_publish("topic", 2, "payload", mid=2)
+            fake_broker.expect_packet("publish", publish_packet)
+    
+            pubrec_packet = paho_test.gen_pubrec(mid=2)
+            count = fake_broker.send_packet(pubrec_packet)
+            assert count  # Check connection was not closed
+            assert count == len(pubrec_packet)
+    
+            pubrel_packet = paho_test.gen_pubrel(mid=2)
+            fake_broker.expect_packet("pubrel", pubrel_packet)
+    
+            pubcomp_packet = paho_test.gen_pubcomp(mid=2)
+            count = fake_broker.send_packet(pubcomp_packet)
+            assert count  # Check connection was not closed
+            assert count == len(pubcomp_packet)
+    
+            publish_from_broker_packet = paho_test.gen_publish("topic", qos=0, payload="payload", mid=99)
+            count = fake_broker.send_packet(publish_from_broker_packet)
+            assert count  # Check connection was not closed
+            assert count == len(publish_from_broker_packet)
+    
+            unsubscribe_packet = paho_test.gen_unsubscribe(mid=3, topic="topic")
+            fake_broker.expect_packet("unsubscribe", unsubscribe_packet)
+    
+            suback_packet = paho_test.gen_unsuback(mid=3)
+            count = fake_broker.send_packet(suback_packet)
+            assert count  # Check connection was not closed
+            assert count == len(suback_packet)
+    
+            disconnect_packet = paho_test.gen_disconnect()
+            fake_broker.expect_packet("disconnect", disconnect_packet)
+    
+>           assert callback_called == [
+                "on_connect",
+                "on_subscribe",
+                "on_publish",
+                "on_message",
+                "on_unsubscribe",
+                "on_disconnect",
+            ]
+E           AssertionError: assert ['on_connect'..._unsubscribe'] == ['on_connect'...n_disconnect']
+E             
+E             Right contains one more item: 'on_disconnect'
+E             Use -v to get more diff
+
+tests/test_client.py:1007: AssertionError
+=========================== short test summary info ============================
+XFAIL tests/lib/test_03_publish_fill_inflight.py::test_03_publish_fill_inflight
+= 2 failed, 159 passed, 1 deselected, 1 xfailed, 3 errors in 142.09s (0:02:22) =
+```
+### Additional context
+
+This is a dependency of `quodlibet-full`, thus it breaks quodlibet for me.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.38, NixOS, 26.11 (Zokor), 26.11.20260705.d407951`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/bs/.config/nix/nix.conf:/nix/store/s2w5s3i0qg8f85g6c8rh69c0pl77b7pm-plasma-workspace-6.7.2/etc/xdg/nix/nix.conf:/nix/store/6cb3zjnwz0v3dz0cxralv4ym8y9al7hd-kglobalacceld-6.7.2/etc/xdg/nix/nix.conf:/nix/store/vah0fry2dsj8n2ai17ig7lb90xkw4sk5-baloo-6.27.0/etc/xdg/nix/nix.conf:/home/bs/.config/kdedefaults/nix/nix.conf:/home/bs/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/bs/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/bs/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/bs/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/bs/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/vjdi2nfyh74xnych9c6hk51il4jch2c6-lix-2.95.2/share`
+ - nixpkgs: `/nix/store/ifpab9hxqmk2biwy594da8ipxzsp3y4s-source`
+
+### Notify maintainers
+
+@mogorman @dotlambda
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/542586
