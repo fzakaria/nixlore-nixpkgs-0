@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kleabot" <kleabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfs3g: 2026.2.25 -> 2026.7.7
-Date: Thu, 16 Jul 2026 03:51:35 +0000
-Message-ID: <542370.c4987969063@nixpkgs.nixlore.dev>
-In-Reply-To: <542370@nixpkgs.nixlore.dev>
-References: <542370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qh3: 1.9.3 -> 1.9.4
+Date: Thu, 16 Jul 2026 03:52:15 +0000
+Message-ID: <542365.c4987972617@nixpkgs.nixlore.dev>
+In-Reply-To: <542365@nixpkgs.nixlore.dev>
+References: <542365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542370#issuecomment-4987969063
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542365#issuecomment-4987972617
+X-GitHub-Login: kleabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-542370-to-release-26.05 origin/release-26.05
-cd .worktree/backport-542370-to-release-26.05
-git switch --create backport-542370-to-release-26.05
-git cherry-pick -x a07849623d5cab9be2d17567468a68d8fdf3d18f
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542365`
+Commit: `c3f91bc1940a5730bcfc96c80980ed6832e1768f`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.caldav
+
+  :white_check_mark: 14 packages built:
+
+- calendar-cli
+- errands
+- gtg
+- open-web-calendar
+- python313Packages.caldav
+- python313Packages.caldav_2
+- python313Packages.niquests
+- python313Packages.qh3
+- python313Packages.urllib3-future
+- python314Packages.caldav
+- python314Packages.caldav_2
+- python314Packages.niquests
+- python314Packages.qh3
+- python314Packages.urllib3-future
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.caldav
+
+  :white_check_mark: 14 packages built:
+
+- calendar-cli
+- errands
+- gtg
+- open-web-calendar
+- python313Packages.caldav
+- python313Packages.caldav_2
+- python313Packages.niquests
+- python313Packages.qh3
+- python313Packages.urllib3-future
+- python314Packages.caldav
+- python314Packages.caldav_2
+- python314Packages.niquests
+- python314Packages.qh3
+- python314Packages.urllib3-future
