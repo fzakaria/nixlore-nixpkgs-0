@@ -1,85 +1,47 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo: 15.0.5 -> 16.0.0
-Date: Thu, 16 Jul 2026 14:27:36 +0000
-Message-ID: <542602.patch.0adb880252b7@nixpkgs.nixlore.dev>
-In-Reply-To: <542602@nixpkgs.nixlore.dev>
-References: <542602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python314Packages.flash-attn: remove psutil from setup_requires as we do not require it because we set MAX_JOBS
+Date: Thu, 16 Jul 2026 14:29:03 +0000
+Message-ID: <542603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542602/commits/0adb880252b7e4980c20f73fa036f1e08660f10d
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542603
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo/generic.nix |  4 ++++
- pkgs/by-name/fo/forgejo/lts.nix     | 12 +++++++++++-
- pkgs/by-name/fo/forgejo/package.nix |  8 ++++----
- 3 files changed, 19 insertions(+), 5 deletions(-)
- mode change 120000 => 100644 pkgs/by-name/fo/forgejo/lts.nix
+## Things done
 
-diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-index 413b070c3143..bde1ea175c6b 100644
---- a/pkgs/by-name/fo/forgejo/generic.nix
-+++ b/pkgs/by-name/fo/forgejo/generic.nix
-@@ -116,6 +116,9 @@ buildGoModule rec {
- 
-     # TestRunHookPrePostReceive (cmd/hook_test.go) needs .git to pass
-     git init
-+
-+    # Introduced in v16 Makefile
-+    export GITEA_ROOT="$PWD"
-   '';
- 
-   checkFlags =
-@@ -124,6 +127,7 @@ buildGoModule rec {
-         "TestPassword" # requires network: api.pwnedpasswords.com
-         "TestCaptcha" # requires network: hcaptcha.com
-         "TestDNSUpdate" # requires network: release.forgejo.org
-+        "TestMigrateRepository" # requires network: codeberg.org
-         "TestMigrateWhiteBlocklist" # requires network: gitlab.com (DNS)
-         "TestURLAllowedSSH/Pushmirror_URL" # requires network git.gay (DNS)
-         "TestBleveDeleteIssue" # Known Flake-y https://github.com/NixOS/nixpkgs/issues/509878
-diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-deleted file mode 120000
-index 8d225ed3269a..000000000000
---- a/pkgs/by-name/fo/forgejo/lts.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--package.nix
-\ No newline at end of file
-diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-new file mode 100644
-index 000000000000..474e72baff85
---- /dev/null
-+++ b/pkgs/by-name/fo/forgejo/lts.nix
-@@ -0,0 +1,11 @@
-+import ./generic.nix {
-+  version = "15.0.5";
-+  hash = "sha256-S+x/YEfQrYIzHLnZ7LDLnkMYVN3TajwS7SHydM8uMPQ=";
-+  npmDepsHash = "sha256-BZSYjEsjUqMYWu3EUP+K35hqSOniv8Y6ek5bEC2vTPg=";
-+  vendorHash = "sha256-00QiJ8W76FdG96fmsIRLkaYlMQTZoIRmRd/qYGyPuig=";
-+  lts = true;
-+  nixUpdateExtraArgs = [
-+    "--override-filename"
-+    "pkgs/by-name/fo/forgejo/package.nix"
-+  ];
-+}
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 474e72baff85..b70dd721a619 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
--  version = "15.0.5";
--  hash = "sha256-S+x/YEfQrYIzHLnZ7LDLnkMYVN3TajwS7SHydM8uMPQ=";
--  npmDepsHash = "sha256-BZSYjEsjUqMYWu3EUP+K35hqSOniv8Y6ek5bEC2vTPg=";
--  vendorHash = "sha256-00QiJ8W76FdG96fmsIRLkaYlMQTZoIRmRd/qYGyPuig=";
-+  version = "16.0.0";
-+  hash = "sha256-BZawFbrtcxftX4/Yk32aoVRQ6Kg+k1FhN9IoH6dxvVY=";
-+  npmDepsHash = "sha256-UhivpUqNJvc3zHxdRVAWT9x68jG1KnQa8yS4KkL2W5g=";
-+  vendorHash = "sha256-cb6f7ZX3pG95EEZotGXn6+YUJN59SFNVHFTejFJ6y28=";
-   lts = true;
-   nixUpdateExtraArgs = [
-     "--override-filename"
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542603
+base-commit: e39469a77fdbbdcf61640aa9a2812342360a831e
