@@ -1,26 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Thu, 16 Jul 2026 13:04:17 +0000
-Message-ID: <541746.rc3595637706@nixpkgs.nixlore.dev>
-In-Reply-To: <541746.rc3594162357@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev> <541746.rc3594162357@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 13:11:58 +0000
+Message-ID: <541746.rc3595699114@nixpkgs.nixlore.dev>
+In-Reply-To: <541746.patch.5c0ea6b2d536@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev> <541746.patch.5c0ea6b2d536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3595637706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#discussion_r3595699114
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-> @@ -275,7 +275,12 @@ buildPythonPackage (finalAttrs: {
->          bench.testPaths = [ ];
->          bpd = { };
->          bpm.testPaths = [ ];
-> -        bpsync.testPaths = [ ];
-> +        bpsync = {
-> +          # The plugin is non-functional because the Beatport API it uses has
-> +          # been retired. See https://github.com/beetbox/beets/issues/3862.
-> +          singlePluginTest = false;
+> @@ -497,7 +519,75 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +            '';
+> +          }
+> +        )
+> +        (
+> +          # Deprecated plugins are not useful regression targets. Other
+> +          # non-functional plugins can explicitly opt out as well.
+> +          lib.filterAttrs (
+> +            _: pluginAttrs: !(pluginAttrs.deprecated or false) && (pluginAttrs.singlePluginTest or true)
 
-@staticdev Please remove this `singlePluginTest = false` 🙏 .
+@staticdev as I said earlier, I don't see a reason to support a boolean `singlePluginTest`.
