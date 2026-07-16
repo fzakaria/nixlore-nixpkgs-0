@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] luaPackages.luarocks-build-treesitter-parser: 6.0.2-1 -> 6.1.1-1
-Date: Thu, 16 Jul 2026 15:26:23 +0000
-Message-ID: <542623.patch.ecbc12c408a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] luaPackages.neotest: 5.19.0-1 -> 5.19.2-1
+Date: Thu, 16 Jul 2026 15:26:24 +0000
+Message-ID: <542623.patch.5b94d39771b2@nixpkgs.nixlore.dev>
 In-Reply-To: <542623@nixpkgs.nixlore.dev>
 References: <542623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542623/commits/ecbc12c408a585d32e258af16253a49c36077b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542623/commits/5b94d39771b2eede9dfe235afa760848e7941ec5
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 3121768da02a..8b8e40d11c59 100644
+index 8b8e40d11c59..ffb620dfa7de 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -3825,15 +3825,15 @@ final: prev: {
+@@ -5011,15 +5011,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "luarocks-build-treesitter-parser";
--      version = "6.0.2-1";
-+      version = "6.1.1-1";
+       pname = "neotest";
+-      version = "5.19.0-1";
++      version = "5.19.2-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/luarocks-build-treesitter-parser-6.0.2-1.rockspec";
--          sha256 = "0lwz15983gp29smykm3z6blhfd3ah3yi96j0g6di74nkz2kmfqk7";
-+          url = "mirror://luarocks/luarocks-build-treesitter-parser-6.1.1-1.rockspec";
-+          sha256 = "1hijvszf33l0yv1lwvp8187p0gwixr0cmf3ryvsvgcgas0fbb6nl";
+-          url = "mirror://luarocks/neotest-5.19.0-1.rockspec";
+-          sha256 = "1gfxf6v9q19xfn8kyklg2k4mj2fh4w03vyhq0drcmm4901vcvcz1";
++          url = "mirror://luarocks/neotest-5.19.2-1.rockspec";
++          sha256 = "01dlqkl877z7b4rvxbrw56z7804lwdy9k7vzy0zld7lvbhhxi3ha";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/lumen-oss/luarocks-build-treesitter-parser/archive/v6.0.2.zip";
--        sha256 = "17877av310icqrv961ffhq852xx90wnpcxvqnylm476pndi1bf0f";
-+        url = "https://github.com/lumen-oss/luarocks-build-treesitter-parser/archive/v6.1.1.zip";
-+        sha256 = "1fg2fsxwc5qs2ll188s0rmz06gdxzfhwpg5wy6nwlwcg3y6x42ny";
+-        url = "https://github.com/nvim-neotest/neotest/archive/e37147bca240d5b790bb61dc7d13cea214897079.zip";
+-        sha256 = "1pbk3x8yi5hvb275gzz0c8gjykzpam1pcxxlb2l6qr1pzz0kvj7r";
++        url = "https://github.com/nvim-neotest/neotest/archive/4e2cd42c4252ee9d2435571d9adcdbc1d47931fe.zip";
++        sha256 = "01n0fr2k5fqj3xj0gng81d7abjr64b1ad0f0fp5qpc8wxnjk5agj";
        };
  
        disabled = luaOlder "5.1";
