@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bernelius" <bernelius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aio-wattwaechter: init at 1.1.0
-Date: Wed, 15 Jul 2026 22:54:44 +0000
-Message-ID: <540085.merged.1784156084@nixpkgs.nixlore.dev>
-In-Reply-To: <540085@nixpkgs.nixlore.dev>
-References: <540085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] recyclarr: fix dotnetBuild and dotnetInstall race conditions by building single output
+Date: Thu, 16 Jul 2026 17:26:24 +0000
+Message-ID: <540119.c4994750104@nixpkgs.nixlore.dev>
+In-Reply-To: <540119@nixpkgs.nixlore.dev>
+References: <540119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540085
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540119#issuecomment-4994750104
+X-GitHub-Login: bernelius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7af7a5ea1565d22ab0be124a325836a93517c575.
+@josephst Thanks for the review. I applied your suggestions in c604132 — switched to src/Recyclarr.Cli/Recyclarr.Cli.csproj, removed the /m:1 install‑flag workaround, and fixed the version test.
