@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydemumble: 0.0.1 -> 0.1.2
-Date: Thu, 16 Jul 2026 12:58:36 +0000
-Message-ID: <542322.merged.1784206716@nixpkgs.nixlore.dev>
-In-Reply-To: <542322@nixpkgs.nixlore.dev>
-References: <542322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsx: 4.23.0 -> 4.23.1
+Date: Thu, 16 Jul 2026 13:04:09 +0000
+Message-ID: <542207.merged.1784207049@nixpkgs.nixlore.dev>
+In-Reply-To: <542207@nixpkgs.nixlore.dev>
+References: <542207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542322
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e14eb1602fd12c8a135dbdc74b5201088afee152.
+Merged into master as f2827160d29441b5984b631f9fe18e3dcea9d90a.
