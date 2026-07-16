@@ -1,22 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mozphab: 1.9.0 -> 2.15.3, adopt
-Date: Thu, 16 Jul 2026 18:05:45 +0000
-Message-ID: <541224.r4716438875@nixpkgs.nixlore.dev>
-In-Reply-To: <541224@nixpkgs.nixlore.dev>
-References: <541224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: disable ntl threading on darwin
+Date: Thu, 16 Jul 2026 18:18:03 +0000
+Message-ID: <541155.c4995196353@nixpkgs.nixlore.dev>
+In-Reply-To: <541155@nixpkgs.nixlore.dev>
+References: <541155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541224#pullrequestreview-4716438875
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541155#issuecomment-4995196353
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 154 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto c1191de36517814c364744fd376fcf44aebc0354 fd40dc70a9554de4370b6d5d08b858f7c4e49e30
-  git push --force-with-lease
-  ```
+> The first version of the PR scoped the threading=off to the darwin+aarch64 which cannot otherwise build sage. I have not verified how things stand on Linux but can put some work toward that. If the build is OK on Linux we can consider scoping the fix back to darwin.
+
+Sage currently builds on x86-64_linux. If you're OK with scoping the fix to Darwin, I don't think you need to test it on x86_64-linux.
