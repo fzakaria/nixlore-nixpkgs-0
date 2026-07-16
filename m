@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dolphin: 0-unstable-2026-06-28 -> 0-unstable-2026-07-12
-Date: Thu, 16 Jul 2026 01:55:19 +0000
-Message-ID: <542433.patch.cfb5c7c7d6da@nixpkgs.nixlore.dev>
-In-Reply-To: <542433@nixpkgs.nixlore.dev>
-References: <542433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.92.139 -> 1.92.140
+Date: Thu, 16 Jul 2026 01:59:41 +0000
+Message-ID: <542434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542433/commits/cfb5c7c7d6da9f95b7e3e1c7e6953fcb23af56f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542434
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/dolphin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://community.brave.app/t/release-channel-1-92-140/655684
 
-diff --git a/pkgs/applications/emulators/libretro/cores/dolphin.nix b/pkgs/applications/emulators/libretro/cores/dolphin.nix
-index 3975f8f5e6fc..3b96117dcb04 100644
---- a/pkgs/applications/emulators/libretro/cores/dolphin.nix
-+++ b/pkgs/applications/emulators/libretro/cores/dolphin.nix
-@@ -20,13 +20,13 @@
- }:
- mkLibretroCore {
-   core = "dolphin";
--  version = "0-unstable-2026-06-28";
-+  version = "0-unstable-2026-07-12";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "dolphin";
--    rev = "894fdda35688f3ac33c680ef6fe17ce965a16bf1";
--    hash = "sha256-Dkvv8EgQjLjyt0muSVF0Cnex/3xUcZXvWTzgUw61Sv0=";
-+    rev = "0b766a68cc835775b3216500bb9af2f5d4602b12";
-+    hash = "sha256-JaUiDc4/vEWjEXe6H9+i6pft2DTsl5my5wyFmtbjdR0=";
-     fetchSubmodules = true;
-   };
- 
+Tested on nixos-unstable. No issues.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542434
+base-commit: 3f3e05db7c727a56b92c2f73495e3f13e5593637
