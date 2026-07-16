@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.11.0 -> 11.13.0
-Date: Thu, 16 Jul 2026 22:28:20 +0000
-Message-ID: <541992.closed.1784240900@nixpkgs.nixlore.dev>
-In-Reply-To: <541992@nixpkgs.nixlore.dev>
-References: <541992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.7.9 -> 3.7.11
+Date: Thu, 16 Jul 2026 22:39:59 +0000
+Message-ID: <541634.c4997276661@nixpkgs.nixlore.dev>
+In-Reply-To: <541634@nixpkgs.nixlore.dev>
+References: <541634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541992
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541634#issuecomment-4997276661
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
