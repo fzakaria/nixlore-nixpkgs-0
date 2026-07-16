@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x: 0-unstable-2026-07-05 -> 0-unstable-2026-07-13
-Date: Thu, 16 Jul 2026 13:34:14 +0000
-Message-ID: <542578.patch.a4a3c6d2dfa3@nixpkgs.nixlore.dev>
-In-Reply-To: <542578@nixpkgs.nixlore.dev>
-References: <542578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] music-assistant-desktop: 0.5.7 -> 0.5.9
+Date: Thu, 16 Jul 2026 13:37:11 +0000
+Message-ID: <542579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542578/commits/a4a3c6d2dfa34cb40a1b6f626c3d376392104813
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542579
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/music-assistant/desktop-app/compare/0.5.7...0.5.9
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x.nix b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-index aee94c8e128b..ac4657b975c3 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "snes9x";
--  version = "0-unstable-2026-07-05";
-+  version = "0-unstable-2026-07-13";
- 
-   src = fetchFromGitHub {
-     owner = "snes9xgit";
-     repo = "snes9x";
--    rev = "51ef0275df25fc6347d241e3b5325b52b6e96582";
--    hash = "sha256-+f6u8VUHNLI9pb2AFLyEoGQtGzNIkeWS2wvF9PYDIm8=";
-+    rev = "b5cc7651f9fc02189cb51b5a43848877db5aec42";
-+    hash = "sha256-htwL5m49J+ku7h79Eu4y74LKiHkbL3UE3+LAXE52ZY8=";
-   };
- 
-   makefile = "Makefile";
+Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.5.9
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542579
+base-commit: a62f3383c378508ba9f5dc86d4ed9bd85783ab0f
