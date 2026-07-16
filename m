@@ -1,97 +1,124 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.fasttransform: init at 0.0.2
-Date: Thu, 16 Jul 2026 21:27:47 +0000
-Message-ID: <542716.patch.391c0a2c09d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.fastai: 2.8.6 -> 2.8.7
+Date: Thu, 16 Jul 2026 21:27:48 +0000
+Message-ID: <542716.patch.6c8de6f8b208@nixpkgs.nixlore.dev>
 In-Reply-To: <542716@nixpkgs.nixlore.dev>
 References: <542716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542716/commits/391c0a2c09d0c8ae945287689e984a607c77e71f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542716/commits/6c8de6f8b208257e05dd6a4a85f9190c54bfa2ec
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/fastai/fastai/blob/2.8.7/CHANGELOG.md
 ---
- .../python-modules/fasttransform/default.nix  | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/fasttransform/default.nix
+ .../python-modules/fastai/default.nix         | 67 +++++++++++++------
+ 1 file changed, 47 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fasttransform/default.nix b/pkgs/development/python-modules/fasttransform/default.nix
-new file mode 100644
-index 000000000000..fb173c6beaa9
---- /dev/null
-+++ b/pkgs/development/python-modules/fasttransform/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
+diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
+index 95098b61e44f..d1c56ae43b0a 100644
+--- a/pkgs/development/python-modules/fastai/default.nix
++++ b/pkgs/development/python-modules/fastai/default.nix
+@@ -1,53 +1,80 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  fastprogress,
 +  fetchFromGitHub,
 +
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
-+  fastcore,
-+  numpy,
++  cloudpickle,
+   fastcore,
+   fastdownload,
+-  torchvision,
++  fastprogress,
++  fasttransform,
+   matplotlib,
++  packaging,
++  pandas,
+   pillow,
 +  plum-dispatch,
-+}:
-+
++  pyyaml,
++  requests,
+   scikit-learn,
+   scipy,
+   spacy,
+-  pandas,
+-  requests,
++  torch,
++  torchvision,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "fasttransform";
-+  version = "0.0.2";
+   pname = "fastai";
+-  version = "2.8.6";
+-  format = "setuptools";
++  version = "2.8.7";
 +  pyproject = true;
 +  __structuredAttrs = true;
-+
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-eZW96Upogr6qws6lD8eX2kywuBmTXsbG7vaQKLwx9y8=";
 +  src = fetchFromGitHub {
-+    owner = "AnswerDotAI";
-+    repo = "fasttransform";
++    owner = "fastai";
++    repo = "fastai";
 +    tag = finalAttrs.version;
-+    hash = "sha256-d41645xOXkFv4rjFBfOXepYHGbYiCbHN2O30aePVVxM=";
-+  };
-+
-+  # pkg_resources used to come with setuptools but was removed
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail \
-+        "from pkg_resources import parse_version" \
-+        "from packaging.version import parse as parse_version"
-+  '';
-+
++    hash = "sha256-qjBVqSVQV+v1Uc95Tz8NyLkKwCLdG+R7MkH+CugzY1Q=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    fastprogress
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
-+    fastcore
-+    numpy
++    cloudpickle
+     fastcore
+     fastdownload
+-    torchvision
++    fastprogress
++    fasttransform
+     matplotlib
++    packaging
++    pandas
+     pillow
 +    plum-dispatch
-+  ];
-+
-+  pythonImportsCheck = [ "fasttransform" ];
-+
-+  # No tests
++    pyyaml
++    requests
+     scikit-learn
+     scipy
+     spacy
+-    pandas
+-    requests
++    torch
++    torchvision
+   ];
+ 
+-  doCheck = false;
+   pythonImportsCheck = [ "fastai" ];
+ 
++  # Tests fail at collection with:
++  #   fixture 'f' not found
 +  doCheck = false;
 +
-+  meta = {
-+    description = "Main building block of data pipelines in fastai";
-+    homepage = "https://github.com/AnswerDotAI/fasttransform";
-+    changelog = "https://github.com/AnswerDotAI/fasttransform/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
+   meta = {
+-    homepage = "https://github.com/fastai/fastai";
+     description = "Fastai deep learning library";
++    homepage = "https://github.com/fastai/fastai";
+     mainProgram = "configure_accelerate";
+-    changelog = "https://github.com/fastai/fastai/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/fastai/fastai/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ rxiao ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b53b02eb570..5f9ae6fc14f0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5900,6 +5900,8 @@ self: super: with self; {
- 
-   fasttext = callPackage ../development/python-modules/fasttext { };
- 
-+  fasttransform = callPackage ../development/python-modules/fasttransform { };
-+
-   fastuuid = callPackage ../development/python-modules/fastuuid { };
- 
-   faust-cchardet = callPackage ../development/python-modules/faust-cchardet { };
