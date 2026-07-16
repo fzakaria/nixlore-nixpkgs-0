@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libgcrypt: fix riscv64-linux build
-Date: Thu, 16 Jul 2026 20:04:51 +0000
-Message-ID: <542694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgcrypt: fix riscv64-linux build
+Date: Thu, 16 Jul 2026 20:04:52 +0000
+Message-ID: <542694.patch.65653a257d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <542694@nixpkgs.nixlore.dev>
+References: <542694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542694/commits/65653a257d7ca0d2f13cbfc0c4267588db5cf19c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542494.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8fca7c698184db77869a41c40609cd9248836727)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542694
-base-commit: 6464c4885eb04f633d75ef0225e33d9d53da7e1e
+ pkgs/by-name/li/libgcrypt/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
+index 08fa5886de73..20f8cad0a141 100644
+--- a/pkgs/by-name/li/libgcrypt/package.nix
++++ b/pkgs/by-name/li/libgcrypt/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   gettext,
+   libgpg-error,
+   enableCapabilities ? false,
+@@ -24,6 +25,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-fOM8JJIiGgQ2+WqFACFenz49y1/SanV81BXnqEO6vV4=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isRiscV64 [
++    # Remove in next release
++    # https://github.com/gpg/libgcrypt/commit/3f684fc6ab3ac98320e245a06b3563ad37ec56f5
++    # zvkned AES corrupts CBC/CFB/CTR/OCB/XTS output on VLEN>128 hardware
++    (fetchpatch {
++      url = "https://github.com/gpg/libgcrypt/commit/3f684fc6ab3ac98320e245a06b3563ad37ec56f5.patch";
++      hash = "sha256-1LSrIwsN0n5IBRDZ+9MJTEjzY+/T6LQO6hX1ke8hSuc=";
++    })
++  ];
++
+   outputs = [
+     "bin"
+     "lib"
