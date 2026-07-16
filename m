@@ -1,40 +1,37 @@
-From: "Alexandru Nechita" <alexandru.italia32@gmail.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aerospace: 0.21.2-Beta -> 0.21.3-Beta
-Date: Thu, 16 Jul 2026 22:22:10 +0000
-Message-ID: <542735.patch.b4f5b4ef7f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <542735@nixpkgs.nixlore.dev>
-References: <542735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.9.2 -> 0.11.1
+Date: Thu, 16 Jul 2026 22:23:20 +0000
+Message-ID: <542701.c4997164286@nixpkgs.nixlore.dev>
+In-Reply-To: <542701@nixpkgs.nixlore.dev>
+References: <542701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542735/commits/b4f5b4ef7f8eb71efac80a712ca1ed9b9580a0fd
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542701#issuecomment-4997164286
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ae/aerospace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
-index 1094fbb0c83d..77de9e2f1100 100644
---- a/pkgs/by-name/ae/aerospace/package.nix
-+++ b/pkgs/by-name/ae/aerospace/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   appName = "AeroSpace.app";
--  version = "0.21.2-Beta";
-+  version = "0.21.3-Beta";
- in
- stdenv.mkDerivation {
-   pname = "aerospace";
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${version}/AeroSpace-v${version}.zip";
--    sha256 = "sha256-+4n9di1NbPs5pttSEHPDzpHinfuSyWSx5CjNA9IOH+Q=";
-+    sha256 = "sha256-JHXtF3IKUbge7z2cMBi4L9IruiByNPCIKugLe4ymvys=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 542701`
+Commit: [`4a20bf4fecdb0216c609b625b2c625f45cb6c1d6`](https://github.com/NixOS/nixpkgs/commit/4a20bf4fecdb0216c609b625b2c625f45cb6c1d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a20bf4fecdb0216c609b625b2c625f45cb6c1d6..pull/542701/head))
+Merge: [`535ad31bd60d2281bd3045c20e7d01b61145f29e`](https://github.com/NixOS/nixpkgs/commit/535ad31bd60d2281bd3045c20e7d01b61145f29e)
+
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/29538072203/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
