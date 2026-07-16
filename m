@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iptvnator: init at 0.22.0
-Date: Thu, 16 Jul 2026 21:51:10 +0000
-Message-ID: <540929.r4717936615@nixpkgs.nixlore.dev>
-In-Reply-To: <540929@nixpkgs.nixlore.dev>
-References: <540929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calibre-web: fix build
+Date: Thu, 16 Jul 2026 22:10:47 +0000
+Message-ID: <540681.r4718068294@nixpkgs.nixlore.dev>
+In-Reply-To: <540681@nixpkgs.nixlore.dev>
+References: <540681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540929#pullrequestreview-4717936615
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540681#pullrequestreview-4718068294
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocking until acknowledgment of contribution guidelines.
+Approved.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
