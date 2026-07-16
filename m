@@ -1,67 +1,66 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ocamlPackages.apronext: init at 1.0.4
-Date: Thu, 16 Jul 2026 17:04:53 +0000
-Message-ID: <542649.patch.4b95f7aeac05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ocamlPackages.picasso: init at 0.4
+Date: Thu, 16 Jul 2026 17:04:54 +0000
+Message-ID: <542649.patch.31d0f341b8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <542649@nixpkgs.nixlore.dev>
 References: <542649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542649/commits/4b95f7aeac0552b22f331ca8e052eba7dcc14abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542649/commits/31d0f341b8b48f37a33b8234853ad6c51bc188b0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5637900bd83807bc2647c2d817183850cff119b4)
+(cherry picked from commit ef4335d4017c0f1dae2837456d6f205bb1c12504)
 ---
- .../ocaml-modules/apronext/default.nix        | 27 +++++++++++++++++++
+ .../ocaml-modules/picasso/default.nix         | 26 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/apronext/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/picasso/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/apronext/default.nix b/pkgs/development/ocaml-modules/apronext/default.nix
+diff --git a/pkgs/development/ocaml-modules/picasso/default.nix b/pkgs/development/ocaml-modules/picasso/default.nix
 new file mode 100644
-index 000000000000..ef85c933378e
+index 000000000000..b67dce0fee10
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/apronext/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/ocaml-modules/picasso/default.nix
+@@ -0,0 +1,26 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildDunePackage,
-+  apron,
++  apronext,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "apronext";
-+  version = "1.0.4";
++  pname = "picasso";
++  version = "0.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "ghilesZ";
-+    repo = "apronext";
-+    rev = "39610de5930e12c8d0156ed2d55fedc220f1e77d";
-+    hash = "sha256-K19hmvyI1RJlKv24VJustDfkGTdrW4PcR8xif/y/giQ=";
++    repo = "picasso";
++    tag = finalAttrs.version;
++    hash = "sha256-VYrN77IVXPdzPV1CNe5N4D2jgrVIHJFMvfRP6cQq/eI=";
 +  };
 +
-+  propagatedBuildInputs = [ apron ];
++  propagatedBuildInputs = [ apronext ];
 +
 +  meta = {
-+    license = lib.licenses.asl20;
-+    homepage = "https://github.com/ghilesZ/apronext";
-+    description = "Extension for the OCaml interface of the apron library";
++    description = "An Abstract element drawing library";
++    license = lib.licenses.lgpl2Plus;
++    homepage = "https://github.com/ghilesZ/picasso";
 +  };
-+
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index d249b9cfbde7..e4f58e1d81ca 100644
+index e4f58e1d81ca..6fcf31360635 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -56,6 +56,8 @@ let
+@@ -1753,6 +1753,8 @@ let
  
-         apron = callPackage ../development/ocaml-modules/apron { };
+         piaf = callPackage ../development/ocaml-modules/piaf { };
  
-+        apronext = callPackage ../development/ocaml-modules/apronext { };
++        picasso = callPackage ../development/ocaml-modules/picasso { };
 +
-         argon2 = callPackage ../development/ocaml-modules/argon2 { };
+         piqi = callPackage ../development/ocaml-modules/piqi { };
  
-         arg-complete = callPackage ../development/ocaml-modules/arg-complete { };
+         piqi-ocaml = callPackage ../development/ocaml-modules/piqi-ocaml { };
