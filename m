@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.27.1 -> 3.29.0
-Date: Thu, 16 Jul 2026 13:24:23 +0000
-Message-ID: <542231.merged.1784208263@nixpkgs.nixlore.dev>
-In-Reply-To: <542231@nixpkgs.nixlore.dev>
-References: <542231@nixpkgs.nixlore.dev>
+Subject: Re: Hydra full disk: cosmic-term build and others were aborted on hydra because of full disk
+Date: Thu, 16 Jul 2026 13:31:09 +0000
+Message-ID: <542551.c4992479093@nixpkgs.nixlore.dev>
+In-Reply-To: <542551@nixpkgs.nixlore.dev>
+References: <542551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542551#issuecomment-4992479093
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b4336cc26acc41a375aea45efb467e4bb91297d.
+Fixed in https://github.com/NixOS/infra/commit/b03f5e332d7d296c742b23696a9c371a91c37747
