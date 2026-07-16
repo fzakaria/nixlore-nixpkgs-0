@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "temidaradev" <temidaradev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.5.0 -> 1.6.0
-Date: Thu, 16 Jul 2026 20:05:44 +0000
-Message-ID: <542628.merged.1784232344@nixpkgs.nixlore.dev>
-In-Reply-To: <542628@nixpkgs.nixlore.dev>
-References: <542628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.9.0 -> 0.10.0
+Date: Thu, 16 Jul 2026 20:05:49 +0000
+Message-ID: <542684.rc3598571018@nixpkgs.nixlore.dev>
+In-Reply-To: <542684.rc3598550591@nixpkgs.nixlore.dev>
+References: <542684@nixpkgs.nixlore.dev> <542684.rc3598550591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542628
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542684#discussion_r3598571018
+X-GitHub-Login: temidaradev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b7a3bfd094b52932b173f1b232e67d1142bab74.
+> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
+> @@ -44,18 +45,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    hash = "sha256-6Un2U9pfUfEHyx7x2zx7hRrAkqd/PbODCOZyb4EcC9o=";
+>    };
+>  
+> -  cargoHash = "sha256-69FjH+cXaqsviDUlAGnkPrvxKVq0w3LXDwgEraoaEGA=";
+> +  cargoHash = "sha256-so8Q2Xx5XRQBB7RvD3muciPIUryW75AN5L98EnXJLMY=";
+>  
+>    env.RUSTY_V8_ARCHIVE = librustyV8;
+> +  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+
+https://github.com/user-attachments/assets/7f7c2e64-46fd-4a53-91e1-044e7c5e1d38
