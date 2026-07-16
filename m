@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] absolute: init at 0.3
-Date: Thu, 16 Jul 2026 17:04:51 +0000
-Message-ID: <542649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.apron: fix propagated inputs
+Date: Thu, 16 Jul 2026 17:04:52 +0000
+Message-ID: <542649.patch.97c430d0b152@nixpkgs.nixlore.dev>
+In-Reply-To: <542649@nixpkgs.nixlore.dev>
+References: <542649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542649/commits/97c430d0b152431fb287fc988cc197b23f5845dc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542141.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 40fd09d2bafc4baa4d14afcbd2c8f872da588c94)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542649
-base-commit: 7a1e585fe51eeff5265ac30c2ca6f2fdf7bd20e2
+ pkgs/development/ocaml-modules/apron/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
+index c329f36bf345..a57e4a1007ef 100644
+--- a/pkgs/development/ocaml-modules/apron/default.nix
++++ b/pkgs/development/ocaml-modules/apron/default.nix
+@@ -31,13 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   buildInputs = [
+     gmp
+-    mpfr
+     ppl
+-    camlidl
+     flint
+     pplite
+   ];
+-  propagatedBuildInputs = [ mlgmpidl ];
++  propagatedBuildInputs = [
++    camlidl
++    mlgmpidl
++    mpfr
++  ];
+ 
+   outputs = [
+     "out"
