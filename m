@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsign: 7.4 -> 7.5
-Date: Thu, 16 Jul 2026 14:26:59 +0000
-Message-ID: <542601.patch.8e28c091025b@nixpkgs.nixlore.dev>
-In-Reply-To: <542601@nixpkgs.nixlore.dev>
-References: <542601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo: 15.0.5 -> 16.0.0
+Date: Thu, 16 Jul 2026 14:27:35 +0000
+Message-ID: <542602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542601/commits/8e28c091025b9544569498648e8914182bdae84c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542602
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/jsign/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Draft while issue with wiki tests is worked out, example errors: https://gist.frodux.org/tebriel/06345c2a410b4a57a4bc63012459bbe5
 
-diff --git a/pkgs/by-name/js/jsign/package.nix b/pkgs/by-name/js/jsign/package.nix
-index 2dfbd3b1a734..f12100177111 100644
---- a/pkgs/by-name/js/jsign/package.nix
-+++ b/pkgs/by-name/js/jsign/package.nix
-@@ -18,13 +18,13 @@ maven.buildMavenPackage rec {
-   pname = "jsign";
-   # For build from non-release, increment version by one and add -SNAPSHOT
-   # e.g. 7.3-SNAPSHOT
--  version = "7.4";
-+  version = "7.5";
- 
-   src = fetchFromGitHub {
-     owner = "ebourg";
-     repo = "jsign";
-     tag = version;
--    hash = "sha256-r19w9k6Iuk6AQGC3l2yu6Ocn740BtE7DjtFLXUdhdw8=";
-+    hash = "sha256-Eg23jy5K4F8pL0qqt7Ut/9NOXR9UfnQD7S7qtX9vAjk=";
-   };
- 
-   mvnHash = "sha256-zxlwb2id8yAw/yxTjD6jyAkPJx9IazrPQYGacQGLEK8=";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542602
+base-commit: 14205d8709103abb7dcd0656cb1005dede302cb3
