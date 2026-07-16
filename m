@@ -1,24 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.twitch-chat: 0-unstable-2026-06-13 -> 0-unstable-2026-07-02
-Date: Thu, 16 Jul 2026 02:34:01 +0000
-Message-ID: <540532.c4987596209@nixpkgs.nixlore.dev>
-In-Reply-To: <540532@nixpkgs.nixlore.dev>
-References: <540532@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation/Feature: Preferred install option for packages
+Date: Thu, 16 Jul 2026 03:45:36 +0000
+Message-ID: <540501.c4987938169@nixpkgs.nixlore.dev>
+In-Reply-To: <540501@nixpkgs.nixlore.dev>
+References: <540501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540532#issuecomment-4987596209
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540501#issuecomment-4987938169
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think it's our own mpv packaging that's questionable, and i think we could fix it too.
-
-`pkgs/by-name/mp/mpv/package.nix` has maintainers as fpletz, SchweGELBin, uninsane and is picked up by the `by-name` importer. meanwhile the scripts are a manual callPackage (which lacks the directory-level import restrictions that allow by-name subtrees to be "safely" delegated, IIUC).
-
-```
-pkgs/top-level/all-packages.nix
-9111:  mpvScripts = callPackage ../by-name/mp/mpv/scripts.nix { };
-```
-
-i think we might want to extract `scripts.nix` out from that directory; let them live under `pkgs/by-name/mp/mpvScripts/` in whatever way by-name expects. maybe add `meta.teams = [ mpv ];` to them all if we want _both_ script maintainers and `mpv` maintainers to have merge permissions. i'll take a look at how other plugin systems (neovim? tree-sitter?) deal with when i have some extra time.
+1. I'm saying "install" because that's what https://search.nixos.org says. I can only speak for my specific case, this is a very broad topic, but "preferred" indeed is only a suggestion. I'm sure someone with enough will can do an unnatural thing and make use of it another way than what I intended. I'm talking about "option" because this repo is strictly NixOS specific. Home Manager or else are out of scope, even though, having metadata for them, especially since the search engine has started showing HM options, would be interesting.
+2. Yes, the attribute should be assigned per package, not per module.
+3. I'm not qualified enough in the NixOS hierarchy to have a strong opinion on this, but an arbitrary string seems the most reasonable option, given that it only needs a check at PR time, and is metadata anyways.
