@@ -1,26 +1,28 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "redvers-ct" <redvers-ct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
-Date: Thu, 16 Jul 2026 14:39:19 +0000
-Message-ID: <541027.rc3596399782@nixpkgs.nixlore.dev>
-In-Reply-To: <541027.rc3595495535@nixpkgs.nixlore.dev>
-References: <541027@nixpkgs.nixlore.dev> <541027.rc3595495535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.64.0 -> 0.67.0
+Date: Thu, 16 Jul 2026 15:38:40 +0000
+Message-ID: <540920.c4993778381@nixpkgs.nixlore.dev>
+In-Reply-To: <540920@nixpkgs.nixlore.dev>
+References: <540920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3596399782
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540920#issuecomment-4993778381
+X-GitHub-Login: redvers-ct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-> @@ -130,6 +139,11 @@ in
->          Restart = "on-failure";
->          RestartSec = 3;
->  
-> +        CacheDirectory = if cfg.useLlamaCppCacheDir then "llama-cpp" else "llama-swap";
-> +        Environment = [
-> +          "LLAMA_CACHE=/var/cache/${config.systemd.services.llama-swap.serviceConfig.CacheDirectory}"
-> +        ];
-> +
+## `nixpkgs-review` result
 
-I changed "llama-cpp" string in the if else condition to `config.systemd.services.llama-cpp.serviceConfig.CacheDirectory` like you intended so if it is changed in llama-cpp it will be referenced correctly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 540920`
+Commit: `eb5eb1919691f0a8ddc2251f1292961d50693c1a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- pony-corral
+- ponyc
