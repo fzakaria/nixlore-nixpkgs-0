@@ -1,53 +1,61 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.mwclient: 0.11.0 -> 0.11.0-unstable-2026-04-08 (and adopt)
-Date: Thu, 16 Jul 2026 22:46:30 +0000
-Message-ID: <542741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mwclient: 0.11.0 -> 0.11.0-unstable-2026-05-15
+Date: Thu, 16 Jul 2026 22:46:31 +0000
+Message-ID: <542741.patch.f4ca7e947eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <542741@nixpkgs.nixlore.dev>
+References: <542741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542741/commits/f4ca7e947eb4a1bcc2a0a243fc084fc74561a40a
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems even though upstream [fixed the issue 2 years ago](https://github.com/mwclient/mwclient/commit/96ca94a17328d5ee3e3ffbe74b5f0d49fd9cb7f6), and seem to be an active project, they don't seem to be making releases, so patch the derivation so checks don't fail.
-
-- Is it a good idea to ask them to make a release, or should we configure the update script to make unstable updates?
-- I have been told to possibly make these changes as a patch instead, what advantages would that have?
-- Why does it need to be in `preCheck`, since when I tried with it in `postPatch` it seemed to fail the test.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542741
-base-commit: cea36e02ecb5f4473b85dfdb9653978346e418fc
+ .../development/python-modules/mwclient/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
+index 9603f172bc76..5a8442963d60 100644
+--- a/pkgs/development/python-modules/mwclient/default.nix
++++ b/pkgs/development/python-modules/mwclient/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   mock,
+   pytest-cov-stub,
+   pytestCheckHook,
+@@ -12,15 +13,15 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.11.0";
++  version = "0.11.0-unstable-2026-05-15";
+   pname = "mwclient";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mwclient";
+     repo = "mwclient";
+-    tag = "v${version}";
+-    sha256 = "sha256-qnWVQEG1Ri0z4RYmmG/fxYrlIFFf/6PnP5Dnv0cZb5I=";
++    rev = "87113730b1f41d8160057621bfd90ad88428f602";
++    sha256 = "sha256-R2erz4oo6111haxlc9zhpgWhihFjMT2Mg/kdWERzcp4=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -29,6 +30,10 @@ buildPythonPackage rec {
+     six
+   ];
+ 
++  build-system = [
++    hatchling
++  ];
++
+   nativeCheckInputs = [
+     mock
+     pytest-cov-stub
