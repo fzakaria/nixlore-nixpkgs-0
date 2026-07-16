@@ -1,15 +1,15 @@
-From: "thesuperRL" <thesuperRL@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 26.06 -> 26.07
-Date: Thu, 16 Jul 2026 20:42:03 +0000
-Message-ID: <542589.c4996393559@nixpkgs.nixlore.dev>
-In-Reply-To: <542589@nixpkgs.nixlore.dev>
-References: <542589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotatui: 0.40.1 -> 0.40.2
+Date: Thu, 16 Jul 2026 20:43:30 +0000
+Message-ID: <542678.merged.1784234610@nixpkgs.nixlore.dev>
+In-Reply-To: <542678@nixpkgs.nixlore.dev>
+References: <542678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542589#issuecomment-4996393559
-X-GitHub-Login: thesuperRL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry that was an incorrect run, will run again with correct settings now
+Merged into master as 7a6b215210de33b1a12c93b90b299a2e9b68218c.
