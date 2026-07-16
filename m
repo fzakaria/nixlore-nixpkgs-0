@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python314Packages.paho-mqtt
-Date: Thu, 16 Jul 2026 17:49:47 +0000
-Message-ID: <542586.c4994955815@nixpkgs.nixlore.dev>
-In-Reply-To: <542586@nixpkgs.nixlore.dev>
-References: <542586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.5.0 -> 2.5.4
+Date: Thu, 16 Jul 2026 17:52:28 +0000
+Message-ID: <542660.merged.1784224348@nixpkgs.nixlore.dev>
+In-Reply-To: <542660@nixpkgs.nixlore.dev>
+References: <542660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542586#issuecomment-4994955815
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542660
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In OP's case this would be
-
-* `ERROR at teardown of test_03_publish_helper_qos0`
-* `ERROR at teardown of test_03_publish_helper_qos0_v5`
-* `ERROR at teardown of test_08_ssl_fake_cacert`
-* `TestCompatibility.test_callback_v1_mqtt3[unix]`
-* `TestCompatibility.test_callback_v2_mqtt3[tcp]`
+Merged into master as 19dbec5c524067f32cd40e2bde0a1c7f1c9bd24f.
