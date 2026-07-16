@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.5.0 -> 1.6.0
-Date: Thu, 16 Jul 2026 19:59:51 +0000
-Message-ID: <542628.r4717242789@nixpkgs.nixlore.dev>
-In-Reply-To: <542628@nixpkgs.nixlore.dev>
-References: <542628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.12.1 -> 2.12.3
+Date: Thu, 16 Jul 2026 20:00:21 +0000
+Message-ID: <542630.r4717246394@nixpkgs.nixlore.dev>
+In-Reply-To: <542630@nixpkgs.nixlore.dev>
+References: <542630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542628#pullrequestreview-4717242789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542630#pullrequestreview-4717246394
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
