@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefly-iii: 6.6.3 -> 6.6.6
-Date: Thu, 16 Jul 2026 06:48:18 +0000
-Message-ID: <542481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefly-iii: 6.6.3 -> 6.6.6
+Date: Thu, 16 Jul 2026 06:48:19 +0000
+Message-ID: <542481.patch.dffa348a1d39@nixpkgs.nixlore.dev>
+In-Reply-To: <542481@nixpkgs.nixlore.dev>
+References: <542481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542481/commits/dffa348a1d39306ad2e633bd689af77a0b17ffed
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/firefly-iii/firefly-iii/releases/tag/v6.6.6
 Diff: https://github.com/firefly-iii/firefly-iii/compare/v6.6.3...v6.6.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542481
-base-commit: 0b70dd4a2ccf6b04ffde6a2d1b4a72f2604b9025
+ pkgs/by-name/fi/firefly-iii/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index ea54f90bc1aa..82f9ef9be386 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -13,13 +13,13 @@
+ }:
+ let
+   php = php85;
+-  version = "6.6.3";
++  version = "6.6.6";
+ 
+   # Release tarball contains translations downloaded from crowdin
+   releaseTarball = fetchzip {
+     url = "https://github.com/firefly-iii/firefly-iii/releases/download/v${version}/FireflyIII-v${version}.tar.gz";
+     stripRoot = false;
+-    hash = "sha256-vPuLCjU8MzV5odoDl9QQXj4kKnT6QBSAPwvekMxJtEM=";
++    hash = "sha256-ejXSfrsmHfbR5KpVo9VxXEsJWZ2ejS55JPl9P/6QzH8=";
+   };
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "firefly-iii";
+     repo = "firefly-iii";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MPBWurmtaIaKHRLf4TPCdgTVWRZ0JdZ0Ix2N7d80s8c=";
++    hash = "sha256-OfdMx0qiEszFRsgZlF7KILLNA+XBzcD4c2oWIzdIGfk=";
+   };
+ 
+   buildInputs = [ php ];
+@@ -48,13 +48,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname src version;
+     composerStrictValidation = true;
+     strictDeps = true;
+-    vendorHash = "sha256-qjMDZbPpyTkKxvZhgNERe2ZuRFj7LmRW7XZoeezizbk=";
++    vendorHash = "sha256-pdgXnNTE3iQ/v6t23nc7FojvVbB74W1AhiP7Z1XACUA=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-QlLFhrD94mpfoe9mmCVmem9E4oPsLAGMMf+MbI/5Vx0=";
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    hash = "sha256-7RvuwFI7NrPwjkS0Lz56ItcHAPt2Sp3iarod+FrNon0=";
+   };
+ 
+   preInstall = ''
