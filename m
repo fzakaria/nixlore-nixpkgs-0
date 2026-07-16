@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scdl: 3.0.6 -> 3.0.7
-Date: Thu, 16 Jul 2026 19:18:32 +0000
-Message-ID: <542478.r4716965885@nixpkgs.nixlore.dev>
-In-Reply-To: <542478@nixpkgs.nixlore.dev>
-References: <542478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookworm: fix version scheme
+Date: Thu, 16 Jul 2026 19:19:07 +0000
+Message-ID: <542412.c4995713589@nixpkgs.nixlore.dev>
+In-Reply-To: <542412@nixpkgs.nixlore.dev>
+References: <542412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542478#pullrequestreview-4716965885
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542412#issuecomment-4995713589
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Whoops XD
