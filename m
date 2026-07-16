@@ -1,17 +1,27 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
-Date: Thu, 16 Jul 2026 17:10:58 +0000
-Message-ID: <542647.c4994617488@nixpkgs.nixlore.dev>
-In-Reply-To: <542647@nixpkgs.nixlore.dev>
-References: <542647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.8.5 -> 0.8.7
+Date: Thu, 16 Jul 2026 17:14:22 +0000
+Message-ID: <542567.c4994645734@nixpkgs.nixlore.dev>
+In-Reply-To: <542567@nixpkgs.nixlore.dev>
+References: <542567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647#issuecomment-4994617488
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542567#issuecomment-4994645734
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am in the loop and review everything I push. Leaving the "Co-Authored-By" for transparency. 
+## `nixpkgs-review` result
 
-This is the rocq equivalent of the `lean-lsp-mcp` I already maintain.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542567`
+Commit: `56ef6c77f4fae27ac66d55e64aa489d12ef13469`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-llvm-cov
