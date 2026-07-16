@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: handbrake
-Date: Thu, 16 Jul 2026 17:14:05 +0000
-Message-ID: <540400.closed.1784222045@nixpkgs.nixlore.dev>
-In-Reply-To: <540400@nixpkgs.nixlore.dev>
-References: <540400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woxi: init at 0.2.0
+Date: Thu, 16 Jul 2026 17:55:17 +0000
+Message-ID: <540375.c4995002059@nixpkgs.nixlore.dev>
+In-Reply-To: <540375@nixpkgs.nixlore.dev>
+References: <540375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540400
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540375#issuecomment-4995002059
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Well, v0.2 came out. I'm bumping the version.
