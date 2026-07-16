@@ -1,37 +1,27 @@
-From: "kilianar" <mail@kilianar.de>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.85.0 -> 0.86.0
-Date: Thu, 16 Jul 2026 11:50:03 +0000
-Message-ID: <542546.patch.c54e280b62ab@nixpkgs.nixlore.dev>
-In-Reply-To: <542546@nixpkgs.nixlore.dev>
-References: <542546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.yoshi47.selection-path-copier: 1.5.0 -> 1.6.0
+Date: Thu, 16 Jul 2026 11:51:04 +0000
+Message-ID: <542522.c4991481185@nixpkgs.nixlore.dev>
+In-Reply-To: <542522@nixpkgs.nixlore.dev>
+References: <542522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542546/commits/c54e280b62ab406cfeb817d904e8589f42090400
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542522#issuecomment-4991481185
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/portfolio-performance/portfolio/releases/tag/0.86.0
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index 0c97af0837db..a6f456284a49 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -48,11 +48,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.85.0";
-+  version = "0.86.0";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-DXRRN2kCVW9ISF/IcLPkPHGXSQ7aHynQj3zh7czSWhI=";
-+    hash = "sha256-7qSWHlHKIzqHO5iCbi+y0+u7OoIC9tUYL1e0mpAHAWM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542522`
+Commit: `ec074b03336784bb5dc91bef6255e872a768ae7f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.yoshi47.selection-path-copier
