@@ -1,39 +1,39 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginxMainline: 1.31.2 -> 1.31.3
-Date: Thu, 16 Jul 2026 07:17:44 +0000
-Message-ID: <542489.patch.235ce217a8be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nginxStable: 1.30.3 -> 1.30.4
+Date: Thu, 16 Jul 2026 07:17:45 +0000
+Message-ID: <542489.patch.780f6631f37e@nixpkgs.nixlore.dev>
 In-Reply-To: <542489@nixpkgs.nixlore.dev>
 References: <542489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542489/commits/235ce217a8be9b2c74c3cbe49412856829052e1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542489/commits/780f6631f37eea608471761cb4b2a65744d9e5b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nginx/nginx/releases/tag/release-1.31.3
+https://github.com/nginx/nginx/releases/tag/release-1.30.4
 
 fixes:
 - CVE-2026-42533
 - CVE-2026-60005
 - CVE-2026-56434
 
-(cherry picked from commit 16d3d4fb6d7b194b01ac1091448a3f2174f7d236)
+(cherry picked from commit 94585324b29e23372861ab40d0aa79e661ffcae4)
 ---
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index ffdd1b43b0f5..6ebaf7704ae6 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index c67b76e64573..68a9d225a8d7 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
 @@ -1,6 +1,6 @@
  { callPackage, ... }@args:
  
  callPackage ./generic.nix args {
--  version = "1.31.2";
--  hash = "sha256-ryqVfEHaY23cT4g+RSPG0UC0eE285CAAw2SuUJKqRzw=";
-+  version = "1.31.3";
-+  hash = "sha256-p2V8UIEcLZLZiVOV6Lhz72A5gULE2yHrZHgRw49t1SU=";
+-  version = "1.30.3";
+-  hash = "sha256-5YI9xvRWEJk975Pr9s/OaCZK9JWMd+h0t9IPNwkAG48=";
++  version = "1.30.4";
++  hash = "sha256-QmHckOnkfBxAQSdumqo9SOvi5mT3KOFPqVrmxn1XoIs=";
  }
