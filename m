@@ -1,49 +1,162 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitburner: init at 3.0.2
-Date: Thu, 16 Jul 2026 18:58:43 +0000
-Message-ID: <542677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitburner: init at 3.0.2
+Date: Thu, 16 Jul 2026 18:58:44 +0000
+Message-ID: <542677.patch.4cbcc2fba9c2@nixpkgs.nixlore.dev>
+In-Reply-To: <542677@nixpkgs.nixlore.dev>
+References: <542677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542677/commits/4cbcc2fba9c2500e338343af38d068d3443c69f3
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bitburner-official/bitburner-src
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542677
-base-commit: 3343443227eab3d6adcd156a303c970279fd3fcb
+ pkgs/by-name/bi/bitburner/electron.nix |  27 +++++++
+ pkgs/by-name/bi/bitburner/package.nix  | 102 +++++++++++++++++++++++++
+ 2 files changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bitburner/electron.nix
+ create mode 100644 pkgs/by-name/bi/bitburner/package.nix
+
+diff --git a/pkgs/by-name/bi/bitburner/electron.nix b/pkgs/by-name/bi/bitburner/electron.nix
+new file mode 100644
+index 000000000000..72c5750d5fe8
+--- /dev/null
++++ b/pkgs/by-name/bi/bitburner/electron.nix
+@@ -0,0 +1,27 @@
++{
++  src,
++  version,
++
++  buildNpmPackage,
++}:
++
++buildNpmPackage (_finalAttrs: {
++  pname = "bitburner-electron";
++  inherit version;
++
++  src = src + "/electron";
++  npmDepsHash = "sha256-YUeDgOydk5hISNdlanfec7KfUxSQB4czeNE3PBMVKCk=";
++
++  __structuredAttrs = true;
++
++  dontNpmBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp -r . $out
++
++    runHook postInstall
++  '';
++})
+diff --git a/pkgs/by-name/bi/bitburner/package.nix b/pkgs/by-name/bi/bitburner/package.nix
+new file mode 100644
+index 000000000000..56aaec26d928
+--- /dev/null
++++ b/pkgs/by-name/bi/bitburner/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  buildNpmPackage,
++  callPackage,
++  copyDesktopItems,
++  electron,
++  fetchFromGitHub,
++  makeDesktopItem,
++  makeWrapper,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "bitburner";
++  version = "3.0.2";
++
++  src = fetchFromGitHub {
++    owner = "bitburner-official";
++    repo = "bitburner-src";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dknZU/zwnE3GyBzYv8yN+PXVGe/D5LxBp8IeJ6zHRI8=";
++  };
++
++  npmDepsHash = "sha256-JCN64MOSp6sgaL8sDCTWY7rf4ekUJ6LFPW8/nYkrHpM=";
++
++  __structuredAttrs = true;
++
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  postPatch = ''
++    substituteInPlace webpack.config.js \
++      --replace-fail 'require("child_process").execSync("git rev-parse --short HEAD").toString().trim();' '"${finalAttrs.src.tag}"'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/bitburner
++    cp -r .app/* $out/share/bitburner
++    cp -r ${finalAttrs.passthru.electron}/* $out/share/bitburner
++
++    makeWrapper ${lib.getExe electron} $out/bin/bitburner \
++      --add-flags $out/share/bitburner \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --inherit-argv0
++
++    for size in 16 32 192 512; do
++      install -Dm644 dist/favicon-''${size}x''${size}.png \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/bitburner.png
++    done
++    install -Dm644 assets/Steam/logo.svg $out/share/icons/hicolor/scalable/apps/bitburner.svg
++
++    runHook postInstall
++  '';
++
++  # Upstream ships no desktop entry
++  desktopItems = [
++    (makeDesktopItem {
++      name = finalAttrs.pname;
++      desktopName = "Bitburner";
++      genericName = "Programming incremental game";
++      exec = finalAttrs.meta.mainProgram;
++      terminal = false;
++      type = "Application";
++      icon = "bitburner";
++      comment = finalAttrs.meta.description;
++      categories = [ "Game" ];
++    })
++  ];
++
++  passthru = {
++    electron = callPackage ./electron.nix { inherit (finalAttrs) src version; };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "electron"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Programming-based incremental game that revolves around hacking and cyberpunk themes";
++    homepage = "https://github.com/bitburner-official/bitburner-src";
++    changelog = "https://github.com/bitburner-official/bitburner-src/releases/tag/${finalAttrs.src.tag}";
++    license =
++      with lib.licenses;
++      AND [
++        asl20
++        commons-clause
++      ];
++    maintainers = with lib.maintainers; [ ilkecan ];
++    platforms = lib.platforms.linux;
++    mainProgram = "bitburner";
++  };
++})
