@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tokyo-night-tmux: 1.6.6 -> 1.8.1
-Date: Thu, 16 Jul 2026 17:00:57 +0000
-Message-ID: <542329.merged.1784221257@nixpkgs.nixlore.dev>
-In-Reply-To: <542329@nixpkgs.nixlore.dev>
-References: <542329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] absolute: init at 0.3
+Date: Thu, 16 Jul 2026 17:04:53 +0000
+Message-ID: <542141.c4994566137@nixpkgs.nixlore.dev>
+In-Reply-To: <542141@nixpkgs.nixlore.dev>
+References: <542141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542329
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542141#issuecomment-4994566137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72e10dad189aac923297bafd446461042f9ed65d.
+Successfully created backport PR for `release-26.05`:
+- #542649
