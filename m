@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen-toolkit:_4.2.0_=E2=86=92_?= =?utf-8?q?4.3.0?=
-Date: Thu, 16 Jul 2026 07:52:14 +0000
-Message-ID: <539961.c4989477215@nixpkgs.nixlore.dev>
-In-Reply-To: <539961@nixpkgs.nixlore.dev>
-References: <539961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: 2026b -> 2026c
+Date: Thu, 16 Jul 2026 12:04:44 +0000
+Message-ID: <539907.merged.1784203484@nixpkgs.nixlore.dev>
+In-Reply-To: <539907@nixpkgs.nixlore.dev>
+References: <539907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539961#issuecomment-4989477215
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539907
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #542498
+Merged into staging as 6efd50f6032e666abd4cab00cd3e1362b8e850bc.
