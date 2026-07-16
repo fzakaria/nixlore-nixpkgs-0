@@ -1,53 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipeweaver: 0.1.6 -> 0.1.9
-Date: Thu, 16 Jul 2026 22:04:03 +0000
-Message-ID: <542727.patch.62ced583e53c@nixpkgs.nixlore.dev>
-In-Reply-To: <542727@nixpkgs.nixlore.dev>
-References: <542727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ioquake3: fix riscv cross-compilation
+Date: Thu, 16 Jul 2026 22:04:26 +0000
+Message-ID: <542728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542727/commits/62ced583e53c569966b9132736b1b98c9f0ae3e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipeweaver/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #541598.
 
-diff --git a/pkgs/by-name/pi/pipeweaver/package.nix b/pkgs/by-name/pi/pipeweaver/package.nix
-index ac386a89f88c..cd64c4d802d8 100644
---- a/pkgs/by-name/pi/pipeweaver/package.nix
-+++ b/pkgs/by-name/pi/pipeweaver/package.nix
-@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage (
- 
-       sourceRoot = "${finalAttrs.src.name}/web";
- 
--      npmDepsHash = "sha256-ZX/3H/VdRdWC2j+mPA/0rZflDhslqTN1mqA9vvQRQG0=";
-+      npmDepsHash = "sha256-kInUUBeau7alBB9GcIyrBf6PwYSEj4NTMoO1/lguRQU=";
- 
-       installPhase = ''
-         runHook preInstall
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "pipeweaver";
--    version = "0.1.6";
-+    version = "0.1.9";
- 
-     __structuredAttrs = true;
- 
-@@ -37,10 +37,10 @@ rustPlatform.buildRustPackage (
-       owner = "pipeweaver";
-       repo = "pipeweaver";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-wf3gxCLT5vOz+5+CpfmkX0stKoAOpQ6KIoW6xBNV1xk=";
-+      hash = "sha256-aGZ5VfHv5DHPsGhFGXhQBl3DNt6J+h5daMu38LJshI4=";
-     };
- 
--    cargoHash = "sha256-Jv0fF6keg2NcUnCJhCId7rwPVZK1/Q9+otQNjp54RCI=";
-+    cargoHash = "sha256-XC/jK70FZs8jF0A85MpoxcMmxF/FmExD/qfF4KL9Y0M=";
- 
-     nativeBuildInputs = [
-       pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542728
+base-commit: 49e1860f90ef023b0aad98e04d14cba378b5f25d
