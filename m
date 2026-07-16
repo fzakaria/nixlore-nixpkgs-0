@@ -1,34 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] electron-source.electron_40: remove, electron_40-bin: mark as insecure
-Date: Thu, 16 Jul 2026 10:55:54 +0000
-Message-ID: <541856.c4991028685@nixpkgs.nixlore.dev>
-In-Reply-To: <541856@nixpkgs.nixlore.dev>
-References: <541856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: fix malformed fenced divs
+Date: Thu, 16 Jul 2026 11:03:07 +0000
+Message-ID: <541946.c4991082962@nixpkgs.nixlore.dev>
+In-Reply-To: <541946@nixpkgs.nixlore.dev>
+References: <541946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541856#issuecomment-4991028685
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541946#issuecomment-4991082962
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541856`
-Commit: `d7a7c725eef502b54c2471ec03632a7fb3ca6804`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- appium-inspector
-- cherry-studio
-- picgo
-- rocketchat-desktop
-- t3code
-- trilium-desktop
-- vesktop
-- winboat
+I think this pr is AI-assisted, please make sure your future prs comply with our [automation policy](github.com/Nixos/nixpkgs/blob/master/CONTRIBUTING.md). Its pretty easy to setup commit trails for Claude code, see [how I did it](https://github.com/qweered/hyprnixos/blob/2c3b65fd64d4925b4a5db32ffc78e170953a22b4/modules/home/programs/ai/claude-code.nix)
