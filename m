@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: fix build with poppler 26.06
-Date: Thu, 16 Jul 2026 11:57:10 +0000
-Message-ID: <542526.c4991530883@nixpkgs.nixlore.dev>
-In-Reply-To: <542526@nixpkgs.nixlore.dev>
-References: <542526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.yoshi47.selection-path-copier: 1.5.0 -> 1.6.0
+Date: Thu, 16 Jul 2026 11:57:16 +0000
+Message-ID: <542522.merged.1784203036@nixpkgs.nixlore.dev>
+In-Reply-To: <542522@nixpkgs.nixlore.dev>
+References: <542522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542526#issuecomment-4991530883
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542522
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@l0b0 , thank you very much for review. Sorry that I didn't mention it more clearly, patches are based on upstream commits. I'll replace patch files with fetchpatch from github.
+Merged into master as d18bac87eae5551149c5d8dfb73d6e1813ac9678.
