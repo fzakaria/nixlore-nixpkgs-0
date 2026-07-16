@@ -1,69 +1,76 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.cmon: init at 0.2
-Date: Thu, 16 Jul 2026 07:52:53 +0000
-Message-ID: <542499.patch.3c1e9970b90e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.lrgrep: init at 0.9
+Date: Thu, 16 Jul 2026 07:52:54 +0000
+Message-ID: <542499.patch.37e7405d97d2@nixpkgs.nixlore.dev>
 In-Reply-To: <542499@nixpkgs.nixlore.dev>
 References: <542499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542499/commits/3c1e9970b90e041008a08f155899de6b858e6efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542499/commits/37e7405d97d295f5f67c1d1c957ccb7d4e202b1e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cmon/default.nix            | 30 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cmon/default.nix
+ .../ocaml-modules/lrgrep/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lrgrep/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/cmon/default.nix b/pkgs/development/ocaml-modules/cmon/default.nix
+diff --git a/pkgs/development/ocaml-modules/lrgrep/default.nix b/pkgs/development/ocaml-modules/lrgrep/default.nix
 new file mode 100644
-index 000000000000..3edc0bb5e226
+index 000000000000..7a51a78d623f
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/cmon/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/ocaml-modules/lrgrep/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  fetchurl,
 +  buildDunePackage,
-+  grenier,
-+  pprint,
++  menhir,
++  cmon,
++  menhirLib,
++  menhirSdk,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "cmon";
-+  version = "0.2";
++  pname = "lrgrep";
++  version = "0.9";
++
++  minimalOCamlVersion = "4.14";
 +
 +  src = fetchurl {
-+    url = "https://github.com/let-def/cmon/releases/download/v${finalAttrs.version}/cmon-${finalAttrs.version}.tbz";
-+    hash = "sha256-lJi5NV27YqyDgUx1i4vBj/buzyzdWJSrSceGGs82grg=";
++    url = "https://github.com/let-def/lrgrep/releases/download/v${finalAttrs.version}/lrgrep-${finalAttrs.version}.tbz";
++    hash = "sha256-5T3hLkxcvmvKAGQ1kyZrT5+i4/ahOBle7/ekMp9cHHU=";
 +  };
 +
++  nativeBuildInputs = [ menhir ];
++
 +  propagatedBuildInputs = [
-+    grenier
-+    pprint
++    cmon
++    menhirLib
++    menhirSdk
 +  ];
 +
 +  doCheck = true;
 +
 +  meta = {
-+    description = "A library for printing OCaml values with sharing";
-+    license = lib.licenses.mit;
-+    homepage = "https://github.com/let-def/cmon";
++    license = lib.licenses.isc;
++    description = "Detailed error messages for Menhir-generated parsers";
++    homepage = "https://github.com/let-def/lrgrep";
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 875be280bdef..fddce73cef99 100644
+index fddce73cef99..d2672bbeab33 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -271,6 +271,8 @@ let
+@@ -1161,6 +1161,8 @@ let
  
-         cmdliner_1 = cmdliner.override { version = "1.3.0"; };
+         lreplay = callPackage ../development/ocaml-modules/lreplay { };
  
-+        cmon = callPackage ../development/ocaml-modules/cmon { };
++        lrgrep = callPackage ../development/ocaml-modules/lrgrep { };
 +
-         cohttp = callPackage ../development/ocaml-modules/cohttp { };
+         lru = callPackage ../development/ocaml-modules/lru { };
  
-         cohttp_5_3 = cohttp.overrideAttrs (_: {
+         lsp = callPackage ../development/ocaml-modules/ocaml-lsp/lsp.nix { };
