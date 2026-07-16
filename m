@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubridge: 1.0.1 -> 1.2.1
-Date: Thu, 16 Jul 2026 08:59:31 +0000
-Message-ID: <542510.patch.3eaa2e40ba8a@nixpkgs.nixlore.dev>
-In-Reply-To: <542510@nixpkgs.nixlore.dev>
-References: <542510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.957 -> 4.2.985
+Date: Thu, 16 Jul 2026 09:02:27 +0000
+Message-ID: <542338.r4712101334@nixpkgs.nixlore.dev>
+In-Reply-To: <542338@nixpkgs.nixlore.dev>
+References: <542338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542510/commits/3eaa2e40ba8af00a24ce8710db9a235d7dd7ccfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542338#pullrequestreview-4712101334
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ub/ubridge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ub/ubridge/package.nix b/pkgs/by-name/ub/ubridge/package.nix
-index 73ddc507949b..cd1d82f05021 100644
---- a/pkgs/by-name/ub/ubridge/package.nix
-+++ b/pkgs/by-name/ub/ubridge/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ubridge";
--  version = "1.0.1";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "GNS3";
-     repo = "ubridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fiRiL6S+APBRk5FZNKF7HLNFiCVVkLdCpY2sb5voGbQ=";
-+    hash = "sha256-1dPHolK7eJimqolntBZK5k6e4CykeuvbU48iN3RN4bw=";
-   };
- 
-   postPatch = ''
+Diff looks good, tested the update script, GUI opens, thanks for splitting it up to smaller parts :)
+
+I did a similar patch (outside of nixpkgs) and got to this same solution.
+Do we know why upstream broke the AppImage? Those 3 bytes are zeroed out for some reason, but the the [AppImage specification](https://github.com/AppImage/AppImageSpec/blob/master/draft.md#type-2-image-format) states that:
+> **MUST** contain the magic hex 0x414902 at offset 8 (https://github.com/probonopd/AppImageKit/issues/144)
+
+From [upstream's changelog](https://www.beeper.com/changelog/desktop/4.2.972) this seems to be relevant:
+> Fixed Beeper failing to launch on Linux systems that have AppImageLauncher installed
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
