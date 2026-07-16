@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.paho-mqtt: regenerate certificates for tests
-Date: Thu, 16 Jul 2026 05:33:43 +0000
-Message-ID: <541855.c4988553070@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 05:34:37 +0000
+Message-ID: <541855.c4988558015@nixpkgs.nixlore.dev>
 In-Reply-To: <541855@nixpkgs.nixlore.dev>
 References: <541855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4988553070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541855#issuecomment-4988558015
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was retried on Hydra before posting here, and I do reproduce it locally.
+The same on aarch64-linux as well.  But I restarted this pair now once again.
