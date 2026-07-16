@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2025-07-24 -> 2026-07-07
-Date: Thu, 16 Jul 2026 12:30:22 +0000
-Message-ID: <542424.merged.1784205022@nixpkgs.nixlore.dev>
-In-Reply-To: <542424@nixpkgs.nixlore.dev>
-References: <542424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nono: 0.61.0 -> 0.68.0
+Date: Thu, 16 Jul 2026 12:31:24 +0000
+Message-ID: <542243.merged.1784205084@nixpkgs.nixlore.dev>
+In-Reply-To: <542243@nixpkgs.nixlore.dev>
+References: <542243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542424
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542243
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2167e4f7312bd7ff3bb86f9c8fc6c7e147a79ca.
+Merged into master as c1191de36517814c364744fd376fcf44aebc0354.
