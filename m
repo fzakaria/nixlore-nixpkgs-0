@@ -1,26 +1,27 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geographiclib: fix multi-output CMake import prefix
-Date: Thu, 16 Jul 2026 16:21:49 +0000
-Message-ID: <542288.rc3597166515@nixpkgs.nixlore.dev>
-In-Reply-To: <542288.rc3596278518@nixpkgs.nixlore.dev>
-References: <542288@nixpkgs.nixlore.dev> <542288.rc3596278518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: migrate from electron_40 to electron_42
+Date: Thu, 16 Jul 2026 16:22:34 +0000
+Message-ID: <542528.c4994188487@nixpkgs.nixlore.dev>
+In-Reply-To: <542528@nixpkgs.nixlore.dev>
+References: <542528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542288#discussion_r3597166515
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542528#issuecomment-4994188487
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geographiclib/package.nix b/pkgs/by-name/ge/geographiclib/package.nix
-> @@ -33,6 +32,35 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
->    ];
->  
-> +  passthru.tests.cmake-consumer = stdenv.mkDerivation {
+## `nixpkgs-review` result
 
-> What do you think about `testers.hasCmakeConfigModules` instead ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-why not? 
+Command: `nixpkgs-review pr 542528`
+Commit: `ee8b23cf07c1d80f28656c20222d2c29aa44f06d`
 
-But please don't rely too much on my opinion here. I'm not the most familiar with the cmake ecosystem. If you feel more comfortable keeping that test, I'm ok with that.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vesktop
