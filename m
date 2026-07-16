@@ -1,50 +1,47 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <schwegelbin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-whatsapp: 26.06 -> 26.07
-Date: Thu, 16 Jul 2026 13:52:48 +0000
-Message-ID: <542587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-whatsapp: 26.06 -> 26.07
+Date: Thu, 16 Jul 2026 13:52:49 +0000
+Message-ID: <542587.patch.a060b9d5b3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <542587@nixpkgs.nixlore.dev>
+References: <542587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542587/commits/a060b9d5b3e2f699fd8486cc4e90da09a3493ff5
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mau.fi/blog/2026-07-mautrix-release/
-https://github.com/mautrix/whatsapp/releases/v0.2607.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542587
-base-commit: 4eddf78c0c6ba353e3bc7c88e346abd8f74752fe
+ pkgs/by-name/ma/mautrix-whatsapp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+index 78f8d40bb024..237445a9e328 100644
+--- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
++++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+@@ -14,20 +14,20 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "26.06";
+-  tag = "v0.2606.0";
++  version = "26.07";
++  tag = "v0.2607.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "whatsapp";
+     inherit tag;
+-    hash = "sha256-xxUsFrBX6wwANKECwL6ITDkc88XpCyGpWDPjGQlH3fI=";
++    hash = "sha256-cl3nJY9ui9J9fE9T1hBUV/o8lH0usrsUcpj9OwXxgtY=";
+   };
+ 
+   buildInputs = lib.optional (!withGoolm) olm;
+   tags = lib.optional withGoolm "goolm";
+ 
+-  vendorHash = "sha256-H8dSwOPVJ3TofAJDupYhX6/Vm5qshhFXaMtUDWM/0mw=";
++  vendorHash = "sha256-fVs5su6UkjvQEkoWJH6WL1FCZNdwj0jzrjfpbWOHWDU=";
+ 
+   ldflags = [
+     "-s"
