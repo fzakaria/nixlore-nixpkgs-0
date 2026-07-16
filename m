@@ -1,40 +1,31 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.amaranth: 0.5.8 -> 0.5.9
-Date: Thu, 16 Jul 2026 13:19:29 +0000
-Message-ID: <542573.patch.f6cf38182b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <542573@nixpkgs.nixlore.dev>
-References: <542573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: disable tests on 32-bit to fix build
+Date: Thu, 16 Jul 2026 13:20:52 +0000
+Message-ID: <542559.c4992361276@nixpkgs.nixlore.dev>
+In-Reply-To: <542559@nixpkgs.nixlore.dev>
+References: <542559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542573/commits/f6cf38182b0ec42e5e319081094b0b35ffa659c5
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542559#issuecomment-4992361276
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/amaranth-lang/amaranth/blob/v0.5.9/docs/changes.rst
----
- pkgs/development/python-modules/amaranth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I tried setting `package = pkgs.pkgsi686Linux.dovecot;` in `nixos/tests/dovecot.nix` and running the test, but it gave this error. I'm not sure what to make of it.
 
-diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
-index 83764d4dc228..e3a8e3191cbe 100644
---- a/pkgs/development/python-modules/amaranth/default.nix
-+++ b/pkgs/development/python-modules/amaranth/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "amaranth";
--  version = "0.5.8";
-+  version = "0.5.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "amaranth-lang";
-     repo = "amaranth";
-     tag = "v${version}";
--    hash = "sha256-hqMgyQJRz1/5C9KB3nAI2RKPZXZUl3zhfZbk9M1hTxs=";
-+    hash = "sha256-FwRraLPTzRKpdmzHpoAI0V/qTigT89VP+B3ue++t+Vg=";
-   };
- 
-   postPatch = ''
+```
+machine # [   27.821631] (sd-parse-elf)[816]: Could not parse number of program headers from core file: invalid `Elf' handle
+machine # [   27.870496] systemd-coredump[787]: Process 772 (dovecot) of user 0 dumped core.
+machine #
+machine # Module /zmws9r5k4mrdzjf2kf1xgys5h6jj7j0q-dovecot-2.4.4/bin/dovecot without build-id.
+machine # Module /zmws9r5k4mrdzjf2kf1xgys5h6jj7j0q-dovecot-2.4.4/bin/dovecot
+machine # Stack trace of thread 772:
+machine # #0  0x00000000f7b3d9d9 n/a (/h4bsh2w2i31ji0yl6gw1cjmkvawqf35j-glibc-2.42-67/lib/ld-linux.so.2 + 0x229d9)
+machine # #1  0x00000000ffc10ae1 n/a (n/a + 0x0)
+machine # ELF object binary architecture: Intel 80386
+machine #
+machine # [   27.884204] systemd[1]: dovecot.service: Main process exited, code=dumped, status=31/SYS
+machine # [   28.094463] systemd[1]: dovecot.service: Failed with result 'core-dump'.
+machine # [   28.096975] systemd[1]: Failed to start Dovecot IMAP/POP3 server.
+```
