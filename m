@@ -1,47 +1,46 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/atticd: add local PostgreSQL provisioning
-Date: Thu, 16 Jul 2026 11:07:01 +0000
-Message-ID: <542533.c4991113422@nixpkgs.nixlore.dev>
-In-Reply-To: <542533@nixpkgs.nixlore.dev>
-References: <542533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nono: 0.61.0 -> 0.68.0
+Date: Thu, 16 Jul 2026 11:07:29 +0000
+Message-ID: <542243.c4991116801@nixpkgs.nixlore.dev>
+In-Reply-To: <542243@nixpkgs.nixlore.dev>
+References: <542243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542533#issuecomment-4991113422
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542243#issuecomment-4991116801
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I wonder whether we should stop running nono's tests, because it looks like quite a maintenance burden.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 542533`
-Commit: [`d517554f935027ac1f048201c98fc48635e85b05`](https://github.com/NixOS/nixpkgs/commit/d517554f935027ac1f048201c98fc48635e85b05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d517554f935027ac1f048201c98fc48635e85b05..pull/542533/head))
-Merge: [`4a622d7a93af040fef8f65bde52085749d575f98`](https://github.com/NixOS/nixpkgs/commit/4a622d7a93af040fef8f65bde52085749d575f98)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/29492923501
+It is a bit of a pain but there's a lot of other tests and they run pretty quick. If we can keep them it'd be ideal.
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+for the tests that want `/bin/cat` can we `substituteInPlace` or do other parts e.g. nono policy require exact `/bin/cat`?
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+The logs from drupol's GHA run
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+```
+  nono> 
+  nono> failures:
+  nono> 
+  nono> ---- tool_sandbox::macos::tests::executable_shape_baseline_grants_env_shebang_target_interpreter stdout ----
+  nono> Error: PathCanonicalization { path: "/usr/bin/env", source: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" } }
+  nono> 
+  nono> ---- tool_sandbox::macos::tests::macos_runtime_baseline_does_not_grant_system_volumes_data stdout ----
+  nono> Error: PathCanonicalization { path: "/usr/share/locale", source: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" } }
+  nono> 
+  nono> 
+  nono> failures:
+  nono>     tool_sandbox::macos::tests::executable_shape_baseline_grants_env_shebang_target_interpreter
+  nono>     tool_sandbox::macos::tests::macos_runtime_baseline_does_not_grant_system_volumes_data
+  nono> 
+  nono> test result: FAILED. 1667 passed; 2 failed; 0 ignored; 0 measured; 15 filtered out; finished in 2.72s
+  nono> 
+  nono> error: test failed, to rerun pass `-p nono-cli --bin nono`
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```
