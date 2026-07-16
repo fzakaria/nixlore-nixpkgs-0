@@ -1,33 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.yoshi47.selection-path-copier: 1.5.0 -> 1.6.0
-Date: Thu, 16 Jul 2026 10:12:18 +0000
-Message-ID: <542522.patch.ec074b033367@nixpkgs.nixlore.dev>
-In-Reply-To: <542522@nixpkgs.nixlore.dev>
-References: <542522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudquery: 6.36.1 -> 6.41.0
+Date: Thu, 16 Jul 2026 10:15:38 +0000
+Message-ID: <542420.c4990704619@nixpkgs.nixlore.dev>
+In-Reply-To: <542420@nixpkgs.nixlore.dev>
+References: <542420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542522/commits/ec074b03336784bb5dc91bef6255e872a768ae7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542420#issuecomment-4990704619
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/yoshi47.selection-path-copier/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jlesquembre wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/yoshi47.selection-path-copier/default.nix b/pkgs/applications/editors/vscode/extensions/yoshi47.selection-path-copier/default.nix
-index a309d6d7ddc9..8933fcac2d30 100644
---- a/pkgs/applications/editors/vscode/extensions/yoshi47.selection-path-copier/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/yoshi47.selection-path-copier/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-   mktplcRef = {
-     publisher = "yoshi47";
-     name = "selection-path-copier";
--    version = "1.5.0";
--    hash = "sha256-ip8dsU8B2vghINPSftvfC5OtM0bjIP0V3JAMt5skmdg=";
-+    version = "1.6.0";
-+    hash = "sha256-KnV9WariqK3GMjoQARtamxriBkL0Pi9y7+fhfwObCWE=";
-   };
-   meta = {
-     description = "Copy file paths with line numbers, code snippets, and GitHub permalinks in multiple formats";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jlesquembre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
