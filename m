@@ -1,58 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.cucumber-expressions: use finalAttrs
-Date: Thu, 16 Jul 2026 03:46:32 +0000
-Message-ID: <542456.patch.62ab41a79dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.cucumber-tag-expressions: 9.1.0 -> 10.0.0
+Date: Thu, 16 Jul 2026 03:46:33 +0000
+Message-ID: <542456.patch.56578f40d886@nixpkgs.nixlore.dev>
 In-Reply-To: <542456@nixpkgs.nixlore.dev>
 References: <542456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542456/commits/62ab41a79dca976a0c1864f557b8a20c93733a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542456/commits/56578f40d8868d91257faf9d40b33bf06fad3d16
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cucumber-expressions/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/cucumber/tag-expressions/compare/v9.1.0...v10.0.0
 
-diff --git a/pkgs/development/python-modules/cucumber-expressions/default.nix b/pkgs/development/python-modules/cucumber-expressions/default.nix
-index a1a2d912dabf..cc794395545c 100644
---- a/pkgs/development/python-modules/cucumber-expressions/default.nix
-+++ b/pkgs/development/python-modules/cucumber-expressions/default.nix
-@@ -7,7 +7,7 @@
-   pyyaml,
- }:
+Changelog: https://github.com/cucumber/tag-expressions/blob/v10.0.0/CHANGELOG.md
+---
+ .../python-modules/cucumber-tag-expressions/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
+index 745250882b32..b4f20a78cfe5 100644
+--- a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
++++ b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
+@@ -10,21 +10,21 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cucumber-expressions";
-   version = "20.0.0";
+ buildPythonPackage rec {
+   pname = "cucumber-tag-expressions";
+-  version = "9.1.0";
++  version = "10.0.0";
    pyproject = true;
-@@ -15,11 +15,11 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "cucumber";
-     repo = "cucumber-expressions";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-aPxD6snSQCA0y5tagvMy95bVtsk0qGf4KglTsuCGolU=";
+     repo = "tag-expressions";
+     tag = "v${version}";
+-    hash = "sha256-jkuez7C3YDGmv484Lmc5PszVbnVXkcC12RryvTJkxxg=";
++    hash = "sha256-GXgFACoes5g8E+I24tYuI3KVzFhZaFB3Gr4TJXKBpQs=";
    };
  
--  sourceRoot = "${src.name}/python";
-+  sourceRoot = "${finalAttrs.src.name}/python";
+   sourceRoot = "${src.name}/python";
  
    postPatch = ''
      substituteInPlace pyproject.toml \
-@@ -36,10 +36,10 @@ buildPythonPackage rec {
-   ];
+-      --replace-fail "uv_build>=0.10.0,<0.11.0" uv_build
++      --replace-fail "uv_build>=0.11.0,<0.12.0" uv_build
+   '';
  
-   meta = {
--    changelog = "https://github.com/cucumber/cucumber-expressions/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/cucumber/cucumber-expressions/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Human friendly alternative to Regular Expressions";
-     homepage = "https://github.com/cucumber/cucumber-expressions/tree/main/python";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.dotlambda ];
-   };
--}
-+})
+   build-system = [
