@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2026-07-05 -> 0-unstable-2026-07-13
-Date: Thu, 16 Jul 2026 13:45:13 +0000
-Message-ID: <542578.merged.1784209513@nixpkgs.nixlore.dev>
-In-Reply-To: <542578@nixpkgs.nixlore.dev>
-References: <542578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] gomuks-web: 26.05 -> 26.07
+Date: Thu, 16 Jul 2026 13:45:35 +0000
+Message-ID: <542572.merged.1784209535@nixpkgs.nixlore.dev>
+In-Reply-To: <542572@nixpkgs.nixlore.dev>
+References: <542572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542578
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542572
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f865b348dcbc92de115eef392e0b35847fbdfb97.
+Merged into release-26.05 as c9aa8921476354f3f260f0b2abcac3fa32602320.
