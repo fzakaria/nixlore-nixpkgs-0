@@ -1,76 +1,138 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/atticd: add local PostgreSQL provisioning
-Date: Thu, 16 Jul 2026 11:01:20 +0000
-Message-ID: <542533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/atticd: add local PostgreSQL provisioning
+Date: Thu, 16 Jul 2026 11:01:21 +0000
+Message-ID: <542533.patch.d517554f9350@nixpkgs.nixlore.dev>
+In-Reply-To: <542533@nixpkgs.nixlore.dev>
+References: <542533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542533/commits/d517554f935027ac1f048201c98fc48635e85b05
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an opt-in `services.atticd.database.createLocally` mode that provisions a local PostgreSQL database and role. Attic connects over the Unix socket with peer authentication, so no database password is placed in the Nix store.
+Add an opt-in local PostgreSQL backend using peer-authenticated Unix sockets, while preserving SQLite as the default. Extend the NixOS test to cover schema creation, cache operations, and restart persistence.
 
-SQLite remains the default. The existing NixOS test now also verifies the PostgreSQL owner and schema, absence of the SQLite metadata file, cache creation/upload, and persistence after an Attic restart.
-
-This change was implemented with assistance from OpenAI Codex (GPT-5). Maintainer review is requested under the nixpkgs automation/AI policy.
-
-Current source: `b4a4f5d8a322e95b291fec96f97a5d7955e7d3b6`. The follow-up test fix enables Nix in the PostgreSQL guest and waits for `register-nix-paths.service` before uploading.
-
-Native nixpkgs [CI 37674421131](https://github.com/NixOS/nixpkgs/actions/runs/37674421131) passed at that head, including parse, treefmt, nixpkgs-vet and the scheduled evaluations.
-
-The explicitly selected x86_64 VM gate **passed** in [worker job 113235488585](https://github.com/caniko/nixpkgs-review-gha/actions/runs/37751192516/job/113235488585), using `--additional-package nixosTests.atticd`:
-
-- The digest-verified `report_x86_64-linux.json` names current head `b4a4f5d8a322e95b291fec96f97a5d7955e7d3b6`, lists `nixosTests.atticd` under successful tests and has an empty failure array.
-- The worker built synthetic merge `be46def1eec69bdcba5035c940926f8de78e0f2e` against target `a353e912e5c2e582a6b71e60990b1d198e55901b`. Its log confirms successful PostgreSQL ownership/schema checks, upload and metadata persistence after restart, alongside the existing local-storage and S3 tests.
-- Cache publication succeeded for `/nix/store/2y0kpsskn5c3sdfgyk7q8vskx8crzplr-vm-test-run-atticd`; the artifact includes its fetch command and the public cache serves matching signed narinfo.
-- [Run 37751192516](https://github.com/caniko/nixpkgs-review-gha/actions/runs/37751192516) is now complete and successful, including aggregate reporting and result posting. Its digest-verified `report.md` confirms the same head, merge and cache output, and the [native result comment](https://github.com/NixOS/nixpkgs/pull/542533#issuecomment-6059309008) records the passing test. Upstream has since moved to `97139a94e7859481c758a1a79258fe09f583b2a3`; the build-to-target comparison contains no changes to the affected Attic module or test.
-
-Historical findings and qualification:
-
-- [Run 36113756132](https://github.com/caniko/nixpkgs-review-gha/actions/runs/36113756132), at old head `d517554f935027ac1f048201c98fc48635e85b05`, failed when the PostgreSQL guest uploaded an unregistered `atticd-env` store path. The follow-up enables Nix/store registration, matching existing upload nodes. The same PostgreSQL upload/restart subtest now passes at the repaired head in the worker above.
-- [Run 37674522568](https://github.com/caniko/nixpkgs-review-gha/actions/runs/37674522568), at the repaired head, was cancelled during evaluation when its runner received a shutdown signal. It did not execute the VM test and does not establish acceptance.
-- Earlier plain reviews without `--additional-package` built no NixOS test. The earlier ARM VM attempt failed because its runner lacked KVM; no ARM VM pass is claimed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-> **Disclosure:** this description was revised with AI assistance (tool: OpenCode, model: MiMo) as part of a template and evidence audit. Checklist items are checked only where a linked `nixpkgs-review-gha` report at the current head verifies them.
-
-> **Historical disclosure (2026-09-27):** the x86_64 build checkbox was cleared with AI assistance (OpenCode / GPT-6 Sol) because the then-current report at old head `d517554f935027ac1f048201c98fc48635e85b05` listed `nixosTests.atticd` as failed and listed no successful builds or tests on x86_64-linux. The repaired-head worker above supersedes that failure.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-> **Finalization disclosure (2026-10-08):** this qualification/status update was prepared with OpenCode / GPT-6.1 Sol (xhigh). The Attic test follow-up uses the same assistance, disclosed in its commit trailer. The verified x86_64 worker result supports the restored build and NixOS-test checkboxes.
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542533
-base-commit: eba42c05144e3d5acd5e229c3dd9ffa76807633a
+ nixos/modules/services/networking/atticd.nix | 35 +++++++++++++++++++-
+ nixos/tests/atticd.nix                       | 29 ++++++++++++++++
+ 2 files changed, 63 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/atticd.nix b/nixos/modules/services/networking/atticd.nix
+index 9eada4062c83..8951f7559bda 100644
+--- a/nixos/modules/services/networking/atticd.nix
++++ b/nixos/modules/services/networking/atticd.nix
+@@ -10,6 +10,9 @@ let
+ 
+   cfg = config.services.atticd;
+ 
++  localPostgresql = cfg.database.createLocally;
++  localPostgresqlUrl = "postgresql://${cfg.user}@localhost/${cfg.user}?host=/run/postgresql";
++
+   format = pkgs.formats.toml { };
+ 
+   checkedConfigFile =
+@@ -100,6 +103,16 @@ in
+         default = "atticd";
+       };
+ 
++      database.createLocally = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to automatically create a local PostgreSQL database and user
++          named after `services.atticd.user`. The database is accessed through
++          the local Unix socket using peer authentication.
++        '';
++      };
++
+       settings = lib.mkOption {
+         description = ''
+           Structured configurations of atticd.
+@@ -147,8 +160,26 @@ in
+           Then, set `services.atticd.environmentFile` to the quoted absolute path of the file.
+         '';
+       }
++      {
++        assertion = localPostgresql -> cfg.settings.database.url == localPostgresqlUrl;
++        message = ''
++          services.atticd.settings.database.url must use the automatically
++          configured local PostgreSQL URL when database.createLocally is true.
++        '';
++      }
+     ];
+ 
++    services.postgresql = lib.mkIf localPostgresql {
++      enable = true;
++      ensureDatabases = [ cfg.user ];
++      ensureUsers = [
++        {
++          name = cfg.user;
++          ensureDBOwnership = true;
++        }
++      ];
++    };
++
+     services.atticd.settings = {
+       chunking = lib.mkDefault {
+         nar-size-threshold = 65536;
+@@ -157,7 +188,9 @@ in
+         max-size = 262144; # 256 KiB
+       };
+ 
+-      database.url = lib.mkDefault "sqlite:///var/lib/atticd/server.db?mode=rwc";
++      database.url = lib.mkDefault (
++        if localPostgresql then localPostgresqlUrl else "sqlite:///var/lib/atticd/server.db?mode=rwc"
++      );
+ 
+       # "storage" is internally tagged
+       # if the user sets something the whole thing must be replaced
+diff --git a/nixos/tests/atticd.nix b/nixos/tests/atticd.nix
+index 5768da1def7a..82c6d24ac083 100644
+--- a/nixos/tests/atticd.nix
++++ b/nixos/tests/atticd.nix
+@@ -26,6 +26,18 @@ in
+       ];
+     };
+ 
++    postgres = {
++      services.atticd = {
++        enable = true;
++        inherit environmentFile;
++        database.createLocally = true;
++      };
++
++      environment.systemPackages = [
++        pkgs.attic-client
++      ];
++    };
++
+     s3 = {
+       services.atticd = {
+         enable = true;
+@@ -80,6 +92,23 @@ in
+           local.succeed("attic cache create test-cache")
+           local.succeed("attic push test-cache ${environmentFile}")
+ 
++      with subtest("PostgreSQL metadata survives a restart"):
++          postgres.wait_for_unit("postgresql.service")
++          postgres.wait_for_unit("atticd.service")
++          postgres.succeed(
++              "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'atticd'\")\" = atticd",
++              "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname not in ('pg_catalog', 'information_schema')\" atticd)\" -gt 0",
++              "test ! -e /var/lib/atticd/server.db",
++          )
++
++          token = postgres.succeed("atticd-atticadm make-token --sub stop --validity 1y --create-cache '*' --pull '*' --push '*' --delete '*' --configure-cache '*' --configure-cache-retention '*'").strip()
++          postgres.succeed(f"attic login postgres http://localhost:8080 {token}")
++          postgres.succeed("attic cache create test-cache")
++          postgres.succeed("attic push test-cache ${environmentFile}")
++          postgres.succeed("systemctl restart atticd.service")
++          postgres.wait_for_unit("atticd.service")
++          postgres.succeed("attic cache info test-cache")
++
+       with subtest("s3 storage push"):
+           s3.wait_for_unit("garage.service")
+           s3.wait_for_open_port(3901)
