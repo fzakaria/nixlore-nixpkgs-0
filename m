@@ -1,24 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] dovecot: Fix building with Lua
-Date: Thu, 16 Jul 2026 07:18:48 +0000
-Message-ID: <542490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.json: Init at 0.1.2
+Date: Thu, 16 Jul 2026 07:18:49 +0000
+Message-ID: <542490.patch.b920851ee8ec@nixpkgs.nixlore.dev>
+In-Reply-To: <542490@nixpkgs.nixlore.dev>
+References: <542490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542490/commits/b920851ee8ec5aefff495628f2ac7f929c9c5c7a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539913.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cad704c42aef88ffe7cca9448e087873e72e2f6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542490
-base-commit: 29c22b7761070f37c4c2b0dd6a8777f0bd43e268
+ pkgs/development/lua-modules/json/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/lua-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/lua-modules/json/default.nix
+
+diff --git a/pkgs/development/lua-modules/json/default.nix b/pkgs/development/lua-modules/json/default.nix
+new file mode 100644
+index 000000000000..9485c5c4eef1
+--- /dev/null
++++ b/pkgs/development/lua-modules/json/default.nix
+@@ -0,0 +1,34 @@
++{
++  buildLuaPackage,
++  fetchFromGitHub,
++  lib,
++  lua,
++}:
++
++buildLuaPackage rec {
++  pname = "json";
++  version = "0.1.2";
++  src = fetchFromGitHub {
++    owner = "rxi";
++    repo = "json.lua";
++    rev = "v${version}";
++    hash = "sha256-JSKMxF5NSHW3QaELFPWm1sx7kHmOXEPsUkM3i/px7Gk=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/lua/${lua.luaversion}
++    cp -r json.lua $out/share/lua/${lua.luaversion}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/rxi/json.lua";
++    description = "A lightweight JSON library for Lua";
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index 91ba3125b977..c22b3ff859d8 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -113,6 +113,8 @@ rec {
+ 
+   image-nvim = callPackage ../development/lua-modules/image-nvim { };
+ 
++  json = callPackage ../development/lua-modules/json { };
++
+   lua-https = callPackage ../development/lua-modules/lua-https { };
+ 
+   lua-pam = callPackage (
