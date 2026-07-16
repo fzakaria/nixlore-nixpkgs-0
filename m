@@ -1,15 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codechecker: 6.28.0 -> 6.29.1
-Date: Thu, 16 Jul 2026 04:22:04 +0000
-Message-ID: <542462.c4988148872@nixpkgs.nixlore.dev>
-In-Reply-To: <542462@nixpkgs.nixlore.dev>
-References: <542462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.eero: init at 1.8.1
+Date: Thu, 16 Jul 2026 04:23:16 +0000
+Message-ID: <542367.c4988154950@nixpkgs.nixlore.dev>
+In-Reply-To: <542367@nixpkgs.nixlore.dev>
+References: <542367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542462#issuecomment-4988148872
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542367#issuecomment-4988154950
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for this patch to get merged https://github.com/Ericsson/codechecker/pull/4966
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542367`
+Commit: `844d254b632e1c9c1582b68807696c8d07c08377`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.eero
