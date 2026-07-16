@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jug: fix dependencies attribute
-Date: Thu, 16 Jul 2026 22:20:41 +0000
-Message-ID: <532462.c4997140160@nixpkgs.nixlore.dev>
-In-Reply-To: <532462@nixpkgs.nixlore.dev>
-References: <532462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reddsaver: fix erroned attribute
+Date: Thu, 16 Jul 2026 23:32:11 +0000
+Message-ID: <532458.merged.1784244731@nixpkgs.nixlore.dev>
+In-Reply-To: <532458@nixpkgs.nixlore.dev>
+References: <532458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532462#issuecomment-4997140160
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532458
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3164
+Merged into master as 2a952fb36b4351f04beda4b96ad744b1a6c292e3.
