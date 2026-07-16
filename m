@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vesktop: migrate from electron_40 to electron_42
-Date: Thu, 16 Jul 2026 21:40:12 +0000
-Message-ID: <542528.c4996843751@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 21:44:11 +0000
+Message-ID: <542528.r4717897192@nixpkgs.nixlore.dev>
 In-Reply-To: <542528@nixpkgs.nixlore.dev>
 References: <542528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542528#issuecomment-4996843751
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542528#pullrequestreview-4717897192
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/fontconfig-seemingly-depends-on-deprecated-electron-why/78990/5
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
