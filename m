@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] wire-desktop: fix eval on unsupported systems
-Date: Thu, 16 Jul 2026 13:48:56 +0000
-Message-ID: <540678.r4714369727@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 13:54:21 +0000
+Message-ID: <540678.merged.1784210061@nixpkgs.nixlore.dev>
 In-Reply-To: <540678@nixpkgs.nixlore.dev>
 References: <540678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540678#pullrequestreview-4714369727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540678
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-26.05 as 73814047f34ebec31823b7a3087e31816788aabd.
