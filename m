@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-squid-exporter: set mainProgram
-Date: Thu, 16 Jul 2026 07:01:58 +0000
-Message-ID: <540299.merged.1784185318@nixpkgs.nixlore.dev>
-In-Reply-To: <540299@nixpkgs.nixlore.dev>
-References: <540299@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: draupnir
+Date: Thu, 16 Jul 2026 08:40:56 +0000
+Message-ID: <540414.closed.1784191256@nixpkgs.nixlore.dev>
+In-Reply-To: <540414@nixpkgs.nixlore.dev>
+References: <540414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540299
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540414
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 324c270cf409c5b69a982179535c52f69a8390d0.
+Closed.
