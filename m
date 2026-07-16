@@ -1,44 +1,35 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "leon-erd" <leon-erd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: switch to GTK 3 fork
-Date: Wed, 15 Jul 2026 17:25:35 +0000
-Message-ID: <522842.c4983459538@nixpkgs.nixlore.dev>
-In-Reply-To: <522842@nixpkgs.nixlore.dev>
-References: <522842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libmamba: 2.4.0 -> 2.6.2
+Date: Thu, 16 Jul 2026 17:28:54 +0000
+Message-ID: <522767.c4994771393@nixpkgs.nixlore.dev>
+In-Reply-To: <522767@nixpkgs.nixlore.dev>
+References: <522767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522842#issuecomment-4983459538
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522767#issuecomment-4994771393
+X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Hey @truh :) Did you find a solution for the problem? Im getting the same error. If I remove the shell init stuff from my zshrc Im still getting (I also get it with the shell init stuff because it doesnt work)
+```
+$ micromamba activate /path/to/env
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+'.mamba-wrapped' is running as a subprocess and can't modify the parent shell.
+Thus you must initialize your shell before using activate and deactivate.
 
-Command: `nixpkgs-review pr 522842`
-Commit: [`8bb7c16a500627e0cc790e0bc00812d9181beb9c`](https://github.com/NixOS/nixpkgs/commit/8bb7c16a500627e0cc790e0bc00812d9181beb9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8bb7c16a500627e0cc790e0bc00812d9181beb9c..pull/522842/head))
-Merge: [`6614cb1a99d8927623cec96f4263e579087668e8`](https://github.com/NixOS/nixpkgs/commit/6614cb1a99d8927623cec96f4263e579087668e8)
+To initialize the current zsh shell, run:
+    $ eval "$(.mamba-wrapped shell hook --shell zsh)"
+and then activate or deactivate with:
+    $ .mamba-wrapped activate
+To automatically initialize all future (zsh) shells, run:
+    $ .mamba-wrapped shell init --shell zsh --root-prefix=~/.local/share/mamba
+If your shell was already initialized, reinitialize your shell with:
+    $ .mamba-wrapped shell reinit --shell zsh
+Otherwise, this may be an issue. In the meantime you can run commands. See:
+    $ .mamba-wrapped run --help
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/29436095784/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tilem
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tilem
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- tilem
+Supported shells are {bash, zsh, csh, posix, xonsh, cmd.exe, powershell, fish, nu}.
+critical libmamba Shell not initialized
+```
