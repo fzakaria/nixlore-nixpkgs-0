@@ -1,28 +1,19 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
-Date: Thu, 16 Jul 2026 13:11:28 +0000
-Message-ID: <541027.rc3595695161@nixpkgs.nixlore.dev>
-In-Reply-To: <541027.rc3595495535@nixpkgs.nixlore.dev>
-References: <541027@nixpkgs.nixlore.dev> <541027.rc3595495535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.13.1 -> 0.14.0
+Date: Thu, 16 Jul 2026 13:43:54 +0000
+Message-ID: <540749.r4714324634@nixpkgs.nixlore.dev>
+In-Reply-To: <540749@nixpkgs.nixlore.dev>
+References: <540749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3595695161
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540749#pullrequestreview-4714324634
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-> @@ -130,6 +139,11 @@ in
->          Restart = "on-failure";
->          RestartSec = 3;
->  
-> +        CacheDirectory = if cfg.useLlamaCppCacheDir then "llama-cpp" else "llama-swap";
-> +        Environment = [
-> +          "LLAMA_CACHE=/var/cache/${config.systemd.services.llama-swap.serviceConfig.CacheDirectory}"
-> +        ];
-> +
+Approved.
 
->>Also if the environment variable can only be set when cfg.useLlamaCppCacheDir is set that'd be best to preserve existing behavior
+deployed this update on our aarch64-linux system with socket activation. works great.
 
-I am not sure what you mean, `cfg.useLlamaCppCacheDir` is a defined option that is false by default, therefore CacheDirectory is `llama-swap` by default and `LLAMA_CACHE` always contains the value of `CacheDirectory`, if `cfg.useLlamaCppCacheDir` is set to true by the user then `CacheDirectory` is `llama-cpp`.
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
