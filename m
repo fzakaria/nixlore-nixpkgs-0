@@ -1,15 +1,15 @@
-From: "HttpRafa" <HttpRafa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labymod-launcher: 3.0.10 -> 3.0.11
-Date: Thu, 16 Jul 2026 15:27:40 +0000
-Message-ID: <541267.c4993670107@nixpkgs.nixlore.dev>
-In-Reply-To: <541267@nixpkgs.nixlore.dev>
-References: <541267@nixpkgs.nixlore.dev>
+Subject: Re: afew: pkg_resource not found at run time
+Date: Thu, 16 Jul 2026 15:51:43 +0000
+Message-ID: <541332.closed.1784217103@nixpkgs.nixlore.dev>
+In-Reply-To: <541332@nixpkgs.nixlore.dev>
+References: <541332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541267#issuecomment-4993670107
-X-GitHub-Login: HttpRafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541332
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed.
