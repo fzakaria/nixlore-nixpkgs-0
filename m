@@ -1,31 +1,23 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Thu, 16 Jul 2026 04:36:24 +0000
-Message-ID: <534657.c4988225054@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 04:58:38 +0000
+Message-ID: <534657.c4988346422@nixpkgs.nixlore.dev>
 In-Reply-To: <534657@nixpkgs.nixlore.dev>
 References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4988225054
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4988346422
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > LLMs are not going away.
-> 
-> The common refrain of LLM users.
+> Right- it's not my project. And yet it's your pet project to push your preferences?
 
-I write all my PRs for nixpkgs by hand (mistakes included), so shall we refrain from ad hominem arguments? 
+In case you're bad at math, I'd like to point out that there's a *very* clear majority against the addition of this file. This is not about whose pet project it is, but a minority adding a file they want to add despite the numbers *would* be turning the project into what can be described as someone's "pet project".
 
-> This isn't your pet project, so the project doesn't need to justify your chatbot subscription.
+> ...these LLM PRs are happening right now. Soapboxing about LLMs, not adding an agents.md, making childish PRs doesn't change any of that.
 
-Right- it's not my project. And yet it's *your* pet project to push *your* preferences? Help me understand here. Because here I thought we were discussing technical merits of updating tooling, not using nixpkgs as a vehicle for personal agendas.
+You can't tell change people that their stance is wrong or to change their stance because the thing their stance is about is, in fact, happening. You also can't just point out an angry response and tell people it's childish. Yes, that's like... the point. This is not even a nuanced situation, and it's a very poor strawman. "Your argument is silly because... someone made an ironic PR". Brother.
 
-> Some popular open source projects do in fact take the step of banning LLM contributions.
-
-And [nixpkgs currently does not (as long as they're disclosed)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy), so what's your point? We wouldn't be here if that were the case.
-
-> No, I don't agree on that. Someone writing their own PR can learn, and in my experience, most are willing to learn (other than the antisocial types who ragequit on any sort of feedback), so a badly written PR isn't the end of the world; a chatbot is just guaranteed to produce more probabilistic slop, because that is its design.
-
-Fine, I can agree with the first part. However this still isn't addressing the issue that **these LLM PRs are happening** right now. Soapboxing about LLMs, not adding an agents.md, [making childish PRs](https://github.com/NixOS/nixpkgs-committers/pull/121) doesn't change any of that.
+However you accidentally made a good point. Since people are generally against it (judging by this PR), maybe we should revise our stance on LLM PRs as well?
