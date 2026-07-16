@@ -1,54 +1,36 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy: use setuptools_80 at runtime
-Date: Thu, 16 Jul 2026 08:00:58 +0000
-Message-ID: <542501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy: use setuptools_80 at runtime
+Date: Thu, 16 Jul 2026 08:00:59 +0000
+Message-ID: <542501.patch.e035286f2b44@nixpkgs.nixlore.dev>
+In-Reply-To: <542501@nixpkgs.nixlore.dev>
+References: <542501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542501/commits/e035286f2b44fb850026db698648ec560f55f745
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mopidy 3.4.2 and its extensions still import `pkg_resources`, which setuptools 82 removed. Use `setuptools_80` only for Mopidy's runtime dependency while keeping the current setuptools build system.
-
-Closes #542409
-Closes #542411
+Mopidy 3.4.2 and its extensions still import pkg_resources, which was removed from setuptools 82. Keep the current build system while retaining the runtime API with setuptools_80.
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542501
-base-commit: 61b7c44c4073f0b827768aff0049561b5110ea5a
+ pkgs/applications/audio/mopidy/mopidy.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/mopidy/mopidy.nix b/pkgs/applications/audio/mopidy/mopidy.nix
+index 2465b0256aa9..07c89dad0fce 100644
+--- a/pkgs/applications/audio/mopidy/mopidy.nix
++++ b/pkgs/applications/audio/mopidy/mopidy.nix
+@@ -51,7 +51,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+       pygobject3
+       pykka
+       requests
+-      setuptools
++      # Provides pkg_resources required by Mopidy 3 and affected extensions.
++      # Remove when updating to Mopidy 4.
++      setuptools_80
+       tornado
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ dbus-python ];
