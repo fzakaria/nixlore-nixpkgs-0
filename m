@@ -1,31 +1,61 @@
-From: "io12" <io12@users.noreply.github.com>
+From: "VitorCBSB" <VitorCBSB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: disable tests on 32-bit to fix build
-Date: Thu, 16 Jul 2026 13:20:52 +0000
-Message-ID: <542559.c4992361276@nixpkgs.nixlore.dev>
-In-Reply-To: <542559@nixpkgs.nixlore.dev>
-References: <542559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cutter_2.4.1_=E2=86=92_2.5.0?=
+Date: Thu, 16 Jul 2026 13:21:15 +0000
+Message-ID: <542574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542559#issuecomment-4992361276
-X-GitHub-Login: io12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542574
+X-GitHub-Login: VitorCBSB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried setting `package = pkgs.pkgsi686Linux.dovecot;` in `nixos/tests/dovecot.nix` and running the test, but it gave this error. I'm not sure what to make of it.
+### Nixpkgs version
 
-```
-machine # [   27.821631] (sd-parse-elf)[816]: Could not parse number of program headers from core file: invalid `Elf' handle
-machine # [   27.870496] systemd-coredump[787]: Process 772 (dovecot) of user 0 dumped core.
-machine #
-machine # Module /zmws9r5k4mrdzjf2kf1xgys5h6jj7j0q-dovecot-2.4.4/bin/dovecot without build-id.
-machine # Module /zmws9r5k4mrdzjf2kf1xgys5h6jj7j0q-dovecot-2.4.4/bin/dovecot
-machine # Stack trace of thread 772:
-machine # #0  0x00000000f7b3d9d9 n/a (/h4bsh2w2i31ji0yl6gw1cjmkvawqf35j-glibc-2.42-67/lib/ld-linux.so.2 + 0x229d9)
-machine # #1  0x00000000ffc10ae1 n/a (n/a + 0x0)
-machine # ELF object binary architecture: Intel 80386
-machine #
-machine # [   27.884204] systemd[1]: dovecot.service: Main process exited, code=dumped, status=31/SYS
-machine # [   28.094463] systemd[1]: dovecot.service: Failed with result 'core-dump'.
-machine # [   28.096975] systemd[1]: Failed to start Dovecot IMAP/POP3 server.
-```
+- Unstable (26.11)
+
+### Package name
+
+cutter
+
+### Upstream version
+
+2.5.0
+
+### Nixpkgs version
+
+2.4.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Mic92 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/542574
