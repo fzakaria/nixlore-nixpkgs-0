@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzf-rs: 1.3.3 -> 1.3.6
-Date: Thu, 16 Jul 2026 09:24:27 +0000
-Message-ID: <542497.c4990230155@nixpkgs.nixlore.dev>
-In-Reply-To: <542497@nixpkgs.nixlore.dev>
-References: <542497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: fix riscv64-linux build
+Date: Thu, 16 Jul 2026 09:25:59 +0000
+Message-ID: <542494.c4990242357@nixpkgs.nixlore.dev>
+In-Reply-To: <542494@nixpkgs.nixlore.dev>
+References: <542494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542497#issuecomment-4990230155
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542494#issuecomment-4990242357
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pcboy wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: pcboy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pcboy is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 542494`
+Commit: [`8fca7c698184db77869a41c40609cd9248836727`](https://github.com/NixOS/nixpkgs/commit/8fca7c698184db77869a41c40609cd9248836727) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fca7c698184db77869a41c40609cd9248836727..pull/542494/head))
+Merge: [`789c95ef5484c8b85a730531f26d1f85aef76fec`](https://github.com/NixOS/nixpkgs/commit/789c95ef5484c8b85a730531f26d1f85aef76fec)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29486856892/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
