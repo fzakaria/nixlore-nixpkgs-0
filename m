@@ -1,15 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "Biswa96" <Biswa96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: add showDelay option
-Date: Thu, 16 Jul 2026 14:55:26 +0000
-Message-ID: <532392.c4993340052@nixpkgs.nixlore.dev>
-In-Reply-To: <532392@nixpkgs.nixlore.dev>
-References: <532392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autopxd2: 3.2.2 -> 3.2.3
+Date: Thu, 16 Jul 2026 15:01:45 +0000
+Message-ID: <532063.rc3596575659@nixpkgs.nixlore.dev>
+In-Reply-To: <532063.rc3596500418@nixpkgs.nixlore.dev>
+References: <532063@nixpkgs.nixlore.dev> <532063.rc3596500418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532392#issuecomment-4993340052
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532063#discussion_r3596575659
+X-GitHub-Login: Biswa96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao I see you've merged some stuff super recently, could you take a look at this PR?
+> diff --git a/pkgs/development/python-modules/autopxd2/default.nix b/pkgs/development/python-modules/autopxd2/default.nix
+> @@ -34,6 +35,13 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> +  # real_headers tests download headers at runtime
+> +  # libclang tests need clang2 python module
+> +  pytestFlags = [
+> +    "-m"
+> +    "not real_headers and not libclang"
+> +  ];
+
+I have added the changes. Thanks.
