@@ -1,66 +1,114 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "remix7531" <131352678+remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
-Date: Thu, 16 Jul 2026 16:53:30 +0000
-Message-ID: <542647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytanque: init at 0.2.2
+Date: Thu, 16 Jul 2026 16:53:31 +0000
+Message-ID: <542647.patch.7cbc850a16e2@nixpkgs.nixlore.dev>
+In-Reply-To: <542647@nixpkgs.nixlore.dev>
+References: <542647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647/commits/7cbc850a16e2c14efd6c5a1c5b42a4b7e782ce6b
 X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds two new packages enabling the Rocq MCP toolchain, plus the `coq-lsp` change they depend on:
-
-- `python3Packages.pytanque` (0.2.2): Python client for the Petanque JSON-RPC interface to coq-lsp. Upstream: https://github.com/LLM4Rocq/pytanque
-- `rocq-mcp` (0.3.1-unstable-2026-07-21): MCP (Model Context Protocol) server for Rocq/Coq proof development, built on FastMCP. Upstream: https://github.com/LLM4Rocq/rocq-mcp
-
-`rocq-mcp` is pinned to `main` at `5a6afcd`. Upstream self-versions this as `0.3.1` in `pyproject.toml` but has not yet cut a git tag for the 0.3.x series (the newest tag is `0.2.0`), so it is packaged as an `unstable` snapshot per the nixpkgs convention. It requires `fastmcp >= 3.1` and `psutil`, both available in nixpkgs.
-
-Both packages run their upstream test suites in the sandbox rather than disabling them: `rocq-mcp` reports 1187 passed / 0 skipped, and `pytanque` runs its stdio tests against a real `pet`.
-
-## Review follow-ups
-
-- **The suggested `fetchpatch2` for [LLM4Rocq/rocq-mcp#32](https://github.com/LLM4Rocq/rocq-mcp/pull/32) is no longer needed.** That PR has since merged upstream, and `src.rev` is now pinned to the merge commit (`5a6afcd`) itself, so the fix is already in the source. This also resolves @SuperSandro2000's point that an unmerged upstream PR would have to be vendored.
-- **`MINIF2F_WORKSPACE` is wired to a pinned `miniF2F-rocq` checkout**, so `TestMiniF2FSample` is no longer skipped for want of a workspace.
-- Rebased onto current `master`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## Disclosure
-
-Per the [automation/AI policy]: the package derivations were prepared with assistance from Claude Code (Claude Opus 4.8, and Claude Opus 5). I always review everything I submit. I reviewed the packaging and build-tested it myself before opening this PR, and I'm accountable for the contribution. Commits carry an `Assisted-by:` trailer accordingly.
-
+Assisted-by: Claude Code (Claude Opus 4.8)
+Assisted-by: Claude Code (Claude Opus 5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542647
-base-commit: 289c2a24175f41ca4c58a27dbf36988b99221240
+ .../python-modules/pytanque/default.nix       | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytanque/default.nix
+
+diff --git a/pkgs/development/python-modules/pytanque/default.nix b/pkgs/development/python-modules/pytanque/default.nix
+new file mode 100644
+index 000000000000..e36ce19196e9
+--- /dev/null
++++ b/pkgs/development/python-modules/pytanque/default.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch2,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  requests,
++  typing-extensions,
++
++  # tests
++  rocqPackages,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pytanque";
++  version = "0.2.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "LLM4Rocq";
++    repo = "pytanque";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1Hae21BuMdE6MjRdiBO7fcsuS4HzahOdLLhynAUox3I=";
++  };
++
++  # The tests hardcode 127.0.0.1:8765 and reuse any pet-server already
++  # listening there. macOS has no network namespaces, so the python3.13 and
++  # python3.14 builds drive each other's server. Drop once released upstream:
++  # https://github.com/LLM4Rocq/pytanque/pull/19
++  patches = [
++    (fetchpatch2 {
++      name = "tests-per-session-port.patch";
++      url = "https://github.com/remix7531/pytanque/commit/e772dbfa4d23cb4f14b0e9270c1685b289f20683.patch?full_index=1";
++      hash = "sha256-6zZsDWoZmn5oM3usCX/jwqAFJYWTeu3UTZM2Edg6ZtM=";
++    })
++  ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    requests
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    # coq-lsp provides the pet and pet-server binaries the tests drive.
++    rocqPackages.coq-lsp
++    rocqPackages.coq
++    pytestCheckHook
++  ];
++
++  # Every test loads examples/foo.v, which needs the stdlib that Rocq 9.0 split
++  # out. Without it pet serves a failed document and the assertions stay green.
++  # The setup hook fires over buildInputs, so stdlib has to be a checkInput.
++  checkInputs = [ rocqPackages.stdlib ];
++
++  # The suite spawns pet-server on the loopback and drives it over TCP.
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "pytanque" ];
++
++  meta = {
++    description = "Python client for the Petanque JSON-RPC interface to coq-lsp";
++    homepage = "https://github.com/LLM4Rocq/pytanque";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ remix7531 ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0b60a05fbbe..fb4421f1bfdc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16355,6 +16355,8 @@ self: super: with self; {
+ 
+   pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
+ 
++  pytanque = callPackage ../development/python-modules/pytanque { };
++
+   pytap2 = callPackage ../development/python-modules/pytap2 { };
+ 
+   pytapo = callPackage ../development/python-modules/pytapo { };
