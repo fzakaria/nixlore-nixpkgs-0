@@ -1,50 +1,51 @@
-From: "klea" <klea@iwnp.org>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scroll-reverser: Add update script
-Date: Thu, 16 Jul 2026 16:17:28 +0000
-Message-ID: <542636.patch.50bb2745c7b1@nixpkgs.nixlore.dev>
-In-Reply-To: <542636@nixpkgs.nixlore.dev>
-References: <542636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syft: 1.46.0 -> 1.48.0
+Date: Thu, 16 Jul 2026 16:22:44 +0000
+Message-ID: <542637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542636/commits/50bb2745c7b1b4432c421a38d59489498778998b
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542637
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scroll-reverser/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+syft: 1.46.0 -> 1.48.0
+Diff: https://github.com/anchore/syft/compare/v1.46.0...v1.48.0
+Changelog: https://github.com/anchore/syft/releases#release-v1.48.0
 
-diff --git a/pkgs/by-name/sc/scroll-reverser/package.nix b/pkgs/by-name/sc/scroll-reverser/package.nix
-index 8e494fb4a888..3b4fdffeaa7b 100644
---- a/pkgs/by-name/sc/scroll-reverser/package.nix
-+++ b/pkgs/by-name/sc/scroll-reverser/package.nix
-@@ -3,6 +3,7 @@
-   stdenvNoCC,
-   fetchurl,
-   unzip,
-+  nix-update-script,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "scroll-reverser";
-@@ -26,9 +27,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v([0-9]*.*)"
-+      "--url"
-+      "https://github.com/pilotmoon/Scroll-Reverser"
-+    ];
-+  };
-+
-   meta = {
-     description = "Tool to reverse the direction of scrolling";
-     homepage = "https://pilotmoon.com/scrollreverser/";
-+    changelog = "https://github.com/pilotmoon/Scroll-Reverser/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       stackptr
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542637
+base-commit: 5f0aa74c42cbe38ab8190a2074d2b29fa1e35039
