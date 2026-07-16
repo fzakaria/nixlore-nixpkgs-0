@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resterm: 0.44.6 -> 0.46.4
-Date: Thu, 16 Jul 2026 02:46:52 +0000
-Message-ID: <542445.patch.527e9b1055d3@nixpkgs.nixlore.dev>
-In-Reply-To: <542445@nixpkgs.nixlore.dev>
-References: <542445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.SingleR: fix build
+Date: Thu, 16 Jul 2026 02:47:20 +0000
+Message-ID: <542446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542445/commits/527e9b1055d3e1e66395281bb21b206a36504aa2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542446
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It looks like the new gcc is stricter, and doesn't allow overloading. Fix is not expected in the upstream until bioc builders hit the same version. I have no clue about c++, so please double check this patch, and decide if it's a good idea to fix it this way or better wait for upstream. I ran `example(getClassicMarkers)` using the patched function and the output looks ... like a legit example output.
 
-diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-index fb04e282b187..f71c28a0c679 100644
---- a/pkgs/by-name/re/resterm/package.nix
-+++ b/pkgs/by-name/re/resterm/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "resterm";
--  version = "0.44.6";
-+  version = "0.46.4";
- 
-   src = fetchFromGitHub {
-     owner = "unkn0wn-root";
-     repo = "resterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J8lvI5h3K7Ny8jkoBBLJX4qCSHkByDGWKHxDkVjAzUI=";
-+    hash = "sha256-Fpt/ZYdLC4OVA9Aj8NXJ76TY1ofxifXfjqD6irVV6cM=";
-   };
- 
--  vendorHash = "sha256-AjckKD6NScBa8w9nWMdVExuNadz3vHnK854XXg3nj84=";
-+  vendorHash = "sha256-K6edyYLkVQwEZBAfRwgckUJI8dmo/ZxFRjEkExtyLxY=";
- 
-   # modernc.org/libc (via modernc.org/sqlite) tries to read /etc/protocols
-   modPostBuild = ''
+https://github.com/NixOS/nixpkgs/pull/539315
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542446
+base-commit: a105b16b39b1f1cac68d07c9afe960ef4ed738b5
