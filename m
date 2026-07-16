@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parla: 0.6.6 -> 0.6.8
-Date: Thu, 16 Jul 2026 04:49:29 +0000
-Message-ID: <542465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parla: 0.6.6 -> 0.6.8
+Date: Thu, 16 Jul 2026 04:49:30 +0000
+Message-ID: <542465.patch.7221f0f2a67d@nixpkgs.nixlore.dev>
+In-Reply-To: <542465@nixpkgs.nixlore.dev>
+References: <542465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542465/commits/7221f0f2a67df0158bd7520a30f32677356dc0f4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/trufae/parla/compare/0.6.6...0.6.8
 
 Changelog: https://github.com/trufae/parla/releases/tag/0.6.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542465
-base-commit: 6368bc923cec55a5f78960ade0cb4dd99580e087
+ pkgs/by-name/pa/parla/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
+index 088e1b0ce231..1de6d1d09658 100644
+--- a/pkgs/by-name/pa/parla/package.nix
++++ b/pkgs/by-name/pa/parla/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "parla";
+-  version = "0.6.6";
++  version = "0.6.8";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "trufae";
+     repo = "parla";
+     tag = finalAttrs.version;
+-    hash = "sha256-ZSI/dABNaApCXKJkLGXFp1Fp221Axurj/Z3O9Q9pQZk=";
++    hash = "sha256-buUu3+HhK00rRg3ry6m8yBvH/wln7tUJfB5eXCwLCKc=";
+   };
+ 
+   nativeBuildInputs = [
