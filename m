@@ -1,15 +1,15 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
-Date: Wed, 15 Jul 2026 19:22:13 +0000
-Message-ID: <525650.c4984450565@nixpkgs.nixlore.dev>
-In-Reply-To: <525650@nixpkgs.nixlore.dev>
-References: <525650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tlparse: init at 0.4.8
+Date: Thu, 16 Jul 2026 09:13:14 +0000
+Message-ID: <525636.c4990136746@nixpkgs.nixlore.dev>
+In-Reply-To: <525636@nixpkgs.nixlore.dev>
+References: <525636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#issuecomment-4984450565
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525636#issuecomment-4990136746
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone want to help out here?
+Ping @felbinger + @natsukium for review?
