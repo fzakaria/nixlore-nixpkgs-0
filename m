@@ -1,45 +1,21 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elephant: 2.21.0 -> 2.22.0
-Date: Thu, 16 Jul 2026 20:48:01 +0000
-Message-ID: <542655.c4996441603@nixpkgs.nixlore.dev>
-In-Reply-To: <542655@nixpkgs.nixlore.dev>
-References: <542655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.28.0 -> 0.28.1
+Date: Thu, 16 Jul 2026 20:49:26 +0000
+Message-ID: <542692.rc3598820776@nixpkgs.nixlore.dev>
+In-Reply-To: <542692.patch.bff275dfcb3c@nixpkgs.nixlore.dev>
+References: <542692@nixpkgs.nixlore.dev> <542692.patch.bff275dfcb3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542655#issuecomment-4996441603
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542692#discussion_r3598820776
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 542655`
-Commit: [`e4946acfec6bfe82b2a62e61776c60860f3b80c0`](https://github.com/NixOS/nixpkgs/commit/e4946acfec6bfe82b2a62e61776c60860f3b80c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4946acfec6bfe82b2a62e61776c60860f3b80c0..pull/542655/head))
-Merge: [`1d6ccbd3d043ee1a3c2d5d72398010bf4c175aee`](https://github.com/NixOS/nixpkgs/commit/1d6ccbd3d043ee1a3c2d5d72398010bf4c175aee)
-
-Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/29533172460
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- elephant
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- elephant
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```suggestion
+    matplotlib
+    moto
+```
+I also got an error because "moto" couldn't be found.
