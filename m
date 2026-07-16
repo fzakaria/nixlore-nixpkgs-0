@@ -1,31 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spla: remove `cudatoolkit`, modernize
-Date: Thu, 16 Jul 2026 15:27:30 +0000
-Message-ID: <539793.c4993668587@nixpkgs.nixlore.dev>
-In-Reply-To: <539793@nixpkgs.nixlore.dev>
-References: <539793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-exporter-otlp-proto-grpc: disable timing-sensitive tests
+Date: Thu, 16 Jul 2026 15:28:32 +0000
+Message-ID: <539732.r4715275269@nixpkgs.nixlore.dev>
+In-Reply-To: <539732@nixpkgs.nixlore.dev>
+References: <539732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539793#issuecomment-4993668587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539732#pullrequestreview-4715275269
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539793 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `05570a1c3e0018501956cf25a7f988ee07a6d351`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- cp2k
-- python313Packages.sirius
-- python314Packages.sirius
-- sirius
-- spla
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
