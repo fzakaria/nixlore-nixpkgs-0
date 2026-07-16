@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civetweb: Add configurable build flags
-Date: Thu, 16 Jul 2026 11:38:20 +0000
-Message-ID: <534548.c4991375741@nixpkgs.nixlore.dev>
-In-Reply-To: <534548@nixpkgs.nixlore.dev>
-References: <534548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: fix GUI application's XDG desktop file
+Date: Thu, 16 Jul 2026 23:40:30 +0000
+Message-ID: <534089.c4997494611@nixpkgs.nixlore.dev>
+In-Reply-To: <534089@nixpkgs.nixlore.dev>
+References: <534089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534548#issuecomment-4991375741
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534089#issuecomment-4997494611
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and fixed merge conflict caused by https://github.com/NixOS/nixpkgs/pull/535754
+@Technius, I am not well into the netbird packaging, but I might just hit this issue on stable. Do you think this is a good candidate for backporting?
