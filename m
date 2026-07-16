@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backgroundremover: 0.4.4 -> 0.4.5
-Date: Thu, 16 Jul 2026 10:47:48 +0000
-Message-ID: <542529.patch.7505fadbd76b@nixpkgs.nixlore.dev>
-In-Reply-To: <542529@nixpkgs.nixlore.dev>
-References: <542529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: fix build with poppler 26.06
+Date: Thu, 16 Jul 2026 10:47:58 +0000
+Message-ID: <542526.rc3594755560@nixpkgs.nixlore.dev>
+In-Reply-To: <542526@nixpkgs.nixlore.dev>
+References: <542526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542529/commits/7505fadbd76b43f26dfff3dbc66ffb82286ac08b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542526#discussion_r3594755560
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/backgroundremover/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gd/gdal/0002-poppler-add-compatibility-with-future-26.06-continuation.patch b/pkgs/by-name/gd/gdal/0002-poppler-add-compatibility-with-future-26.06-continuation.patch
+> @@ -0,0 +1,29 @@
+> [...]
+> +@@ -1343,8 +1343,15 @@ std::map<CPLString, GDALPDFObject *> &GDALPDFDictionaryPoppler::GetValues()
+> +     int nLength = m_poDict->getLength();
+> +     for (i = 0; i < nLength; i++)
+> +     {
+> ++#if POPPLER_MAJOR_VERSION > 26 ||                                              \
+> ++    (POPPLER_MAJOR_VERSION == 26 && POPPLER_MINOR_VERSION > 5) ||              \
+> ++    (POPPLER_MAJOR_VERSION == 26 && POPPLER_MINOR_VERSION == 5 &&              \
+> ++     POPPLER_MICRO_VERSION > 0)
 
-diff --git a/pkgs/by-name/ba/backgroundremover/package.nix b/pkgs/by-name/ba/backgroundremover/package.nix
-index a43c97fcd594..b6011b070365 100644
---- a/pkgs/by-name/ba/backgroundremover/package.nix
-+++ b/pkgs/by-name/ba/backgroundremover/package.nix
-@@ -12,7 +12,7 @@ let
-   p = python3.pkgs;
-   self = p.buildPythonApplication rec {
-     pname = "backgroundremover";
--    version = "0.4.4";
-+    version = "0.4.5";
-     pyproject = true;
- 
-     build-system = [
-@@ -23,7 +23,7 @@ let
-       owner = "nadermx";
-       repo = "backgroundremover";
-       tag = "v${version}";
--      hash = "sha256-S6irFkNw+5HHr3ziMRxaeg3QoXWe1qqf10CGTTHKpb4=";
-+      hash = "sha256-PFOMuYgYP0ADts5XJCXl0ikSAWS16ruPScaF8DJaaVU=";
-     };
- 
-     models = runCommand "background-remover-models" { } ''
+Not sure, but would [`VERSION_GREATER`](https://cmake.org/cmake/help/latest/command/if.html#version-greater) make the version comparisons easier to read?
