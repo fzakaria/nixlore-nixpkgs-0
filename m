@@ -1,43 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parla: 0.6.6 -> 0.6.8
-Date: Thu, 16 Jul 2026 04:49:30 +0000
-Message-ID: <542465.patch.7221f0f2a67d@nixpkgs.nixlore.dev>
-In-Reply-To: <542465@nixpkgs.nixlore.dev>
-References: <542465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6314 -> 6397
+Date: Thu, 16 Jul 2026 04:50:42 +0000
+Message-ID: <542410.c4988303564@nixpkgs.nixlore.dev>
+In-Reply-To: <542410@nixpkgs.nixlore.dev>
+References: <542410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542465/commits/7221f0f2a67df0158bd7520a30f32677356dc0f4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542410#issuecomment-4988303564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufae/parla/compare/0.6.6...0.6.8
+@UlyssesZh wants to merge this PR.
 
-Changelog: https://github.com/trufae/parla/releases/tag/0.6.8
----
- pkgs/by-name/pa/parla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
-index 088e1b0ce231..1de6d1d09658 100644
---- a/pkgs/by-name/pa/parla/package.nix
-+++ b/pkgs/by-name/pa/parla/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "parla";
--  version = "0.6.6";
-+  version = "0.6.8";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "trufae";
-     repo = "parla";
-     tag = finalAttrs.version;
--    hash = "sha256-ZSI/dABNaApCXKJkLGXFp1Fp221Axurj/Z3O9Q9pQZk=";
-+    hash = "sha256-buUu3+HhK00rRg3ry6m8yBvH/wln7tUJfB5eXCwLCKc=";
-   };
- 
-   nativeBuildInputs = [
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
