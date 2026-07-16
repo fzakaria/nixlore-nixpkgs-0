@@ -1,23 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manga-ocr: 0.1.14 -> 0.1.15
-Date: Thu, 16 Jul 2026 22:58:00 +0000
-Message-ID: <542723.r4718252368@nixpkgs.nixlore.dev>
-In-Reply-To: <542723@nixpkgs.nixlore.dev>
-References: <542723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.28.0 -> 0.28.1
+Date: Thu, 16 Jul 2026 23:01:46 +0000
+Message-ID: <542692.rc3599409664@nixpkgs.nixlore.dev>
+In-Reply-To: <542692.patch.bff275dfcb3c@nixpkgs.nixlore.dev>
+References: <542692@nixpkgs.nixlore.dev> <542692.patch.bff275dfcb3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542723#pullrequestreview-4718252368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542692#discussion_r3599409664
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -235,16 +234,15 @@ buildPythonPackage (finalAttrs: {
+> [...]
+>      pydantic
+>      pyyaml
+>      requests
+>      sentry-sdk
+>      setproctitle
+> -    # setuptools is necessary since pkg_resources is required at runtime.
+> -    setuptools
+> +    # packaging is required at runtime
 
-> ❌ 1 package failed to build:
-> 
-> * mokuro
-
-also fails on master
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Can we make an upstream PR adding it to dependencies?
