@@ -1,47 +1,41 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/readme: align with new commit convention
-Date: Thu, 16 Jul 2026 17:26:34 +0000
-Message-ID: <542656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/readme: align with new commit convention
+Date: Thu, 16 Jul 2026 17:26:35 +0000
+Message-ID: <542656.patch.404c544b1ff1@nixpkgs.nixlore.dev>
+In-Reply-To: <542656@nixpkgs.nixlore.dev>
+References: <542656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542656/commits/404c544b1ff13ffbdd0e216d55644ae5a73e0e5f
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542656
-base-commit: 87ab627b60109332ae5d8630dac868c7a00ad601
+ doc/README.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/doc/README.md b/doc/README.md
+index 4b124deaa3ce..49ab93677d73 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -198,15 +198,15 @@ watermelon
+ - If creating a commit purely for documentation changes, format the commit message in the following way:
+ 
+   ```
+-  doc: (documentation summary)
++  doc/component: (documentation summary)
+ 
+   (Motivation for change, relevant links, additional information.)
+   ```
+ 
+   Examples:
+ 
+-  * doc: update the kernel config documentation to use `nix-shell`
+-  * doc: add information about `nix-update-script`
++  * doc/stdenv: update the kernel config documentation to use `nix-shell`
++  * doc/getting-started: add information about `nix-update-script`
+ 
+     Closes #216321.
+ 
