@@ -1,36 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2026.03.1_=E2=86=92_2026.03.2?=
-Date: Thu, 16 Jul 2026 11:37:16 +0000
-Message-ID: <542545.patch.07b3793e8c1e@nixpkgs.nixlore.dev>
-In-Reply-To: <542545@nixpkgs.nixlore.dev>
-References: <542545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.smtcoq: now depends on trakt
+Date: Thu, 16 Jul 2026 11:41:24 +0000
+Message-ID: <542513.c4991401006@nixpkgs.nixlore.dev>
+In-Reply-To: <542513@nixpkgs.nixlore.dev>
+References: <542513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542545/commits/07b3793e8c1ea33d7b843bf09dc3e252af6ec441
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542513#issuecomment-4991401006
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
-index acf734393ace..cbf548afa515 100644
---- a/pkgs/by-name/ja/jasmin-compiler/package.nix
-+++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jasmin-compiler";
--  version = "2026.03.1";
-+  version = "2026.03.2";
- 
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
--    hash = "sha256-eOn5KWNAPx7Z+VMm8mclUyxDlW8Q/MR9EayUxmojb1I=";
-+    hash = "sha256-vGUy7SefQaq2xzxlyNfoay54gBqIDbQRp+vSN1V0Lc4=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+Thanks!
