@@ -1,37 +1,49 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "temidaradev" <temidaradev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rundeck: 6.0.0 -> 6.0.1
-Date: Thu, 16 Jul 2026 19:31:31 +0000
-Message-ID: <542683.patch.7b2a1f3d825e@nixpkgs.nixlore.dev>
-In-Reply-To: <542683@nixpkgs.nixlore.dev>
-References: <542683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kopuz: 0.9.0 -> 0.10.0
+Date: Thu, 16 Jul 2026 19:32:07 +0000
+Message-ID: <542684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542683/commits/7b2a1f3d825e03533fd6a019324508332e6b8317
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542684
+X-GitHub-Login: temidaradev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8aa7c3c56dd221af48a4370a49c46d4c0c42bd02)
----
- pkgs/by-name/ru/rundeck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+bump kopuz to 0.10.0 from 0.9.0
 
-diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
-index 4262070f1475..4f5849efa18c 100644
---- a/pkgs/by-name/ru/rundeck/package.nix
-+++ b/pkgs/by-name/ru/rundeck/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rundeck";
--  version = "6.0.0-20260629";
-+  version = "6.0.1-20260715";
- 
-   src = fetchurl {
-     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
--    hash = "sha256-3pB2mLme62jzJy5CxMhp77CqqEQ8FM6BpxHcX2q6Y1w=";
-+    hash = "sha256-TuA09wAHLIkF5ynK1kihXGNHYb61TmKp/uX9dApBO7k=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542684
+base-commit: 689e759500a89e1aaf323f86faad612fbf0ad86c
