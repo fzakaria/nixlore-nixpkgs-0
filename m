@@ -1,33 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.jnoortheen.nix-ide: 0.5.9 -> 0.5.10
-Date: Thu, 16 Jul 2026 03:06:34 +0000
-Message-ID: <542451.patch.9ca2e133f07c@nixpkgs.nixlore.dev>
-In-Reply-To: <542451@nixpkgs.nixlore.dev>
-References: <542451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalamine: add setup hook and helper functions
+Date: Thu, 16 Jul 2026 03:09:26 +0000
+Message-ID: <542443.rc3592353732@nixpkgs.nixlore.dev>
+In-Reply-To: <542443.patch.835a38402866@nixpkgs.nixlore.dev>
+References: <542443@nixpkgs.nixlore.dev> <542443.patch.835a38402866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542451/commits/9ca2e133f07c2541c0622b6afcf2237f2675ab01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542443#discussion_r3592353732
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ka/kalamine/setup-hook.sh b/pkgs/by-name/ka/kalamine/setup-hook.sh
+> @@ -0,0 +1,48 @@
+> +if [ -z "${sourceRoot-}" ]; then
+> +  export KEYMAP_PATH="$src"
+> +else
+> +  export KEYMAP_PATH="${NIX_BUILD_TOP}/${sourceRoot}"
+> +fi
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5931a7d01d98..48d805e3c831 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2592,8 +2592,8 @@ let
-         mktplcRef = {
-           publisher = "jnoortheen";
-           name = "nix-ide";
--          version = "0.5.9";
--          hash = "sha256-hPOcp6Yksgfu1+In21/gJ3MthV8JUV5WaRpYHvo5GGk=";
-+          version = "0.5.10";
-+          hash = "sha256-5rNqQRFLryzeIezUiqgvSY8Vz5n48367RHQrFDxpoD8=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/jnoortheen.nix-ide/changelog";
+I'm really unsure about these five lines. This is the only way I've found to correctly ensure the location of the keymap(s) `TOML` to work from, when `src` doesn't directly point at them.
+
+I was told on matrix that this should be better part of a phase; but which phase ?
