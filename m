@@ -1,67 +1,29 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tclPackages.expect: 5.45.4 -> 6.0a2 (top-level expect stays at version 5)
-Date: Thu, 16 Jul 2026 06:41:33 +0000
-Message-ID: <542204.c4988961774@nixpkgs.nixlore.dev>
-In-Reply-To: <542204@nixpkgs.nixlore.dev>
-References: <542204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bean-add: fix version scheme
+Date: Thu, 16 Jul 2026 06:42:15 +0000
+Message-ID: <542405.c4988966442@nixpkgs.nixlore.dev>
+In-Reply-To: <542405@nixpkgs.nixlore.dev>
+References: <542405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542204#issuecomment-4988961774
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542405#issuecomment-4988966442
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I launched nixpkgs-review against most direct revdeps of expect and dejagnu (found by grepping because [we don't have --depth](https://github.com/Mic92/nixpkgs-review/issues/554)). This resulted in a successful build of about a thousand intermediate packages.
+@matthiasbeyer wants to merge this PR.
 
----
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542204 --package fcp --package pkcs11-provider --package libffiReal --package
-conman --package roslyn-ls --package omnisharp-roslyn --package libffi --package exe2hex --package rancid
---package nano-syntax-highlighting --package swtpm --package bluespec --package monotone --package ltrace
---package tpm2-pkcs11 --package micro --package poke --package libffi_3_3 --package libapparmor --package
-expect --package dwarf-therapist --package fetchsvnssh --package kerf --package gdb --package mailutils --
-package dotnet-sdk --package dwz --package nixos-rebuild-ng --package gnat --package aircrack-ng --package
- dejagnu --package nano --package profanity`
-Commit: `52aa59964f742cc382e8b6a144f8f17724201149`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 31 packages built:
-                                                                                     22:03 [12/1840]
-- aircrack-ng
-- bluespec
-- conman
-- dejagnu
-- dotnet-sdk
-- dwarf-therapist
-- dwz
-- exe2hex
-- expect
-- fcp
-- gdb
-- gnat
-- kerf
-- libapparmor
-- libffi
-- libffi_3_3
-- ltrace
-- mailutils
-- micro
-- monotone
-- nano
-- nano-syntax-highlighting
-- nixos-rebuild-ng
-- omnisharp-roslyn
-- pkcs11-provider
-- poke
-- profanity
-- rancid
-- roslyn-ls
-- swtpm
-- tpm2-pkcs11
+:x: Pull Request could not be merged (#305350)
