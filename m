@@ -1,30 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paperless-ngx: relax django-filter dependency
-Date: Thu, 16 Jul 2026 20:46:01 +0000
-Message-ID: <542706.patch.853436323bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <542706@nixpkgs.nixlore.dev>
-References: <542706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.28.0 -> 0.28.1
+Date: Thu, 16 Jul 2026 20:47:43 +0000
+Message-ID: <542692.rc3598810376@nixpkgs.nixlore.dev>
+In-Reply-To: <542692.patch.bff275dfcb3c@nixpkgs.nixlore.dev>
+References: <542692@nixpkgs.nixlore.dev> <542692.patch.bff275dfcb3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542706/commits/853436323bc418488c0471bb944b2238c4bb140b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542692#discussion_r3598810376
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 63b3c0244611..3b4b18392ed1 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -114,6 +114,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     "django-allauth"
-     "django-auditlog"
-     "django-cachalot"
-+    "django-filter"
-     "django-guardian"
-     "drf-spectacular-sidecar"
-     "python-dotenv"
+```suggestion
+    flask
+    gitMinimal
+```
