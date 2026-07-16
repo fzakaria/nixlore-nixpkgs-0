@@ -1,45 +1,22 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] userborn: 0.5.0 -> 1.0.0
-Date: Thu, 16 Jul 2026 22:53:52 +0000
-Message-ID: <542742.patch.f33fb952cd6b@nixpkgs.nixlore.dev>
-In-Reply-To: <542742@nixpkgs.nixlore.dev>
-References: <542742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mwclient: 0.11.0 -> 0.11.0-unstable-2026-04-08 (and adopt)
+Date: Thu, 16 Jul 2026 22:54:06 +0000
+Message-ID: <542741.rc3599396938@nixpkgs.nixlore.dev>
+In-Reply-To: <542741.patch.aa82506a572f@nixpkgs.nixlore.dev>
+References: <542741@nixpkgs.nixlore.dev> <542741.patch.aa82506a572f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542742/commits/f33fb952cd6b0291150ad358221711b68da90cbe
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542741#discussion_r3599396938
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/userborn/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
+> @@ -36,12 +36,19 @@ buildPythonPackage rec {
+>      responses
+>    ];
+>  
+> +  # Ugly hack to work around upstream still using pkg_resources.
 
-diff --git a/pkgs/by-name/us/userborn/package.nix b/pkgs/by-name/us/userborn/package.nix
-index 0ef3a4a3cfd9..98310531867d 100644
---- a/pkgs/by-name/us/userborn/package.nix
-+++ b/pkgs/by-name/us/userborn/package.nix
-@@ -9,18 +9,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "userborn";
--  version = "0.5.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "nikstur";
-     repo = "userborn";
--    rev = finalAttrs.version;
--    hash = "sha256-mXXakR75Iz6AFf/TYgIHE8SxOri2HyReYUYTT3lCEPA=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZVO1Q6iumGVKA/35RYUBV79i9ECqNmjeHXAyjxikUfE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/rust/userborn";
- 
--  cargoHash = "sha256-uAid5GsM9lasVQAYfeo9jwp4xg1MrXdJqtD0l6ME6OQ=";
-+  cargoHash = "sha256-UNd4RMM8VbmRbEAr8ZDSbNwG07058jasMP0IqcIk7/E=";
- 
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
- 
+We can use `fetchpatch` or an unstable version.
