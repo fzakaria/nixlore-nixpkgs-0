@@ -1,15 +1,25 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalamine: modernize
-Date: Wed, 15 Jul 2026 23:58:33 +0000
-Message-ID: <540637.merged.1784159913@nixpkgs.nixlore.dev>
-In-Reply-To: <540637@nixpkgs.nixlore.dev>
-References: <540637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libnfs: `__structuredAtts`, `strictDeps`, `meta.license`, `outputs`
+Date: Thu, 16 Jul 2026 00:13:35 +0000
+Message-ID: <541055.rc3591622088@nixpkgs.nixlore.dev>
+In-Reply-To: <541055.patch.02c1c1f4ee9b@nixpkgs.nixlore.dev>
+References: <541055@nixpkgs.nixlore.dev> <541055.patch.02c1c1f4ee9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540637
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541055#discussion_r3591622088
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60e320375d367ba8fd9065df793b1d2de0cd9d73.
+> diff --git a/pkgs/by-name/li/libnfs/package.nix b/pkgs/by-name/li/libnfs/package.nix
+> @@ -22,15 +22,22 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DENABLE_MULTITHREADING=ON"
+>    ];
+>  
+> +  __srtucturedAtts = true;
+
+```suggestion
+  __structuredAttrs = true;
+```
+Typo :)
