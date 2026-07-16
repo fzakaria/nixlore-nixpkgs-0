@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.smtcoq: now depends on trakt
-Date: Thu, 16 Jul 2026 10:46:07 +0000
-Message-ID: <542513.c4990948988@nixpkgs.nixlore.dev>
-In-Reply-To: <542513@nixpkgs.nixlore.dev>
-References: <542513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: add noahbiewesch as maintainer
+Date: Thu, 16 Jul 2026 10:47:30 +0000
+Message-ID: <542299.merged.1784198850@nixpkgs.nixlore.dev>
+In-Reply-To: <542299@nixpkgs.nixlore.dev>
+References: <542299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542513#issuecomment-4990948988
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542299
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/486 (and successfully tested in Stdlib's CI)
+Merged into master as eba42c05144e3d5acd5e229c3dd9ffa76807633a.
