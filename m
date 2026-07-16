@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-sqlite: 1.1.3 -> 1.2.0
-Date: Thu, 16 Jul 2026 20:09:27 +0000
-Message-ID: <542644.merged.1784232567@nixpkgs.nixlore.dev>
-In-Reply-To: <542644@nixpkgs.nixlore.dev>
-References: <542644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.9.0 -> 0.10.0
+Date: Thu, 16 Jul 2026 20:10:49 +0000
+Message-ID: <542684.rc3598599327@nixpkgs.nixlore.dev>
+In-Reply-To: <542684.rc3598550591@nixpkgs.nixlore.dev>
+References: <542684@nixpkgs.nixlore.dev> <542684.rc3598550591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542644
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542684#discussion_r3598599327
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90b97e1d1ad243d7bec1460c743067b99f6f7f86.
+> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
+> @@ -44,18 +45,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    hash = "sha256-6Un2U9pfUfEHyx7x2zx7hRrAkqd/PbODCOZyb4EcC9o=";
+>    };
+>  
+> -  cargoHash = "sha256-69FjH+cXaqsviDUlAGnkPrvxKVq0w3LXDwgEraoaEGA=";
+> +  cargoHash = "sha256-so8Q2Xx5XRQBB7RvD3muciPIUryW75AN5L98EnXJLMY=";
+>  
+>    env.RUSTY_V8_ARCHIVE = librustyV8;
+> +  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+
+love you too buddy, I'm ready for ze new vorld order
