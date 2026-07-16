@@ -1,15 +1,15 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mouser: 3.6.0 -> 3.7.0
-Date: Thu, 16 Jul 2026 04:54:30 +0000
-Message-ID: <542457.c4988324361@nixpkgs.nixlore.dev>
-In-Reply-To: <542457@nixpkgs.nixlore.dev>
-References: <542457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6314 -> 6397
+Date: Thu, 16 Jul 2026 04:56:05 +0000
+Message-ID: <542410.merged.1784177765@nixpkgs.nixlore.dev>
+In-Reply-To: <542410@nixpkgs.nixlore.dev>
+References: <542410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542457#issuecomment-4988324361
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6f6ae02b176954f4834027b242772647122cfb54.
