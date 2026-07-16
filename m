@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zoharbabin" <zoharbabin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sysdiglabs_sysdig: 3.8.2 -> 3.9.0
-Date: Thu, 16 Jul 2026 15:04:44 +0000
-Message-ID: <542614.patch.f36d19c3430a@nixpkgs.nixlore.dev>
-In-Reply-To: <542614@nixpkgs.nixlore.dev>
-References: <542614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] web-researcher-mcp: init at 1.49.0
+Date: Thu, 16 Jul 2026 15:05:29 +0000
+Message-ID: <542615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542614/commits/f36d19c3430adce08596a4dcea6d0433fa2ca1a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542615
+X-GitHub-Login: zoharbabin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0af26cda2a49..4b860d5f799b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1283,11 +1283,11 @@
-     "vendorHash": "sha256-nbiLH+J051XxTx+z8xGrp/DPYB7g9S4clFSWcZUKnAg="
-   },
-   "sysdiglabs_sysdig": {
--    "hash": "sha256-r14FsYrLqcZLcQlm25qOCKICTAb3dMBkphRAHiUeXrs=",
-+    "hash": "sha256-VeIgHhCHyNgAcv2NIBAWCJIwGHE3nqYeCxGd4VSUymU=",
-     "homepage": "https://registry.terraform.io/providers/sysdiglabs/sysdig",
-     "owner": "sysdiglabs",
-     "repo": "terraform-provider-sysdig",
--    "rev": "v3.8.2",
-+    "rev": "v3.9.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-HjrB7C0KaLJz9NVLfZdq5EZbNbF9lJPxSkQwnWUF978="
-   },
+Adds `web-researcher-mcp` to nixpkgs. This is a Model Context Protocol (MCP)
+server that gives AI assistants web search, content extraction, and multi-source
+research with verifiable citations.
+
+- Homepage: https://github.com/zoharbabin/web-researcher-mcp
+- License: MIT
+- Language: Go (pure Go, `CGO_ENABLED=0`, no C deps)
+- Binary name: `web-researcher-mcp`
+
+## Verification
+
+- `nix build` succeeds on x86_64-linux and aarch64-darwin
+- `web-researcher-mcp --help` exits 0
+- Lens JSON files installed to `$out/share/web-researcher-mcp/lenses/`
+- `passthru.updateScript = nix-update-script {}` wired for automated future bumps
+
+## Checklist
+
+- [x] `nix build` succeeds
+- [x] Tests pass (browser/network tests skipped — require display + network)
+- [x] `passthru.updateScript` set for automated future version bumps
+- [x] `meta.mainProgram` set
+- [x] `meta.changelog` set
+- [x] Uses `buildGoModule` per nixpkgs packaging guidelines
+- [x] Placed in `pkgs/by-name/we/web-researcher-mcp/package.nix` per by-name convention
+- [x] `zoharbabin` added to `maintainers/maintainer-list.nix`
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) — commit carries an `Assisted-by:` trailer, and a human maintainer (zoharbabin) reviews and responds to this PR personally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542615
+base-commit: 038d6f474d9affbbfd72fcf25650d5e121b48b38
