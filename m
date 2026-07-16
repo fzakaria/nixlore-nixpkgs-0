@@ -1,12 +1,12 @@
 From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] llama-swap: 224 -> 240; nixos/llama-swap: share model cache with llama-cpp
-Date: Thu, 16 Jul 2026 14:29:00 +0000
-Message-ID: <541027.rc3596318008@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 14:34:39 +0000
+Message-ID: <541027.rc3596362973@nixpkgs.nixlore.dev>
 In-Reply-To: <541027.rc3595495535@nixpkgs.nixlore.dev>
 References: <541027@nixpkgs.nixlore.dev> <541027.rc3595495535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3596318008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541027#discussion_r3596362973
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +23,13 @@ Content-Transfer-Encoding: 8bit
 > +        ];
 > +
 
-The same error message happens with:
 ```nix
 systemd.services.llama-swap.serviceConfig = {
-  CacheDirectory = "llama-swap";
-  Environment = [ "XDG_CACHE_DIR=/var/cache/llama-swap" ];
+  CacheDirectory = "llama-cpp";
+  Environment = [
+    "XDG_CACHE_DIR=/var/cache/llama-cpp"
+    "LLAMA_CACHE=/var/cache/llama-cpp"
+  ];
 };
 ```
-as without any env var.
+Also works but it seems like `XDG_CACHE_DIR` is doing nothing so my point stands.
