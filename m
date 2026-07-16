@@ -1,36 +1,46 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy: use setuptools_80 at runtime
-Date: Thu, 16 Jul 2026 08:00:59 +0000
-Message-ID: <542501.patch.e035286f2b44@nixpkgs.nixlore.dev>
-In-Reply-To: <542501@nixpkgs.nixlore.dev>
-References: <542501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termsvg: 0.10.0 -> 0.11.0
+Date: Thu, 16 Jul 2026 08:04:16 +0000
+Message-ID: <542448.c4989568511@nixpkgs.nixlore.dev>
+In-Reply-To: <542448@nixpkgs.nixlore.dev>
+References: <542448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542501/commits/e035286f2b44fb850026db698648ec560f55f745
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542448#issuecomment-4989568511
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mopidy 3.4.2 and its extensions still import pkg_resources, which was removed from setuptools 82. Keep the current build system while retaining the runtime API with setuptools_80.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 542448`
+Commit: [`f440a349a2fc9f1c94eb80d8022f6901ab9abe39`](https://github.com/NixOS/nixpkgs/commit/f440a349a2fc9f1c94eb80d8022f6901ab9abe39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f440a349a2fc9f1c94eb80d8022f6901ab9abe39..pull/542448/head))
+Merge: [`1ab9ead7cf667286c46a038cfe246c70c6247283`](https://github.com/NixOS/nixpkgs/commit/1ab9ead7cf667286c46a038cfe246c70c6247283)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/29481837442/attempts/1
+
 ---
- pkgs/applications/audio/mopidy/mopidy.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/applications/audio/mopidy/mopidy.nix b/pkgs/applications/audio/mopidy/mopidy.nix
-index 2465b0256aa9..07c89dad0fce 100644
---- a/pkgs/applications/audio/mopidy/mopidy.nix
-+++ b/pkgs/applications/audio/mopidy/mopidy.nix
-@@ -51,7 +51,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-       pygobject3
-       pykka
-       requests
--      setuptools
-+      # Provides pkg_resources required by Mopidy 3 and affected extensions.
-+      # Remove when updating to Mopidy 4.
-+      setuptools_80
-       tornado
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ dbus-python ];
+- termsvg
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- termsvg
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- termsvg
