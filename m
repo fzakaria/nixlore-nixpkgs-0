@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_revive_1.11.0_=E2=86=92_1.13.0?=
-Date: Thu, 09 Jul 2026 06:21:12 +0000
-Message-ID: <479986.closed.1783578072@nixpkgs.nixlore.dev>
-In-Reply-To: <479986@nixpkgs.nixlore.dev>
-References: <479986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.blobfile: 3.0.0 -> 3.1.0, modernize
+Date: Thu, 16 Jul 2026 22:13:53 +0000
+Message-ID: <479850.closed.1784240033@nixpkgs.nixlore.dev>
+In-Reply-To: <479850@nixpkgs.nixlore.dev>
+References: <479850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479986
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479850
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
