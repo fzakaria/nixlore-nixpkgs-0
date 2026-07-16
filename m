@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linuxKernel.packages.linux=5F6=5F16.drbd_9.?= =?utf-8?q?2.12_=E2=86=92_9.2.15?=
-Date: Thu, 09 Jul 2026 06:08:15 +0000
-Message-ID: <454752.closed.1783577295@nixpkgs.nixlore.dev>
-In-Reply-To: <454752@nixpkgs.nixlore.dev>
-References: <454752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsduck: 3.40-4165 -> 3.44-4676; build fixes
+Date: Thu, 16 Jul 2026 11:29:26 +0000
+Message-ID: <454832.c4991300793@nixpkgs.nixlore.dev>
+In-Reply-To: <454832@nixpkgs.nixlore.dev>
+References: <454832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454752
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454832#issuecomment-4991300793
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+bump, any help to get this merged would be appreciated 🙏
