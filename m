@@ -1,27 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
-Date: Thu, 16 Jul 2026 19:59:11 +0000
-Message-ID: <542689.rc3598532738@nixpkgs.nixlore.dev>
-In-Reply-To: <542689.patch.4fe22fdbf28e@nixpkgs.nixlore.dev>
-References: <542689@nixpkgs.nixlore.dev> <542689.patch.4fe22fdbf28e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.5.0 -> 1.6.0
+Date: Thu, 16 Jul 2026 19:59:51 +0000
+Message-ID: <542628.r4717242789@nixpkgs.nixlore.dev>
+In-Reply-To: <542628@nixpkgs.nixlore.dev>
+References: <542628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3598532738
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542628#pullrequestreview-4717242789
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
-> @@ -1,48 +1,54 @@
-> [...]
-> +  nim,
-> +  useSystemNim ? true,
-> +}:
-> +buildNimPackage (finalAttrs: {
-> +
-> +  pname = "nimble";
-> +  version = "0.24.1";
-> +
+Approved.
 
-What is with the spacing here??
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
