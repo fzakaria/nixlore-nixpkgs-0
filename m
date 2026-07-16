@@ -1,111 +1,51 @@
-From: "Wolfgang Jeltsch" <wolfgang@jeltsch.info>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freeciv21: init at 3.2-dev.4
-Date: Thu, 16 Jul 2026 22:27:25 +0000
-Message-ID: <542738.patch.65ceab9b7499@nixpkgs.nixlore.dev>
-In-Reply-To: <542738@nixpkgs.nixlore.dev>
-References: <542738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nix-eval-jobs: 2.34.3 -> 2.35.0"
+Date: Thu, 16 Jul 2026 22:31:35 +0000
+Message-ID: <542739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542738/commits/65ceab9b7499ee34608e442dea3bc4afae8188e5
-X-GitHub-Login: jeltsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542739
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeciv21/package.nix | 86 +++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/fr/freeciv21/package.nix
+breaks hydra
 
-diff --git a/pkgs/by-name/fr/freeciv21/package.nix b/pkgs/by-name/fr/freeciv21/package.nix
-new file mode 100644
-index 000000000000..5096f94d4078
---- /dev/null
-+++ b/pkgs/by-name/fr/freeciv21/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  gettext,
-+  readline,
-+  python3,
-+  lua5_3,
-+  sqlite,
-+  SDL2_mixer,
-+  libertinus,
-+  qt6,
-+  kdePackages,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "freeciv21";
-+  version = "3.2-dev.4";
-+  src = fetchFromGitHub {
-+    owner = "longturn";
-+    repo = "freeciv21";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6E6yW7boXotEPNm2VTtthqmGFl3taX/XA5OpL1+/3ZY=";
-+  };
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    python3
-+    qt6.wrapQtAppsHook
-+  ];
-+  buildInputs = [
-+    gettext
-+    readline
-+    lua5_3
-+    sqlite
-+    SDL2_mixer
-+    libertinus
-+    qt6.qtbase
-+    qt6.qtsvg
-+    qt6.qtmultimedia
-+    kdePackages.karchive
-+  ];
-+  configurePhase = ''
-+    runHook preConfigure
-+    cmake -B build -G Ninja \
-+      -DCMAKE_BUILD_TYPE=Release \
-+      -DFREECIV_DOWNLOAD_FONTS=0 \
-+      -DCMAKE_INSTALL_PREFIX=$out
-+    runHook postConfigure
-+  '';
-+  buildPhase = ''
-+    runHook preBuild
-+    cmake --build build
-+    runHook postBuild
-+  '';
-+  installPhase = ''
-+    runHook preInstall
-+    cmake --install build
-+    ln -s ${libertinus}/share/fonts $out/share
-+    runHook postInstall
-+  '';
-+  meta = {
-+    description = "Empire-building strategy game";
-+    longDescription = ''
-+      Freeciv21 is a turn-based, empire-building strategy game in which
-+      each player becomes the leader of a civilization. You build
-+      cities, develop infrastructure, wage wars, and more, thereby
-+      competing or collaborating with leaders of other nations. The game
-+      begins at the dawn of history and stretches into the space age.
-+
-+      Freeciv21 is rooted in the well-known game Freeciv and extends it
-+      for more fun, with a revived focus on competitive multiplayer
-+      environments. Players can choose from over 500 nations and can
-+      play against the computer or against other people in an active
-+      online community.
-+    '';
-+    homepage = "https://github.com/longturn/freeciv21";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ jeltsch ];
-+    mainProgram = "freeciv21-client";
-+  };
-+})
+This reverts commit 12814ca04809d0082b07bb5c1271c9f3563588bb.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542739
+base-commit: 839e6e3c988130ad3da50292f3f5eef6d6912e96
