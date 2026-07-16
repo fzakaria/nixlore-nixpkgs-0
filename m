@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/tpm2/pcrextend: add pcrosseperator
-Date: Thu, 16 Jul 2026 18:27:41 +0000
-Message-ID: <542672.c4995277102@nixpkgs.nixlore.dev>
-In-Reply-To: <542672@nixpkgs.nixlore.dev>
-References: <542672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: 0.36.0 -> 0.37.0
+Date: Thu, 16 Jul 2026 18:30:13 +0000
+Message-ID: <542632.r4716607272@nixpkgs.nixlore.dev>
+In-Reply-To: <542632@nixpkgs.nixlore.dev>
+References: <542632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542672#issuecomment-4995277102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542632#pullrequestreview-4716607272
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7252
+Reviewed-by: 0xgsvs <0xgsvs@users.noreply.github.com>
