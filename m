@@ -1,48 +1,54 @@
 From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gomuks-web: remove `libheif` patches
-Date: Thu, 16 Jul 2026 13:19:17 +0000
-Message-ID: <542572.patch.539ad5a43f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gomuks-web: 26.06 -> 26.07
+Date: Thu, 16 Jul 2026 13:19:18 +0000
+Message-ID: <542572.patch.bf982dd1e2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <542572@nixpkgs.nixlore.dev>
 References: <542572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542572/commits/539ad5a43f5c50f7b6cfc85c09df65aef0a4299c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542572/commits/bf982dd1e2e83d4c82b1d764d4db7ea699f90ece
 X-GitHub-Login: katjakwast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d305525e4b31ccc3ded6ea6c426e150e7adf7429)
+https://github.com/gomuks/gomuks/releases/tag/v0.2607.0
+(cherry picked from commit 1fe86fe8067ac9218d46aaf85ce72178413d9b6b)
 ---
- pkgs/by-name/go/gomuks-web/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/by-name/go/gomuks-web/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-index 7c85ab2f0abe..8e63af527577 100644
+index 8e63af527577..0ee8671cb9a6 100644
 --- a/pkgs/by-name/go/gomuks-web/package.nix
 +++ b/pkgs/by-name/go/gomuks-web/package.nix
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
+@@ -11,17 +11,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gomuks-web";
+-  version = "26.06";
++  version = "26.07";
+ 
+   src = fetchFromGitHub {
+     owner = "gomuks";
+     repo = "gomuks";
+     tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
+-    hash = "sha256-Q4hu3bcB16iuqASZvlv7nDvxj8CFX66qWp6DHIUTmh4=";
++    hash = "sha256-OgcmRBuVFTPzAVgNVDUZcfdgxHi4mtUcbmfTRPx/f9M=";
    };
  
    proxyVendor = true;
--  vendorHash = "sha256-UH/T3eqFy0KrG/ouEzifJeWXXwe5cUPYG7DpIO0GsYc=";
-+  vendorHash = "sha256-iuSu5MvNRt+eCZ9wxUwMo6X0joos7q9WPyXBwhn/0yE=";
+-  vendorHash = "sha256-iuSu5MvNRt+eCZ9wxUwMo6X0joos7q9WPyXBwhn/0yE=";
++  vendorHash = "sha256-wNscq9FDJb9+WqKCBZ9YD+EQ/Sc2PAznunKP6hrs+Ms=";
  
    nativeBuildInputs = [
      nodejs
-@@ -42,15 +42,6 @@ buildGoModule (finalAttrs: {
+@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
+     npmRoot = "web";
+     npmDeps = fetchNpmDeps {
+       src = "${finalAttrs.src}/web";
+-      hash = "sha256-RiOes+tmAxhA9IkyA6yWQXTjjXyZg2Z8FmPTgcmCg/g=";
++      hash = "sha256-C+zEMI2wmO3EvefpswTk9Tq3AV1Acfi+w3oO5WpxLIQ=";
+     };
    };
  
-   postPatch = ''
--    # required until libheif gets bumped
--    substituteInPlace ./go.mod \
--      --replace-fail 'github.com/strukturag/libheif v1.23.0' 'github.com/strukturag/libheif v1.21.2'
--
--    substituteInPlace ./go.sum \
--      --replace-fail 'github.com/strukturag/libheif v1.23.0 h1:G9Fjf/b8dvTgLIk148tUKp7Z7rgu88FC+Mc8o92U98k=' 'github.com/strukturag/libheif v1.21.2 h1:YFD3crf+d33cFVQh3aTkkVGwJFyWpfqVT4XhzHWU6mA=' \
--      --replace-fail 'github.com/strukturag/libheif v1.23.0/go.mod h1:E/PNRlmVtrtj9j2AvBZlrO4dsBDu6KfwDZn7X1Ce8Ks=' 'github.com/strukturag/libheif v1.21.2/go.mod h1:E/PNRlmVtrtj9j2AvBZlrO4dsBDu6KfwDZn7X1Ce8Ks='
--
--
-     substituteInPlace ./web/build-wasm.sh \
-       --replace-fail 'go.mau.fi/gomuks/version.Tag=$(git describe --exact-match --tags 2>/dev/null)' "go.mau.fi/gomuks/version.Tag=${finalAttrs.src.tag}" \
-       --replace-fail 'go.mau.fi/gomuks/version.Commit=$(git rev-parse HEAD)' "go.mau.fi/gomuks/version.Commit=unknown"
