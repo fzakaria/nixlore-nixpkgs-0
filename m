@@ -1,27 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] terra: modernize, remove `cudatoolkit`
-Date: Thu, 16 Jul 2026 15:09:46 +0000
-Message-ID: <539759.c4993490124@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 15:09:52 +0000
+Message-ID: <539759.r4715113425@nixpkgs.nixlore.dev>
 In-Reply-To: <539759@nixpkgs.nixlore.dev>
 References: <539759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539759#issuecomment-4993490124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539759#pullrequestreview-4715113425
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nice, thanks
 
-Command: `nixpkgs-review pr 539759`
-Commit: `0dd197d89733c61a267a2a83c8aa057b87321da3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terra
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
