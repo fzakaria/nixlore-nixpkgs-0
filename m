@@ -1,18 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: unify and fix packages using R CMD config --ldflags
-Date: Thu, 16 Jul 2026 00:17:57 +0000
-Message-ID: <542307.c4986596640@nixpkgs.nixlore.dev>
-In-Reply-To: <542307@nixpkgs.nixlore.dev>
-References: <542307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valeStyles.redhat: init at 664
+Date: Thu, 16 Jul 2026 00:18:31 +0000
+Message-ID: <542395.c4986600666@nixpkgs.nixlore.dev>
+In-Reply-To: <542395@nixpkgs.nixlore.dev>
+References: <542395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542307#issuecomment-4986596640
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542395#issuecomment-4986600666
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is probably the culprit: #527320
-> `R CMD config --ldflags` didn't have `-ldeflate`, but now it does.
+## `nixpkgs-review` result
 
-Hmm, but if it's propagated then this wouldn't be an issue?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542395`
+Commit: `9a6f19fbdb203a9a11097f6cfd2c133da75093f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- valeStyles.redhat
