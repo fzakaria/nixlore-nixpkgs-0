@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.amaranth: 0.5.8 -> 0.5.9
-Date: Thu, 16 Jul 2026 14:42:06 +0000
-Message-ID: <542573.c4993204089@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 14:43:04 +0000
+Message-ID: <542573.c4993214053@nixpkgs.nixlore.dev>
 In-Reply-To: <542573@nixpkgs.nixlore.dev>
 References: <542573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542573#issuecomment-4993204089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542573#issuecomment-4993214053
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
