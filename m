@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rundeck: 6.0.0 -> 6.0.1
-Date: Thu, 16 Jul 2026 20:31:18 +0000
-Message-ID: <542683.merged.1784233878@nixpkgs.nixlore.dev>
-In-Reply-To: <542683@nixpkgs.nixlore.dev>
-References: <542683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
+Date: Thu, 16 Jul 2026 20:31:32 +0000
+Message-ID: <542689.rc3598720359@nixpkgs.nixlore.dev>
+In-Reply-To: <542689.rc3598532738@nixpkgs.nixlore.dev>
+References: <542689@nixpkgs.nixlore.dev> <542689.rc3598532738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542683
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3598720359
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c7e5f07f065228252f84c15c132b24fe9836f6a6.
+> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
+> @@ -1,48 +1,54 @@
+> [...]
+> +  nim,
+> +  useSystemNim ? true,
+> +}:
+> +buildNimPackage (finalAttrs: {
+> +
+> +  pname = "nimble";
+> +  version = "0.24.1";
+> +
+
+> Are you saying specifically between `buildNimPackage` and `pname`?
+
+Yes.
