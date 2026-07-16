@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cni-plugin-flannel: 1.9.1-flannel1 -> 1.9.1-flannel2
-Date: Thu, 16 Jul 2026 07:17:25 +0000
-Message-ID: <542488.patch.d71c01fe3bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <542488@nixpkgs.nixlore.dev>
-References: <542488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nginxMainline: 1.31.2 -> 1.31.3, nginxStable: 1.30.3 -> 1.30.4
+Date: Thu, 16 Jul 2026 07:17:43 +0000
+Message-ID: <542489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542488/commits/d71c01fe3bc846b41e9e04462b70ad9a318603ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cni-plugin-flannel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542353.
 
-diff --git a/pkgs/by-name/cn/cni-plugin-flannel/package.nix b/pkgs/by-name/cn/cni-plugin-flannel/package.nix
-index f838aa3c82c1..136fb2887c3d 100644
---- a/pkgs/by-name/cn/cni-plugin-flannel/package.nix
-+++ b/pkgs/by-name/cn/cni-plugin-flannel/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cni-plugin-flannel";
--  version = "1.9.1-flannel1";
-+  version = "1.9.1-flannel2";
- 
-   src = fetchFromGitHub {
-     owner = "flannel-io";
-     repo = "cni-plugin";
-     rev = "v${version}";
--    sha256 = "sha256-iCSYr7S4oC8a5ijBgqMO/Gn0x/2had372Tx7lkg+X9I=";
-+    sha256 = "sha256-ApPv1sQQZSevvP9gem9bTRWRZzHtcDHWNFTwEdCPJ6s=";
-   };
- 
--  vendorHash = "sha256-PVkhwoGepRhD6VFJxhPA2tZ+zOkhQw0aI2yIWVYQnz8=";
-+  vendorHash = "sha256-WoVjhj2r4hVLBFYUYwpwuB7rpvoZFBDLpaEbLrxuFj4=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542489
+base-commit: 29c22b7761070f37c4c2b0dd6a8777f0bd43e268
