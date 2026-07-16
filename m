@@ -1,23 +1,21 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fsnav: enable darwin support
-Date: Thu, 16 Jul 2026 05:09:08 +0000
-Message-ID: <542392.rc3592780219@nixpkgs.nixlore.dev>
-In-Reply-To: <542392.patch.b20b61a5d801@nixpkgs.nixlore.dev>
-References: <542392@nixpkgs.nixlore.dev> <542392.patch.b20b61a5d801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] losange: 0.10.1 -> 0.10.2
+Date: Thu, 16 Jul 2026 05:09:27 +0000
+Message-ID: <542458.c4988416885@nixpkgs.nixlore.dev>
+In-Reply-To: <542458@nixpkgs.nixlore.dev>
+References: <542458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542392#discussion_r3592780219
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542458#issuecomment-4988416885
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fs/fsnav/package.nix b/pkgs/by-name/fs/fsnav/package.nix
-> @@ -30,18 +30,18 @@ stdenv.mkDerivation rec {
->      freetype
->      libpng
->      libjpeg
-> +  ]
-> +  ++ (lib.optionals stdenv.hostPlatform.isLinux [
+@NixOS/nixpkgs-merge-bot merge
 
-I would suggest moving this to the commit that adds support for darwin
+Tested with 
+
+```
+nix-build -A losange https://github.com/r-ryantm/nixpkgs/archive/173a569dbf2a3ea2c865f59cd7c71347930f5405.tar.gz
+```
