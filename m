@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: 1.3.36 -> 1.3.58
-Date: Wed, 15 Jul 2026 16:04:04 +0000
-Message-ID: <520326.merged.1784131444@nixpkgs.nixlore.dev>
-In-Reply-To: <520326@nixpkgs.nixlore.dev>
-References: <520326@nixpkgs.nixlore.dev>
+Subject: Re: vital: juce::CURLSymbols::getLibcurlLock() segmentation fault during lazy libcurl dlopen
+Date: Thu, 16 Jul 2026 18:40:10 +0000
+Message-ID: <520218.c4995391525@nixpkgs.nixlore.dev>
+In-Reply-To: <520218@nixpkgs.nixlore.dev>
+References: <520218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520218#issuecomment-4995391525
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d120748bebbbfac9a7db7be9177ddf027a58fa85.
+Haven't tested your solution, as I'm no longer using vital under NixOS, but I see no reason why it wouldn't work. Closing this issue.
