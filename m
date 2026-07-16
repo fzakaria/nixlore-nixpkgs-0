@@ -1,27 +1,29 @@
-From: "temidaradev" <temidaradev@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopuz: 0.9.0 -> 0.10.0
-Date: Thu, 16 Jul 2026 20:05:49 +0000
-Message-ID: <542684.rc3598571018@nixpkgs.nixlore.dev>
-In-Reply-To: <542684.rc3598550591@nixpkgs.nixlore.dev>
-References: <542684@nixpkgs.nixlore.dev> <542684.rc3598550591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
+Date: Thu, 16 Jul 2026 20:06:47 +0000
+Message-ID: <542689.rc3598576449@nixpkgs.nixlore.dev>
+In-Reply-To: <542689.rc3598532738@nixpkgs.nixlore.dev>
+References: <542689@nixpkgs.nixlore.dev> <542689.rc3598532738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542684#discussion_r3598571018
-X-GitHub-Login: temidaradev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3598576449
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
-> @@ -44,18 +45,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
+> @@ -1,48 +1,54 @@
 > [...]
-> +    hash = "sha256-6Un2U9pfUfEHyx7x2zx7hRrAkqd/PbODCOZyb4EcC9o=";
->    };
->  
-> -  cargoHash = "sha256-69FjH+cXaqsviDUlAGnkPrvxKVq0w3LXDwgEraoaEGA=";
-> +  cargoHash = "sha256-so8Q2Xx5XRQBB7RvD3muciPIUryW75AN5L98EnXJLMY=";
->  
->    env.RUSTY_V8_ARCHIVE = librustyV8;
-> +  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+> +  nim,
+> +  useSystemNim ? true,
+> +}:
+> +buildNimPackage (finalAttrs: {
+> +
+> +  pname = "nimble";
+> +  version = "0.24.1";
+> +
 
-https://github.com/user-attachments/assets/7f7c2e64-46fd-4a53-91e1-044e7c5e1d38
+Are you saying specifically between `buildNimPackage` and `pname`?
+
+I guess that's just how I tend to format for readability (for context: I was testing via overlay in my system flake and copied over the `package.nix`).
