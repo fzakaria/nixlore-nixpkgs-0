@@ -1,89 +1,53 @@
-From: "thesleepyraven" <thesleepyraven@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mycustomapplication
-Date: Thu, 16 Jul 2026 12:12:00 +0000
-Message-ID: <542550.c4991667429@nixpkgs.nixlore.dev>
-In-Reply-To: <542550@nixpkgs.nixlore.dev>
-References: <542550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnspec: 13.28.0 -> 13.29.2
+Date: Thu, 16 Jul 2026 12:15:29 +0000
+Message-ID: <542552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542550#issuecomment-4991667429
-X-GitHub-Login: thesleepyraven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542552
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have successfully built my app by applying the following diff in local copy of nixpkgs
-```diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-index ee889802b835..a95fd69983f6 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
-@@ -37,17 +37,17 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     cp -r "$src" "$out"
--    _replace() {
--      # --replace-fail messes with the file if it fails (is empty afterwards) so we do this instead
--      if cat "$out/linux/CMakeLists.txt" | grep "$1" >/dev/null 2>/dev/null; then
--        substituteInPlace "$out/linux/CMakeLists.txt" --replace "$1" "file://$2"
--      else
--        return 2
--      fi
--    }
-+    # _replace() {
-+    #   # --replace-fail messes with the file if it fails (is empty afterwards) so we do this instead
-+    #   if cat "$out/linux/CMakeLists.txt" | grep "$1" >/dev/null 2>/dev/null; then
-+    #     substituteInPlace "$out/linux/CMakeLists.txt" --replace "$1" "file://$2"
-+    #   else
-+    #     return 2
-+    #   fi
-+    # }
- 
--    ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
--    (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
-+    # ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
-+    # (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
- 
-     runHook postInstall
-   '';
-```
+cnspec: 13.28.0 -> 13.29.2
+Diff: https://github.com/mondoohq/cnspec/compare/v13.28.0...v13.29.2
+Changlog: https://github.com/mondoohq/cnspec/releases#release-v13.29.2
 
-```diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-index d296c881b80f..512a188da513 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3/default.nix
-@@ -20,9 +20,16 @@ stdenv.mkDerivation (finalAttrs: {
-     preFixupHooks+=(sqliteFixupHook)
-   '';
- 
--  postPatch = lib.optionalString (lib.versionAtLeast version "3.2.0") ''
--    substituteInPlace lib/src/hook/description.dart \
--      --replace-fail "return PrecompiledFromGithubAssets(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
-+  postPatch = ''
-+    ${lib.optionalString (lib.versionAtLeast version "3.2.0" && lib.versionOlder version "3.4.0") ''
-+      substituteInPlace lib/src/hook/description.dart \
-+        --replace-fail "return PrecompiledFromGithubAssets(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
-+    ''}
-+
-+    ${lib.optionalString (lib.versionAtLeast version "3.4.0") ''
-+      substituteInPlace lib/src/hook/compile/description.dart \
-+        --replace-fail "return fromGitHub(LibraryType.sqlite3);" "return LookupSystem('sqlite3');"
-+    ''}
-   '';
- 
-   installPhase = ''
-```
+- Fix version ldflags that previously caused the binary to always show `unstable`.
 
-```diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
-index 7584e0c1eeae..d34446bc72cb 100644
---- a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
-+++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
-   inherit (src) passthru;
- 
-   postPatch = ''
--    cp ${./CMakeLists.txt} linux/CMakeLists.txt
-+    # cp ${./CMakeLists.txt} linux/CMakeLists.txt
-   '';
- 
- 
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542552
+base-commit: b7341e656c48a69d0508e52ba5fd9194ddfab13e
