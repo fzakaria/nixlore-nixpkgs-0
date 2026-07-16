@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrupdate: 1.1.5 -> 1.2.0
-Date: Thu, 16 Jul 2026 09:29:35 +0000
-Message-ID: <542515.patch.772e74b818d8@nixpkgs.nixlore.dev>
-In-Reply-To: <542515@nixpkgs.nixlore.dev>
-References: <542515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cambrinary: fix version scheme
+Date: Thu, 16 Jul 2026 09:30:51 +0000
+Message-ID: <542421.r4712320907@nixpkgs.nixlore.dev>
+In-Reply-To: <542421@nixpkgs.nixlore.dev>
+References: <542421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542515/commits/772e74b818d8f60e3554c9b1eebb44bf7708abf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542421#pullrequestreview-4712320907
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qr/qrupdate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/qr/qrupdate/package.nix b/pkgs/by-name/qr/qrupdate/package.nix
-index 0947f6267cf3..70bf3aedb09f 100644
---- a/pkgs/by-name/qr/qrupdate/package.nix
-+++ b/pkgs/by-name/qr/qrupdate/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qrupdate";
--  version = "1.1.5";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mpimd-csc";
-     repo = "qrupdate-ng";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dHxLPrN00wwozagY2JyfZkD3sKUD2+BcnbjNgZepzFg=";
-+    hash = "sha256-d5bc9JJOM3Tn41yZfqq3/rPMqZQxxICJo49oELSwxjc=";
-   };
- 
-   cmakeFlags =
+Verified that upstream v0.1.3 predates the pinned commit and that `0.1.3-unstable-2023-07-16` sorts after `0.1.3`. `nixpkgs-review pr 542421 -p cambrinary` builds successfully on x86_64-linux. The CLI help, required argument rejection, and invalid translation handling also work as expected.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
