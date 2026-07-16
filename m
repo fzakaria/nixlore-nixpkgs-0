@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.cucumber-expressions: 19.0.1 -> 20.0.0
-Date: Thu, 16 Jul 2026 17:41:36 +0000
-Message-ID: <542456.c4994879455@nixpkgs.nixlore.dev>
-In-Reply-To: <542456@nixpkgs.nixlore.dev>
-References: <542456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] outline: 1.8.1 -> 1.9.1
+Date: Thu, 16 Jul 2026 17:45:55 +0000
+Message-ID: <542491.c4994922739@nixpkgs.nixlore.dev>
+In-Reply-To: <542491@nixpkgs.nixlore.dev>
+References: <542491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542456#issuecomment-4994879455
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542491#issuecomment-4994922739
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,39 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 542456`
-Commit: `8f2a7d595ccbc55f888089556a02b87dfae2784e`
+Command: `nixpkgs-review pr 542491 --additional-package outline.tests`
+Commit: `026aee5150de2ce5f31bf42b11ddb22e39a978b0`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- adafruit-nrfutil
-
-  :white_check_mark: 24 packages built:
-
-- adscan
-- behave (python314Packages.behave)
-- codechecker
-- credsweeper (python314Packages.credsweeper)
-- lue
-- python313Packages.allure-behave
-- python313Packages.behave
-- python313Packages.credsweeper
-- python313Packages.cucumber-expressions
-- python313Packages.cucumber-tag-expressions
-- python313Packages.paddleocr
-- python313Packages.pdf2docx
-- python313Packages.python-docx
-- python313Packages.sarif-tools
-- python313Packages.sismic
-- python314Packages.allure-behave
-- python314Packages.cucumber-expressions
-- python314Packages.cucumber-tag-expressions
-- python314Packages.pdf2docx
-- python314Packages.python-docx
-- sarif-tools (python314Packages.sarif-tools)
-- python314Packages.sismic
-- typ2docx
-- unstructured-api
+- outline
+- outline.tests.basic-functionality
