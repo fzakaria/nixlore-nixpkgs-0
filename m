@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioacaia: 0.1.18 -> 0.2.1
-Date: Thu, 16 Jul 2026 06:35:54 +0000
-Message-ID: <542480.patch.8f95df44fcde@nixpkgs.nixlore.dev>
-In-Reply-To: <542480@nixpkgs.nixlore.dev>
-References: <542480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tclPackages.expect: 5.45.4 -> 6.0a2 (top-level expect stays at version 5)
+Date: Thu, 16 Jul 2026 06:41:33 +0000
+Message-ID: <542204.c4988961774@nixpkgs.nixlore.dev>
+In-Reply-To: <542204@nixpkgs.nixlore.dev>
+References: <542204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542480/commits/8f95df44fcde00da3b0be83e46445778ced9ab41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542204#issuecomment-4988961774
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioacaia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I launched nixpkgs-review against most direct revdeps of expect and dejagnu (found by grepping because [we don't have --depth](https://github.com/Mic92/nixpkgs-review/issues/554)). This resulted in a successful build of about a thousand intermediate packages.
 
-diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
-index 2d07ffb4fba1..5a7bfcd9136c 100644
---- a/pkgs/development/python-modules/aioacaia/default.nix
-+++ b/pkgs/development/python-modules/aioacaia/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "aioacaia";
--  version = "0.1.18";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "aioacaia";
-     tag = "v${version}";
--    hash = "sha256-ltqY1n7Kvpf518q+cL8u+Cyg9BHySb0dopxKNtUdoA4=";
-+    hash = "sha256-lDz7pIi/Eap2r5rcIqCREW+XiREJiImHN4z2f5XliDE=";
-   };
- 
-   build-system = [ setuptools ];
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542204 --package fcp --package pkcs11-provider --package libffiReal --package
+conman --package roslyn-ls --package omnisharp-roslyn --package libffi --package exe2hex --package rancid
+--package nano-syntax-highlighting --package swtpm --package bluespec --package monotone --package ltrace
+--package tpm2-pkcs11 --package micro --package poke --package libffi_3_3 --package libapparmor --package
+expect --package dwarf-therapist --package fetchsvnssh --package kerf --package gdb --package mailutils --
+package dotnet-sdk --package dwz --package nixos-rebuild-ng --package gnat --package aircrack-ng --package
+ dejagnu --package nano --package profanity`
+Commit: `52aa59964f742cc382e8b6a144f8f17724201149`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+                                                                                     22:03 [12/1840]
+- aircrack-ng
+- bluespec
+- conman
+- dejagnu
+- dotnet-sdk
+- dwarf-therapist
+- dwz
+- exe2hex
+- expect
+- fcp
+- gdb
+- gnat
+- kerf
+- libapparmor
+- libffi
+- libffi_3_3
+- ltrace
+- mailutils
+- micro
+- monotone
+- nano
+- nano-syntax-highlighting
+- nixos-rebuild-ng
+- omnisharp-roslyn
+- pkcs11-provider
+- poke
+- profanity
+- rancid
+- roslyn-ls
+- swtpm
+- tpm2-pkcs11
