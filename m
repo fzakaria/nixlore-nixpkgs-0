@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Thu, 16 Jul 2026 15:13:45 +0000
-Message-ID: <541746.c4993532618@nixpkgs.nixlore.dev>
-In-Reply-To: <541746@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] afew: 3.0.1 -> 4.0.1
+Date: Thu, 16 Jul 2026 15:43:11 +0000
+Message-ID: <541691.c4993822190@nixpkgs.nixlore.dev>
+In-Reply-To: <541691@nixpkgs.nixlore.dev>
+References: <541691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#issuecomment-4993532618
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691#issuecomment-4993822190
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@staticdev please have a look and acknowledge you understand what was I strict about.
+I released 4.0.1, switching to pyproject.toml.
+
+I pushed two commits, bumping to that and also cleaning up the expression a bit (less `with`-statements, using `build-system` and `dependencies`).
