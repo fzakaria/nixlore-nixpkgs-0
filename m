@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.snuggs: migrate to pyproject
-Date: Thu, 16 Jul 2026 09:10:31 +0000
-Message-ID: <538797.merged.1784193031@nixpkgs.nixlore.dev>
-In-Reply-To: <538797@nixpkgs.nixlore.dev>
-References: <538797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headplane: 0.6.3 -> 0.7.0, inherit headplane-agent from headplane, nixos/headplane: clean up deprecated options
+Date: Thu, 16 Jul 2026 13:24:23 +0000
+Message-ID: <538802.merged.1784208263@nixpkgs.nixlore.dev>
+In-Reply-To: <538802@nixpkgs.nixlore.dev>
+References: <538802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538797
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538802
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d962cb094c15c1c41005326b7d44705afe096c8.
+Merged into master as 3a67fefac170afcfa52abcd1e3d4b9e06b184ccd.
