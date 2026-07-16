@@ -1,31 +1,34 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] oracle-instantclient: fix eval on unsupported systems
-Date: Thu, 16 Jul 2026 16:38:40 +0000
-Message-ID: <542642.patch.55791a76a2a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] router: fix eval on unsupported systems
+Date: Thu, 16 Jul 2026 16:38:41 +0000
+Message-ID: <542642.patch.434d5ed55866@nixpkgs.nixlore.dev>
 In-Reply-To: <542642@nixpkgs.nixlore.dev>
 References: <542642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542642/commits/55791a76a2a0f84e37529205f6bd63ba3a12e251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542642/commits/434d5ed55866304f2e117bf0689479f62a1b95cf
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/oracle-instantclient/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ro/router/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/or/oracle-instantclient/package.nix b/pkgs/by-name/or/oracle-instantclient/package.nix
-index aeae686adf0c..9d1d30d9d04e 100644
---- a/pkgs/by-name/or/oracle-instantclient/package.nix
-+++ b/pkgs/by-name/or/oracle-instantclient/package.nix
-@@ -17,7 +17,7 @@ assert odbcSupport -> unixodbc != null;
- let
-   inherit (lib) optional optionalString;
- 
--  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
-+  throwSystem = "unsupported";
- 
-   # assemble list of components
-   components = [
+diff --git a/pkgs/by-name/ro/router/package.nix b/pkgs/by-name/ro/router/package.nix
+index bbdfe1339043..346923a2412f 100644
+--- a/pkgs/by-name/ro/router/package.nix
++++ b/pkgs/by-name/ro/router/package.nix
+@@ -53,6 +53,11 @@ rustPlatform.buildRustPackage rec {
+     description = "Configurable, high-performance routing runtime for Apollo Federation";
+     homepage = "https://www.apollographql.com/docs/router/";
+     license = lib.licenses.elastic20;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
+     maintainers = [ lib.maintainers.bbigras ];
+   };
+ }
