@@ -1,15 +1,19 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: fix malformed fenced divs
-Date: Thu, 16 Jul 2026 10:19:48 +0000
-Message-ID: <541946.merged.1784197188@nixpkgs.nixlore.dev>
-In-Reply-To: <541946@nixpkgs.nixlore.dev>
-References: <541946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sequoia-sq: 1.3.1 -> 1.4.0
+Date: Thu, 16 Jul 2026 10:22:02 +0000
+Message-ID: <541659.r4712722060@nixpkgs.nixlore.dev>
+In-Reply-To: <541659@nixpkgs.nixlore.dev>
+References: <541659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541946
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541659#pullrequestreview-4712722060
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3436493e897139df96f9c0d1414a96ff4c0dfd52.
+Approved.
+
+Thanks again!
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
