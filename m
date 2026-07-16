@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.envisage: 7.0.4 -> 7.0.4-unstable-2026-07-07
-Date: Thu, 16 Jul 2026 03:59:55 +0000
-Message-ID: <542357.c4988015700@nixpkgs.nixlore.dev>
-In-Reply-To: <542357@nixpkgs.nixlore.dev>
-References: <542357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 10.0.1 -> 11.1.1
+Date: Thu, 16 Jul 2026 04:03:14 +0000
+Message-ID: <542277.r4710361884@nixpkgs.nixlore.dev>
+In-Reply-To: <542277@nixpkgs.nixlore.dev>
+References: <542277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542357#issuecomment-4988015700
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542277#pullrequestreview-4710361884
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In particular, we need the fix at [enthought/envisage#600](https://github.com/enthought/envisage/pull/600).
+Approved.
 
-Why not use `fetchpatch`?
+As far as I'm concerned this is clear to be merged as soon as the previous PR is in.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
