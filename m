@@ -1,38 +1,33 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.bitbake: 6.0.1 -> 6.0.2
-Date: Thu, 16 Jul 2026 15:30:32 +0000
-Message-ID: <542627.patch.2dad175f4183@nixpkgs.nixlore.dev>
-In-Reply-To: <542627@nixpkgs.nixlore.dev>
-References: <542627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piped: 0-unstable-2024-11-04 -> 0-unstable-2026-07-06
+Date: Thu, 16 Jul 2026 15:36:20 +0000
+Message-ID: <542621.c4993755674@nixpkgs.nixlore.dev>
+In-Reply-To: <542621@nixpkgs.nixlore.dev>
+References: <542621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542627/commits/2dad175f41836b019ba34a40c8a762b214acc4d0
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542621#issuecomment-4993755674
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 440ec124e940..d89e9c1bc531 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -1736,12 +1736,12 @@ final: prev: {
- 
-   bitbake = buildVimPlugin {
-     pname = "bitbake";
--    version = "6.0.1";
-+    version = "6.0.2";
-     src = fetchFromGitHub {
-       owner = "openembedded";
-       repo = "bitbake";
--      tag = "yocto-6.0.1";
--      hash = "sha256-ReX6cGzy6IOfMR1z90U5QWdWLkRqO524zXcp/7xBfBk=";
-+      tag = "yocto-6.0.2";
-+      hash = "sha256-Jho1X7udSvh413u8ueRqR8z1Q7E2qcotdkzl9azBu7g=";
-     };
-     meta.homepage = "https://github.com/openembedded/bitbake/";
-     meta.license = unfree;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) via [lucasew/nixcfg workflow](https://github.com/lucasew/nixcfg/actions/runs/29510967557).
+
+Command: `nixpkgs-review pr 542621`
+Commit: `86ccc1be5745f66a239f37a92817e71d7f1ecede`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- piped
+
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- piped
