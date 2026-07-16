@@ -1,13 +1,13 @@
-From: "twassman" <twassman@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] firefox-beta-unwrapped: 152.0b10 -> 153.0b13; firefox-devedition-unwrapped: 153.0b11 -> 153.0b13
-Date: Thu, 16 Jul 2026 20:44:53 +0000
-Message-ID: <537915.rc3598793306@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 20:49:13 +0000
+Message-ID: <537915.rc3598819462@nixpkgs.nixlore.dev>
 In-Reply-To: <537915.rc3598636128@nixpkgs.nixlore.dev>
 References: <537915@nixpkgs.nixlore.dev> <537915.rc3598636128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537915#discussion_r3598793306
-X-GitHub-Login: twassman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537915#discussion_r3598819462
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -          lib.versionAtLeast version "153"
 > -          && lib.versionOlder version "154"
 
-Ah, yes; this would probably be best, as long as it would also properly exclude stable 153.0.
+🤦 I really thought it would, and just now I went to double-check and `lib.versionOlder "153.0" "153.0b13"` is not, in fact, false. I guess it's only "pre" that gets that treatment.
+
+Okay, never mind me.
