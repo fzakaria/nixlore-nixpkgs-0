@@ -1,31 +1,47 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thrix" <thrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glasgow: print error message in case of firmware mismatch
-Date: Thu, 16 Jul 2026 20:56:23 +0000
-Message-ID: <542691.rc3598864583@nixpkgs.nixlore.dev>
-In-Reply-To: <542691.patch.3a707e29d60d@nixpkgs.nixlore.dev>
-References: <542691@nixpkgs.nixlore.dev> <542691.patch.3a707e29d60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ccusage: 20.0.6 -> 20.0.17
+Date: Thu, 16 Jul 2026 20:57:15 +0000
+Message-ID: <542709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542691#discussion_r3598864583
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542709
+X-GitHub-Login: thrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glasgow/package.nix b/pkgs/by-name/gl/glasgow/package.nix
-> @@ -91,7 +91,7 @@ pythonPackages.buildPythonApplication rec {
->        firmware/glasgow.ihex firmware/glasgow.ihex
->  
->      # Ensure the compiled firmware is exactly the same as the one shipped in the repo.
-> -    cmp -s firmware/glasgow.ihex software/glasgow/hardware/firmware.ihex
-> +    cmp -s firmware/glasgow.ihex software/glasgow/hardware/firmware.ihex || echo "Firmware doesn't reproduce!" && diff software/glasgow/hardware/firmware.ihex firmware/glasgow.ihex && exit 1
+## Things done
 
-A possible read of this expression, depending on operator precedence is that even if they compare it will take the && path. I think this may be what you're experiencing?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```suggestion
-    if ! cmp -s firmware/glasgow.ihex software/glasgow/hardware/firmware.ihex; then
-      echo >&2 "Firmware doesn't reproduce!"
-      diff software/glasgow/hardware/firmware.ihex firmware/glasgow.ihex
-      exit 1
-    fi
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542709
+base-commit: c06c9c368da1e36b2de5c10510f5fe31d22645ed
