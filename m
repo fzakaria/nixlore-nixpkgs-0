@@ -1,17 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: fix build
-Date: Thu, 16 Jul 2026 05:04:45 +0000
-Message-ID: <540681.r4710585628@nixpkgs.nixlore.dev>
-In-Reply-To: <540681@nixpkgs.nixlore.dev>
-References: <540681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.64.0 -> 0.67.0
+Date: Thu, 16 Jul 2026 05:13:00 +0000
+Message-ID: <540920.rc3592793704@nixpkgs.nixlore.dev>
+In-Reply-To: <540920.rc3590281705@nixpkgs.nixlore.dev>
+References: <540920@nixpkgs.nixlore.dev> <540920.rc3590281705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540681#pullrequestreview-4710585628
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540920#discussion_r3592793704
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
+> @@ -8,13 +8,12 @@
+> [...]
+> -  makeWrapper,
+>    openssl,
+>    pcre2,
+>    pony-corral,
+>    python3,
+>    zlib,
+> -  # Not really used for anything real, just at build time.
+> +  ##  # Not really used for anything real, just at build time.
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+Running code review
