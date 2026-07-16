@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudquery: 6.36.1 -> 6.41.0
-Date: Thu, 16 Jul 2026 10:15:38 +0000
-Message-ID: <542420.c4990704619@nixpkgs.nixlore.dev>
-In-Reply-To: <542420@nixpkgs.nixlore.dev>
-References: <542420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budget-tracker-tui: 1.4.0 -> 1.4.1
+Date: Thu, 16 Jul 2026 10:15:40 +0000
+Message-ID: <542460.c4990704753@nixpkgs.nixlore.dev>
+In-Reply-To: <542460@nixpkgs.nixlore.dev>
+References: <542460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542420#issuecomment-4990704619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542460#issuecomment-4990704753
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jlesquembre wants to merge this PR.
+@tomasriveral wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jlesquembre is a maintainer of all touched packages on the master branch.
+- :white_check_mark: tomasriveral is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tomasriveral is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
