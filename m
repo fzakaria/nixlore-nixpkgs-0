@@ -1,41 +1,39 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.17.20 -> 1.18.3
-Date: Thu, 16 Jul 2026 20:31:38 +0000
-Message-ID: <542697.c4996308814@nixpkgs.nixlore.dev>
-In-Reply-To: <542697@nixpkgs.nixlore.dev>
-References: <542697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-slack: 26.06 -> 26.07
+Date: Thu, 16 Jul 2026 20:31:44 +0000
+Message-ID: <542589.c4996309589@nixpkgs.nixlore.dev>
+In-Reply-To: <542589@nixpkgs.nixlore.dev>
+References: <542589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542697#issuecomment-4996308814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542589#issuecomment-4996309589
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Command: `nixpkgs-review pr 542697`
-Commit: [`7812a64698104d7f86d762307097e5e0329b1e44`](https://github.com/NixOS/nixpkgs/commit/7812a64698104d7f86d762307097e5e0329b1e44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7812a64698104d7f86d762307097e5e0329b1e44..pull/542697/head))
-Merge: [`9154f40a2aaf05ac15d4eac31267ed9e70c745ff`](https://github.com/NixOS/nixpkgs/commit/9154f40a2aaf05ac15d4eac31267ed9e70c745ff)
+Command: `nixpkgs-review pr 542589`
+Commit: [`13032a107d47723d6bd0115ca634f014570c0a75`](https://github.com/NixOS/nixpkgs/commit/13032a107d47723d6bd0115ca634f014570c0a75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13032a107d47723d6bd0115ca634f014570c0a75..pull/542589/head))
+Merge: [`bc724c9f4a59c30b75c0e3ac4cd9d506e71a82e1`](https://github.com/NixOS/nixpkgs/commit/bc724c9f4a59c30b75c0e3ac4cd9d506e71a82e1)
 
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/29531571443/attempts/1
+Triggered by @thesuperRL (89622221)
+Logs: https://github.com/thesuperRL/nixpkgs-review-gha/actions/runs/29532172391/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
+:fast_forward: 1 package marked as broken and skipped:
 
-- opencode
-- opencode-desktop
+- mautrix-slack
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
+:fast_forward: 1 package marked as broken and skipped:
 
-- opencode
-- opencode-desktop
+- mautrix-slack
 
 ---
 ### `x86_64-darwin`
@@ -43,9 +41,6 @@ Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/29531571443/at
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+:fast_forward: 1 package marked as broken and skipped:
 
-- opencode-desktop
-:white_check_mark: 1 package built:
-
-- opencode
+- mautrix-slack
