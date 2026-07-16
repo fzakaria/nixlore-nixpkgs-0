@@ -1,53 +1,17 @@
-From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomuks-web: 26.06 -> 26.07
-Date: Thu, 16 Jul 2026 12:18:26 +0000
-Message-ID: <542555.patch.1fe86fe8067a@nixpkgs.nixlore.dev>
-In-Reply-To: <542555@nixpkgs.nixlore.dev>
-References: <542555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsx: 4.23.0 -> 4.23.1
+Date: Thu, 16 Jul 2026 12:20:37 +0000
+Message-ID: <542207.r4713586010@nixpkgs.nixlore.dev>
+In-Reply-To: <542207@nixpkgs.nixlore.dev>
+References: <542207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542555/commits/1fe86fe8067ac9218d46aaf85ce72178413d9b6b
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542207#pullrequestreview-4713586010
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gomuks/gomuks/releases/tag/v0.2607.0
----
- pkgs/by-name/go/gomuks-web/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-index 8e63af527577..0ee8671cb9a6 100644
---- a/pkgs/by-name/go/gomuks-web/package.nix
-+++ b/pkgs/by-name/go/gomuks-web/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomuks-web";
--  version = "26.06";
-+  version = "26.07";
- 
-   src = fetchFromGitHub {
-     owner = "gomuks";
-     repo = "gomuks";
-     tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
--    hash = "sha256-Q4hu3bcB16iuqASZvlv7nDvxj8CFX66qWp6DHIUTmh4=";
-+    hash = "sha256-OgcmRBuVFTPzAVgNVDUZcfdgxHi4mtUcbmfTRPx/f9M=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-iuSu5MvNRt+eCZ9wxUwMo6X0joos7q9WPyXBwhn/0yE=";
-+  vendorHash = "sha256-wNscq9FDJb9+WqKCBZ9YD+EQ/Sc2PAznunKP6hrs+Ms=";
- 
-   nativeBuildInputs = [
-     nodejs
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-     npmRoot = "web";
-     npmDeps = fetchNpmDeps {
-       src = "${finalAttrs.src}/web";
--      hash = "sha256-RiOes+tmAxhA9IkyA6yWQXTjjXyZg2Z8FmPTgcmCg/g=";
-+      hash = "sha256-C+zEMI2wmO3EvefpswTk9Tq3AV1Acfi+w3oO5WpxLIQ=";
-     };
-   };
- 
+Reviewed-by: HigherOrderLogic <HigherOrderLogic@users.noreply.github.com>
