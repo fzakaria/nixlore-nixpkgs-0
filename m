@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/music-assistant: add ports for spotify_connect, improve documentation
-Date: Thu, 16 Jul 2026 08:54:09 +0000
-Message-ID: <540462.rc3593988713@nixpkgs.nixlore.dev>
-In-Reply-To: <540462.rc3567036192@nixpkgs.nixlore.dev>
-References: <540462@nixpkgs.nixlore.dev> <540462.rc3567036192@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation/Feature: Preferred install option for packages
+Date: Thu, 16 Jul 2026 09:46:53 +0000
+Message-ID: <540501.c4990443401@nixpkgs.nixlore.dev>
+In-Reply-To: <540501@nixpkgs.nixlore.dev>
+References: <540501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462#discussion_r3593988713
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540501#issuecomment-4990443401
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-> @@ -91,6 +97,15 @@ in
-> [...]
-> +        # Music Assistant does not configure the zeroconf_port, so all ephemeral ports are used
-> +        # https://github.com/devgianlu/go-librespot#example-minimal-zeroconf-configuration
-> +        lib.optionals (lib.elem "spotify_connect" cfg.providers) [
-> +          {
-> +            from = 32768;
-> +            to = 65535;
-> +          }
-> +        ];
-
-AirPlay does already work like that. We could patch in the code here https://github.com/music-assistant/server/blob/dev/music_assistant/providers/spotify_connect/__init__.py#L679 but there is no setting available even in advanced settings to change that.
+1. Indeed nixos-search should say "how to use" instead of "how to install" ; a better attribute name would be `preferred` (**optionally** if we keep the "preferred" and not hard checked usage way, but since packages/programs don't have a `.description` / `.meta.description` attribute, I don't think it would be acceptable) + `Usage` (or "Use" / "Consume", not "Install") + `Options` (if `"run"` / `"shell"` should not be supported). it being NixOS specific (while Home Manger is soon going to be official too) seems weird to me
+2. 
+3. If it is an arbitrary string, a per package/program `description` / `meta.description` feels like a natural precedence. if we want a structured doc, I don't know if we should instead go with a listOf str / str enum if that was to be accepted
