@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elevenlabs: 2.56.0 -> 2.58.0
-Date: Thu, 16 Jul 2026 18:43:59 +0000
-Message-ID: <542676.patch.631700aded9b@nixpkgs.nixlore.dev>
-In-Reply-To: <542676@nixpkgs.nixlore.dev>
-References: <542676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owmods-gui: 0.15.6 -> 0.15.7
+Date: Thu, 16 Jul 2026 18:44:36 +0000
+Message-ID: <542652.c4995428817@nixpkgs.nixlore.dev>
+In-Reply-To: <542652@nixpkgs.nixlore.dev>
+References: <542652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542676/commits/631700aded9b426f4e8807e86c8c1536c86f91c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542652#issuecomment-4995428817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Bwc9876 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index d3d9d321a2ae..01e8bbd1b746 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "elevenlabs";
--  version = "2.56.0";
-+  version = "2.58.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ps4W8uSv2eH5DSJpDBmaitrv+AegA+UJKjiiAfK5gOQ=";
-+    hash = "sha256-lMDGcT1PloUmj+9oZY2QYlXyg47P8UAO484c/oVEmjg=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: Bwc9876 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Bwc9876 is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
