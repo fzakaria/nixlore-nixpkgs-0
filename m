@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
-Date: Thu, 16 Jul 2026 10:05:58 +0000
-Message-ID: <541746.r4712247031@nixpkgs.nixlore.dev>
-In-Reply-To: <541746@nixpkgs.nixlore.dev>
-References: <541746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: fix malformed fenced divs
+Date: Thu, 16 Jul 2026 10:14:19 +0000
+Message-ID: <541946.r4712665336@nixpkgs.nixlore.dev>
+In-Reply-To: <541946@nixpkgs.nixlore.dev>
+References: <541946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#pullrequestreview-4712247031
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541946#pullrequestreview-4712665336
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much better, nice work!
+Approved.
+
+Looked at the rendered output, looks fine. Thanks 👍
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
