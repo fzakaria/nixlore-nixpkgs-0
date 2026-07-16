@@ -1,27 +1,19 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alacritty-theme: 0-unstable-2026-06-12 -> 0-unstable-2026-07-10
-Date: Thu, 16 Jul 2026 17:15:01 +0000
-Message-ID: <542061.c4994651526@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 17:16:01 +0000
+Message-ID: <542061.r4716086065@nixpkgs.nixlore.dev>
 In-Reply-To: <542061@nixpkgs.nixlore.dev>
 References: <542061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542061#issuecomment-4994651526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542061#pullrequestreview-4716086065
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 542061`
-Commit: `b5031fb44ad291b8b18e7100788b94d23f86f64f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alacritty-theme
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
