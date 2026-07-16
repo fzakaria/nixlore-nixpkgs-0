@@ -1,15 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpmml-evaluator: init at 1.7.7
-Date: Wed, 15 Jul 2026 18:54:00 +0000
-Message-ID: <507555.merged.1784141640@nixpkgs.nixlore.dev>
-In-Reply-To: <507555@nixpkgs.nixlore.dev>
-References: <507555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gkc: init at 0.6.0
+Date: Thu, 16 Jul 2026 10:28:14 +0000
+Message-ID: <507538.rc3594631461@nixpkgs.nixlore.dev>
+In-Reply-To: <507538.patch.70d9b953aeec@nixpkgs.nixlore.dev>
+References: <507538@nixpkgs.nixlore.dev> <507538.patch.70d9b953aeec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507538#discussion_r3594631461
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b616e4e1cb36090b83e75b754abf09b16759a7.
+> diff --git a/pkgs/by-name/gk/gkc/package.nix b/pkgs/by-name/gk/gkc/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  fetchFromGitHub,
+> +  bison,
+> +  flex,
+> +}:
+> +stdenv.mkDerivation {
+> +  pname = "gkc";
+> +  version = "0.6.0";
+> +
+
+```suggestion
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+```
+Required for new packages
