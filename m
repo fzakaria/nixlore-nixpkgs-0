@@ -1,15 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tokyo-night-tmux: 1.6.6 -> 1.8.1
-Date: Wed, 15 Jul 2026 19:03:08 +0000
-Message-ID: <537785.c4984297563@nixpkgs.nixlore.dev>
-In-Reply-To: <537785@nixpkgs.nixlore.dev>
-References: <537785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swi-tools: init at 1.6
+Date: Thu, 16 Jul 2026 09:16:02 +0000
+Message-ID: <537727.merged.1784193362@nixpkgs.nixlore.dev>
+In-Reply-To: <537727@nixpkgs.nixlore.dev>
+References: <537727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537785#issuecomment-4984297563
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537727
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an alternative PR with the manual rev/hash bump applied: https://github.com/NixOS/nixpkgs/pull/542329
+Merged into master as 007169e60b13611309cc4fe127f616ac9282bd0d.
