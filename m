@@ -1,35 +1,38 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sidplayfp: Fix linking on Darwin
-Date: Thu, 16 Jul 2026 22:00:33 +0000
-Message-ID: <542725.patch.80c5335a9802@nixpkgs.nixlore.dev>
-In-Reply-To: <542725@nixpkgs.nixlore.dev>
-References: <542725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.fastdownload: cleanup, fix
+Date: Thu, 16 Jul 2026 22:01:48 +0000
+Message-ID: <542716.r4718022246@nixpkgs.nixlore.dev>
+In-Reply-To: <542716@nixpkgs.nixlore.dev>
+References: <542716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542725/commits/80c5335a98028db57cb0a44d11312b2527c9e146
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542716#pullrequestreview-4718022246
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sidplayfp/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
-index 44937c6d1ebe..3b08fbb6b629 100644
---- a/pkgs/by-name/si/sidplayfp/package.nix
-+++ b/pkgs/by-name/si/sidplayfp/package.nix
-@@ -70,7 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
-           lib.optionals miniaudioNeedsPkgconfigs [
-             "$(pkg-config --libs ${toString miniaudioPkgconfigs})"
-           ]
--          ++ lib.optionals coreaudioSupport [ "-framework CoreAudio" ]
-+          ++ lib.optionals coreaudioSupport [
-+            "-framework CoreFoundation"
-+            "-framework CoreAudio"
-+            "-framework AudioToolbox"
-+          ]
-         )
-       }"
-   '';
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542716`
+Commit: `6c8de6f8b208257e05dd6a4a85f9190c54bfa2ec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.fastai
+- python313Packages.fastdownload
+- python313Packages.fasttransform
+- python313Packages.plum-dispatch
+- python314Packages.fastai
+- python314Packages.fastdownload
+- python314Packages.fasttransform
+- python314Packages.plum-dispatch
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
