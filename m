@@ -1,36 +1,27 @@
-From: "Daisy Ecay" <daisy@ecay.xyz>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bump version of pip-chill
-Date: Thu, 16 Jul 2026 21:30:09 +0000
-Message-ID: <542718.patch.1683723ceb7f@nixpkgs.nixlore.dev>
-In-Reply-To: <542718@nixpkgs.nixlore.dev>
-References: <542718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.fastdownload: cleanup, fix
+Date: Thu, 16 Jul 2026 21:31:54 +0000
+Message-ID: <542716.rc3599059810@nixpkgs.nixlore.dev>
+In-Reply-To: <542716.patch.6c47bd4d28b4@nixpkgs.nixlore.dev>
+References: <542716@nixpkgs.nixlore.dev> <542716.patch.6c47bd4d28b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542718/commits/1683723ceb7f4363c8072652bab263b26a894a1e
-X-GitHub-Login: aecay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542716#discussion_r3599059810
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pulls in the upstream fix for nixos/nixpkgs#540545
----
- pkgs/development/python-modules/pip-chill/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/fastdownload/default.nix b/pkgs/development/python-modules/fastdownload/default.nix
+> @@ -2,33 +2,52 @@
+> [...]
+> +  dependencies = [
+>      fastprogress
+>      fastcore
+>    ];
+>  
+>    # no real tests
+> -  doCheck = false;
+> +  # doCheck = false;
 
-diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
-index af2f90af0b5d..e9caa8c7cab0 100644
---- a/pkgs/development/python-modules/pip-chill/default.nix
-+++ b/pkgs/development/python-modules/pip-chill/default.nix
-@@ -16,8 +16,10 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "rbanffy";
-     repo = "pip-chill";
--    tag = "v${version}";
--    hash = "sha256-oWq3UWBL5nsCBUkaElashZKvm7pN3StJNubgU++8YFs=";
-+    # The release is tagged in PyPI but not in the git repo, so we have to use
-+    # the commit SHA directly
-+    rev = "e978cc0a0ced8cce685db92fcf4f5ab3fca6f21e";
-+    hash = "sha256-Sn7BfNnslLaVcCJsEMgZaOubD4YfkuO6VhX7aS+7yxg=";
-   };
- 
-   build-system = [ setuptools ];
+remove ?
