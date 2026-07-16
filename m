@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.25.0 -> 0.26.0
-Date: Thu, 16 Jul 2026 21:33:02 +0000
-Message-ID: <542711.r4717837139@nixpkgs.nixlore.dev>
-In-Reply-To: <542711@nixpkgs.nixlore.dev>
-References: <542711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.fastdownload: cleanup, fix
+Date: Thu, 16 Jul 2026 21:33:25 +0000
+Message-ID: <542716.rc3599067210@nixpkgs.nixlore.dev>
+In-Reply-To: <542716.rc3599059810@nixpkgs.nixlore.dev>
+References: <542716@nixpkgs.nixlore.dev> <542716.rc3599059810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542711#pullrequestreview-4717837139
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542716#discussion_r3599067210
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fastdownload/default.nix b/pkgs/development/python-modules/fastdownload/default.nix
+> @@ -2,33 +2,52 @@
+> [...]
+> +  dependencies = [
+>      fastprogress
+>      fastcore
+>    ];
+>  
+>    # no real tests
+> -  doCheck = false;
+> +  # doCheck = false;
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Oops. Uncomented.
