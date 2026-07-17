@@ -1,15 +1,17 @@
-From: "et21ff" <et21ff@users.noreply.github.com>
+From: "twoolie" <twoolie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysofa: 1.3.3 -> 1.3.4
-Date: Tue, 14 Jul 2026 03:25:42 +0000
-Message-ID: <486773.c4965100533@nixpkgs.nixlore.dev>
-In-Reply-To: <486773@nixpkgs.nixlore.dev>
-References: <486773@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages: plan interface changes for per-ISA runtime binding (kpack) support
+Date: Fri, 17 Jul 2026 02:28:32 +0000
+Message-ID: <486613.c4998399597@nixpkgs.nixlore.dev>
+In-Reply-To: <486613@nixpkgs.nixlore.dev>
+References: <486613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486773#issuecomment-4965100533
-X-GitHub-Login: et21ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486613#issuecomment-4998399597
+X-GitHub-Login: twoolie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when will this change been merged？
+How close to being usable are kpacks, last time I checked, it was still very experimental. 
+
+Is upstream at the point where we can start writing some nix infra?
