@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svxlink: 25.05.1 -> 26.05
-Date: Fri, 17 Jul 2026 11:58:27 +0000
-Message-ID: <542926.patch.2030f9e1580d@nixpkgs.nixlore.dev>
-In-Reply-To: <542926@nixpkgs.nixlore.dev>
-References: <542926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/man-db: create empty cache output
+Date: Fri, 17 Jul 2026 11:59:48 +0000
+Message-ID: <542640.c5003041473@nixpkgs.nixlore.dev>
+In-Reply-To: <542640@nixpkgs.nixlore.dev>
+References: <542640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542926/commits/2030f9e1580da96591a24aba34bbcf07e893fe7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542640#issuecomment-5003041473
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svxlink/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks! The build-time path is selected with:
 
-diff --git a/pkgs/by-name/sv/svxlink/package.nix b/pkgs/by-name/sv/svxlink/package.nix
-index d2935678ac51..e938e7b96889 100644
---- a/pkgs/by-name/sv/svxlink/package.nix
-+++ b/pkgs/by-name/sv/svxlink/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svxlink";
--  version = "25.05.1";
-+  version = "26.05";
- 
-   src = fetchFromGitHub {
-     owner = "sm0svx";
-     repo = "svxlink";
-     tag = finalAttrs.version;
--    hash = "sha256-OyAR/6heGX6J53p6x+ZPXY6nzSv22umMTg0ISlWcjp8=";
-+    hash = "sha256-Xo0r0tag4TrcPHdzO6cLkEZtDaMC5pNAc8dFVDPL/E0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
+```nix
+documentation.man.cache.enable = true;
+# documentation.man.cache.generateAtRuntime = false; # default
+```
+
+The reporter's MR makes exactly that switch by replacing `man.cache.generateAtRuntime = true` with `man.cache.enable = true`; it does not change any `documentation.man.man-db` option itself.
+
+For deterministic regression coverage, I added an `empty_man_db_cache` node to the existing `nixosTests.man`. It provides a valid but empty `documentation.man.man-db.manualPages` directory and checks that the configured build-time cache directory exists. Without the `mkdir`, building that node fails with `man-cache ... failed to produce output path`; with the fix, the full `nix build .#nixosTests.man` passes, including all existing `mandoc` and `man-db` checks.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
