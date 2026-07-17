@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/music-assistant: add ports for spotify_connect, improve documentation
-Date: Fri, 17 Jul 2026 20:29:17 +0000
-Message-ID: <540462.rc3605961303@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 20:32:23 +0000
+Message-ID: <540462.rc3605975920@nixpkgs.nixlore.dev>
 In-Reply-To: <540462.rc3567036192@nixpkgs.nixlore.dev>
 References: <540462@nixpkgs.nixlore.dev> <540462.rc3567036192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462#discussion_r3605961303
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540462#discussion_r3605975920
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          }
 > +        ];
 
-I think we want to patch that, or make that configurable.
+So we read the port from an env we set in the module and forward that to go-librespot?
+Just making sure we are on the same page.
