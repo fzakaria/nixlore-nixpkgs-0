@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages: add spectral-derivatives, derivative, pysindy
-Date: Thu, 16 Jul 2026 10:32:50 +0000
-Message-ID: <505410.merged.1784197970@nixpkgs.nixlore.dev>
-In-Reply-To: <505410@nixpkgs.nixlore.dev>
-References: <505410@nixpkgs.nixlore.dev>
+Subject: Re: kyverno: CVE-2026-4789
+Date: Fri, 17 Jul 2026 14:50:49 +0000
+Message-ID: <505328.c5004494745@nixpkgs.nixlore.dev>
+In-Reply-To: <505328@nixpkgs.nixlore.dev>
+References: <505328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505410
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505328#issuecomment-5004494745
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18580eaf1c06a32e7e67bf5c8f2d179ff5116699.
+https://github.com/NixOS/nixpkgs/commit/31dc2433b1bd55a6da65087deec7b9f104314a47
