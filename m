@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] netbird: fix GUI application's XDG desktop file
-Date: Fri, 17 Jul 2026 06:42:47 +0000
-Message-ID: <542830.merged.1784270567@nixpkgs.nixlore.dev>
-In-Reply-To: <542830@nixpkgs.nixlore.dev>
-References: <542830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
+Date: Fri, 17 Jul 2026 06:43:36 +0000
+Message-ID: <542647.rc3600943119@nixpkgs.nixlore.dev>
+In-Reply-To: <542647.patch.7cbc850a16e2@nixpkgs.nixlore.dev>
+References: <542647@nixpkgs.nixlore.dev> <542647.patch.7cbc850a16e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542830
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647#discussion_r3600943119
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9bafdf7f0d897f98d29e5bb183ae2299e1284cd0.
+> diff --git a/pkgs/development/python-modules/pytanque/default.nix b/pkgs/development/python-modules/pytanque/default.nix
+> @@ -0,0 +1,56 @@
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  pythonOlder,
+
+```suggestion
+
+```
+And this can go too
