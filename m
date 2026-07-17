@@ -1,459 +1,186 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] nixos/test-driver: view nspawn X11 interactively
-Date: Fri, 17 Jul 2026 22:48:53 +0000
-Message-ID: <543078.patch.8a8d00e90ea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] nixos/test-driver: test interactive nspawn X11
+Date: Fri, 17 Jul 2026 22:48:54 +0000
+Message-ID: <543078.patch.2d3192e5e50c@nixpkgs.nixlore.dev>
 In-Reply-To: <543078@nixpkgs.nixlore.dev>
 References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/8a8d00e90ea68b2fb5abed87509b2bb13120b55d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/2d3192e5e50c74268770629406a80cf520a66a61
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Connect TigerVNC to x11vnc through the existing shared directory,
-and stop the viewer and server with the container.
+Type through TigerVNC and check that closing it leaves the container
+running. Use Xvfb to exercise the viewer without a host desktop.
 
 Assisted-by: Codex, GPT-6.1-Sol medium
 ---
- .../test-driver/src/test_driver/__init__.py   |   1 +
- .../lib/test-driver/src/test_driver/driver.py |   5 +
- .../src/test_driver/machine/__init__.py       |  20 ++
- .../src/test_driver/machine/nspawn_display.py | 201 ++++++++++++++++++
- nixos/lib/testing/driver-configuration.nix    |  60 ++++--
- nixos/lib/testing/interactive.nix             |   6 +
- 6 files changed, 274 insertions(+), 19 deletions(-)
- create mode 100644 nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py
+ nixos/lib/test-driver/default.nix             |   7 +-
+ nixos/tests/all-tests.nix                     |   1 +
+ .../nixos-test-driver/nspawn-interactive.nix  | 125 ++++++++++++++++++
+ 3 files changed, 131 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/nixos-test-driver/nspawn-interactive.nix
 
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 568ac5758d05..a63e881bbca3 100644
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -178,6 +178,7 @@ def main() -> None:
-         logger=logger,
-         keep_machine_state=args.keep_machine_state,
-         debug=debugger,
-+        interactive=bool(args.interactive),
-     ) as driver:
-         if driver.config.enable_ssh_backdoor:
-             driver.dump_machine_ssh()
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index a3891313b817..e40dae73c100 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -30,6 +30,7 @@ from test_driver.machine import (
-     QemuMachine,
-     retry,
- )
-+from test_driver.machine.nspawn_display import NspawnVncConfiguration
- from test_driver.polling_condition import PollingCondition
- from test_driver.vlan import VLan
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index ad3a877e07a5..2c06392d065a 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -71,8 +71,11 @@ buildPythonApplication {
+     tesseract4
+   ];
  
-@@ -37,6 +38,7 @@ from test_driver.vlan import VLan
- class NodeConfiguration(BaseModel):
-     name: str
-     start_script: Path
-+    vnc: NspawnVncConfiguration | None = None
+-  # containers test requires extra nix features that are not available in ofborg.
+-  passthru.tests = removeAttrs nixosTests.nixos-test-driver [ "containers" ];
++  # containers tests require extra nix features that are not available in ofborg.
++  passthru.tests = removeAttrs nixosTests.nixos-test-driver [
++    "containers"
++    "nspawn-interactive"
++  ];
  
+   doCheck = true;
  
- class DriverConfiguration(BaseModel):
-@@ -158,6 +160,7 @@ class Driver:
-         logger: AbstractLogger,
-         keep_machine_state: bool = False,
-         debug: DebugAbstract = DebugNop(),
-+        interactive: bool = False,
-     ):
-         self.config = config
-         self.tests = config.test_script.read_text()
-@@ -166,6 +169,7 @@ class Driver:
-         self.debug = debug
-         self.polling_conditions = []
-         self.keep_machine_state = keep_machine_state
-+        self.interactive = interactive
- 
-     def __enter__(self) -> "Driver":
-         self.race_timer = threading.Timer(
-@@ -214,6 +218,7 @@ class Driver:
-             NspawnMachine(
-                 name=name,
-                 start_command=container_config.start_script.as_posix(),
-+                vnc=container_config.vnc if self.interactive else None,
-                 tmp_dir=tmp_dir,
-                 logger=self.logger,
-                 keep_machine_state=self.keep_machine_state,
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 79d9e3cd459c..7708deb4207c 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -32,6 +32,7 @@ from test_driver.duration import (
- from test_driver.efi import EfiVariable, EfiVars
- from test_driver.errors import MachineError, RequestedAssertionFailed
- from test_driver.logger import AbstractLogger
-+from test_driver.machine.nspawn_display import NspawnVnc, NspawnVncConfiguration
- from test_driver.machine.ocr import (
-     perform_ocr_on_screenshot,
-     perform_ocr_variants_on_screenshot,
-@@ -1687,6 +1688,7 @@ class NspawnMachine(BaseMachine):
-     machine_sock_path: Path
-     machine_sock: socket.socket | None
-     notify_thread: threading.Thread | None
-+    vnc: NspawnVnc | None
- 
-     @staticmethod
-     def machine_name_from_start_command(start_command: str) -> str:
-@@ -1703,6 +1705,7 @@ class NspawnMachine(BaseMachine):
-         logger: AbstractLogger,
-         callbacks: list[Callable] | None = None,
-         keep_machine_state: bool = False,
-+        vnc: NspawnVncConfiguration | None = None,
-     ):
-         # TODO: don't compute `name` from `start_command` path, instead thread it down explicitly.
-         # See analogous TODO in `QemuStartCommand::machine_name`.
-@@ -1716,6 +1719,8 @@ class NspawnMachine(BaseMachine):
-         )
- 
-         self.start_command = start_command
-+        self.vnc_configuration = vnc
-+        self.vnc = None
-         self.process = None
-         self.notify_thread = None
-         # State maintained by the notify-socket drainer thread (see
-@@ -1806,6 +1811,8 @@ class NspawnMachine(BaseMachine):
-         return f'ssh -o User=root -o ProxyCommand="{proxy_cmd}" bash'
- 
-     def release(self) -> None:
-+        self._stop_vnc()
-+
-         if self.process is None:
-             return
- 
-@@ -2053,6 +2060,18 @@ class NspawnMachine(BaseMachine):
-         journal_thread = threading.Thread(target=self._stream_journal, daemon=True)
-         journal_thread.start()
- 
-+        if self.vnc_configuration is not None:
-+            if any(name in os.environ for name in ("DISPLAY", "WAYLAND_DISPLAY")):
-+                self.vnc = NspawnVnc(self, self.vnc_configuration)
-+                self.vnc.start()
-+            else:
-+                self.log("no graphical host display available; VNC viewer disabled")
-+
-+    def _stop_vnc(self) -> None:
-+        if self.vnc is not None:
-+            self.vnc.stop()
-+            self.vnc = None
-+
-     def shutdown(self) -> None:
-         """
-         Shut down the container, waiting for it to exit.
-@@ -2075,6 +2094,7 @@ class NspawnMachine(BaseMachine):
-                 timeout=timeout.total_seconds() if timeout is not None else None
-             )
-             self.process = None
-+            self._stop_vnc()
- 
- 
- class MachineDeprecationWrapper:
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py b/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 582c447f3f24..ba8681f63f23 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -197,6 +197,7 @@ in
+     ssh-backdoor = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/ssh-backdoor.nix;
+     console-log = runTest ./nixos-test-driver/console-log.nix;
+     containers = runTest ./nixos-test-driver/containers.nix;
++    nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
+     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
+     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
+     skip-typecheck = runTest ./nixos-test-driver/skip-typecheck.nix;
+diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
 new file mode 100644
-index 000000000000..d751eaf0cbfa
+index 000000000000..0fa23b36ec64
 --- /dev/null
-+++ b/nixos/lib/test-driver/src/test_driver/machine/nspawn_display.py
-@@ -0,0 +1,201 @@
-+import datetime as dt
-+import shlex
-+import socket
-+import subprocess
-+import tempfile
-+import threading
-+from pathlib import Path
-+from typing import TYPE_CHECKING, Self
++++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
+@@ -0,0 +1,125 @@
++{
++  config,
++  hostPkgs,
++  lib,
++  ...
++}:
++let
++  # This test script loads the nested driver's configuration.
++  # Give that driver an empty script to avoid a circular store reference.
++  interactiveConfig = hostPkgs.writers.writeJSON "interactive-driver-config.json" (
++    config.interactive.driverConfiguration // { test_script = hostPkgs.emptyFile; }
++  );
++in
++{
++  name = "nspawn-interactive";
++  meta.teams = [ lib.teams.test-driver ];
 +
-+from pydantic import BaseModel
++  containers.machine = {
++    imports = [ ../common/x11.nix ];
++    virtualisation.vlans = [ ];
++  };
 +
-+if TYPE_CHECKING:
-+    from test_driver.machine import NspawnMachine
++  # Run a nested interactive driver under Xvfb, type into the container through
++  # TigerVNC, and check that closing the viewer leaves the container running.
++  testScript = ''
++    import datetime as dt
++    import os
++    import subprocess
++    from collections.abc import Iterator
++    from contextlib import contextmanager
 +
++    from test_driver.driver import Driver, load_driver_configuration
 +
-+class NspawnVncConfiguration(BaseModel):
-+    x11vnc: Path
-+    tigervnc: Path
++    def xdotool(*args: str) -> str:
++        return subprocess.check_output(
++            ["${lib.getExe hostPkgs.xdotool}", *args], text=True, timeout=30
++        ).strip()
 +
++    def wait_for_host_display() -> None:
++        def can_connect(_last_try: bool) -> bool:
++            return subprocess.call(
++                ["${lib.getExe hostPkgs.xdotool}", "getdisplaygeometry"],
++                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
++            ) == 0
 +
-+def _container_running(machine: "NspawnMachine") -> bool:
-+    process = machine.process
-+    return process is not None and process.poll() is None
++        retry(can_connect, timeout=dt.timedelta(seconds=30))
 +
++    def wait_for_viewer() -> str:
++        return xdotool(
++            "search", "--sync", "--onlyvisible", "--name",
++            r"machine \(nspawn\)",
++        )
 +
-+class VncServer:
-+    unit = "nixos-test-vnc"
++    def open_guest_terminal(machine: NspawnMachine) -> None:
++        # Keep the shell prompt from replacing the terminal's window title.
++        machine.execute("xterm -title input-test -e bash --noprofile --norc >&2 &")
++        machine.wait_for_window("input-test", timeout=dt.timedelta(seconds=30))
 +
-+    def __init__(
-+        self,
-+        machine: "NspawnMachine",
-+        x11vnc_executable: Path,
-+        socket_path: Path,
-+        stop_event: threading.Event,
++    def focus_terminal_in_viewer(machine: NspawnMachine, window: str) -> None:
++        xdotool("windowraise", window)
++        xdotool("windowfocus", "--sync", window)
++        xdotool("mousemove", "--window", window, "150", "200")
++        xdotool("click", "1")
++
++        machine.wait_until_succeeds(
++            'test "$(xdotool getwindowfocus getwindowname)" = input-test',
++            timeout=dt.timedelta(seconds=30),
++        )
++
++    def run_command_in_terminal(
++        machine: NspawnMachine, window: str, command: str
 +    ) -> None:
-+        self.machine = machine
-+        self.x11vnc_executable = x11vnc_executable
-+        self.socket_path = socket_path
-+        self.stop_event = stop_event
++        focus_terminal_in_viewer(machine, window)
++        xdotool("type", "--delay", "50", command)
++        xdotool("key", "Return")
 +
-+    def _command(self) -> list[str]:
-+        container_socket = Path("/tmp/shared") / self.socket_path.relative_to(
-+            self.machine.shared_dir
-+        )
-+        return [
-+            str(self.x11vnc_executable),
-+            "-display",
-+            ":0",
-+            "-auth",
-+            "/root/.Xauthority",
-+            "-unixsock",
-+            str(container_socket),
-+            "-desktop",
-+            f"{self.machine.name} (nspawn)",
-+            # Suppress the password warning for our private Unix socket.
-+            "-nopw",
-+            # Disable IPv4 and IPv6 TCP listeners; use only the Unix socket.
-+            "-rfbport",
-+            "0",
-+            "-rfbportv6",
-+            "0",
-+        ]
++    @contextmanager
++    def test_display() -> Iterator[None]:
++        # Keep the viewer visible while debugging the outer test interactively.
++        if driver.interactive and os.environ.get("DISPLAY"):
++            yield
++            return
 +
-+    def __enter__(self) -> Self:
-+        command = shlex.join(
-+            [
-+                "systemd-run",
-+                "--quiet",
-+                "--collect",
-+                "--service-type=exec",
-+                f"--unit={self.unit}",
-+                *self._command(),
-+            ]
-+        )
-+        try:
-+            self.machine.succeed(command, timeout=dt.timedelta(seconds=5))
-+        except BaseException:
-+            self._stop()
-+            raise
-+        return self
-+
-+    def wait_ready(self) -> bool:
-+        while not self.stop_event.is_set() and _container_running(self.machine):
-+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
-+                connection.settimeout(1)
-+                try:
-+                    connection.connect(str(self.socket_path))
-+                    return True
-+                except (FileNotFoundError, ConnectionRefusedError, TimeoutError):
-+                    pass
-+
-+            status, _ = self.machine.execute(
-+                f"systemctl is-active --quiet {self.unit}.service",
-+                timeout=dt.timedelta(seconds=5),
-+            )
-+            if status != 0:
-+                raise RuntimeError("VNC server exited before accepting connections")
-+            self.stop_event.wait(0.5)
-+        return False
-+
-+    def _stop(self) -> None:
-+        if _container_running(self.machine):
++        previous_display = os.environ.get("DISPLAY")
++        with subprocess.Popen([
++            "${lib.getExe' hostPkgs.xorg-server "Xvfb"}", ":99", "-screen", "0", "1280x1024x24", "-ac",
++        ]) as display:
++            os.environ["DISPLAY"] = ":99"
 +            try:
-+                self.machine.execute(
-+                    f"systemctl stop {self.unit}.service",
-+                    timeout=dt.timedelta(seconds=5),
++                yield
++            finally:
++                display.terminate()
++                if previous_display is None:
++                    os.environ.pop("DISPLAY", None)
++                else:
++                    os.environ["DISPLAY"] = previous_display
++
++    with test_display():
++        wait_for_host_display()
++
++        with Driver(
++            config=load_driver_configuration("${interactiveConfig}"),
++            out_dir=driver.out_dir,
++            logger=driver.logger,
++            interactive=True,
++        ) as interactive:
++            machine = interactive.machines_nspawn[0]
++            machine.start()
++
++            with subtest("type through the viewer"):
++                window = wait_for_viewer()
++                machine.fail("ss -H -lntp | grep -w x11vnc")
++                open_guest_terminal(machine)
++                run_command_in_terminal(machine, window, "echo viewer-input > /tmp/viewer-input")
++                machine.wait_until_succeeds(
++                    "grep -qx viewer-input /tmp/viewer-input",
++                    timeout=dt.timedelta(seconds=30),
 +                )
-+            except Exception as error:
-+                self.machine.log(f"failed to stop the VNC server: {error}")
 +
-+    def __exit__(self, *_: object) -> None:
-+        self._stop()
-+
-+
-+class VncViewer:
-+    def __init__(
-+        self,
-+        machine: "NspawnMachine",
-+        tigervnc_executable: Path,
-+        socket_path: Path,
-+        stop_event: threading.Event,
-+    ) -> None:
-+        self.machine = machine
-+        self.tigervnc_executable = tigervnc_executable
-+        self.socket_path = socket_path
-+        self.stop_event = stop_event
-+
-+    def __enter__(self) -> Self:
-+        self.process = subprocess.Popen(
-+            [str(self.tigervnc_executable), str(self.socket_path)],
-+            # Keep terminal Ctrl-C from reaching the viewer; driver cleanup stops it.
-+            start_new_session=True,
-+        )
-+        self.machine.log(f"VNC viewer running (pid {self.process.pid})")
-+        return self
-+
-+    def wait(self) -> None:
-+        while not self.stop_event.is_set() and _container_running(self.machine):
-+            if self.process.poll() is not None:
-+                self.machine.log(
-+                    f"VNC viewer exited (status {self.process.returncode})"
-+                )
-+                return
-+            self.stop_event.wait(0.5)
-+
-+    def __exit__(self, *_: object) -> None:
-+        self.process.terminate()
-+        try:
-+            self.process.wait(timeout=5)
-+        except subprocess.TimeoutExpired:
-+            self.process.kill()
-+            self.process.wait()
-+
-+
-+class NspawnVnc:
-+    """Show a container's default X11 display in TigerVNC."""
-+
-+    def __init__(
-+        self, machine: "NspawnMachine", configuration: NspawnVncConfiguration
-+    ) -> None:
-+        self.machine = machine
-+        self.configuration = configuration
-+        self.stop_event = threading.Event()
-+        self.thread = threading.Thread(target=self._run, daemon=True)
-+
-+    def start(self) -> None:
-+        self.thread.start()
-+
-+    def stop(self) -> None:
-+        self.stop_event.set()
-+        self.thread.join(timeout=15)
-+        if self.thread.is_alive():
-+            self.machine.log("VNC worker did not stop within 15 seconds")
-+
-+    def _run(self) -> None:
-+        try:
-+            self.machine.wait_for_x()
-+            if self.stop_event.is_set():
-+                return
-+
-+            with tempfile.TemporaryDirectory(dir=self.machine.shared_dir) as directory:
-+                host_socket = Path(directory) / "vnc.sock"
-+                with VncServer(
-+                    self.machine,
-+                    self.configuration.x11vnc,
-+                    host_socket,
-+                    self.stop_event,
-+                ) as server:
-+                    if not server.wait_ready() or self.stop_event.is_set():
-+                        return
-+
-+                    with VncViewer(
-+                        self.machine,
-+                        self.configuration.tigervnc,
-+                        host_socket,
-+                        self.stop_event,
-+                    ) as viewer:
-+                        viewer.wait()
-+        except Exception as error:
-+            if not self.stop_event.is_set():
-+                self.machine.log(f"failed to open the VNC viewer: {error}")
-diff --git a/nixos/lib/testing/driver-configuration.nix b/nixos/lib/testing/driver-configuration.nix
-index 222332d51fad..2f30ec0e95db 100644
---- a/nixos/lib/testing/driver-configuration.nix
-+++ b/nixos/lib/testing/driver-configuration.nix
-@@ -7,23 +7,26 @@
- let
-   inherit (lib) types;
- 
--  nodeConfigurationAttrs = lib.mkOption {
--    internal = true;
--    type = types.attrsOf (
--      types.submodule {
--        options = {
--          name = lib.mkOption {
--            internal = true;
--            type = types.str;
--          };
--          start_script = lib.mkOption {
--            internal = true;
--            type = types.path;
--          };
--        };
--      }
--    );
--  };
-+  nodeConfigurationAttrs =
-+    extraOptions:
-+    lib.mkOption {
-+      internal = true;
-+      type = types.attrsOf (
-+        types.submodule {
-+          options = {
-+            name = lib.mkOption {
-+              internal = true;
-+              type = types.str;
-+            };
-+            start_script = lib.mkOption {
-+              internal = true;
-+              type = types.path;
-+            };
-+          }
-+          // extraOptions;
-+        }
-+      );
-+    };
- in
- {
-   options = {
-@@ -32,8 +35,27 @@ in
-       internal = true;
-       type = types.submodule {
-         options = {
--          vms = nodeConfigurationAttrs;
--          containers = nodeConfigurationAttrs;
-+          vms = nodeConfigurationAttrs { };
-+          containers = nodeConfigurationAttrs {
-+            vnc = lib.mkOption {
-+              internal = true;
-+              default = null;
-+              type = types.nullOr (
-+                types.submodule {
-+                  options = {
-+                    x11vnc = lib.mkOption {
-+                      internal = true;
-+                      type = types.path;
-+                    };
-+                    tigervnc = lib.mkOption {
-+                      internal = true;
-+                      type = types.path;
-+                    };
-+                  };
-+                }
-+              );
-+            };
-+          };
-           vlans = lib.mkOption {
-             internal = true;
-             type = types.listOf types.ints.unsigned;
-diff --git a/nixos/lib/testing/interactive.nix b/nixos/lib/testing/interactive.nix
-index 4088cc2abfc1..49958010c7c4 100644
---- a/nixos/lib/testing/interactive.nix
-+++ b/nixos/lib/testing/interactive.nix
-@@ -46,6 +46,12 @@ in
-   config = {
-     interactive.qemu.package = hostPkgs.qemu;
-     interactive.extraDriverArgs = [ "--interactive" ];
-+    interactive.driverConfiguration.containers = lib.mapAttrs (_: machine: {
-+      vnc = lib.mkIf machine.services.xserver.enable {
-+        x11vnc = lib.getExe hostPkgs.x11vnc;
-+        tigervnc = lib.getExe' hostPkgs.tigervnc "vncviewer";
-+      };
-+    }) config.containers;
-     passthru.driverInteractive = config.interactive.driver;
-   };
- }
++            with subtest("closing the viewer leaves the container running"):
++                xdotool("windowclose", window)
++                machine.wait_until_fails("pgrep -x x11vnc")
++                machine.succeed("test -s /tmp/viewer-input")
++  '';
++}
