@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-07-07 -> sdk-v0.0.5-unstable-2026-07-17
+Subject: [PATCH 1/1] seconlay: 0-unstable-2026-07-07 -> 0-unstable-2026-07-13
 Date: Fri, 17 Jul 2026 07:47:19 +0000
-Message-ID: <542778.c5000319181@nixpkgs.nixlore.dev>
-In-Reply-To: <542778@nixpkgs.nixlore.dev>
-References: <542778@nixpkgs.nixlore.dev>
+Message-ID: <542845.patch.6b56b2580c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <542845@nixpkgs.nixlore.dev>
+References: <542845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542778#issuecomment-5000319181
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542845/commits/6b56b2580c2c928c611c2dcf2bc69dfb1c48b251
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi wants to merge this PR.
+---
+ pkgs/by-name/se/seconlay/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/se/seconlay/package.nix b/pkgs/by-name/se/seconlay/package.nix
+index e9c0439f7c3f..05a2e84583f5 100644
+--- a/pkgs/by-name/se/seconlay/package.nix
++++ b/pkgs/by-name/se/seconlay/package.nix
+@@ -12,14 +12,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "seconlay";
+-  version = "0-unstable-2026-07-07";
++  version = "0-unstable-2026-07-13";
+ 
+   src = fetchFromGitLab {
+     group = "alasca.cloud";
+     owner = "scl";
+     repo = "scl-management";
+-    rev = "1b70d57d1da333625fba7c8878718924597e50d7";
+-    hash = "sha256-JRNdsLCHS9QTb6AefPXVETLjQzRu0GkUYl4kEoaSq8Q=";
++    rev = "0157c1bb0d8711f1b9903db4207e5da30db1e16a";
++    hash = "sha256-ZywfeqTln++Zz6/ygImzwuZG28lzmLqqIoqL+U6KNo4=";
+   };
+ 
+   cargoHash = "sha256-aX5HL/zDdrQ+V4vCYZrqlO2vNWuvF4GW2P30jtbv1tE=";
