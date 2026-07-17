@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildLakePackage: Small clean-ups for new builder
-Date: Sun, 12 Jul 2026 10:53:45 +0000
-Message-ID: <519478.merged.1783853625@nixpkgs.nixlore.dev>
-In-Reply-To: <519478@nixpkgs.nixlore.dev>
-References: <519478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semcode: init at 0.1.1
+Date: Fri, 17 Jul 2026 18:04:07 +0000
+Message-ID: <519458.rc3605189074@nixpkgs.nixlore.dev>
+In-Reply-To: <519458.patch.d8d27afe4cb1@nixpkgs.nixlore.dev>
+References: <519458@nixpkgs.nixlore.dev> <519458.patch.d8d27afe4cb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519478
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519458#discussion_r3605189074
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22d9ea8bf8b4c9b3d4660f6665aad6c3715799a5.
+> diff --git a/pkgs/by-name/se/semcode/package.nix b/pkgs/by-name/se/semcode/package.nix
+
+It's a bit odd to mix this in with the dependency declarations.
