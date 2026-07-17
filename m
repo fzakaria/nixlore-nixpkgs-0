@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shaarli: security issues < 0.16.2
-Date: Fri, 17 Jul 2026 14:50:50 +0000
-Message-ID: <532915.closed.1784299850@nixpkgs.nixlore.dev>
-In-Reply-To: <532915@nixpkgs.nixlore.dev>
-References: <532915@nixpkgs.nixlore.dev>
+Subject: Re: Remark42: Cross-Site Scripting (XSS) on /api/v1/img via content-type spoofing
+Date: Fri, 17 Jul 2026 14:59:50 +0000
+Message-ID: <532558.c5004573245@nixpkgs.nixlore.dev>
+In-Reply-To: <532558@nixpkgs.nixlore.dev>
+References: <532558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532915
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532558#issuecomment-5004573245
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/542423
+https://github.com/NixOS/nixpkgs/pull/540515
