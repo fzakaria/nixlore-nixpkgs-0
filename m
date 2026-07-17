@@ -1,29 +1,34 @@
-From: "conao3" <conao3@users.noreply.github.com>
+From: "conao3" <conao3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cosense-cli: init at 1.10.0
-Date: Fri, 17 Jul 2026 05:58:54 +0000
-Message-ID: <542818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add conao3
+Date: Fri, 17 Jul 2026 05:58:55 +0000
+Message-ID: <542818.patch.1fedbe4b2350@nixpkgs.nixlore.dev>
+In-Reply-To: <542818@nixpkgs.nixlore.dev>
+References: <542818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542818/commits/1fedbe4b2350723eba56e2ab355b4d946bb5302a
 X-GitHub-Login: conao3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Add [cosense-cli](https://github.com/helpfeel/cosense-cli), a CLI tool for reading, searching, and editing [Cosense](https://cosen.se/) (formerly Scrapbox) pages. It is designed for use as an Agent Skill for AI assistants.
-
-Built with `buildNpmPackage` using Node.js 24 (as required by the upstream `engines` field).
-
-## Things done
-
-- [x] Built on `aarch64-darwin`
-- [x] `nix-build -A cosense-cli` succeeds
-- [x] Version check passes (`cosense --version` outputs `cosense v1.10.0`)
-- [x] Added myself (`conao3`) to `maintainers/maintainer-list.nix`
-- [x] Set up `nix-update-script` for automated updates
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542818
-base-commit: 1fe1b88117f024fe680cd799294173acd2754992
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f37d258ffffe..772f2ae89b2c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5828,6 +5828,11 @@
+     githubId = 6487079;
+     name = "Dane Rieber";
+   };
++  conao3 = {
++    github = "conao3";
++    githubId = 4703128;
++    name = "Naoya Yamashita";
++  };
+   conduktorbot = {
+     email = "automation@conduktor.io";
+     github = "conduktorbot";
