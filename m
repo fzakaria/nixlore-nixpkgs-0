@@ -1,15 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.234.6.0 -> 1.235.0.3
-Date: Fri, 17 Jul 2026 13:22:23 +0000
-Message-ID: <542941.merged.1784294543@nixpkgs.nixlore.dev>
-In-Reply-To: <542941@nixpkgs.nixlore.dev>
-References: <542941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libreswan: 5.3.1 -> 5.3.2
+Date: Fri, 17 Jul 2026 13:23:08 +0000
+Message-ID: <542945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542941
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a9c651ec68fe6762cb42ab6612f09068195d1a8.
+Bot-based backport to `release-26.05`, triggered by a label in #542935.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542945
+base-commit: 76208723fb42f2b882ecae154126a7b4c0ea20a6
