@@ -1,50 +1,47 @@
-From: "Mukul Agarwal" <vcs@agarmu.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sioyek: fix build on Darwin
-Date: Fri, 17 Jul 2026 03:17:23 +0000
-Message-ID: <542800.patch.10f958d74f64@nixpkgs.nixlore.dev>
-In-Reply-To: <542800@nixpkgs.nixlore.dev>
-References: <542800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/github-script/bot: test PR for ai assistance label
+Date: Fri, 17 Jul 2026 03:19:00 +0000
+Message-ID: <542801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542800/commits/10f958d74f64f0048901106f1c882a0b70522a32
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542801
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-temporary workaround for https://github.com/NixOS/nixpkgs/pull/536365
----
- pkgs/by-name/si/sioyek/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/si/sioyek/package.nix b/pkgs/by-name/si/sioyek/package.nix
-index 1b2436bb4e7c..b3bf5687c79a 100644
---- a/pkgs/by-name/si/sioyek/package.nix
-+++ b/pkgs/by-name/si/sioyek/package.nix
-@@ -8,6 +8,7 @@
-   gumbo,
-   harfbuzz,
-   jbig2dec,
-+  llvmPackages,
-   mujs,
-   mupdf,
-   openjpeg,
-@@ -42,10 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
-     installShellFiles
-     qt6.qmake
-     qt6.wrapQtAppsHook
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
- 
-   qmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "CONFIG+=non_portable" ];
- 
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Work around ld64's libc++ hardening issue.
-+    # TODO: Remove once #536365 reaches this branch.
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
-+
-   postPatch = ''
-     substituteInPlace pdf_viewer_build_config.pro \
-       --replace-fail "-lmupdf-threads" "-lgumbo -lharfbuzz -lfreetype -ljbig2dec -ljpeg -lopenjp2" \
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542801
+base-commit: 64b485bef7cc55d4b58c98469ae2d3807f889e3a
