@@ -1,52 +1,53 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.click-help-colors: modernize
-Date: Fri, 17 Jul 2026 09:42:43 +0000
-Message-ID: <542890.patch.7395f010425c@nixpkgs.nixlore.dev>
-In-Reply-To: <542890@nixpkgs.nixlore.dev>
-References: <542890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.venstarcolortouch: migrate to pyproject
+Date: Fri, 17 Jul 2026 09:43:07 +0000
+Message-ID: <542879.c5001643759@nixpkgs.nixlore.dev>
+In-Reply-To: <542879@nixpkgs.nixlore.dev>
+References: <542879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542890/commits/7395f010425c7010d56a51bfb2d00c70ffa7b236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542879#issuecomment-5001643759
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/click-help-colors/default.nix      | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/click-help-colors/default.nix b/pkgs/development/python-modules/click-help-colors/default.nix
-index 30cdd309c108..d3c04fd8a10b 100644
---- a/pkgs/development/python-modules/click-help-colors/default.nix
-+++ b/pkgs/development/python-modules/click-help-colors/default.nix
-@@ -7,13 +7,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "click-help-colors";
-   version = "0.9.4";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "click-help-colors";
-+    inherit (finalAttrs) version;
-     hash = "sha256-9Mq+Us9VApm4iI9PLuTF81msJ+M7z+TWHbR3haXMk2w=";
-   };
- 
-@@ -28,8 +31,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Colorization of help messages in Click";
-     homepage = "https://github.com/click-contrib/click-help-colors";
--    changelog = "https://github.com/click-contrib/click-help-colors/blob/${version}/CHANGES.rst";
-+    changelog = "https://github.com/click-contrib/click-help-colors/blob/${finalAttrs.version}/CHANGES.rst";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 542879`
+Commit: [`807ab51a375b25056f4c66b055d606ad4e4917f3`](https://github.com/NixOS/nixpkgs/commit/807ab51a375b25056f4c66b055d606ad4e4917f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/807ab51a375b25056f4c66b055d606ad4e4917f3..pull/542879/head))
+Merge: [`ab71a0030e1548355c13349d13db27fddb9140e6`](https://github.com/NixOS/nixpkgs/commit/ab71a0030e1548355c13349d13db27fddb9140e6)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29570447503/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.venstarcolortouch
+- python314Packages.venstarcolortouch
+- tests.home-assistant-components.venstar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.venstarcolortouch
+- python314Packages.venstarcolortouch
+- tests.home-assistant-components.venstar
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.venstarcolortouch
+- python314Packages.venstarcolortouch
