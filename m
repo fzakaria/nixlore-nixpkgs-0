@@ -1,38 +1,30 @@
-From: "Lyn" <me@fugi.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sable-unwrapped: 1.19.4 -> 1.20.0
-Date: Fri, 17 Jul 2026 20:56:51 +0000
-Message-ID: <543051.patch.d26e383033c4@nixpkgs.nixlore.dev>
-In-Reply-To: <543051@nixpkgs.nixlore.dev>
-References: <543051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.67.0 -> 2.68.0
+Date: Fri, 17 Jul 2026 20:57:07 +0000
+Message-ID: <542654.c5007408744@nixpkgs.nixlore.dev>
+In-Reply-To: <542654@nixpkgs.nixlore.dev>
+References: <542654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543051/commits/d26e383033c4298d2fa870c40ae5a1a0ac8174b5
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542654#issuecomment-5007408744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sable-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/by-name/sa/sable-unwrapped/package.nix b/pkgs/by-name/sa/sable-unwrapped/package.nix
-index 6cb5d792e1e4..7a604c0ae930 100644
---- a/pkgs/by-name/sa/sable-unwrapped/package.nix
-+++ b/pkgs/by-name/sa/sable-unwrapped/package.nix
-@@ -20,13 +20,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "sable-unwrapped";
--  version = "1.19.4";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "SableClient";
-     repo = "Sable";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GI4ZXmqPTWt3WlTQDkjVfRWhiJnd3mdq5paA3/TGMEA=";
-+    hash = "sha256-ams6Uwblo5mUzah9hlCPCUMXtrLtiUtRWwwKH4uabmk=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
