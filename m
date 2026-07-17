@@ -1,27 +1,17 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dms-shell: 1.5.0 -> 1.5.1
-Date: Fri, 17 Jul 2026 13:13:23 +0000
-Message-ID: <542939.c5003646110@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 13:14:35 +0000
+Message-ID: <542939.r4722981815@nixpkgs.nixlore.dev>
 In-Reply-To: <542939@nixpkgs.nixlore.dev>
 References: <542939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542939#issuecomment-5003646110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542939#pullrequestreview-4722981815
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542939`
-Commit: `4af70a5d5f40eff3283bb36f39b8607e1647350a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dms-shell
+The commit has to be titled `dms-shell: 1.5.0 -> 1.5.1`.
