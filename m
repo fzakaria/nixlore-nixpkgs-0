@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 7.8.4 -> 7.9.0
-Date: Fri, 17 Jul 2026 13:21:28 +0000
-Message-ID: <542518.merged.1784294488@nixpkgs.nixlore.dev>
-In-Reply-To: <542518@nixpkgs.nixlore.dev>
-References: <542518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] versitygw: 1.6.0 -> 1.7.0
+Date: Fri, 17 Jul 2026 13:25:14 +0000
+Message-ID: <542280.merged.1784294714@nixpkgs.nixlore.dev>
+In-Reply-To: <542280@nixpkgs.nixlore.dev>
+References: <542280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542518
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542280
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dac3ea71eca7a61509a4bc9776daa55d5d3e73d.
+Merged into master as 585e9d905fe3bf830ccca04bbbd0145d538aab93.
