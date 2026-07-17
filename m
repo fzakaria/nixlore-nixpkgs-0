@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium-cli: 0.32.2 -> 0.33.0
-Date: Fri, 17 Jul 2026 15:06:55 +0000
-Message-ID: <542792.merged.1784300815@nixpkgs.nixlore.dev>
-In-Reply-To: <542792@nixpkgs.nixlore.dev>
-References: <542792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace-bridge: 1.6.1 -> 1.6.2
+Date: Fri, 17 Jul 2026 15:08:02 +0000
+Message-ID: <542828.r4723838689@nixpkgs.nixlore.dev>
+In-Reply-To: <542828@nixpkgs.nixlore.dev>
+References: <542828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542828#pullrequestreview-4723838689
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bf54c3b978b40036a3e47d2362ca32e8dd816ea.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
