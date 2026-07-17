@@ -1,17 +1,15 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.23.14 -> 0.23.16
-Date: Fri, 17 Jul 2026 01:46:02 +0000
-Message-ID: <536493.r4718776396@nixpkgs.nixlore.dev>
-In-Reply-To: <536493@nixpkgs.nixlore.dev>
-References: <536493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebrowser: 2.63.15 -> 2.63.18
+Date: Fri, 17 Jul 2026 06:28:00 +0000
+Message-ID: <536496.c4999687103@nixpkgs.nixlore.dev>
+In-Reply-To: <536496@nixpkgs.nixlore.dev>
+References: <536496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536493#pullrequestreview-4718776396
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536496#issuecomment-4999687103
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge.
