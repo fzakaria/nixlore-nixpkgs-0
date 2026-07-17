@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lubelogger: 1.6.8 -> 1.7.0
-Date: Fri, 17 Jul 2026 08:24:12 +0000
-Message-ID: <542853.patch.a83fbfb6d9a3@nixpkgs.nixlore.dev>
-In-Reply-To: <542853@nixpkgs.nixlore.dev>
-References: <542853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] signal-cli: 0.14.5 -> 0.14.6 (and add update script)
+Date: Fri, 17 Jul 2026 08:24:14 +0000
+Message-ID: <542854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542853/commits/a83fbfb6d9a312c697d1cf4c62d54bcbc577104b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542854
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lubelogger/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #541476.
 
-diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-index 9acfee56e99d..9b860480c5a6 100644
---- a/pkgs/by-name/lu/lubelogger/package.nix
-+++ b/pkgs/by-name/lu/lubelogger/package.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "lubelogger";
--  version = "1.6.8";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "hargata";
-     repo = "lubelog";
-     rev = "v${version}";
--    hash = "sha256-ePzR6TmByUBWGuOEg8WKMpvQT7qHGkZuBF8CkTwMtuY=";
-+    hash = "sha256-I4GGlkEirqxiwIqczsCe9ns0ImOOalqg+pWKXx3o1Fo=";
-   };
- 
-   projectFile = "CarCareTracker.sln";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542854
+base-commit: fffe2748726dc7a9e9d84d5463aba75a6186cc96
