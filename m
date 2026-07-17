@@ -1,17 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: 0.15.0 -> 0.15.1
+Subject: Re: [PATCH 0/2] rapidraw: 1.5.8 -> 1.5.9, set updateScript
 Date: Fri, 17 Jul 2026 14:55:13 +0000
-Message-ID: <542883.r4723743374@nixpkgs.nixlore.dev>
-In-Reply-To: <542883@nixpkgs.nixlore.dev>
-References: <542883@nixpkgs.nixlore.dev>
+Message-ID: <542961.r4723743359@nixpkgs.nixlore.dev>
+In-Reply-To: <542961@nixpkgs.nixlore.dev>
+References: <542961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542883#pullrequestreview-4723743374
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961#pullrequestreview-4723743359
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: taciturnaxolotl <taciturnaxolotl@users.noreply.github.com>
