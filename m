@@ -1,44 +1,58 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rc: link ncurses for static readline builds
-Date: Fri, 17 Jul 2026 17:39:46 +0000
-Message-ID: <543003.patch.77e12b7f34fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rc: fix build with "editline" library
+Date: Fri, 17 Jul 2026 17:39:47 +0000
+Message-ID: <543003.patch.4f3693893708@nixpkgs.nixlore.dev>
 In-Reply-To: <543003@nixpkgs.nixlore.dev>
 References: <543003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543003/commits/77e12b7f34fa3bcf591a8b1760826993a29c7a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543003/commits/4f369389370895efc9836c3e9e85bb6375cc073b
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude <noreply@anthropic.com>
 ---
- pkgs/by-name/rc/rc/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/rc/rc/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/rc/rc/package.nix b/pkgs/by-name/rc/rc/package.nix
-index daac9aaf2753..4d2c11a3cf61 100644
+index 4d2c11a3cf61..c8697d6bf930 100644
 --- a/pkgs/by-name/rc/rc/package.nix
 +++ b/pkgs/by-name/rc/rc/package.nix
-@@ -12,8 +12,7 @@
+@@ -9,9 +9,11 @@
+   ed,
+   ncurses,
+   readline,
++  editline,
    installShellFiles,
    historySupport ? true,
    readlineSupport ? true,
--  lineEditingLibrary ?
--    if (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isStatic) then "null" else "readline",
-+  lineEditingLibrary ? if stdenv.hostPlatform.isDarwin then "null" else "readline",
++  editlineSupport ? false,
+   lineEditingLibrary ? if stdenv.hostPlatform.isDarwin then "null" else "readline",
  }:
  
- assert lib.elem lineEditingLibrary [
-@@ -74,7 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "MANPREFIX=${placeholder "man"}/share/man"
-     "CPPFLAGS=\"-DSIGCLD=SIGCHLD\""
-     "EDIT=${lineEditingLibrary}"
+@@ -25,10 +27,10 @@ assert lib.elem lineEditingLibrary [
+ assert
+   !(lib.elem lineEditingLibrary [
+     "edit"
+-    "editline"
+     "vrl"
+   ]); # broken
+ assert (lineEditingLibrary == "readline") -> readlineSupport;
++assert (lineEditingLibrary == "editline") -> editlineSupport;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rc";
+   version = "unstable-2025-10-01";
+@@ -61,9 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     ncurses
+   ]
+-  ++ lib.optionals readlineSupport [
+-    readline
 -  ];
-+  ]
-+  # Required to fix static build, harmless for dynamic builds.
-+  ++ lib.optional (lineEditingLibrary == "readline") "LDLIBS=-lncurses";
++  ++ lib.optional readlineSupport readline
++  ++ lib.optional editlineSupport editline;
  
-   buildFlags = [
-     "all"
+   strictDeps = true;
+ 
