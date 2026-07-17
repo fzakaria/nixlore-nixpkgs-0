@@ -1,186 +1,108 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] nixos/test-driver: test interactive nspawn X11
-Date: Fri, 17 Jul 2026 22:48:54 +0000
-Message-ID: <543078.patch.2d3192e5e50c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] nixos/test-driver: document nspawn X11 support
+Date: Fri, 17 Jul 2026 22:48:55 +0000
+Message-ID: <543078.patch.237d80d66f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <543078@nixpkgs.nixlore.dev>
 References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/2d3192e5e50c74268770629406a80cf520a66a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/237d80d66f6f32ff29515325929181b2de649247
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Type through TigerVNC and check that closing it leaves the container
-running. Use Xvfb to exercise the viewer without a host desktop.
-
 Assisted-by: Codex, GPT-6.1-Sol medium
 ---
- nixos/lib/test-driver/default.nix             |   7 +-
- nixos/tests/all-tests.nix                     |   1 +
- .../nixos-test-driver/nspawn-interactive.nix  | 125 ++++++++++++++++++
- 3 files changed, 131 insertions(+), 2 deletions(-)
- create mode 100644 nixos/tests/nixos-test-driver/nspawn-interactive.nix
+ ...nning-nixos-tests-interactively.section.md | 26 +++++++++++++++++++
+ .../writing-nixos-tests.section.md            |  6 ++++-
+ nixos/doc/manual/redirects.json               |  3 +++
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ 4 files changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index ad3a877e07a5..2c06392d065a 100644
---- a/nixos/lib/test-driver/default.nix
-+++ b/nixos/lib/test-driver/default.nix
-@@ -71,8 +71,11 @@ buildPythonApplication {
-     tesseract4
-   ];
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index 78df8d3d77c7..7dc6a6ce7a19 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -41,6 +41,32 @@ back into the test driver command line upon its completion. This allows
+ you to inspect the state of the VMs after the test (e.g. to debug the
+ test script).
  
--  # containers test requires extra nix features that are not available in ofborg.
--  passthru.tests = removeAttrs nixosTests.nixos-test-driver [ "containers" ];
-+  # containers tests require extra nix features that are not available in ofborg.
-+  passthru.tests = removeAttrs nixosTests.nixos-test-driver [
-+    "containers"
-+    "nspawn-interactive"
-+  ];
++## Graphical tests {#sec-nixos-test-interactive-graphical}
++
++For `systemd-nspawn` containers with X11 enabled, `.driverInteractive` opens
++TigerVNC once the X server is ready. It connects to the container's default
++X11 display through an x11vnc Unix socket in the shared directory and accepts
++keyboard and mouse input.
++Closing the viewer leaves the container running.
++
++Because the nspawn driver runs as root, preserve the host graphical-session
++variables when starting it. For X11, use:
++
++```ShellSession
++$ sudo --preserve-env=DISPLAY,XAUTHORITY \
++    ./result/bin/nixos-test-driver
++```
++
++For a Wayland host session, use:
++
++```ShellSession
++$ sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR \
++    ./result/bin/nixos-test-driver
++```
++
++If neither `DISPLAY` nor `WAYLAND_DISPLAY` is set, the driver skips the viewer.
++Ordinary test runs do not start a VNC server or viewer.
++
+ ## Shell access to VMs in interactive mode {#sec-nixos-test-shell-access}
  
-   doCheck = true;
+ ::: {.warning}
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index a6c16f02077f..1ea011792a26 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -150,12 +150,16 @@ Some advantages of virtual machines over containers are:
  
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 582c447f3f24..ba8681f63f23 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -197,6 +197,7 @@ in
-     ssh-backdoor = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/ssh-backdoor.nix;
-     console-log = runTest ./nixos-test-driver/console-log.nix;
-     containers = runTest ./nixos-test-driver/containers.nix;
-+    nspawn-interactive = runTest ./nixos-test-driver/nspawn-interactive.nix;
-     nspawn-daemon-reexec-dbus = runTest ./nspawn-daemon-reexec-dbus.nix;
-     multi-arch-test = runTest ./nixos-test-driver/multi-arch-test.nix;
-     skip-typecheck = runTest ./nixos-test-driver/skip-typecheck.nix;
-diff --git a/nixos/tests/nixos-test-driver/nspawn-interactive.nix b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-new file mode 100644
-index 000000000000..0fa23b36ec64
---- /dev/null
-+++ b/nixos/tests/nixos-test-driver/nspawn-interactive.nix
-@@ -0,0 +1,125 @@
-+{
-+  config,
-+  hostPkgs,
-+  lib,
-+  ...
-+}:
-+let
-+  # This test script loads the nested driver's configuration.
-+  # Give that driver an empty script to avoid a circular store reference.
-+  interactiveConfig = hostPkgs.writers.writeJSON "interactive-driver-config.json" (
-+    config.interactive.driverConfiguration // { test_script = hostPkgs.emptyFile; }
-+  );
-+in
-+{
-+  name = "nspawn-interactive";
-+  meta.teams = [ lib.teams.test-driver ];
+ - Virtual machines run a separate kernel, which allows testing kernel features
+   (kernel modules, etc.).
+-- Virtual machines support testing graphical applications on X11.
+ - Virtual machines allow testing NixOS modules that use systemd's namespacing options (such as `ProtectSystem=` or `MountAPIVFS=`).
+ - Virtual machines allow testing [`specialisation`](options.html#opt-specialisation).
+   (Switching to a specialisation requires the creation of SUID/SGID wrappers, which is disallowed in `systemd-nspawn` within the Nix sandbox.)
+ - Virtual machines allow the execution of `setuid` binaries.
+ 
++Both backends support testing graphical applications on X11. Virtual machines
++provide emulated display hardware, while containers use a headless X server.
++See [running tests interactively](#sec-nixos-test-interactive-graphical) for how
++to view container displays during debugging.
 +
-+  containers.machine = {
-+    imports = [ ../common/x11.nix ];
-+    virtualisation.vlans = [ ];
-+  };
+ Refer to the sections on [QEMU virtual machines](#ssec-nixos-test-qemu-vms)
+ and [systemd-nspawn containers](#ssec-nixos-test-nspawn-containers) below
+ for more details on configuring each type of machine.
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index eddf3ace6215..dc9e51d89e21 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -2447,6 +2447,9 @@
+   "sec-running-nixos-tests-interactively": [
+     "index.html#sec-running-nixos-tests-interactively"
+   ],
++  "sec-nixos-test-interactive-graphical": [
++    "index.html#sec-nixos-test-interactive-graphical"
++  ],
+   "sec-nixos-test-shell-access": [
+     "index.html#sec-nixos-test-shell-access"
+   ],
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 8a006ed90670..bf7b29a82b86 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -388,6 +388,8 @@
+ 
+ - The `shell_interact()` function on interactive runs of NixOS VM tests has been deprecated. Use the SSH backdoor instead.
+ 
++- NixOS tests using `systemd-nspawn` containers now support graphical X11 applications, including keyboard input, screenshots, and OCR. The [interactive test driver](#sec-nixos-test-interactive-graphical) opens each container's default X11 display in TigerVNC for observation and input.
 +
-+  # Run a nested interactive driver under Xvfb, type into the container through
-+  # TigerVNC, and check that closing the viewer leaves the container running.
-+  testScript = ''
-+    import datetime as dt
-+    import os
-+    import subprocess
-+    from collections.abc import Iterator
-+    from contextlib import contextmanager
-+
-+    from test_driver.driver import Driver, load_driver_configuration
-+
-+    def xdotool(*args: str) -> str:
-+        return subprocess.check_output(
-+            ["${lib.getExe hostPkgs.xdotool}", *args], text=True, timeout=30
-+        ).strip()
-+
-+    def wait_for_host_display() -> None:
-+        def can_connect(_last_try: bool) -> bool:
-+            return subprocess.call(
-+                ["${lib.getExe hostPkgs.xdotool}", "getdisplaygeometry"],
-+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-+            ) == 0
-+
-+        retry(can_connect, timeout=dt.timedelta(seconds=30))
-+
-+    def wait_for_viewer() -> str:
-+        return xdotool(
-+            "search", "--sync", "--onlyvisible", "--name",
-+            r"machine \(nspawn\)",
-+        )
-+
-+    def open_guest_terminal(machine: NspawnMachine) -> None:
-+        # Keep the shell prompt from replacing the terminal's window title.
-+        machine.execute("xterm -title input-test -e bash --noprofile --norc >&2 &")
-+        machine.wait_for_window("input-test", timeout=dt.timedelta(seconds=30))
-+
-+    def focus_terminal_in_viewer(machine: NspawnMachine, window: str) -> None:
-+        xdotool("windowraise", window)
-+        xdotool("windowfocus", "--sync", window)
-+        xdotool("mousemove", "--window", window, "150", "200")
-+        xdotool("click", "1")
-+
-+        machine.wait_until_succeeds(
-+            'test "$(xdotool getwindowfocus getwindowname)" = input-test',
-+            timeout=dt.timedelta(seconds=30),
-+        )
-+
-+    def run_command_in_terminal(
-+        machine: NspawnMachine, window: str, command: str
-+    ) -> None:
-+        focus_terminal_in_viewer(machine, window)
-+        xdotool("type", "--delay", "50", command)
-+        xdotool("key", "Return")
-+
-+    @contextmanager
-+    def test_display() -> Iterator[None]:
-+        # Keep the viewer visible while debugging the outer test interactively.
-+        if driver.interactive and os.environ.get("DISPLAY"):
-+            yield
-+            return
-+
-+        previous_display = os.environ.get("DISPLAY")
-+        with subprocess.Popen([
-+            "${lib.getExe' hostPkgs.xorg-server "Xvfb"}", ":99", "-screen", "0", "1280x1024x24", "-ac",
-+        ]) as display:
-+            os.environ["DISPLAY"] = ":99"
-+            try:
-+                yield
-+            finally:
-+                display.terminate()
-+                if previous_display is None:
-+                    os.environ.pop("DISPLAY", None)
-+                else:
-+                    os.environ["DISPLAY"] = previous_display
-+
-+    with test_display():
-+        wait_for_host_display()
-+
-+        with Driver(
-+            config=load_driver_configuration("${interactiveConfig}"),
-+            out_dir=driver.out_dir,
-+            logger=driver.logger,
-+            interactive=True,
-+        ) as interactive:
-+            machine = interactive.machines_nspawn[0]
-+            machine.start()
-+
-+            with subtest("type through the viewer"):
-+                window = wait_for_viewer()
-+                machine.fail("ss -H -lntp | grep -w x11vnc")
-+                open_guest_terminal(machine)
-+                run_command_in_terminal(machine, window, "echo viewer-input > /tmp/viewer-input")
-+                machine.wait_until_succeeds(
-+                    "grep -qx viewer-input /tmp/viewer-input",
-+                    timeout=dt.timedelta(seconds=30),
-+                )
-+
-+            with subtest("closing the viewer leaves the container running"):
-+                xdotool("windowclose", window)
-+                machine.wait_until_fails("pgrep -x x11vnc")
-+                machine.succeed("test -s /tmp/viewer-input")
-+  '';
-+}
+ - The {option}`programs.fish.shellFunctions` option can now be used to create custom fish functions in a structured manner, as opposed to concatenating strings with {option}`program.fish.interactiveShellInit`.
+ :::{.example}
+ # Migrating fish functions to `programs.fish.shellFunctions`
