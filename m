@@ -1,17 +1,16 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tlparse: init at 0.4.8
-Date: Fri, 17 Jul 2026 11:24:25 +0000
-Message-ID: <525636.r4722186768@nixpkgs.nixlore.dev>
-In-Reply-To: <525636@nixpkgs.nixlore.dev>
-References: <525636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repomix: 1.14.0 -> 1.15.0
+Date: Fri, 17 Jul 2026 15:37:23 +0000
+Message-ID: <525964.c5004900233@nixpkgs.nixlore.dev>
+In-Reply-To: <525964@nixpkgs.nixlore.dev>
+References: <525964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525636#pullrequestreview-4722186768
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525964#issuecomment-5004900233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #542982
