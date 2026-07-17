@@ -1,13 +1,13 @@
-From: "s0ssh" <s0ssh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vital: juce::CURLSymbols::getLibcurlLock() segmentation fault during lazy libcurl dlopen
-Date: Thu, 16 Jul 2026 18:40:10 +0000
-Message-ID: <520218.closed.1784227210@nixpkgs.nixlore.dev>
-In-Reply-To: <520218@nixpkgs.nixlore.dev>
-References: <520218@nixpkgs.nixlore.dev>
+Subject: Re: Gotenberg: DNS rebinding bypasses SSRF validation on Chromium URL conversion routes
+Date: Fri, 17 Jul 2026 14:32:42 +0000
+Message-ID: <520467.closed.1784298762@nixpkgs.nixlore.dev>
+In-Reply-To: <520467@nixpkgs.nixlore.dev>
+References: <520467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520218
-X-GitHub-Login: s0ssh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520467
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
