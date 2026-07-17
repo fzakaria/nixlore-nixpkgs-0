@@ -1,78 +1,84 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_pmtiles:_1.30.0_=E2=86=92_1.30.3?=
-Date: Fri, 17 Jul 2026 03:02:11 +0000
-Message-ID: <542795.patch.aaab4a0e9665@nixpkgs.nixlore.dev>
-In-Reply-To: <542795@nixpkgs.nixlore.dev>
-References: <542795@nixpkgs.nixlore.dev>
+Subject: noto-fonts: Missing static formats
+Date: Fri, 17 Jul 2026 03:03:35 +0000
+Message-ID: <542796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542795/commits/aaab4a0e9665fb5e998ebaa7c9920d4081deb837
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542796
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79d09bcbe48064bb30530fdca7cbb1bb6059b053)
----
- .../pm/pmtiles/darwin-sandbox-fix.patch       | 20 -------------------
- pkgs/by-name/pm/pmtiles/package.nix           | 13 +++---------
- 2 files changed, 3 insertions(+), 30 deletions(-)
- delete mode 100644 pkgs/by-name/pm/pmtiles/darwin-sandbox-fix.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pm/pmtiles/darwin-sandbox-fix.patch b/pkgs/by-name/pm/pmtiles/darwin-sandbox-fix.patch
-deleted file mode 100644
-index b390d492467c..000000000000
---- a/pkgs/by-name/pm/pmtiles/darwin-sandbox-fix.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go
--+++ vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go
--@@ -696,7 +696,7 @@ func init() {
-- 	// Load protocols
-- 	data, err := ioutil.ReadFile("/etc/protocols")
-- 	if err != nil {
---		if !os.IsNotExist(err) {
--+		if !os.IsNotExist(err) && !os.IsPermission(err) {
-- 			panic(err)
-- 		}
-- 
--@@ -732,7 +732,7 @@ func init() {
-- 	// Load services
-- 	data, err = ioutil.ReadFile("/etc/services")
-- 	if err != nil {
---		if !os.IsNotExist(err) {
--+		if !os.IsNotExist(err) && !os.IsPermission(err) {
-- 			panic(err)
-- 		}
-- 
-diff --git a/pkgs/by-name/pm/pmtiles/package.nix b/pkgs/by-name/pm/pmtiles/package.nix
-index 4f25c65c0d68..24acb2ab2e04 100644
---- a/pkgs/by-name/pm/pmtiles/package.nix
-+++ b/pkgs/by-name/pm/pmtiles/package.nix
-@@ -5,23 +5,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pmtiles";
--  version = "1.30.0";
-+  version = "1.30.3";
- 
-   src = fetchFromGitHub {
-     owner = "protomaps";
-     repo = "go-pmtiles";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7Xkkna85ls5kRelar2DMf+U/4tCa9up/H+uuDJTXJr8=";
-+    hash = "sha256-SFuW/TKKxBGOeyYdHLm7J2w3n8xPjLzSJTIi322WTk0=";
-   };
- 
--  vendorHash = "sha256-UzpyvWsfbzYTngMdWU+fgZj/yQvSfJzhFWpFRsD24GE=";
--
--  overrideModAttrs = old: {
--    # https://gitlab.com/cznic/libc/-/merge_requests/10
--    postBuild = ''
--      patch -p0 < ${./darwin-sandbox-fix.patch}
--    '';
--  };
-+  vendorHash = "sha256-0u/04mpqhpRideIf8eOzgC7ZWNp4P2c2ssQvyWlcD4M=";
- 
-   ldflags = [
-     "-s"
+- Stable (26.05)
+
+### Describe the bug
+
+Looking at the packaging scripts, we only copy in unhinted, variable geometry fonts.
+
+These are not compatible with all software, and result in ugly font rendering.
+
+### Steps to reproduce
+
+Use this in either NixOS or home manager.
+```
+   fonts.fontconfig.defaultFonts = {
+      sansSerif = [ "Noto Sans"  ];
+      serif     = [ "Noto Serif" ];
+    };
+```
+View rendering of non-Regular styles in applications that do not use a modern library for loading and rendering fonts (i.e. Qt5)
+
+### Expected behaviour
+
+Font's should look good in all software.
+
+### Screenshots
+
+I.e. Qt5 Cantata uses this ugly bold font, I assume "auto-bolded" from the Base font. I can't imagine how much worse this would look for Italics.
+
+https://github.com/user-attachments/assets/7f6c8623-47ce-4a8f-b2e6-e1dcd1cfe92f
+
+### Relevant log output
+```console
+$ for STYLE in Regular Bold Italic; do ls -l /nix/store/q6qdajid5w1n15vxh8fki8lns23dj7aq-noto-fonts-2026.07.01/share/fonts/noto/ | grep $STYLE | wc -l ; done
+129
+3
+5
+```
+### Additional context
+
+There's two packages, noto-fonts-cjk-serif-static, and noto-fonts-cjk-sans-static, that do ship with static variants, but IMHO having these as separate font packages is an easy footgun.
+
+### System metadata
+
+N/A issue is a long standing package issue.
+
+### Notify maintainers
+
+@mathnerd314
+@emily
+@jopejoe1
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/542796
