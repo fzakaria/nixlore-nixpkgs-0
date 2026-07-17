@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-alloy: 1.16.0 -> 1.17.1
-Date: Fri, 17 Jul 2026 09:20:34 +0000
-Message-ID: <542806.merged.1784280034@nixpkgs.nixlore.dev>
-In-Reply-To: <542806@nixpkgs.nixlore.dev>
-References: <542806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Scenedetect 0.7
+Date: Fri, 17 Jul 2026 09:20:46 +0000
+Message-ID: <542867.c5001346294@nixpkgs.nixlore.dev>
+In-Reply-To: <542867@nixpkgs.nixlore.dev>
+References: <542867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542806
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542867#issuecomment-5001346294
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f7f866b32c1690397e8f90d50a4d2c758aa8829.
+Note: once DVR-Scan release the v2, we can get rid of the v0.6 version and keep the v0.7
