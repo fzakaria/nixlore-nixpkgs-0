@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailwindcss_4: 4.3.2 -> 4.3.3
-Date: Fri, 17 Jul 2026 09:06:43 +0000
-Message-ID: <542864.patch.42f25b4b653b@nixpkgs.nixlore.dev>
-In-Reply-To: <542864@nixpkgs.nixlore.dev>
-References: <542864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pmtiles: 1.31.0 -> 1.31.1
+Date: Fri, 17 Jul 2026 09:07:00 +0000
+Message-ID: <542865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542864/commits/42f25b4b653b2ec198b3856db7fee9a3ccc8a1a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailwindcss_4/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542788.
 
-diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
-index 4851aada1613..76aeb0bea50f 100644
---- a/pkgs/by-name/ta/tailwindcss_4/package.nix
-+++ b/pkgs/by-name/ta/tailwindcss_4/package.nix
-@@ -7,7 +7,7 @@
-   makeWrapper,
- }:
- let
--  version = "4.3.2";
-+  version = "4.3.3";
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "tailwindcss has not been packaged for ${system} yet.";
- 
-@@ -21,9 +21,9 @@ let
- 
-   hash =
-     {
--      aarch64-darwin = "sha256-uACwZZ3GS58D7eVmAkTZQV13fVc5riiJKAh3yje+dCo=";
--      aarch64-linux = "sha256-OU3czCQCz6Or2X37pW81h3gaPW5s5m5lzq2hS+t2ZLg=";
--      x86_64-linux = "sha256-UDbE+0Mo4LzbtgZccNislFLg1MlHETp4io+U/TkEJcE=";
-+      aarch64-darwin = "sha256-zfZGcCmHp0NGTf9NnGD9RIDRwec92Bmppn8QeIFdzp0=";
-+      aarch64-linux = "sha256-Vf0LJBIU7/PeHo7k8ieWZi8tLnpJvPynR3z9C6w5gZU=";
-+      x86_64-linux = "sha256-3GGzrGuMnKh0wMxMV7JAl5GmTFVAQEyl9TZzYLq8MTo=";
-     }
-     .${system} or throwSystem;
- in
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542865
+base-commit: 630f4038c24a6337b0ec30356bdf0fc40804a29a
