@@ -1,51 +1,75 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages: strip dynamic libraries
-Date: Fri, 17 Jul 2026 09:19:30 +0000
-Message-ID: <542871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages: strip dynamic libraries
+Date: Fri, 17 Jul 2026 09:19:31 +0000
+Message-ID: <542871.patch.21020ff8377e@nixpkgs.nixlore.dev>
+In-Reply-To: <542871@nixpkgs.nixlore.dev>
+References: <542871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871/commits/21020ff8377e7d0edc6909600d4aea45f4918811
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was surprised how much requisites R was having, but IIUC gcc/clang should not be one of them. I can work around it for R with an overlay, but for rPackages I couldn't find a way to fix it without opening a PR here.
-
-As noted in the commit message, I got some help from an Agentic AI tool for this PR, I tested it manually with (albeit minimal) local Rscript on GHA using a few rPackages (https://github.com/aduh95/node/actions/runs/29570377606)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Justin Bedo <cu@cua0.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542871
-base-commit: 27ceb610a245c0fbaa2cf37ffebbe56ca6575c72
+ pkgs/development/r-modules/default.nix         |  2 +-
+ pkgs/development/r-modules/generic-builder.nix | 10 ++++++++--
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 2f079bbfeba5..7094a33d3e85 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -25,7 +25,7 @@ let
+ 
+   buildRPackage = pkgs.callPackage ./generic-builder.nix {
+     inherit R;
+-    inherit (pkgs) gettext gfortran;
++    inherit (pkgs) gettext;
+   };
+ 
+   # Generates package templates given per-repository settings
+diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
+index cda092362821..7a19bb41abdd 100644
+--- a/pkgs/development/r-modules/generic-builder.nix
++++ b/pkgs/development/r-modules/generic-builder.nix
+@@ -5,7 +5,6 @@
+   xvfb-run,
+   util-linux,
+   gettext,
+-  gfortran,
+   libiconv,
+ }:
+ 
+@@ -17,6 +16,12 @@
+ 
+ stdenv.mkDerivation (
+   {
++    __structuredAttrs = true;
++    outputChecks.out.disallowedReferences = [
++      stdenv.cc
++      stdenv.cc.cc
++    ];
++
+     buildInputs =
+       buildInputs
+       ++ [
+@@ -28,7 +33,6 @@ stdenv.mkDerivation (
+         xvfb-run
+       ]
+       ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-        gfortran
+         libiconv
+       ];
+ 
+@@ -71,6 +75,8 @@ stdenv.mkDerivation (
+       runHook postInstall
+     '';
+ 
++    stripDebugList = [ "library/${attrs.pname}/libs" ];
++
+     postFixup = ''
+       if test -e $out/nix-support/propagated-build-inputs; then
+           ln -s $out/nix-support/propagated-build-inputs $out/nix-support/propagated-user-env-packages
