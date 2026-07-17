@@ -1,48 +1,48 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.verboselogs: migrate to pyproject
-Date: Fri, 17 Jul 2026 09:34:13 +0000
-Message-ID: <542878.patch.a23cbeabdd43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.verboselogs: modernize
+Date: Fri, 17 Jul 2026 09:34:14 +0000
+Message-ID: <542878.patch.b4c053cbc0e6@nixpkgs.nixlore.dev>
 In-Reply-To: <542878@nixpkgs.nixlore.dev>
 References: <542878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542878/commits/a23cbeabdd43446ae2e5461628dfdc9e844bf419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542878/commits/b4c053cbc0e6fdc9778a6789652b1a7ffbd03c87
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/verboselogs/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/verboselogs/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/verboselogs/default.nix b/pkgs/development/python-modules/verboselogs/default.nix
-index 7dff322b1e49..77d171678b6c 100644
+index 77d171678b6c..07ce208c51c8 100644
 --- a/pkgs/development/python-modules/verboselogs/default.nix
 +++ b/pkgs/development/python-modules/verboselogs/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   mock,
+@@ -7,15 +7,17 @@
    pytestCheckHook,
  }:
-@@ -9,7 +10,7 @@
- buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "verboselogs";
    version = "1.7";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "xolox";
-@@ -18,6 +19,8 @@ buildPythonPackage rec {
+     repo = "python-verboselogs";
+-    rev = version;
++    tag = finalAttrs.version;
      hash = "sha256-hcIdbn0gdkdJ33KcOx6uv0iMXW0x+i880SoROi+qX4I=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     mock
+@@ -39,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ eyjhb ];
+   };
+-}
++})
