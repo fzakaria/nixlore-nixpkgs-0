@@ -1,27 +1,15 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidraw: 1.5.8 -> 1.5.9, set updateScript
-Date: Fri, 17 Jul 2026 13:57:55 +0000
-Message-ID: <542961.c5004027831@nixpkgs.nixlore.dev>
-In-Reply-To: <542961@nixpkgs.nixlore.dev>
-References: <542961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.15.0 -> 0.15.1
+Date: Fri, 17 Jul 2026 13:58:32 +0000
+Message-ID: <542883.c5004033477@nixpkgs.nixlore.dev>
+In-Reply-To: <542883@nixpkgs.nixlore.dev>
+References: <542883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961#issuecomment-5004027831
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542883#issuecomment-5004033477
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `62d47f4abba26ce0e5eafbe7a8cbf3a8055d9d63`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+fyi, not sure if this affects us: https://github.com/typst/typst/issues/8655
