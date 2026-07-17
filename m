@@ -1,126 +1,49 @@
-From: "emilylange" <git@emilylange.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo: 15.0.5 -> 16.0.0
-Date: Fri, 17 Jul 2026 16:17:41 +0000
-Message-ID: <542993.patch.00627c1b9f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <542993@nixpkgs.nixlore.dev>
-References: <542993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freeipmi: 1.6.17 -> 1.6.18
+Date: Fri, 17 Jul 2026 16:19:44 +0000
+Message-ID: <542978.r4724337586@nixpkgs.nixlore.dev>
+In-Reply-To: <542978@nixpkgs.nixlore.dev>
+References: <542978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542993/commits/00627c1b9f5a279c077a9dfdcc5b79c8d135be29
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542978#pullrequestreview-4724337586
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://forgejo.org/2026-07-release-v16-0/
+Approved.
 
-https://codeberg.org/forgejo/forgejo/milestone/70071
+Looks fine, the build failure is unrelated.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542978`
+Commit: `9d49f1281474cf578aba150355aa3439e05aabb7`
+
 ---
- pkgs/by-name/fo/forgejo/generic.nix | 26 ++++++++++++++++++++++++++
- pkgs/by-name/fo/forgejo/lts.nix     | 12 +++++++++++-
- pkgs/by-name/fo/forgejo/package.nix | 10 +++++-----
- 3 files changed, 42 insertions(+), 6 deletions(-)
- mode change 120000 => 100644 pkgs/by-name/fo/forgejo/lts.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-index 413b070c3143..ec5555d62af9 100644
---- a/pkgs/by-name/fo/forgejo/generic.nix
-+++ b/pkgs/by-name/fo/forgejo/generic.nix
-@@ -12,6 +12,7 @@
-   bash,
-   brotli,
-   buildGoModule,
-+  coreutils,
-   fetchpatch,
-   forgejo,
-   git,
-@@ -79,6 +80,9 @@ buildGoModule rec {
-     git
-     openssh
-     writableTmpDirAsHomeHook
-+  ]
-+  ++ lib.optionals (lib.versionAtLeast version "16") [
-+    coreutils
-   ];
- 
-   patches = [
-@@ -116,6 +120,23 @@ buildGoModule rec {
- 
-     # TestRunHookPrePostReceive (cmd/hook_test.go) needs .git to pass
-     git init
-+  ''
-+  # Unlike NixOS, the Nix build sandbox has no /usr/bin/env and we
-+  # can't just create it, so Forgejo trying to execute git hooks
-+  # that have #!/usr/bin/env as shebang fails with:
-+  #
-+  #  To /build/repos44353414/user2/repo1.wiki.git
-+  #   ! [remote rejected] fda09356fb8b1da00546f764933f9dacda1b44ea -> master (pre-receive hook declined)
-+  #  error: failed to push some refs to '/build/repos44353414/user2/repo1.wiki.git'
-+  #   - remote: fatal: cannot exec '/build/appdata2719412950/home/hooks/pre-receive': No such file or directory
-+  #
-+  # We also can't just call patchShebangs because the hooks are
-+  # created just in time by the test suite. Patching the source of
-+  # the hooks after go build but before go test is oddly enough
-+  # the least invasive hack to have those tests pass.
-+  + lib.optionalString (lib.versionAtLeast version "16") ''
-+    substituteInPlace modules/git/hook_generate.go \
-+      --replace-fail "#!/usr/bin/env" "#!${lib.getExe' coreutils "env"}"
-   '';
- 
-   checkFlags =
-@@ -124,6 +145,11 @@ buildGoModule rec {
-         "TestPassword" # requires network: api.pwnedpasswords.com
-         "TestCaptcha" # requires network: hcaptcha.com
-         "TestDNSUpdate" # requires network: release.forgejo.org
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast version "16") [
-+        "TestMigrateRepository" # requires network: codeberg.org
-+      ]
-+      ++ [
-         "TestMigrateWhiteBlocklist" # requires network: gitlab.com (DNS)
-         "TestURLAllowedSSH/Pushmirror_URL" # requires network git.gay (DNS)
-         "TestBleveDeleteIssue" # Known Flake-y https://github.com/NixOS/nixpkgs/issues/509878
-diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-deleted file mode 120000
-index 8d225ed3269a..000000000000
---- a/pkgs/by-name/fo/forgejo/lts.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--package.nix
-\ No newline at end of file
-diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
-new file mode 100644
-index 000000000000..6c4609ae7b43
---- /dev/null
-+++ b/pkgs/by-name/fo/forgejo/lts.nix
-@@ -0,0 +1,11 @@
-+import ./generic.nix {
-+  version = "15.0.5";
-+  hash = "sha256-S+x/YEfQrYIzHLnZ7LDLnkMYVN3TajwS7SHydM8uMPQ=";
-+  npmDepsHash = "sha256-BZSYjEsjUqMYWu3EUP+K35hqSOniv8Y6ek5bEC2vTPg=";
-+  vendorHash = "sha256-00QiJ8W76FdG96fmsIRLkaYlMQTZoIRmRd/qYGyPuig=";
-+  lts = true;
-+  nixUpdateExtraArgs = [
-+    "--override-filename"
-+    "pkgs/by-name/fo/forgejo/lts.nix"
-+  ];
-+}
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 474e72baff85..a192df6c43b6 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,9 +1,9 @@
- import ./generic.nix {
--  version = "15.0.5";
--  hash = "sha256-S+x/YEfQrYIzHLnZ7LDLnkMYVN3TajwS7SHydM8uMPQ=";
--  npmDepsHash = "sha256-BZSYjEsjUqMYWu3EUP+K35hqSOniv8Y6ek5bEC2vTPg=";
--  vendorHash = "sha256-00QiJ8W76FdG96fmsIRLkaYlMQTZoIRmRd/qYGyPuig=";
--  lts = true;
-+  version = "16.0.0";
-+  hash = "sha256-BZawFbrtcxftX4/Yk32aoVRQ6Kg+k1FhN9IoH6dxvVY=";
-+  npmDepsHash = "sha256-UhivpUqNJvc3zHxdRVAWT9x68jG1KnQa8yS4KkL2W5g=";
-+  vendorHash = "sha256-cb6f7ZX3pG95EEZotGXn6+YUJN59SFNVHFTejFJ6y28=";
-+  lts = false;
-   nixUpdateExtraArgs = [
-     "--override-filename"
-     "pkgs/by-name/fo/forgejo/package.nix"
+  :x: 1 package failed to build:
+
+- netdataCloud
+
+  :white_check_mark: 13 packages built:
+
+- conman
+- freeipmi
+- indi-3rdparty.indi-nut
+- indi-full-nonfree
+- netdata
+- nix-scheduler-hook
+- nut
+- prometheus-ipmi-exporter
+- python313Packages.pyslurm
+- python314Packages.pyslurm
+- slurm
+- slurm-spank-stunnel
+- slurm-spank-x11
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
