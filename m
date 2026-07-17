@@ -1,50 +1,54 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_workout-tracker:_2.6.0_=E2=86=92_2.9.0?=
-Date: Fri, 17 Jul 2026 19:49:43 +0000
-Message-ID: <543035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_workout-tracker:_2.6.0_=E2=86=92_2.9.0?=
+Date: Fri, 17 Jul 2026 19:49:44 +0000
+Message-ID: <543035.patch.3a883ac9f6f3@nixpkgs.nixlore.dev>
+In-Reply-To: <543035@nixpkgs.nixlore.dev>
+References: <543035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543035/commits/3a883ac9f6f3ff62fd59386824aafc2b1ec6c075
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jovandeginste/workout-tracker/releases/tag/v2.9.0
-https://github.com/jovandeginste/workout-tracker/releases/tag/v2.8.0
-https://github.com/jovandeginste/workout-tracker/releases/tag/v2.7.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543035
-base-commit: dab201c0a2168068f3092cc723cc45f0f36adbe8
+ pkgs/by-name/wo/workout-tracker/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
+index 70cd0c468d3d..a453d4f4c1b6 100644
+--- a/pkgs/by-name/wo/workout-tracker/package.nix
++++ b/pkgs/by-name/wo/workout-tracker/package.nix
+@@ -8,19 +8,19 @@
+ }:
+ let
+   pname = "workout-tracker";
+-  version = "2.6.0";
++  version = "2.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jovandeginste";
+     repo = "workout-tracker";
+     tag = "v${version}";
+-    hash = "sha256-bSeZkUzcRrdH3jSagj842DoxKBf0ysNuINY/g+VWkl0=";
++    hash = "sha256-xsVPAZYrsD27pGhb0cuCZDJLgaI/4w6uDvXsameMt00=";
+   };
+ 
+   assets = buildNpmPackage {
+     pname = "${pname}-assets";
+     inherit version src;
+-    npmDepsHash = "sha256-vSFwCB5qbiHLiK0ns6YUj8yr3FjeNCqT8yvLRQzZycI=";
++    npmDepsHash = "sha256-FSqOe8YlPKEoOTfNGalu+Ks/wMkfp/Gp11XEc7Hry9U=";
+     makeCacheWritable = true;
+     postPatch = ''
+       cd frontend
+@@ -35,7 +35,7 @@ in
+ buildGoModule {
+   inherit pname version src;
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-qLRS1PFlgOdm+mSmuLPgRhw0A5q7Q7LMPA2pNUsnF8M=";
+ 
+   postPatch = ''
+     rm -r assets
