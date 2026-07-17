@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "shaunren" <shaunren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: add `extraNativeBuildInputs` and remove cuda
-Date: Fri, 17 Jul 2026 11:43:08 +0000
-Message-ID: <542190.rc3602850526@nixpkgs.nixlore.dev>
-In-Reply-To: <542190.rc3598922760@nixpkgs.nixlore.dev>
-References: <542190@nixpkgs.nixlore.dev> <542190.rc3598922760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyauth: 5.0.7 -> 5.1.1
+Date: Fri, 17 Jul 2026 12:34:30 +0000
+Message-ID: <542394.c5003322876@nixpkgs.nixlore.dev>
+In-Reply-To: <542394@nixpkgs.nixlore.dev>
+References: <542394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542190#discussion_r3602850526
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542394#issuecomment-5003322876
+X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lammps-mpi/package.nix b/pkgs/by-name/la/lammps-mpi/package.nix
-> @@ -1,13 +1,12 @@
-> [...]
->  lib.lowPrio (
->    lammps.override {
-> -    extraBuildInputs = [
-> -      mpi
-> -    ];
-> +    extraCmakeFlags = {
-> +      BUILD_MPI = "ON";
-> +    };
+## `nixpkgs-review` result
 
-> Should we then add `extraNativeBuildInputs = [ mpi ];`here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That's already taken care of in the 2nd commit, that adds `mpich` (which `mpi` is aliased to) automatically to `nativeBuildInputs` if `BUILD_MPI` is set. Now that I think about it, I got convinced that it'd be better to make the 2nd commit simply remove explicit MPI support from the main expression, and keep all of these details in `lammps-mpi/package.nix`.
+Command: `nixpkgs-review pr 542394`
+Commit: `a0e3766f7ba1bc43171dec55d24b4fecf7032201`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinyauth
