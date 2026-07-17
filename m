@@ -1,23 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gprojector: 3.1.0 -> 3.4.8 and unreadable text fix
-Date: Wed, 01 Jul 2026 16:46:14 +0000
-Message-ID: <451953.rc3507681328@nixpkgs.nixlore.dev>
-In-Reply-To: <451953.patch.6752cf4aa80e@nixpkgs.nixlore.dev>
-References: <451953@nixpkgs.nixlore.dev> <451953.patch.6752cf4aa80e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/neo4j: add ssl.policies.<name>.enable
+Date: Fri, 17 Jul 2026 09:10:55 +0000
+Message-ID: <451958.rc3601868759@nixpkgs.nixlore.dev>
+In-Reply-To: <451958.patch.17234a81c728@nixpkgs.nixlore.dev>
+References: <451958@nixpkgs.nixlore.dev> <451958.patch.17234a81c728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451953#discussion_r3507681328
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451958#discussion_r3601868759
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gprojector/package.nix b/pkgs/by-name/gp/gprojector/package.nix
-> @@ -11,11 +11,11 @@
->  
->  stdenvNoCC.mkDerivation rec {
->    pname = "gprojector";
-> -  version = "3.1.0";
-> +  version = "3.4.6";
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -467,6 +468,14 @@ in
+> [...]
+>                options = {
+> +                enable = lib.mkOption {
+> +                  type = lib.types.bool;
+> +                  default = false;
+> +                  description = ''
+> +                    Setting this to `true` enables this policy.
+> +                  '';
+> +                };
 
-The latest version is 3.4.8, and they seem to remove the archives for older versions. So it doesn't build atm
+```suggestion
+                enable = lib.mkEnableOption "this policy";
+```
