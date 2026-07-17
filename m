@@ -1,28 +1,30 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vtk: fix build with gdal-3.13; vtk_9_6: 9.6.0 -> 9.6.2; python3Packages.vtk: drop wslink; vtk: propagate qttools;
-Date: Fri, 17 Jul 2026 12:04:19 +0000
-Message-ID: <537721.rc3602976361@nixpkgs.nixlore.dev>
-In-Reply-To: <537721.patch.c1987d2d9132@nixpkgs.nixlore.dev>
-References: <537721@nixpkgs.nixlore.dev> <537721.patch.c1987d2d9132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bendsql: init at 0.34.2
+Date: Fri, 17 Jul 2026 12:04:30 +0000
+Message-ID: <537762.rc3602977339@nixpkgs.nixlore.dev>
+In-Reply-To: <537762.patch.4e45f75b8e30@nixpkgs.nixlore.dev>
+References: <537762@nixpkgs.nixlore.dev> <537762.patch.4e45f75b8e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537721#discussion_r3602976361
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537762#discussion_r3602977339
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
-> @@ -9,10 +8,16 @@ in
->    vtk_9_5 = mkVtk {
->      version = "9.5.2";
->      sourceSha256 = "sha256-zuZLmNJw/3MC2vHvE0WN/11awey0XUdyODX399ViyYk=";
-> +    patches = [
-> +      ./gdal-3.13-const-metadata.patch
+> diff --git a/pkgs/by-name/be/bendsql/package.nix b/pkgs/by-name/be/bendsql/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    changelog = "https://github.com/databendlabs/bendsql/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ mnixry ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +      "aarch64-darwin"
+> +    ];
 
 ```suggestion
-      # https://gitlab.kitware.com/vtk/vtk/-/commit/2395603fdddc40c29efc64c632ae98225ca2a58e
-      # compatibility with gdal 3.13. Vendored because anubis blocks the nixpkgs fetcher
-      ./gdal-3.13-const-metadata.patch
 ```
-A comment for why this patch is here and where we got it would be nice (same for the 9.6 version)
+
+These are platforms built by Hydra, but I'm almost certain the package supports more platforms.
