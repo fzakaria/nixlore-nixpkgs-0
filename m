@@ -1,15 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Linux-PAM_through_1.7.2_contains_an_observable_timing_discr?= =?utf-8?q?epancy_(CWE-208)_in_=E2=80=A6?=
-Date: Fri, 17 Jul 2026 15:27:16 +0000
-Message-ID: <531920.c5004811292@nixpkgs.nixlore.dev>
-In-Reply-To: <531920@nixpkgs.nixlore.dev>
-References: <531920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update
+Date: Fri, 17 Jul 2026 15:56:11 +0000
+Message-ID: <531963.r4724185623@nixpkgs.nixlore.dev>
+In-Reply-To: <531963@nixpkgs.nixlore.dev>
+References: <531963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531920#issuecomment-5004811292
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531963#pullrequestreview-4724185623
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream patch: https://github.com/linux-pam/linux-pam/commit/30708d973b63891bf700299ce3ae0f1086398284
+Changes requested.
+
+The PR's base branch is set to `master`, and this PR causes 527 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
