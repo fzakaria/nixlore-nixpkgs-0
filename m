@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/github-script/bot: label llm-assisted PRs accordingly
-Date: Fri, 17 Jul 2026 05:01:15 +0000
-Message-ID: <542798.rc3600475239@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 05:03:47 +0000
+Message-ID: <542798.rc3600483718@nixpkgs.nixlore.dev>
 In-Reply-To: <542798.rc3600471455@nixpkgs.nixlore.dev>
 References: <542798@nixpkgs.nixlore.dev> <542798.rc3600471455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542798#discussion_r3600475239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542798#discussion_r3600483718
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      // commits indicate they used AI
 > +      const assistedByPattern = /Assisted-by: (?!nix-init)/im
 
-Ehhh I considered this but I am worried about agents that do something stupid like:
-
-`This PR was Assisted-by: slop:producer`
+Plus I think it's better to cast a wider net and have false positives than false negatives. We can narrow if we see issues.
