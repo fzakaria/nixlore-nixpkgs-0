@@ -1,15 +1,17 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 2.10.0 -> 2.13.0
-Date: Fri, 17 Jul 2026 19:58:43 +0000
-Message-ID: <543037.c5007004444@nixpkgs.nixlore.dev>
-In-Reply-To: <543037@nixpkgs.nixlore.dev>
-References: <543037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.0.12 -> 1.1.4
+Date: Fri, 17 Jul 2026 19:58:46 +0000
+Message-ID: <543038.r4725708586@nixpkgs.nixlore.dev>
+In-Reply-To: <543038@nixpkgs.nixlore.dev>
+References: <543038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543037#issuecomment-5007004444
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543038#pullrequestreview-4725708586
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+Approved.
+
+Reviewed-by: AdrielVelazquez <AdrielVelazquez@users.noreply.github.com>
