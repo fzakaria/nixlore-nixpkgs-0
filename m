@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau-lsp: 1.68.1 -> 1.69.0
-Date: Fri, 17 Jul 2026 14:22:13 +0000
-Message-ID: <542547.merged.1784298133@nixpkgs.nixlore.dev>
-In-Reply-To: <542547@nixpkgs.nixlore.dev>
-References: <542547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.92.139 -> 1.92.140
+Date: Fri, 17 Jul 2026 14:26:05 +0000
+Message-ID: <542434.merged.1784298365@nixpkgs.nixlore.dev>
+In-Reply-To: <542434@nixpkgs.nixlore.dev>
+References: <542434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542547
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542434
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee85e8c392bdb4df0c2e5aefbfe022a45dc4c3f9.
+Merged into master as 070aa82bf4effbc76a54c3db4b61b1632bd8986e.
