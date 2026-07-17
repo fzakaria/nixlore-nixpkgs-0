@@ -1,65 +1,46 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npc: init at 1.0.0
-Date: Fri, 17 Jul 2026 17:55:19 +0000
-Message-ID: <543008.patch.a4952026d240@nixpkgs.nixlore.dev>
-In-Reply-To: <543008@nixpkgs.nixlore.dev>
-References: <543008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isponsorblocktv: 2.6.1 -> 2.10.0
+Date: Fri, 17 Jul 2026 17:56:42 +0000
+Message-ID: <543006.c5006005511@nixpkgs.nixlore.dev>
+In-Reply-To: <543006@nixpkgs.nixlore.dev>
+References: <543006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008/commits/a4952026d240b18ffc5503c9b481aac861fbe35b
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543006#issuecomment-5006005511
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npc/package.nix | 40 +++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/np/npc/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/np/npc/package.nix b/pkgs/by-name/np/npc/package.nix
-new file mode 100644
-index 000000000000..2db793cf7b82
---- /dev/null
-+++ b/pkgs/by-name/np/npc/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  git,
-+  nix,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "npc";
-+  version = "1.0.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "samestep";
-+    repo = "npc";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qgg1WwxcpqxmK+xchIWbGQ/EXUJdYje9++CziTFnmtA=";
-+  };
-+
-+  cargoHash = "sha256-cxkVBKqFmlHjUrmx2jbGmGgrrZLpVmi/o6HzDKckudQ=";
-+
-+  env = {
-+    GIT_BIN = lib.getExe git;
-+    NIX_BIN = lib.getExe nix;
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Nixpkgs channel history CLI";
-+    homepage = "https://github.com/samestep/npc";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      samestep
-+      me-and
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543006`
+Commit: [`f90532cae4fd234b97913b10a1d4fe5511eaf903`](https://github.com/NixOS/nixpkgs/commit/f90532cae4fd234b97913b10a1d4fe5511eaf903) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f90532cae4fd234b97913b10a1d4fe5511eaf903..pull/543006/head))
+Merge: [`496f999b6ccf185e6ef12688884aa65de842cef1`](https://github.com/NixOS/nixpkgs/commit/496f999b6ccf185e6ef12688884aa65de842cef1)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/29601597015/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- isponsorblocktv
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- isponsorblocktv
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- isponsorblocktv
