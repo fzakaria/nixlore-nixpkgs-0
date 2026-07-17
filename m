@@ -1,69 +1,32 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpegthumbnailer: use absolute path in thumbnailer file
-Date: Fri, 17 Jul 2026 10:54:48 +0000
-Message-ID: <542910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpegthumbnailer: use absolute path in thumbnailer file
+Date: Fri, 17 Jul 2026 10:54:49 +0000
+Message-ID: <542910.patch.fdcac1710fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <542910@nixpkgs.nixlore.dev>
+References: <542910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542910/commits/fdcac1710fcfec719ec15b1c9a27b59f60aab446
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/NixOS/nixpkgs/pull/480060
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ff/ffmpegthumbnailer/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542910`
-Commit: `f92acbe888b00979f62ff84467a2ad67cd95cc7f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ctpv
-- ffmpegthumbnailer
-- fzf-preview
-- geeqie
-- tumbler
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/542910
-base-commit: 7d48cc922d9eff063b2f238e254b2436c17bbd58
+diff --git a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
+index ec61110577d4..b4ee5193942a 100644
+--- a/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
++++ b/pkgs/by-name/ff/ffmpegthumbnailer/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   postInstall = ''
+-    substituteInPlace $out/share/thumbnailers/ffmpegthumbnailer.thumbnailer \
++    substituteInPlace $out/share/thumbnailers/ffmpegthumbnailer{,-audio}.thumbnailer \
+       --replace-fail '=ffmpegthumbnailer' "=$out/bin/ffmpegthumbnailer"
+   '';
+ 
