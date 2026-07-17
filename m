@@ -1,15 +1,24 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-lsp: include `pet-server` and wrap all binaries
-Date: Fri, 17 Jul 2026 18:37:47 +0000
-Message-ID: <542897.c5006410490@nixpkgs.nixlore.dev>
-In-Reply-To: <542897@nixpkgs.nixlore.dev>
-References: <542897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victorialogs: 1.51.0 -> 1.52.0
+Date: Fri, 17 Jul 2026 18:38:17 +0000
+Message-ID: <543019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542897#issuecomment-5006410490
-X-GitHub-Login: remix7531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR makes tests work in https://github.com/NixOS/nixpkgs/pull/542647
+Bot-based backport to `release-26.05`, triggered by a label in #542985.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543019
+base-commit: 0071366debccca5194e1add4be0f1c225d5de296
