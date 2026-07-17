@@ -1,49 +1,42 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.selectolax: 0.4.10 -> 0.4.11
-Date: Fri, 17 Jul 2026 22:00:34 +0000
-Message-ID: <543070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lexbor: 3.0.0-unstable-2026-05-26 -> 3.0.0-unstable-2026-07-15
+Date: Fri, 17 Jul 2026 22:00:35 +0000
+Message-ID: <543070.patch.c438dab486b9@nixpkgs.nixlore.dev>
+In-Reply-To: <543070@nixpkgs.nixlore.dev>
+References: <543070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070/commits/c438dab486b9bf2d3e5a769510e597afa19efa87
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #543063
+Diff: https://github.com/lexbor/lexbor/compare/393e96313aed03c1d83f441479fc7507b9db9804...de1d07a7765aad37090cc36f7fac3bb59e21467d
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/lexbor/lexbor/blob/de1d07a7765aad37090cc36f7fac3bb59e21467d/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543070
-base-commit: 557e26999c96e8ce44dda02d975e236efceb12d1
+ pkgs/by-name/le/lexbor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/le/lexbor/package.nix b/pkgs/by-name/le/lexbor/package.nix
+index 46c661507a37..ca2e6fb9fdd1 100644
+--- a/pkgs/by-name/le/lexbor/package.nix
++++ b/pkgs/by-name/le/lexbor/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lexbor";
+-  version = "3.0.0-unstable-2026-05-26";
++  version = "3.0.0-unstable-2026-07-15";
+ 
+   src = fetchFromGitHub {
+     owner = "lexbor";
+     repo = "lexbor";
+-    rev = "393e96313aed03c1d83f441479fc7507b9db9804";
+-    hash = "sha256-k/5JtruXdIHZZ/7Mg66yydslpxNxXKSmlaCNcRf/bXE='";
++    rev = "de1d07a7765aad37090cc36f7fac3bb59e21467d";
++    hash = "sha256-e8NcTvLCbyCLeGdmmZBM4fmTirWYrQ/46nNqAjAnDzM=";
+   };
+ 
+   nativeBuildInputs = [
