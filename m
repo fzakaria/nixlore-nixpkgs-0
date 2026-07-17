@@ -1,27 +1,30 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rapidraw: 1.5.8 -> 1.5.9, set updateScript
-Date: Fri, 17 Jul 2026 15:24:07 +0000
-Message-ID: <542961.c5004785332@nixpkgs.nixlore.dev>
-In-Reply-To: <542961@nixpkgs.nixlore.dev>
-References: <542961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 8.6.0 -> 8.7.0
+Date: Fri, 17 Jul 2026 15:24:41 +0000
+Message-ID: <542958.c5004790003@nixpkgs.nixlore.dev>
+In-Reply-To: <542958@nixpkgs.nixlore.dev>
+References: <542958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961#issuecomment-5004785332
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542958#issuecomment-5004790003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@josephst wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: josephst is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: josephst is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 542961`
-Commit: `62d47f4abba26ce0e5eafbe7a8cbf3a8055d9d63`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
