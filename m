@@ -1,49 +1,92 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse-sqlalchemy: init at 0.3.2
-Date: Fri, 17 Jul 2026 17:30:46 +0000
-Message-ID: <542999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse-sqlalchemy: init at 0.3.2
+Date: Fri, 17 Jul 2026 17:30:47 +0000
+Message-ID: <542999.patch.860e08306637@nixpkgs.nixlore.dev>
+In-Reply-To: <542999@nixpkgs.nixlore.dev>
+References: <542999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542999/commits/860e08306637f829ef3713defd39d395f3b9ed39
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/536995
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542999
-base-commit: 8f269da6f0d3a64aa9a3f19b3671ebb4e33eae1f
+ .../clickhouse-sqlalchemy/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clickhouse-sqlalchemy/default.nix
+
+diff --git a/pkgs/development/python-modules/clickhouse-sqlalchemy/default.nix b/pkgs/development/python-modules/clickhouse-sqlalchemy/default.nix
+new file mode 100644
+index 000000000000..0d3fc9604064
+--- /dev/null
++++ b/pkgs/development/python-modules/clickhouse-sqlalchemy/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  sqlalchemy,
++  requests,
++  clickhouse-driver,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "clickhouse-sqlalchemy";
++  version = "0.3.2";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-Jn86mh0NGG65mkGJWmhJItMRJc6iFwLNfcc68czdEOc=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  # asynch is not packaged in nixpkgs; drop it from install_requires
++  # and disable the corresponding sqlalchemy dialect entry point.
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "'asynch>=0.2.2'," "" \
++      --replace-fail "('.asynch', 'asynch.base:ClickHouseDialect_asynch')," ""
++  '';
++
++  dependencies = [
++    sqlalchemy
++    requests
++    clickhouse-driver
++  ];
++
++  pythonImportsCheck = [
++    "clickhouse_sqlalchemy"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Simple ClickHouse SQLAlchemy Dialect";
++    homepage = "https://pypi.org/project/clickhouse-sqlalchemy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jlesquembre ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 81b1bd4dac5a..e0b51166a6dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2957,6 +2957,8 @@ self: super: with self; {
+ 
+   clickhouse-driver = callPackage ../development/python-modules/clickhouse-driver { };
+ 
++  clickhouse-sqlalchemy = callPackage ../development/python-modules/clickhouse-sqlalchemy { };
++
+   cliff = callPackage ../development/python-modules/cliff { };
+ 
+   clifford = callPackage ../development/python-modules/clifford { };
