@@ -1,20 +1,16 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ArDrift" <ArDrift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update
-Date: Fri, 17 Jul 2026 15:56:11 +0000
-Message-ID: <531963.r4724185623@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 16:02:45 +0000
+Message-ID: <531963.c5005107937@nixpkgs.nixlore.dev>
 In-Reply-To: <531963@nixpkgs.nixlore.dev>
 References: <531963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531963#pullrequestreview-4724185623
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531963#issuecomment-5005107937
+X-GitHub-Login: ArDrift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 527 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+@thunze the extension scraping took quite some time to run but it finished today and I pushed the changes to my branch. Should I change the base branch to `staging` as per the CI bot's suggestion?
+I'm also running a new `nixpkgs-review` run in the meantime, will post it when finished.
