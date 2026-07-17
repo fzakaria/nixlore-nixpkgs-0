@@ -1,33 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.zaaack.markdown-editor: 0.1.17 -> 0.1.19
-Date: Fri, 17 Jul 2026 18:09:49 +0000
-Message-ID: <543012.patch.42dade1c440f@nixpkgs.nixlore.dev>
-In-Reply-To: <543012@nixpkgs.nixlore.dev>
-References: <543012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npc: init at 1.0.0
+Date: Fri, 17 Jul 2026 18:13:28 +0000
+Message-ID: <543008.c5006163155@nixpkgs.nixlore.dev>
+In-Reply-To: <543008@nixpkgs.nixlore.dev>
+References: <543008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543012/commits/42dade1c440f97ef5c6a479e7f717a9dfd143ad2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#issuecomment-5006163155
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index edea7eb451d3..0de9787a3fdc 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5493,8 +5493,8 @@ let
-         mktplcRef = {
-           name = "markdown-editor";
-           publisher = "zaaack";
--          version = "0.1.17";
--          hash = "sha256-j7K1MS9XBLwCjER41NsSt22LUh0Zmm2sUK9JqZLiSfk=";
-+          version = "0.1.19";
-+          hash = "sha256-W0lL0JMNyEszyJa6I7RbXYLu4cU9DQUh0ZEAOd6eshI=";
-         };
-         meta = {
-           description = "Visual Studio Code extension for WYSIWYG markdown editing";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543008`
+Commit: `05c990188cc3ac8e1781e14fab5482a295e51a83`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- npc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- npc
