@@ -1,15 +1,16 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: filebrowser before 2.63.17 Stale Public Share via Trailing-Slash Delete
-Date: Fri, 17 Jul 2026 06:32:15 +0000
-Message-ID: <542128.closed.1784269935@nixpkgs.nixlore.dev>
-In-Reply-To: <542128@nixpkgs.nixlore.dev>
-References: <542128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.27.1 -> 3.29.0
+Date: Fri, 17 Jul 2026 06:54:15 +0000
+Message-ID: <542231.c4999890379@nixpkgs.nixlore.dev>
+In-Reply-To: <542231@nixpkgs.nixlore.dev>
+References: <542231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542128
-X-GitHub-Login: HritwikSinghal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542231#issuecomment-4999890379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #542834
