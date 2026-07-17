@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 9925 -> 10063
-Date: Fri, 17 Jul 2026 16:04:16 +0000
-Message-ID: <542992.patch.e7627a8b7fbf@nixpkgs.nixlore.dev>
-In-Reply-To: <542992@nixpkgs.nixlore.dev>
-References: <542992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woxi: init at 0.3.0
+Date: Fri, 17 Jul 2026 16:10:06 +0000
+Message-ID: <542702.c5005167755@nixpkgs.nixlore.dev>
+In-Reply-To: <542702@nixpkgs.nixlore.dev>
+References: <542702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542992/commits/e7627a8b7fbff69b4c1570104c4dc94519481e78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542702#issuecomment-5005167755
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 65c77a6ce7ed..23d9e48f3ef4 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -80,7 +80,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "9925";
-+  version = "10063";
- 
-   outputs = [
-     "out"
-@@ -91,7 +91,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-yX8BrHA0fIgIozBGOXnN72KlfqIcR/mnO5ttUBLvxZE=";
-+    hash = "sha256-mkvRK5vn0qK6iE8kMyN9Zo/zaaaKTzp6WV9QfrKrHWc=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 542702`
+Commit: [`28b6ed1d63a70bac728e2dcf7c3a7e375cdf98d3`](https://github.com/NixOS/nixpkgs/commit/28b6ed1d63a70bac728e2dcf7c3a7e375cdf98d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28b6ed1d63a70bac728e2dcf7c3a7e375cdf98d3..pull/542702/head))
+Merge: [`f032101416cfef3cbed8279fc8c9daf3bafd978c`](https://github.com/NixOS/nixpkgs/commit/f032101416cfef3cbed8279fc8c9daf3bafd978c)
+
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/29593073997/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- woxi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- woxi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- woxi
