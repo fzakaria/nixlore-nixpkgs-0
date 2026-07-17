@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobrr: 1.81.0 -> 1.82.1
-Date: Fri, 17 Jul 2026 10:58:02 +0000
-Message-ID: <542822.c5002463235@nixpkgs.nixlore.dev>
-In-Reply-To: <542822@nixpkgs.nixlore.dev>
-References: <542822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dezoomify-rs: 2.16.0 -> 2.17.0
+Date: Fri, 17 Jul 2026 10:58:05 +0000
+Message-ID: <542906.c5002463784@nixpkgs.nixlore.dev>
+In-Reply-To: <542906@nixpkgs.nixlore.dev>
+References: <542906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542822#issuecomment-5002463235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542906#issuecomment-5002463784
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@av-gal wants to merge this PR.
+@kybe236 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: av-gal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: av-gal is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kybe236 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kybe236 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
