@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repomix: 1.14.0 -> 1.15.0
-Date: Fri, 17 Jul 2026 15:37:22 +0000
-Message-ID: <542982.patch.ad8a24e08a3a@nixpkgs.nixlore.dev>
-In-Reply-To: <542982@nixpkgs.nixlore.dev>
-References: <542982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.15.0 -> 0.15.1
+Date: Fri, 17 Jul 2026 15:37:24 +0000
+Message-ID: <542883.c5004900489@nixpkgs.nixlore.dev>
+In-Reply-To: <542883@nixpkgs.nixlore.dev>
+References: <542883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542982/commits/ad8a24e08a3a91af85205b51792d625a17a238b7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542883#issuecomment-5004900489
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a33cbb4c35be14beb91ed9253141b321eadc5d29)
----
- pkgs/by-name/re/repomix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/repomix/package.nix b/pkgs/by-name/re/repomix/package.nix
-index 19b16ae59f8b..89edde64d8b5 100644
---- a/pkgs/by-name/re/repomix/package.nix
-+++ b/pkgs/by-name/re/repomix/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "repomix";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "yamadashy";
-     repo = "repomix";
-     tag = "v${version}";
--    hash = "sha256-xvRCblm7WRvxFBjsxe3AjvLt8AvL4Q9F6SQuOv39ADA=";
-+    hash = "sha256-M96q1oJ2ipDMfeos5P0FBbngjStC86qBlQcRFXitkt4=";
-   };
- 
--  npmDepsHash = "sha256-Pw2/w0rn5UloUqPZrze2l1Qi7JEdAXxlpPm7dxEHzWU=";
-+  npmDepsHash = "sha256-3AP+mMFipVUfO7vLY7ZjaJ8FG4uwpxC2+jYtaHz49YI=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542883`
+Commit: `3f659ad1617f7235f0279fb1772311553dec217d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- mitex
+- python313Packages.mpl-typst
+- python314Packages.mpl-typst
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- typst
+- typst-live
