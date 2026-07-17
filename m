@@ -1,19 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: 2.11.2 -> 2.13.1
-Date: Thu, 16 Jul 2026 14:19:35 +0000
-Message-ID: <537092.r4714650052@nixpkgs.nixlore.dev>
-In-Reply-To: <537092@nixpkgs.nixlore.dev>
-References: <537092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: document when newer builtins become usable
+Date: Fri, 17 Jul 2026 01:54:43 +0000
+Message-ID: <537279.c4998229093@nixpkgs.nixlore.dev>
+In-Reply-To: <537279@nixpkgs.nixlore.dev>
+References: <537279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537092#pullrequestreview-4714650052
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#issuecomment-4998229093
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See also https://github.com/NixOS/nix/pull/16156, which resolves the policy part of lib vs builtins (in favor of lib), but could still use extra documentation in Nixpkgs.
 
-For the moment I can confirm that CP2K still builds with you changes and passes tests.  Psi4 still ships its custom version of Libint at the moment, so for now I would say we can live with that failure. I'm happy with the changes and happy to see libint build system got cleaned up upstream and here.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+I do intend to come back to this eventually.
