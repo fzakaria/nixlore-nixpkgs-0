@@ -1,22 +1,30 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vtk: fix build with gdal-3.13; vtk_9_6: 9.6.0 -> 9.6.2; python3Packages.vtk: drop wslink; vtk: propagate qttools;
-Date: Thu, 16 Jul 2026 23:31:24 +0000
-Message-ID: <537721.rc3599454130@nixpkgs.nixlore.dev>
-In-Reply-To: <537721.rc3599400899@nixpkgs.nixlore.dev>
-References: <537721@nixpkgs.nixlore.dev> <537721.rc3599400899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-rom-manager: 2.5.34 -> 2.5.42
+Date: Fri, 17 Jul 2026 00:09:53 +0000
+Message-ID: <537741.c4997660707@nixpkgs.nixlore.dev>
+In-Reply-To: <537741@nixpkgs.nixlore.dev>
+References: <537741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537721#discussion_r3599454130
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537741#issuecomment-4997660707
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -219,6 +217,10 @@ stdenv.mkDerivation (finalAttrs: {
->      libx11
->      gl2ps
->    ]
-> +  ++ lib.optionals ((lib.versionOlder finalAttrs.version "9.6.0") && stdenv.hostPlatform.isLinux) [
+@squarepear wants to merge this PR.
 
-fixed
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: squarepear is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: squarepear is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
