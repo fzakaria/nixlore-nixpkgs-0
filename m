@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype-onnx: 0.7.2 -> 0.7.5
-Date: Fri, 17 Jul 2026 03:57:29 +0000
-Message-ID: <528176.merged.1784260649@nixpkgs.nixlore.dev>
-In-Reply-To: <528176@nixpkgs.nixlore.dev>
-References: <528176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype-vulkan: 0.7.2 -> 0.7.5
+Date: Fri, 17 Jul 2026 08:03:13 +0000
+Message-ID: <528175.c5000462274@nixpkgs.nixlore.dev>
+In-Reply-To: <528175@nixpkgs.nixlore.dev>
+References: <528175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528176
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528175#issuecomment-5000462274
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d6c91f30575d621cee16747c65aa844c4eff012.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/528176
