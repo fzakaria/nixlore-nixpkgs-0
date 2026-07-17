@@ -1,15 +1,27 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] minikube: fix darwin build; fix use of qemu driver; add withVfkit option, minor clean-up
-Date: Fri, 17 Jul 2026 18:46:07 +0000
-Message-ID: <540846.c5006475234@nixpkgs.nixlore.dev>
-In-Reply-To: <540846@nixpkgs.nixlore.dev>
-References: <540846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/services: fix reload/readiness bugs and add compliance coverage
+Date: Fri, 17 Jul 2026 19:09:37 +0000
+Message-ID: <540857.rc3605551964@nixpkgs.nixlore.dev>
+In-Reply-To: <540857.rc3605130329@nixpkgs.nixlore.dev>
+References: <540857@nixpkgs.nixlore.dev> <540857.rc3605130329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540846#issuecomment-5006475234
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540857#discussion_r3605551964
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built and tested this on aarch64-darwin (macOS 26) with `{ withQemu = true; withVfkit = true; }`. Both `--driver=qemu2` and `--driver=vfkit` start up fine and the correct paths are in the wrapper for both. I also checked shell completions just to make sure they still installed correctly and they do. Let me know if there's anything else you'd like me to test out but hopefully that's helpful!
+> diff --git a/nixos/tests/system-services-compliance.nix b/nixos/tests/system-services-compliance.nix
+> @@ -49,6 +59,80 @@ let
+> [...]
+> +    };
+> +
+> +  systemdEval = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
+> +    __structuredAttrs = true;
+> +    name = "system-services-compliance-systemd-eval-report";
+> +    passthru = {
+> +      tests = systemdEvalTests;
+> +      failures = lib.runTests finalAttrs.passthru.tests;
+
+had to settle for `finalAttrs.finalPackage.tests` here - but thanks
