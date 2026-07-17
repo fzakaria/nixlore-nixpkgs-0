@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seclists: 2025.3 -> 2026.1
-Date: Wed, 15 Jul 2026 16:13:15 +0000
-Message-ID: <502480.merged.1784131995@nixpkgs.nixlore.dev>
-In-Reply-To: <502480@nixpkgs.nixlore.dev>
-References: <502480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_SOGo_before_5.12.5_does_not_renew_the_OTP_if_a_=E2=80=A6?=
+Date: Fri, 17 Jul 2026 14:48:39 +0000
+Message-ID: <502539.c5004476141@nixpkgs.nixlore.dev>
+In-Reply-To: <502539@nixpkgs.nixlore.dev>
+References: <502539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502480
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502539#issuecomment-5004476141
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f063754d8d20a92372d540d03ec58e5ad4198916.
+https://github.com/NixOS/nixpkgs/commit/ce246cd37193f7038b6805a67241bae4d381141f
