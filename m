@@ -1,93 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.24.1 -> 0.25.0
-Date: Fri, 17 Jul 2026 07:13:16 +0000
-Message-ID: <542837.patch.6dfe0a890fb2@nixpkgs.nixlore.dev>
-In-Reply-To: <542837@nixpkgs.nixlore.dev>
-References: <542837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] blackfire: 2026.6.1 -> 2026.7.0
+Date: Fri, 17 Jul 2026 07:14:05 +0000
+Message-ID: <542835.merged.1784272445@nixpkgs.nixlore.dev>
+In-Reply-To: <542835@nixpkgs.nixlore.dev>
+References: <542835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542837/commits/6dfe0a890fb281d8d424816de60caeff7bc55f4d
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.0-beta
-Diff:
-https://github.com/FreeTubeApp/FreeTube/compare/v0.24.1-beta...v0.25.0-beta
----
- pkgs/by-name/fr/freetube/package.nix | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index 89da9140443b..efe62d5ca082 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -2,13 +2,14 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
--  fetchYarnDeps,
-+  fetchPnpmDeps,
-   replaceVars,
-   makeDesktopItem,
- 
-   nodejs,
--  yarnConfigHook,
--  yarnBuildHook,
-+  pnpmConfigHook,
-+  pnpmBuildHook,
-+  pnpm_10,
-   makeShellWrapper,
-   copyDesktopItems,
-   electron,
-@@ -17,18 +18,22 @@
- }:
- let
-   description = "Open Source YouTube app for privacy";
-+  pnpm = pnpm_10;
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.24.1";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
-     tag = "v${finalAttrs.version}-beta";
--    hash = "sha256-oo5ozdP3d82jY8OOYrt568MoSfPmwBoitdtgESiRMlE=";
-+    hash = "sha256-oXa+3BXLVDTaLUzt0imgTtZ4/NywibFzul/y0wymnWk=";
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   # Darwin requires writable Electron dist
-   postUnpack =
-     if stdenvNoCC.hostPlatform.isDarwin then
-@@ -48,15 +53,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     ./targets.patch
-   ];
- 
--  yarnOfflineCache = fetchYarnDeps {
--    yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-9rO/XYfOf1TEQOpb5clCfdTiuDeynpnk6L4WpcIIWGk=";
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-xHlxmeMtMd9/ImheeMH1K22MC0zmIzzgAHXzK+tLnQc=";
-   };
- 
-   nativeBuildInputs = [
-     nodejs
--    yarnConfigHook
--    yarnBuildHook
-+    pnpmConfigHook
-+    pnpmBuildHook
-+    pnpm
-     makeShellWrapper
-     copyDesktopItems
-   ];
+Merged into release-26.05 as 2a51b5faeaecaf18e0949651a3369830f8140928.
