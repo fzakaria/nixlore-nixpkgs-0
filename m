@@ -1,55 +1,25 @@
-From: "Ian Holloway" <72767437+IanHollow@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actual-server: fix build on Darwin
-Date: Fri, 17 Jul 2026 04:52:42 +0000
-Message-ID: <542813.patch.c7b2ad1cf7b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: fix build on Darwin
+Date: Fri, 17 Jul 2026 04:54:46 +0000
+Message-ID: <542813.r4719425240@nixpkgs.nixlore.dev>
 In-Reply-To: <542813@nixpkgs.nixlore.dev>
 References: <542813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542813/commits/c7b2ad1cf7b31f8c371fe82680b2d381def6c02b
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542813#pullrequestreview-4719425240
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-5)
----
- pkgs/by-name/ac/actual-server/package.nix | 25 +++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+## Pull request overview
 
-diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-index d0d4ebb7270e..a11b9a1db2bc 100644
---- a/pkgs/by-name/ac/actual-server/package.nix
-+++ b/pkgs/by-name/ac/actual-server/package.nix
-@@ -93,6 +93,31 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Disable the install script for sharp to prevent it from trying to download binaries
-     cat <<< $(${lib.getExe jq} '.dependenciesMeta."sharp".built = false' ./package.json) > ./package.json
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Nix may rename `themes` to avoid a collision with `Themes` on
-+    # case-insensitive Darwin filesystems.
-+    themesDir=packages/component-library/src/themes
-+    caseHackThemesDir=$(find packages/component-library/src -maxdepth 1 -type d -name 'themes~nix~case~hack~*' -print -quit)
-+    if [ -n "$caseHackThemesDir" ]; then
-+      themesDir=$caseHackThemesDir
-+      if [ ! -e packages/component-library/src/themes ]; then
-+        ln -s "$(basename "$caseHackThemesDir")" packages/component-library/src/themes
-+      fi
-+    fi
-+
-+    mkdir -p packages/desktop-client/src/style/themes
-+    cp \
-+      "$themesDir"/dark.css \
-+      "$themesDir"/light.css \
-+      "$themesDir"/midnight.css \
-+      "$themesDir"/palette.css \
-+      packages/desktop-client/src/style/themes/
-+    substituteInPlace packages/desktop-client/src/style/theme.tsx \
-+      --replace-fail "@actual-app/components/themes/dark.css?inline" "./themes/dark.css?inline" \
-+      --replace-fail "@actual-app/components/themes/light.css?inline" "./themes/light.css?inline" \
-+      --replace-fail "@actual-app/components/themes/midnight.css?inline" "./themes/midnight.css?inline" \
-+      --replace-fail "@actual-app/components/themes/palette.css?inline" "./themes/palette.css?inline"
-   '';
- 
-   buildPhase = ''
+Fixes `actual-server` builds on Darwin when upstream contains both `Themes` and `themes` and Nix’s case-collision handling breaks Vite’s theme CSS resolution.
+
+**Changes:**
+- Adds a Darwin-only `postPatch` workaround to restore the expected `themes` path.
+- Copies the four theme CSS files next to `packages/desktop-client/src/style/theme.tsx` and rewrites inline imports to use the local copies.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
