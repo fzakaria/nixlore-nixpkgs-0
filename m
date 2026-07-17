@@ -1,12 +1,12 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.appconfigpy: init at 2.0.1
-Date: Fri, 17 Jul 2026 10:48:34 +0000
-Message-ID: <542909.patch.6077e0e9fed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.envinfopy: init at 0.2.0
+Date: Fri, 17 Jul 2026 10:48:35 +0000
+Message-ID: <542909.patch.7cd1c235d337@nixpkgs.nixlore.dev>
 In-Reply-To: <542909@nixpkgs.nixlore.dev>
 References: <542909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/6077e0e9fed267ee6346ef2abf7fe6138a2ebd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/7cd1c235d337b1b41f9cc600c24c8f13e4026af3
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,63 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: opencode <opencode/deepseek-v4-flash-free>
 ---
- .../python-modules/appconfigpy/default.nix    | 36 +++++++++++++++++++
+ .../python-modules/envinfopy/default.nix      | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/appconfigpy/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/envinfopy/default.nix
 
-diff --git a/pkgs/development/python-modules/appconfigpy/default.nix b/pkgs/development/python-modules/appconfigpy/default.nix
+diff --git a/pkgs/development/python-modules/envinfopy/default.nix b/pkgs/development/python-modules/envinfopy/default.nix
 new file mode 100644
-index 000000000000..43759c98dd8d
+index 000000000000..0901a9b1608a
 --- /dev/null
-+++ b/pkgs/development/python-modules/appconfigpy/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/envinfopy/default.nix
+@@ -0,0 +1,33 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  loguru,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "appconfigpy";
-+  version = "2.0.1";
++  pname = "envinfopy";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "thombashi";
-+    repo = "appconfigpy";
++    repo = "envinfopy";
 +    tag = "v${version}";
-+    hash = "sha256-qXnS5NOILWvmGhTzOOBcLivhs7Y9vY72xinr3l7MZHA=";
++    hash = "sha256-0T73lnQOMOX6jPMUHvtpTt8eTmJqZn2rOQ6bNKG3eno=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  optional-dependencies = {
-+    logging = [ loguru ];
-+  };
++  # envinfopy has no required runtime dependencies
 +
-+  pythonImportsCheck = [ "appconfigpy" ];
++  pythonImportsCheck = [ "envinfopy" ];
 +
 +  meta = {
-+    description = "Python library to manage configuration files";
-+    homepage = "https://github.com/thombashi/appconfigpy";
-+    changelog = "https://github.com/thombashi/appconfigpy/releases/tag/v${version}";
++    description = "Python library to get basic environment information";
++    homepage = "https://github.com/thombashi/envinfopy";
++    changelog = "https://github.com/thombashi/envinfopy/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yajo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4321bb8f2c94..6c11af8254eb 100644
+index 6c11af8254eb..f8d64855e162 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1267,6 +1267,8 @@ self: super: with self; {
+@@ -5731,6 +5731,8 @@ self: super: with self; {
  
-   app-model = callPackage ../development/python-modules/app-model { };
+   env-canada = callPackage ../development/python-modules/env-canada { };
  
-+  appconfigpy = callPackage ../development/python-modules/appconfigpy { };
++  envinfopy = callPackage ../development/python-modules/envinfopy { };
 +
-   appdirs = callPackage ../development/python-modules/appdirs { };
+   environ-config = callPackage ../development/python-modules/environ-config { };
  
-   appimage = callPackage ../development/python-modules/appimage { };
+   environmental-override = callPackage ../development/python-modules/environmental-override { };
