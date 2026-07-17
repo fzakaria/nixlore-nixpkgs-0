@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: add matscipy (build failing)
-Date: Wed, 01 Jul 2026 09:27:24 +0000
-Message-ID: <433184.closed.1782898044@nixpkgs.nixlore.dev>
-In-Reply-To: <433184@nixpkgs.nixlore.dev>
-References: <433184@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: Build from source
+Date: Fri, 17 Jul 2026 13:13:51 +0000
+Message-ID: <433319.c5003649949@nixpkgs.nixlore.dev>
+In-Reply-To: <433319@nixpkgs.nixlore.dev>
+References: <433319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433184
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433319#issuecomment-5003649949
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hello, I have a derivation for arduino-ide that does build and launch.
+Now it just needs someone to test features and look over the code in the derivation, any help in these regards would be much appreciated.
