@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioredis: migrate to pyproject
-Date: Fri, 17 Jul 2026 22:06:55 +0000
-Message-ID: <542072.c5007928233@nixpkgs.nixlore.dev>
-In-Reply-To: <542072@nixpkgs.nixlore.dev>
-References: <542072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.SingleR: fix build
+Date: Fri, 17 Jul 2026 22:44:47 +0000
+Message-ID: <542446.merged.1784328287@nixpkgs.nixlore.dev>
+In-Reply-To: <542446@nixpkgs.nixlore.dev>
+References: <542446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542072#issuecomment-5007928233
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542446
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn Yeah i noticed that, we should investigate them to see whether there is alternative paths for them
+Merged into r-updates as c1140651d62dcba4a720f11eb139cc0af52e7e3c.
