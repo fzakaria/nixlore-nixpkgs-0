@@ -1,51 +1,44 @@
 From: "Fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/stash-clipboard: allow setting service arguments
-Date: Fri, 17 Jul 2026 17:16:41 +0000
-Message-ID: <542997.patch.1c9ab4f50792@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stash-clipboard: create symlinks by default
+Date: Fri, 17 Jul 2026 17:16:42 +0000
+Message-ID: <542997.patch.d16f41790179@nixpkgs.nixlore.dev>
 In-Reply-To: <542997@nixpkgs.nixlore.dev>
 References: <542997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542997/commits/1c9ab4f50792a6fb1dfeb33809d8333264e9fa6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542997/commits/d16f417901796e2055a8b21b4a246eebf23f0caa
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/stash-clipboard.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/stash-clipboard/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/modules/services/misc/stash-clipboard.nix b/nixos/modules/services/misc/stash-clipboard.nix
-index 634f6433f118..ca9e5a093d66 100644
---- a/nixos/modules/services/misc/stash-clipboard.nix
-+++ b/nixos/modules/services/misc/stash-clipboard.nix
-@@ -26,7 +26,18 @@ in
-       type = types.listOf types.str;
-       default = [ ];
-       example = [ "--max-items 10" ];
--      description = "A list of arguments to pass to stash watch.";
-+      description = ''
-+        A list of arguments which are passed to `stash`. For a list of available arguments, run `stash --help`.
-+      '';
-+    };
-+
-+    serviceArguments = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      example = [ "--persist" ];
-+      description = ''
-+        A list of arguments which are passed to `stash watch`. For a list of available arguments, run `stash watch --help`.
-+      '';
-     };
+diff --git a/pkgs/by-name/st/stash-clipboard/package.nix b/pkgs/by-name/st/stash-clipboard/package.nix
+index cc2776327e1d..591130116460 100644
+--- a/pkgs/by-name/st/stash-clipboard/package.nix
++++ b/pkgs/by-name/st/stash-clipboard/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   nix-update-script,
++  createSymlinks ? true,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stash-clipboard";
+@@ -19,6 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-     filterFile = mkOption {
-@@ -61,7 +72,7 @@ in
-         wantedBy = [ "graphical-session.target" ];
-         after = [ "graphical-session.target" ];
-         serviceConfig = {
--          ExecStart = "${getExe cfg.package} ${concatStringsSep " " cfg.arguments} watch";
-+          ExecStart = "${getExe cfg.package} ${concatStringsSep " " cfg.arguments} watch ${concatStringsSep " " cfg.serviceArguments}";
-           LoadCredential = mkIf (cfg.filterFile != "") "clipboard_filter:${cfg.filterFile}";
-         };
-         environment = mkIf (cfg.excludedApps != [ ]) {
+   __structuredAttrs = true;
+ 
++  postInstall = lib.optionalString createSymlinks ''
++    mkdir -p $out
++    for bin in stash-copy stash-paste wl-copy wl-paste; do
++      ln -sf $out/bin/stash $out/bin/$bin
++    done
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
