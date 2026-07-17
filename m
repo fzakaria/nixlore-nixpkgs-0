@@ -1,253 +1,87 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "kakapt" <kakapt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: move to by-name/
-Date: Fri, 17 Jul 2026 03:35:34 +0000
-Message-ID: <542804.patch.31252e5c0816@nixpkgs.nixlore.dev>
-In-Reply-To: <542804@nixpkgs.nixlore.dev>
-References: <542804@nixpkgs.nixlore.dev>
+Subject: kitty: Failed to load libxkbcommon.xkb_keysym_from_name with error: Failed to find libxkbcommon
+Date: Fri, 17 Jul 2026 03:56:47 +0000
+Message-ID: <542805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542804/commits/31252e5c081680bb4caa33082c0981659f90a9e5
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542805
+X-GitHub-Login: kakapt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mpg123/default.nix | 102 ---------------------
- pkgs/by-name/mp/mpg123/package.nix         | 102 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |   4 -
- 3 files changed, 102 insertions(+), 106 deletions(-)
- delete mode 100644 pkgs/applications/audio/mpg123/default.nix
- create mode 100644 pkgs/by-name/mp/mpg123/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-deleted file mode 100644
-index ea1663b170e1..000000000000
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ /dev/null
-@@ -1,102 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  makeWrapper,
--  pkg-config,
--  libOnly ? false, # whether to build only the library
--  withAlsa ? stdenv.hostPlatform.isLinux,
--  alsa-lib,
--  withPulse ? stdenv.hostPlatform.isLinux,
--  libpulseaudio,
--  withCoreAudio ? stdenv.hostPlatform.isDarwin,
--  withJack ? stdenv.hostPlatform.isUnix,
--  jack,
--  withConplay ? !stdenv.hostPlatform.isWindows,
--  perl,
--  writeScript,
--}:
--
--assert withConplay -> !libOnly;
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.33.5";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/mpg123/mpg123-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-DX68jaCv88o4PIxrWmrb5ALuW7JWaFuMVJnzpzn51t0=";
--  };
--
--  outputs = [
--    "out"
--    "dev"
--    "man"
--  ]
--  ++ lib.optional withConplay "conplay";
--
--  nativeBuildInputs = lib.optionals (!libOnly) (
--    lib.optionals withConplay [ makeWrapper ] ++ lib.optionals (withPulse || withJack) [ pkg-config ]
--  );
--
--  buildInputs = lib.optionals (!libOnly) (
--    lib.optionals withConplay [ perl ]
--    ++ lib.optionals withAlsa [ alsa-lib ]
--    ++ lib.optionals withPulse [ libpulseaudio ]
--    ++ lib.optionals withCoreAudio [
--    ]
--    ++ lib.optionals withJack [ jack ]
--  );
--
--  configureFlags =
--    lib.optionals (!libOnly) [
--      "--with-audio=${
--        lib.strings.concatStringsSep "," (
--          lib.optional withJack "jack"
--          ++ lib.optional withPulse "pulse"
--          ++ lib.optional withAlsa "alsa"
--          ++ lib.optional withCoreAudio "coreaudio"
--          ++ [ "dummy" ]
--        )
--      }"
--    ]
--    ++ lib.optional (stdenv.hostPlatform ? mpg123) "--with-cpu=${stdenv.hostPlatform.mpg123.cpu}";
--
--  enableParallelBuilding = true;
--
--  postInstall = lib.optionalString withConplay ''
--    mkdir -p $conplay/bin
--    mv scripts/conplay $conplay/bin/
--  '';
--
--  preFixup = lib.optionalString withConplay ''
--    patchShebangs $conplay/bin/conplay
--  '';
--
--  postFixup = lib.optionalString withConplay ''
--    wrapProgram $conplay/bin/conplay \
--      --prefix PATH : $out/bin
--  '';
--
--  passthru = {
--    updateScript = writeScript "update-mpg123" ''
--      #!/usr/bin/env nix-shell
--      #!nix-shell -i bash -p curl pcre common-updater-scripts
--
--      set -eu -o pipefail
--
--      # Expect the text in format of '<a href="download/mpg123-1.32.6.tar.bz2">'
--      new_version="$(curl -s https://mpg123.org/download.shtml |
--          pcregrep -o1 '<a href="download/mpg123-([0-9.]+).tar.bz2">')"
--      update-source-version ${finalAttrs.pname} "$new_version"
--    '';
--  };
--
--  meta = {
--    description = "Fast console MPEG Audio Player and decoder library";
--    homepage = "https://mpg123.org";
--    license = lib.licenses.lgpl21Only;
--    maintainers = [ ];
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/by-name/mp/mpg123/package.nix b/pkgs/by-name/mp/mpg123/package.nix
-new file mode 100644
-index 000000000000..b216a5368895
---- /dev/null
-+++ b/pkgs/by-name/mp/mpg123/package.nix
-@@ -0,0 +1,102 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  pkg-config,
-+  libOnly ? false, # whether to build only the library
-+  withAlsa ? stdenv.hostPlatform.isLinux,
-+  alsa-lib,
-+  withPulse ? stdenv.hostPlatform.isLinux,
-+  libpulseaudio,
-+  withCoreAudio ? stdenv.hostPlatform.isDarwin,
-+  withJack ? stdenv.hostPlatform.isUnix,
-+  libjack2,
-+  withConplay ? !stdenv.hostPlatform.isWindows,
-+  perl,
-+  writeScript,
-+}:
-+
-+assert withConplay -> !libOnly;
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "${lib.optionalString libOnly "lib"}mpg123";
-+  version = "1.33.5";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/mpg123/mpg123-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-DX68jaCv88o4PIxrWmrb5ALuW7JWaFuMVJnzpzn51t0=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+  ]
-+  ++ lib.optional withConplay "conplay";
-+
-+  nativeBuildInputs = lib.optionals (!libOnly) (
-+    lib.optionals withConplay [ makeWrapper ] ++ lib.optionals (withPulse || withJack) [ pkg-config ]
-+  );
-+
-+  buildInputs = lib.optionals (!libOnly) (
-+    lib.optionals withConplay [ perl ]
-+    ++ lib.optionals withAlsa [ alsa-lib ]
-+    ++ lib.optionals withPulse [ libpulseaudio ]
-+    ++ lib.optionals withCoreAudio [
-+    ]
-+    ++ lib.optionals withJack [ libjack2 ]
-+  );
-+
-+  configureFlags =
-+    lib.optionals (!libOnly) [
-+      "--with-audio=${
-+        lib.strings.concatStringsSep "," (
-+          lib.optional withJack "jack"
-+          ++ lib.optional withPulse "pulse"
-+          ++ lib.optional withAlsa "alsa"
-+          ++ lib.optional withCoreAudio "coreaudio"
-+          ++ [ "dummy" ]
-+        )
-+      }"
-+    ]
-+    ++ lib.optional (stdenv.hostPlatform ? mpg123) "--with-cpu=${stdenv.hostPlatform.mpg123.cpu}";
-+
-+  enableParallelBuilding = true;
-+
-+  postInstall = lib.optionalString withConplay ''
-+    mkdir -p $conplay/bin
-+    mv scripts/conplay $conplay/bin/
-+  '';
-+
-+  preFixup = lib.optionalString withConplay ''
-+    patchShebangs $conplay/bin/conplay
-+  '';
-+
-+  postFixup = lib.optionalString withConplay ''
-+    wrapProgram $conplay/bin/conplay \
-+      --prefix PATH : $out/bin
-+  '';
-+
-+  passthru = {
-+    updateScript = writeScript "update-mpg123" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p curl pcre common-updater-scripts
-+
-+      set -eu -o pipefail
-+
-+      # Expect the text in format of '<a href="download/mpg123-1.32.6.tar.bz2">'
-+      new_version="$(curl -s https://mpg123.org/download.shtml |
-+          pcregrep -o1 '<a href="download/mpg123-([0-9.]+).tar.bz2">')"
-+      update-source-version ${finalAttrs.pname} "$new_version"
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Fast console MPEG Audio Player and decoder library";
-+    homepage = "https://mpg123.org";
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = [ ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e00dc626823..e2be794ebde3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9083,10 +9083,6 @@ with pkgs;
-     mopidy-ytmusic
-     ;
- 
--  mpg123 = callPackage ../applications/audio/mpg123 {
--    jack = libjack2;
--  };
--
-   libmpg123 = mpg123.override {
-     libOnly = true;
-     withConplay = false;
+- Unstable (26.11)
+
+### Describe the bug
+
+With this kitty config:
+```
+map XF86Copy copy_to_clipboard
+map XF86Paste paste_from_clipboard
+```
+I got the following error from kitty when I press `XF86Copy` or `XF86Paste` on my keyboard:
+```
+Failed to load libxkbcommon.xkb_keysym_from_name with error: Failed to find libxkbcommon
+[0.047] Shortcut: XF86Copy has unknown key, ignoring
+[0.047] Shortcut: XF86Paste has unknown key, ignoring
+```
+### Steps to reproduce
+
+1. Launch kitty with `kitty -c kitty.conf` where `kitty.conf` content is:
+```
+map XF86Copy copy_to_clipboard
+map XF86Paste paste_from_clipboard
+```
+2. Press `XF86Copy` on newly spawned kitty instance and observe the error log
+
+### Expected behaviour
+
+Kitty should be able to delect libxkbcommon lib
+
+### Screenshots
+
+https://github.com/user-attachments/assets/d371c72a-1e42-4b4e-afc8-29bac164a154
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.2, NixOS, 26.11 (Zokor), 26.11.20260702.6517942`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/wlk9a5827bc2pdqisypjkgcv5j72xia8-source`
+
+### Notify maintainers
+
+@leiserfg @kashw2 @Luflosi @rvolosatovs
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/542805
