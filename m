@@ -1,15 +1,31 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2026.06.23 -> 2026.07.16
-Date: Fri, 17 Jul 2026 08:21:52 +0000
-Message-ID: <542850.merged.1784276512@nixpkgs.nixlore.dev>
-In-Reply-To: <542850@nixpkgs.nixlore.dev>
-References: <542850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202607151 -> 0.1.202607171
+Date: Fri, 17 Jul 2026 08:22:10 +0000
+Message-ID: <542843.c5000648975@nixpkgs.nixlore.dev>
+In-Reply-To: <542843@nixpkgs.nixlore.dev>
+References: <542843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542850
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542843#issuecomment-5000648975
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a63e5e7b7380265a835392633692efdba31aefac.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542843`
+Commit: `41c9ec1e3ecca43599a9779b6a3471e8cfe593e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
