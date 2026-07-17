@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-server-git: 2026.7.4 -> 2026.7.10
-Date: Fri, 17 Jul 2026 17:57:43 +0000
-Message-ID: <543009.patch.0cf4096e7449@nixpkgs.nixlore.dev>
-In-Reply-To: <543009@nixpkgs.nixlore.dev>
-References: <543009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npc: init at 1.0.0
+Date: Fri, 17 Jul 2026 17:58:17 +0000
+Message-ID: <543008.rc3605157379@nixpkgs.nixlore.dev>
+In-Reply-To: <543008.patch.a4952026d240@nixpkgs.nixlore.dev>
+References: <543008@nixpkgs.nixlore.dev> <543008.patch.a4952026d240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543009/commits/0cf4096e7449ca842652dda3bd915a84ebc8b1b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#discussion_r3605157379
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-git/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/np/npc/package.nix b/pkgs/by-name/np/npc/package.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, rustPlatform, fetchFromGitHub, git, nix }:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "npc";
+> +  version = "0-unstable-2026-07-11";
 
-diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
-index c4e17c4d543b..98140ce96260 100644
---- a/pkgs/by-name/mc/mcp-server-git/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-git/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-git";
--  version = "2026.7.4";
-+  version = "2026.7.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "servers";
-     tag = finalAttrs.version;
--    hash = "sha256-rBdJoTC1wOEMbAAeSccFqaHL7lacf2SFfxZ/pp2Lx90=";
-+    hash = "sha256-ORihWA8Xx7WAPo2+vRPpYNF9CGfc1sjmW+NfUKBGzxs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/git/";
+Should I go ahead and release version 1.0.0 of `npc` so that we don't have to have an ugly version number in here?
