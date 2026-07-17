@@ -1,49 +1,39 @@
 From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rapidraw: 1.5.8 -> 1.5.9
-Date: Fri, 17 Jul 2026 13:57:45 +0000
-Message-ID: <542961.patch.8800c8933faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rapidraw: set updateScript
+Date: Fri, 17 Jul 2026 13:57:46 +0000
+Message-ID: <542961.patch.62d47f4abba2@nixpkgs.nixlore.dev>
 In-Reply-To: <542961@nixpkgs.nixlore.dev>
 References: <542961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961/commits/8800c8933faa73ff3c4a1638deeb7e79b56009d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961/commits/62d47f4abba26ce0e5eafbe7a8cbf3a8055d9d63
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/CyberTimon/RapidRAW/releases/tag/v1.5.9
-Diff: https://github.com/CyberTimon/RapidRAW/compare/v1.5.8...v1.5.9
 ---
- pkgs/by-name/ra/rapidraw/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ra/rapidraw/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-index a7b21472bb5c..3f8e490a6578 100644
+index 3f8e490a6578..77c76dc42a38 100644
 --- a/pkgs/by-name/ra/rapidraw/package.nix
 +++ b/pkgs/by-name/ra/rapidraw/package.nix
-@@ -42,20 +42,20 @@
+@@ -38,6 +38,7 @@
+   npmHooks,
+   cargo-tauri,
+   writableTmpDirAsHomeHook,
++  nix-update-script,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rapidraw";
--  version = "1.5.8";
-+  version = "1.5.9";
+@@ -152,6 +153,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         --set ORT_STRATEGY "system"
+     '';
  
-   src = fetchFromGitHub {
-     owner = "CyberTimon";
-     repo = "RapidRAW";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LbAEQwZeFeiKV6lVt8vh+mZpqlJ02RSHs0rZEMeMRc4=";
-+    hash = "sha256-lQJtzuzjqi2iA31MsYYSztklzdtZtIoSKUobfci9jXA=";
-   };
- 
--  cargoHash = "sha256-vx4+5aMxML5Cp1s7HKHSOYS4d4HaAGO2l6jMZuFPUsQ=";
-+  cargoHash = "sha256-Ipw6ZpbOAfrBRoVHhTZmpKDpbolniXYgxHZRjnjYfZI=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-JtkzeCt21KIEshvoCHWo1QoxUgvVJN1loJrUHgvV4qE=";
-+    hash = "sha256-DXz+An1LzPiHM8rY+7KdrsieimAjwPYJBiGSa624SE0=";
-   };
- 
-   nativeBuildInputs = [
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Blazingly-fast, non-destructive, and GPU-accelerated RAW image editor built with performance in mind";
+     homepage = "https://github.com/CyberTimon/RapidRAW";
