@@ -1,63 +1,69 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_cyclonedds,cyclonedds-cxx,cyclonedds-python:_0.?= =?utf-8?q?10.5_=E2=86=92_11.0.1?=
-Date: Fri, 17 Jul 2026 10:51:49 +0000
-Message-ID: <542894.c5002400620@nixpkgs.nixlore.dev>
-In-Reply-To: <542894@nixpkgs.nixlore.dev>
-References: <542894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpegthumbnailer: use absolute path in thumbnailer file
+Date: Fri, 17 Jul 2026 10:54:48 +0000
+Message-ID: <542910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542894#issuecomment-5002400620
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542910
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+https://github.com/NixOS/nixpkgs/pull/480060
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+## Things done
 
-Command: `nixpkgs-review pr 542894`
-Commit: [`f7907e8d0e0ceb03159d06b1d07c5a6984f1dae5`](https://github.com/NixOS/nixpkgs/commit/f7907e8d0e0ceb03159d06b1d07c5a6984f1dae5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7907e8d0e0ceb03159d06b1d07c5a6984f1dae5..pull/542894/head))
-Merge: [`786d70b52594a528c8384a1d1caa0a91e2a00a15`](https://github.com/NixOS/nixpkgs/commit/786d70b52594a528c8384a1d1caa0a91e2a00a15)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/29574410521/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542910`
+Commit: `f92acbe888b00979f62ff84467a2ad67cd95cc7f`
 
 ---
 ### `x86_64-linux`
-:fast_forward: 1 package marked as broken and skipped:
 
-- nanomq
-:white_check_mark: 3 packages built:
+  :white_check_mark: 5 packages built:
 
-- cyclonedds
-- cyclonedds-cxx
-- python313Packages.cyclonedds-python
-
----
-### `aarch64-linux`
-:fast_forward: 1 package marked as broken and skipped:
-
-- nanomq
-:white_check_mark: 3 packages built:
-
-- cyclonedds
-- cyclonedds-cxx
-- python313Packages.cyclonedds-python
+- ctpv
+- ffmpegthumbnailer
+- fzf-preview
+- geeqie
+- tumbler
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package marked as broken and skipped:
-
-- nanomq
-:x: 1 package failed to build:
-
-- python313Packages.cyclonedds-python
-:white_check_mark: 2 packages built:
-
-- cyclonedds
-- cyclonedds-cxx
+GitHub: https://github.com/NixOS/nixpkgs/pull/542910
+base-commit: 7d48cc922d9eff063b2f238e254b2436c17bbd58
