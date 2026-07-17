@@ -1,43 +1,73 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] sqlitebiter: init at 0.36.3
-Date: Fri, 17 Jul 2026 10:48:31 +0000
-Message-ID: <542909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.msgfy: init at 0.2.1
+Date: Fri, 17 Jul 2026 10:48:32 +0000
+Message-ID: <542909.patch.a2a8151bab8d@nixpkgs.nixlore.dev>
+In-Reply-To: <542909@nixpkgs.nixlore.dev>
+References: <542909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/a2a8151bab8d28527c81e423d1b48582a1cce9ab
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-**sqlitebiter**: CLI tool to convert various data formats (CSV, Excel, JSON, Markdown, etc.) to SQLite database files.
-
-Also introduces its 6 Python dependency packages: `msgfy`, `retryrequests`, `appconfigpy`, `envinfopy`, `excelrd`, and `pytablereader`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests.
-  - [ ] Package tests at passthru.tests.
-  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
-**AI disclosure**: This PR was produced with the assistance of `opencode` powered by `opencode/deepseek-v4-flash-free`. Every commit includes the required `Assisted-by:` trailer. All changes were manually reviewed and verified before submission.
-
+Assisted-by: opencode <opencode/deepseek-v4-flash-free>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542909
-base-commit: 5c9dc8c068e6147e979aba2b246da0286ac37e25
+ .../python-modules/msgfy/default.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msgfy/default.nix
+
+diff --git a/pkgs/development/python-modules/msgfy/default.nix b/pkgs/development/python-modules/msgfy/default.nix
+new file mode 100644
+index 000000000000..4ee54fbe7705
+--- /dev/null
++++ b/pkgs/development/python-modules/msgfy/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "msgfy";
++  version = "0.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "thombashi";
++    repo = "msgfy";
++    tag = "v${version}";
++    hash = "sha256-wTUq44gx4lMwL5txg6/bCWIULPEFm8B/oUxkZIFb8JE=";
++  };
++
++  build-system = [ setuptools ];
++
++  # msgfy has no runtime dependencies
++
++  pythonImportsCheck = [ "msgfy" ];
++
++  meta = {
++    description = "Python library to convert exception objects to messages";
++    homepage = "https://github.com/thombashi/msgfy";
++    changelog = "https://github.com/thombashi/msgfy/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yajo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e7fd0811c60..dadb21dc45eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11569,6 +11569,8 @@ self: super: with self; {
+ 
+   msg-parser = callPackage ../development/python-modules/msg-parser { };
+ 
++  msgfy = callPackage ../development/python-modules/msgfy { };
++
+   msgpack = callPackage ../development/python-modules/msgpack { };
+ 
+   msgpack-numpy = callPackage ../development/python-modules/msgpack-numpy { };
