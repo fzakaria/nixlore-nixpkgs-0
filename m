@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siliconwitch" <siliconwitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] officecli: 1.0.129 -> 1.0.143
-Date: Fri, 17 Jul 2026 08:14:34 +0000
-Message-ID: <542851.patch.1c0d63115d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <542851@nixpkgs.nixlore.dev>
-References: <542851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] battui: init at 0.3.0
+Date: Fri, 17 Jul 2026 08:17:05 +0000
+Message-ID: <542584.c5000599807@nixpkgs.nixlore.dev>
+In-Reply-To: <542584@nixpkgs.nixlore.dev>
+References: <542584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542851/commits/1c0d63115d4d984bb01b14ef523bc0dde51b309f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542584#issuecomment-5000599807
+X-GitHub-Login: siliconwitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/of/officecli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fair point and thanks for the link. battui is brand new so there's no user base I can point to yet.
 
-diff --git a/pkgs/by-name/of/officecli/package.nix b/pkgs/by-name/of/officecli/package.nix
-index fbb784dbc888..ce4bcea860b5 100644
---- a/pkgs/by-name/of/officecli/package.nix
-+++ b/pkgs/by-name/of/officecli/package.nix
-@@ -8,7 +8,7 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "officecli";
--  version = "1.0.129";
-+  version = "1.0.143";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ buildDotnetModule (finalAttrs: {
-     owner = "iOfficeAI";
-     repo = "OfficeCLI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r7hGIK6tp/Z5Nt2SASkvuXsjjq3apP7CuhHNi6FAc0k=";
-+    hash = "sha256-v2tG0sPoc1CGnYl1qIipkEofKlO4wv3oVFrkvjzFrhU=";
-   };
- 
-   projectFile = "src/officecli/officecli.csproj";
+On the other criteria it should hold up. Complete and working for what it does, MIT licensed, tagged releases and upstream I'd be maintaining the package long-term. I've also packaged it for the AUR (though I realize self-publishing there doesn't demonstrate demand)
+
+Happy to close this and come back when the project has picked up real users. Nix users can install it from the repo's flake in the meantime. If there's a rough bar you'd suggest before resubmitting, feel free to let me know
