@@ -1,42 +1,42 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lexbor: 3.0.0-unstable-2026-05-26 -> 3.0.0-unstable-2026-07-15
-Date: Fri, 17 Jul 2026 22:00:35 +0000
-Message-ID: <543070.patch.c438dab486b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.selectolax: 0.4.10 -> 0.4.11
+Date: Fri, 17 Jul 2026 22:00:36 +0000
+Message-ID: <543070.patch.5652a17cb0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <543070@nixpkgs.nixlore.dev>
 References: <543070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070/commits/c438dab486b9bf2d3e5a769510e597afa19efa87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070/commits/5652a17cb0a9d301875219c45cdd98324e9d495b
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lexbor/lexbor/compare/393e96313aed03c1d83f441479fc7507b9db9804...de1d07a7765aad37090cc36f7fac3bb59e21467d
+Diff: https://github.com/rushter/selectolax/compare/v0.4.10...v0.4.11
 
-Changelog: https://github.com/lexbor/lexbor/blob/de1d07a7765aad37090cc36f7fac3bb59e21467d/CHANGELOG.md
+Changelog: https://github.com/rushter/selectolax/blob/v0.4.11/CHANGES.md
 ---
- pkgs/by-name/le/lexbor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/selectolax/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/le/lexbor/package.nix b/pkgs/by-name/le/lexbor/package.nix
-index 46c661507a37..ca2e6fb9fdd1 100644
---- a/pkgs/by-name/le/lexbor/package.nix
-+++ b/pkgs/by-name/le/lexbor/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/selectolax/default.nix b/pkgs/development/python-modules/selectolax/default.nix
+index 05e4c2a5d46a..e1f1e61f4511 100644
+--- a/pkgs/development/python-modules/selectolax/default.nix
++++ b/pkgs/development/python-modules/selectolax/default.nix
+@@ -12,14 +12,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lexbor";
--  version = "3.0.0-unstable-2026-05-26";
-+  version = "3.0.0-unstable-2026-07-15";
+ buildPythonPackage (finalAttrs: {
+   pname = "selectolax";
+-  version = "0.4.10";
++  version = "0.4.11";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "lexbor";
-     repo = "lexbor";
--    rev = "393e96313aed03c1d83f441479fc7507b9db9804";
--    hash = "sha256-k/5JtruXdIHZZ/7Mg66yydslpxNxXKSmlaCNcRf/bXE='";
-+    rev = "de1d07a7765aad37090cc36f7fac3bb59e21467d";
-+    hash = "sha256-e8NcTvLCbyCLeGdmmZBM4fmTirWYrQ/46nNqAjAnDzM=";
+     owner = "rushter";
+     repo = "selectolax";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kLzeAz5dEUnD9zMN2iWt2FOCoF7MFpkjloB35wnB7VU=";
++    hash = "sha256-YNYgAWaAaK4L/GfSnI+pX3XQ9/hXc7/kjkKUb1orStM=";
    };
  
-   nativeBuildInputs = [
+   patches = [
