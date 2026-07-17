@@ -1,48 +1,55 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.click-log: migrate to pyproject
-Date: Fri, 17 Jul 2026 09:42:13 +0000
-Message-ID: <542889.patch.d929d3e01153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.click-log: modernize
+Date: Fri, 17 Jul 2026 09:42:14 +0000
+Message-ID: <542889.patch.011ba9d548d4@nixpkgs.nixlore.dev>
 In-Reply-To: <542889@nixpkgs.nixlore.dev>
 References: <542889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542889/commits/d929d3e011535e24f562edb445caf7252acc4b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542889/commits/011ba9d548d41c33dcde6cbba6ba9f906362a3b6
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/click-log/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/click-log/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/click-log/default.nix b/pkgs/development/python-modules/click-log/default.nix
-index 1eac7a94e3a6..fe1c776e9899 100644
+index fe1c776e9899..2a3daa4e370d 100644
 --- a/pkgs/development/python-modules/click-log/default.nix
 +++ b/pkgs/development/python-modules/click-log/default.nix
-@@ -2,20 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -6,13 +6,16 @@
    click,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "click-log";
    version = "0.4.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    pname = "click-log";
++    inherit (finalAttrs) version;
      hash = "sha256-OXD4VwrFRJEje82z2KtePu9sBX3yn4w9EVGlGpwjuXU=";
    };
  
--  propagatedBuildInputs = [ click ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ click ];
+@@ -20,10 +23,12 @@ buildPythonPackage rec {
  
+   dependencies = [ click ];
+ 
++  pythonImportsCheck = [ "click_log" ];
++
    meta = {
      homepage = "https://github.com/click-contrib/click-log/";
+     description = "Logging integration for Click";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
