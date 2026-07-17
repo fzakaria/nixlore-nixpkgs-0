@@ -1,13 +1,13 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbe: 1.2 -> 1.3
-Date: Fri, 17 Jul 2026 08:40:03 +0000
-Message-ID: <542855.c5000839050@nixpkgs.nixlore.dev>
-In-Reply-To: <542855@nixpkgs.nixlore.dev>
-References: <542855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-fetch: 2026.7.4 -> 2026.7.10
+Date: Fri, 17 Jul 2026 08:41:48 +0000
+Message-ID: <542856.c5000858254@nixpkgs.nixlore.dev>
+In-Reply-To: <542856@nixpkgs.nixlore.dev>
+References: <542856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542855#issuecomment-5000839050
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542856#issuecomment-5000858254
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,54 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Command: `nixpkgs-review pr 542855`
-Commit: [`2279e93bf18d7a883950a5a3c27e3bdcdb7d97af`](https://github.com/NixOS/nixpkgs/commit/2279e93bf18d7a883950a5a3c27e3bdcdb7d97af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2279e93bf18d7a883950a5a3c27e3bdcdb7d97af..pull/542855/head))
-Merge: [`bc0989ca99c61c5a995767c359c72257da681f82`](https://github.com/NixOS/nixpkgs/commit/bc0989ca99c61c5a995767c359c72257da681f82)
+Command: `nixpkgs-review pr 542856`
+Commit: [`0bf650c1e8d1507f69e4eadc8e940b8c871f6d5f`](https://github.com/NixOS/nixpkgs/commit/0bf650c1e8d1507f69e4eadc8e940b8c871f6d5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bf650c1e8d1507f69e4eadc8e940b8c871f6d5f..pull/542856/head))
+Merge: [`6847b81b5234f8a9ca8c160ebb85b5251394cfe7`](https://github.com/NixOS/nixpkgs/commit/6847b81b5234f8a9ca8c160ebb85b5251394cfe7)
 
-Triggered by @VZstless (233668878)
-Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/29566987765/attempts/1
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29567056560/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 16 packages built:
 
-- bonsai
-- hare
-- hareHook
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-http
-- hareThirdParty.hare-json
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- hareThirdParty.hare-xml
-- harec
-- haredo
-- haredoc
-- himitsu
-- qbe
-- treecat
+  :white_check_mark: 1 package built:
+
+- mcp-server-fetch
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 16 packages built:
 
-- bonsai
-- hare
-- hareHook
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-http
-- hareThirdParty.hare-json
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- hareThirdParty.hare-xml
-- harec
-- haredo
-- haredoc
-- himitsu
-- qbe
-- treecat
+  :white_check_mark: 1 package built:
+
+- mcp-server-fetch
 
 ---
 ### `x86_64-darwin`
@@ -71,6 +42,7 @@ Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/29566987765/at
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- qbe
+  :white_check_mark: 1 package built:
+
+- mcp-server-fetch
