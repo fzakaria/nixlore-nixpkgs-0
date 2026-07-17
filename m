@@ -1,17 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npc: init at 1.0.0
-Date: Fri, 17 Jul 2026 18:02:01 +0000
-Message-ID: <543008.r4724960660@nixpkgs.nixlore.dev>
-In-Reply-To: <543008@nixpkgs.nixlore.dev>
-References: <543008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kate: split KWrite into a separate output
+Date: Fri, 17 Jul 2026 18:02:08 +0000
+Message-ID: <543007.c5006052082@nixpkgs.nixlore.dev>
+In-Reply-To: <543007@nixpkgs.nixlore.dev>
+References: <543007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#pullrequestreview-4724960660
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543007#issuecomment-5006052082
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@me-and it makes me so happy to see this, thank you! Unfortunately there's a blocker; see my comments below. Would love to hear your thoughts if you have a suggestion to unblock this!
+See https://github.com/NixOS/nixpkgs/pull/524536. The answer is still no.
