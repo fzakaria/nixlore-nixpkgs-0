@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mangelats-bee" <mangelats-bee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 7.8.4 -> 7.9.0
-Date: Fri, 17 Jul 2026 13:16:26 +0000
-Message-ID: <542518.c5003671465@nixpkgs.nixlore.dev>
-In-Reply-To: <542518@nixpkgs.nixlore.dev>
-References: <542518@nixpkgs.nixlore.dev>
+Subject: Re: flutter: `flutter build apk` fails in a new project
+Date: Fri, 17 Jul 2026 13:20:15 +0000
+Message-ID: <542493.c5003702778@nixpkgs.nixlore.dev>
+In-Reply-To: <542493@nixpkgs.nixlore.dev>
+References: <542493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542518#issuecomment-5003671465
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542493#issuecomment-5003702778
+X-GitHub-Login: mangelats-bee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn wants to merge this PR.
+It works!
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+I see that the idea is to use the cache directory as the project directory and linking `build.gradle.kts` and `src` instead of using the store directory (it only changes the `packages/flutter_tools/gradle/settings.gradle` patch). That makes sense.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thank you!
