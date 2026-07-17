@@ -1,49 +1,61 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdk-pixbuf: 2.44.6 -> 2.44.7
-Date: Fri, 17 Jul 2026 21:34:21 +0000
-Message-ID: <543060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdk-pixbuf: 2.44.6 -> 2.44.7
+Date: Fri, 17 Jul 2026 21:34:22 +0000
+Message-ID: <543060.patch.2559a0f30478@nixpkgs.nixlore.dev>
+In-Reply-To: <543060@nixpkgs.nixlore.dev>
+References: <543060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543060/commits/2559a0f30478b0906f3bc361a637c2c82bf2c0d7
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/compare/2.44.6...2.44.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543060
-base-commit: 6a00cf9029cbfb4ba81186c1443322374e9a023b
+ pkgs/by-name/gd/gdk-pixbuf/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/package.nix b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+index 0a1e32428806..a55bfa0909c6 100644
+--- a/pkgs/by-name/gd/gdk-pixbuf/package.nix
++++ b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+@@ -1,7 +1,6 @@
+ {
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   nixosTests,
+   fixDarwinDylibNames,
+   meson,
+@@ -29,7 +28,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdk-pixbuf";
+-  version = "2.44.6";
++  version = "2.44.7";
+ 
+   outputs = [
+     "out"
+@@ -41,19 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gdk-pixbuf/${lib.versions.majorMinor finalAttrs.version}/gdk-pixbuf-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-FAwtC4mfz4U+6SsmNzydwijbzeCCCkJGaT9DKKJ0Zvo=";
++    hash = "sha256-Fy+A42JuwxUgqXBADxo2lOBHGPbCzSiF91JQ+1pplaQ=";
+   };
+ 
+   patches = [
+     # Move installed tests to a separate output
+     ./installed-tests-path.patch
+-
+-    # Fix loading of xpm module if built-in
+-    # https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/267
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/62b8f9fd0bb3b862823cd34afce4b389fbd27569.patch";
+-      hash = "sha256-ECEIt8lq/jBtDdBetErKpap2PWGav10vqCXKCpIQSyA=";
+-    })
+   ];
+ 
+   # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
