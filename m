@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.27.1 -> 3.29.0
-Date: Fri, 17 Jul 2026 15:14:29 +0000
-Message-ID: <542834.merged.1784301269@nixpkgs.nixlore.dev>
-In-Reply-To: <542834@nixpkgs.nixlore.dev>
-References: <542834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 8.6.0 -> 8.7.0
+Date: Fri, 17 Jul 2026 15:14:34 +0000
+Message-ID: <542958.r4723885788@nixpkgs.nixlore.dev>
+In-Reply-To: <542958@nixpkgs.nixlore.dev>
+References: <542958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542834
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542958#pullrequestreview-4723885788
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 23ff2346ffde95e6a6ee13b90712b6b253c438e5.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: josephst <josephst@users.noreply.github.com>
