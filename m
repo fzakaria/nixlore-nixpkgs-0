@@ -1,51 +1,41 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] photoprism: pin tensorflow to python313
-Date: Fri, 17 Jul 2026 23:32:31 +0000
-Message-ID: <543085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photoprism: pin tensorflow to python313
+Date: Fri, 17 Jul 2026 23:32:32 +0000
+Message-ID: <543085.patch.131ead25f89e@nixpkgs.nixlore.dev>
+In-Reply-To: <543085@nixpkgs.nixlore.dev>
+References: <543085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543085/commits/131ead25f89e3b4fa4bbc40f8c6b09b4f2f187a7
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tensorflow currently does not support python314 so photoprism fails to evaluate. This pins to the working python313 version until tensorflow python support is improved
-
-cc @BeneSim
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543085
-base-commit: f16108ec520c4e9937be865fb6bf33db125ca7d6
+ pkgs/by-name/ph/photoprism/backend.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ph/photoprism/backend.nix b/pkgs/by-name/ph/photoprism/backend.nix
+index 32abb4cf2f46..41e70e73a102 100644
+--- a/pkgs/by-name/ph/photoprism/backend.nix
++++ b/pkgs/by-name/ph/photoprism/backend.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildGoModule,
+   coreutils,
+-  python3,
++  python313,
+   src,
+   version,
+   pkg-config,
+@@ -11,6 +11,9 @@
+ }:
+ 
+ let
++  # tensorflow does not yet support python314: https://github.com/tensorflow/tensorflow/issues/102890
++  python3 = python313;
++
+   # we need to copy these, to add the symlinks, so the linker actually finds these libraries
+   libtensorflow = symlinkJoin {
+     name = "libtensorflow";
