@@ -1,27 +1,20 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalamine: add setup hook and helper functions
-Date: Fri, 17 Jul 2026 20:53:16 +0000
-Message-ID: <542443.c5007382075@nixpkgs.nixlore.dev>
-In-Reply-To: <542443@nixpkgs.nixlore.dev>
-References: <542443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.15.7 -> 0.15.11
+Date: Fri, 17 Jul 2026 21:05:18 +0000
+Message-ID: <542544.c5007467819@nixpkgs.nixlore.dev>
+In-Reply-To: <542544@nixpkgs.nixlore.dev>
+References: <542544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542443#issuecomment-5007382075
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542544#issuecomment-5007467819
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+changelog: https://github.com/modrinth/code/releases/tag/v0.15.11
+diff: https://github.com/modrinth/code/compare/v0.15.7...v0.15.11
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.
 
-Command: `nixpkgs-review pr 542443`
-Commit: `8486ac45c50533e41fc9c5eb891994deb08f38d4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kalamine
+@NixOS/nixpkgs-merge-bot merge
