@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.211 -> 2.1.212
+Subject: Re: [PATCH 0/2] python3Packages.varint: migrate to pyproject
 Date: Fri, 17 Jul 2026 15:34:33 +0000
-Message-ID: <542824.merged.1784302473@nixpkgs.nixlore.dev>
-In-Reply-To: <542824@nixpkgs.nixlore.dev>
-References: <542824@nixpkgs.nixlore.dev>
+Message-ID: <542881.merged.1784302473@nixpkgs.nixlore.dev>
+In-Reply-To: <542881@nixpkgs.nixlore.dev>
+References: <542881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542824
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542881
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 638a5c6e41945ab1b5e8faa6ebe1761f83d0b97b.
+Merged into master as 88210cd2b670657b853ceabafb5ff7184159050c.
