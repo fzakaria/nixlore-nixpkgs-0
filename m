@@ -1,10 +1,12 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rapidraw: 1.5.8 -> 1.5.9, set updateScript
-Date: Fri, 17 Jul 2026 13:57:44 +0000
-Message-ID: <542961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rapidraw: 1.5.8 -> 1.5.9
+Date: Fri, 17 Jul 2026 13:57:45 +0000
+Message-ID: <542961.patch.8800c8933faa@nixpkgs.nixlore.dev>
+In-Reply-To: <542961@nixpkgs.nixlore.dev>
+References: <542961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542961/commits/8800c8933faa73ff3c4a1638deeb7e79b56009d2
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/CyberTimon/RapidRAW/releases/tag/v1.5.9
 Diff: https://github.com/CyberTimon/RapidRAW/compare/v1.5.8...v1.5.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542961
-base-commit: dce745ce155ce35a8121ee7280e7ae53559cead3
+ pkgs/by-name/ra/rapidraw/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index a7b21472bb5c..3f8e490a6578 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -42,20 +42,20 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rapidraw";
+-  version = "1.5.8";
++  version = "1.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "CyberTimon";
+     repo = "RapidRAW";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LbAEQwZeFeiKV6lVt8vh+mZpqlJ02RSHs0rZEMeMRc4=";
++    hash = "sha256-lQJtzuzjqi2iA31MsYYSztklzdtZtIoSKUobfci9jXA=";
+   };
+ 
+-  cargoHash = "sha256-vx4+5aMxML5Cp1s7HKHSOYS4d4HaAGO2l6jMZuFPUsQ=";
++  cargoHash = "sha256-Ipw6ZpbOAfrBRoVHhTZmpKDpbolniXYgxHZRjnjYfZI=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-JtkzeCt21KIEshvoCHWo1QoxUgvVJN1loJrUHgvV4qE=";
++    hash = "sha256-DXz+An1LzPiHM8rY+7KdrsieimAjwPYJBiGSa624SE0=";
+   };
+ 
+   nativeBuildInputs = [
