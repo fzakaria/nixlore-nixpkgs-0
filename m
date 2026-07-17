@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] signal-cli: 0.14.5 -> 0.14.6 (and add update script)
-Date: Fri, 17 Jul 2026 08:24:14 +0000
-Message-ID: <542854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] signal-cli: Add update script
+Date: Fri, 17 Jul 2026 08:24:15 +0000
+Message-ID: <542854.patch.f72f4f8d4d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <542854@nixpkgs.nixlore.dev>
+References: <542854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542854/commits/f72f4f8d4d9c17f3ed2cdf13e9edd17c8726c9e6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541476.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 618140bfa882d6a8cf84484e055ef6e96e9285bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542854
-base-commit: fffe2748726dc7a9e9d84d5463aba75a6186cc96
+ pkgs/by-name/si/signal-cli/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
+index 2a000ed314bd..5b0c65ac352b 100644
+--- a/pkgs/by-name/si/signal-cli/package.nix
++++ b/pkgs/by-name/si/signal-cli/package.nix
+@@ -11,6 +11,9 @@
+   callPackage,
+   versionCheckHook,
+   signal-cli,
++  writeShellApplication,
++  curl,
++  nix-update,
+ }:
+ 
+ let
+@@ -93,6 +96,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
++  passthru = {
++    updateScript = lib.getExe (writeShellApplication {
++      name = "signal-cli-update";
++      runtimeInputs = [
++        curl
++        nix-update
++      ];
++      text = ''
++        nix-update signal-cli
++        nix-update signal-cli.passthru.libsignal-jni --version "$(curl --silent --location https://github.com/AsamK/signal-cli/raw/v"$(nix-instantiate --raw --eval -A signal-cli.version)"/libsignal-version)"
++      '';
++    });
++    libsignal-jni = libsignal-jni;
++  };
++
+   meta = {
+     homepage = "https://github.com/AsamK/signal-cli";
+     description = "Command-line and dbus interface for communicating with the Signal messaging service";
