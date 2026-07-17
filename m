@@ -1,15 +1,27 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coolify-cli: init at 1.4.0
-Date: Thu, 16 Jul 2026 21:28:12 +0000
-Message-ID: <500295.c4996756247@nixpkgs.nixlore.dev>
-In-Reply-To: <500295@nixpkgs.nixlore.dev>
-References: <500295@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 02:15:33 +0000
+Message-ID: <500295.rc3599956446@nixpkgs.nixlore.dev>
+In-Reply-To: <500295.patch.267cdcb4251e@nixpkgs.nixlore.dev>
+References: <500295@nixpkgs.nixlore.dev> <500295.patch.267cdcb4251e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500295#issuecomment-4996756247
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500295#discussion_r3599956446
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly bump — happy to address any further feedback. Anything else needed before this can get a second +1?
+> diff --git a/pkgs/by-name/co/coolify-cli/package.nix b/pkgs/by-name/co/coolify-cli/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  subPackages = [ "coolify" ];
+> +
+> +  env.CGO_ENABLED = 0;
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+
+w is redundant now. s already does it. https://github.com/NixOS/nixpkgs/issues/346380
