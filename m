@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dustins" <dustins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dezoomify-rs: 2.16.0 -> 2.17.0
-Date: Fri, 17 Jul 2026 10:19:31 +0000
-Message-ID: <542906.patch.ab3d098139be@nixpkgs.nixlore.dev>
-In-Reply-To: <542906@nixpkgs.nixlore.dev>
-References: <542906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/technitium-dns-server: set WorkingDirectory on systemd service
+Date: Fri, 17 Jul 2026 10:19:57 +0000
+Message-ID: <542763.c5002022917@nixpkgs.nixlore.dev>
+In-Reply-To: <542763@nixpkgs.nixlore.dev>
+References: <542763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542906/commits/ab3d098139bec2061f370240fd75dffb2064c584
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542763#issuecomment-5002022917
+X-GitHub-Login: dustins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dezoomify-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It's funny you say that because while I did use Claude to cleanup my PR summary (disclosed in my PR message now) and to help diagnose parts of the original problem but I actually use em-dashes regularly when on my Mac.
 
-diff --git a/pkgs/by-name/de/dezoomify-rs/package.nix b/pkgs/by-name/de/dezoomify-rs/package.nix
-index 96df189c77aa..5b69579ed744 100644
---- a/pkgs/by-name/de/dezoomify-rs/package.nix
-+++ b/pkgs/by-name/de/dezoomify-rs/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dezoomify-rs";
--  version = "2.16.0";
-+  version = "2.17.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "lovasoa";
-     repo = "dezoomify-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-45Vlgle605s3uvPh+Lr+KAk72AzIoolnSuhFzRCORC4=";
-+    hash = "sha256-iRcRMzUW3K0pzRP9Y7ID29Kxpi3dPxRCC4WY+2ydAyE=";
-   };
- 
-   nativeBuildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  cargoHash = "sha256-tfeknHPrY11rSmHyEAUvJgCLDwmIpo9jk8BLgzgQCrc=";
-+  cargoHash = "sha256-Tou+t4rbN/KfUAr9AVWD/aAzz+u50v9UZwo5mGXmjy4=";
- 
-   # hyper uses SystemConfiguration.framework to read system proxy settings.
-   # Allow access to the Mach service to prevent the tests from failing.
+Anyways—I updated my PR summary, but the actual one-line commit I managed myself. The deployment and testing to verify reduced CPU usage drop on each machine when running Technitium was also all me.
