@@ -1,19 +1,17 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ipu7: init
-Date: Fri, 17 Jul 2026 07:09:57 +0000
-Message-ID: <542085.r4720104065@nixpkgs.nixlore.dev>
-In-Reply-To: <542085@nixpkgs.nixlore.dev>
-References: <542085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wordfreq: 3.0.2 -> 3.2.0
+Date: Fri, 17 Jul 2026 07:29:08 +0000
+Message-ID: <542527.c5000161661@nixpkgs.nixlore.dev>
+In-Reply-To: <542527@nixpkgs.nixlore.dev>
+References: <542527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085#pullrequestreview-4720104065
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542527#issuecomment-5000161661
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The `v3.2` tag is not published on PyPI or as a GitHub release, and the tagged source still declares version `3.1.1`. It also adds a runtime dependency on `locate`, which is not packaged in nixpkgs. A bump would therefore require packaging that dependency and resolving the version mismatch, so I chose the narrower backport. I can rework it if you would still prefer tracking the tag.
 
-I tried to apply these commits on top of nixos-26.05, but got compile errors during linkage and this https://github.com/pseudocc/nixpkgs/commit/9b0fa8f6c3dd2ced8a8c09e2d0f1c678359d4d4e could fix the build.
-
-> /nix/store/39lyf5g2iz4jd2r6q4g5whk9vw09zglj-binutils-2.46/bin/ld.bfd: JsonCommonParser.cpp:(.text+0x363): undefined reference to `Json::Value::isMember(char const*) const'
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
