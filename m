@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 7.8.4 -> 7.9.0
-Date: Fri, 17 Jul 2026 13:10:17 +0000
-Message-ID: <542518.c5003620358@nixpkgs.nixlore.dev>
-In-Reply-To: <542518@nixpkgs.nixlore.dev>
-References: <542518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tclPackages.expect: 5.45.4 -> 6.0a2 (top-level expect stays at version 5)
+Date: Fri, 17 Jul 2026 13:14:55 +0000
+Message-ID: <542204.c5003658811@nixpkgs.nixlore.dev>
+In-Reply-To: <542204@nixpkgs.nixlore.dev>
+References: <542204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542518#issuecomment-5003620358
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542204#issuecomment-5003658811
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Held back top-level expect to version 5 until we get a stable 6.0 release, as suggested by @K900.
