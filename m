@@ -1,49 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.modbus-connection: 3.6.0 -> 3.7.0
-Date: Fri, 17 Jul 2026 00:54:19 +0000
-Message-ID: <542760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.modbus-connection: 3.6.0 -> 3.7.0
+Date: Fri, 17 Jul 2026 00:54:20 +0000
+Message-ID: <542760.patch.aa90ff5c1f65@nixpkgs.nixlore.dev>
+In-Reply-To: <542760@nixpkgs.nixlore.dev>
+References: <542760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542760/commits/aa90ff5c1f6515463f795da8c5d67279a7ae8315
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/home-assistant-libs/modbus-connection/releases/tag/3.7.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542760
-base-commit: f9d5ec55dbb6eef28c95093bd1b5659526db42ff
+ .../python-modules/modbus-connection/default.nix         | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/modbus-connection/default.nix b/pkgs/development/python-modules/modbus-connection/default.nix
+index 5d16c2544027..78574562ad56 100644
+--- a/pkgs/development/python-modules/modbus-connection/default.nix
++++ b/pkgs/development/python-modules/modbus-connection/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "modbus-connection";
+-  version = "3.6.0";
++  version = "3.7.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "home-assistant-libs";
+     repo = "modbus-connection";
+     tag = finalAttrs.version;
+-    hash = "sha256-qDrtLziEMH0lsJ2o3p/6lMlPTdNIFqCvhtpbMJ89uKw=";
++    hash = "sha256-Tys1o0hbAONGbb24mQcOz8mM8+numl5RO8zHZKmxLv4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,6 +49,11 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
++  disabledTests = [
++    # tries to git clone https://github.com/sunspec/models
++    "test_official_model_catalogue_generates_and_imports"
++  ];
++
+   pythonImportsCheck = [
+     "modbus_connection"
+   ];
