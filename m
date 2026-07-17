@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoarrow: fix build
-Date: Fri, 17 Jul 2026 11:19:30 +0000
-Message-ID: <541822.merged.1784287170@nixpkgs.nixlore.dev>
-In-Reply-To: <541822@nixpkgs.nixlore.dev>
-References: <541822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.beets: plugin improvements
+Date: Fri, 17 Jul 2026 11:28:00 +0000
+Message-ID: <541746.c5002762698@nixpkgs.nixlore.dev>
+In-Reply-To: <541746@nixpkgs.nixlore.dev>
+References: <541746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541822
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541746#issuecomment-5002762698
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07c572cb624ab0c51dbd4fa68410135933336fa2.
+@doronbehar I did not see those comments, very sorry again and thanks a lot for your time. I will avoid similar mistakes in the future. Have a great weekend!
