@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jianpu-ly: 1.889 -> 1.891
-Date: Fri, 17 Jul 2026 17:37:24 +0000
-Message-ID: <543002.patch.1f47168b4cae@nixpkgs.nixlore.dev>
-In-Reply-To: <543002@nixpkgs.nixlore.dev>
-References: <543002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.41.0-unstable-2026-07-06 -> 0.44.0
+Date: Fri, 17 Jul 2026 17:38:13 +0000
+Message-ID: <542826.rc3605047725@nixpkgs.nixlore.dev>
+In-Reply-To: <542826.patch.04603aa37746@nixpkgs.nixlore.dev>
+References: <542826@nixpkgs.nixlore.dev> <542826.patch.04603aa37746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543002/commits/1f47168b4cae16e0fa840561ba9c764895d0a761
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542826#discussion_r3605047725
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jianpu-ly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
 
-diff --git a/pkgs/development/python-modules/jianpu-ly/default.nix b/pkgs/development/python-modules/jianpu-ly/default.nix
-index d4f6bd39dc1b..198e1795639d 100644
---- a/pkgs/development/python-modules/jianpu-ly/default.nix
-+++ b/pkgs/development/python-modules/jianpu-ly/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jianpu-ly";
--  version = "1.889";
-+  version = "1.891";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "jianpu_ly";
--    hash = "sha256-BrrpRD30Ch0L6kMUPSEkrReB5kafplIb1Bg9Vmp3r9A=";
-+    hash = "sha256-FFoGvJ/HEESk6tI1oYIq3Ilbsojrt1Pf/Bpu4WR79jw=";
-   };
- 
-   build-system = [ setuptools ];
+Probably this has been implied in @Vonfry's [comment][1], just to make it clear: `src` needs to be updated together with `version`.
+
+[1]: https://github.com/NixOS/nixpkgs/pull/542826#discussion_r3601220741
