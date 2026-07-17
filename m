@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File Browser: ScopedFs follows a dangling symlink on write, letting a scoped user create files outside their scope
-Date: Fri, 17 Jul 2026 14:56:35 +0000
-Message-ID: <539886.closed.1784300195@nixpkgs.nixlore.dev>
-In-Reply-To: <539886@nixpkgs.nixlore.dev>
-References: <539886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: 2.8.36 -> 2.8.38
+Date: Fri, 17 Jul 2026 16:38:38 +0000
+Message-ID: <539562.r4724462609@nixpkgs.nixlore.dev>
+In-Reply-To: <539562@nixpkgs.nixlore.dev>
+References: <539562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539886
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539562#pullrequestreview-4724462609
+X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM!
+
+Reviewed-by: DomagojAlaber <DomagojAlaber@users.noreply.github.com>
