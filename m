@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccextractor: 0.94-unstable-2025-05-20 -> 0.96.6
-Date: Thu, 16 Jul 2026 17:14:04 +0000
-Message-ID: <532947.merged.1784222044@nixpkgs.nixlore.dev>
-In-Reply-To: <532947@nixpkgs.nixlore.dev>
-References: <532947@nixpkgs.nixlore.dev>
+Subject: Re: Shaarli: security issues < 0.16.2
+Date: Fri, 17 Jul 2026 14:50:50 +0000
+Message-ID: <532915.closed.1784299850@nixpkgs.nixlore.dev>
+In-Reply-To: <532915@nixpkgs.nixlore.dev>
+References: <532915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532947
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532915
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc1c204439a580c972684c4126d8b53577540904.
+Closed.
