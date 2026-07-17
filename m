@@ -1,33 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.92.139 -> 1.92.140
-Date: Fri, 17 Jul 2026 14:19:59 +0000
-Message-ID: <542434.r4723481705@nixpkgs.nixlore.dev>
-In-Reply-To: <542434@nixpkgs.nixlore.dev>
-References: <542434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] rocketchat-desktop: 4.14.1 -> 4.15.6
+Date: Fri, 17 Jul 2026 14:20:31 +0000
+Message-ID: <542538.c5004228874@nixpkgs.nixlore.dev>
+In-Reply-To: <542538@nixpkgs.nixlore.dev>
+References: <542538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542434#pullrequestreview-4723481705
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542538#issuecomment-5004228874
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Browsed a few pages, seems fine.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542434`
-Commit: `e55b25bac44b2852848d03a9c87a93f1cd19247f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Thanks. I didn't have the Electron support range in mind.
+Please also include https://github.com/NixOS/nixpkgs/pull/542928 in the backports in this PR once it's merged.
