@@ -1,48 +1,48 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.vdf: migrate to pyproject
-Date: Fri, 17 Jul 2026 09:34:35 +0000
-Message-ID: <542880.patch.59a3770b9fc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.vdf: modernize
+Date: Fri, 17 Jul 2026 09:34:36 +0000
+Message-ID: <542880.patch.6e8b1186883b@nixpkgs.nixlore.dev>
 In-Reply-To: <542880@nixpkgs.nixlore.dev>
 References: <542880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542880/commits/59a3770b9fc4d72563733c936ed1a39660a6a704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542880/commits/6e8b1186883bda126f9aadae6e248ad02c2b9c4c
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vdf/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/vdf/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/vdf/default.nix b/pkgs/development/python-modules/vdf/default.nix
-index dbe58cc29206..33fb0f95a11b 100644
+index 33fb0f95a11b..1d5e8f6720f5 100644
 --- a/pkgs/development/python-modules/vdf/default.nix
 +++ b/pkgs/development/python-modules/vdf/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchpatch2,
-+  setuptools,
-   mock,
-   pytestCheckHook,
+@@ -9,15 +9,17 @@
    nix-update-script,
-@@ -11,7 +12,7 @@
- buildPythonPackage rec {
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "vdf";
    version = "3.4";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "ValvePython";
-@@ -28,6 +29,8 @@ buildPythonPackage rec {
-     })
-   ];
+     repo = "vdf";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-6ozglzZZNKDtADkHwxX2Zsnkh6BE8WbcRcC9HkTTgPU=";
+   };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
-     mock
-     pytestCheckHook
+@@ -48,4 +50,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ kira-bruneau ];
+   };
+-}
++})
