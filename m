@@ -1,15 +1,15 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "agarmu" <agarmu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] package: test commit with ai assist label
-Date: Fri, 17 Jul 2026 03:19:02 +0000
-Message-ID: <542801.patch.eb621c5c4827@nixpkgs.nixlore.dev>
-In-Reply-To: <542801@nixpkgs.nixlore.dev>
-References: <542801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: fix build on Darwin
+Date: Fri, 17 Jul 2026 03:23:46 +0000
+Message-ID: <542800.c4998668163@nixpkgs.nixlore.dev>
+In-Reply-To: <542800@nixpkgs.nixlore.dev>
+References: <542800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542801/commits/eb621c5c482750f236418313399497e6e03eacbd
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542800#issuecomment-4998668163
+X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: model:harness
+Ahh I just saw #536365 got merged. I'll just close this for now since that should fix things once it gets into unstable.
