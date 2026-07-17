@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xgsvs" <0xgsvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-unwrapped: 1.0.0.85 -> 1.0.0.87
-Date: Fri, 17 Jul 2026 02:36:51 +0000
-Message-ID: <542791.patch.db5479873095@nixpkgs.nixlore.dev>
-In-Reply-To: <542791@nixpkgs.nixlore.dev>
-References: <542791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.7.5 -> 2026.7.8
+Date: Fri, 17 Jul 2026 02:38:57 +0000
+Message-ID: <542688.c4998448346@nixpkgs.nixlore.dev>
+In-Reply-To: <542688@nixpkgs.nixlore.dev>
+References: <542688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542791/commits/db5479873095f4d155aa2aeac720be87ff8d1593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542688#issuecomment-4998448346
+X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/steam-unwrapped/package.nix b/pkgs/by-name/st/steam-unwrapped/package.nix
-index d654ba61f9b5..d64457af38db 100644
---- a/pkgs/by-name/st/steam-unwrapped/package.nix
-+++ b/pkgs/by-name/st/steam-unwrapped/package.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "steam-unwrapped";
--  version = "1.0.0.85";
-+  version = "1.0.0.87";
- 
-   src = fetchurl {
-     # use archive url so the tarball doesn't 404 on a new release
-     url = "https://repo.steampowered.com/steam/archive/stable/steam_${finalAttrs.version}.tar.gz";
--    hash = "sha256-fy03Si+0E87VuBJRUUViGdkYolWHK0u3cBbLzPOLt/E=";
-+    hash = "sha256-ZJN10vk3f4AJqvPi/wmXgEHrkRSJfZxaOIbx2C4nuh8=";
-   };
- 
-   patches = [
+@Br1ght0ne oh I apologise i was testing nixpkgs-review-gh (i just lernt about it) I don't know what went wrong in that need to check but the 2nd review was from my own hardware.
