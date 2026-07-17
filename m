@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amber-lang: 0.5.1-alpha -> 0.6.0-alpha
-Date: Wed, 15 Jul 2026 14:17:06 +0000
-Message-ID: <524518.merged.1784125026@nixpkgs.nixlore.dev>
-In-Reply-To: <524518@nixpkgs.nixlore.dev>
-References: <524518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: 0.7.2 -> 0.7.5
+Date: Fri, 17 Jul 2026 08:03:34 +0000
+Message-ID: <524469.c5000465440@nixpkgs.nixlore.dev>
+In-Reply-To: <524469@nixpkgs.nixlore.dev>
+References: <524469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524518
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524469#issuecomment-5000465440
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9770f9c6f9690ddb152b3bec6de1a25507831eb5.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/528176
