@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmbd: 0.14.0 -> 0.14.1
-Date: Fri, 17 Jul 2026 14:17:48 +0000
-Message-ID: <542966.patch.dc6bb626a1b0@nixpkgs.nixlore.dev>
-In-Reply-To: <542966@nixpkgs.nixlore.dev>
-References: <542966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: fix crash and unbreak default-python build
+Date: Fri, 17 Jul 2026 14:18:01 +0000
+Message-ID: <542747.r4723466325@nixpkgs.nixlore.dev>
+In-Reply-To: <542747@nixpkgs.nixlore.dev>
+References: <542747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542966/commits/dc6bb626a1b099b90444ca684942c63cfec7bd6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542747#pullrequestreview-4723466325
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmbd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libmbd/package.nix b/pkgs/by-name/li/libmbd/package.nix
-index bf8233412d77..8e44c7b05f9b 100644
---- a/pkgs/by-name/li/libmbd/package.nix
-+++ b/pkgs/by-name/li/libmbd/package.nix
-@@ -15,13 +15,13 @@ assert !lapack.isILP64;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libMBD";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "libmbd";
-     repo = "libMBD";
-     rev = finalAttrs.version;
--    hash = "sha256-ra5nPH7wTlATHWM1QiMZ43P9q9wDfV9CUhm7T0nj3kk=";
-+    hash = "sha256-pWwb7T9zJ6XOUAvKYqcbE/X5y9RFlfsLR2Nvq0Nq2dE=";
-   };
- 
-   preConfigure = ''
+Tested in production using:
+
+```nix
+    # flake.nix
+    inputs.fixed-mautrix-telegram = {
+      url = "github:luochen1990/nixpkgs/mautrix-telegram-importlib-resources?dir=pkgs/by-name/ma/mautrix-telegram";
+      flake = false;
+    };
+```
+
+```
+  # configuration.nix
+  services.mautrix-telegram = {
+       package = pkgs.callPackage "${flakes.fixed-mautrix-telegram}/package.nix" { };
+```
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
