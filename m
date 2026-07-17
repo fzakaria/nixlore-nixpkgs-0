@@ -1,12 +1,12 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.msgfy: init at 0.2.1
-Date: Fri, 17 Jul 2026 10:48:32 +0000
-Message-ID: <542909.patch.a2a8151bab8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.retryrequests: init at 0.2.0
+Date: Fri, 17 Jul 2026 10:48:33 +0000
+Message-ID: <542909.patch.fafde094c109@nixpkgs.nixlore.dev>
 In-Reply-To: <542909@nixpkgs.nixlore.dev>
 References: <542909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/a2a8151bab8d28527c81e423d1b48582a1cce9ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/fafde094c10914b2ea1b5a693949cffda9f92e53
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,60 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: opencode <opencode/deepseek-v4-flash-free>
 ---
- .../python-modules/msgfy/default.nix          | 33 +++++++++++++++++++
+ .../python-modules/retryrequests/default.nix  | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/msgfy/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/retryrequests/default.nix
 
-diff --git a/pkgs/development/python-modules/msgfy/default.nix b/pkgs/development/python-modules/msgfy/default.nix
+diff --git a/pkgs/development/python-modules/retryrequests/default.nix b/pkgs/development/python-modules/retryrequests/default.nix
 new file mode 100644
-index 000000000000..4ee54fbe7705
+index 000000000000..b7845225f9ac
 --- /dev/null
-+++ b/pkgs/development/python-modules/msgfy/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/retryrequests/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  requests,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "msgfy";
-+  version = "0.2.1";
++  pname = "retryrequests";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "thombashi";
-+    repo = "msgfy";
++    repo = "retryrequests";
 +    tag = "v${version}";
-+    hash = "sha256-wTUq44gx4lMwL5txg6/bCWIULPEFm8B/oUxkZIFb8JE=";
++    hash = "sha256-bla17VebkQlga6K+yGAd+XUxXz0Oh4Kem4i6tq29QxQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  # msgfy has no runtime dependencies
++  dependencies = [ requests ];
 +
-+  pythonImportsCheck = [ "msgfy" ];
++  pythonImportsCheck = [ "retryrequests" ];
 +
 +  meta = {
-+    description = "Python library to convert exception objects to messages";
-+    homepage = "https://github.com/thombashi/msgfy";
-+    changelog = "https://github.com/thombashi/msgfy/releases/tag/v${version}";
++    description = "Python library that extends requests to retry on failures";
++    homepage = "https://github.com/thombashi/retryrequests";
++    changelog = "https://github.com/thombashi/retryrequests/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yajo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e7fd0811c60..dadb21dc45eb 100644
+index dadb21dc45eb..4321bb8f2c94 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11569,6 +11569,8 @@ self: super: with self; {
+@@ -18583,6 +18583,8 @@ self: super: with self; {
  
-   msg-parser = callPackage ../development/python-modules/msg-parser { };
+   retrying = callPackage ../development/python-modules/retrying { };
  
-+  msgfy = callPackage ../development/python-modules/msgfy { };
++  retryrequests = callPackage ../development/python-modules/retryrequests { };
 +
-   msgpack = callPackage ../development/python-modules/msgpack { };
+   returns = callPackage ../development/python-modules/returns { };
  
-   msgpack-numpy = callPackage ../development/python-modules/msgpack-numpy { };
+   reusables = callPackage ../development/python-modules/reusables { };
