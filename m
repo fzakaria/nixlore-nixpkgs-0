@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] torrserver: 142 -> 142.1
-Date: Fri, 17 Jul 2026 18:51:55 +0000
-Message-ID: <543022.patch.4feedf4759a8@nixpkgs.nixlore.dev>
-In-Reply-To: <543022@nixpkgs.nixlore.dev>
-References: <543022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vesktop: migrate from electron_40 to electron_42
+Date: Fri, 17 Jul 2026 18:52:38 +0000
+Message-ID: <543023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543022/commits/4feedf4759a8d0f2aca0993378aee871bbd2f078
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/torrserver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542528.
 
-diff --git a/pkgs/by-name/to/torrserver/package.nix b/pkgs/by-name/to/torrserver/package.nix
-index 8c949fbe425b..c763d55d531e 100644
---- a/pkgs/by-name/to/torrserver/package.nix
-+++ b/pkgs/by-name/to/torrserver/package.nix
-@@ -7,15 +7,15 @@
- }:
- buildGo126Module rec {
-   pname = "torrserver";
--  version = "142";
-+  version = "142.1";
- 
-   src = fetchFromGitHub {
-     owner = "YouROK";
-     repo = "TorrServer";
-     tag = "MatriX.${version}";
--    sha256 = "sha256-bAnnDbrKYfU3WdjwIW4GGDST4S13KIhGNoQQtI27UaQ=";
-+    sha256 = "sha256-/CNY1wQxEs3rzHx04s1LWVNnN10JmiLjh48WBo2nid8=";
-   };
--  vendorHash = "sha256-B5BAmdFuLWDkbp/lehFziyHXcMPIAgNySgTPv9Nv680=";
-+  vendorHash = "sha256-M9rI/AU5ZWJre8B92OoGZZBd1C3bc4R8+r0SYAgY/C4=";
- 
-   modRoot = "server";
-   subPackages = [ "cmd" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543023
+base-commit: 0071366debccca5194e1add4be0f1c225d5de296
