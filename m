@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: support aarch64-linux
-Date: Fri, 17 Jul 2026 09:43:49 +0000
-Message-ID: <542427.r4721434206@nixpkgs.nixlore.dev>
-In-Reply-To: <542427@nixpkgs.nixlore.dev>
-References: <542427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipu7: init
+Date: Fri, 17 Jul 2026 10:08:46 +0000
+Message-ID: <542085.c5001911366@nixpkgs.nixlore.dev>
+In-Reply-To: <542085@nixpkgs.nixlore.dev>
+References: <542085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542427#pullrequestreview-4721434206
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085#issuecomment-5001911366
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GUI opens (I tested it by building the binary on an aarch64-linux machine and using `ssh -Y` from an x86_64-linux machine to forwards the X11 session, I don't have a graphical session on aarch64-linux).
-
-Diff seems good, please rebase.
+Works fine on ThinkPad X1 2-in-1 Gen 10 (ipu7, sensor ov08x40), test on https://mozilla.github.io/webrtc-landing/gum_test.html (Chromium 150).
