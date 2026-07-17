@@ -1,15 +1,17 @@
-From: "cpick" <cpick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: drawterm
-Date: Fri, 17 Jul 2026 14:14:25 +0000
-Message-ID: <542252.c5004174996@nixpkgs.nixlore.dev>
-In-Reply-To: <542252@nixpkgs.nixlore.dev>
-References: <542252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau-lsp: 1.68.1 -> 1.69.0
+Date: Fri, 17 Jul 2026 14:17:06 +0000
+Message-ID: <542547.r4723459497@nixpkgs.nixlore.dev>
+In-Reply-To: <542547@nixpkgs.nixlore.dev>
+References: <542547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542252#issuecomment-5004174996
-X-GitHub-Login: cpick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542547#pullrequestreview-4723459497
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly related to https://github.com/NixOS/nixpkgs/pull/536365 (I found this issue when looking into a similar looking link failure when building `cargo-watch` on aarch64-darwin, found https://github.com/nixos/nixpkgs/issues/540450 which led to that pull request).
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
