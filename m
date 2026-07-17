@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "craigfurman" <craigfurman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] firefox-beta-unwrapped: 152.0b10 -> 153.0b13; firefox-devedition-unwrapped: 152.0b1 -> 153.0b13
-Date: Fri, 17 Jul 2026 10:35:12 +0000
-Message-ID: <541193.c5002216798@nixpkgs.nixlore.dev>
-In-Reply-To: <541193@nixpkgs.nixlore.dev>
-References: <541193@nixpkgs.nixlore.dev>
+Subject: Re: virtualisation.containers: generated registries.conf uses deprecated v1 format, incompatible with Buildah 1.44
+Date: Fri, 17 Jul 2026 14:30:31 +0000
+Message-ID: <541378.c5004318195@nixpkgs.nixlore.dev>
+In-Reply-To: <541378@nixpkgs.nixlore.dev>
+References: <541378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541193#issuecomment-5002216798
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541378#issuecomment-5004318195
+X-GitHub-Login: craigfurman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's there now.  I suppose you need to rebase?  (I see some conflict)  And perhaps additionally pick #537915 into the same PR as well?
+Skopeo v1.23.0 emits an identical error, very possibly coming from the same shared library that buildah uses, but I haven't checked that.
