@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotter: 0.13.4 -> 0.13.5
-Date: Fri, 17 Jul 2026 09:50:49 +0000
-Message-ID: <542896.patch.1f3fb1a2ba51@nixpkgs.nixlore.dev>
-In-Reply-To: <542896@nixpkgs.nixlore.dev>
-References: <542896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.4.3 -> 0.4.4
+Date: Fri, 17 Jul 2026 09:51:12 +0000
+Message-ID: <542814.c5001733872@nixpkgs.nixlore.dev>
+In-Reply-To: <542814@nixpkgs.nixlore.dev>
+References: <542814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542896/commits/1f3fb1a2ba518419021f4ac58be20d7dffe94b69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542814#issuecomment-5001733872
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dotter/package.nix b/pkgs/by-name/do/dotter/package.nix
-index f99741bb48f6..58c4798435a5 100644
---- a/pkgs/by-name/do/dotter/package.nix
-+++ b/pkgs/by-name/do/dotter/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dotter";
--  version = "0.13.4";
-+  version = "0.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "SuperCuber";
-     repo = "dotter";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cxabaCxbwP2YbnG2XfmVJWFTw9LGO0D1dlLy6fuux+M=";
-+    hash = "sha256-xA/6j+wMTPx9p4aOHaqixlzUZcqgRazfJ1PwKaByTrw=";
-   };
- 
--  cargoHash = "sha256-KLU+4CYqTKEH8wuvinVS0Zs+nFgOer2ho8LXnLDNVKY=";
-+  cargoHash = "sha256-0yBuaTwP2IxZjRzC8jMhZ8eNDdFHKyJjSP0ZH15F3LI=";
- 
-   nativeCheckInputs = [
-     which
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542814`
+Commit: `5c485513ee1d4bcfa7ecfd6564a17d3633afc7fa`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fresh-editor
