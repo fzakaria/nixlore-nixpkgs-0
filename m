@@ -1,45 +1,53 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minizinc: use default gecode
-Date: Fri, 17 Jul 2026 08:59:56 +0000
-Message-ID: <542860.patch.ad0d10ea6e0d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_gecode:_6.3.0_=E2=86=92_6.4.0?=
+Date: Fri, 17 Jul 2026 08:59:57 +0000
+Message-ID: <542860.patch.c79cf74bd25b@nixpkgs.nixlore.dev>
 In-Reply-To: <542860@nixpkgs.nixlore.dev>
 References: <542860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542860/commits/ad0d10ea6e0d786815ca17200ba56bdbce5656cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542860/commits/c79cf74bd25be6aa6e6fb4a31dfdddd1d4564a1e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/minizinc/package.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+ pkgs/by-name/ge/gecode/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/minizinc/package.nix b/pkgs/by-name/mi/minizinc/package.nix
-index 4747ebe471fa..22ed68a2228d 100644
---- a/pkgs/by-name/mi/minizinc/package.nix
-+++ b/pkgs/by-name/mi/minizinc/package.nix
-@@ -13,22 +13,6 @@
-   zlib,
- }:
+diff --git a/pkgs/by-name/ge/gecode/package.nix b/pkgs/by-name/ge/gecode/package.nix
+index 78fa99afcb21..d325f2501a3f 100644
+--- a/pkgs/by-name/ge/gecode/package.nix
++++ b/pkgs/by-name/ge/gecode/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   bison,
++  cmake,
+   flex,
+   perl,
+   gmp,
+@@ -13,19 +14,20 @@
  
--let
--  gecode_6_3_0 = gecode.overrideAttrs (_: {
--    version = "6.3.0";
--    src = fetchFromGitHub {
--      owner = "gecode";
--      repo = "gecode";
--      rev = "f7f0d7c273d6844698f01cec8229ebe0b66a016a";
--      hash = "sha256-skf2JEtNkRqEwfHb44WjDGedSygxVuqUixskTozi/5k=";
--    };
--    patches = [ ];
--  });
--in
--let
--  gecode = gecode_6_3_0;
--in
--
  stdenv.mkDerivation (finalAttrs: {
-   pname = "minizinc";
-   version = "2.9.7";
+   pname = "gecode";
+-  version = "6.3.0";
++  version = "6.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Gecode";
+     repo = "gecode";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-i1geBYMO+edZJekKe/zO+kkgd/S4jSiSZnDLfSRlXwc=";
++    hash = "sha256-WhMN7QC+VQfvHUV1LLaW7I7fG++/fznh1ZDUY/Q8zD8=";
+   };
+ 
+   enableParallelBuilding = true;
+   dontWrapQtApps = true;
+   nativeBuildInputs = [
+     bison
++    cmake
+     flex
+   ];
+   buildInputs = [
