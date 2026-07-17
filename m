@@ -1,43 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.27.1 -> 3.29.0
-Date: Fri, 17 Jul 2026 06:54:14 +0000
-Message-ID: <542834.patch.78ee5ed2d29e@nixpkgs.nixlore.dev>
-In-Reply-To: <542834@nixpkgs.nixlore.dev>
-References: <542834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.41.0-unstable-2026-07-06 -> 0.44.0
+Date: Fri, 17 Jul 2026 06:54:15 +0000
+Message-ID: <542826.c4999890430@nixpkgs.nixlore.dev>
+In-Reply-To: <542826@nixpkgs.nixlore.dev>
+References: <542826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542834/commits/78ee5ed2d29e3ca43bdc4ff6bb1815cad92ae942
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542826#issuecomment-4999890430
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FreeRDP/FreeRDP/compare/3.27.1...3.29.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.28.0
-Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.29.0
-(cherry picked from commit 7bbb33f48c390831fcfeffb981f5a55ff9aca95a)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542826 --additional-package emacs.pkgs.ghostel`
+Commit: `04603aa3774665b84dde7fde365407faf8df14f4`
+
 ---
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 0c702c87a2d6..ec44e94242d8 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -70,13 +70,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.27.1";
-+  version = "3.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-4U3QC1hka+qTQ0F7GqKPiMVwkkFeJvbjNtom5A7V/Sg=";
-+    hash = "sha256-LTRV1vRTMR8015iFXZIEjz6ApN5kg1+T2nGZWJ873zY=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.ghostel
