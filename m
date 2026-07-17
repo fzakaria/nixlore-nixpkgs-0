@@ -1,27 +1,46 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidianPlugins & obsidianThemes: init
-Date: Thu, 16 Jul 2026 14:28:45 +0000
-Message-ID: <512118.c4993063529@nixpkgs.nixlore.dev>
-In-Reply-To: <512118@nixpkgs.nixlore.dev>
-References: <512118@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nanomq:_0.24.11_=E2=86=92_0.25.6?=
+Date: Fri, 17 Jul 2026 09:47:37 +0000
+Message-ID: <512491.c5001694547@nixpkgs.nixlore.dev>
+In-Reply-To: <512491@nixpkgs.nixlore.dev>
+References: <512491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512118#issuecomment-4993063529
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512491#issuecomment-5001694547
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i think it'd be better to first have a working version in a separate flake or the nur. if it works fine and there is enough interest, we can still integrate it into nixpkgs at a later date
-> 
-> would love to have some other maintainer opinions though
+## :white_check_mark: `nixpkgs-review` result
 
-I was just about to start packaging the Obsidian plugins I use, for several reasons:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-- Home Manager already supports providing plugin packages, both [as defaults](https://nix-community.github.io/home-manager/options/home-manager/programs/obsidian.html#opt-programs.obsidian.defaultSettings.communityPlugins._.pkg) and [per vault](https://nix-community.github.io/home-manager/options/home-manager/programs/obsidian.html#opt-programs.obsidian.vaults._name_.settings.communityPlugins._.pkg).
-- This will ensure that updates arrive at my machines a little after release, giving the community a chance to detect any supply chain issues. Remembering to manually update plugins on each machine separately would be an error-prone chore by comparison.
-- Since all my machines are deployed using deploy-rs, the odds of ever having incompatible plugin versions on different machines becomes near zero.
-- Downgrades become much easier to do and manage.
-- Any vulnerability scanning done in nixpkgs would lessen the burden on end users.
+Command: `nixpkgs-review pr 512491`
+Commit: [`3ab34c6e311300eda7e8ba7683ffa60381ccf471`](https://github.com/NixOS/nixpkgs/commit/3ab34c6e311300eda7e8ba7683ffa60381ccf471) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ab34c6e311300eda7e8ba7683ffa60381ccf471..pull/512491/head))
+Merge: [`3b8604097164c61babe270c2003a42fd8ca3e92f`](https://github.com/NixOS/nixpkgs/commit/3b8604097164c61babe270c2003a42fd8ca3e92f)
 
-As for why nixpkgs, it's by far the easiest solution for any end users. Even figuring out that there's a repo for this sort of thing is a chore compared to [searching nixpkgs](https://search.nixos.org/packages?channel=unstable&query=obsidian). And if some plugins end up not being maintained in nixpkgs I expect that would be dealt with in a timely manner, as opposed to trusting a third party repo with no such processes in place.
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/29570681601/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- nanomq
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nanomq
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nanomq
