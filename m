@@ -1,24 +1,15 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.fraq: add missing deps
-Date: Fri, 17 Jul 2026 22:48:10 +0000
-Message-ID: <542774.rc3606704222@nixpkgs.nixlore.dev>
-In-Reply-To: <542774.patch.5cfa10e0faed@nixpkgs.nixlore.dev>
-References: <542774@nixpkgs.nixlore.dev> <542774.patch.5cfa10e0faed@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 22:48:15 +0000
+Message-ID: <542774.r4726677645@nixpkgs.nixlore.dev>
+In-Reply-To: <542774@nixpkgs.nixlore.dev>
+References: <542774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542774#discussion_r3606704222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542774#pullrequestreview-4726677645
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1248,6 +1249,10 @@ let
->      ];
->      flowWorkspace = [ pkgs.zlib.dev ];
->      frailtyMMpen = [ pkgs.gsl ];
-> +    fraq = with pkgs; [
-> +      zlib.dev
-> +      zstd.dev
-
-dev is not needed
+Changes requested.
