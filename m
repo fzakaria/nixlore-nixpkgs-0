@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.boschshcpy: 0.4.8 -> 0.4.12
-Date: Fri, 17 Jul 2026 07:50:48 +0000
-Message-ID: <541398.merged.1784274648@nixpkgs.nixlore.dev>
-In-Reply-To: <541398@nixpkgs.nixlore.dev>
-References: <541398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-cli: 0.14.5 -> 0.14.6 (and add update script)
+Date: Fri, 17 Jul 2026 08:24:15 +0000
+Message-ID: <541476.c5000669591@nixpkgs.nixlore.dev>
+In-Reply-To: <541476@nixpkgs.nixlore.dev>
+References: <541476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541398
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541476#issuecomment-5000669591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 621ae0af5c4b3c5dfacb908045aa9b4a516af53a.
+Successfully created backport PR for `release-26.05`:
+- #542854
