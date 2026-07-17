@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.21.11 -> 1.21.12
-Date: Fri, 17 Jul 2026 14:42:59 +0000
-Message-ID: <542707.merged.1784299379@nixpkgs.nixlore.dev>
-In-Reply-To: <542707@nixpkgs.nixlore.dev>
-References: <542707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2026-07-02 -> 0-unstable-2026-07-15
+Date: Fri, 17 Jul 2026 14:43:32 +0000
+Message-ID: <542712.merged.1784299412@nixpkgs.nixlore.dev>
+In-Reply-To: <542712@nixpkgs.nixlore.dev>
+References: <542712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542712
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bc4a5b2f12a6d10bac9616a629b086036b6a5bf.
+Merged into master as 090e5756dd4d00f016bbf2e43523b63d2d2f2de4.
