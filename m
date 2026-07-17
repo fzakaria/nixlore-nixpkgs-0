@@ -1,47 +1,27 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakapi: 2.17.4 -> 2.17.5
-Date: Fri, 17 Jul 2026 19:03:03 +0000
-Message-ID: <543027.patch.bb16c4d7a8f3@nixpkgs.nixlore.dev>
-In-Reply-To: <543027@nixpkgs.nixlore.dev>
-References: <543027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npc: init at 1.0.0
+Date: Fri, 17 Jul 2026 19:09:52 +0000
+Message-ID: <543008.rc3605553326@nixpkgs.nixlore.dev>
+In-Reply-To: <543008.rc3605174005@nixpkgs.nixlore.dev>
+References: <543008@nixpkgs.nixlore.dev> <543008.rc3605174005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543027/commits/bb16c4d7a8f380e68faa9534384069de035a8d5c
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#discussion_r3605553326
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/muety/wakapi/compare/2.17.4...2.17.5
+> diff --git a/pkgs/by-name/np/npc/package.nix b/pkgs/by-name/np/npc/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-qtm3Sdn8V5if0UPYTXlJiCiti+LQFXzZ6PbB9YS85tI=";
+> +  };
+> +
+> +  cargoHash = "sha256-QW4CaseTLYNvOiMC4DctFnTfXaww/uXFd+zIpLrKbJ0=";
+> +
+> +  env = {
+> +    NPC_REV = finalAttrs.src.rev;
+> +    GIT_BIN = lib.getExe git;
 
-Changelog: https://github.com/muety/wakapi/releases/tag/2.17.5
----
- pkgs/by-name/wa/wakapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wakapi/package.nix b/pkgs/by-name/wa/wakapi/package.nix
-index 9865b221b41f..943b967335ca 100644
---- a/pkgs/by-name/wa/wakapi/package.nix
-+++ b/pkgs/by-name/wa/wakapi/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
- }:
- let
--  version = "2.17.4";
-+  version = "2.17.5";
- in
- buildGoLatestModule {
-   pname = "wakapi";
-@@ -16,10 +16,10 @@ buildGoLatestModule {
-     owner = "muety";
-     repo = "wakapi";
-     tag = version;
--    hash = "sha256-pcKHDZH8CvRpKPaLyWPsHx7/U50xEq8JzbnEQG/9uYI=";
-+    hash = "sha256-CQliu0fPg1k28sL6lhgoXh1GEVM3dBXl6rN0yvHpA2U=";
-   };
- 
--  vendorHash = "sha256-bXIbHSclJ61D3u1+nXEIRhzw611uosnnXWqT9boDMP0=";
-+  vendorHash = "sha256-kA+XeHU7XalQ2xnUfaZcvRAwHDF1hSPUGNXQ7e9y31M=";
- 
-   # Not a go module required by the project, contains development utilities
-   excludedPackages = [ "scripts" ];
+Yep, that was 50 runs without reproducing the bug with git v2.54.0! I'll test with v2.49 now, just to be sure it's not an environmental issue...
