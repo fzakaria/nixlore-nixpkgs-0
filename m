@@ -1,19 +1,24 @@
-From: "siliconwitch" <siliconwitch@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] battui: init at 0.3.0
-Date: Fri, 17 Jul 2026 08:17:05 +0000
-Message-ID: <542584.c5000599807@nixpkgs.nixlore.dev>
-In-Reply-To: <542584@nixpkgs.nixlore.dev>
-References: <542584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] tack: init at 1.0.0; init module
+Date: Fri, 17 Jul 2026 08:20:30 +0000
+Message-ID: <542852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542584#issuecomment-5000599807
-X-GitHub-Login: siliconwitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair point and thanks for the link. battui is brand new so there's no user base I can point to yet.
+Bot-based backport to `release-26.05`, triggered by a label in #533815.
 
-On the other criteria it should hold up. Complete and working for what it does, MIT licensed, tagged releases and upstream I'd be maintaining the package long-term. I've also packaged it for the AUR (though I realize self-publishing there doesn't demonstrate demand)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Happy to close this and come back when the project has picked up real users. Nix users can install it from the repo's flake in the meantime. If there's a rough bar you'd suggest before resubmitting, feel free to let me know
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542852
+base-commit: 525190e19570dad126c8ef3b8a43dad8f7ffb9a7
