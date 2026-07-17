@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.42.0 -> 1.44.0
-Date: Fri, 17 Jul 2026 17:19:33 +0000
-Message-ID: <542620.c5005716183@nixpkgs.nixlore.dev>
-In-Reply-To: <542620@nixpkgs.nixlore.dev>
-References: <542620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rancher: 2.14.1 -> 2.14.2
+Date: Fri, 17 Jul 2026 17:19:36 +0000
+Message-ID: <542981.merged.1784308776@nixpkgs.nixlore.dev>
+In-Reply-To: <542981@nixpkgs.nixlore.dev>
+References: <542981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542620#issuecomment-5005716183
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542981
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi, there's also #541682 with a different preCheck
+Merged into release-26.05 as 0071366debccca5194e1add4be0f1c225d5de296.
