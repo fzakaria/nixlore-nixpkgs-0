@@ -1,34 +1,79 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "kkflt" <kkflt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npc: init at 1.0.0
-Date: Fri, 17 Jul 2026 18:13:28 +0000
-Message-ID: <543008.c5006163155@nixpkgs.nixlore.dev>
-In-Reply-To: <543008@nixpkgs.nixlore.dev>
-References: <543008@nixpkgs.nixlore.dev>
+Subject: orca-slicer: crashes on startup
+Date: Fri, 17 Jul 2026 18:16:07 +0000
+Message-ID: <543013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#issuecomment-5006163155
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013
+X-GitHub-Login: kkflt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 543008`
-Commit: `05c990188cc3ac8e1781e14fab5482a295e51a83`
+### Describe the bug
+
+The first launch worked fine, after that it just crashes, removing my config seems to "fix" the issue
+
+### Steps to reproduce
+
+```sh
+$ orca-slicer 
+free(): invalid size
+```
+
+### Expected behaviour
+
+orca-slicer runs without problems
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.38, NixOS, 26.11 (Zokor), 26.11.20260715.753cc8a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/7hlsbdxjq2mgczhlipabzn52sarzx0yd-source`
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- npc
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- npc
+GitHub: https://github.com/NixOS/nixpkgs/issues/543013
