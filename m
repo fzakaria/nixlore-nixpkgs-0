@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: 2.9.8 -> 2.9.9
-Date: Fri, 17 Jul 2026 20:31:35 +0000
-Message-ID: <543046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: 2.9.8 -> 2.9.9
+Date: Fri, 17 Jul 2026 20:31:36 +0000
+Message-ID: <543046.patch.0d161896ee31@nixpkgs.nixlore.dev>
+In-Reply-To: <543046@nixpkgs.nixlore.dev>
+References: <543046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543046/commits/0d161896ee31515709e849b0f1509398de9a70e2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,72 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/music-assistant/server/compare/2.9.8...2.9.9
 
 Changelog: https://github.com/music-assistant/server/releases/tag/2.9.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543046
-base-commit: 4320813176c106f42f16a8736d588b7ad8669052
+ pkgs/by-name/mu/music-assistant/package.nix   | 10 ++++++----
+ pkgs/by-name/mu/music-assistant/providers.nix |  2 +-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index 508c6154dcee..c9bf314d2e64 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -16,10 +16,10 @@ let
+       music-assistant-frontend = prev.callPackage ./frontend.nix { };
+ 
+       music-assistant-models = final.music-assistant-models.overridePythonAttrs (oldAttrs: {
+-        version = "1.1.129";
++        version = "1.1.129.post1";
+ 
+         src = oldAttrs.src.override {
+-          hash = "sha256-6gVHlFTt/bsj4nUGPS6HDUQ7zczpfos75U6l4Yk9W6k=";
++          hash = "sha256-86BmUmduNcSbEHxK+/he78b5fAM/XBhnNEc28Uv74GI=";
+         };
+       });
+     }
+@@ -40,7 +40,7 @@ assert
+ 
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "music-assistant";
+-  version = "2.9.8";
++  version = "2.9.9";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -48,7 +48,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     owner = "music-assistant";
+     repo = "server";
+     tag = finalAttrs.version;
+-    hash = "sha256-Zk9jgcGwksMQo45qzzlE2Dqw1IQr0rsBkzMnFHTdl1U=";
++    hash = "sha256-ooe+QW+7S5LCgpin5/2g4L8+UDtr4TGZRpeR5F/tqZo=";
+   };
+ 
+   patches = [
+@@ -203,6 +203,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+       "snapcast"
+       "sonic_analysis"
+       "sonic_similarity"
++      "sonos_s1"
+       "tidal"
+       "wiim"
+       "ytmusic"
+@@ -227,6 +228,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     "tests/providers/kion_music"
+     "tests/providers/nicovideo"
+     "tests/providers/qqmusic"
++    "tests/providers/siriusxm"
+     "tests/providers/yandex_music"
+     "tests/providers/yandex_ynison"
+     "tests/providers/zvuk_music"
+diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+index da5c0fc054f9..9ac2b0a5ec6f 100644
+--- a/pkgs/by-name/mu/music-assistant/providers.nix
++++ b/pkgs/by-name/mu/music-assistant/providers.nix
+@@ -1,7 +1,7 @@
+ # Do not edit manually, run ./update-providers.py
+ 
+ {
+-  version = "2.9.8";
++  version = "2.9.9";
+   builtins = [
+     "builtin"
+     "coverartarchive"
