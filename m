@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: fix icaroot passthru
+Subject: Re: [PATCH 0/1] osmo-hlr: 1.9.2 -> 1.9.3
 Date: Fri, 17 Jul 2026 21:12:11 +0000
-Message-ID: <542713.merged.1784322731@nixpkgs.nixlore.dev>
-In-Reply-To: <542713@nixpkgs.nixlore.dev>
-References: <542713@nixpkgs.nixlore.dev>
+Message-ID: <542933.merged.1784322731@nixpkgs.nixlore.dev>
+In-Reply-To: <542933@nixpkgs.nixlore.dev>
+References: <542933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542713
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542933
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d7652f2c64ff59cee8ea66e3254e6c403c6f2a2.
+Merged into master as 6afe54e28013a29d2ba57b23c7be17d627781b4d.
