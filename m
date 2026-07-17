@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.15.7 -> 0.15.11
-Date: Fri, 17 Jul 2026 21:31:12 +0000
-Message-ID: <542544.c5007644769@nixpkgs.nixlore.dev>
-In-Reply-To: <542544@nixpkgs.nixlore.dev>
-References: <542544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioredis: migrate to pyproject
+Date: Fri, 17 Jul 2026 22:06:55 +0000
+Message-ID: <542072.c5007928233@nixpkgs.nixlore.dev>
+In-Reply-To: <542072@nixpkgs.nixlore.dev>
+References: <542072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542544#issuecomment-5007644769
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542072#issuecomment-5007928233
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543059
+@MiniHarinn Yeah i noticed that, we should investigate them to see whether there is alternative paths for them
