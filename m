@@ -1,79 +1,15 @@
-From: "kkflt" <kkflt@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: orca-slicer: crashes on startup
-Date: Fri, 17 Jul 2026 18:16:07 +0000
-Message-ID: <543013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kate: split KWrite into a separate output
+Date: Fri, 17 Jul 2026 18:16:22 +0000
+Message-ID: <543007.c5006193737@nixpkgs.nixlore.dev>
+In-Reply-To: <543007@nixpkgs.nixlore.dev>
+References: <543007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013
-X-GitHub-Login: kkflt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543007#issuecomment-5006193737
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Describe the bug
-
-The first launch worked fine, after that it just crashes, removing my config seems to "fix" the issue
-
-### Steps to reproduce
-
-```sh
-$ orca-slicer 
-free(): invalid size
-```
-
-### Expected behaviour
-
-orca-slicer runs without problems
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.38, NixOS, 26.11 (Zokor), 26.11.20260715.753cc8a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/7hlsbdxjq2mgczhlipabzn52sarzx0yd-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/543013
+The maintainability objection to that PR was that it patched generated files that get overwritten on the next KDE gear bump. Here, it is is a hand written derivation and the split is a proper additional output so that does not apply
