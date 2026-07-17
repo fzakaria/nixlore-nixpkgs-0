@@ -1,55 +1,41 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Speechd: add pipewire as audio output method
-Date: Fri, 17 Jul 2026 19:50:02 +0000
-Message-ID: <543036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] speechd: add version test
+Date: Fri, 17 Jul 2026 19:50:03 +0000
+Message-ID: <543036.patch.a159ec1adeff@nixpkgs.nixlore.dev>
+In-Reply-To: <543036@nixpkgs.nixlore.dev>
+References: <543036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543036/commits/a159ec1adeffd6ec0b438575151aba61dad4a249
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-### Speechd
-I modified the speechd package to
-- Add version test
-- Updated the `substituteInPlace` to use `replace-fail`
-- Changed to fetchFromGitHub and added a updatescript
-- Added `__structuredAttrs` and `strictDeps`
-- Add Pipewire as and audio output module
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543036
-base-commit: 6a00cf9029cbfb4ba81186c1443322374e9a023b
+ pkgs/by-name/sp/speechd/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+index e63b5db36d92..faa0346e0f72 100644
+--- a/pkgs/by-name/sp/speechd/package.nix
++++ b/pkgs/by-name/sp/speechd/package.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   fetchurl,
+   fetchpatch,
++  testers,
+   python3Packages,
+   gettext,
+   itstool,
+@@ -152,6 +153,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++  };
++
+   meta = {
+     description =
+       "Common interface to speech synthesis" + lib.optionalString libsOnly " - client libraries only";
