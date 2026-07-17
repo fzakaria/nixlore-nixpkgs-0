@@ -1,51 +1,38 @@
-From: "alorans" <alorans@users.noreply.github.com>
+From: "Aled Lorans" <143277280+alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-render-docs: fix inline javascript escaping for xhtml
-Date: Fri, 17 Jul 2026 14:23:59 +0000
-Message-ID: <542970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-render-docs: fix escaping of inline javascript
+Date: Fri, 17 Jul 2026 14:24:00 +0000
+Message-ID: <542970.patch.1d95bdfbe772@nixpkgs.nixlore.dev>
+In-Reply-To: <542970@nixpkgs.nixlore.dev>
+References: <542970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542970/commits/1d95bdfbe77231d69f9db531c0bf2ae811d7ce1a
 X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a small bug where the package nixos-render-docs does not properly escape inline javascript that uses && in xhtml. This can cause whole doc pages to stop working. For example, https://github.com/nix-community/plasma-manager/issues/637.
-
-I have tested this locally with the plasma-manager docs and it rendered those correctly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542970
-base-commit: ee85e8c392bdb4df0c2e5aefbfe022a45dc4c3f9
+ .../ni/nixos-render-docs/src/nixos_render_docs/manual.py        | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+index 9177b0ad5202..8e0f289f178f 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+@@ -375,6 +375,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+         # Without this the popover can still be closed by clicking outside of it
+         # It handles auto-closing when the user clicks a href.
+         close_menu_js = """
++            //<![CDATA[
+             document.addEventListener("DOMContentLoaded", () => {
+                 const nav = document.getElementById("manual-toc");
+                 nav?.addEventListener("click", (e) => {
+@@ -383,6 +384,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+                     }
+                 });
+             });
++            //]]>
+         """
+         header_content = ""
+         if self._html_params.header:
