@@ -1,28 +1,19 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tt-smi: 5.3.1 -> 6.0.0
-Date: Fri, 17 Jul 2026 15:38:42 +0000
-Message-ID: <542810.c5004912113@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 15:38:43 +0000
+Message-ID: <542810.r4724062696@nixpkgs.nixlore.dev>
 In-Reply-To: <542810@nixpkgs.nixlore.dev>
 References: <542810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542810#issuecomment-5004912113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542810#pullrequestreview-4724062696
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 542810`
-Commit: `e6ab1a35dae78db38d01cdb74226b108756a8377`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tt-smi
-- tt-system-tools
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
