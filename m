@@ -1,51 +1,47 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rf-protocols: remove dependency on prek
-Date: Fri, 17 Jul 2026 10:06:58 +0000
-Message-ID: <542898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rf-protocols: remove dependency on prek
+Date: Fri, 17 Jul 2026 10:06:59 +0000
+Message-ID: <542898.patch.36077ec8f885@nixpkgs.nixlore.dev>
+In-Reply-To: <542898@nixpkgs.nixlore.dev>
+References: <542898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542898/commits/36077ec8f885d97b4c106c6aa41522884184788b
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prek is a Git hook manager, similar to pre-commit. It's not needed for running the tests. Having prek as a dependency of rf-protocol currently causes prek to have >1000 reverse dependencies via home-assistant, which is undesirable as this requires each prek update to go through a staging cycle, see e.g. https://github.com/NixOS/nixpkgs/pull/539683.
+prek is a Git hook manager, similar to pre-commit. It's not needed for
+running the tests. Having prek as a dependency of rf-protocol causes
+prek to have >1000 reverse dependencies via home-assistant, which is
+undesirable as this requires each prek update to go through a staging
+cycle, see e.g. [1].
 
 `$out` stays the same after this change, minus store path differences.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `python3{13,14}Packages.rf-protocols`
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://github.com/NixOS/nixpkgs/pull/539683
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542898
-base-commit: c0216ed7203281adca541723648b9aadde00ceb4
+ pkgs/development/python-modules/rf-protocols/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rf-protocols/default.nix b/pkgs/development/python-modules/rf-protocols/default.nix
+index 49fc6ce5e5d6..6830639ae52b 100644
+--- a/pkgs/development/python-modules/rf-protocols/default.nix
++++ b/pkgs/development/python-modules/rf-protocols/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  prek,
+   pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -33,7 +32,6 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
+-    prek
+     pytest-asyncio
+     pytestCheckHook
+   ];
