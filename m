@@ -1,15 +1,22 @@
-From: "craigfurman" <craigfurman@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualisation.containers: generated registries.conf uses deprecated v1 format, incompatible with Buildah 1.44
-Date: Fri, 17 Jul 2026 14:30:31 +0000
-Message-ID: <541378.c5004318195@nixpkgs.nixlore.dev>
-In-Reply-To: <541378@nixpkgs.nixlore.dev>
-References: <541378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius: 2.12.1 -> 2.13.0
+Date: Fri, 17 Jul 2026 15:01:41 +0000
+Message-ID: <541413.r4723792949@nixpkgs.nixlore.dev>
+In-Reply-To: <541413@nixpkgs.nixlore.dev>
+References: <541413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541378#issuecomment-5004318195
-X-GitHub-Login: craigfurman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541413#pullrequestreview-4723792949
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skopeo v1.23.0 emits an identical error, very possibly coming from the same shared library that buildah uses, but I haven't checked that.
+Approved.
+
+changelog: https://gitlab.com/filius1/filius/-/blob/v2.13.0/Changelog.md
+diff: https://gitlab.com/filius1/filius/-/compare/v2.12.1...v2.13.0
+
+Changes LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
