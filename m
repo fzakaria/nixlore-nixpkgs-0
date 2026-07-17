@@ -1,27 +1,27 @@
 From: "Ladas552" <me@ladas552.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] norgolith-plugin-sdk: init at 1.1.1
-Date: Fri, 17 Jul 2026 20:28:07 +0000
-Message-ID: <543045.patch.a34d4902af8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] norgolith-mcp: init at 1.1.0
+Date: Fri, 17 Jul 2026 20:28:08 +0000
+Message-ID: <543045.patch.37f92859511f@nixpkgs.nixlore.dev>
 In-Reply-To: <543045@nixpkgs.nixlore.dev>
 References: <543045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543045/commits/a34d4902af8b94f57d0e6b11b843670fe0be95fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543045/commits/37f92859511fb83b619e0a3d50f67261a10dbdcd
 X-GitHub-Login: Ladas552
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../no/norgolith-plugin-sdk/package.nix       | 32 +++++++++++++++++++
+ pkgs/by-name/no/norgolith-mcp/package.nix | 32 +++++++++++++++++++++++
  1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/no/norgolith-plugin-sdk/package.nix
+ create mode 100644 pkgs/by-name/no/norgolith-mcp/package.nix
 
-diff --git a/pkgs/by-name/no/norgolith-plugin-sdk/package.nix b/pkgs/by-name/no/norgolith-plugin-sdk/package.nix
+diff --git a/pkgs/by-name/no/norgolith-mcp/package.nix b/pkgs/by-name/no/norgolith-mcp/package.nix
 new file mode 100644
-index 000000000000..b5fe9dc92375
+index 000000000000..10e25df41328
 --- /dev/null
-+++ b/pkgs/by-name/no/norgolith-plugin-sdk/package.nix
++++ b/pkgs/by-name/no/norgolith-mcp/package.nix
 @@ -0,0 +1,32 @@
 +{
 +  lib,
@@ -30,28 +30,28 @@ index 000000000000..b5fe9dc92375
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "norgolith-plugin-sdk";
-+  version = "1.1.1";
++  pname = "norgolith-mcp";
++  version = "1.1.0";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "norgolith";
 +    repo = "core";
-+    tag = "norgolith-plugin-sdk-v${finalAttrs.version}";
-+    hash = "sha256-jL8Ajv3K70t1eXttqtrm9WoN9QRW6aucK380iJn3ACw=";
++    tag = "norgolith-mcp-v${finalAttrs.version}";
++    hash = "sha256-YaJ+VMtEZksiGvEaDUVrvOxtV/qxTUSQGDLiEBQ8OP8=";
 +  };
 +
-+  cargoHash = "sha256-KhsNCVZAFDWVlxTzkpTdDT6RqE9j+nejTj0botqywvM=";
++  cargoHash = "sha256-dxWsMsOmTS5g8pKLw6Vtv5NyJtrRzkiPlBCq2WPRw/M=";
 +
-+  cargoRoot = "sdk";
-+  buildAndTestSubdir = "sdk";
++  cargoRoot = "norgolith-mcp";
++  buildAndTestSubdir = "norgolith-mcp";
 +
 +  meta = {
-+    description = "SDK for building Norgolith plugins";
++    description = "MCP (Model Context Protocol) server for Norgolith documentation";
 +    homepage = "https://norgolith.dev";
-+    changelog = "https://github.com/norgolith/core/releases/tag/norgolith-plugin-sdk-v${finalAttrs.version}";
++    changelog = "https://github.com/norgolith/core/releases/tag/norgolith-mcp-v${finalAttrs.version}";
 +    license = lib.licenses.gpl2Only;
 +    maintainers = [ lib.maintainers.Ladas552 ];
-+    mainProgram = "norgolith-plugin-sdk";
++    mainProgram = "norgolith-mcp";
 +  };
 +})
