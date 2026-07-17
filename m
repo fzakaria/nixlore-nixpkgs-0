@@ -1,27 +1,30 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jimtcl: 0.82 -> 0.84
-Date: Fri, 17 Jul 2026 10:12:30 +0000
-Message-ID: <542884.rc3602283114@nixpkgs.nixlore.dev>
-In-Reply-To: <542884.rc3602260272@nixpkgs.nixlore.dev>
-References: <542884@nixpkgs.nixlore.dev> <542884.rc3602260272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 2.9.1 -> 2.9.2
+Date: Fri, 17 Jul 2026 10:16:04 +0000
+Message-ID: <542794.c5001986140@nixpkgs.nixlore.dev>
+In-Reply-To: <542794@nixpkgs.nixlore.dev>
+References: <542794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542884#discussion_r3602283114
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542794#issuecomment-5001986140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openocd/package.nix b/pkgs/by-name/op/openocd/package.nix
-> @@ -17,10 +17,19 @@
-> [...]
->  
-> +  # OpenOCD needs JimTcl 0.82 and fails to build with the latest version (0.84).
-> +  # When updating OpenOCD, check which JimTcl version its jimtcl submodule uses.
-> +  jimtcl_0_82 = jimtcl.overrideAttrs (oldAttrs: rec {
-> +    version = "0.82";
-> +    src = oldAttrs.src.override {
-> +      rev = version;
-> +      sha256 = "sha256-CDjjrxpoTbLESAbCiCjQ8+E/oJP87gDv9SedQOzH3QY=";
+@jlesquembre wants to merge this PR.
 
-feel free to create a subsequent PR
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jlesquembre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
