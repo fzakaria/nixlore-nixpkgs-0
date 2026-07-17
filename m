@@ -1,27 +1,36 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app: fix build
-Date: Fri, 17 Jul 2026 04:34:51 +0000
-Message-ID: <542808.c4999009719@nixpkgs.nixlore.dev>
-In-Reply-To: <542808@nixpkgs.nixlore.dev>
-References: <542808@nixpkgs.nixlore.dev>
+Subject: Re: noto-fonts: Missing static formats
+Date: Fri, 17 Jul 2026 04:35:02 +0000
+Message-ID: <542796.c4999010600@nixpkgs.nixlore.dev>
+In-Reply-To: <542796@nixpkgs.nixlore.dev>
+References: <542796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542808#issuecomment-4999009719
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542796#issuecomment-4999010600
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+With:
+```
+(noto-fonts.overrideAttrs (oldAttrs : {
+        outputs = [
+          "out"
+        ];
+        installPhase = ''
+          local out_font=$out/share/fonts/noto
+          for folder in $(ls -d fonts/*/); do
+            if [[ -d "$folder"unhinted/variable-ttf ]]; then
+              install -m444 -Dt $out_font "$folder"unhinted/variable-ttf/*.ttf
+            fi
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542808 --package modrinth-app`
-Commit: `db5ae25d299ef730700145de755f55647668a3b0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- modrinth-app
+            if [[ -d "$folder"hinted/ttf ]]; then
+              install -m444 -Dt $out_font "$folder"hinted/ttf/*.ttf
+            fi
+          done
+          rename 's/\[.*\]//' $out/share/fonts/noto/*
+        '';
+      }))
+```
+https://github.com/user-attachments/assets/b8254173-b747-401d-999a-e27a914b81b8
