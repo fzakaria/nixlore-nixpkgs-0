@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgmq: 1.11.1 -> 1.12.0
-Date: Fri, 17 Jul 2026 21:18:27 +0000
-Message-ID: <543058.patch.4eb834661ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <543058@nixpkgs.nixlore.dev>
-References: <543058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.15.7 -> 0.15.11
+Date: Fri, 17 Jul 2026 21:31:11 +0000
+Message-ID: <543059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543058/commits/4eb834661ef6b58b02f7a4d13ee899abd8b84189
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543059
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgmq.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542544.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-index c3a9eedb7ca0..e74994b49921 100644
---- a/pkgs/servers/sql/postgresql/ext/pgmq.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgmq";
--  version = "1.11.1";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "pgmq";
-     repo = "pgmq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BPOrQ7HcgTaTJIRzWUCG3iJN3mUjwIxa/wPxvJ1l4o4=";
-+    hash = "sha256-yyE5XcwmVC2j4tXx5je6+BvsKD96JVZ/mY5xRyeq8gc=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pgmq-extension";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543059
+base-commit: 68bd0a9d199b7bd2ed2f0ae86a830e66206f5a74
