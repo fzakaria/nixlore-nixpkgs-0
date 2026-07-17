@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "staticdev" <staticdev-support@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-26.05] python3Packages.beets: plugin improvements
-Date: Fri, 17 Jul 2026 11:14:39 +0000
-Message-ID: <542915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.beets: add staticdev as maintainer
+Date: Fri, 17 Jul 2026 11:14:40 +0000
+Message-ID: <542915.patch.a0350896a1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <542915@nixpkgs.nixlore.dev>
+References: <542915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542915/commits/a0350896a1c6e8679cf95d036228ad8f33e3bbfe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541746.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-5)
+(cherry picked from commit 3b3e87112a3fe1eef7db2564f77928e096a5986d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542915
-base-commit: 293d6abedf0478e681a4dfcfcb35b30fc796a32f
+ pkgs/development/python-modules/beets/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+index e0eb7ef3f293..ad080aa13a81 100644
+--- a/pkgs/development/python-modules/beets/default.nix
++++ b/pkgs/development/python-modules/beets/default.nix
+@@ -509,6 +509,7 @@ buildPythonPackage (finalAttrs: {
+       doronbehar
+       lovesegfault
+       pjones
++      staticdev
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "beet";
