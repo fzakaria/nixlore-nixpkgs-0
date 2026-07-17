@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xla: require big-parallel feature
-Date: Fri, 17 Jul 2026 20:10:15 +0000
-Message-ID: <543043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xla: require big-parallel feature
+Date: Fri, 17 Jul 2026 20:10:16 +0000
+Message-ID: <543043.patch.bccb92a3da09@nixpkgs.nixlore.dev>
+In-Reply-To: <543043@nixpkgs.nixlore.dev>
+References: <543043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543043/commits/bccb92a3da0970949555e40f37d30e6879278f63
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540907.
+With 68k objects to compile this build clogs small build slots for far
+too long.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1e06f941dd0157b7f5554c65bf963f4075975f39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543043
-base-commit: 0071366debccca5194e1add4be0f1c225d5de296
+ pkgs/by-name/xl/xla/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/xl/xla/package.nix b/pkgs/by-name/xl/xla/package.nix
+index 597a12a23400..af2dbedb57c7 100644
+--- a/pkgs/by-name/xl/xla/package.nix
++++ b/pkgs/by-name/xl/xla/package.nix
+@@ -235,6 +235,9 @@ in
+       runHook postInstall
+     '';
+   };
++
++  requiredSystemFeatures = [ "big-parallel" ];
++
+   meta = {
+     description = "Machine learning compiler for GPUs, CPUs, and ML accelerators";
+     homepage = "https://github.com/openxla/xla";
