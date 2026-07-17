@@ -1,44 +1,50 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stract: fix build
-Date: Fri, 17 Jul 2026 19:34:52 +0000
-Message-ID: <542821.c5006831510@nixpkgs.nixlore.dev>
-In-Reply-To: <542821@nixpkgs.nixlore.dev>
-References: <542821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wordpress_7_0: 7.0.1 -> 7.0.2, wordpress_6_9: 6.9.4 -> 6.9.5, wordpress_6_8: 6.8.5 -> 6.8.6
+Date: Fri, 17 Jul 2026 19:35:15 +0000
+Message-ID: <543031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542821#issuecomment-5006831510
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543031
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes (high-severity) security vulnerabilities, of which a SQL injection into RCE.
+Announcement: https://wordpress.org/news/2026/07/wordpress-7-0-2-release/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+## Things done
 
-Command: `nixpkgs-review pr 542821`
-Commit: [`5f5323343bc34a24548902c1acace6cbb72243c3`](https://github.com/NixOS/nixpkgs/commit/5f5323343bc34a24548902c1acace6cbb72243c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f5323343bc34a24548902c1acace6cbb72243c3..pull/542821/head))
-Merge: [`43bdc2cf187db95a3df5fe392330fcc53fcb4c7a`](https://github.com/NixOS/nixpkgs/commit/43bdc2cf187db95a3df5fe392330fcc53fcb4c7a)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29604179026/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stract
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stract
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- stract
+GitHub: https://github.com/NixOS/nixpkgs/pull/543031
+base-commit: ce2757f18783459b0b79c44584e2904939d065a3
