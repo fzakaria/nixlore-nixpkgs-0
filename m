@@ -1,54 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext: 1.234.6.0 -> 1.235.0.3
-Date: Fri, 17 Jul 2026 13:04:10 +0000
-Message-ID: <542941.patch.4a9901681f4a@nixpkgs.nixlore.dev>
-In-Reply-To: <542941@nixpkgs.nixlore.dev>
-References: <542941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rf-protocols: remove dependency on prek
+Date: Fri, 17 Jul 2026 13:04:39 +0000
+Message-ID: <542898.c5003575006@nixpkgs.nixlore.dev>
+In-Reply-To: <542898@nixpkgs.nixlore.dev>
+References: <542898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542941/commits/4a9901681f4a38a2d75775d15bb4b130c1129e77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542898#issuecomment-5003575006
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cudatext/deps.json   | 4 ++--
- pkgs/by-name/cu/cudatext/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cu/cudatext/deps.json b/pkgs/by-name/cu/cudatext/deps.json
-index f75d576ecf74..8afb270805e0 100644
---- a/pkgs/by-name/cu/cudatext/deps.json
-+++ b/pkgs/by-name/cu/cudatext/deps.json
-@@ -11,8 +11,8 @@
-   },
-   "ATFlatControls": {
-     "owner": "Alexey-T",
--    "rev": "2026.05.06",
--    "hash": "sha256-qqFYaY9Bm6yMSlMlO/Uwot2Ix0TsxEb21d7X/zCvTyQ="
-+    "rev": "2026.07.13",
-+    "hash": "sha256-6SEQ3WLXHlxze+8Ob/TEA4MJT7Ow1kE1Ti7qL19fwrA="
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
-diff --git a/pkgs/by-name/cu/cudatext/package.nix b/pkgs/by-name/cu/cudatext/package.nix
-index d08496a0c29c..cdd7e988b932 100644
---- a/pkgs/by-name/cu/cudatext/package.nix
-+++ b/pkgs/by-name/cu/cudatext/package.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cudatext";
--  version = "1.234.6.0";
-+  version = "1.235.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     tag = finalAttrs.version;
--    hash = "sha256-4ahclaXYtHPepQRtvcYyYyD42pEJMngO5DJMItudQd0=";
-+    hash = "sha256-J8Ht+VPoRrtR9TcNEgsX/3Ci1Z7+SAbeSh9KzGIENvw=";
-   };
- 
-   patches = [ ./proc_globdata.patch ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 542898 -p python3Packages.rf-protocols`
+Commit: [`36077ec8f885d97b4c106c6aa41522884184788b`](https://github.com/NixOS/nixpkgs/commit/36077ec8f885d97b4c106c6aa41522884184788b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36077ec8f885d97b4c106c6aa41522884184788b..pull/542898/head))
+Merge: [`fab50acff4c6776c0bceca91e5cbfe46cbef7fa5`](https://github.com/NixOS/nixpkgs/commit/fab50acff4c6776c0bceca91e5cbfe46cbef7fa5)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29577580656/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.rf-protocols
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.rf-protocols
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.rf-protocols
