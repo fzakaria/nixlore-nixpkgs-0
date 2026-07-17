@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/bot: label llm-assisted PRs accordingly
-Date: Fri, 17 Jul 2026 22:45:26 +0000
-Message-ID: <542798.r4726661011@nixpkgs.nixlore.dev>
-In-Reply-To: <542798@nixpkgs.nixlore.dev>
-References: <542798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: append extra RDepends to propagatedBuildInputs
+Date: Fri, 17 Jul 2026 22:45:47 +0000
+Message-ID: <542562.merged.1784328347@nixpkgs.nixlore.dev>
+In-Reply-To: <542562@nixpkgs.nixlore.dev>
+References: <542562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542798#pullrequestreview-4726661011
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542562
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Merged into r-updates as cb6e5b4ddf9140757ce6ef96b14a413c784a665d.
