@@ -1,17 +1,30 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wordfreq: 3.0.2 -> 3.2.0
-Date: Fri, 17 Jul 2026 07:29:08 +0000
-Message-ID: <542527.c5000161661@nixpkgs.nixlore.dev>
-In-Reply-To: <542527@nixpkgs.nixlore.dev>
-References: <542527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] phpExtensions.blackfire: 2026.5.0 -> 2026.7.0
+Date: Fri, 17 Jul 2026 07:47:17 +0000
+Message-ID: <542179.c5000318929@nixpkgs.nixlore.dev>
+In-Reply-To: <542179@nixpkgs.nixlore.dev>
+References: <542179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542527#issuecomment-5000161661
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542179#issuecomment-5000318929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `v3.2` tag is not published on PyPI or as a GitHub release, and the tagged source still declares version `3.1.1`. It also adds a runtime dependency on `locate`, which is not packaged in nixpkgs. A bump would therefore require packaging that dependency and resolving the version mismatch, so I chose the narrower backport. I can rework it if you would still prefer tracking the tag.
+@spk wants to merge this PR.
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: spk is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
