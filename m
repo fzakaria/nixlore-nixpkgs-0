@@ -1,77 +1,309 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/prowlarr: add local PostgreSQL provisioning
-Date: Fri, 17 Jul 2026 13:28:55 +0000
-Message-ID: <542950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/radarr: add local PostgreSQL provisioning
+Date: Fri, 17 Jul 2026 13:28:56 +0000
+Message-ID: <542950.patch.00a4c5673ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <542950@nixpkgs.nixlore.dev>
+References: <542950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542950/commits/00a4c5673ffc8ca225fd6b1cfcc410e3ff253ef9
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an opt-in `services.prowlarr.database.createLocally` mode that provisions the `prowlarr-main` and `prowlarr-log` PostgreSQL databases required by upstream. Prowlarr connects over the Unix socket with peer authentication, so no database password is placed in the Nix store. SQLite remains the default.
+Add a reusable Servarr helper for peer-authenticated local PostgreSQL databases and use it for Radarr's main and log databases. Extend the NixOS test with PostgreSQL migration and restart coverage.
 
-The existing NixOS test retains its custom-data-directory coverage and now also verifies both PostgreSQL owners and schemas, absence of SQLite files, the web UI, and rechecks the PostgreSQL schemas after restart.
-
-This is stacked on #542534 and #542948. The two Prowlarr commits add provisioning and strengthen the restart assertions. The original Radarr and Sonarr feature commits are also included and will drop out as those PRs merge.
-
-This change was implemented with assistance from OpenAI Codex (GPT-5). Maintainer review is requested under the nixpkgs automation/AI policy.
-
-`nixpkgs-vet` passes at `c916f86014d254da9054f590b7a58322ca685bcb`.
-
-Validation at the current head, [run 36113747233](https://github.com/caniko/nixpkgs-review-gha/actions/runs/36113747233)
-(`nixpkgs-review pr 542950 --additional-package nixosTests.prowlarr`, `push-to-cache=true`, `post-result=true`),
-reports `Commit: c916f86014d254da9054f590b7a58322ca685bcb` — exactly the current head:
-
-- `x86_64-linux`: `nixosTests.prowlarr` built, i.e. the Prowlarr NixOS VM test passed. No failures.
-- `aarch64-linux`: `nixosTests.prowlarr` fails to build with `Required features: {kvm, nixos-test}`
-  after `Failed to open the device 'kvm': Invalid argument`. The arm runner has no KVM,
-  so this is a CI-runner limitation rather than a defect in this PR; no aarch64 VM-test
-  pass is claimed.
-
-The earlier [run 29595541377](https://github.com/caniko/nixpkgs-review-gha/actions/runs/29595541377) was a
-plain `nixpkgs-review pr 542950` without `--additional-package`, so it built no NixOS
-test at all. It is superseded by the run above.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-> **Disclosure:** this description was revised with AI assistance (tool: OpenCode, model: MiMo) as part of a template and evidence audit. Checklist items are checked only where a linked `nixpkgs-review-gha` report at the current head verifies them.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-> **TLC disclosure (2026-10-07):** these source/commit-count corrections were prepared with OpenCode / GPT-6.1 Sol (xhigh). The existing x86_64 VM report artifacts were independently downloaded and their SHA-256 digests verified against the artifact API; no new runtime-test claim is added.
-
-> **Finalization disclosure (2026-10-08):** this review-status update was prepared with OpenCode / GPT-6.1 Sol (xhigh); it adds no new runtime-test or human-review claim.
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542950
-base-commit: 585e9d905fe3bf830ccca04bbbd0145d538aab93
+ .../modules/services/misc/servarr/radarr.nix  | 140 ++++++++++--------
+ .../misc/servarr/settings-options.nix         |  60 ++++++++
+ nixos/tests/radarr.nix                        |  35 ++++-
+ 3 files changed, 166 insertions(+), 69 deletions(-)
+
+diff --git a/nixos/modules/services/misc/servarr/radarr.nix b/nixos/modules/services/misc/servarr/radarr.nix
+index a394dacc5e31..30924886889a 100644
+--- a/nixos/modules/services/misc/servarr/radarr.nix
++++ b/nixos/modules/services/misc/servarr/radarr.nix
+@@ -31,6 +31,8 @@ in
+ 
+       environmentFiles = servarr.mkServarrEnvironmentFiles "radarr";
+ 
++      database.createLocally = servarr.mkServarrPostgresqlOption "Radarr";
++
+       user = lib.mkOption {
+         type = lib.types.str;
+         default = "radarr";
+@@ -45,77 +47,85 @@ in
+     };
+   };
+ 
+-  config = lib.mkIf cfg.enable {
+-    systemd.tmpfiles.settings."10-radarr".${cfg.dataDir}.d = {
+-      inherit (cfg) user group;
+-      mode = "0700";
+-    };
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable {
++      systemd.tmpfiles.settings."10-radarr".${cfg.dataDir}.d = {
++        inherit (cfg) user group;
++        mode = "0700";
++      };
+ 
+-    systemd.services.radarr = {
+-      description = "Radarr";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+-      environment = servarr.mkServarrSettingsEnvVars "RADARR" cfg.settings;
++      systemd.services.radarr = {
++        description = "Radarr";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        environment = servarr.mkServarrSettingsEnvVars "RADARR" cfg.settings;
+ 
+-      serviceConfig = {
+-        Type = "simple";
+-        User = cfg.user;
+-        Group = cfg.group;
+-        EnvironmentFile = cfg.environmentFiles;
+-        ExecStart = "${cfg.package}/bin/Radarr -nobrowser -data='${cfg.dataDir}'";
+-        Restart = "on-failure";
++        serviceConfig = {
++          Type = "simple";
++          User = cfg.user;
++          Group = cfg.group;
++          EnvironmentFile = cfg.environmentFiles;
++          ExecStart = "${cfg.package}/bin/Radarr -nobrowser -data='${cfg.dataDir}'";
++          Restart = "on-failure";
+ 
+-        # Hardening
+-        CapabilityBoundingSet = "";
+-        NoNewPrivileges = true;
+-        ProtectHome = true;
+-        ProtectClock = true;
+-        ProtectKernelLogs = true;
+-        PrivateTmp = true;
+-        PrivateDevices = true;
+-        PrivateUsers = true;
+-        ProtectKernelTunables = true;
+-        ProtectKernelModules = true;
+-        ProtectControlGroups = true;
+-        RestrictSUIDSGID = true;
+-        RemoveIPC = true;
+-        UMask = "0022";
+-        ProtectHostname = true;
+-        ProtectProc = "invisible";
+-        RestrictAddressFamilies = [
+-          "AF_INET"
+-          "AF_INET6"
+-          "AF_UNIX"
+-        ];
+-        RestrictNamespaces = true;
+-        RestrictRealtime = true;
+-        LockPersonality = true;
+-        SystemCallArchitectures = "native";
+-        SystemCallFilter = [
+-          "@system-service"
+-          "~@privileged"
+-          "~@debug"
+-          "~@mount"
+-          "@chown"
+-        ];
++          # Hardening
++          CapabilityBoundingSet = "";
++          NoNewPrivileges = true;
++          ProtectHome = true;
++          ProtectClock = true;
++          ProtectKernelLogs = true;
++          PrivateTmp = true;
++          PrivateDevices = true;
++          PrivateUsers = true;
++          ProtectKernelTunables = true;
++          ProtectKernelModules = true;
++          ProtectControlGroups = true;
++          RestrictSUIDSGID = true;
++          RemoveIPC = true;
++          UMask = "0022";
++          ProtectHostname = true;
++          ProtectProc = "invisible";
++          RestrictAddressFamilies = [
++            "AF_INET"
++            "AF_INET6"
++            "AF_UNIX"
++          ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          LockPersonality = true;
++          SystemCallArchitectures = "native";
++          SystemCallFilter = [
++            "@system-service"
++            "~@privileged"
++            "~@debug"
++            "~@mount"
++            "@chown"
++          ];
++        };
++        unitConfig.RequiresMountsFor = [ cfg.dataDir ];
+       };
+-      unitConfig.RequiresMountsFor = [ cfg.dataDir ];
+-    };
+ 
+-    networking.firewall = lib.mkIf cfg.openFirewall {
+-      allowedTCPPorts = [ cfg.settings.server.port ];
+-    };
++      networking.firewall = lib.mkIf cfg.openFirewall {
++        allowedTCPPorts = [ cfg.settings.server.port ];
++      };
+ 
+-    users.users = lib.mkIf (cfg.user == "radarr") {
+-      radarr = {
+-        group = cfg.group;
+-        home = cfg.dataDir;
+-        uid = config.ids.uids.radarr;
++      users.users = lib.mkIf (cfg.user == "radarr") {
++        radarr = {
++          group = cfg.group;
++          home = cfg.dataDir;
++          uid = config.ids.uids.radarr;
++        };
+       };
+-    };
+ 
+-    users.groups = lib.mkIf (cfg.group == "radarr") {
+-      radarr.gid = config.ids.gids.radarr;
+-    };
+-  };
++      users.groups = lib.mkIf (cfg.group == "radarr") {
++        radarr.gid = config.ids.gids.radarr;
++      };
++    })
++    (servarr.mkServarrPostgresqlConfig {
++      inherit cfg;
++      name = "radarr";
++      postgresqlPort = config.services.postgresql.settings.port;
++      user = cfg.user;
++    })
++  ];
+ }
+diff --git a/nixos/modules/services/misc/servarr/settings-options.nix b/nixos/modules/services/misc/servarr/settings-options.nix
+index 0dc39b9d4c06..eb3c2c2e2316 100644
+--- a/nixos/modules/services/misc/servarr/settings-options.nix
++++ b/nixos/modules/services/misc/servarr/settings-options.nix
+@@ -72,6 +72,66 @@
+       '';
+     };
+ 
++  mkServarrPostgresqlOption =
++    name:
++    lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to automatically create local PostgreSQL databases for ${name}.
++        The service connects through the local Unix socket using peer
++        authentication.
++      '';
++    };
++
++  mkServarrPostgresqlConfig =
++    {
++      cfg,
++      name,
++      postgresqlPort,
++      user,
++    }:
++    let
++      mainDb = "${name}-main";
++      logDb = "${name}-log";
++      localPostgresql = cfg.enable && cfg.database.createLocally;
++    in
++    lib.mkIf localPostgresql {
++      assertions = [
++        {
++          assertion = builtins.match "[a-zA-Z_][a-zA-Z0-9_-]*" user != null;
++          message = "services.${name}.user must be a valid PostgreSQL role name when database.createLocally is true.";
++        }
++      ];
++
++      services.postgresql = {
++        enable = true;
++        ensureDatabases = [
++          mainDb
++          logDb
++        ];
++        ensureUsers = [ { name = user; } ];
++      };
++
++      services.${name}.settings.postgres = {
++        host = "/run/postgresql";
++        port = postgresqlPort;
++        inherit user mainDb logDb;
++      };
++
++      systemd.services = {
++        postgresql-setup.postStart = lib.mkAfter ''
++          psql -tAc 'ALTER DATABASE "${mainDb}" OWNER TO "${user}";'
++          psql -tAc 'ALTER DATABASE "${logDb}" OWNER TO "${user}";'
++        '';
++
++        ${name} = {
++          after = [ "postgresql.target" ];
++          requires = [ "postgresql.target" ];
++        };
++      };
++    };
++
+   mkServarrSettingsEnvVars =
+     name: settings:
+     lib.pipe settings [
+diff --git a/nixos/tests/radarr.nix b/nixos/tests/radarr.nix
+index 49737485826e..2033272711f4 100644
+--- a/nixos/tests/radarr.nix
++++ b/nixos/tests/radarr.nix
+@@ -4,15 +4,42 @@
+   name = "radarr";
+   meta.maintainers = [ ];
+ 
+-  nodes.machine =
+-    { pkgs, ... }:
+-    {
+-      services.radarr.enable = true;
++  nodes = {
++    machine =
++      { pkgs, ... }:
++      {
++        services.radarr.enable = true;
++      };
++
++    postgres = {
++      services.radarr = {
++        enable = true;
++        database.createLocally = true;
++      };
+     };
++  };
+ 
+   testScript = ''
+     machine.wait_for_unit("radarr.service")
+     machine.wait_for_open_port(7878)
+     machine.succeed("curl --fail http://localhost:7878/")
++
++    with subtest("PostgreSQL databases survive a restart"):
++        postgres.wait_for_unit("postgresql.target")
++        postgres.wait_for_unit("radarr.service")
++        postgres.wait_for_open_port(7878)
++        postgres.succeed(
++            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'radarr-main'\")\" = radarr",
++            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'radarr-log'\")\" = radarr",
++            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" radarr-main)\" -gt 0",
++            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" radarr-log)\" -gt 0",
++            "test ! -e /var/lib/radarr/.config/Radarr/radarr.db",
++            "test ! -e /var/lib/radarr/.config/Radarr/logs.db",
++            "curl --fail http://localhost:7878/",
++        )
++        postgres.succeed("systemctl restart radarr.service")
++        postgres.wait_for_unit("radarr.service")
++        postgres.wait_for_open_port(7878)
++        postgres.succeed("curl --fail http://localhost:7878/")
+   '';
+ }
