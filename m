@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdlib: 1.8.65 -> 1.8.66
-Date: Fri, 17 Jul 2026 23:56:23 +0000
-Message-ID: <543089.patch.da91c257c29d@nixpkgs.nixlore.dev>
-In-Reply-To: <543089@nixpkgs.nixlore.dev>
-References: <543089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alot: 0.11 -> 0.12
+Date: Fri, 17 Jul 2026 23:57:33 +0000
+Message-ID: <543090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543089/commits/da91c257c29d16d299c721e086e6081ebbd6e480
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543090
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdlib/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Updates to [latest version](https://github.com/pazz/alot/compare/v0.11...v0.12)
+- Also fixes build, which is broken on master
 
-diff --git a/pkgs/by-name/td/tdlib/package.nix b/pkgs/by-name/td/tdlib/package.nix
-index 9fb8828d6d60..a65f7254d08d 100644
---- a/pkgs/by-name/td/tdlib/package.nix
-+++ b/pkgs/by-name/td/tdlib/package.nix
-@@ -38,7 +38,7 @@ in
- 
- stdenv.mkDerivation {
-   pname = if tde2eOnly then "tde2e" else "tdlib";
--  version = "1.8.65";
-+  version = "1.8.66";
- 
-   src = fetchFromGitHub {
-     owner = "tdlib";
-@@ -47,8 +47,8 @@ stdenv.mkDerivation {
-     # The tdlib authors do not set tags for minor versions, but
-     # external programs depending on tdlib constrain the minor
-     # version, hence we set a specific commit with a known version.
--    rev = "a8f21f5230172634becc1739050ef23ecd6ea291";
--    hash = "sha256-cCNXRyeu6ZMf/0oxipPPUyniGuLzvWFLWCvklPIYvzk=";
-+    rev = "a9966eb3704a3351568c28013fed67d797c17828";
-+    hash = "sha256-lCfQIehcH5jNQ7rOR6U4Ht+LCcmQRqkRtl0TFuYVdJg=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543090
+base-commit: 4c56193a3084367445d1916c72cc8d928392e04a
