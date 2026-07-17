@@ -1,31 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linkchecker-mkdocs: fix homepage
-Date: Fri, 17 Jul 2026 21:57:50 +0000
-Message-ID: <543067.patch.c02f3c94375a@nixpkgs.nixlore.dev>
-In-Reply-To: <543067@nixpkgs.nixlore.dev>
-References: <543067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pyfa: 2.67.0 -> 2.68.0
+Date: Fri, 17 Jul 2026 21:59:48 +0000
+Message-ID: <543068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543067/commits/c02f3c94375a36710020d6faadb4aa871129eae6
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkdocs-linkcheck/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542654.
 
-diff --git a/pkgs/development/python-modules/mkdocs-linkcheck/default.nix b/pkgs/development/python-modules/mkdocs-linkcheck/default.nix
-index 2aa962d98e85..044f2cab5de0 100644
---- a/pkgs/development/python-modules/mkdocs-linkcheck/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-linkcheck/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage {
-       This is not a MkDocs plugin, but a companion tool that is useful to validate links in Markdown files for
-       static site generators like MkDocs, Hugo or Jekyll. It can be used with any text files containing links.
-     '';
--    homepage = "https://github.com/byrnereese/mkdocs-linkcheck";
-+    homepage = "https://github.com/byrnereese/linkchecker-mkdocs";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ totoroot ];
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543068
+base-commit: 68bd0a9d199b7bd2ed2f0ae86a830e66206f5a74
