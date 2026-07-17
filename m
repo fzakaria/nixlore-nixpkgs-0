@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 17.8.0 -> 17.8.1
+Subject: Re: [PATCH 0/1] xournalpp: 1.3.5 -> 1.3.6
 Date: Fri, 17 Jul 2026 14:10:53 +0000
-Message-ID: <542745.merged.1784297453@nixpkgs.nixlore.dev>
-In-Reply-To: <542745@nixpkgs.nixlore.dev>
-References: <542745@nixpkgs.nixlore.dev>
+Message-ID: <542938.merged.1784297453@nixpkgs.nixlore.dev>
+In-Reply-To: <542938@nixpkgs.nixlore.dev>
+References: <542938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542745
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542938
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c0438f085712f13c7e3aecd12d8910b7b87c20.
+Merged into master as 709ed57d912662fd4558be34e404f26ee01472cf.
