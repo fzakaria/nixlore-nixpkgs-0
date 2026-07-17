@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.checkly_checkly: 1.25.0 -> 1.26.0
-Date: Fri, 17 Jul 2026 20:14:02 +0000
-Message-ID: <543044.patch.3f8ce5894508@nixpkgs.nixlore.dev>
-In-Reply-To: <543044@nixpkgs.nixlore.dev>
-References: <543044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] walker: 2.16.2 -> 2.17.0
+Date: Fri, 17 Jul 2026 20:24:10 +0000
+Message-ID: <542963.c5007184922@nixpkgs.nixlore.dev>
+In-Reply-To: <542963@nixpkgs.nixlore.dev>
+References: <542963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543044/commits/3f8ce5894508cc1b688f612930b1d5e2d0e16ec3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542963#issuecomment-5007184922
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 28c6a1fa04f1..7def5aaf5550 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -155,13 +155,13 @@
-     "vendorHash": "sha256-SO3CX7pZ+q7ytz/55cxTPlW7ByY1zKhxkQxMiqAvm8o="
-   },
-   "checkly_checkly": {
--    "hash": "sha256-9kcZXbrfl8ovrg1w3bWdta/ABnLtVIfseRptZn5NrgI=",
-+    "hash": "sha256-or9qjJdA8sDmPnETyedWtsAWEsF9hJdDmPpX+qncN7E=",
-     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
-     "owner": "checkly",
-     "repo": "terraform-provider-checkly",
--    "rev": "v1.25.0",
-+    "rev": "v1.26.0",
-     "spdx": null,
--    "vendorHash": "sha256-7XgTkzYBfkpF8Dd4YsgpB+YIfkANsg/60b3AyO8Y8FA="
-+    "vendorHash": "sha256-nB77EpptqXhF+7/85h37CRQUk/iyq1ffSc2v2kQwFAQ="
-   },
-   "ciscodevnet_aci": {
-     "hash": "sha256-8QnmISiZGRbW60mN9I6UYWDo6f2HUIFersVs/pDUD3o=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 542963`
+Commit: [`2ad8504644ca6c3d50dbf1b4fa200c982020d2b0`](https://github.com/NixOS/nixpkgs/commit/2ad8504644ca6c3d50dbf1b4fa200c982020d2b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ad8504644ca6c3d50dbf1b4fa200c982020d2b0..pull/542963/head))
+Merge: [`84eb3a889614d30aabab1eb4e5b6be7039f33e98`](https://github.com/NixOS/nixpkgs/commit/84eb3a889614d30aabab1eb4e5b6be7039f33e98)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/29610622452
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- walker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- walker
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
