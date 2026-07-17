@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-cpp: init at 2.6.2
-Date: Fri, 17 Jul 2026 17:34:10 +0000
-Message-ID: <542542.c5005828179@nixpkgs.nixlore.dev>
-In-Reply-To: <542542@nixpkgs.nixlore.dev>
-References: <542542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.250.0 -> 3.253.0
+Date: Fri, 17 Jul 2026 17:38:07 +0000
+Message-ID: <542162.r4724830204@nixpkgs.nixlore.dev>
+In-Reply-To: <542162@nixpkgs.nixlore.dev>
+References: <542162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542542#issuecomment-5005828179
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542162#pullrequestreview-4724830204
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7258
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
