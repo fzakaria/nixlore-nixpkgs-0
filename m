@@ -1,16 +1,1075 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.6.1 -> 2026.7.0
-Date: Fri, 17 Jul 2026 07:03:29 +0000
-Message-ID: <540816.c4999963834@nixpkgs.nixlore.dev>
-In-Reply-To: <540816@nixpkgs.nixlore.dev>
-References: <540816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] tree-sitter-grammars.tree-sitter-*: init various
+Date: Fri, 17 Jul 2026 08:17:57 +0000
+Message-ID: <540679.c5000608262@nixpkgs.nixlore.dev>
+In-Reply-To: <540679@nixpkgs.nixlore.dev>
+References: <540679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540816#issuecomment-4999963834
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679#issuecomment-5000608262
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #542835
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 540679`
+Commit: [`3fc371b9f11d80af947fddffec69205372d00aab`](https://github.com/NixOS/nixpkgs/commit/3fc371b9f11d80af947fddffec69205372d00aab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fc371b9f11d80af947fddffec69205372d00aab..pull/540679/head))
+Merge: [`e9e79c4952c895eba54083fed936ec13986404c5`](https://github.com/NixOS/nixpkgs/commit/e9e79c4952c895eba54083fed936ec13986404c5)
+
+Logs: https://github.com/aciceri/nixpkgs-review-gha/actions/runs/29565336531/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-aciceri.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-aciceri.cachix.org-1:CqoyFuw7rx1E7hyeRE/lZCtBw4DnZxCylwz0LtTqa4o=
+  ' \
+  /nix/store/laharnzgcf4ppc1ng59q1w7v8bjxxbmm-python3.13-python-tree-sitter-eiffel-1.0.0 \
+  /nix/store/sx99nv1ap2d5jk372xq0j9mn5rgr26wa-python3.13-python-tree-sitter-rpmspec-0+unstable20250811 \
+  /nix/store/rzmdi9zc0ggjv49p9asqh324lknz21p6-python3.13-python-tree-sitter-chuck-0+unstable20260327-dist \
+  /nix/store/fbd81amm4m7jpmvffqkk19c7g12b9wbd-python3.13-python-tree-sitter-luap-1.0.1-dist \
+  /nix/store/kmacpfj9qkxbljmd7pyyc6ansyny11sw-tree-sitter-jjtemplate-0-unstable-2025-07-09 \
+  /nix/store/cml8ll04isys89n1d3w72vsdxwpnqii1-python3.13-python-tree-sitter-tql-1.1.0-dist \
+  /nix/store/w104zg0xxa3bh619gb381lkk2w5dnd4k-python3.13-python-tree-sitter-doxyfile-0+unstable20250814-dist \
+  /nix/store/l23bh0b0smi8wrymh5psi6p3y6ajd20h-python3.14-python-tree-sitter-slisp-0+unstable20250915-dist \
+  /nix/store/1hwn1aq90lpxh48h3qs3lpn1wv9ijbw9-python3.14-python-tree-sitter-ebnf-0+unstable20230206-dist \
+  /nix/store/j0y91l9nj5gni5bnf6b1v0dzxxx1mliy-python3.14-python-tree-sitter-ripple-0+unstable20251115-dist \
+  /nix/store/c5f00l37hrlnmayrsfba82pm54iq7hqf-python3.14-python-tree-sitter-ptx-0+unstable20260102-dist \
+  /nix/store/dh0yyplii7w6li7jvjkw31rg0v346wnx-python3.13-python-tree-sitter-luap-1.0.1 \
+  /nix/store/xcnbmsyas50ypwr78rjqfp75p81k3yjv-python3.14-python-tree-sitter-glimmer-javascript-0+unstable20260514-dist \
+  /nix/store/g95wigl3dnr13hw62d5b19s9vb5n8ds3-python3.13-python-tree-sitter-wikitext-0.1.3 \
+  /nix/store/3qbypx8kjzx332s1z5izcxx78cspbzkw-python3.14-python-tree-sitter-robots-txt-1.0.1-dist \
+  /nix/store/dp9991pdn64kmm0sbiflzwpq7rzl5wxx-python3.13-python-tree-sitter-tql-1.1.0 \
+  /nix/store/yz2d4vc8y1ggvl40k0d023dilgp3qlai-python3.13-python-tree-sitter-proverif-0+unstable20260228-dist \
+  /nix/store/yr6mmnvwgs58x39vsx9ydhfmpm7577kj-python3.13-python-tree-sitter-lua-format-string-0.1.0-dist \
+  /nix/store/337758nsvh8wd5qw65ndam5ccn8z5kvy-python3.13-python-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/qwypxq5cfs1y2qbc9p25cv4ivl2rqnwc-python3.14-python-tree-sitter-kconfig-1.3.0-dist \
+  /nix/store/x0bkriisvbi2pb63nachmkz2k7ps7429-python3.13-python-tree-sitter-glimmer-javascript-0+unstable20260514 \
+  /nix/store/qgx8ac3ddivfwzkzn81mln4my8ybpmya-python3.14-python-tree-sitter-eiffel-1.0.0 \
+  /nix/store/jydywil54bkf6lmzhd5pqmlc7a8xrs4q-tree-sitter-glimmer-typescript-0-unstable-2025-04-01 \
+  /nix/store/20w09riz2i3rm1smispl86xvrcyprggx-python3.14-python-tree-sitter-ebnf-0+unstable20230206 \
+  /nix/store/hpx62yll0vf7ry4lmi531nchhwy6414x-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/yqvh94dfbmljl2vd282yqmwqqyir0lzy-python3.14-python-tree-sitter-rshtml-0.1.6 \
+  /nix/store/j390mh3g5ahps4x1fvp0l0lwlyqi83gd-python3.14-python-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/njq4b4myd791ppcbvi5hc7zkc754fn2n-python3.13-python-tree-sitter-glimmer-javascript-0+unstable20260514-dist \
+  /nix/store/f3x4jky6diclizz7gqf6pygkvdrri5hj-python3.14-python-tree-sitter-cython-0+unstable20241221 \
+  /nix/store/nrnfr32c078icimlpgsl37myvk5s8g78-tree-sitter-rshtml-0.1.6 \
+  /nix/store/lb0clfndw4f0p093mysjwpz547w818xp-python3.13-python-tree-sitter-rshtml-0.1.6-dist \
+  /nix/store/bjk4v242ibzn0104hgk65488vfs0zkzz-tree-sitter-haxe-0.13.0 \
+  /nix/store/ik7z72pawlm4xb93qwl6cxwaxxs6wx70-python3.13-python-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/jlk4cvivdzapigi23cgsnc760dambymg-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/g1wqpfx8jiskm5143mj7h5irsnldm525-python3.14-python-tree-sitter-chuck-0+unstable20260327 \
+  /nix/store/rv260f77ybkzndmm8l1d7wiqc7szgjyv-python3.14-python-tree-sitter-hdl-0+unstable20250909-dist \
+  /nix/store/5cp5ni6l3ryx6fr69naswh5dxgixfhxq-python3.13-python-tree-sitter-kconfig-1.3.0-dist \
+  /nix/store/j1g8g6k6r31zhkjcby1hmbqslp70fjg6-tree-sitter-wikitext-0.1.3 \
+  /nix/store/h9f244qybkcyvqjr0f62nm4ckpa3xi0d-python3.13-python-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/pawqskpc5lffpa8lv2nskynjs43yhyf8-python3.14-python-tree-sitter-kconfig-1.3.0 \
+  /nix/store/33fizk0ncixvb72gs8yyn9zhcqf3najp-diffsitter-0.8.4 \
+  /nix/store/yl0acpx01p4l5z5q6asca382pxyslgkg-python3.14-python-tree-sitter-glimmer-javascript-0+unstable20260514 \
+  /nix/store/d0wxvmvm7c9yqdh70p4rpjj64qwg738x-python3.13-python-tree-sitter-scfg-0+unstable20251029 \
+  /nix/store/jri03dlm3l7kw3rys0drhqzabvfb3915-tree-sitter-freebasic-0-unstable-2025-11-11 \
+  /nix/store/6s3iaq4gfjpi9mxnyppklhim4a1df2nf-python3.13-python-tree-sitter-strictdoc-0.2.0-dist \
+  /nix/store/r33z9qwck4vbrklg6bj005qfm821wf5k-python3.14-python-tree-sitter-glimmer-typescript-0+unstable20250401 \
+  /nix/store/4pxclii0nba776kvbr14ybrf633cx1q6-python3.14-python-tree-sitter-tql-1.1.0-dist \
+  /nix/store/dzn4lllbanc931y1g8889kq7l7s3aj9p-tree-sitter-luap-1.0.1 \
+  /nix/store/1jg0m738303n0y4pr4kiyrr7z4bk5730-tree-sitter-proverif-0-unstable-2026-02-28 \
+  /nix/store/xlaaayxyhw25rixkwjzr9jyn1xbb6ijs-python3.14-python-tree-sitter-go-format-string-1.1.0-dist \
+  /nix/store/cij6v3gqwlpnc4m52ws5lwnv4vv6dr72-tree-sitter-tql-1.1.0 \
+  /nix/store/hwp8k5sw2kx1hp8mrkigbzzhq9bkmi8a-python3.13-python-tree-sitter-hdl-0+unstable20250909-dist \
+  /nix/store/vz6l3lngdgki5zpc8lhqk9ndgbpy6h45-tree-sitter-embedded-perl-0-unstable-2026-03-18 \
+  /nix/store/2l14xj1hgjs0an4rs4hyl3fyfhaycaqj-python3.14-python-tree-sitter-haxe-0.13.0 \
+  /nix/store/xclr13p52djahp89j2w5h47k5qybfqg0-python3.14-python-tree-sitter-ssh-client-config-2026.7.9-dist \
+  /nix/store/22c4xxffpw9jimjn78kcnxw7a3kdblkj-python3.14-python-tree-sitter-tql-1.1.0 \
+  /nix/store/kl9srh7r4bffxhc6i622d0j85dz6zsbp-python3.14-python-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/3511nwxc997cc5nd2nj8b4k2gbjz59r1-python3.13-python-tree-sitter-hdl-0+unstable20250909 \
+  /nix/store/ng7rqzmwg16c16zbylhm4lx5xcl1rc8m-python3.13-python-tree-sitter-kcl-0.0.2-dist \
+  /nix/store/jfhsm41r8il2gdn0p60g35n85xyq0rg1-python3.13-python-tree-sitter-slisp-0+unstable20250915 \
+  /nix/store/5kfw590nm0wzqp8mpd3mw40k26arcg1g-python3.13-python-tree-sitter-haxe-0.13.0 \
+  /nix/store/yw42racsvfgfcpiq1j6nmsih5knis2v3-tree-sitter-nearley-0-unstable-2025-09-24 \
+  /nix/store/20bw33mhfaa2ykr1gfqbicmgwdq9g77p-python3.13-python-tree-sitter-nearley-0+unstable20250924-dist \
+  /nix/store/avr54vm7xw612645mmiwns687fniap0v-tree-sitter-chuck-0-unstable-2026-03-27 \
+  /nix/store/c3dily4pygdhq9ixfc7wxrs4fjvk3k83-python3.13-python-tree-sitter-embedded-perl-0+unstable20260318 \
+  /nix/store/8mbzgf1l0nalnajiw0y0416w9frv058w-python3.14-python-tree-sitter-proverif-0+unstable20260228 \
+  /nix/store/vmqalwgymc1g5qjq402zi5amcia9ccz2-python3.13-python-tree-sitter-nearley-0+unstable20250924 \
+  /nix/store/7vlq6z9bl6c8ncmryq013fw8r2wilg5d-python3.13-python-tree-sitter-freebasic-0+unstable20251111-dist \
+  /nix/store/8pl4f8w3ihq2wg2bpli98kcz06adns60-tree-sitter-ripple-0-unstable-2025-11-15 \
+  /nix/store/7jbq3d7na2ns90p26mr0sxmd2kzx1cjl-python3.14-python-tree-sitter-luap-1.0.1 \
+  /nix/store/knivy3jnhjyb05ypkfs2n0aga6rywh9h-python3.14-python-tree-sitter-slisp-0+unstable20250915 \
+  /nix/store/x2nm2hym71znpxr2r1wlwhnwnh7a3kxq-python3.13-python-tree-sitter-ptx-0+unstable20260102-dist \
+  /nix/store/2wn0hm6py6xarldrq891zldz6bbs63ps-python3.14-python-tree-sitter-ripple-0+unstable20251115 \
+  /nix/store/nq83nwz5hdjvvnhkxq720wdjs42ql09l-python3.13-python-tree-sitter-flatbuffers-0+unstable20241023 \
+  /nix/store/dlvg3jwm9z41lw0s2s34d1r4n4vr85v9-tree-sitter-gnuplot-0-unstable-2026-01-29 \
+  /nix/store/1bxyiqrbzb28dpwf1frrmw3slydlk9yp-tree-sitter-less-1.0.0-d \
+  /nix/store/hj7s4k1jhnc7vyl6qhsx6j6l5im654ik-python3.14-python-tree-sitter-rshtml-0.1.6-dist \
+  /nix/store/kkivlkkpqjdarw14zaj51v7k2mxxkh7p-python3.13-python-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/g7f4726p552m4m2vgdv4h5m7innhmfq0-tree-sitter-c3-0.11.0 \
+  /nix/store/n8030h2zv2zh9ax8awxgqhaq3d1qmd90-python3.14-python-tree-sitter-requirements-0.6.1-dist \
+  /nix/store/735yz055sp9pl8mifky5vfvffkzchxib-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/79fzlylsyyvq1xnksisd2i8fa14ybvil-python3.14-python-tree-sitter-nearley-0+unstable20250924-dist \
+  /nix/store/0npcyf0b0i38zpijdcyj2sn0silc9y2j-tree-sitter-eiffel-1.0.0 \
+  /nix/store/6059d84jrh2w7slpm3rpyrqph55nswxy-python3.14-python-tree-sitter-scfg-0+unstable20251029 \
+  /nix/store/b3ana33d9r6flfn7b96qiiq5l4jqld9s-tree-sitter-kcl-0.0.2 \
+  /nix/store/q5h1y7pqqap9is4kcvcif1syvn8zp9j6-python3.14-python-tree-sitter-ptx-0+unstable20260102 \
+  /nix/store/c7cazj0rxwsgpbmi7c62agsq9ilm9ryh-python3.13-python-tree-sitter-proverif-0+unstable20260228 \
+  /nix/store/1vd6hxv05f6gjvki2qxbl9z1vm9xga4h-python3.13-python-tree-sitter-embedded-perl-0+unstable20260318-dist \
+  /nix/store/y1ilr9gz0sxji1hx4yshn6cva644csxn-python3.14-python-tree-sitter-strictdoc-0.2.0-dist \
+  /nix/store/ng0f1q68ifxzvhz4mdvl49k67xh4kg9c-tree-sitter-jjrevset-0-unstable-2025-07-09 \
+  /nix/store/zdiv68mgrsd62a5q34wm88cg40nnjbjk-python3.13-python-tree-sitter-eiffel-1.0.0-dist \
+  /nix/store/20zm50njza0f1x1n7i1s1s2h4z2c1b9x-python3.13-python-tree-sitter-ebnf-0+unstable20230206 \
+  /nix/store/86shag0gnh9zjlcm8himpp7xhfa3ipxn-tree-sitter-styx-5.0.0-rc.0 \
+  /nix/store/c2ngm4z4k2whwprljr0ds7q357877dfs-tree-sitter-concerto-0-unstable-2026-03-19 \
+  /nix/store/518ck483kilp9x4g6cab5i7v1vrrgalz-python3.13-python-tree-sitter-ripple-0+unstable20251115 \
+  /nix/store/4fpkn25wziywrg8jjb7ybp3nl7rp22qc-python3.14-python-tree-sitter-wikitext-0.1.3-dist \
+  /nix/store/vgkp6nk4svjs8nqj9pajfsypljabbnv8-python3.14-python-tree-sitter-tolk-0+unstable20250714-dist \
+  /nix/store/nnf4xjqak3k5dpfwd466ricm68imyz6k-python3.13-python-tree-sitter-systemverilog-0.3.1-dist \
+  /nix/store/wb48d3668fap1qshizphxf76y5xla2cy-tree-sitter-penrose-0-unstable-2026-01-25 \
+  /nix/store/px7v4i1vcxpsvsr1l6jhc7wl7zzb2fk7-python3.14-python-tree-sitter-kcl-0.0.2-dist \
+  /nix/store/1r97830vhmhcryl4i44rdfmclpi8llag-python3.14-python-tree-sitter-cython-0+unstable20241221-dist \
+  /nix/store/w3kdclc6537i5yi84amr4npj3wpiv3l3-python3.13-python-tree-sitter-requirements-0.6.1-dist \
+  /nix/store/xs5amm1zqsck3rq5jsg2rn7w2f0q2sag-python3.13-python-tree-sitter-cython-0+unstable20241221-dist \
+  /nix/store/fnpdrpgla2v7kvq7hbfg2139v0d5f3pf-python3.14-python-tree-sitter-systemverilog-0.3.1-dist \
+  /nix/store/66d8i350fdknqcfk483xmd7iv0yb642m-python3.14-python-tree-sitter-less-1.0.0+d-dist \
+  /nix/store/cvm42ckgg96pinyyn6ddqccj0mdpx3gz-python3.13-python-tree-sitter-less-1.0.0+d-dist \
+  /nix/store/1dchapa0rxmwpig7xlzrlmniwfw2afjj-python3.13-python-tree-sitter-shellcheckrc-0.1.0-dist \
+  /nix/store/13v8wb9dw2p62x0scgpiikf2zgx6j11a-python3.14-python-tree-sitter-requirements-0.6.1 \
+  /nix/store/hykg697gzk7xr0m5k8yaidaq4l85a1m7-tree-sitter-tolk-0-unstable-2025-07-14 \
+  /nix/store/hcv7hjnqhybwxp173p6hjyjc7bb5fgyp-python3.14-python-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/klg5dk3iaz8x2fb892djkwj97ifkmcrd-tree-sitter-haskell-literate-0-unstable-2025-10-30 \
+  /nix/store/ln3bhd49ha7qh534qmgxssiwzn0awdzk-python3.13-python-tree-sitter-go-format-string-1.1.0-dist \
+  /nix/store/k79bm1d9qj1w3v9iyyicswkliahxcf9m-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/d9kg13lkh4pmymflh1bpl73x103b2n8d-python3.13-python-tree-sitter-ebnf-0+unstable20230206-dist \
+  /nix/store/g7n27ldvqy8z2qb27690h6fn8cx0bhwx-python3.14-python-tree-sitter-embedded-perl-0+unstable20260318-dist \
+  /nix/store/7rzj65hnh5i1ki0xiva52whw907vkg47-tree-sitter-flatbuffers-0-unstable-2024-10-23 \
+  /nix/store/r8qbkphcn6v9nia1ns9sk2w23byx96hf-python3.13-python-tree-sitter-ptx-0+unstable20260102 \
+  /nix/store/asjy593sc3i9ih29qhfhwnvph02yjszj-tree-sitter-drools-0.1.0 \
+  /nix/store/vyiib01kllvqdsfs7829pi9rsv93bv27-tree-sitter-slisp-0-unstable-2025-09-15 \
+  /nix/store/v42m07hq6w6ll529dgwz3l56h465gfmj-python3.14-python-tree-sitter-freebasic-0+unstable20251111 \
+  /nix/store/g2l43zkakiavl82h324dqacg3mrk6his-python3.13-python-tree-sitter-glimmer-typescript-0+unstable20250401 \
+  /nix/store/r11mk9w9n530v745pil58agyyvrkpj37-python3.13-python-tree-sitter-kcl-0.0.2 \
+  /nix/store/pmnpks1fvrdcw1843cjhz9vk8d6r6mxl-python3.13-python-tree-sitter-robots-txt-1.0.1-dist \
+  /nix/store/1d7jwm3kxara88b46zd4ss9ljxsswg1i-python3.14-python-tree-sitter-haxe-0.13.0-dist \
+  /nix/store/9i8n9w7615hr5cp1rz2vnnpk2sg5q2r2-python3.14-python-tree-sitter-embedded-perl-0+unstable20260318 \
+  /nix/store/sfsyli2v59gsa63anw2cil7q1maix118-python3.14-python-tree-sitter-hdl-0+unstable20250909 \
+  /nix/store/50c9f3hqs5bcgk11jvi2v8rzk6m0m3cx-python3.14-python-tree-sitter-picat-0.1.0 \
+  /nix/store/7qgkn780pq3962rrxsf517ip4zjpj3l3-python3.14-python-tree-sitter-proverif-0+unstable20260228-dist \
+  /nix/store/28vk51h09asqmk4cl2j8ffvk6camrf3h-tree-sitter-kconfig-1.3.0 \
+  /nix/store/yl6jbg5rgrgg71nwdazg03jyqx2nw3qm-python3.13-python-tree-sitter-picat-0.1.0 \
+  /nix/store/76p89p8gq3ljcsmzamg9dv6nrb1wc7m6-python3.13-python-tree-sitter-picat-0.1.0-dist \
+  /nix/store/1ahmw90zg3wsxcsc2rzgvhnrwkq9626p-tree-sitter-ptx-0-unstable-2026-01-02 \
+  /nix/store/mi7z9zlcarcip9731ihmj7c7c8g8ah2p-python3.14-python-tree-sitter-shellcheckrc-0.1.0-dist \
+  /nix/store/qrx6yzhx65cfcv2bnlq5hv62b47qb36m-python3.14-python-tree-sitter-chuck-0+unstable20260327-dist \
+  /nix/store/vrs5gkpnqdbjwg318k1y5bcagx9qxnsf-tree-sitter-scfg-0-unstable-2025-10-29 \
+  /nix/store/r2mllxn6873anp0n1xc3m7jyx2ng8ab8-python3.13-python-tree-sitter-rpmspec-0+unstable20250811-dist \
+  /nix/store/7caxbs2pfsrp7m0dbjxv62xw80glg2rd-python3.14-python-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/6bkrdlcvb0fh4s2yhr6n98i38l9dl26w-python3.13-python-tree-sitter-chuck-0+unstable20260327 \
+  /nix/store/pf1a5scc9jg801244vcda0ap3ih69lpn-python3.13-python-tree-sitter-scfg-0+unstable20251029-dist \
+  /nix/store/2ka04rzphy1s5apiqjg0qa3w3fgdxrz8-python3.13-python-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/3w2f77ik8vlnqnhhaxnj7vkiyjk9469l-python3.13-python-tree-sitter-tolk-0+unstable20250714-dist \
+  /nix/store/rwwp7a7ki7wkjjb4vbqmxkasrisf8x1n-python3.13-python-tree-sitter-flatbuffers-0+unstable20241023-dist \
+  /nix/store/22bxgkqzb0vzkfg2xpia3lgxvy3c51k5-tree-sitter-rpmspec-0-unstable-2025-08-11 \
+  /nix/store/vhsn220yn1s52k9sfl55xn1jgg6373gl-python3.14-python-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/sb1xwiz33xvpfw9zkv0v4974wasxjbqw-tree-sitter-glimmer-javascript-0-unstable-2026-05-14 \
+  /nix/store/m99b27i5xs9mkac62i2zgvpjkfqz0jkh-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/04b3infiml4c7kphbw15mjyvnxnp4wlv-python3.13-python-tree-sitter-slisp-0+unstable20250915-dist \
+  /nix/store/z6m908ra9hs0c5jh3szrlbp41a6n7bxq-python3.14-python-tree-sitter-eiffel-1.0.0-dist \
+  /nix/store/hm2nyvms1mgd9xapqdgqyk2dgyr8c1jg-tree-sitter-hdl-0-unstable-2025-09-09 \
+  /nix/store/ph13fr38a91wpg58ikg2lah2kfjsy6x7-python3.13-python-tree-sitter-ssh-client-config-2026.7.9-dist \
+  /nix/store/2z8xf8sxrb1n3dkhhalcpc3drdkr4mq6-tree-sitter-cython-0-unstable-2024-12-21 \
+  /nix/store/vc0pg1p1dzibkc45xim9qb0x1fw18vyr-tree-sitter-basic-0-unstable-2025-11-11 \
+  /nix/store/64gq8hskxnxd9gwaqnw6jpnapkhvy8nd-python3.13-python-tree-sitter-less-1.0.0+d \
+  /nix/store/3s4z3l9hlnps2fxqx7x9b5k3vixb0y8s-python3.13-python-tree-sitter-tolk-0+unstable20250714 \
+  /nix/store/pi5mc1aam5hyypp6q92mqdc5p6xzdarz-python3.14-python-tree-sitter-glimmer-typescript-0+unstable20250401-dist \
+  /nix/store/bnhj2a9mlmm7agfb8kcqh88jrgb1p1l4-python3.13-python-tree-sitter-doxyfile-0+unstable20250814 \
+  /nix/store/884idpib63bwawndqm61i7ckjwmm49vz-python3.14-python-tree-sitter-nearley-0+unstable20250924 \
+  /nix/store/03y4si930wdkchbsqdwmwhk97h0crabf-tree-sitter-klog-0-unstable-2026-01-10 \
+  /nix/store/8ps3acmm29zhcs6r3ncpw3kssz0ls37n-python3.14-python-tree-sitter-doxyfile-0+unstable20250814 \
+  /nix/store/zcl0z01npyrr5i5wp58818ba6bd384ws-python3.14-python-tree-sitter-rpmspec-0+unstable20250811 \
+  /nix/store/fy3z5bz443ykn07ppra3cikraz5hr9zr-python3.14-python-tree-sitter-kcl-0.0.2 \
+  /nix/store/jr6csh1c1abw4sz8nprp5wqdig9p2gqm-tree-sitter-ebnf-0-unstable-2023-02-06 \
+  /nix/store/gy92bzbc3fpz9cxswj859zdjz1gczixb-python3.13-python-tree-sitter-haxe-0.13.0-dist \
+  /nix/store/n8bmnbakiipjra1avdr1nl9yy3gpv9pp-python3.13-python-tree-sitter-wikitext-0.1.3-dist \
+  /nix/store/cpzhpvd3z9mshbncfip29dsdnq0mgbry-tree-sitter-requirements-0.6.1 \
+  /nix/store/38gmj6k6wqzncfzbbf6n5kn5ihk94h3p-python3.14-python-tree-sitter-picat-0.1.0-dist \
+  /nix/store/a64axjxvxzbbp8rqnix5s0qm9z8z3mck-python3.14-python-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/0qw3w3q5vmpppbn6nvg7zswqv799xmaq-python3.14-python-tree-sitter-scfg-0+unstable20251029-dist \
+  /nix/store/s1yy31khfvcys9iv8xjpmkhr0vc2dyzv-python3.14-python-tree-sitter-lua-format-string-0.1.0-dist \
+  /nix/store/vsp3j1irhj3xisqcidkvhsp486c7836p-python3.13-python-tree-sitter-kconfig-1.3.0 \
+  /nix/store/d75a653ljhddnrlf3m26w6vzlpmmz3q5-python3.13-python-tree-sitter-rshtml-0.1.6 \
+  /nix/store/6y2yiadg14j83llfh1pjismirm8dk3pl-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/p6iwi1n4sqdbj3ln3ra71mxayjp7s9xz-python3.14-python-tree-sitter-freebasic-0+unstable20251111-dist \
+  /nix/store/76hy4vsyd9kgh6yr8yjsplba0fmy1g5m-python3.14-python-tree-sitter-flatbuffers-0+unstable20241023 \
+  /nix/store/s0y3mglz97g7hmr49sgjjn68f4hhnzrc-python3.14-python-tree-sitter-wikitext-0.1.3 \
+  /nix/store/2ma6bgjmk0f6lp7y433hzy87klmwjxxf-python3.14-python-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/bm7kzadysd0ggczp4abjxqymlngfj1i3-python3.13-python-tree-sitter-glimmer-typescript-0+unstable20250401-dist \
+  /nix/store/bc99agpccsngp84xai95chzfhl2xk4wg-python3.14-python-tree-sitter-less-1.0.0+d \
+  /nix/store/6nsgzr0kzb46765i15xfwkapf437jvjg-python3.13-python-tree-sitter-freebasic-0+unstable20251111 \
+  /nix/store/s7ajmxpqypx6qc81zjkrv1gwmjyjb8fb-python3.13-python-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/j6gdxya3xykhhhhhfa7ggnra2y5q8739-python3.14-python-tree-sitter-rpmspec-0+unstable20250811-dist \
+  /nix/store/214cwc88gmkwaj2iyyqmj3x3cxirqvsl-python3.14-python-tree-sitter-luap-1.0.1-dist \
+  /nix/store/daj0pi5javhw55brjwj8mr3f08kj6xpw-python3.14-python-tree-sitter-doxyfile-0+unstable20250814-dist \
+  /nix/store/4pfdwam2vs3jgxvj2q0ifcvb7xi362ip-tree-sitter-picat-0.1.0 \
+  /nix/store/zijqwhgqsw80728jn296vyc5aj71d4hf-python3.13-python-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/a1f1fqw2f6ignkhhpgzb3mk6i29ijjp4-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/9rzjm4bmn7z7h4ij4h90g7fpwj5n1y6z-python3.14-python-tree-sitter-tolk-0+unstable20250714 \
+  /nix/store/zzximyr1caa88348g5bpsmr8a0c220ls-python3.13-python-tree-sitter-requirements-0.6.1 \
+  /nix/store/7f9vpw45dky1rfibhnn2j8b0xvr525nh-python3.13-python-tree-sitter-cython-0+unstable20241221 \
+  /nix/store/232ir8s3ick9w3hxyiyd7g85x4z144x3-python3.13-python-tree-sitter-ripple-0+unstable20251115-dist \
+  /nix/store/xr9ww5c05fgb5x93srv70g281rnjb3hv-python3.14-python-tree-sitter-flatbuffers-0+unstable20241023-dist \
+  /nix/store/g5rbwcdjjhqc737acp4nq5mxqpcwwkgq-tree-sitter-doxyfile-0-unstable-2025-08-14
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-aciceri.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-aciceri.cachix.org-1:CqoyFuw7rx1E7hyeRE/lZCtBw4DnZxCylwz0LtTqa4o=
+  ' \
+  /nix/store/dcbki0bnr6fxm0xlbn6aqg5jmwsizy6v-python3.13-python-tree-sitter-hdl-0+unstable20250909 \
+  /nix/store/14v9mm6x1gqzc6akz7lkqzj12r77aqhc-python3.14-python-tree-sitter-requirements-0.6.1 \
+  /nix/store/pq1p3gljm97ax8jaakxkmgvjdaqb7xkh-python3.14-python-tree-sitter-hdl-0+unstable20250909-dist \
+  /nix/store/n66215yphbrdqif4msdmbqm9kn6pdavn-tree-sitter-styx-5.0.0-rc.0 \
+  /nix/store/3mbx6ijxj1q93wcxk110dwqgiqvi0sdc-tree-sitter-penrose-0-unstable-2026-01-25 \
+  /nix/store/wlq7w7cc3p6k8gj7gafqai4342ilxwyg-python3.13-python-tree-sitter-cython-0+unstable20241221-dist \
+  /nix/store/ia9vq2hznmaf0703s7x5w6cycfsgilja-python3.14-python-tree-sitter-eiffel-1.0.0 \
+  /nix/store/yxhcvqq4jz460d5dxq0a9ka8dvnqnvdv-python3.13-python-tree-sitter-ebnf-0+unstable20230206-dist \
+  /nix/store/8h0bvhfiphbhzrsv5wnb24flbqg3g1z5-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/hjd188qxhcnb9kc9pg4v31p3g6hpn0kv-python3.14-python-tree-sitter-kcl-0.0.2-dist \
+  /nix/store/95qpb9rf06f7j56bq1dcnrms0p6znz94-python3.13-python-tree-sitter-picat-0.1.0 \
+  /nix/store/y0invrivw2dx1n3nldnha2hnk92ja1yk-python3.14-python-tree-sitter-slisp-0+unstable20250915-dist \
+  /nix/store/9lj64d0w948sxsymhy22pj1fh57c3c6h-python3.14-python-tree-sitter-glimmer-typescript-0+unstable20250401 \
+  /nix/store/hlia4cqqbqir0f0jij2vnjbwcxc3d8vr-python3.13-python-tree-sitter-embedded-perl-0+unstable20260318-dist \
+  /nix/store/bjh9iwk0jirx6r32m2bb8bc28s6zdpag-diffsitter-0.8.4 \
+  /nix/store/iglbzdklnzyc71g2nrrnr5pq6n3z6h6w-python3.14-python-tree-sitter-wikitext-0.1.3 \
+  /nix/store/ypqnh6f9zmmxadx41ddfhw9j3zlzwgl1-tree-sitter-ptx-0-unstable-2026-01-02 \
+  /nix/store/lb73vmjgl3g034fwx83jhsl53awzawr5-python3.14-python-tree-sitter-chuck-0+unstable20260327 \
+  /nix/store/asbfavylpaq3wyj5i3jkfhnx1dy9rzcl-python3.14-python-tree-sitter-tolk-0+unstable20250714-dist \
+  /nix/store/7m8z2wcdbsh1l58gp615sg1113q4zbxw-python3.13-python-tree-sitter-less-1.0.0+d \
+  /nix/store/6zcm60pz0c97v93947vdcd1yx8vj5mhp-python3.13-python-tree-sitter-slisp-0+unstable20250915 \
+  /nix/store/hf5a421j55v8ga59s04fzf3fq8vh3x3b-python3.14-python-tree-sitter-picat-0.1.0-dist \
+  /nix/store/x6r202l2sx3vfkk1m1gv9gxq6hkx8hnn-python3.14-python-tree-sitter-glimmer-typescript-0+unstable20250401-dist \
+  /nix/store/klvyj8gqy5s7mcdmph3wwza6rfx1chh5-python3.13-python-tree-sitter-nearley-0+unstable20250924 \
+  /nix/store/f9iig436vc4hd30my3myaspvd89jg9l2-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/awwlrq92bx7fcpqy6vnjgz0b0r98qf2c-python3.13-python-tree-sitter-less-1.0.0+d-dist \
+  /nix/store/bjhfv9ncq9dbr13xgl5s52vyisixw0g4-python3.13-python-tree-sitter-ripple-0+unstable20251115 \
+  /nix/store/xaw0qiaz3lpcsd56fd8law6phr0ry340-python3.14-python-tree-sitter-embedded-perl-0+unstable20260318 \
+  /nix/store/j2apaqpisy5m9snwcbs4sf610413kaw3-python3.14-python-tree-sitter-rshtml-0.1.6 \
+  /nix/store/lxiz6xz2lw0z4vqxn02svmdz2p8r62zf-python3.14-python-tree-sitter-robots-txt-1.0.1-dist \
+  /nix/store/d4xp15vm2zcdj8xzfkxmjzslv15yb5mk-python3.13-python-tree-sitter-scfg-0+unstable20251029 \
+  /nix/store/43956vgk4zxxy67mx3almakxqrjzx1af-tree-sitter-proverif-0-unstable-2026-02-28 \
+  /nix/store/2ibj80d8y33wipndbvdgnh1qjmm3pdnw-tree-sitter-kconfig-1.3.0 \
+  /nix/store/jn9zrgbhmwalp5pcg32ilaq6xsbmbwv6-tree-sitter-haxe-0.13.0 \
+  /nix/store/9arv88n4d7w6ng28nba8w2bpgr8q23h8-python3.14-python-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/0whckd1mzgpnr9qxl3dlxiingcp1hfpy-python3.14-python-tree-sitter-luap-1.0.1-dist \
+  /nix/store/q4biilagw4xqd3f9zngzghxm9878ya48-python3.13-python-tree-sitter-requirements-0.6.1 \
+  /nix/store/41rg7b01szzs6fd7qs9f2ac9pv03c3yb-python3.14-python-tree-sitter-shellcheckrc-0.1.0-dist \
+  /nix/store/m53rvjgvn224n4shn1mdlpjjmwc9i5d0-python3.13-python-tree-sitter-ripple-0+unstable20251115-dist \
+  /nix/store/148pd601ifisb21r0xb7jj4m8bksy1cv-python3.14-python-tree-sitter-ptx-0+unstable20260102 \
+  /nix/store/zb1f748i6dwdcyvymh4k9ph59hfyl847-python3.14-python-tree-sitter-less-1.0.0+d-dist \
+  /nix/store/9qh73ghj3w07q7x285pn81ss0lqmw828-python3.13-python-tree-sitter-kconfig-1.3.0 \
+  /nix/store/cl5qkvmrzfdf2nl3xli9f978djcg4h0v-tree-sitter-gnuplot-0-unstable-2026-01-29 \
+  /nix/store/g2kjjjf6b058bm5w12f52q6cdknz02xi-python3.13-python-tree-sitter-picat-0.1.0-dist \
+  /nix/store/5m9k9vc3s48c6yrcnjgr4fz2snb8kkpk-python3.14-python-tree-sitter-flatbuffers-0+unstable20241023 \
+  /nix/store/mnix50acsjxnnbpyv0w3y47x0rr1f8zz-python3.13-python-tree-sitter-freebasic-0+unstable20251111 \
+  /nix/store/p5lfi7dw6xga4yiwcwygrr2qldggv0gw-python3.13-python-tree-sitter-strictdoc-0.2.0-dist \
+  /nix/store/9pp757r6wkhn7kilzcd8clhlsn0knmsg-python3.14-python-tree-sitter-ripple-0+unstable20251115 \
+  /nix/store/m229r51plrddl25imr8x9zncaadn0b7p-python3.13-python-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/8dm8as2xybs353ff39kjprm3p46fja7m-python3.13-python-tree-sitter-robots-txt-1.0.1-dist \
+  /nix/store/2b829f8kkz3zrh1ympqz59akky1s00i6-python3.14-python-tree-sitter-chuck-0+unstable20260327-dist \
+  /nix/store/z463xi2w7a5qla4z26b3yzlb6m56qf2k-tree-sitter-less-1.0.0-d \
+  /nix/store/cbp1mdbf2lzchlai4zlhdyviccwp1gbb-tree-sitter-ebnf-0-unstable-2023-02-06 \
+  /nix/store/ddyd9sjy0agkp9zydrqd0xp3qiswiilw-python3.14-python-tree-sitter-nearley-0+unstable20250924 \
+  /nix/store/rmg8hws4lf3phw96wl271mkscsz02xhf-tree-sitter-doxyfile-0-unstable-2025-08-14 \
+  /nix/store/1fa2scyd2v0alyf4m6fhw79vi3bvyji6-python3.13-python-tree-sitter-flatbuffers-0+unstable20241023-dist \
+  /nix/store/86w5s77aik8va087nj18cl0czm9vndd5-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/d0irvxs4jpw7y140kbb9qf7i4h6354fj-python3.13-python-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/4s1f691gziz0qkc5fyrdgk5113ygvi5a-python3.13-python-tree-sitter-glimmer-javascript-0+unstable20260514-dist \
+  /nix/store/sgy9h753ar30zwa2v02vgk5dscwlvijr-python3.13-python-tree-sitter-flatbuffers-0+unstable20241023 \
+  /nix/store/kv7lby39lccsc513cvqd4033w8g3aha2-python3.13-python-tree-sitter-hdl-0+unstable20250909-dist \
+  /nix/store/kms0j115wf9g344dz5979qja9z5cmwy1-python3.14-python-tree-sitter-nearley-0+unstable20250924-dist \
+  /nix/store/9xjzgsry60asyqxwfrlip3i90ll38mgw-tree-sitter-requirements-0.6.1 \
+  /nix/store/7dqpyc4sdh2238ddfipf251nrm56ap02-python3.13-python-tree-sitter-kconfig-1.3.0-dist \
+  /nix/store/b9r53lqdcczd1drc88zxxg4cka5vyjj3-tree-sitter-freebasic-0-unstable-2025-11-11 \
+  /nix/store/bndm2an9ikci4f2ii3cfk9rfmh2yjzsm-python3.13-python-tree-sitter-eiffel-1.0.0 \
+  /nix/store/zvnar101l5la6g19dmqnvfr3kqgi88sq-tree-sitter-drools-0.1.0 \
+  /nix/store/1qk8yxmz7g9v24ssr7m29v5905wbqxrp-python3.14-python-tree-sitter-proverif-0+unstable20260228-dist \
+  /nix/store/sww510ss0y1jr41q44idphb7lq5haffq-tree-sitter-c3-0.11.0 \
+  /nix/store/cg693wigs2kc6zk3v890armsp1pvrk9z-python3.13-python-tree-sitter-ebnf-0+unstable20230206 \
+  /nix/store/ww3gpzi6wmg4kzp5vkxqkfjb69rh6b18-python3.13-python-tree-sitter-proverif-0+unstable20260228 \
+  /nix/store/7v0b0bkhk1qcg28m2an14ha5pwj4m4yl-python3.14-python-tree-sitter-tql-1.1.0 \
+  /nix/store/7c3pw8hwd8cydz8l7w4flzqbly1vc2gl-python3.14-python-tree-sitter-rpmspec-0+unstable20250811-dist \
+  /nix/store/ldi6jy0b2qcs1ij0dmgkc6m53p0ya68z-python3.14-python-tree-sitter-haxe-0.13.0 \
+  /nix/store/y4m4b975q0v9apz77y0dmxw79gchks2j-python3.14-python-tree-sitter-kconfig-1.3.0-dist \
+  /nix/store/lalm6hrp3r8nw8lailpcsn6lzrnyzdyk-python3.13-python-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/f5nlylisirj1rsck0amhs30z9byyq8dv-tree-sitter-picat-0.1.0 \
+  /nix/store/qg8f5l8ps215c9kidz6fdckzjcdcznim-python3.14-python-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/d36gv30jgxw0dng69m6hz6vbbzy5jhx7-python3.14-python-tree-sitter-doxyfile-0+unstable20250814-dist \
+  /nix/store/9xhyr7c9bkz3k6q18vfjagciwsrifgc3-python3.13-python-tree-sitter-slisp-0+unstable20250915-dist \
+  /nix/store/ybfpbw804m809hkz4mdzarlm9kch76ws-python3.14-python-tree-sitter-haxe-0.13.0-dist \
+  /nix/store/9wf3xzqkn4lbb026xhxgqnwp3fr2ljp8-python3.14-python-tree-sitter-eiffel-1.0.0-dist \
+  /nix/store/b774g63a22d1ikcwb1aqqp9k4ghn5j3w-tree-sitter-jjrevset-0-unstable-2025-07-09 \
+  /nix/store/j09wqsgnh970n0g3fk8gdz9kk4x8mba9-tree-sitter-chuck-0-unstable-2026-03-27 \
+  /nix/store/6fpx3qa6r7f3q956v538fnxjspvk2ni2-python3.13-python-tree-sitter-ssh-client-config-2026.7.9-dist \
+  /nix/store/xb89clyy1q0lrd713v9wy499xp40rsbi-tree-sitter-cython-0-unstable-2024-12-21 \
+  /nix/store/j1k0wf8r4qckjxvlflc6hld24yk0rx9s-tree-sitter-tolk-0-unstable-2025-07-14 \
+  /nix/store/hsh0i0pf8n3qqar8lbq90pf1pciqf19k-tree-sitter-luap-1.0.1 \
+  /nix/store/3lpiyxn7y3bhnyakn8792133gdvxr6hh-python3.13-python-tree-sitter-tolk-0+unstable20250714 \
+  /nix/store/q4h1znr3a98n47nz7faw2mx0b80kl49i-python3.13-python-tree-sitter-wikitext-0.1.3-dist \
+  /nix/store/sqdlaycqv4k81iva3rvynlzcsvnzh6ay-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/yya9glwwbi6wmn820lkmlicmpmfhk71d-python3.13-python-tree-sitter-rpmspec-0+unstable20250811 \
+  /nix/store/d5jihl1dl6lvxi8zxwky0xwhlwnlyhfv-python3.13-python-tree-sitter-kcl-0.0.2-dist \
+  /nix/store/nsb40d0q3wnm263fzdq5lawiy2v7yj9y-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/dkqhmxnfjypn0y5xva606hs1acjxj42q-python3.14-python-tree-sitter-freebasic-0+unstable20251111-dist \
+  /nix/store/j04iw8f4b58ck62a44abz53b17bkk2d8-python3.13-python-tree-sitter-tql-1.1.0 \
+  /nix/store/bcjxlwvgv4wc7qqgscwgh9wqqidk0dr5-python3.14-python-tree-sitter-scfg-0+unstable20251029-dist \
+  /nix/store/vjrw7kx5hz4n8cklmp2sj1a0jlra65gl-python3.14-python-tree-sitter-go-format-string-1.1.0-dist \
+  /nix/store/8ryf69l48f7gkdpdngaf5g4mhkzsbxzz-python3.14-python-tree-sitter-flatbuffers-0+unstable20241023-dist \
+  /nix/store/zggl17hgkhxgqrbr9m5aszcjlxwh5msl-python3.13-python-tree-sitter-rpmspec-0+unstable20250811-dist \
+  /nix/store/kpxizivdscpxgszy0n0h89cc5lyjz72x-python3.13-python-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/9gb0haahx0ii58ng6jir0b1z99mh28y6-python3.13-python-tree-sitter-scfg-0+unstable20251029-dist \
+  /nix/store/ljm0zfw75l19866snxp0mg1q2rz25dm4-python3.14-python-tree-sitter-wikitext-0.1.3-dist \
+  /nix/store/yn5qc12jpcdbv976j0hc16sbasnczpnk-python3.14-python-tree-sitter-requirements-0.6.1-dist \
+  /nix/store/hxk79bc6ck4yfafk2hvkayn8x5i075b2-python3.13-python-tree-sitter-requirements-0.6.1-dist \
+  /nix/store/m5qjgj34s59jvlqnyjyvdpx0p5crhnkg-python3.14-python-tree-sitter-rshtml-0.1.6-dist \
+  /nix/store/pswdswlxll8nqaf4qxalakw2x3fgm3k6-python3.13-python-tree-sitter-ptx-0+unstable20260102 \
+  /nix/store/nx0afixkam2717gqx0688wggqxpdrfwz-python3.14-python-tree-sitter-rpmspec-0+unstable20250811 \
+  /nix/store/q6jd00hi6bdgr7nln667f6w1q21ilyp2-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/jd8zr0acpiiflhmd0rzz0kddcr2spi38-python3.14-python-tree-sitter-strictdoc-0.2.0-dist \
+  /nix/store/55drzzdrz38qr5gspgjzzj9rifzmjg5g-python3.13-python-tree-sitter-tql-1.1.0-dist \
+  /nix/store/zgxwdm32ksnhvj9pjvy177nbhm3ryc8n-tree-sitter-nearley-0-unstable-2025-09-24 \
+  /nix/store/24fwns4kqji1z0wjrkd9r4cmwd9n3zc6-python3.13-python-tree-sitter-haxe-0.13.0 \
+  /nix/store/fajpbs0ybbjbzyiqxnn2js3rg3arb6wk-python3.13-python-tree-sitter-shellcheckrc-0.1.0-dist \
+  /nix/store/gnszv77iy87hmdq2fm4jgwhd7cgm8clw-python3.14-python-tree-sitter-glimmer-javascript-0+unstable20260514-dist \
+  /nix/store/6fiwc5hfhczzhc63pn4hxvkack35nn73-tree-sitter-flatbuffers-0-unstable-2024-10-23 \
+  /nix/store/5p0g5s54j78fh8ih1w1f32hsz0gfjafy-python3.14-python-tree-sitter-tql-1.1.0-dist \
+  /nix/store/30lrsg5hri9hjcvwg04c9wnffawhng86-python3.13-python-tree-sitter-cython-0+unstable20241221 \
+  /nix/store/f3w9la55447hpc4ram0wnd0afdn831z0-python3.14-python-tree-sitter-ebnf-0+unstable20230206-dist \
+  /nix/store/92ryyan3jqdm4wpb8zk9nm0ccl8g2p6n-python3.14-python-tree-sitter-ripple-0+unstable20251115-dist \
+  /nix/store/rwyi8rsgb1pwv3v7g5svw23cq68s20pi-python3.13-python-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/sxlyz00mv36gzwgyq0xfjvl8jc2bcimp-python3.13-python-tree-sitter-glimmer-typescript-0+unstable20250401-dist \
+  /nix/store/9m7yhk3fcxdv89jck7391jbzpibi02bb-python3.14-python-tree-sitter-embedded-perl-0+unstable20260318-dist \
+  /nix/store/lm8nvb3q3i07pxzhn8sysmk71wx2i07a-tree-sitter-basic-0-unstable-2025-11-11 \
+  /nix/store/gk64c4imzkn5qc70chk3fbcvd7yffcd9-tree-sitter-slisp-0-unstable-2025-09-15 \
+  /nix/store/bz3wi7krl589p3nbv5zvj4nh26pcs8sr-python3.14-python-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/w5cx5n5nb83hgzd4vdsdhkb8iwczcvyl-python3.14-python-tree-sitter-scfg-0+unstable20251029 \
+  /nix/store/jsaf1i3628lvxnavs2xid22b3spww8xy-python3.13-python-tree-sitter-chuck-0+unstable20260327 \
+  /nix/store/dp5jdjg9777kikp4nmiaj79bcz8yahj8-python3.13-python-tree-sitter-embedded-perl-0+unstable20260318 \
+  /nix/store/virx3wk50gg9bzqvndsrxbsbjbavzhr3-tree-sitter-glimmer-javascript-0-unstable-2026-05-14 \
+  /nix/store/9kb1mlw7s8qpvkb00di2drb9llmps3zr-python3.13-python-tree-sitter-eiffel-1.0.0-dist \
+  /nix/store/i710zca4a4287vz1vnjdxil61lgbwnbf-python3.14-python-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/r5q1v7bd7kqfql1430b3m3rbzshfc8ji-tree-sitter-ripple-0-unstable-2025-11-15 \
+  /nix/store/pdmd7x4kh7ikiif0qankq4h8y26b94rg-python3.14-python-tree-sitter-glimmer-javascript-0+unstable20260514 \
+  /nix/store/raad60vq4cfhmbzdhb561zlb1ydq3paz-python3.13-python-tree-sitter-luap-1.0.1-dist \
+  /nix/store/1by0pqgqca1pkdig6s56jl4wlb6zbzgz-python3.14-python-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/l6p959jh62m7zskyd8llgd20hf1a7q55-python3.14-python-tree-sitter-picat-0.1.0 \
+  /nix/store/y0pvmv92zls2rc29s9my4izmyp8xa2lj-tree-sitter-embedded-perl-0-unstable-2026-03-18 \
+  /nix/store/020ck8sypi10gm47ahqgqixsrwx3gv8r-tree-sitter-wikitext-0.1.3 \
+  /nix/store/jr08l6yy7f58z60sxm7dgx9180i90vkd-python3.13-python-tree-sitter-systemverilog-0.3.1-dist \
+  /nix/store/sjjydvyz9pyi8lb1jxdqjpcv591gzi8f-python3.14-python-tree-sitter-lua-format-string-0.1.0-dist \
+  /nix/store/mxdymbyv6wjyz5h8fihz994iz5vkgax4-python3.14-python-tree-sitter-less-1.0.0+d \
+  /nix/store/1gnd7dyg1mf3c8pq906gbag34xfx07l7-python3.13-python-tree-sitter-freebasic-0+unstable20251111-dist \
+  /nix/store/dqbbc3l5xqa5hb0wbbxfmqd0lf4k38hc-python3.13-python-tree-sitter-nearley-0+unstable20250924-dist \
+  /nix/store/js57y1z0c24kbxvxkc2fjrhb9zi5izlf-python3.14-python-tree-sitter-ebnf-0+unstable20230206 \
+  /nix/store/shbfmrmy7qkaj497whwd7r1az4fd8k4l-python3.14-python-tree-sitter-cython-0+unstable20241221-dist \
+  /nix/store/6a0avn1bx0pjldccxddpf1xqj00zk997-python3.13-python-tree-sitter-lua-format-string-0.1.0-dist \
+  /nix/store/jglv8n6qbfdq56ylapbwrk11a99kmcy7-python3.13-python-tree-sitter-doxyfile-0+unstable20250814 \
+  /nix/store/fz28ppanjk2zj3wsnv44npmc641cq089-python3.13-python-tree-sitter-wikitext-0.1.3 \
+  /nix/store/wcsvm0q9cmm56pvqcnjxzb3p7q4r31m6-tree-sitter-concerto-0-unstable-2026-03-19 \
+  /nix/store/arnxal13xckbnd158ln09v4f7vkkdhm4-python3.14-python-tree-sitter-slisp-0+unstable20250915 \
+  /nix/store/rhxbjyrihl5c6rh2f1n6plcf6mipaqdw-tree-sitter-rshtml-0.1.6 \
+  /nix/store/mh6xia5bhnxy50wg387h3dr16ff4h28d-python3.13-python-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/6dhhscxmz8fy2cz8yy0spgv2bbxdhfvb-python3.14-python-tree-sitter-luap-1.0.1 \
+  /nix/store/5nlzw4qzpy3miyc501vgm71mbl7ps29y-tree-sitter-eiffel-1.0.0 \
+  /nix/store/z04qajcr6p9crxwqbz4f6vzm3fg6pma6-python3.14-python-tree-sitter-proverif-0+unstable20260228 \
+  /nix/store/vrq5h5z418ib00r9n2jx82fd158wdxya-python3.14-python-tree-sitter-kconfig-1.3.0 \
+  /nix/store/h4w1py1ldnk7qblfgy4mfqn3jiysnk5x-python3.13-python-tree-sitter-chuck-0+unstable20260327-dist \
+  /nix/store/s8x3hzyxgz2f5vrg188n0asbw56xjaza-python3.13-python-tree-sitter-haxe-0.13.0-dist \
+  /nix/store/x62glxmm2iilv0xkfcbgk3kmbhspg1fp-tree-sitter-rpmspec-0-unstable-2025-08-11 \
+  /nix/store/7m10yb1r2w4l9girbw5hijv7h1s8lpyi-tree-sitter-klog-0-unstable-2026-01-10 \
+  /nix/store/nvl9njc0h2h88x6zh1i87hy7bvakbv9l-python3.13-python-tree-sitter-proverif-0+unstable20260228-dist \
+  /nix/store/vqxq88fzvqdcfcwfpmn1y9fb7fhcfmw3-python3.13-python-tree-sitter-rshtml-0.1.6 \
+  /nix/store/lcvzi0aj9jibkbinp565wrzjw5a1f864-tree-sitter-haskell-literate-0-unstable-2025-10-30 \
+  /nix/store/74cqbivzzcbpkq3agmm3ry9lz4hxxy3y-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/84yhc4s1nmr5lslhb98pv0qq3j4qkbbr-python3.14-python-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/aq1l2gljqqi3i50jdrh7vvwlkzq3zlny-python3.13-python-tree-sitter-go-format-string-1.1.0-dist \
+  /nix/store/s6lzm81fsrp568wiwyasfa7yjraybjdj-tree-sitter-glimmer-typescript-0-unstable-2025-04-01 \
+  /nix/store/1g0gdcx7f9a7dk2gbbaa6jm4isbgakv7-python3.13-python-tree-sitter-luap-1.0.1 \
+  /nix/store/nbr9pwcms3bkkf84jip0kaczmjwqmhmj-tree-sitter-tql-1.1.0 \
+  /nix/store/v1gmabyvi8prg6b0bdm17h65zmzhaf2k-python3.14-python-tree-sitter-doxyfile-0+unstable20250814 \
+  /nix/store/8n3d7fmdrc3kmcrm46gjj237vb1jb9gy-python3.14-python-tree-sitter-hdl-0+unstable20250909 \
+  /nix/store/rh10f64vh7v55zf8xrk19z5sazhv37xb-python3.14-python-tree-sitter-kcl-0.0.2 \
+  /nix/store/1wm5714s922170wacqp2vavm801f1llm-python3.14-python-tree-sitter-cython-0+unstable20241221 \
+  /nix/store/xbnszj1hh2ivg5qy4lh4frhfkdw3p0ci-python3.14-python-tree-sitter-tolk-0+unstable20250714 \
+  /nix/store/1c1ki0q5s4cq8acg14cqjrcbyc4wr29c-python3.14-python-tree-sitter-freebasic-0+unstable20251111 \
+  /nix/store/nww5vy3sb4xdqa2b6jpc1023v3w7hrba-python3.14-python-tree-sitter-systemverilog-0.3.1-dist \
+  /nix/store/4fzhxpnhsgdx75sz35mlhd739kl3rrwr-python3.13-python-tree-sitter-rshtml-0.1.6-dist \
+  /nix/store/mwhkbskxlgkfjmagr7zmjn1jdnagzlb1-python3.13-python-tree-sitter-doxyfile-0+unstable20250814-dist \
+  /nix/store/s6r1girbljw32vlh5zjx36g5ab4946sl-python3.14-python-tree-sitter-ssh-client-config-2026.7.9-dist \
+  /nix/store/0m1d946dh2x0nzln7a9xxjgfr8aw73j4-python3.13-python-tree-sitter-kcl-0.0.2 \
+  /nix/store/dhp8kzdd9cibxxxlhph6vivs69is3y2i-tree-sitter-hdl-0-unstable-2025-09-09 \
+  /nix/store/mrgpb8z3qb9raag9ivkrzh9gyyz0zvwr-python3.14-python-tree-sitter-ptx-0+unstable20260102-dist \
+  /nix/store/dckzfk67xrf1hmk71slp294gqrikck0b-python3.14-python-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/hxwdwysk6bsygvyd5z6bi71r026080n7-tree-sitter-scfg-0-unstable-2025-10-29 \
+  /nix/store/v0d6fq2h7nmw21b31avg1ipg9gy4iqj5-tree-sitter-kcl-0.0.2 \
+  /nix/store/zsjapip4qy69q59mflg0gk868c0fkx66-python3.13-python-tree-sitter-ptx-0+unstable20260102-dist \
+  /nix/store/0vqvdxig9zqhhxim6ij1gm2jr8ch2x3z-python3.13-python-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/swl0vbwyzdf7bjh59p21zv5vlnrnh5nf-python3.13-python-tree-sitter-glimmer-javascript-0+unstable20260514 \
+  /nix/store/khk6vab5qx4zpslk8205rcgab8haw6fx-python3.13-python-tree-sitter-glimmer-typescript-0+unstable20250401 \
+  /nix/store/njga8rg21jibr0s9brwyxkhaiclbp0pi-tree-sitter-jjtemplate-0-unstable-2025-07-09 \
+  /nix/store/b630wh50y8im8rpc1874sysgb00r5mfy-python3.13-python-tree-sitter-tolk-0+unstable20250714-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-aciceri.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-aciceri.cachix.org-1:CqoyFuw7rx1E7hyeRE/lZCtBw4DnZxCylwz0LtTqa4o=
+  ' \
+  /nix/store/9gfj05ffk8ps6s9fmv3f86wlljbr1rdq-python3.14-python-tree-sitter-picat-0.1.0 \
+  /nix/store/plj4pff4ddl12aqihzf72gx0m1qzn4g4-python3.13-python-tree-sitter-glimmer-javascript-0+unstable20260514-dist \
+  /nix/store/ijbpbmwwjq4lwx49d1mr4m0m42cfy8jj-python3.13-python-tree-sitter-chuck-0+unstable20260327-dist \
+  /nix/store/q1y6h60bkavj66wgh4ljz2q7hp0gy4hi-python3.13-python-tree-sitter-scfg-0+unstable20251029-dist \
+  /nix/store/11nl7snzd1gvxf2xh85bkxmk0f5wmi65-tree-sitter-kconfig-1.3.0 \
+  /nix/store/v5nlvzg9m72w8w9m5n7pbrm3gvzwn009-python3.13-python-tree-sitter-hdl-0+unstable20250909-dist \
+  /nix/store/fja0ixx0qn9d3x6lc6mg5d8mx4ppv36h-python3.13-python-tree-sitter-requirements-0.6.1-dist \
+  /nix/store/g9gwls4r8dx8l43vwc58hanm4s0x0kj8-tree-sitter-tql-1.1.0 \
+  /nix/store/b82ac7f21ji7cr06f3vnb25h74gcc8rr-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/2x9p03wnhy2ax8y960q2vy87xh0zk25f-python3.14-python-tree-sitter-scfg-0+unstable20251029 \
+  /nix/store/bxmcq1zqxvni31zhmkcpw1xkn31p4pb0-python3.13-python-tree-sitter-proverif-0+unstable20260228 \
+  /nix/store/kdfpmhwwni5nl4k18zk68avdcmygdmsm-python3.13-python-tree-sitter-doxyfile-0+unstable20250814 \
+  /nix/store/m0sqsvi4sj1dmyb7xjya1px45m1gi2dw-tree-sitter-cython-0-unstable-2024-12-21 \
+  /nix/store/7s1i7qkrvf9jzq1sqs6i7jg4rqyqym13-python3.13-python-tree-sitter-freebasic-0+unstable20251111 \
+  /nix/store/6f0m40x3vrvhh2cqr4b5q9gc4z3qgwm7-tree-sitter-less-1.0.0-d \
+  /nix/store/7zs2s1x9bgxfdzyj0q3avasv9ir4ynlz-python3.14-python-tree-sitter-slisp-0+unstable20250915 \
+  /nix/store/kqvc8r06800lwqdcipy3qq4g90zl4v34-python3.13-python-tree-sitter-strictdoc-0.2.0-dist \
+  /nix/store/269mxmdjds50mqq1221ajd2q5d1id0lz-python3.14-python-tree-sitter-tolk-0+unstable20250714 \
+  /nix/store/7g63jrzpac80kinhh0rd3vjf6yxy3f3q-tree-sitter-haxe-0.13.0 \
+  /nix/store/awnxlwsrrp5x9x04d2jgb0sf0n2ckpp4-python3.14-python-tree-sitter-flatbuffers-0+unstable20241023-dist \
+  /nix/store/qkip0858ka6f6gd760bx92fq03lwxcwk-python3.13-python-tree-sitter-go-format-string-1.1.0-dist \
+  /nix/store/6qcbawpvwnlbpv2qi53a586yjiil0w8k-python3.13-python-tree-sitter-tql-1.1.0 \
+  /nix/store/nr40b2v93wjwf36z7sqn1z474qa0gj0f-python3.13-python-tree-sitter-kcl-0.0.2-dist \
+  /nix/store/jnbhngj2hq0bd20aynfbmf193z3pqrc4-python3.14-python-tree-sitter-systemverilog-0.3.1-dist \
+  /nix/store/zarawdrxrhwfbc42i8glf1anyx8vm9p2-python3.13-python-tree-sitter-ptx-0+unstable20260102 \
+  /nix/store/rpqxb7252wil3fp9q7fkn5k052m7mn15-python3.13-python-tree-sitter-shellcheckrc-0.1.0-dist \
+  /nix/store/jy7vf32bqnvw3xdzha69sr7cphfj9gig-python3.13-python-tree-sitter-glimmer-typescript-0+unstable20250401-dist \
+  /nix/store/x8dvi36f42dsbxv3fv4yr0594f2n29f9-python3.14-python-tree-sitter-glimmer-typescript-0+unstable20250401 \
+  /nix/store/rr9y23h51nkqlmbih4jdkkcl70r3w826-tree-sitter-nearley-0-unstable-2025-09-24 \
+  /nix/store/5yqkrbap21b63g1lkwzbdwwlkkj3mga6-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/whxxsl2x13yiq4y6450wxy12cl1awzx7-python3.14-python-tree-sitter-embedded-perl-0+unstable20260318-dist \
+  /nix/store/04z82f5076ml34pg7zfkb34243y32wlj-python3.13-python-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/l85ardwkrf1ydx8pm3pchbvywl2lvr3f-tree-sitter-kcl-0.0.2 \
+  /nix/store/4fikf4625b3qfcphwy4xs80k05vpbcmr-python3.13-python-tree-sitter-less-1.0.0+d \
+  /nix/store/64pfpp6b6lvc2hm69fcbg3pv4nsa0ksg-python3.13-python-tree-sitter-haxe-0.13.0 \
+  /nix/store/bc4p2rd7ag8h0ca0v04vbpljhi75y3g0-python3.13-python-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/rk5zj3xgaq8cl6sxkn2bzmy5gmcr50wl-python3.13-python-tree-sitter-tolk-0+unstable20250714-dist \
+  /nix/store/m427fld53qj38a9y6x0byq1ym54djxhk-python3.14-python-tree-sitter-picat-0.1.0-dist \
+  /nix/store/nzgj38mqx18iwa2kn6ksri7clm48pp50-python3.14-python-tree-sitter-doxyfile-0+unstable20250814-dist \
+  /nix/store/p58qndbpnqc0yk9rrx2479xxafj33hly-python3.13-python-tree-sitter-robots-txt-1.0.1-dist \
+  /nix/store/v5z8dprxl0syraca5dg7zyv1gfnjsq89-tree-sitter-ptx-0-unstable-2026-01-02 \
+  /nix/store/d3wl2kkpa7fqpvbp227s7sic3wmqc7w7-tree-sitter-glimmer-javascript-0-unstable-2026-05-14 \
+  /nix/store/qd88qmizrlmwrvfb2zhd1vy7698cm9ip-python3.14-python-tree-sitter-lua-format-string-0.1.0-dist \
+  /nix/store/cywrdvblf41fiilllnnyf7z1hiq92ryi-python3.14-python-tree-sitter-luap-1.0.1 \
+  /nix/store/ia5vmsdqz07n64hsjq9gxs80q0b20sm3-python3.14-python-tree-sitter-kconfig-1.3.0-dist \
+  /nix/store/jmllcdx1aynam14iqh54643qrf5fdyjv-python3.13-python-tree-sitter-kcl-0.0.2 \
+  /nix/store/vib27wlqj1v9zl2j33by268mdk6jkwml-tree-sitter-penrose-0-unstable-2026-01-25 \
+  /nix/store/a4jy9mpzlsq3iz2ch98hbxn6nr5bisgj-tree-sitter-c3-0.11.0 \
+  /nix/store/87r10y4c69pq60bvriy5167xn9jrs43k-python3.13-python-tree-sitter-rshtml-0.1.6 \
+  /nix/store/5pgh9nn8jaq35akcn5hbd97rc03x59ff-tree-sitter-flatbuffers-0-unstable-2024-10-23 \
+  /nix/store/vfr0i66ghbl89sr21llpjrhjnklz7d16-python3.14-python-tree-sitter-requirements-0.6.1 \
+  /nix/store/061ya5qrafvsy7qfcwlfiz3g9rjk41cc-python3.14-python-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/virz4wg2xynpq1djb51r2sdk3pa66y0q-python3.13-python-tree-sitter-embedded-perl-0+unstable20260318 \
+  /nix/store/cn2287kf054ypqwwbzx899xmgm15h6z1-python3.13-python-tree-sitter-tolk-0+unstable20250714 \
+  /nix/store/yc90ylzwd365xn68x78m7bjsrr6q6mz5-python3.14-python-tree-sitter-scfg-0+unstable20251029-dist \
+  /nix/store/nph63dbmvp6mdrk7p9z81m8nhj9cf50k-python3.13-python-tree-sitter-ripple-0+unstable20251115-dist \
+  /nix/store/6gzw13ivdi16kkq5h8z99mxzn4513pc3-python3.14-python-tree-sitter-freebasic-0+unstable20251111 \
+  /nix/store/w94iv5l0y5nj55aqk4qda8hyrfgalj16-python3.14-python-tree-sitter-hdl-0+unstable20250909 \
+  /nix/store/ybc8sh1acn60wn571zqmm69vyqxk3c2d-python3.14-python-tree-sitter-nearley-0+unstable20250924 \
+  /nix/store/3qyy4q75ds9is76pyqvhlxz73v2qyc86-python3.13-python-tree-sitter-ripple-0+unstable20251115 \
+  /nix/store/19y7kdgzlyy32awrffsd2zy2z7m7dwd3-python3.14-python-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/c21r72xcz7216icb9kpslp6602czw78d-python3.13-python-tree-sitter-lua-format-string-0.1.0-dist \
+  /nix/store/g0hip56k4ddl536dvn1dml93ymcm63kr-python3.13-python-tree-sitter-proverif-0+unstable20260228-dist \
+  /nix/store/mn1fkr6717h8vgywjsryjzzr4gddvy2x-python3.14-python-tree-sitter-ripple-0+unstable20251115-dist \
+  /nix/store/16b70x8aa6w31nayac5mv6grnvwpdwsw-python3.13-python-tree-sitter-eiffel-1.0.0 \
+  /nix/store/zq46yqhxy3dzk9jz38gahr08didj8pgj-python3.13-python-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/gxn2cq5hrysw013ffv38gfk2vk71ka3w-tree-sitter-luap-1.0.1 \
+  /nix/store/k6clcqpik2scjcqsx1cg8chcfrs1j2sa-tree-sitter-wikitext-0.1.3 \
+  /nix/store/7bbd2dqwq0i68rgya60kl06m0drlc7nk-python3.13-python-tree-sitter-scfg-0+unstable20251029 \
+  /nix/store/23f3h7hawbfg6ykmr734sbjpxb6j4kfn-python3.13-python-tree-sitter-eiffel-1.0.0-dist \
+  /nix/store/n6wpwvs4vvrxx4h4jqzr4z5fprnxfmpy-python3.14-python-tree-sitter-hdl-0+unstable20250909-dist \
+  /nix/store/g1vajn9wsyhqvynwjqch3y1iwc6czdz9-python3.13-python-tree-sitter-embedded-perl-0+unstable20260318-dist \
+  /nix/store/xpg7ff1ammmyyz4i82qdkxq20nqxxnnb-python3.14-python-tree-sitter-chuck-0+unstable20260327 \
+  /nix/store/v5rh8b4f0ma2vckcwy184nk1iz2fj1py-python3.13-python-tree-sitter-slisp-0+unstable20250915-dist \
+  /nix/store/ppc0j38222nyxsg5rp42v2cpvm0b9sdc-python3.14-python-tree-sitter-eiffel-1.0.0-dist \
+  /nix/store/xkjllmljwh5fq3gsqdbs21l997xpcy33-python3.13-python-tree-sitter-luap-1.0.1 \
+  /nix/store/gxac8p4bvlkbi357by3a358i81q40gvw-python3.14-python-tree-sitter-proverif-0+unstable20260228 \
+  /nix/store/fn8vsrqgmvhq5q5ahal7j6snvv9ds2h7-python3.13-python-tree-sitter-systemverilog-0.3.1-dist \
+  /nix/store/m6fywv2aqwdylp5pb2gph957cjkv4x0z-python3.13-python-tree-sitter-glimmer-typescript-0+unstable20250401 \
+  /nix/store/6ygzk2gc5g5q3wz61brwarwrvzbd07ss-python3.14-python-tree-sitter-eiffel-1.0.0 \
+  /nix/store/23vs5gzh5rrdpxw09gkbxgxvkd184mxg-python3.14-python-tree-sitter-ripple-0+unstable20251115 \
+  /nix/store/zrxa8nivg3mrwvxbhf8bvf4j88d3apxr-python3.14-python-tree-sitter-nearley-0+unstable20250924-dist \
+  /nix/store/0hylpypsz5w063yf94hpmhk9pay5isxr-tree-sitter-scfg-0-unstable-2025-10-29 \
+  /nix/store/qvnvni7n0i1ljb4k2i9h2xfjp8yk4pyr-python3.14-python-tree-sitter-kconfig-1.3.0 \
+  /nix/store/rknvvnr753ga6lhzpd7zi5zk295gamx0-python3.14-python-tree-sitter-doxyfile-0+unstable20250814 \
+  /nix/store/jzq2hwnnj9fb91i52cw5zx3191x4935c-tree-sitter-gnuplot-0-unstable-2026-01-29 \
+  /nix/store/k37qwc6hww5v4c8r50ar0ajinizaaabh-python3.13-python-tree-sitter-wikitext-0.1.3-dist \
+  /nix/store/n7jbxykridlxyq9vv6ayz4qmggg1fq09-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/31cqp245rcfy59wm19pyvx43kjrbddyp-python3.14-python-tree-sitter-tolk-0+unstable20250714-dist \
+  /nix/store/dl80wmkh1898r3bwkz2rhlmvnwrfp3qn-python3.14-python-tree-sitter-strictdoc-0.2.0-dist \
+  /nix/store/llgprql1rgvw4jklii44f6fisjn3a04i-python3.14-python-tree-sitter-kcl-0.0.2-dist \
+  /nix/store/9n7wbi5n7aw9amh3mfr4mki0r032ky1d-python3.14-python-tree-sitter-less-1.0.0+d \
+  /nix/store/jw2s0xb3z5wzrb1h1q1k7fgfx8l84kww-python3.14-python-tree-sitter-haxe-0.13.0 \
+  /nix/store/hjr3f54z8j7l0bxyik7g1vkpnl63x012-tree-sitter-tolk-0-unstable-2025-07-14 \
+  /nix/store/gygfj9hjvdka82q6a2k9w0fi4ii8npls-python3.13-python-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/kqcg3z2l65rcwfv446043jf7d1b5pk6w-tree-sitter-klog-0-unstable-2026-01-10 \
+  /nix/store/1pc0w8svz22iyrj0x7r558xxzwp02043-python3.14-python-tree-sitter-rshtml-0.1.6 \
+  /nix/store/a50bc3w3a7d4ffs17sdrpz0df8xm51xw-python3.13-python-tree-sitter-freebasic-0+unstable20251111-dist \
+  /nix/store/z2glv75acrsizs0rcpl3gx2raz9hm00v-python3.13-python-tree-sitter-glimmer-javascript-0+unstable20260514 \
+  /nix/store/r96k8gqpwf6nz7nccm6y5s9lrb33gqwh-python3.13-python-tree-sitter-picat-0.1.0-dist \
+  /nix/store/hf2621358c51bx9vvn40wzydi06fdsx8-python3.14-python-tree-sitter-ebnf-0+unstable20230206 \
+  /nix/store/qcczm9c4wk47hw3y3mr33r9rc2qg3l0r-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/7qv6715wh4vrpm5fgawfsvhil23kwix3-python3.14-python-tree-sitter-go-format-string-1.1.0-dist \
+  /nix/store/hkiq42i694khv5fylka7zhxsh565glis-python3.14-python-tree-sitter-glimmer-typescript-0+unstable20250401-dist \
+  /nix/store/wd47h35hcgsp43dh9nkx4qfvpp96hjn3-python3.14-python-tree-sitter-lua-format-string-0.1.0 \
+  /nix/store/8jc39df7q25iwgfqcwfw2gi4l6r15dmk-python3.14-python-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/zx0q08ims2gxiggmikddw987x6kby2xd-python3.13-python-tree-sitter-flatbuffers-0+unstable20241023 \
+  /nix/store/9883nq08b77j214n0zmhg70fl2n9y3i0-python3.13-python-tree-sitter-flatbuffers-0+unstable20241023-dist \
+  /nix/store/j8nvr70ppl6s74jvbmal5xa7az1fj1qj-python3.13-python-tree-sitter-ssh-client-config-2026.7.9-dist \
+  /nix/store/4p243q9j7j2qk4c6gvdyhy239ncn4b9d-python3.14-python-tree-sitter-tql-1.1.0 \
+  /nix/store/6ccga38ixhjsblqk3hwr245bi2kqyzkg-python3.14-python-tree-sitter-shellcheckrc-0.1.0-dist \
+  /nix/store/ckszwszikr515cn1fcwzs0n0rnwx6v5c-python3.14-python-tree-sitter-ebnf-0+unstable20230206-dist \
+  /nix/store/sc56r1fzbdgj3prsv56p4h9n02xa97jb-python3.14-python-tree-sitter-flatbuffers-0+unstable20241023 \
+  /nix/store/35xvsidlr0f1gphmjvklvxkqzy2hzxzy-python3.14-python-tree-sitter-ptx-0+unstable20260102 \
+  /nix/store/qd00zgmmhdqc8r9hhwrkd4y53rx4m97a-python3.14-python-tree-sitter-cython-0+unstable20241221-dist \
+  /nix/store/4sci6mzsgrpz4yai1h5m7qflkjfcq88j-python3.14-python-tree-sitter-less-1.0.0+d-dist \
+  /nix/store/jmbsp2w0s1vra887zc7viar2f5hsbx30-tree-sitter-jjrevset-0-unstable-2025-07-09 \
+  /nix/store/9641rii7daapm670gc5f9s3q5f8mrwfy-python3.13-python-tree-sitter-tql-1.1.0-dist \
+  /nix/store/f6h6gn80pvd56sfln0i496d598mkasj8-tree-sitter-embedded-perl-0-unstable-2026-03-18 \
+  /nix/store/cn4wph4m57qigadd6xi6l1dh6ix4w0av-python3.13-python-tree-sitter-cython-0+unstable20241221-dist \
+  /nix/store/0z64dm25zl1dfngyxr96ksmhjfcdp3a8-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/lynmva777acd75pkr2np9qi41mjici41-python3.13-python-tree-sitter-chuck-0+unstable20260327 \
+  /nix/store/f15alma2z2g5zlpdj27a59bx0iscr33w-python3.14-python-tree-sitter-robots-txt-1.0.1-dist \
+  /nix/store/2mrlxh8na88wkgvyn1vwvnczv0iin5i0-tree-sitter-eiffel-1.0.0 \
+  /nix/store/3ql9i31jcl5b5z5b8cjagbyfgp1r94ic-tree-sitter-ripple-0-unstable-2025-11-15 \
+  /nix/store/ab8kb79kp05sdwss9lhbii8f1qfbd3fs-python3.14-python-tree-sitter-haxe-0.13.0-dist \
+  /nix/store/airgnrm98d01mfgrdnplf5pn9315v9j0-python3.13-python-tree-sitter-kconfig-1.3.0-dist \
+  /nix/store/wn1gxhg50w308ax4hndh8s5v3hv1a8i2-python3.13-python-tree-sitter-wikitext-0.1.3 \
+  /nix/store/kgrhi11cywqsi7h8vdv80gj183rzdnr7-tree-sitter-jjtemplate-0-unstable-2025-07-09 \
+  /nix/store/6warzgzgwrngfjrdnch7mabpa7lqshhd-tree-sitter-chuck-0-unstable-2026-03-27 \
+  /nix/store/j0m67nvcdivjvwgmpqhwwwgpm16rmvj5-python3.14-python-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/rxfz4wd12kj3z6cj1fq47kqvl6ds63wk-python3.14-python-tree-sitter-requirements-0.6.1-dist \
+  /nix/store/8kjvy33gli33y0cnhqs1w26wamq4k3iz-python3.14-python-tree-sitter-ptx-0+unstable20260102-dist \
+  /nix/store/4imdfnxs0acmb421wapl2mpj38dqbrw9-python3.14-python-tree-sitter-glimmer-javascript-0+unstable20260514-dist \
+  /nix/store/kjig495d9fl434nkmjll0db8kvjv1dhl-python3.13-python-tree-sitter-doxyfile-0+unstable20250814-dist \
+  /nix/store/bkcd40mfdbc7l0mrm9xpmqygcixn49wz-python3.13-python-tree-sitter-luap-1.0.1-dist \
+  /nix/store/p7lcl77lkyxa8v78i3f4pc958416y72s-python3.14-python-tree-sitter-chuck-0+unstable20260327-dist \
+  /nix/store/dfr2ldvn3x6lwp42k83scy7a1fsbdd3z-tree-sitter-go-format-string-1.1.0 \
+  /nix/store/kasqk5p76bid78s5nsm0k0qargda3b9q-tree-sitter-rshtml-0.1.6 \
+  /nix/store/ncmyiyym33651fcl1lp68kfpihinal4j-python3.14-python-tree-sitter-kcl-0.0.2 \
+  /nix/store/9zywadvnajbgcdfilcw5g3zzpyzpj9hv-tree-sitter-drools-0.1.0 \
+  /nix/store/p5i6bz4dpab27ilfa3bxldk7gy912qmw-python3.14-python-tree-sitter-tql-1.1.0-dist \
+  /nix/store/q941jzgv57m7ciklqfh2g9p1ljqd212z-python3.13-python-tree-sitter-picat-0.1.0 \
+  /nix/store/lmdhjyncg6l1qw7mv2pzdarllmwar6nl-tree-sitter-hdl-0-unstable-2025-09-09 \
+  /nix/store/y8zna9c7pk5677pv5v3cl9bmkh8qpbsc-python3.14-python-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/ywriwrl48a198wlvj9kmadm3fyy3fxxp-python3.14-python-tree-sitter-shellcheckrc-0.1.0 \
+  /nix/store/9xhdf09maaw45if58bh5qr16x9dwya84-python3.14-python-tree-sitter-glimmer-javascript-0+unstable20260514 \
+  /nix/store/z4ffyygab224vaybp7f17vswq5m9xdar-python3.14-python-tree-sitter-embedded-perl-0+unstable20260318 \
+  /nix/store/mhiwqfw6gvw1k12fqm12623fnlz0i5ss-tree-sitter-freebasic-0-unstable-2025-11-11 \
+  /nix/store/nrgkdqas0b9dc207bifc4h57r57jvk2a-python3.14-python-tree-sitter-wikitext-0.1.3 \
+  /nix/store/a6rcjxhclghcdvvbw37qpg8pqxh8mchf-python3.13-python-tree-sitter-systemverilog-0.3.1 \
+  /nix/store/y5jc5yyx70qqwl2s8z2p2qf8cxnr383f-tree-sitter-picat-0.1.0 \
+  /nix/store/31hbrlv0byg73zwndmjjkw7cv2mkpgx1-python3.14-python-tree-sitter-proverif-0+unstable20260228-dist \
+  /nix/store/hhfj5p7bn6drqk7g98pxm4qjfrivnvzq-python3.13-python-tree-sitter-hdl-0+unstable20250909 \
+  /nix/store/32kdxirw8lpdlcj6awv1yls3145sdicd-tree-sitter-slisp-0-unstable-2025-09-15 \
+  /nix/store/8g3qn5v1yajg4ykhl273kvikm815dj6v-python3.13-python-tree-sitter-ebnf-0+unstable20230206-dist \
+  /nix/store/fh93vnzps43c04l2ng4fhsrcim13xisd-python3.13-python-tree-sitter-ebnf-0+unstable20230206 \
+  /nix/store/say1mq141zf6as5w9l744zibjzrrgqfn-python3.13-python-tree-sitter-nearley-0+unstable20250924 \
+  /nix/store/rhrpd6kik5l2mgpd71a160q7b7ng87il-python3.13-python-tree-sitter-ptx-0+unstable20260102-dist \
+  /nix/store/16ff1wx6vdwm0hkba64q50gibg633i3p-tree-sitter-glimmer-typescript-0-unstable-2025-04-01 \
+  /nix/store/i3ixnhk9bkw5vxc0mqlkqbxml2ab1bd5-python3.14-python-tree-sitter-slisp-0+unstable20250915-dist \
+  /nix/store/9m837hi9n1m4fnpwgd6z6bwqmym369is-tree-sitter-ssh-client-config-2026.7.9 \
+  /nix/store/chpdzfa3vwv06lasgzdgqzfcswiac1q5-python3.13-python-tree-sitter-slisp-0+unstable20250915 \
+  /nix/store/57zb25fqgfcvmli1xqc2rxd2ac4z48ir-python3.13-python-tree-sitter-requirements-0.6.1 \
+  /nix/store/sr4kbscissccwgkvml1cs2fvwa0sd8kg-python3.14-python-tree-sitter-cython-0+unstable20241221 \
+  /nix/store/bfv99dzpqp0inkibiwy6dmgyvg59mv2g-tree-sitter-concerto-0-unstable-2026-03-19 \
+  /nix/store/mj1hz0axvhyi8lp6qfjdjmwsw53clk15-python3.13-python-tree-sitter-strictdoc-0.2.0 \
+  /nix/store/s36ww7pia64x3yxw8dr48b40ysywahni-python3.13-python-tree-sitter-robots-txt-1.0.1 \
+  /nix/store/60vxkha1qlmls8df9na6qsqs874gfq5q-python3.14-python-tree-sitter-rshtml-0.1.6-dist \
+  /nix/store/23ar0zqv5zqv7k3lxnc4an0qqw8da0aw-tree-sitter-haskell-literate-0-unstable-2025-10-30 \
+  /nix/store/qk9xxrz4xwi3hypamircbjw9sh597h3k-python3.13-python-tree-sitter-haxe-0.13.0-dist \
+  /nix/store/naa8jg79axxsx1j7mzd3m04ffsbvkf1j-python3.14-python-tree-sitter-freebasic-0+unstable20251111-dist \
+  /nix/store/kam350rd3chqly0jpdglfhqh1xhgfay5-tree-sitter-doxyfile-0-unstable-2025-08-14 \
+  /nix/store/96h0m1g4rn568cv3c4797wgv48yz7rjn-python3.13-python-tree-sitter-rshtml-0.1.6-dist \
+  /nix/store/nh7m7lyac9nrz0j2psbnajd6p3jjsfva-tree-sitter-ebnf-0-unstable-2023-02-06 \
+  /nix/store/6ca5y3y542hds3alkr4hl7sfnz2fw18p-python3.13-python-tree-sitter-cython-0+unstable20241221 \
+  /nix/store/1hwzp8irygb84h4m2n2kf1yh5j4s9ql8-tree-sitter-styx-5.0.0-rc.0 \
+  /nix/store/vg58qajjpqvln6rjkrd6y83npqimni7i-python3.13-python-tree-sitter-less-1.0.0+d-dist \
+  /nix/store/ns63zc91laczp33155ccma6x688a68r9-python3.14-python-tree-sitter-wikitext-0.1.3-dist \
+  /nix/store/s3nvccq547m3ld8f6xl5g5wjaxxksk4l-tree-sitter-basic-0-unstable-2025-11-11 \
+  /nix/store/9r9xx7v5j46ya53kdx6nsqqb6981g9z3-python3.14-python-tree-sitter-ssh-client-config-2026.7.9-dist \
+  /nix/store/9gwdx7ni7waqcsx9lbbzwx5r8y9r7y1m-python3.13-python-tree-sitter-kconfig-1.3.0 \
+  /nix/store/r8dxdwy44c5lf8wg9fhs9l4wp4h441lv-tree-sitter-requirements-0.6.1 \
+  /nix/store/8ycgyjiivdydyviqg0gbvkkhk0f00yd3-python3.14-python-tree-sitter-luap-1.0.1-dist \
+  /nix/store/0p9ndg2x7zl3inf4rcz3ca263zx28cif-python3.13-python-tree-sitter-nearley-0+unstable20250924-dist \
+  /nix/store/nginjw8g3fy15xp72qpxdi07iz22j7x4-tree-sitter-proverif-0-unstable-2026-02-28
+```
+---
+### `x86_64-linux`
+
+  :x: 22 packages failed to build:
+
+- python313Packages.tree-sitter-grammars.tree-sitter-basic
+- python313Packages.tree-sitter-grammars.tree-sitter-c3
+- python313Packages.tree-sitter-grammars.tree-sitter-concerto
+- python313Packages.tree-sitter-grammars.tree-sitter-drools
+- python313Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python313Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python313Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python313Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python313Packages.tree-sitter-grammars.tree-sitter-klog
+- python313Packages.tree-sitter-grammars.tree-sitter-penrose
+- python313Packages.tree-sitter-grammars.tree-sitter-styx
+- python314Packages.tree-sitter-grammars.tree-sitter-basic
+- python314Packages.tree-sitter-grammars.tree-sitter-c3
+- python314Packages.tree-sitter-grammars.tree-sitter-concerto
+- python314Packages.tree-sitter-grammars.tree-sitter-drools
+- python314Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python314Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python314Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python314Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python314Packages.tree-sitter-grammars.tree-sitter-klog
+- python314Packages.tree-sitter-grammars.tree-sitter-penrose
+- python314Packages.tree-sitter-grammars.tree-sitter-styx
+
+  :white_check_mark: 120 packages built:
+
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-chuck
+- python313Packages.tree-sitter-grammars.tree-sitter-cython
+- python313Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python313Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python313Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python313Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python313Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python313Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python313Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-haxe
+- python313Packages.tree-sitter-grammars.tree-sitter-hdl
+- python313Packages.tree-sitter-grammars.tree-sitter-kcl
+- python313Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python313Packages.tree-sitter-grammars.tree-sitter-less
+- python313Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-luap
+- python313Packages.tree-sitter-grammars.tree-sitter-nearley
+- python313Packages.tree-sitter-grammars.tree-sitter-picat
+- python313Packages.tree-sitter-grammars.tree-sitter-proverif
+- python313Packages.tree-sitter-grammars.tree-sitter-ptx
+- python313Packages.tree-sitter-grammars.tree-sitter-requirements
+- python313Packages.tree-sitter-grammars.tree-sitter-ripple
+- python313Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python313Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python313Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python313Packages.tree-sitter-grammars.tree-sitter-scfg
+- python313Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python313Packages.tree-sitter-grammars.tree-sitter-slisp
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python313Packages.tree-sitter-grammars.tree-sitter-tolk
+- python313Packages.tree-sitter-grammars.tree-sitter-tql
+- python313Packages.tree-sitter-grammars.tree-sitter-wikitext
+- python314Packages.tree-sitter-grammars.tree-sitter-chuck
+- python314Packages.tree-sitter-grammars.tree-sitter-cython
+- python314Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python314Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python314Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python314Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python314Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python314Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python314Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-haxe
+- python314Packages.tree-sitter-grammars.tree-sitter-hdl
+- python314Packages.tree-sitter-grammars.tree-sitter-kcl
+- python314Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python314Packages.tree-sitter-grammars.tree-sitter-less
+- python314Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-luap
+- python314Packages.tree-sitter-grammars.tree-sitter-nearley
+- python314Packages.tree-sitter-grammars.tree-sitter-picat
+- python314Packages.tree-sitter-grammars.tree-sitter-proverif
+- python314Packages.tree-sitter-grammars.tree-sitter-ptx
+- python314Packages.tree-sitter-grammars.tree-sitter-requirements
+- python314Packages.tree-sitter-grammars.tree-sitter-ripple
+- python314Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python314Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python314Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python314Packages.tree-sitter-grammars.tree-sitter-scfg
+- python314Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python314Packages.tree-sitter-grammars.tree-sitter-slisp
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python314Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python314Packages.tree-sitter-grammars.tree-sitter-tolk
+- python314Packages.tree-sitter-grammars.tree-sitter-tql
+- python314Packages.tree-sitter-grammars.tree-sitter-wikitext
+- tree-sitter-grammars.tree-sitter-basic
+- tree-sitter-grammars.tree-sitter-c3
+- tree-sitter-grammars.tree-sitter-chuck
+- tree-sitter-grammars.tree-sitter-concerto
+- tree-sitter-grammars.tree-sitter-cython
+- tree-sitter-grammars.tree-sitter-doxyfile
+- tree-sitter-grammars.tree-sitter-drools
+- tree-sitter-grammars.tree-sitter-ebnf
+- tree-sitter-grammars.tree-sitter-eiffel
+- tree-sitter-grammars.tree-sitter-embedded-perl
+- tree-sitter-grammars.tree-sitter-flatbuffers
+- tree-sitter-grammars.tree-sitter-freebasic
+- tree-sitter-grammars.tree-sitter-glimmer-javascript
+- tree-sitter-grammars.tree-sitter-glimmer-typescript
+- tree-sitter-grammars.tree-sitter-gnuplot
+- tree-sitter-grammars.tree-sitter-go-format-string
+- tree-sitter-grammars.tree-sitter-haskell-literate
+- tree-sitter-grammars.tree-sitter-haxe
+- tree-sitter-grammars.tree-sitter-hdl
+- tree-sitter-grammars.tree-sitter-jjrevset
+- tree-sitter-grammars.tree-sitter-jjtemplate
+- tree-sitter-grammars.tree-sitter-kcl
+- tree-sitter-grammars.tree-sitter-kconfig
+- tree-sitter-grammars.tree-sitter-klog
+- tree-sitter-grammars.tree-sitter-less
+- tree-sitter-grammars.tree-sitter-lua-format-string
+- tree-sitter-grammars.tree-sitter-luap
+- tree-sitter-grammars.tree-sitter-nearley
+- tree-sitter-grammars.tree-sitter-penrose
+- tree-sitter-grammars.tree-sitter-picat
+- tree-sitter-grammars.tree-sitter-proverif
+- tree-sitter-grammars.tree-sitter-ptx
+- tree-sitter-grammars.tree-sitter-requirements
+- tree-sitter-grammars.tree-sitter-ripple
+- tree-sitter-grammars.tree-sitter-robots-txt
+- tree-sitter-grammars.tree-sitter-rpmspec
+- tree-sitter-grammars.tree-sitter-rshtml
+- tree-sitter-grammars.tree-sitter-scfg
+- tree-sitter-grammars.tree-sitter-shellcheckrc
+- tree-sitter-grammars.tree-sitter-slisp
+- tree-sitter-grammars.tree-sitter-ssh-client-config
+- tree-sitter-grammars.tree-sitter-strictdoc
+- tree-sitter-grammars.tree-sitter-styx
+- tree-sitter-grammars.tree-sitter-systemverilog
+- tree-sitter-grammars.tree-sitter-tolk
+- tree-sitter-grammars.tree-sitter-tql
+- tree-sitter-grammars.tree-sitter-wikitext
+
+---
+### `aarch64-linux`
+
+  :x: 22 packages failed to build:
+
+- python313Packages.tree-sitter-grammars.tree-sitter-basic
+- python313Packages.tree-sitter-grammars.tree-sitter-c3
+- python313Packages.tree-sitter-grammars.tree-sitter-concerto
+- python313Packages.tree-sitter-grammars.tree-sitter-drools
+- python313Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python313Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python313Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python313Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python313Packages.tree-sitter-grammars.tree-sitter-klog
+- python313Packages.tree-sitter-grammars.tree-sitter-penrose
+- python313Packages.tree-sitter-grammars.tree-sitter-styx
+- python314Packages.tree-sitter-grammars.tree-sitter-basic
+- python314Packages.tree-sitter-grammars.tree-sitter-c3
+- python314Packages.tree-sitter-grammars.tree-sitter-concerto
+- python314Packages.tree-sitter-grammars.tree-sitter-drools
+- python314Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python314Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python314Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python314Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python314Packages.tree-sitter-grammars.tree-sitter-klog
+- python314Packages.tree-sitter-grammars.tree-sitter-penrose
+- python314Packages.tree-sitter-grammars.tree-sitter-styx
+
+  :white_check_mark: 120 packages built:
+
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-chuck
+- python313Packages.tree-sitter-grammars.tree-sitter-cython
+- python313Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python313Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python313Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python313Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python313Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python313Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python313Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-haxe
+- python313Packages.tree-sitter-grammars.tree-sitter-hdl
+- python313Packages.tree-sitter-grammars.tree-sitter-kcl
+- python313Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python313Packages.tree-sitter-grammars.tree-sitter-less
+- python313Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-luap
+- python313Packages.tree-sitter-grammars.tree-sitter-nearley
+- python313Packages.tree-sitter-grammars.tree-sitter-picat
+- python313Packages.tree-sitter-grammars.tree-sitter-proverif
+- python313Packages.tree-sitter-grammars.tree-sitter-ptx
+- python313Packages.tree-sitter-grammars.tree-sitter-requirements
+- python313Packages.tree-sitter-grammars.tree-sitter-ripple
+- python313Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python313Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python313Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python313Packages.tree-sitter-grammars.tree-sitter-scfg
+- python313Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python313Packages.tree-sitter-grammars.tree-sitter-slisp
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python313Packages.tree-sitter-grammars.tree-sitter-tolk
+- python313Packages.tree-sitter-grammars.tree-sitter-tql
+- python313Packages.tree-sitter-grammars.tree-sitter-wikitext
+- python314Packages.tree-sitter-grammars.tree-sitter-chuck
+- python314Packages.tree-sitter-grammars.tree-sitter-cython
+- python314Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python314Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python314Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python314Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python314Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python314Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python314Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-haxe
+- python314Packages.tree-sitter-grammars.tree-sitter-hdl
+- python314Packages.tree-sitter-grammars.tree-sitter-kcl
+- python314Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python314Packages.tree-sitter-grammars.tree-sitter-less
+- python314Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-luap
+- python314Packages.tree-sitter-grammars.tree-sitter-nearley
+- python314Packages.tree-sitter-grammars.tree-sitter-picat
+- python314Packages.tree-sitter-grammars.tree-sitter-proverif
+- python314Packages.tree-sitter-grammars.tree-sitter-ptx
+- python314Packages.tree-sitter-grammars.tree-sitter-requirements
+- python314Packages.tree-sitter-grammars.tree-sitter-ripple
+- python314Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python314Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python314Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python314Packages.tree-sitter-grammars.tree-sitter-scfg
+- python314Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python314Packages.tree-sitter-grammars.tree-sitter-slisp
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python314Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python314Packages.tree-sitter-grammars.tree-sitter-tolk
+- python314Packages.tree-sitter-grammars.tree-sitter-tql
+- python314Packages.tree-sitter-grammars.tree-sitter-wikitext
+- tree-sitter-grammars.tree-sitter-basic
+- tree-sitter-grammars.tree-sitter-c3
+- tree-sitter-grammars.tree-sitter-chuck
+- tree-sitter-grammars.tree-sitter-concerto
+- tree-sitter-grammars.tree-sitter-cython
+- tree-sitter-grammars.tree-sitter-doxyfile
+- tree-sitter-grammars.tree-sitter-drools
+- tree-sitter-grammars.tree-sitter-ebnf
+- tree-sitter-grammars.tree-sitter-eiffel
+- tree-sitter-grammars.tree-sitter-embedded-perl
+- tree-sitter-grammars.tree-sitter-flatbuffers
+- tree-sitter-grammars.tree-sitter-freebasic
+- tree-sitter-grammars.tree-sitter-glimmer-javascript
+- tree-sitter-grammars.tree-sitter-glimmer-typescript
+- tree-sitter-grammars.tree-sitter-gnuplot
+- tree-sitter-grammars.tree-sitter-go-format-string
+- tree-sitter-grammars.tree-sitter-haskell-literate
+- tree-sitter-grammars.tree-sitter-haxe
+- tree-sitter-grammars.tree-sitter-hdl
+- tree-sitter-grammars.tree-sitter-jjrevset
+- tree-sitter-grammars.tree-sitter-jjtemplate
+- tree-sitter-grammars.tree-sitter-kcl
+- tree-sitter-grammars.tree-sitter-kconfig
+- tree-sitter-grammars.tree-sitter-klog
+- tree-sitter-grammars.tree-sitter-less
+- tree-sitter-grammars.tree-sitter-lua-format-string
+- tree-sitter-grammars.tree-sitter-luap
+- tree-sitter-grammars.tree-sitter-nearley
+- tree-sitter-grammars.tree-sitter-penrose
+- tree-sitter-grammars.tree-sitter-picat
+- tree-sitter-grammars.tree-sitter-proverif
+- tree-sitter-grammars.tree-sitter-ptx
+- tree-sitter-grammars.tree-sitter-requirements
+- tree-sitter-grammars.tree-sitter-ripple
+- tree-sitter-grammars.tree-sitter-robots-txt
+- tree-sitter-grammars.tree-sitter-rpmspec
+- tree-sitter-grammars.tree-sitter-rshtml
+- tree-sitter-grammars.tree-sitter-scfg
+- tree-sitter-grammars.tree-sitter-shellcheckrc
+- tree-sitter-grammars.tree-sitter-slisp
+- tree-sitter-grammars.tree-sitter-ssh-client-config
+- tree-sitter-grammars.tree-sitter-strictdoc
+- tree-sitter-grammars.tree-sitter-styx
+- tree-sitter-grammars.tree-sitter-systemverilog
+- tree-sitter-grammars.tree-sitter-tolk
+- tree-sitter-grammars.tree-sitter-tql
+- tree-sitter-grammars.tree-sitter-wikitext
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 26 packages failed to build:
+
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-basic
+- python313Packages.tree-sitter-grammars.tree-sitter-c3
+- python313Packages.tree-sitter-grammars.tree-sitter-concerto
+- python313Packages.tree-sitter-grammars.tree-sitter-drools
+- python313Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python313Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python313Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python313Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python313Packages.tree-sitter-grammars.tree-sitter-klog
+- python313Packages.tree-sitter-grammars.tree-sitter-penrose
+- python313Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python313Packages.tree-sitter-grammars.tree-sitter-styx
+- python314Packages.tree-sitter-grammars.tree-sitter-basic
+- python314Packages.tree-sitter-grammars.tree-sitter-c3
+- python314Packages.tree-sitter-grammars.tree-sitter-concerto
+- python314Packages.tree-sitter-grammars.tree-sitter-drools
+- python314Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python314Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python314Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python314Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python314Packages.tree-sitter-grammars.tree-sitter-klog
+- python314Packages.tree-sitter-grammars.tree-sitter-penrose
+- python314Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python314Packages.tree-sitter-grammars.tree-sitter-styx
+- tree-sitter-grammars.tree-sitter-rpmspec
+
+  :white_check_mark: 116 packages built:
+
+- python313Packages.tree-sitter-grammars.tree-sitter-chuck
+- python313Packages.tree-sitter-grammars.tree-sitter-cython
+- python313Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python313Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python313Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python313Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python313Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python313Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python313Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-haxe
+- python313Packages.tree-sitter-grammars.tree-sitter-hdl
+- python313Packages.tree-sitter-grammars.tree-sitter-kcl
+- python313Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python313Packages.tree-sitter-grammars.tree-sitter-less
+- python313Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-luap
+- python313Packages.tree-sitter-grammars.tree-sitter-nearley
+- python313Packages.tree-sitter-grammars.tree-sitter-picat
+- python313Packages.tree-sitter-grammars.tree-sitter-proverif
+- python313Packages.tree-sitter-grammars.tree-sitter-ptx
+- python313Packages.tree-sitter-grammars.tree-sitter-requirements
+- python313Packages.tree-sitter-grammars.tree-sitter-ripple
+- python313Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python313Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python313Packages.tree-sitter-grammars.tree-sitter-scfg
+- python313Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python313Packages.tree-sitter-grammars.tree-sitter-slisp
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python313Packages.tree-sitter-grammars.tree-sitter-tolk
+- python313Packages.tree-sitter-grammars.tree-sitter-tql
+- python313Packages.tree-sitter-grammars.tree-sitter-wikitext
+- python314Packages.tree-sitter-grammars.tree-sitter-chuck
+- python314Packages.tree-sitter-grammars.tree-sitter-cython
+- python314Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python314Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python314Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python314Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python314Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python314Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python314Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-haxe
+- python314Packages.tree-sitter-grammars.tree-sitter-hdl
+- python314Packages.tree-sitter-grammars.tree-sitter-kcl
+- python314Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python314Packages.tree-sitter-grammars.tree-sitter-less
+- python314Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-luap
+- python314Packages.tree-sitter-grammars.tree-sitter-nearley
+- python314Packages.tree-sitter-grammars.tree-sitter-picat
+- python314Packages.tree-sitter-grammars.tree-sitter-proverif
+- python314Packages.tree-sitter-grammars.tree-sitter-ptx
+- python314Packages.tree-sitter-grammars.tree-sitter-requirements
+- python314Packages.tree-sitter-grammars.tree-sitter-ripple
+- python314Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python314Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python314Packages.tree-sitter-grammars.tree-sitter-scfg
+- python314Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python314Packages.tree-sitter-grammars.tree-sitter-slisp
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python314Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python314Packages.tree-sitter-grammars.tree-sitter-tolk
+- python314Packages.tree-sitter-grammars.tree-sitter-tql
+- python314Packages.tree-sitter-grammars.tree-sitter-wikitext
+- tree-sitter-grammars.tree-sitter-basic
+- tree-sitter-grammars.tree-sitter-c3
+- tree-sitter-grammars.tree-sitter-chuck
+- tree-sitter-grammars.tree-sitter-concerto
+- tree-sitter-grammars.tree-sitter-cython
+- tree-sitter-grammars.tree-sitter-doxyfile
+- tree-sitter-grammars.tree-sitter-drools
+- tree-sitter-grammars.tree-sitter-ebnf
+- tree-sitter-grammars.tree-sitter-eiffel
+- tree-sitter-grammars.tree-sitter-embedded-perl
+- tree-sitter-grammars.tree-sitter-flatbuffers
+- tree-sitter-grammars.tree-sitter-freebasic
+- tree-sitter-grammars.tree-sitter-glimmer-javascript
+- tree-sitter-grammars.tree-sitter-glimmer-typescript
+- tree-sitter-grammars.tree-sitter-gnuplot
+- tree-sitter-grammars.tree-sitter-go-format-string
+- tree-sitter-grammars.tree-sitter-haskell-literate
+- tree-sitter-grammars.tree-sitter-haxe
+- tree-sitter-grammars.tree-sitter-hdl
+- tree-sitter-grammars.tree-sitter-jjrevset
+- tree-sitter-grammars.tree-sitter-jjtemplate
+- tree-sitter-grammars.tree-sitter-kcl
+- tree-sitter-grammars.tree-sitter-kconfig
+- tree-sitter-grammars.tree-sitter-klog
+- tree-sitter-grammars.tree-sitter-less
+- tree-sitter-grammars.tree-sitter-lua-format-string
+- tree-sitter-grammars.tree-sitter-luap
+- tree-sitter-grammars.tree-sitter-nearley
+- tree-sitter-grammars.tree-sitter-penrose
+- tree-sitter-grammars.tree-sitter-picat
+- tree-sitter-grammars.tree-sitter-proverif
+- tree-sitter-grammars.tree-sitter-ptx
+- tree-sitter-grammars.tree-sitter-requirements
+- tree-sitter-grammars.tree-sitter-ripple
+- tree-sitter-grammars.tree-sitter-robots-txt
+- tree-sitter-grammars.tree-sitter-rshtml
+- tree-sitter-grammars.tree-sitter-scfg
+- tree-sitter-grammars.tree-sitter-shellcheckrc
+- tree-sitter-grammars.tree-sitter-slisp
+- tree-sitter-grammars.tree-sitter-ssh-client-config
+- tree-sitter-grammars.tree-sitter-strictdoc
+- tree-sitter-grammars.tree-sitter-styx
+- tree-sitter-grammars.tree-sitter-systemverilog
+- tree-sitter-grammars.tree-sitter-tolk
+- tree-sitter-grammars.tree-sitter-tql
+- tree-sitter-grammars.tree-sitter-wikitext
