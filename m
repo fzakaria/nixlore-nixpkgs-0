@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.vultr_vultr: 2.31.2 -> 2.32.0
-Date: Fri, 17 Jul 2026 09:47:16 +0000
-Message-ID: <542893.patch.8d766b34fc65@nixpkgs.nixlore.dev>
-In-Reply-To: <542893@nixpkgs.nixlore.dev>
-References: <542893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_cyclonedds,cyclonedds-cxx,cyclonedds-python:_0.10.5?= =?utf-8?q?_=E2=86=92_11.0.1?=
+Date: Fri, 17 Jul 2026 09:47:17 +0000
+Message-ID: <542894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542893/commits/8d766b34fc65ebb89e5a6febdc433b86ffa4dd2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542894
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/eclipse-cyclonedds/cyclonedds/releases/tag/11.0.0
+https://github.com/eclipse-cyclonedds/cyclonedds/releases/tag/11.0.1
+https://github.com/eclipse-cyclonedds/cyclonedds-cxx/releases/tag/11.0.0
+https://github.com/eclipse-cyclonedds/cyclonedds-cxx/releases/tag/11.0.1
+https://github.com/eclipse-cyclonedds/cyclonedds-python/releases/tag/11.0.0
+https://github.com/eclipse-cyclonedds/cyclonedds-python/releases/tag/11.0.1
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 42666d2053b4..529b4734617a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1490,13 +1490,13 @@
-     "vendorHash": "sha256-rUYHapEVqRupLOPVbcAH8YP0cuXclMmYTQUkqeOwCN0="
-   },
-   "vultr_vultr": {
--    "hash": "sha256-TMja+5jeYxIjY/MvJwCR/2rsbHuF7RcPReQSzkksk7Q=",
-+    "hash": "sha256-hK4/Pzj0UtWDLQS3cRMC73ZRr20HCWqI+jUlTUHcHaw=",
-     "homepage": "https://registry.terraform.io/providers/vultr/vultr",
-     "owner": "vultr",
-     "repo": "terraform-provider-vultr",
--    "rev": "v2.31.2",
-+    "rev": "v2.32.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-OASLdReS245N4y0SQ4WY7kPNPpGTHptQgXlNqPlb3nM="
-+    "vendorHash": "sha256-av/hIjHWw64WIJv3LVyVDu6IMUKCsM4VOLFZKB0IXjU="
-   },
-   "wgebis_mailgun": {
-     "hash": "sha256-cz+KSvlm1mFe+NXn4IhiWYWT0/U+UAAA8SCNJgXvIKc=",
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542894
+base-commit: 1f0186aebba1414644d4d7210639cfd11b1462a0
