@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Clarify Security Support Status of Different Architectures
-Date: Fri, 17 Jul 2026 14:33:25 +0000
-Message-ID: <539504.merged.1784298805@nixpkgs.nixlore.dev>
-In-Reply-To: <539504@nixpkgs.nixlore.dev>
-References: <539504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib.meta.getDarwinApp{,'}: init
+Date: Fri, 17 Jul 2026 18:20:46 +0000
+Message-ID: <539500.rc3605284122@nixpkgs.nixlore.dev>
+In-Reply-To: <539500.rc3545050035@nixpkgs.nixlore.dev>
+References: <539500@nixpkgs.nixlore.dev> <539500.rc3545050035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539504
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500#discussion_r3605284122
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da9e996db8981405140ab1ac1eb0330075d87d9b.
+> diff --git a/lib/meta.nix b/lib/meta.nix
+> @@ -581,6 +581,96 @@ rec {
+> [...]
+> +    x:
+> +    getApplication' x (
+> +      x.meta.mainApplication or (
+> +        # This could be turned into an error when 23.05 is at end of life
+> +        lib.warn
+> +          "getApplication: Package ${
+> +            lib.strings.escapeNixIdentifier x.meta.name or x.pname or x.name
+> +          } does not have the meta.mainApplication attribute. We'll assume that the main application has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main application, please set `meta.mainApplication` in its definition to make this warning go away. Otherwise, if the package does not have a main application, or if you don't control its definition, use getApplication' to specify the name to the program, such as lib.getApplication' vscodium \"VSCodium.app\"."
+
+Fixed.
