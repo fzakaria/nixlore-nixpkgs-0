@@ -1,60 +1,100 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] nixos/test-driver: wait for X in nspawn
-Date: Fri, 17 Jul 2026 22:48:44 +0000
-Message-ID: <543078.patch.edfb099b5b21@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] nixos/test-driver: capture nspawn screenshots
+Date: Fri, 17 Jul 2026 22:48:45 +0000
+Message-ID: <543078.patch.90ad9c9db40b@nixpkgs.nixlore.dev>
 In-Reply-To: <543078@nixpkgs.nixlore.dev>
 References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/edfb099b5b21dd8a012032cae8971c7486a42b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/90ad9c9db40bfd1e52d2239f25778154e98f36b3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wait_for_x() is only implemented by QemuMachine, so an nspawn test that
-uses it fails type checking with:
+nspawn machines have no QEMU monitor, so the shared screenshot helper
+currently fails with:
 
-    NspawnMachine has no attribute wait_for_x
+    Screenshots are not supported by NspawnMachine
 
-Provide a backend-neutral implementation that probes the X root window.
-Keep QEMU's existing graphical-target check as its override.
+Capture the root window with xwd into the shared directory, then convert
+it to PPM on the host for the existing PNG and OCR paths. Install xwd
+only in instrumented nspawn containers.
 
 Assisted-by: Codex gpt-5.6-sol xhigh
 ---
- .../src/test_driver/machine/__init__.py           | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../src/test_driver/machine/__init__.py       | 33 +++++++++++++++++++
+ .../modules/testing/test-instrumentation.nix  |  9 ++++-
+ 2 files changed, 41 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 7c53a45e6d0c..03e2b1cb5b3a 100644
+index 03e2b1cb5b3a..265b9fc47dc8 100644
 --- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
 +++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -1507,6 +1507,8 @@ class QemuMachine(BaseMachine):
-         """
-         _warn_if_numeric_duration(timeout, "wait_for_x")
+@@ -626,6 +626,10 @@ class BaseMachine(ABC):
  
-+        # Keep this separate from nspawn's authenticated X probe: QEMU tests may
-+        # install the session user's Xauthority cookie only after this returns.
-         def check_x(_last_try: bool) -> bool:
-             cmd = (
-                 "journalctl -b SYSLOG_IDENTIFIER=systemd | "
-@@ -1652,6 +1654,19 @@ class NspawnMachine(BaseMachine):
- 
-         self.machine_sock_path = self.tmp_dir / f"{self.name}-nspawn.sock"
- 
-+    def wait_for_x(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
+     @contextmanager
+     def _managed_screenshot(self) -> Generator[Path]:
 +        """
-+        Wait until it is possible to connect to the X server.
++        Take a screenshot and yield the path to its PPM file.
++        The file will be deleted when leaving the generator.
 +        """
-+        _warn_if_numeric_duration(timeout, "wait_for_x")
+         raise MachineError(f"Screenshots are not supported by {type(self).__name__}")
+         yield Path()
+ 
+@@ -1667,6 +1671,35 @@ class NspawnMachine(BaseMachine):
+         with self.nested("waiting for the X11 server"):
+             retry(check_x, as_timedelta(timeout))
+ 
++    @contextmanager
++    def _managed_screenshot(self) -> Generator[Path]:
++        # xwd writes inside the container and xwdtopnm reads on the host, so
++        # the intermediate files must live in their shared directory.
++        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
++            shared_path = Path(shared_td)
++            xwd_path = shared_path / "screen.xwd"
++            ppm_path = shared_path / "screen.ppm"
++            machine_xwd_path = Path("/tmp/shared") / shared_path.name / xwd_path.name
 +
-+        def check_x(_last_try: bool) -> bool:
-+            status, _ = self.execute("xwininfo -root >/dev/null 2>&1")
-+            return status == 0
-+
-+        with self.nested("waiting for the X11 server"):
-+            retry(check_x, as_timedelta(timeout))
++            self.succeed(
++                make_command(
++                    [
++                        "xwd",
++                        "-root",
++                        "-silent",
++                        "-out",
++                        machine_xwd_path,
++                    ]
++                )
++            )
++            with ppm_path.open("wb") as ppm:
++                ret = subprocess.run(["xwdtopnm", xwd_path], stdout=ppm)
++            if ret.returncode != 0:
++                raise MachineError(
++                    f"Cannot convert screenshot (xwdtopnm returned code {ret.returncode})"
++                )
++            yield ppm_path
 +
      def ssh_backdoor_command(self) -> str:
          # documented in systemd-ssh-generator(8) and https://systemd.io/CONTAINER_INTERFACE/
          socket_path = f"/run/systemd/nspawn/unix-export/{self.name}/ssh"
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 47890479a4c9..c050e2dc9381 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -230,7 +230,14 @@ in
+     ];
+ 
+     # `xwininfo' is used by the test driver to query open windows.
+-    environment.systemPackages = [ pkgs.xwininfo ];
++    environment.systemPackages = [
++      pkgs.xwininfo
++    ]
++    ++ lib.optional config.boot.isNspawnContainer (
++      # Unlike a QEMU machine, an nspawn container has no monitor that can
++      # capture its display, so the test driver uses `xwd' inside the container.
++      pkgs.xwd
++    );
+ 
+     # Log everything to the serial console.
+     services.journald.settings.Journal = {
