@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "svniemeijer" <svniemeijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] explo: init at 1.1.2
-Date: Fri, 17 Jul 2026 10:03:36 +0000
-Message-ID: <538104.c5001860363@nixpkgs.nixlore.dev>
-In-Reply-To: <538104@nixpkgs.nixlore.dev>
-References: <538104@nixpkgs.nixlore.dev>
+Subject: Re: nixos/discourse: discourse-assets-2026.1.4 build fails with "mini_racer_extension.so: undefined symbol: _ZN6icu_788ByteSink15GetAppendBufferEiiPciPi"
+Date: Fri, 17 Jul 2026 14:00:17 +0000
+Message-ID: <538128.c5004050035@nixpkgs.nixlore.dev>
+In-Reply-To: <538128@nixpkgs.nixlore.dev>
+References: <538128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538104#issuecomment-5001860363
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538128#issuecomment-5004050035
+X-GitHub-Login: svniemeijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7256
+I was able to now build the component when using release-26.05, so I think this resolves the issue.
+I assume that the next step is to bring this to the nixos-26.05 branch?
