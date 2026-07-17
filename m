@@ -1,52 +1,76 @@
-From: "iljasrb" <iljasrb@users.noreply.github.com>
+From: "iljasrb" <173992839+iljasrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mango: 0.14.4 -> 0.15.2
-Date: Fri, 17 Jul 2026 13:37:36 +0000
-Message-ID: <542954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mango: 0.14.4 -> 0.15.2
+Date: Fri, 17 Jul 2026 13:37:37 +0000
+Message-ID: <542954.patch.98dba9d3f0ea@nixpkgs.nixlore.dev>
+In-Reply-To: <542954@nixpkgs.nixlore.dev>
+References: <542954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542954/commits/98dba9d3f0eaceb00326f6fdb1e96e22dbcccdf5
 X-GitHub-Login: iljasrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #542944 (scenefx 0.4.1 -> 0.5). Please merge scenefx first.
-I could've done this in one pr but...
-
-Changelog: https://github.com/mangowm/mango/releases/tag/0.15.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542954
-base-commit: 8772a34f6fcb7ee5dd8925f88700dc6f7fe3e26a
+ pkgs/by-name/ma/mango/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
+index 775bf111216a..75eac2fe99ae 100644
+--- a/pkgs/by-name/ma/mango/package.nix
++++ b/pkgs/by-name/ma/mango/package.nix
+@@ -1,10 +1,12 @@
+ {
+   cjson,
+   lib,
++  libdrm,
+   libx11,
+   libinput,
+   libxcb,
+   libxkbcommon,
++  pango,
+   pcre2,
+   pixman,
+   pkg-config,
+@@ -19,20 +21,20 @@
+   meson,
+   ninja,
+   scenefx,
+-  wlroots_0_19,
++  wlroots_0_20,
+   libGL,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+   pname = "mango";
+-  version = "0.14.4";
++  version = "0.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mangowm";
+     repo = "mango";
+     tag = finalAttrs.version;
+-    hash = "sha256-WfQNALT+8ZbjZG2co1tz2dZZZw1tcU5ynuFe+vVMbV0=";
++    hash = "sha256-yYYtJZBUWdZmMQ1knD/avgjJr80G3Tz8zKMMYfxXR7E=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,13 +49,15 @@ stdenv.mkDerivation (finalAttrs: {
+     libinput
+     libxcb
+     libxkbcommon
++    pango
+     pcre2
+     pixman
+     wayland
+     wayland-protocols
+-    wlroots_0_19
++    wlroots_0_20
+     scenefx
+     libGL
++    libdrm
+   ]
+   ++ lib.optionals enableXWayland [
+     libx11
