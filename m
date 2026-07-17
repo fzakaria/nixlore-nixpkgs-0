@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add predefined modules and configs for Speechd module
-Date: Fri, 17 Jul 2026 19:21:27 +0000
-Message-ID: <541549.reopened.1784316087@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 19:37:50 +0000
+Message-ID: <541549.closed.1784317070@nixpkgs.nixlore.dev>
 In-Reply-To: <541549@nixpkgs.nixlore.dev>
 References: <541549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
