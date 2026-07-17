@@ -1,19 +1,15 @@
-From: "mangelats-bee" <mangelats-bee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: `flutter build apk` fails in a new project
-Date: Fri, 17 Jul 2026 13:20:15 +0000
-Message-ID: <542493.c5003702778@nixpkgs.nixlore.dev>
-In-Reply-To: <542493@nixpkgs.nixlore.dev>
-References: <542493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 7.8.4 -> 7.9.0
+Date: Fri, 17 Jul 2026 13:21:28 +0000
+Message-ID: <542518.merged.1784294488@nixpkgs.nixlore.dev>
+In-Reply-To: <542518@nixpkgs.nixlore.dev>
+References: <542518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542493#issuecomment-5003702778
-X-GitHub-Login: mangelats-bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works!
-
-I see that the idea is to use the cache directory as the project directory and linking `build.gradle.kts` and `src` instead of using the store directory (it only changes the `packages/flutter_tools/gradle/settings.gradle` patch). That makes sense.
-
-Thank you!
+Merged into master as 3dac3ea71eca7a61509a4bc9776daa55d5d3e73d.
