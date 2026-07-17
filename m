@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli: 0.16.1 -> 0.16.3
+Subject: Re: [PATCH 0/1] pipeweaver: 0.1.6 -> 0.1.9
 Date: Fri, 17 Jul 2026 14:50:49 +0000
-Message-ID: <542726.merged.1784299849@nixpkgs.nixlore.dev>
-In-Reply-To: <542726@nixpkgs.nixlore.dev>
-References: <542726@nixpkgs.nixlore.dev>
+Message-ID: <542727.merged.1784299849@nixpkgs.nixlore.dev>
+In-Reply-To: <542727@nixpkgs.nixlore.dev>
+References: <542727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542727
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df30291ac00f70d4979171973bc2b0e756c02545.
+Merged into master as 668e0373e2e1b7059b64f0710dbfa38e27af5ae1.
