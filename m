@@ -1,48 +1,60 @@
-From: "Daniel Fahey" <dpf@helmcontrol.ltd>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coq-lsp: include `pet-server` and wrap all binaries
-Date: Fri, 17 Jul 2026 09:55:34 +0000
-Message-ID: <542897.patch.074f3053d13f@nixpkgs.nixlore.dev>
-In-Reply-To: <542897@nixpkgs.nixlore.dev>
-References: <542897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.click-help-colors: migrate to pyproject
+Date: Fri, 17 Jul 2026 09:57:29 +0000
+Message-ID: <542890.c5001797822@nixpkgs.nixlore.dev>
+In-Reply-To: <542890@nixpkgs.nixlore.dev>
+References: <542890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542897/commits/074f3053d13f6b2f6ce650de9b6e9af78fcd3e0d
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542890#issuecomment-5001797822
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `lwt` and `logs` to `propagatedBuildInputs` makes the build emit
-the `pet-server` binary, too.
+## :white_check_mark: `nixpkgs-review` result
 
-All binaries are now wrapped to have `OCAMLPATH` available.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-`-p ${pname}` removed as it has no effect.
+Command: `nixpkgs-review pr 542890`
+Commit: [`7395f010425c7010d56a51bfb2d00c70ffa7b236`](https://github.com/NixOS/nixpkgs/commit/7395f010425c7010d56a51bfb2d00c70ffa7b236) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7395f010425c7010d56a51bfb2d00c70ffa7b236..pull/542890/head))
+Merge: [`0593e5794eed80999ae88a606554781eae065754`](https://github.com/NixOS/nixpkgs/commit/0593e5794eed80999ae88a606554781eae065754)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29570943644/attempts/1
+
 ---
- pkgs/development/coq-modules/coq-lsp/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
-index 560cf0e74a62..b1c4a2105c17 100644
---- a/pkgs/development/coq-modules/coq-lsp/default.nix
-+++ b/pkgs/development/coq-modules/coq-lsp/default.nix
-@@ -65,13 +65,17 @@
- 
-   installPhase = ''
-     runHook preInstall
--    dune install -p ${pname} --prefix=$out --libdir $OCAMLFIND_DESTDIR
--    wrapProgram $out/bin/coq-lsp --prefix OCAMLPATH : $OCAMLFIND_DESTDIR --prefix OCAMLPATH : $OCAMLPATH
-+    dune install --prefix=$out --libdir $OCAMLFIND_DESTDIR
-+    for bin in $out/bin/*; do
-+      wrapProgram "$bin" --prefix OCAMLPATH : $OCAMLFIND_DESTDIR --prefix OCAMLPATH : $OCAMLPATH
-+    done
-     runHook postInstall
-   '';
- 
-   propagatedBuildInputs = with coq.ocamlPackages; [
-     dune-build-info
-+    logs
-+    lwt
-     menhir
-     result
-     uri
+  :white_check_mark: 5 packages built:
+
+- molecule (python314Packages.molecule)
+- python313Packages.click-help-colors
+- python313Packages.molecule
+- python314Packages.click-help-colors
+- streamrip
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- molecule (python314Packages.molecule)
+- python313Packages.click-help-colors
+- python313Packages.molecule
+- python314Packages.click-help-colors
+- streamrip
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- molecule (python314Packages.molecule)
+- python313Packages.click-help-colors
+- python313Packages.molecule
+- python314Packages.click-help-colors
+- streamrip
