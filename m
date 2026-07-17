@@ -1,29 +1,30 @@
-From: "ad-si" <ad-si@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woxi: init at 0.3.0
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-07-07 -> sdk-v0.0.5-unstable-2026-07-17
 Date: Fri, 17 Jul 2026 07:47:19 +0000
-Message-ID: <542702.rc3601333585@nixpkgs.nixlore.dev>
-In-Reply-To: <542702.rc3598914823@nixpkgs.nixlore.dev>
-References: <542702@nixpkgs.nixlore.dev> <542702.rc3598914823@nixpkgs.nixlore.dev>
+Message-ID: <542778.c5000319181@nixpkgs.nixlore.dev>
+In-Reply-To: <542778@nixpkgs.nixlore.dev>
+References: <542778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542702#discussion_r3601333585
-X-GitHub-Login: ad-si
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542778#issuecomment-5000319181
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/woxi/package.nix b/pkgs/by-name/wo/woxi/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pname = "woxi";
-> +  version = "0.2.0";
-> +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchCrate {
-> +    inherit (finalAttrs) pname version;
-> +    hash = "sha256-PiG3CNa5fNXBxrM0mhFgR+4GBfpa5bSatBOSpSLFU6k=";
+@delafthi wants to merge this PR.
 
-Good catch, thanks. The root cause is that the crate ships both `README.md` and `readme.md`, so `fetchzip` (the `fetchCrate` default) unpacks a different tree — and produces a different hash — on case-insensitive filesystems like APFS. I was building on macOS, hence `PiG3…` vs your `EPbh…`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
 
-Rather than pick one side of that split (which would break the other), I switched the source to `unpack = false`, so `fetchCrate` fetches the raw `.crate` tarball via `fetchurl`. That hash is platform-independent, and the build unpacks the tarball itself as usual. Updated hash: `sha256-4nwZ8eURBwhi5ptb0Za8ITDjF96ez+lLoQ2SwSKe/o8=`. Verified building on aarch64-darwin.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
