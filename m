@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.67.0 -> 2.68.0
-Date: Fri, 17 Jul 2026 20:40:24 +0000
-Message-ID: <542654.c5007294424@nixpkgs.nixlore.dev>
-In-Reply-To: <542654@nixpkgs.nixlore.dev>
-References: <542654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [haskell-updates] haskellPackages: stackage Nightly 2026-06-26 -> Nightly 2026-07-13
+Date: Fri, 17 Jul 2026 20:40:34 +0000
+Message-ID: <543047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542654#issuecomment-5007294424
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543047
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543047
+base-commit: a8560ee9959aa473ef42f88b1788fce34381e89d
