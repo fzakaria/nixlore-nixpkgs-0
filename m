@@ -1,38 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.generic: use finalAttrs
-Date: Fri, 17 Jul 2026 06:04:21 +0000
-Message-ID: <542817.c4999530704@nixpkgs.nixlore.dev>
-In-Reply-To: <542817@nixpkgs.nixlore.dev>
-References: <542817@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_scenedetect_0.6.7.1_=E2=86=92_0.7?=
+Date: Fri, 17 Jul 2026 06:04:39 +0000
+Message-ID: <542823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542817#issuecomment-4999530704
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542823
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 542817`
-Commit: [`d4a04ddf5c440ea1ed859cc7719994c01caa76a1`](https://github.com/NixOS/nixpkgs/commit/d4a04ddf5c440ea1ed859cc7719994c01caa76a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4a04ddf5c440ea1ed859cc7719994c01caa76a1..pull/542817/head))
-Merge: [`50aae0baa289ef8e86517ade00f8f8720ba33ced`](https://github.com/NixOS/nixpkgs/commit/50aae0baa289ef8e86517ade00f8f8720ba33ced)
+### Package name
 
-Triggered by @Eveeifyeve (88671402)
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/29558822485/attempts/1
+scenedetect
 
+### Upstream version
 
+0.7
+
+### Nixpkgs version
+
+0.6.7.1
+
+### Changelog
+
+https://github.com/Breakthrough/PySceneDetect/releases/tag/v0.7-release
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@DataHearth
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/542823
