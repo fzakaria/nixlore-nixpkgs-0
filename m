@@ -1,49 +1,57 @@
-From: "josephst" <josephst@users.noreply.github.com>
+From: "Joseph Stahl" <1269177+josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recyclarr: build CLI project directly (re-enable multithreaded building)
-Date: Fri, 17 Jul 2026 18:45:03 +0000
-Message-ID: <543020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recyclarr: build CLI project directly
+Date: Fri, 17 Jul 2026 18:45:04 +0000
+Message-ID: <543020.patch.10ccea5efd32@nixpkgs.nixlore.dev>
+In-Reply-To: <543020@nixpkgs.nixlore.dev>
+References: <543020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543020/commits/10ccea5efd3202678ddc8bfa2fb719826ff690e2
 X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-enables multithreaded building and eliminates race conditions that previously required single-threaded building to work around. This PR is a continuation of #540119
+Re-enables multithreaded building and eliminates race conditions that
+previously required single-threaded building to work around. This PR is
+a continuation of #540119
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: ChatGPT Codex (Sol 5.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543020
-base-commit: 95dfb1b8bebe77fb9444c23147b833625703386a
+ pkgs/by-name/re/recyclarr/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
+index a9a82b004c50..6da883eb45bb 100644
+--- a/pkgs/by-name/re/recyclarr/package.nix
++++ b/pkgs/by-name/re/recyclarr/package.nix
+@@ -18,7 +18,7 @@ buildDotnetModule (finalAttrs: {
+     hash = "sha256-tH76rFsQNPMq5aVJJOrjGAOueTc/jhIE8taUe4aBhg8=";
+   };
+ 
+-  projectFile = "Recyclarr.slnx";
++  projectFile = "src/Recyclarr.Cli/Recyclarr.Cli.csproj";
+   nugetDeps = ./deps.json;
+ 
+   postPatch = ''
+@@ -39,7 +39,6 @@ buildDotnetModule (finalAttrs: {
+ 
+   dotnetBuildFlags = [
+     "-p:DisableGitVersionTask=true"
+-    "/m:1"
+   ];
+ 
+   dotnet-sdk = dotnetCorePackages.sdk_10_0;
+@@ -57,7 +56,11 @@ buildDotnetModule (finalAttrs: {
+ 
+   passthru = {
+     updateScript = ./update.sh;
+-    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = ''RECYCLARR_CONFIG_DIR="$TMPDIR/recyclarr" recyclarr --version'';
++      version = "v${finalAttrs.version}";
++    };
+   };
+ 
+   meta = {
