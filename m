@@ -1,81 +1,76 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "Vinicius Deolindo" <git@vini.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers: separate `writeNu`'s shebang from script contents
-Date: Fri, 17 Jul 2026 16:02:36 +0000
-Message-ID: <542991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers: separate `writeNu`'s shebang from script contents
+Date: Fri, 17 Jul 2026 16:02:37 +0000
+Message-ID: <542991.patch.adbbf1e66e51@nixpkgs.nixlore.dev>
+In-Reply-To: <542991@nixpkgs.nixlore.dev>
+References: <542991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542991/commits/adbbf1e66e51718340c04d34a05341066c0ed53c
 X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Summary
+Nushell treats contiguous comments before `def main` as its doc comment.
+Since writeNu placed the shebang immediately before a leading `#`
+comment, Nushell included the shebang in the command's help output.
 
-Nushell scripts can attach documentation comments to their `main` function, similarly to Rust:
-```nu
-# Doc comment example
-def main [] {}
-```
-These comments are displayed by `--help` and related commands.
-
-Until now, `writeNu` placed the script contents directly after the generated shebang. A script beginning with a doc
-comment therefore produced a file like this:
-```nu
-#!/nix/store/…/bin/nu
-# Doc comment example
-def main [] {}
-```
-Because both lines begin with `#` and there is no blank line separating them, Nushell interprets the shebang as part of
-the doc comment attached to `main`. As a result, the shebang unexpectedly appears in the command's help output.
-
-Users can work around this by manually starting their Nix string with an extra newline:
-```nix
-pkgs.writers.writeNu "hello" ''
-
-# Doc comment example
-def main [] {}
-''
-```
-However, the significance of that leading newline is not obvious. It looks like incidental whitespace that someone may
-reasonably remove later.
-
-This change makes `writeNu` always insert a blank line after the shebang, for both its direct and options-based forms.
-This keeps the shebang separate from any documentation attached to `main` without requiring callers to know about the
-Nushell parsing quirk.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Always add a blank line after the shebang so that documentation attached
+to `main` starts a separate comment block.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542991
-base-commit: 8b97844863674a15d5d3febc35c5736a7fc10ae1
+ pkgs/build-support/writers/scripts.nix |  8 ++++++--
+ pkgs/build-support/writers/test.nix    | 17 +++++++++++++++++
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 5b6a2b2640fc..ec2e10530368 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -877,12 +877,16 @@ rec {
+   */
+   writeNu =
+     name: argsOrScript:
++    # Separate the shebang from doc comments attached to `main`.
+     if lib.isAttrs argsOrScript && !lib.isDerivation argsOrScript then
++      script:
+       makeScriptWriter (
+         argsOrScript // { interpreter = "${lib.getExe pkgs.nushell} --no-config-file"; }
+-      ) name
++      ) name "\n${script}"
+     else
+-      makeScriptWriter { interpreter = "${lib.getExe pkgs.nushell} --no-config-file"; } name argsOrScript;
++      makeScriptWriter {
++        interpreter = "${lib.getExe pkgs.nushell} --no-config-file";
++      } name "\n${argsOrScript}";
+ 
+   /**
+     Like writeScriptBin but the first line is a shebang to nu
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+index e39681865ab2..824bac6c5a5b 100644
+--- a/pkgs/build-support/writers/test.nix
++++ b/pkgs/build-support/writers/test.nix
+@@ -254,6 +254,23 @@ recurseIntoAttrs {
+       ''
+     );
+ 
++    nuDocComment =
++      let
++        script = writeNu "test-writers-nushell-doc-comment" ''
++          # Doc comment example
++          def main [] {}
++        '';
++      in
++      runCommand "test-writers-nushell-doc-comment" { } ''
++        ${script} --help > help
++        grep -F "Doc comment example" help
++        if grep -F "#!" help; then
++          echo "shebang included in Nushell doc comment" >&2
++          exit 1
++        fi
++        touch $out
++      '';
++
+     babashka = expectSuccess (
+       writeBabashka "test-writers-babashka" { } ''
+         (println "success")
