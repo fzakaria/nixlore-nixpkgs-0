@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2026-07-08 -> 0-unstable-2026-07-16
-Date: Fri, 17 Jul 2026 22:04:12 +0000
-Message-ID: <543071.patch.16a712dcb56e@nixpkgs.nixlore.dev>
-In-Reply-To: <543071@nixpkgs.nixlore.dev>
-References: <543071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.selectolax: 0.4.10 -> 0.4.11
+Date: Fri, 17 Jul 2026 22:12:21 +0000
+Message-ID: <543070.c5007962475@nixpkgs.nixlore.dev>
+In-Reply-To: <543070@nixpkgs.nixlore.dev>
+References: <543070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543071/commits/16a712dcb56e8ca33f230ca45d94f3207d103ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070#issuecomment-5007962475
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index 0e19193f62dc..5e17f556e43b 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2026-07-08";
-+  version = "0-unstable-2026-07-16";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "0335e5e6a98a9578a2a2b6a7698905d706e4ca82";
--    hash = "sha256-AE4IZ81Wrjn4g3BY9FEiIGOPQ5vRDUf7Jzo3lLwQqk4=";
-+    rev = "f0c28c67446fd9a08b124ea2bfb0e997fe909de5";
-+    hash = "sha256-p6QNLT7Yp7qWCP/T1HYOzho8oBJVbxheZACatuGq5ng=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543070`
+Commit: `379a84e8f1e2446248783f18100f569df1de89c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- lexbor
+- python313Packages.mkdocs-glightbox
+- python313Packages.selectolax
+- python314Packages.mkdocs-glightbox
+- python314Packages.selectolax
