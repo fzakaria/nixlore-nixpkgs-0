@@ -1,84 +1,44 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyterlite: 0.8.5 -> 0.8.7
-Date: Fri, 17 Jul 2026 06:50:56 +0000
-Message-ID: <542772.c4999865443@nixpkgs.nixlore.dev>
-In-Reply-To: <542772@nixpkgs.nixlore.dev>
-References: <542772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stract: fix build
+Date: Fri, 17 Jul 2026 06:50:58 +0000
+Message-ID: <542821.c4999865775@nixpkgs.nixlore.dev>
+In-Reply-To: <542821@nixpkgs.nixlore.dev>
+References: <542821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542772#issuecomment-4999865443
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542821#issuecomment-4999865775
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#542772](https://github.com/NixOS/nixpkgs/pull/542772)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 542772`
-Commit: [`b0df200860d61cab2acbe999151840e4dc0ae44a`](https://github.com/NixOS/nixpkgs/commit/b0df200860d61cab2acbe999151840e4dc0ae44a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0df200860d61cab2acbe999151840e4dc0ae44a..pull/542772/head))
-Merge: [`2b24bf177e64076464e1b60479cddb4a9ec76af2`](https://github.com/NixOS/nixpkgs/commit/2b24bf177e64076464e1b60479cddb4a9ec76af2)
+Command: `nixpkgs-review pr 542821`
+Commit: [`2d8c024aae89b99b10c6d381e194f2844fd7a23b`](https://github.com/NixOS/nixpkgs/commit/2d8c024aae89b99b10c6d381e194f2844fd7a23b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d8c024aae89b99b10c6d381e194f2844fd7a23b..pull/542821/head))
+Merge: [`c0da06545dad83d4e249e322bc178eb8be60c5ae`](https://github.com/NixOS/nixpkgs/commit/c0da06545dad83d4e249e322bc178eb8be60c5ae)
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/29560591379
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29558858541/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- jupyterlite (python314Packages.jupyterlite-core)
-- jupyterlite.dist (python314Packages.jupyterlite-core.dist)
-- python313Packages.jupyterlite-core
-- python313Packages.jupyterlite-core.dist
-- python313Packages.jupyterlite-sphinx
-- python313Packages.jupyterlite-sphinx.dist
-- python313Packages.sphinx-gallery
-- python313Packages.sphinx-gallery.dist
-- python314Packages.jupyterlite-sphinx
-- python314Packages.jupyterlite-sphinx.dist
-- sphinx-gallery (python314Packages.sphinx-gallery)
-- sphinx-gallery.dist (python314Packages.sphinx-gallery.dist)
+- stract
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- jupyterlite (python314Packages.jupyterlite-core)
-- jupyterlite.dist (python314Packages.jupyterlite-core.dist)
-- python313Packages.jupyterlite-core
-- python313Packages.jupyterlite-core.dist
-- python313Packages.jupyterlite-sphinx
-- python313Packages.jupyterlite-sphinx.dist
-- python313Packages.sphinx-gallery
-- python313Packages.sphinx-gallery.dist
-- python314Packages.jupyterlite-sphinx
-- python314Packages.jupyterlite-sphinx.dist
-- sphinx-gallery (python314Packages.sphinx-gallery)
-- sphinx-gallery.dist (python314Packages.sphinx-gallery.dist)
+- stract
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
 
----
-### `aarch64-darwin` (sandbox = relaxed)
+  :x: 1 package failed to build:
 
-  :x: 4 packages failed to build:
-
-- python313Packages.sphinx-gallery
-- python313Packages.sphinx-gallery.dist
-- sphinx-gallery (python314Packages.sphinx-gallery)
-- sphinx-gallery.dist (python314Packages.sphinx-gallery.dist)
-
-  :white_check_mark: 8 packages built:
-
-- jupyterlite (python314Packages.jupyterlite-core)
-- jupyterlite.dist (python314Packages.jupyterlite-core.dist)
-- python313Packages.jupyterlite-core
-- python313Packages.jupyterlite-core.dist
-- python313Packages.jupyterlite-sphinx
-- python313Packages.jupyterlite-sphinx.dist
-- python314Packages.jupyterlite-sphinx
-- python314Packages.jupyterlite-sphinx.dist
+- stract
