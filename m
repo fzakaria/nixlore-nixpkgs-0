@@ -1,79 +1,76 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/radarr: add local PostgreSQL provisioning
-Date: Fri, 17 Jul 2026 13:26:46 +0000
-Message-ID: <542948.patch.00a4c5673ffc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/sonarr: add local PostgreSQL provisioning
+Date: Fri, 17 Jul 2026 13:26:47 +0000
+Message-ID: <542948.patch.21c43d1a93b9@nixpkgs.nixlore.dev>
 In-Reply-To: <542948@nixpkgs.nixlore.dev>
 References: <542948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542948/commits/00a4c5673ffc8ca225fd6b1cfcc410e3ff253ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542948/commits/21c43d1a93b95440b086a11964ddb2b147ed255a
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a reusable Servarr helper for peer-authenticated local PostgreSQL databases and use it for Radarr's main and log databases. Extend the NixOS test with PostgreSQL migration and restart coverage.
+Use the shared Servarr helper to provision Sonarr's peer-authenticated main and log PostgreSQL databases. Extend the NixOS test with database ownership, migration, and restart coverage.
 
 Assisted-by: OpenAI Codex (GPT-5)
 ---
- .../modules/services/misc/servarr/radarr.nix  | 140 ++++++++++--------
- .../misc/servarr/settings-options.nix         |  60 ++++++++
- nixos/tests/radarr.nix                        |  35 ++++-
- 3 files changed, 166 insertions(+), 69 deletions(-)
+ .../modules/services/misc/servarr/sonarr.nix  | 146 ++++++++++--------
+ nixos/tests/sonarr.nix                        |  35 ++++-
+ 2 files changed, 109 insertions(+), 72 deletions(-)
 
-diff --git a/nixos/modules/services/misc/servarr/radarr.nix b/nixos/modules/services/misc/servarr/radarr.nix
-index a394dacc5e31..30924886889a 100644
---- a/nixos/modules/services/misc/servarr/radarr.nix
-+++ b/nixos/modules/services/misc/servarr/radarr.nix
-@@ -31,6 +31,8 @@ in
+diff --git a/nixos/modules/services/misc/servarr/sonarr.nix b/nixos/modules/services/misc/servarr/sonarr.nix
+index a54d00097dd8..5002423515f4 100644
+--- a/nixos/modules/services/misc/servarr/sonarr.nix
++++ b/nixos/modules/services/misc/servarr/sonarr.nix
+@@ -35,6 +35,8 @@ in
  
-       environmentFiles = servarr.mkServarrEnvironmentFiles "radarr";
+       environmentFiles = servarr.mkServarrEnvironmentFiles "sonarr";
  
-+      database.createLocally = servarr.mkServarrPostgresqlOption "Radarr";
++      database.createLocally = servarr.mkServarrPostgresqlOption "Sonarr";
 +
+       settings = servarr.mkServarrSettingsOptions "sonarr" 8989;
+ 
        user = lib.mkOption {
-         type = lib.types.str;
-         default = "radarr";
-@@ -45,77 +47,85 @@ in
+@@ -69,78 +71,86 @@ in
      };
    };
  
 -  config = lib.mkIf cfg.enable {
--    systemd.tmpfiles.settings."10-radarr".${cfg.dataDir}.d = {
--      inherit (cfg) user group;
--      mode = "0700";
--    };
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable {
-+      systemd.tmpfiles.settings."10-radarr".${cfg.dataDir}.d = {
-+        inherit (cfg) user group;
-+        mode = "0700";
-+      };
- 
--    systemd.services.radarr = {
--      description = "Radarr";
+-    systemd.services.sonarr = {
+-      description = "Sonarr";
 -      after = [ "network.target" ];
 -      wantedBy = [ "multi-user.target" ];
--      environment = servarr.mkServarrSettingsEnvVars "RADARR" cfg.settings;
-+      systemd.services.radarr = {
-+        description = "Radarr";
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        environment = servarr.mkServarrSettingsEnvVars "RADARR" cfg.settings;
- 
+-      environment = servarr.mkServarrSettingsEnvVars "SONARR" cfg.settings;
 -      serviceConfig = {
 -        Type = "simple";
 -        User = cfg.user;
 -        Group = cfg.group;
 -        EnvironmentFile = cfg.environmentFiles;
--        ExecStart = "${cfg.package}/bin/Radarr -nobrowser -data='${cfg.dataDir}'";
+-        ExecStart = utils.escapeSystemdExecArgs [
+-          (lib.getExe cfg.package)
+-          "-nobrowser"
+-          "-data=${cfg.dataDir}"
+-        ];
 -        Restart = "on-failure";
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable {
++      systemd.services.sonarr = {
++        description = "Sonarr";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        environment = servarr.mkServarrSettingsEnvVars "SONARR" cfg.settings;
 +        serviceConfig = {
 +          Type = "simple";
 +          User = cfg.user;
 +          Group = cfg.group;
 +          EnvironmentFile = cfg.environmentFiles;
-+          ExecStart = "${cfg.package}/bin/Radarr -nobrowser -data='${cfg.dataDir}'";
++          ExecStart = utils.escapeSystemdExecArgs [
++            (lib.getExe cfg.package)
++            "-nobrowser"
++            "-data=${cfg.dataDir}"
++          ];
 +          Restart = "on-failure";
  
 -        # Hardening
@@ -109,6 +106,9 @@ index a394dacc5e31..30924886889a 100644
 -          "~@mount"
 -          "@chown"
 -        ];
+-      }
+-      // lib.optionalAttrs (cfg.dataDir == "/var/lib/sonarr/.config/NzbDrone") {
+-        StateDirectory = "sonarr";
 +          # Hardening
 +          CapabilityBoundingSet = "";
 +          NoNewPrivileges = true;
@@ -142,6 +142,9 @@ index a394dacc5e31..30924886889a 100644
 +            "~@mount"
 +            "@chown"
 +          ];
++        }
++        // lib.optionalAttrs (cfg.dataDir == "/var/lib/sonarr/.config/NzbDrone") {
++          StateDirectory = "sonarr";
 +        };
 +        unitConfig.RequiresMountsFor = [ cfg.dataDir ];
        };
@@ -155,128 +158,57 @@ index a394dacc5e31..30924886889a 100644
 +        allowedTCPPorts = [ cfg.settings.server.port ];
 +      };
  
--    users.users = lib.mkIf (cfg.user == "radarr") {
--      radarr = {
+-    users.users = lib.mkIf (cfg.user == "sonarr") {
+-      sonarr = {
 -        group = cfg.group;
 -        home = cfg.dataDir;
--        uid = config.ids.uids.radarr;
-+      users.users = lib.mkIf (cfg.user == "radarr") {
-+        radarr = {
+-        uid = config.ids.uids.sonarr;
++      users.users = lib.mkIf (cfg.user == "sonarr") {
++        sonarr = {
 +          group = cfg.group;
 +          home = cfg.dataDir;
-+          uid = config.ids.uids.radarr;
++          uid = config.ids.uids.sonarr;
 +        };
        };
 -    };
  
--    users.groups = lib.mkIf (cfg.group == "radarr") {
--      radarr.gid = config.ids.gids.radarr;
+-    users.groups = lib.mkIf (cfg.group == "sonarr") {
+-      sonarr.gid = config.ids.gids.sonarr;
 -    };
 -  };
-+      users.groups = lib.mkIf (cfg.group == "radarr") {
-+        radarr.gid = config.ids.gids.radarr;
++      users.groups = lib.mkIf (cfg.group == "sonarr") {
++        sonarr.gid = config.ids.gids.sonarr;
 +      };
 +    })
 +    (servarr.mkServarrPostgresqlConfig {
 +      inherit cfg;
-+      name = "radarr";
++      name = "sonarr";
 +      postgresqlPort = config.services.postgresql.settings.port;
 +      user = cfg.user;
 +    })
 +  ];
  }
-diff --git a/nixos/modules/services/misc/servarr/settings-options.nix b/nixos/modules/services/misc/servarr/settings-options.nix
-index 0dc39b9d4c06..eb3c2c2e2316 100644
---- a/nixos/modules/services/misc/servarr/settings-options.nix
-+++ b/nixos/modules/services/misc/servarr/settings-options.nix
-@@ -72,6 +72,66 @@
-       '';
-     };
- 
-+  mkServarrPostgresqlOption =
-+    name:
-+    lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Whether to automatically create local PostgreSQL databases for ${name}.
-+        The service connects through the local Unix socket using peer
-+        authentication.
-+      '';
-+    };
-+
-+  mkServarrPostgresqlConfig =
-+    {
-+      cfg,
-+      name,
-+      postgresqlPort,
-+      user,
-+    }:
-+    let
-+      mainDb = "${name}-main";
-+      logDb = "${name}-log";
-+      localPostgresql = cfg.enable && cfg.database.createLocally;
-+    in
-+    lib.mkIf localPostgresql {
-+      assertions = [
-+        {
-+          assertion = builtins.match "[a-zA-Z_][a-zA-Z0-9_-]*" user != null;
-+          message = "services.${name}.user must be a valid PostgreSQL role name when database.createLocally is true.";
-+        }
-+      ];
-+
-+      services.postgresql = {
-+        enable = true;
-+        ensureDatabases = [
-+          mainDb
-+          logDb
-+        ];
-+        ensureUsers = [ { name = user; } ];
-+      };
-+
-+      services.${name}.settings.postgres = {
-+        host = "/run/postgresql";
-+        port = postgresqlPort;
-+        inherit user mainDb logDb;
-+      };
-+
-+      systemd.services = {
-+        postgresql-setup.postStart = lib.mkAfter ''
-+          psql -tAc 'ALTER DATABASE "${mainDb}" OWNER TO "${user}";'
-+          psql -tAc 'ALTER DATABASE "${logDb}" OWNER TO "${user}";'
-+        '';
-+
-+        ${name} = {
-+          after = [ "postgresql.target" ];
-+          requires = [ "postgresql.target" ];
-+        };
-+      };
-+    };
-+
-   mkServarrSettingsEnvVars =
-     name: settings:
-     lib.pipe settings [
-diff --git a/nixos/tests/radarr.nix b/nixos/tests/radarr.nix
-index 49737485826e..2033272711f4 100644
---- a/nixos/tests/radarr.nix
-+++ b/nixos/tests/radarr.nix
+diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
+index 2c6237f51c54..1c908c9212d8 100644
+--- a/nixos/tests/sonarr.nix
++++ b/nixos/tests/sonarr.nix
 @@ -4,15 +4,42 @@
-   name = "radarr";
+   name = "sonarr";
    meta.maintainers = [ ];
  
 -  nodes.machine =
 -    { pkgs, ... }:
 -    {
--      services.radarr.enable = true;
+-      services.sonarr.enable = true;
 +  nodes = {
 +    machine =
 +      { pkgs, ... }:
 +      {
-+        services.radarr.enable = true;
++        services.sonarr.enable = true;
 +      };
 +
 +    postgres = {
-+      services.radarr = {
++      services.sonarr = {
 +        enable = true;
 +        database.createLocally = true;
 +      };
@@ -284,26 +216,26 @@ index 49737485826e..2033272711f4 100644
 +  };
  
    testScript = ''
-     machine.wait_for_unit("radarr.service")
-     machine.wait_for_open_port(7878)
-     machine.succeed("curl --fail http://localhost:7878/")
+     machine.wait_for_unit("sonarr.service")
+     machine.wait_for_open_port(8989)
+     machine.succeed("curl --fail http://localhost:8989/")
 +
 +    with subtest("PostgreSQL databases survive a restart"):
 +        postgres.wait_for_unit("postgresql.target")
-+        postgres.wait_for_unit("radarr.service")
-+        postgres.wait_for_open_port(7878)
++        postgres.wait_for_unit("sonarr.service")
++        postgres.wait_for_open_port(8989)
 +        postgres.succeed(
-+            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'radarr-main'\")\" = radarr",
-+            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'radarr-log'\")\" = radarr",
-+            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" radarr-main)\" -gt 0",
-+            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" radarr-log)\" -gt 0",
-+            "test ! -e /var/lib/radarr/.config/Radarr/radarr.db",
-+            "test ! -e /var/lib/radarr/.config/Radarr/logs.db",
-+            "curl --fail http://localhost:7878/",
++            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'sonarr-main'\")\" = sonarr",
++            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'sonarr-log'\")\" = sonarr",
++            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" sonarr-main)\" -gt 0",
++            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" sonarr-log)\" -gt 0",
++            "test ! -e /var/lib/sonarr/.config/NzbDrone/sonarr.db",
++            "test ! -e /var/lib/sonarr/.config/NzbDrone/logs.db",
++            "curl --fail http://localhost:8989/",
 +        )
-+        postgres.succeed("systemctl restart radarr.service")
-+        postgres.wait_for_unit("radarr.service")
-+        postgres.wait_for_open_port(7878)
-+        postgres.succeed("curl --fail http://localhost:7878/")
++        postgres.succeed("systemctl restart sonarr.service")
++        postgres.wait_for_unit("sonarr.service")
++        postgres.wait_for_open_port(8989)
++        postgres.succeed("curl --fail http://localhost:8989/")
    '';
  }
