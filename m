@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.57.0 -> 1.58.0
-Date: Fri, 17 Jul 2026 14:53:45 +0000
-Message-ID: <542775.r4723732436@nixpkgs.nixlore.dev>
-In-Reply-To: <542775@nixpkgs.nixlore.dev>
-References: <542775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: 0.15.0 -> 0.15.1
+Date: Fri, 17 Jul 2026 14:54:14 +0000
+Message-ID: <542883.c5004524626@nixpkgs.nixlore.dev>
+In-Reply-To: <542883@nixpkgs.nixlore.dev>
+References: <542883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542775#pullrequestreview-4723732436
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542883#issuecomment-5004524626
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+It does not
