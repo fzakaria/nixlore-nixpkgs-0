@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-fireworks: 1.4.3 -> 1.4.4
-Date: Fri, 17 Jul 2026 01:10:59 +0000
-Message-ID: <542769.patch.4172ab1049bd@nixpkgs.nixlore.dev>
-In-Reply-To: <542769@nixpkgs.nixlore.dev>
-References: <542769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.34.1 -> 2.38.2-beta.01
+Date: Fri, 17 Jul 2026 01:18:48 +0000
+Message-ID: <542758.c4998052608@nixpkgs.nixlore.dev>
+In-Reply-To: <542758@nixpkgs.nixlore.dev>
+References: <542758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542769/commits/4172ab1049bdda03f39ad893c5a1e7b9ee656106
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542758#issuecomment-4998052608
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-fireworks/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langchain-fireworks/default.nix b/pkgs/development/python-modules/langchain-fireworks/default.nix
-index 0ef8a04a5377..0175124f4625 100644
---- a/pkgs/development/python-modules/langchain-fireworks/default.nix
-+++ b/pkgs/development/python-modules/langchain-fireworks/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-fireworks";
--  version = "1.4.3";
-+  version = "1.4.4";
-   pyproject = true;
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-fireworks==${finalAttrs.version}";
--    hash = "sha256-Z8KwSMq4kVCUVD9Cs8PU6ZRcC9ZG52dbeQrpYInt9L0=";
-+    hash = "sha256-O63UohmChFeeQZH7G1iYDwNdvJapVEnHlkGHdGxIDjE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/fireworks";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542758`
+Commit: `1d094219d0be4977d7c8cce91be88a08e6037f7b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-cli
