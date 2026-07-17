@@ -1,22 +1,17 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npc: init at 1.0.0
-Date: Fri, 17 Jul 2026 17:58:17 +0000
-Message-ID: <543008.rc3605157379@nixpkgs.nixlore.dev>
-In-Reply-To: <543008.patch.a4952026d240@nixpkgs.nixlore.dev>
-References: <543008@nixpkgs.nixlore.dev> <543008.patch.a4952026d240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-esr: build on 32-bit
+Date: Fri, 17 Jul 2026 17:58:29 +0000
+Message-ID: <542781.c5006019098@nixpkgs.nixlore.dev>
+In-Reply-To: <542781@nixpkgs.nixlore.dev>
+References: <542781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#discussion_r3605157379
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542781#issuecomment-5006019098
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/np/npc/package.nix b/pkgs/by-name/np/npc/package.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, rustPlatform, fetchFromGitHub, git, nix }:
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "npc";
-> +  version = "0-unstable-2026-07-11";
+Uhh, what. You are doing native 32-bit builds for Firefox on Linux in 2026? Welcome to the end of Firefox on 32-bit in September 2026.
 
-Should I go ahead and release version 1.0.0 of `npc` so that we don't have to have an ugly version number in here?
+https://blog.mozilla.org/futurereleases/2025/09/05/firefox-32-bit-linux-support-to-end-in-2026/
