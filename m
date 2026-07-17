@@ -1,241 +1,175 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/sonarr: add local PostgreSQL provisioning
-Date: Fri, 17 Jul 2026 13:28:57 +0000
-Message-ID: <542950.patch.21c43d1a93b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/prowlarr: add local PostgreSQL provisioning
+Date: Fri, 17 Jul 2026 13:28:58 +0000
+Message-ID: <542950.patch.2a7064dba611@nixpkgs.nixlore.dev>
 In-Reply-To: <542950@nixpkgs.nixlore.dev>
 References: <542950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542950/commits/21c43d1a93b95440b086a11964ddb2b147ed255a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542950/commits/2a7064dba611a9e711af255c9e767a7b640dfac4
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the shared Servarr helper to provision Sonarr's peer-authenticated main and log PostgreSQL databases. Extend the NixOS test with database ownership, migration, and restart coverage.
+Use the shared Servarr helper to provision Prowlarr's peer-authenticated main and log PostgreSQL databases. Extend the existing data-directory test with database ownership, migration, and restart coverage.
 
 Assisted-by: OpenAI Codex (GPT-5)
 ---
- .../modules/services/misc/servarr/sonarr.nix  | 146 ++++++++++--------
- nixos/tests/sonarr.nix                        |  35 ++++-
- 2 files changed, 109 insertions(+), 72 deletions(-)
+ .../services/misc/servarr/prowlarr.nix        | 74 +++++++++++--------
+ nixos/tests/prowlarr.nix                      | 41 ++++++++--
+ 2 files changed, 76 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/modules/services/misc/servarr/sonarr.nix b/nixos/modules/services/misc/servarr/sonarr.nix
-index a54d00097dd8..5002423515f4 100644
---- a/nixos/modules/services/misc/servarr/sonarr.nix
-+++ b/nixos/modules/services/misc/servarr/sonarr.nix
-@@ -35,6 +35,8 @@ in
+diff --git a/nixos/modules/services/misc/servarr/prowlarr.nix b/nixos/modules/services/misc/servarr/prowlarr.nix
+index 2ab36b5a881e..09c73d9c482a 100644
+--- a/nixos/modules/services/misc/servarr/prowlarr.nix
++++ b/nixos/modules/services/misc/servarr/prowlarr.nix
+@@ -36,46 +36,56 @@ in
+       settings = servarr.mkServarrSettingsOptions "prowlarr" 9696;
  
-       environmentFiles = servarr.mkServarrEnvironmentFiles "sonarr";
- 
-+      database.createLocally = servarr.mkServarrPostgresqlOption "Sonarr";
+       environmentFiles = servarr.mkServarrEnvironmentFiles "prowlarr";
 +
-       settings = servarr.mkServarrSettingsOptions "sonarr" 8989;
- 
-       user = lib.mkOption {
-@@ -69,78 +71,86 @@ in
++      database.createLocally = servarr.mkServarrPostgresqlOption "Prowlarr";
      };
    };
  
 -  config = lib.mkIf cfg.enable {
--    systemd.services.sonarr = {
--      description = "Sonarr";
--      after = [ "network.target" ];
--      wantedBy = [ "multi-user.target" ];
--      environment = servarr.mkServarrSettingsEnvVars "SONARR" cfg.settings;
--      serviceConfig = {
--        Type = "simple";
--        User = cfg.user;
--        Group = cfg.group;
--        EnvironmentFile = cfg.environmentFiles;
--        ExecStart = utils.escapeSystemdExecArgs [
--          (lib.getExe cfg.package)
--          "-nobrowser"
--          "-data=${cfg.dataDir}"
--        ];
--        Restart = "on-failure";
+-    systemd = {
+-      services.prowlarr = {
+-        description = "Prowlarr";
+-        after = [ "network.target" ];
+-        wantedBy = [ "multi-user.target" ];
+-        environment = servarr.mkServarrSettingsEnvVars "PROWLARR" cfg.settings // {
+-          HOME = "/var/empty";
 +  config = lib.mkMerge [
 +    (lib.mkIf cfg.enable {
-+      systemd.services.sonarr = {
-+        description = "Sonarr";
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        environment = servarr.mkServarrSettingsEnvVars "SONARR" cfg.settings;
-+        serviceConfig = {
-+          Type = "simple";
-+          User = cfg.user;
-+          Group = cfg.group;
-+          EnvironmentFile = cfg.environmentFiles;
-+          ExecStart = utils.escapeSystemdExecArgs [
-+            (lib.getExe cfg.package)
-+            "-nobrowser"
-+            "-data=${cfg.dataDir}"
-+          ];
-+          Restart = "on-failure";
++      systemd = {
++        services.prowlarr = {
++          description = "Prowlarr";
++          after = [ "network.target" ];
++          wantedBy = [ "multi-user.target" ];
++          environment = servarr.mkServarrSettingsEnvVars "PROWLARR" cfg.settings // {
++            HOME = "/var/empty";
++          };
++
++          serviceConfig = {
++            Type = "simple";
++            DynamicUser = true;
++            StateDirectory = "prowlarr";
++            EnvironmentFile = cfg.environmentFiles;
++            ExecStart = "${lib.getExe cfg.package} -nobrowser -data=/var/lib/prowlarr";
++            Restart = "on-failure";
++          };
++          unitConfig.RequiresMountsFor = [ cfg.dataDir ];
+         };
  
--        # Hardening
--        CapabilityBoundingSet = "";
--        NoNewPrivileges = true;
--        ProtectHome = true;
--        ProtectClock = true;
--        ProtectKernelLogs = true;
--        PrivateTmp = true;
--        PrivateDevices = true;
--        PrivateUsers = true;
--        ProtectKernelTunables = true;
--        ProtectKernelModules = true;
--        ProtectControlGroups = true;
--        RestrictSUIDSGID = true;
--        RemoveIPC = true;
--        UMask = "0022";
--        ProtectHostname = true;
--        ProtectProc = "invisible";
--        RestrictAddressFamilies = [
--          "AF_INET"
--          "AF_INET6"
--          "AF_UNIX"
--        ];
--        RestrictNamespaces = true;
--        RestrictRealtime = true;
--        LockPersonality = true;
--        SystemCallArchitectures = "native";
--        SystemCallFilter = [
--          "@system-service"
--          "~@privileged"
--          "~@debug"
--          "~@mount"
--          "@chown"
--        ];
--      }
--      // lib.optionalAttrs (cfg.dataDir == "/var/lib/sonarr/.config/NzbDrone") {
--        StateDirectory = "sonarr";
-+          # Hardening
-+          CapabilityBoundingSet = "";
-+          NoNewPrivileges = true;
-+          ProtectHome = true;
-+          ProtectClock = true;
-+          ProtectKernelLogs = true;
-+          PrivateTmp = true;
-+          PrivateDevices = true;
-+          PrivateUsers = true;
-+          ProtectKernelTunables = true;
-+          ProtectKernelModules = true;
-+          ProtectControlGroups = true;
-+          RestrictSUIDSGID = true;
-+          RemoveIPC = true;
-+          UMask = "0022";
-+          ProtectHostname = true;
-+          ProtectProc = "invisible";
-+          RestrictAddressFamilies = [
-+            "AF_INET"
-+            "AF_INET6"
-+            "AF_UNIX"
-+          ];
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          LockPersonality = true;
-+          SystemCallArchitectures = "native";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged"
-+            "~@debug"
-+            "~@mount"
-+            "@chown"
-+          ];
-+        }
-+        // lib.optionalAttrs (cfg.dataDir == "/var/lib/sonarr/.config/NzbDrone") {
-+          StateDirectory = "sonarr";
+-        serviceConfig = {
+-          Type = "simple";
+-          DynamicUser = true;
+-          StateDirectory = "prowlarr";
+-          EnvironmentFile = cfg.environmentFiles;
+-          ExecStart = "${lib.getExe cfg.package} -nobrowser -data=/var/lib/prowlarr";
+-          Restart = "on-failure";
++        tmpfiles.settings."10-prowlarr".${cfg.dataDir}.d = lib.mkIf isCustomDataDir {
++          user = "root";
++          group = "root";
++          mode = "0700";
+         };
+-        unitConfig.RequiresMountsFor = [ cfg.dataDir ];
+-      };
+ 
+-      tmpfiles.settings."10-prowlarr".${cfg.dataDir}.d = lib.mkIf isCustomDataDir {
+-        user = "root";
+-        group = "root";
+-        mode = "0700";
++        mounts = lib.optional isCustomDataDir {
++          what = cfg.dataDir;
++          where = "/var/lib/private/prowlarr";
++          options = "bind";
++          wantedBy = [ "local-fs.target" ];
 +        };
-+        unitConfig.RequiresMountsFor = [ cfg.dataDir ];
        };
--      unitConfig.RequiresMountsFor = [ cfg.dataDir ];
--    };
  
+-      mounts = lib.optional isCustomDataDir {
+-        what = cfg.dataDir;
+-        where = "/var/lib/private/prowlarr";
+-        options = "bind";
+-        wantedBy = [ "local-fs.target" ];
++      networking.firewall = lib.mkIf cfg.openFirewall {
++        allowedTCPPorts = [ cfg.settings.server.port ];
+       };
+-    };
+-
 -    networking.firewall = lib.mkIf cfg.openFirewall {
 -      allowedTCPPorts = [ cfg.settings.server.port ];
 -    };
-+      networking.firewall = lib.mkIf cfg.openFirewall {
-+        allowedTCPPorts = [ cfg.settings.server.port ];
-+      };
- 
--    users.users = lib.mkIf (cfg.user == "sonarr") {
--      sonarr = {
--        group = cfg.group;
--        home = cfg.dataDir;
--        uid = config.ids.uids.sonarr;
-+      users.users = lib.mkIf (cfg.user == "sonarr") {
-+        sonarr = {
-+          group = cfg.group;
-+          home = cfg.dataDir;
-+          uid = config.ids.uids.sonarr;
-+        };
-       };
--    };
- 
--    users.groups = lib.mkIf (cfg.group == "sonarr") {
--      sonarr.gid = config.ids.gids.sonarr;
--    };
 -  };
-+      users.groups = lib.mkIf (cfg.group == "sonarr") {
-+        sonarr.gid = config.ids.gids.sonarr;
-+      };
 +    })
 +    (servarr.mkServarrPostgresqlConfig {
 +      inherit cfg;
-+      name = "sonarr";
++      name = "prowlarr";
 +      postgresqlPort = config.services.postgresql.settings.port;
-+      user = cfg.user;
++      user = "prowlarr";
 +    })
 +  ];
  }
-diff --git a/nixos/tests/sonarr.nix b/nixos/tests/sonarr.nix
-index 2c6237f51c54..1c908c9212d8 100644
---- a/nixos/tests/sonarr.nix
-+++ b/nixos/tests/sonarr.nix
-@@ -4,15 +4,42 @@
-   name = "sonarr";
+diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
+index 555706873dd4..4c2e74e60050 100644
+--- a/nixos/tests/prowlarr.nix
++++ b/nixos/tests/prowlarr.nix
+@@ -4,15 +4,24 @@
+   name = "prowlarr";
    meta.maintainers = [ ];
  
 -  nodes.machine =
 -    { pkgs, ... }:
 -    {
--      services.sonarr.enable = true;
+-      services.prowlarr.enable = true;
+-      specialisation.customDataDir = {
+-        inheritParentConfig = true;
+-        configuration.services.prowlarr.dataDir = "/srv/prowlarr";
 +  nodes = {
 +    machine =
 +      { pkgs, ... }:
 +      {
-+        services.sonarr.enable = true;
++        services.prowlarr.enable = true;
++        specialisation.customDataDir = {
++          inheritParentConfig = true;
++          configuration.services.prowlarr.dataDir = "/srv/prowlarr";
++        };
 +      };
 +
 +    postgres = {
-+      services.sonarr = {
++      services.prowlarr = {
 +        enable = true;
 +        database.createLocally = true;
-+      };
+       };
      };
 +  };
  
    testScript = ''
-     machine.wait_for_unit("sonarr.service")
-     machine.wait_for_open_port(8989)
-     machine.succeed("curl --fail http://localhost:8989/")
+     def verify_prowlarr_works():
+@@ -36,5 +45,23 @@
+       # Check that we're using a bind mount when using a non-default dataDir
+       machine.succeed("findmnt /var/lib/private/prowlarr | grep /srv/prowlarr")
+       verify_prowlarr_works()
 +
 +    with subtest("PostgreSQL databases survive a restart"):
-+        postgres.wait_for_unit("postgresql.target")
-+        postgres.wait_for_unit("sonarr.service")
-+        postgres.wait_for_open_port(8989)
-+        postgres.succeed(
-+            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'sonarr-main'\")\" = sonarr",
-+            "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'sonarr-log'\")\" = sonarr",
-+            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" sonarr-main)\" -gt 0",
-+            "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" sonarr-log)\" -gt 0",
-+            "test ! -e /var/lib/sonarr/.config/NzbDrone/sonarr.db",
-+            "test ! -e /var/lib/sonarr/.config/NzbDrone/logs.db",
-+            "curl --fail http://localhost:8989/",
-+        )
-+        postgres.succeed("systemctl restart sonarr.service")
-+        postgres.wait_for_unit("sonarr.service")
-+        postgres.wait_for_open_port(8989)
-+        postgres.succeed("curl --fail http://localhost:8989/")
++      postgres.wait_for_unit("postgresql.target")
++      postgres.wait_for_unit("prowlarr.service")
++      postgres.wait_for_open_port(9696)
++      postgres.succeed(
++          "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'prowlarr-main'\")\" = prowlarr",
++          "test \"$(sudo -u postgres psql -tAc \"select datdba::regrole::text from pg_database where datname = 'prowlarr-log'\")\" = prowlarr",
++          "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" prowlarr-main)\" -gt 0",
++          "test \"$(sudo -u postgres psql -tAc \"select count(*) from pg_tables where schemaname = 'public'\" prowlarr-log)\" -gt 0",
++          "test ! -e /var/lib/private/prowlarr/prowlarr.db",
++          "test ! -e /var/lib/private/prowlarr/logs.db",
++          "curl --fail http://localhost:9696/",
++      )
++      postgres.succeed("systemctl restart prowlarr.service")
++      postgres.wait_for_unit("prowlarr.service")
++      postgres.wait_for_open_port(9696)
++      postgres.succeed("curl --fail http://localhost:9696/")
    '';
  }
