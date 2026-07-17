@@ -1,49 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] walker: 2.16.2 -> 2.17.0
-Date: Fri, 17 Jul 2026 14:03:13 +0000
-Message-ID: <542963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] walker: 2.16.2 -> 2.17.0
+Date: Fri, 17 Jul 2026 14:03:14 +0000
+Message-ID: <542963.patch.2ad8504644ca@nixpkgs.nixlore.dev>
+In-Reply-To: <542963@nixpkgs.nixlore.dev>
+References: <542963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542963/commits/2ad8504644ca6c3d50dbf1b4fa200c982020d2b0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/abenz1267/walker/releases/tag/v2.17.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542963
-base-commit: dce745ce155ce35a8121ee7280e7ae53559cead3
+ pkgs/by-name/wa/walker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
+index f3e31c5ea85e..1387775fd3f3 100644
+--- a/pkgs/by-name/wa/walker/package.nix
++++ b/pkgs/by-name/wa/walker/package.nix
+@@ -20,16 +20,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "walker";
+-  version = "2.16.2";
++  version = "2.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "abenz1267";
+     repo = "walker";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-fX3ErzTmHRO9z1SzHC2VZUgKOgRfO13X/joC5a3QN7Q=";
++    hash = "sha256-gxHJsrJZo2qbKK47Kf/9ho3i/HhRwkL8XvPnczGPd9E=";
+   };
+ 
+-  cargoHash = "sha256-gm7xQ7qHui8F+uJBWKh7Fen0Zfi/YqpbdgNSoqar0wA=";
++  cargoHash = "sha256-TkBdBgUa0fMN/Eddi0qycNjNgYaVECRFbrXixOEpQnc=";
+ 
+   nativeBuildInputs = [
+     gobject-introspection
