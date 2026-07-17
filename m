@@ -1,41 +1,44 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: fetchPnpmDeps.fetcherversion -> fetchPnpmDeps.fetcherVersion
-Date: Fri, 17 Jul 2026 07:23:00 +0000
-Message-ID: <542840.patch.89930d77aaa6@nixpkgs.nixlore.dev>
-In-Reply-To: <542840@nixpkgs.nixlore.dev>
-References: <542840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pmtiles: 1.30.3 -> 1.31.0
+Date: Fri, 17 Jul 2026 07:25:54 +0000
+Message-ID: <542836.c5000134696@nixpkgs.nixlore.dev>
+In-Reply-To: <542836@nixpkgs.nixlore.dev>
+References: <542836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542840/commits/89930d77aaa63a2df5a4c069d6f29e215cd93678
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542836#issuecomment-5000134696
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fetchPnpmDeps.fetcherVersion requires `V` instead of `v`
----
- doc/hooks/pnpm.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/doc/hooks/pnpm.section.md b/doc/hooks/pnpm.section.md
-index 58c966a4dbdf..e8871c6c2398 100644
---- a/doc/hooks/pnpm.section.md
-+++ b/doc/hooks/pnpm.section.md
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
--    fetcherversion = 4;
-+    fetcherVersion = 4;
-     hash = lib.fakeHash;
-   };
- 
-@@ -123,7 +123,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
--    fetcherversion = 4;
-+    fetcherVersion = 4;
-     hash = lib.fakeHash;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 542836`
+Commit: [`d4f04901e121276ae92805fa3a1f2844014f925b`](https://github.com/NixOS/nixpkgs/commit/d4f04901e121276ae92805fa3a1f2844014f925b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4f04901e121276ae92805fa3a1f2844014f925b..pull/542836/head))
+Merge: [`22d85c34ac66509125df274a0441f548c5cd3e25`](https://github.com/NixOS/nixpkgs/commit/22d85c34ac66509125df274a0441f548c5cd3e25)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29562543050/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pmtiles
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pmtiles
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pmtiles
