@@ -1,37 +1,15 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobuf_{21,25,27,29,30,31}: fix 32-bit build
-Date: Fri, 17 Jul 2026 05:12:59 +0000
-Message-ID: <542815.patch.412579fa0cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <542815@nixpkgs.nixlore.dev>
-References: <542815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.31.0 -> 1.31.1
+Date: Fri, 17 Jul 2026 05:13:46 +0000
+Message-ID: <542788.merged.1784265226@nixpkgs.nixlore.dev>
+In-Reply-To: <542788@nixpkgs.nixlore.dev>
+References: <542788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542815/commits/412579fa0cb95f1e6e6fc32d67808f705d6b807f
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542788
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/generic.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
-index 59de3e5e7f76..b5efadf53ab3 100644
---- a/pkgs/development/libraries/protobuf/generic.nix
-+++ b/pkgs/development/libraries/protobuf/generic.nix
-@@ -90,6 +90,14 @@ stdenv.mkDerivation (finalAttrs: {
-       substituteInPlace src/google/protobuf/testing/googletest.cc \
-         --replace-fail 'tmpnam(b)' '"'$TMPDIR'/foo"'
-     ''
-+    # Adapt https://github.com/protocolbuffers/protobuf/pull/22412 for various
-+    # older versions. sed -z spans newlines, so this can capture and replace
-+    # the full multiline #if macro.
-+    + lib.optionalString (lib.versionOlder version "32") ''
-+      sed -zi 's/\(#if \w*(clang::musttail)\)[^\n]*\(\\\n[^\n]*\)*/'\
-+      '\1 \&\& (defined(__aarch64__) || defined(__x86_64__) || defined(_M_X64))/' \
-+        src/google/protobuf/port_def.inc
-+    ''
-     # Keep the sentinel macro non-retained for GCC 15+ to match generated
-     # extension objects in linker arrays and avoid section type conflicts.
-     + lib.optionalString (lib.versionAtLeast version "34") ''
+Merged into master as 2abf0010a938efded520793aab97b3872b47db16.
