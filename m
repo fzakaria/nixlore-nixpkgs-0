@@ -1,41 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.67.0 -> 2.68.0
-Date: Fri, 17 Jul 2026 21:59:49 +0000
-Message-ID: <543068.patch.10ab364ce796@nixpkgs.nixlore.dev>
-In-Reply-To: <543068@nixpkgs.nixlore.dev>
-References: <543068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.yaswfp: fix version scheme
+Date: Fri, 17 Jul 2026 21:59:53 +0000
+Message-ID: <543069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543068/commits/10ab364ce79627279ae5e30d393931559049213e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543069
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c790223a69627a1228408a0ca7fac106c87e724a)
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index 034254572c8a..3a75269e3d9d 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -11,7 +11,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.67.0";
-+  version = "2.68.0";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-LS8KW6dZe/CYdA1LvZlq1vL8YllnDZkD9WEEDOToY1M=";
-+    hash = "sha256-obx4YG75XxpdlaFlmFmkXdkazHERhm5boOzSx7zDRQs=";
-   };
- 
-   desktopItems = [
+- part of: #541820
+
+see: https://github.com/facundobatista/yaswfp/commit/2a2cc6ca4c0b4d52bd2e658fb5f80fdc0db4924c
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543069
+base-commit: 87fb675b3a9638db9e465b25fe5540187e1ff3a4
