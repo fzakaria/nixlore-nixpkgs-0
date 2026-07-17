@@ -1,15 +1,23 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawarich: 1.9.2 -> 1.10.1
-Date: Fri, 17 Jul 2026 10:13:18 +0000
-Message-ID: <542171.c5001958244@nixpkgs.nixlore.dev>
-In-Reply-To: <542171@nixpkgs.nixlore.dev>
-References: <542171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: migrate from electron_40 to electron_42
+Date: Fri, 17 Jul 2026 10:25:48 +0000
+Message-ID: <542528.rc3602376356@nixpkgs.nixlore.dev>
+In-Reply-To: <542528.patch.ee8b23cf07c1@nixpkgs.nixlore.dev>
+References: <542528@nixpkgs.nixlore.dev> <542528.patch.ee8b23cf07c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542171#issuecomment-5001958244
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542528#discussion_r3602376356
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I just realized we should probably sync the sidekiq job type list in the module to this list- or is there any reason not to do that? https://github.com/Freika/dawarich/blob/ccaf280ed1a7871e4282e3957a9f56bc1764a2dd/config/sidekiq.yml
+> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+> @@ -8,7 +8,7 @@
+>    makeDesktopItem,
+>    copyDesktopItems,
+>    vencord,
+> -  electron_40,
+> +  electron_42,
+
+just out of interest: is there a reason why electron is always pinned? one could just use `electron` here to get the latest version at all times
