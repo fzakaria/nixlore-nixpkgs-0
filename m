@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mediawiki: 1.45.3 -> 1.45.4
-Date: Fri, 17 Jul 2026 15:51:38 +0000
-Message-ID: <542988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: 1.45.3 -> 1.45.4
+Date: Fri, 17 Jul 2026 15:51:39 +0000
+Message-ID: <542988.patch.f86737b89aaa@nixpkgs.nixlore.dev>
+In-Reply-To: <542988@nixpkgs.nixlore.dev>
+References: <542988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542988/commits/f86737b89aaac04dc23c39ef9f8bef218d20a2b0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536853.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ab5db8031f23922368fbc5cdedbdb0acc759773b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542988
-base-commit: ffe07fe25a529851c648e49f4a541a74056fdf2b
+ pkgs/by-name/me/mediawiki/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
+index 137a750715aa..0b8a4444421c 100644
+--- a/pkgs/by-name/me/mediawiki/package.nix
++++ b/pkgs/by-name/me/mediawiki/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.45.3";
++  version = "1.45.4";
+ 
+   src = fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
+-    hash = "sha256-XqjB8yHJ+Nuk0aweTsoYJ/sTUZ1KIZDiOfUUMgWKQmk=";
++    hash = "sha256-y3yCRGjrWlEacvCOYpHQncivEuCg/9wlMu4/drsMrXw=";
+   };
+ 
+   postPatch = ''
