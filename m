@@ -1,34 +1,48 @@
-From: "Robert Sliwinski" <r@sliwi.org>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyinfra: Add robsliwi as maintainer
-Date: Fri, 17 Jul 2026 20:03:40 +0000
-Message-ID: <543042.patch.29a3063e3bf1@nixpkgs.nixlore.dev>
-In-Reply-To: <543042@nixpkgs.nixlore.dev>
-References: <543042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmd-server: use pnpm_11, fix fetchPnpmDeps pnpm locking, adopt
+Date: Fri, 17 Jul 2026 20:08:33 +0000
+Message-ID: <543040.c5007073284@nixpkgs.nixlore.dev>
+In-Reply-To: <543040@nixpkgs.nixlore.dev>
+References: <543040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543042/commits/29a3063e3bf16cae8e438b3b5df5b141d747b858
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543040#issuecomment-5007073284
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinfra/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index 12fc72466a98..55893eabc8c3 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -88,7 +88,10 @@ buildPythonPackage (finalAttrs: {
-     downloadPage = "https://pyinfra.com/Fizzadar/pyinfra/releases";
-     changelog = "https://github.com/Fizzadar/pyinfra/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ totoroot ];
-+    maintainers = with lib.maintainers; [
-+      robsliwi
-+      totoroot
-+    ];
-     mainProgram = "pyinfra";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 543040`
+Commit: [`21057e59ed39c6eabb6237f3d1d9b50f58387dd7`](https://github.com/NixOS/nixpkgs/commit/21057e59ed39c6eabb6237f3d1d9b50f58387dd7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21057e59ed39c6eabb6237f3d1d9b50f58387dd7..pull/543040/head))
+Merge: [`7bb81ad4bf23ba5dd7631381f34e45815f379bc5`](https://github.com/NixOS/nixpkgs/commit/7bb81ad4bf23ba5dd7631381f34e45815f379bc5)
+
+Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/29609698547
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fmd-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fmd-server
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- fmd-server
