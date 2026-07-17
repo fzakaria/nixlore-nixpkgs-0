@@ -1,58 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.clickhouse-driver: modernize
-Date: Fri, 17 Jul 2026 09:41:44 +0000
-Message-ID: <542888.patch.6002f755d928@nixpkgs.nixlore.dev>
-In-Reply-To: <542888@nixpkgs.nixlore.dev>
-References: <542888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.click-log: migrate to pyproject
+Date: Fri, 17 Jul 2026 09:42:12 +0000
+Message-ID: <542889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542888/commits/6002f755d928da80d0f8160b4d6cdcee7ed478f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542889
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/clickhouse-driver/default.nix       | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/clickhouse-driver/default.nix b/pkgs/development/python-modules/clickhouse-driver/default.nix
-index f625c0989d9d..d5678f897d31 100644
---- a/pkgs/development/python-modules/clickhouse-driver/default.nix
-+++ b/pkgs/development/python-modules/clickhouse-driver/default.nix
-@@ -15,16 +15,18 @@
-   zstd,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "clickhouse-driver";
-   version = "0.2.10";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   # pypi source doesn't contain tests
-   src = fetchFromGitHub {
-     owner = "mymarilyn";
-     repo = "clickhouse-driver";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-veFkmXAp8b6/Npt7f1EhMfM9OKlLugKtlXS+zMHWAro=";
-   };
- 
-@@ -53,7 +55,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "lz4<=3.0.1" "lz4<=4"
-+      --replace-fail "lz4<=3.0.1" "lz4<=4"
-   '';
- 
-   # remove source to prevent pytest testing source instead of the build artifacts
-@@ -77,4 +79,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ breakds ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/542889
+base-commit: a53c7797377b2ee8b019920ab4f183937b9dfab5
