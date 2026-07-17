@@ -1,19 +1,26 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] tack: init at 1.0.0; init module
-Date: Fri, 17 Jul 2026 09:43:35 +0000
-Message-ID: <542852.r4721432279@nixpkgs.nixlore.dev>
-In-Reply-To: <542852@nixpkgs.nixlore.dev>
-References: <542852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: label llm-assisted PRs accordingly
+Date: Fri, 17 Jul 2026 09:45:00 +0000
+Message-ID: <542798.rc3602100536@nixpkgs.nixlore.dev>
+In-Reply-To: <542798.rc3601953905@nixpkgs.nixlore.dev>
+References: <542798@nixpkgs.nixlore.dev> <542798.rc3601953905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542852#pullrequestreview-4721432279
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542798#discussion_r3602100536
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -395,6 +395,14 @@ module.exports = async ({ github, context, core, dry }) => {
+>          pull_number,
+>          per_page: 100,
+>        })
+> +
+> +      // label prs with the label ai-assisted if their
+> +      // commits indicate they used AI
+> +      const assistedByPattern = /Assisted-by: (?!nix-init)/im
+> +      evalLabels['ai-assisted'] = prCommits.some((c) =>
 
-Tested it by switching my nix config from flakes to tack and it worked.
-
-Reviewed-by: Nivalux <Nivalux@users.noreply.github.com>
+i think this is the name `7. automation`. Imho there is no need to have a nubmer prefix, so that it says as the last tag!
