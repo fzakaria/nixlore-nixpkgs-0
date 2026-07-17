@@ -1,52 +1,74 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] nixos/tests/firefox: use machine keyboard interface
-Date: Fri, 17 Jul 2026 22:48:47 +0000
-Message-ID: <543078.patch.d920fcac52fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] nixos/tests/firefox: record audio with PulseAudio
+Date: Fri, 17 Jul 2026 22:48:48 +0000
+Message-ID: <543078.patch.a4e04f1a3838@nixpkgs.nixlore.dev>
 In-Reply-To: <543078@nixpkgs.nixlore.dev>
 References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/d920fcac52fb8259f8449cf2d560b6acfb1fd496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078/commits/a4e04f1a3838427b945440bbc1b87ff644e71848
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test invokes xdotool directly for two key presses. Use the shared
-machine input interface so the test does not depend on its backend.
+The ALSA recorder is backed by the snd_aloop kernel module. ALSA devices
+are not namespaced, so making this device available to nspawn would
+require loading it in the shared host kernel and passing its host-global
+/dev/snd nodes into the container.
 
-Assisted-by: Codex gpt-5.6-sol high
+https://man7.org/linux/man-pages/man7/namespaces.7.html
+
+Use a system-wide PulseAudio null sink and capture its monitor source.
+This keeps audio generation and capture in user space and uses the same
+path independently of the test driver.
+
+Assisted-by: Codex gpt-5.6-sol xhigh
 ---
- nixos/tests/firefox.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ nixos/tests/firefox.nix | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
-index 44aa0734ca14..2eee50f3396a 100644
+index 2eee50f3396a..0e99767ca80b 100644
 --- a/nixos/tests/firefox.nix
 +++ b/nixos/tests/firefox.nix
-@@ -12,11 +12,10 @@
-   };
+@@ -23,15 +23,35 @@
+         package = firefoxPackage;
+       };
  
-   nodes.machine =
--    { pkgs, ... }:
-+    { ... }:
- 
-     {
-       imports = [ ./common/x11.nix ];
--      environment.systemPackages = [ pkgs.xdotool ];
- 
-       programs.firefox = {
+-      hardware.alsa = {
++      services.pipewire = {
++        enable = false;
++        alsa.enable = false;
++        pulse.enable = false;
++      };
++
++      services.pulseaudio = {
          enable = true;
-@@ -94,10 +93,10 @@
-           machine.copy_from_machine("/tmp/record.wav")
+-        enableRecorder = true;
+-        defaultDevice.playback = "pcm.recorder";
++        systemWide = true;
++        extraConfig = ''
++          load-module module-null-sink sink_name=recorder
++          set-default-sink recorder
++        '';
+       };
  
-       with subtest("Close sound test tab"):
--          machine.execute("xdotool key ctrl+w")
-+          machine.send_key("ctrl-w")
++      users.users.root.extraGroups = [ "pulse-access" ];
++
++      systemd.services.pulseaudio.wantedBy = [ "multi-user.target" ];
++
+       systemd.services.audio-recorder = {
+         description = "Record NixOS test audio to /tmp/record.wav";
+-        script = "${pkgs.alsa-utils}/bin/arecord -Drecorder -fS16_LE -r48000 -c2 /tmp/record.wav";
++        after = [ "pulseaudio.service" ];
++        requires = [ "pulseaudio.service" ];
++        script = ''
++          ${pkgs.pulseaudio}/bin/parec \
++            --device=recorder.monitor \
++            --file-format=wav \
++            /tmp/record.wav
++        '';
+       };
  
-       with subtest("Close default browser prompt"):
--          machine.execute("xdotool key space")
-+          machine.send_key("spc")
- 
-       with subtest("Wait until Firefox draws the developer tool panel"):
-           machine.sleep(10)
+     };
