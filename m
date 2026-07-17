@@ -1,47 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_gecode:_6.2.0_=E2=86=92_6.4.0?=
-Date: Fri, 17 Jul 2026 08:59:54 +0000
-Message-ID: <542860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_gecode:_6.2.0_=E2=86=92_6.3.0?=
+Date: Fri, 17 Jul 2026 08:59:55 +0000
+Message-ID: <542860.patch.1df300f0f378@nixpkgs.nixlore.dev>
+In-Reply-To: <542860@nixpkgs.nixlore.dev>
+References: <542860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542860/commits/1df300f0f37820d6f2e93ce56d43c1596db493e8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542860
-base-commit: b7341e656c48a69d0508e52ba5fd9194ddfab13e
+ pkgs/by-name/ge/gecode/package.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gecode/package.nix b/pkgs/by-name/ge/gecode/package.nix
+index d07198f78125..78fa99afcb21 100644
+--- a/pkgs/by-name/ge/gecode/package.nix
++++ b/pkgs/by-name/ge/gecode/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   bison,
+   flex,
+   perl,
+@@ -12,26 +11,17 @@
+   enableGist ? true,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gecode";
+-  version = "6.2.0";
++  version = "6.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Gecode";
+     repo = "gecode";
+-    rev = "release-${version}";
+-    sha256 = "0b1cq0c810j1xr2x9y9996p894571sdxng5h74py17c6nr8c6dmk";
++    tag = "release-${finalAttrs.version}";
++    hash = "sha256-i1geBYMO+edZJekKe/zO+kkgd/S4jSiSZnDLfSRlXwc=";
+   };
+ 
+-  patches = [
+-    # https://github.com/Gecode/gecode/pull/74
+-    (fetchpatch {
+-      name = "fix-const-weights-clang.patch";
+-      url = "https://github.com/Gecode/gecode/commit/c810c96b1ce5d3692e93439f76c4fa7d3daf9fbb.patch";
+-      sha256 = "0270msm22q5g5sqbdh8kmrihlxnnxqrxszk9a49hdxd72736p4fc";
+-    })
+-  ];
+-
+   enableParallelBuilding = true;
+   dontWrapQtApps = true;
+   nativeBuildInputs = [
+@@ -52,4 +42,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = [ ];
+   };
+-}
++})
