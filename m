@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Envoy HTTP: OAuth2 filter late async token completion after stream teardown (UAF / crash risk)
-Date: Fri, 17 Jul 2026 16:32:29 +0000
-Message-ID: <535937.c5005345246@nixpkgs.nixlore.dev>
-In-Reply-To: <535937@nixpkgs.nixlore.dev>
-References: <535937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gnome: add glycin-thumbnailer and gst-thumbnailers
+Date: Fri, 17 Jul 2026 17:07:50 +0000
+Message-ID: <535931.c5005627569@nixpkgs.nixlore.dev>
+In-Reply-To: <535931@nixpkgs.nixlore.dev>
+References: <535931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535937#issuecomment-5005345246
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535931#issuecomment-5005627569
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please help yourself 🙂, I only spotted it because I was triaging open security issues
+@SuperSandro2000 Since you approved, do you mind merging this and https://github.com/NixOS/nixpkgs/pull/535267 (required for the backport of this PR)? That would be a huge help.
