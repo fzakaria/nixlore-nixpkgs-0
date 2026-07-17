@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 3.10.3 -> 3.11.1
-Date: Fri, 17 Jul 2026 03:59:48 +0000
-Message-ID: <541655.merged.1784260788@nixpkgs.nixlore.dev>
-In-Reply-To: <541655@nixpkgs.nixlore.dev>
-References: <541655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app: fix build
+Date: Fri, 17 Jul 2026 04:39:50 +0000
+Message-ID: <541942.c4999033522@nixpkgs.nixlore.dev>
+In-Reply-To: <541942@nixpkgs.nixlore.dev>
+References: <541942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541655
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541942#issuecomment-4999033522
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bfaf02a46540dad5b083e46e80d9ac133260cd3.
+Thanks for looking into this! While this change does appear to work as expected, I believe that more can be done to prevent this from happening again in the future, outlined in #542808.
