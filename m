@@ -1,19 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.42.0 -> 1.44.0
-Date: Fri, 17 Jul 2026 18:07:46 +0000
-Message-ID: <541682.r4725020176@nixpkgs.nixlore.dev>
-In-Reply-To: <541682@nixpkgs.nixlore.dev>
-References: <541682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textacy: fix build
+Date: Fri, 17 Jul 2026 18:31:52 +0000
+Message-ID: <541837.c5006352183@nixpkgs.nixlore.dev>
+In-Reply-To: <541837@nixpkgs.nixlore.dev>
+References: <541837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541682#pullrequestreview-4725020176
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541837#issuecomment-5006352183
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://hydra.nixos.org/build/337387855
 
-Fixes building for me, also tested with my own project using telethon and it works fine.
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+is pyemd unused, or perhaps optional?
