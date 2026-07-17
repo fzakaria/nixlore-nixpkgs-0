@@ -1,43 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.311.1 -> 0.312.0
-Date: Fri, 17 Jul 2026 22:19:43 +0000
-Message-ID: <543073.patch.0a215e1b9edf@nixpkgs.nixlore.dev>
-In-Reply-To: <543073@nixpkgs.nixlore.dev>
-References: <543073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pyfa: 2.67.0 -> 2.68.0
+Date: Fri, 17 Jul 2026 22:21:45 +0000
+Message-ID: <543068.c5008032570@nixpkgs.nixlore.dev>
+In-Reply-To: <543068@nixpkgs.nixlore.dev>
+References: <543068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543073/commits/0a215e1b9edf18d5de4dd29c68561cd2e6807f25
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543068#issuecomment-5008032570
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.312.0
----
- pkgs/by-name/ev/evcc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 89a475328079..3b14b2c3110f 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.311.1";
-+  version = "0.312.0";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-dxP28NPW+V30XIzh2w++Glrb2xfZ0tpp4H+qOM13yt8=";
-+    hash = "sha256-GUHKrjCGm9LRQX5INdzSMPBV19FtaV8DTN3HIEUrxR4=";
-   };
- 
--  vendorHash = "sha256-Eh07T9FAoeoUfhJsK6DPmwE2rJX55Ijzp4ydxJc8/bQ=";
-+  vendorHash = "sha256-x4iwvzf7iv6TyLEkTnqztDQrBD+3lT1yycB7yTD4xO4=";
- 
-   commonMeta = {
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 543068`
+Commit: [`10ab364ce79627279ae5e30d393931559049213e`](https://github.com/NixOS/nixpkgs/commit/10ab364ce79627279ae5e30d393931559049213e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10ab364ce79627279ae5e30d393931559049213e..pull/543068/head))
+Merge: [`76cd8831b052b751db2d7b9e97f2e4dc761a6dfa`](https://github.com/NixOS/nixpkgs/commit/76cd8831b052b751db2d7b9e97f2e4dc761a6dfa)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/29617251092
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
