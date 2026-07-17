@@ -1,12 +1,12 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.retryrequests: init at 0.2.0
-Date: Fri, 17 Jul 2026 10:48:33 +0000
-Message-ID: <542909.patch.fafde094c109@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.appconfigpy: init at 2.0.1
+Date: Fri, 17 Jul 2026 10:48:34 +0000
+Message-ID: <542909.patch.6077e0e9fed2@nixpkgs.nixlore.dev>
 In-Reply-To: <542909@nixpkgs.nixlore.dev>
 References: <542909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/fafde094c10914b2ea1b5a693949cffda9f92e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542909/commits/6077e0e9fed267ee6346ef2abf7fe6138a2ebd5b
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: opencode <opencode/deepseek-v4-flash-free>
 ---
- .../python-modules/retryrequests/default.nix  | 34 +++++++++++++++++++
+ .../python-modules/appconfigpy/default.nix    | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/retryrequests/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/appconfigpy/default.nix
 
-diff --git a/pkgs/development/python-modules/retryrequests/default.nix b/pkgs/development/python-modules/retryrequests/default.nix
+diff --git a/pkgs/development/python-modules/appconfigpy/default.nix b/pkgs/development/python-modules/appconfigpy/default.nix
 new file mode 100644
-index 000000000000..b7845225f9ac
+index 000000000000..43759c98dd8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/retryrequests/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/appconfigpy/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  requests,
++  loguru,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "retryrequests";
-+  version = "0.2.0";
++  pname = "appconfigpy";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "thombashi";
-+    repo = "retryrequests";
++    repo = "appconfigpy";
 +    tag = "v${version}";
-+    hash = "sha256-bla17VebkQlga6K+yGAd+XUxXz0Oh4Kem4i6tq29QxQ=";
++    hash = "sha256-qXnS5NOILWvmGhTzOOBcLivhs7Y9vY72xinr3l7MZHA=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ requests ];
++  optional-dependencies = {
++    logging = [ loguru ];
++  };
 +
-+  pythonImportsCheck = [ "retryrequests" ];
++  pythonImportsCheck = [ "appconfigpy" ];
 +
 +  meta = {
-+    description = "Python library that extends requests to retry on failures";
-+    homepage = "https://github.com/thombashi/retryrequests";
-+    changelog = "https://github.com/thombashi/retryrequests/releases/tag/v${version}";
++    description = "Python library to manage configuration files";
++    homepage = "https://github.com/thombashi/appconfigpy";
++    changelog = "https://github.com/thombashi/appconfigpy/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yajo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dadb21dc45eb..4321bb8f2c94 100644
+index 4321bb8f2c94..6c11af8254eb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18583,6 +18583,8 @@ self: super: with self; {
+@@ -1267,6 +1267,8 @@ self: super: with self; {
  
-   retrying = callPackage ../development/python-modules/retrying { };
+   app-model = callPackage ../development/python-modules/app-model { };
  
-+  retryrequests = callPackage ../development/python-modules/retryrequests { };
++  appconfigpy = callPackage ../development/python-modules/appconfigpy { };
 +
-   returns = callPackage ../development/python-modules/returns { };
+   appdirs = callPackage ../development/python-modules/appdirs { };
  
-   reusables = callPackage ../development/python-modules/reusables { };
+   appimage = callPackage ../development/python-modules/appimage { };
