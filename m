@@ -1,61 +1,49 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lumen: 2.31.0 -> 2.32.0
-Date: Fri, 17 Jul 2026 00:07:40 +0000
-Message-ID: <542750.patch.625075aa79e6@nixpkgs.nixlore.dev>
-In-Reply-To: <542750@nixpkgs.nixlore.dev>
-References: <542750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] gerrit: 3.13.6 -> 3.13.8
+Date: Fri, 17 Jul 2026 00:07:44 +0000
+Message-ID: <542751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542750/commits/625075aa79e622d3f45f23b4f38263eaea7a65e0
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542751
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jnsahaj/lumen/compare/v2.31.0...v2.32.0
+Related #542749
 
-Changelog: https://github.com/jnsahaj/lumen/releases/tag/v2.32.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/lu/lumen/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/lu/lumen/package.nix b/pkgs/by-name/lu/lumen/package.nix
-index 71962b623652..ffb9384f981b 100644
---- a/pkgs/by-name/lu/lumen/package.nix
-+++ b/pkgs/by-name/lu/lumen/package.nix
-@@ -7,11 +7,12 @@
-   openssl,
-   fzf,
-   mdcat,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lumen";
--  version = "2.31.0";
-+  version = "2.32.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jnsahaj";
-     repo = "lumen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RoOCBwmBIOu17h0cB/t69lw1NWGl6chwAEgK4QixsPs=";
-+    hash = "sha256-wTkg7NGCCON1P422q5/76rodIBqDeWIY07J4pRo8Q8k=";
-   };
- 
--  cargoHash = "sha256-RKSFbsqeR+m/VLs1qu6Ln4bZ9prYj5vUoemuLpSe5+M=";
-+  cargoHash = "sha256-ZXw7KEvf1sUHWIM5R4Th2SmekTX6rGXznAq3mtcf3Zo=";
- 
-   strictDeps = true;
- 
-@@ -51,6 +52,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=vcs::git::tests::test_working_copy_parent_ref_returns_head"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Fast terminal diff viewer and code review TUI";
-     homepage = "https://github.com/jnsahaj/lumen";
+GitHub: https://github.com/NixOS/nixpkgs/pull/542751
+base-commit: 49e1860f90ef023b0aad98e04d14cba378b5f25d
