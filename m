@@ -1,15 +1,17 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.15.7 -> 0.15.11
-Date: Fri, 17 Jul 2026 03:43:40 +0000
-Message-ID: <542544.c4998762430@nixpkgs.nixlore.dev>
-In-Reply-To: <542544@nixpkgs.nixlore.dev>
-References: <542544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.957 -> 4.2.985
+Date: Fri, 17 Jul 2026 03:52:09 +0000
+Message-ID: <542338.r4719218397@nixpkgs.nixlore.dev>
+In-Reply-To: <542338@nixpkgs.nixlore.dev>
+References: <542338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542544#issuecomment-4998762430
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542338#pullrequestreview-4719218397
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`modrinth-app` build failure tracked in #541756
+Approved.
+
+Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
