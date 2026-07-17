@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libreswan: 5.3.1 -> 5.3.2
-Date: Fri, 17 Jul 2026 13:23:08 +0000
-Message-ID: <542945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreswan: 5.3.1 -> 5.3.2
+Date: Fri, 17 Jul 2026 13:23:09 +0000
+Message-ID: <542945.patch.3ba5baa4d694@nixpkgs.nixlore.dev>
+In-Reply-To: <542945@nixpkgs.nixlore.dev>
+References: <542945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542945/commits/3ba5baa4d694a7bf40b1a8fe87cbeea484a89aa6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542935.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5b27903a7ba8b9af743b0603a40d4dceaec44826)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/542945
-base-commit: 76208723fb42f2b882ecae154126a7b4c0ea20a6
+ pkgs/by-name/li/libreswan/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libreswan/package.nix b/pkgs/by-name/li/libreswan/package.nix
+index 2295de6ae0d1..ae17e04d0078 100644
+--- a/pkgs/by-name/li/libreswan/package.nix
++++ b/pkgs/by-name/li/libreswan/package.nix
+@@ -51,11 +51,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "libreswan";
+-  version = "5.3.1";
++  version = "5.3.2";
+ 
+   src = fetchurl {
+     url = "https://download.libreswan.org/libreswan-${version}.tar.gz";
+-    hash = "sha256-4/DlHYtkK/aTpqjMbx5ip2TP9BgKAjvzx+QtQ6Yt/p4=";
++    hash = "sha256-+5GK+gu5K9BDDB2oYe+AaIZNJdchMN8MYweh+dp2EIg=";
+   };
+ 
+   strictDeps = true;
