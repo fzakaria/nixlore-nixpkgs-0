@@ -1,27 +1,30 @@
-From: "Ladas552" <Ladas552@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] norgolith: 0.4.0 -> 1.3.1, norgolith-mcp: init at 1.1.0, norgolith-plugin-sdk: init at 1.1.1
-Date: Sat, 18 Jul 2026 13:32:09 +0000
-Message-ID: <543045.rc3608451296@nixpkgs.nixlore.dev>
-In-Reply-To: <543045.rc3608400303@nixpkgs.nixlore.dev>
-References: <543045@nixpkgs.nixlore.dev> <543045.rc3608400303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-mqtt-forwarder: 4.5.1 -> 4.6.0
+Date: Sat, 18 Jul 2026 13:41:06 +0000
+Message-ID: <542622.c5011472695@nixpkgs.nixlore.dev>
+In-Reply-To: <542622@nixpkgs.nixlore.dev>
+References: <542622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543045#discussion_r3608451296
-X-GitHub-Login: Ladas552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542622#issuecomment-5011472695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/norgolith/package.nix b/pkgs/by-name/no/norgolith/package.nix
-> @@ -10,16 +10,16 @@
-> [...]
->    src = fetchFromGitHub {
-> -    owner = "NTBBloodbath";
-> -    repo = "norgolith";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-K3Gg/8LKmxrHLzVUx4IF3nTxwl2PU7CrV5oZ8BwHo1U=";
-> +    owner = "norgolith";
-> +    repo = "core";
-> +    tag = "${finalAttrs.pname}-v${finalAttrs.version}";
+@stv0g wants to merge this PR.
 
-thanks for the explanation
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: stv0g is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: stv0g is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
