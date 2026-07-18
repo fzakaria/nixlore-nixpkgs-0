@@ -1,22 +1,21 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moving `format` to `pyproject`
-Date: Sat, 18 Jul 2026 18:26:43 +0000
-Message-ID: <515974.c5012417798@nixpkgs.nixlore.dev>
-In-Reply-To: <515974@nixpkgs.nixlore.dev>
-References: <515974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libertinus: use installFonts
+Date: Sat, 18 Jul 2026 20:27:50 +0000
+Message-ID: <515634.c5012805602@nixpkgs.nixlore.dev>
+In-Reply-To: <515634@nixpkgs.nixlore.dev>
+References: <515634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515974#issuecomment-5012417798
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515634#issuecomment-5012805602
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > [@notklea](https://github.com/notklea) isn't `__structuredAttrs` almost done? Ref: [#205690 (comment)](https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4908758899)
-> > 
-> > 
-> > I believe not, currently the default is `__structuredAttrs = false`, most derivations don't have it enabled, and there's still a few issues, so the idea as I understood it is to slowly start having packages use it?
-> 
-> Do you have any script that I can run to see if structuredAttrs isn't supported for python packages? Because I just use the one from [@Sigmanificient](https://github.com/Sigmanificient) which has a guide on how to use it here: [#205690 (comment)](https://github.com/NixOS/nixpkgs/issues/205690#issuecomment-4906733179)
+I think I see what's happening. When using latex and fonts installed system-wide, latex will also scan system font directories when specifying a font by its filename as opposed to just by name, so you can write `\setmathfont{LibertinusMath-Regular.otf}`
 
-I don't know anything about what it does, but AFAIK might make builds fail, or programs stop working, not sure..
+But, when doing it as part of a derivation like this, the only knowledge of font paths comes solely from fontconfig, which only gives out the ttf. At least that's my theory.
+
+I really don't love the idea of splitting outputs a bunch, since it makes the general use case more annoying.
+
+You can give Kpathsea a hand by setting `OSFONTDIR = pkgs.lib.makeSearchPath "share/fonts" [ pkgs.libertinus ];` which will let you refer to filenames again.
