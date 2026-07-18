@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] writefreely: 0.16.0 -> 0.17.0
-Date: Sat, 18 Jul 2026 21:20:40 +0000
-Message-ID: <543323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writefreely: 0.16.0 -> 0.17.0
+Date: Sat, 18 Jul 2026 21:20:41 +0000
+Message-ID: <543323.patch.ea9f4f7f1e10@nixpkgs.nixlore.dev>
+In-Reply-To: <543323@nixpkgs.nixlore.dev>
+References: <543323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543323/commits/ea9f4f7f1e10a92001f0d697bf2ff1da236de52c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543109.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7acc0de55cd5efb2ccc831e4cd1e41dcbb71a0fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543323
-base-commit: 506c73f7cb1f60a6630c627628ae2a4b97f4876e
+ pkgs/by-name/wr/writefreely/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wr/writefreely/package.nix b/pkgs/by-name/wr/writefreely/package.nix
+index 3f6f39f36f8f..6ba5b9a8a2f7 100644
+--- a/pkgs/by-name/wr/writefreely/package.nix
++++ b/pkgs/by-name/wr/writefreely/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "writefreely";
+-  version = "0.16.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "writefreely";
+     repo = "writefreely";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-VM5TkQAohxGmtbQs9ZWxCqF4kJ/9wtihz+p1twd+W9E=";
++    sha256 = "sha256-sGCOFydegbD7m9OXNv3xsWFHy6kSZrIikGpci9y5nAw=";
+   };
+ 
+-  vendorHash = "sha256-5X+EYV1RFbzB26gi7IYcNpWtNlkTaK2SnDxYJL1AlaA=";
++  vendorHash = "sha256-e9usNyJHwmRNMjovhuL7Z4Ll7f58DgA1v1/hfJTZ4pg=";
+ 
+   ldflags = [
+     "-s"
