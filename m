@@ -1,27 +1,32 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sview: 26_02 -> 26_07
+Subject: Re: [PATCH 0/2] stash-clipboard: create symlinks, allow setting serviceArguments
 Date: Sat, 18 Jul 2026 13:54:17 +0000
-Message-ID: <542664.rc3608483251@nixpkgs.nixlore.dev>
-In-Reply-To: <542664.patch.0df8d818864e@nixpkgs.nixlore.dev>
-References: <542664@nixpkgs.nixlore.dev> <542664.patch.0df8d818864e@nixpkgs.nixlore.dev>
+Message-ID: <542997.c5011512504@nixpkgs.nixlore.dev>
+In-Reply-To: <542997@nixpkgs.nixlore.dev>
+References: <542997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542664#discussion_r3608483251
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542997#issuecomment-5011512504
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
-> @@ -24,13 +24,13 @@
-> [...]
-> +  version = "26.07";
->  
->    src = fetchFromGitHub {
->      owner = "gkv311";
->      repo = "sview";
-> -    tag = version;
-> -    hash = "sha256-UIA8bDGYVN8Zw23PkKprYrvcMubHzoquaSArLShu+aw=";
-> +    tag = lib.replaceStrings ["."] ["_"] version;
+## `nixpkgs-review` result
 
-The singular version `lib.replaceString` takes two simple string params instead of lists
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542997`
+Commit: `d16f417901796e2055a8b21b4a246eebf23f0caa`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- stash-clipboard
