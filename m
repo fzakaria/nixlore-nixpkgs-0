@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kkflt" <kkflt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.beets: 2.11.0 -> 2.12.0
-Date: Sat, 18 Jul 2026 11:54:59 +0000
-Message-ID: <542921.merged.1784375699@nixpkgs.nixlore.dev>
-In-Reply-To: <542921@nixpkgs.nixlore.dev>
-References: <542921@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: crashes on startup
+Date: Sat, 18 Jul 2026 11:56:57 +0000
+Message-ID: <543013.c5011159292@nixpkgs.nixlore.dev>
+In-Reply-To: <543013@nixpkgs.nixlore.dev>
+References: <543013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013#issuecomment-5011159292
+X-GitHub-Login: kkflt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ffb8a50be72a024e512f742bc3ce7acd23f18893.
+@x45iq do you use bambu plugin or orca cloud? I tried skipping those steps in the setup wizard and it seems to work for now, I even added the plugin after and it didnt crash
