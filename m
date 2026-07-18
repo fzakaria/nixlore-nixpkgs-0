@@ -1,66 +1,24 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/style.css: fix .nav-sidebar class selector
-Date: Sat, 18 Jul 2026 09:40:24 +0000
-Message-ID: <543173.patch.e6eb0f883003@nixpkgs.nixlore.dev>
-In-Reply-To: <543173@nixpkgs.nixlore.dev>
-References: <543173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] shaka-packager: 3.8.0 -> 3.9.2
+Date: Sat, 18 Jul 2026 09:40:39 +0000
+Message-ID: <543174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543173/commits/e6eb0f8830033856a2f258bc72e4979791d24e06
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/style.css | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #543049.
 
-diff --git a/doc/style.css b/doc/style.css
-index c844d85e9fb7..112491a4b78c 100644
---- a/doc/style.css
-+++ b/doc/style.css
-@@ -525,37 +525,36 @@ nav.toc-sidebar summary {
-   list-style: none;
- }
- 
--nav.toc summary::before {
-+nav.toc-sidebar summary::before {
-   content: "▸";
-   flex: none;
-   font-size: 0.75em;
- }
--nav.toc details[open] > summary::before {
-+nav.toc-sidebar details[open] > summary::before {
-   content: "▾";
- }
- 
--nav.toc a {
-+nav.toc-sidebar a {
-   display: block;
-   width: 100%;
-   padding: 3px 8px;
-   border-left: 3px solid transparent;
-   border-radius: 3px;
-   color: inherit;
--  text-decoration: none;
-   transition:
-     background-color 120ms ease,
-     border-color 120ms ease;
- }
--nav.toc a:hover {
-+nav.toc-sidebar a:hover {
-   background-color: #f2f2f2;
- }
- 
--nav.toc a.active {
-+nav.toc-sidebar a.active {
-   background-color: #d8d8d8;
-   border-left-color: #444;
-   font-weight: 600;
- }
--nav.toc a.active-trail {
-+nav.toc-sidebar a.active-trail {
-   border-left-color: #bbb;
-   background-color: #e8e8e8;
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543174
+base-commit: 30fbc5bda8b57d5907c31feb200e0ae31e7da49f
