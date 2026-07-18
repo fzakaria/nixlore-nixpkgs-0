@@ -1,34 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.125 -> 3.126
-Date: Sat, 18 Jul 2026 09:12:54 +0000
-Message-ID: <543169.patch.bdf67c98eb4f@nixpkgs.nixlore.dev>
-In-Reply-To: <543169@nixpkgs.nixlore.dev>
-References: <543169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] socket-vmnet: init at 1.2.2; minikube: add socket_vmnet support
+Date: Sat, 18 Jul 2026 09:13:55 +0000
+Message-ID: <543157.c5010714710@nixpkgs.nixlore.dev>
+In-Reply-To: <543157@nixpkgs.nixlore.dev>
+References: <543157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543169/commits/bdf67c98eb4f84ec58e9213bb3b87fac24805567
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543157#issuecomment-5010714710
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_126.rst
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 7ea95c0ff856..81261040032a 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.125";
--  hash = "sha256-pIRoFJYsQZzI+hJcNzTX+WT91tfXDygWE0RrirfyBPc=";
-+  version = "3.126";
-+  hash = "sha256-+yiBEc8WLZ6qiO8MBQBiIXfm4OEJ9EFgmw2rY+U/bp8=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 543157`
+Commit: [`cf4613229d335d42745d58dcd46cd49b20ee006b`](https://github.com/NixOS/nixpkgs/commit/cf4613229d335d42745d58dcd46cd49b20ee006b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cf4613229d335d42745d58dcd46cd49b20ee006b..pull/543157/head))
+Merge: [`11b92ce0baa8c9243b2747c9a9f42d31888d4dc0`](https://github.com/NixOS/nixpkgs/commit/11b92ce0baa8c9243b2747c9a9f42d31888d4dc0)
+
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/29638673426/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- minikube
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- minikube
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- minikube
+- socket_vmnet
