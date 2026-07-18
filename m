@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alekseysidorov" <alekseysidorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-gateway-bridge: 4.1.1 -> 4.1.2
-Date: Sat, 18 Jul 2026 13:12:59 +0000
-Message-ID: <543228.patch.d650a370d308@nixpkgs.nixlore.dev>
-In-Reply-To: <543228@nixpkgs.nixlore.dev>
-References: <543228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foundationdb: enable aarch64-darwin build
+Date: Sat, 18 Jul 2026 13:16:32 +0000
+Message-ID: <543229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543228/commits/d650a370d308866dbb5eaa7b8179516ac60a56a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543229
+X-GitHub-Login: alekseysidorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This MR enables foundationdb build on aarch64-darwin platform:
 
-diff --git a/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix b/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix
-index aebc5f9851f3..9b7a71a28ccf 100644
---- a/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "chirpstack-gateway-bridge";
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-gateway-bridge";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zMD5vbdnfkGHhnw7fG88n6JY1RSrj2mMgMICR7n0cUo=";
-+    hash = "sha256-3rdpIqiO6D5+JntJm2GQlnH6zh3s3DOzpaxr06PR+K4=";
-   };
- 
--  vendorHash = "sha256-y1NYYyRS5L7QzV/bcm43EJ2OCHg+vPSTSwhHO0AwqD8=";
-+  vendorHash = "sha256-nDbUem9WV2DClrUBTjDvz+jUqqkQI+QGuv8h39EBs9E=";
- 
-   ldflags = [
-     "-s"
+- Use correct dynamic library suffix for OpenSSL (.dylib on Darwin)
+- Enable LTO only when building on Linux (requires llvm-ar/gcc-ar)
+- Enable Gold linker only with GNU toolchain (not Clang on Darwin)
+- Work around Clang 21+ stricter constant-expression evaluation in fmt
+- Fix implib-gen.py to use full paths for binutils tools on Darwin
+- Fix strip_debug_symbols() to use CMAKE_STRIP for cross-compilation
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543229
+base-commit: 7a02fc88f94fdb476e152201da26632eedc03dcf
