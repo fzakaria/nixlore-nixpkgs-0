@@ -1,15 +1,27 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.6.8 -> 1.7.0
-Date: Sat, 18 Jul 2026 20:15:56 +0000
-Message-ID: <542853.c5012768174@nixpkgs.nixlore.dev>
-In-Reply-To: <542853@nixpkgs.nixlore.dev>
-References: <542853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: support sqlite3 3.4.0
+Date: Sat, 18 Jul 2026 20:20:06 +0000
+Message-ID: <542585.rc3609124226@nixpkgs.nixlore.dev>
+In-Reply-To: <542585.rc3608335659@nixpkgs.nixlore.dev>
+References: <542585@nixpkgs.nixlore.dev> <542585.rc3608335659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542853#issuecomment-5012768174
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542585#discussion_r3609124226
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs/default.nix
+> @@ -37,18 +37,19 @@ stdenv.mkDerivation rec {
+> [...]
+> -      else
+> -        return 2
+> -      fi
+> -    }
+> -
+> -    ${lib.concatMapAttrsStringSep " || " (_: v: ''_replace "${v.url}" "${v.file}"'') artifacts} || \
+> -    (echo "unknown version of sqlcipher, please add to pkgs/development/compilers/dart/package-source-builders/sqlcipher_flutter_libs" && cat linux/CMakeLists.txt | grep "https://storage.*" -o && exit 2)
+> +    ${lib.optionalString (lib.versionOlder version "0.7.0") ''
+
+Applied in `65df442`. The legacy `sqlcipher_flutter_libs` derivation remains unchanged.
