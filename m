@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mawk: fix `passthru.tests`, relax hardening options
-Date: Sat, 18 Jul 2026 16:07:50 +0000
-Message-ID: <543160.c5011942134@nixpkgs.nixlore.dev>
-In-Reply-To: <543160@nixpkgs.nixlore.dev>
-References: <543160@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich: nvidia gpu not working
+Date: Sat, 18 Jul 2026 16:34:38 +0000
+Message-ID: <543096.c5012037067@nixpkgs.nixlore.dev>
+In-Reply-To: <543096@nixpkgs.nixlore.dev>
+References: <543096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543160#issuecomment-5011942134
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543096#issuecomment-5012037067
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I will try it tomorrow, thank you😀
