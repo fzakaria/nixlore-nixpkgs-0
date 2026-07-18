@@ -1,15 +1,15 @@
-From: "Biswa96" <Biswa96@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spice-vdagent: Fails to start on QEMU/KVM guest (GNOME)
-Date: Fri, 17 Jul 2026 14:21:23 +0000
-Message-ID: <481078.c5004236315@nixpkgs.nixlore.dev>
-In-Reply-To: <481078@nixpkgs.nixlore.dev>
-References: <481078@nixpkgs.nixlore.dev>
+Subject: Re: Apache Airflow: proxy credentials for various providers might leak in task logs
+Date: Sat, 18 Jul 2026 13:15:34 +0000
+Message-ID: <481318.c5011393125@nixpkgs.nixlore.dev>
+In-Reply-To: <481318@nixpkgs.nixlore.dev>
+References: <481318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481078#issuecomment-5004236315
-X-GitHub-Login: Biswa96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481318#issuecomment-5011393125
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have created a pull request to fix this issue. It adds a systemd user service with spice-vdagent.
+https://github.com/NixOS/nixpkgs/pull/434461
