@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-switch: use cargo-tauri.hook for Darwin .app bundle
-Date: Sat, 18 Jul 2026 10:24:00 +0000
-Message-ID: <541721.merged.1784370240@nixpkgs.nixlore.dev>
-In-Reply-To: <541721@nixpkgs.nixlore.dev>
-References: <541721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] electron-source.electron_40: remove, electron_40-bin: mark as insecure
+Date: Sat, 18 Jul 2026 10:42:35 +0000
+Message-ID: <541856.r4728336547@nixpkgs.nixlore.dev>
+In-Reply-To: <541856@nixpkgs.nixlore.dev>
+References: <541856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541721
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541856#pullrequestreview-4728336547
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 971128b24b675aa300d00271a7300f0d869d11f5.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
