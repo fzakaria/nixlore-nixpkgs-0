@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/homer: add caching headers and compression to caddy vhost
-Date: Fri, 17 Jul 2026 21:54:24 +0000
-Message-ID: <529447.merged.1784325264@nixpkgs.nixlore.dev>
-In-Reply-To: <529447@nixpkgs.nixlore.dev>
-References: <529447@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: pnpm 9 EOL
+Date: Sat, 18 Jul 2026 16:09:52 +0000
+Message-ID: <529285.c5011948668@nixpkgs.nixlore.dev>
+In-Reply-To: <529285@nixpkgs.nixlore.dev>
+References: <529285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529447
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529285#issuecomment-5011948668
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87fb675b3a9638db9e465b25fe5540187e1ff3a4.
+Aonsoku had a new release which updated the pnp version, nixpkgs PR: #543259
