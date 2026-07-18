@@ -1,45 +1,51 @@
 From: "bepz" <bepz@bepz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aigpy: migrate to pyproject
-Date: Sat, 18 Jul 2026 10:45:04 +0000
-Message-ID: <543190.patch.65adcd886269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aigpy: use finalAttrs and dependencies
+Date: Sat, 18 Jul 2026 10:45:05 +0000
+Message-ID: <543190.patch.21e4b18a701f@nixpkgs.nixlore.dev>
 In-Reply-To: <543190@nixpkgs.nixlore.dev>
 References: <543190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543190/commits/65adcd8862690d1c864d0effad7ec4120ac4e05d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543190/commits/21e4b18a701fc57306485f256ed8ebc3319766ea
 X-GitHub-Login: bepz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aigpy/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aigpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aigpy/default.nix b/pkgs/development/python-modules/aigpy/default.nix
-index fb331e1633f4..1edd7c40b371 100644
+index 1edd7c40b371..f64620255bc9 100644
 --- a/pkgs/development/python-modules/aigpy/default.nix
 +++ b/pkgs/development/python-modules/aigpy/default.nix
-@@ -8,18 +8,21 @@
-   prettytable,
-   pycrypto,
-   pydub,
-+  setuptools,
+@@ -11,19 +11,19 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aigpy";
    version = "2022.7.8.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-1kQced6YdC/wvegqFVhZfej4+4aemGXvKysKjejP13w=";
    };
  
-+  build-system = [ setuptools ];
-+
-   propagatedBuildInputs = [
+   build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
      mutagen
      requests
+     colorama
+@@ -39,4 +39,4 @@ buildPythonPackage rec {
+     maintainers = [ lib.maintainers.misterio77 ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
