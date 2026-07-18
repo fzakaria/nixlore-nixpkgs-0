@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.0.2 -> 3.0.3
-Date: Sat, 18 Jul 2026 08:39:12 +0000
-Message-ID: <542289.c5010615551@nixpkgs.nixlore.dev>
-In-Reply-To: <542289@nixpkgs.nixlore.dev>
-References: <542289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: 0-unstable-2026-06-04 -> 0-unstable-2026-07-12
+Date: Sat, 18 Jul 2026 08:42:39 +0000
+Message-ID: <542418.merged.1784364159@nixpkgs.nixlore.dev>
+In-Reply-To: <542418@nixpkgs.nixlore.dev>
+References: <542418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542289#issuecomment-5010615551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542418
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-542289-to-release-26.05 origin/release-26.05
-cd .worktree/backport-542289-to-release-26.05
-git switch --create backport-542289-to-release-26.05
-git cherry-pick -x 3e0bc9ea985af13ccc7804efc5dcc31657b4a0e3
-```
+Merged into master as 1cbd6cfb15db32a037d665eefb71322e7c4010c2.
