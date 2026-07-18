@@ -1,52 +1,40 @@
-From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
+From: "Vlad Petrov" <ejiek@tpobeh.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass-secret-service: 0-unstable-2023-12-16 -> 0-unstable-2026-07-15
-Date: Sat, 18 Jul 2026 12:21:53 +0000
-Message-ID: <543214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass-secret-service: 0-unstable-2023-12-16 -> 0-unstable-2026-07-15
+Date: Sat, 18 Jul 2026 12:21:54 +0000
+Message-ID: <543214.patch.ae83ba71d425@nixpkgs.nixlore.dev>
+In-Reply-To: <543214@nixpkgs.nixlore.dev>
+References: <543214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543214/commits/ae83ba71d42556c38312ebc3382f88f385abfe78
 X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a crash after Python 3.14 update by udating to the version of `pass_secret_service` with a fix.
-
-Supersedes: https://github.com/NixOS/nixpkgs/pull/541956
-Fixes: https://github.com/NixOS/nixpkgs/issues/542959
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543214
-base-commit: 8d704def0fc91d80d2ffcf23ae4b08cb055308f0
+ pkgs/by-name/pa/pass-secret-service/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pass-secret-service/package.nix b/pkgs/by-name/pa/pass-secret-service/package.nix
+index 4f9dd3538b6e..3926daa2efa1 100644
+--- a/pkgs/by-name/pa/pass-secret-service/package.nix
++++ b/pkgs/by-name/pa/pass-secret-service/package.nix
+@@ -14,14 +14,14 @@ python3.pkgs.buildPythonApplication {
+   # PyPI has old alpha version. Since then the project has switched from using a
+   # seemingly abandoned D-Bus package pydbus and started using maintained
+   # dbus-next. So let's use latest from GitHub.
+-  version = "0-unstable-2023-12-16";
++  version = "0-unstable-2026-07-15";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mdellweg";
+     repo = "pass_secret_service";
+-    rev = "6335c85d9a790a6472e3de6eff87a15208caa5dc";
+-    hash = "sha256-SSmI3HJCUWuwFXCu3Zg66X18POlzp3ADRj7HeE8GRio=";
++    rev = "4ba0f4b6c0667192263c385c13b5ec42a87af9ff";
++    hash = "sha256-BaAULmeTxsj6uk3Aqe7ft/uN14M/b1U3ga7S71+lE68=";
+   };
+ 
+   # Need to specify session.conf file for tests because it won't be found under
