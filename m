@@ -1,49 +1,55 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/flaresolverr: fetch local webpage
-Date: Sat, 18 Jul 2026 13:50:57 +0000
-Message-ID: <543242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/flaresolverr: fetch local webpage
+Date: Sat, 18 Jul 2026 13:50:58 +0000
+Message-ID: <543242.patch.bd3f7f442916@nixpkgs.nixlore.dev>
+In-Reply-To: <543242@nixpkgs.nixlore.dev>
+References: <543242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543242/commits/bd3f7f442916a6d61fe13cea0fb85946f60e1a2d
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This ensures that the browser is started and working.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543242
-base-commit: d3269582575d678db3639d9735cee72e8b7c6aea
+ nixos/tests/flaresolverr.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/flaresolverr.nix b/nixos/tests/flaresolverr.nix
+index 19b95565bcb8..2b24951d5ed3 100644
+--- a/nixos/tests/flaresolverr.nix
++++ b/nixos/tests/flaresolverr.nix
+@@ -10,11 +10,30 @@
+         enable = true;
+         port = 8888;
+       };
++
++      services.nginx = {
++        enable = true;
++        virtualHosts.localhost = {
++          locations."/" = {
++            return = "200 'hello world'";
++            extraConfig = ''
++              default_type text/plain;
++            '';
++          };
++        };
++      };
+     };
+ 
+-  testScript = ''
++  testScript = /* python */ ''
++    import json
++
+     machine.wait_for_unit("flaresolverr.service")
+     machine.wait_for_open_port(8888)
+     machine.succeed("curl --fail http://localhost:8888/")
++
++    res = machine.succeed("""curl --fail http://localhost:8888/v1 -X POST --json '{ "cmd": "request.get", "url": "http://localhost/", "maxTimeout": 10000 }'""")
++    res = json.loads(res)
++    response = res["solution"]["response"]
++    assert "hello world" in response, f"Could not find 'hello world' in response: {response}"
+   '';
+ }
