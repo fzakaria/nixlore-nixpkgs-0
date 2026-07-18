@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtdeclarative: avoid caching qml from store path symlinks
-Date: Sat, 18 Jul 2026 06:31:57 +0000
-Message-ID: <543135.r4727885894@nixpkgs.nixlore.dev>
-In-Reply-To: <543135@nixpkgs.nixlore.dev>
-References: <543135@nixpkgs.nixlore.dev>
+Subject: Re: mesa:Provide NixOS-WSL support for mesa.
+Date: Sat, 18 Jul 2026 06:33:50 +0000
+Message-ID: <543110.c5010251996@nixpkgs.nixlore.dev>
+In-Reply-To: <543110@nixpkgs.nixlore.dev>
+References: <543110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543135#pullrequestreview-4727885894
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543110#issuecomment-5010251996
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1798 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+This is not really something we can fix on the Mesa side, please use the NixOS-WSL issue for tracking.
