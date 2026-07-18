@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.7.8 -> 2026.7.15
-Date: Sat, 18 Jul 2026 08:44:23 +0000
-Message-ID: <543141.c5010629785@nixpkgs.nixlore.dev>
-In-Reply-To: <543141@nixpkgs.nixlore.dev>
-References: <543141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.selectolax: 0.4.10 -> 0.4.11
+Date: Sat, 18 Jul 2026 08:47:02 +0000
+Message-ID: <543070.r4728168427@nixpkgs.nixlore.dev>
+In-Reply-To: <543070@nixpkgs.nixlore.dev>
+References: <543070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543141#issuecomment-5010629785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070#pullrequestreview-4728168427
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
+Lexbor's changes lgtm,
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543070`
+Commit: `379a84e8f1e2446248783f18100f569df1de89c7`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- lexbor
+- python313Packages.mkdocs-glightbox
+- python313Packages.selectolax
+- python314Packages.mkdocs-glightbox
+- python314Packages.selectolax
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
