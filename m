@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mycustomapplication
-Date: Sat, 18 Jul 2026 20:05:42 +0000
-Message-ID: <542550.c5012734426@nixpkgs.nixlore.dev>
-In-Reply-To: <542550@nixpkgs.nixlore.dev>
-References: <542550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Sat, 18 Jul 2026 21:11:39 +0000
+Message-ID: <542063.c5012940515@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542550#issuecomment-5012734426
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-5012940515
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I found a viable way forward. I'll update and reopen the PR.
+Hi @nyabinary , I'm sorry, I hadn't looked into it, and it's a bit more complicated for me as I don't experience the issue in my system. Maybe we could look into it with a separate issue/pr?
