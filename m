@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "x45iq" <x45iq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.modal: 1.4.2 -> 1.5.2, modernize
-Date: Sat, 18 Jul 2026 21:01:18 +0000
-Message-ID: <542786.merged.1784408478@nixpkgs.nixlore.dev>
-In-Reply-To: <542786@nixpkgs.nixlore.dev>
-References: <542786@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: crashes on startup
+Date: Sat, 18 Jul 2026 21:36:06 +0000
+Message-ID: <543013.c5013016126@nixpkgs.nixlore.dev>
+In-Reply-To: <543013@nixpkgs.nixlore.dev>
+References: <543013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542786
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013#issuecomment-5013016126
+X-GitHub-Login: x45iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f8aabc5d99cbc68a93abc483d28152664d2423.
+Yes. If I turn on "stealth mode" and do not install the plugin, the error does not occur
