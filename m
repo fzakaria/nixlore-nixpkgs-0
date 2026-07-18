@@ -1,15 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Sat, 18 Jul 2026 08:31:21 +0000
-Message-ID: <513364.c5010593409@nixpkgs.nixlore.dev>
-In-Reply-To: <513364@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable cargo-bitbake on aarch64-linux hosts
+Date: Sat, 18 Jul 2026 21:16:09 +0000
+Message-ID: <513274.c5012954533@nixpkgs.nixlore.dev>
+In-Reply-To: <513274@nixpkgs.nixlore.dev>
+References: <513274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-5010593409
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513274#issuecomment-5012954533
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz, would you mind taking another look if this is ready for merge?
+Please make sure the commit message follows the [conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) and run nixfmt to fix the CI failure :)
