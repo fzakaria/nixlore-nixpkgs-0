@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 6.20.1 -> 6.20.2
-Date: Sat, 18 Jul 2026 17:03:17 +0000
-Message-ID: <535917.closed.1784394197@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 17:03:20 +0000
+Message-ID: <535917.reopened.1784394200@nixpkgs.nixlore.dev>
 In-Reply-To: <535917@nixpkgs.nixlore.dev>
 References: <535917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
