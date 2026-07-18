@@ -1,15 +1,48 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge master into staging-nixos
-Date: Sat, 18 Jul 2026 17:07:34 +0000
-Message-ID: <543276.patch.bf854c153da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ruff: 0.15.20 -> 0.15.21
+Date: Sat, 18 Jul 2026 17:07:35 +0000
+Message-ID: <543276.patch.6d8eaba53835@nixpkgs.nixlore.dev>
 In-Reply-To: <543276@nixpkgs.nixlore.dev>
 References: <543276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/bf854c153da655079d9a72b5d06be59fe2a8466c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/6d8eaba53835447fa9e96cfc8e48609a4e683496
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bf854c153da655079d9a72b5d06be59fe2a8466c is a merge and has no patch of its own.]
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.21
+Diff: https://github.com/astral-sh/ruff/compare/0.15.20...0.15.21
+---
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 56982ab4db18..d6140bf99b75 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.15.20";
++  version = "0.15.21";
+ 
+   __structuredAttrs = true;
+ 
+@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-8PFMGKG15kWBpG4YXg37940WtSe/e5pQDqIe3iJRh5A=";
++    hash = "sha256-dhBdz4jgE2ZoQsTdKmzyzGHC1fDQ54sz2g5m01TETSY=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-Bf6nsUnNMYapP0YN0SBkTPoP1czmj35tPwN1awyKhUw=";
++  cargoHash = "sha256-usviiAc7tWy/fqxE5fD/1B8rsUY0UnSA5EKgk0JLDpA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
