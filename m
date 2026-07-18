@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] mbedtls: 3.6.6 -> 3.6.7, mbedtls_4: 4.1.0 -> 4.2.0
-Date: Sat, 18 Jul 2026 07:34:18 +0000
-Message-ID: <542929.merged.1784360058@nixpkgs.nixlore.dev>
-In-Reply-To: <542929@nixpkgs.nixlore.dev>
-References: <542929@nixpkgs.nixlore.dev>
+Subject: Re: chatterino2: incorrect WM class on GNOME Wayland
+Date: Sat, 18 Jul 2026 07:50:38 +0000
+Message-ID: <542967.c5010481208@nixpkgs.nixlore.dev>
+In-Reply-To: <542967@nixpkgs.nixlore.dev>
+References: <542967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542929
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542967#issuecomment-5010481208
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e6f60a365ab54065c844c28d0d5a9468b732e88a.
+argv[0] should be correct, `/proc/self/exe `is the problem
