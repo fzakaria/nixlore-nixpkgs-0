@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 26.06 -> 26.07
-Date: Sat, 18 Jul 2026 12:50:54 +0000
-Message-ID: <542587.merged.1784379054@nixpkgs.nixlore.dev>
-In-Reply-To: <542587@nixpkgs.nixlore.dev>
-References: <542587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.click-log: migrate to pyproject
+Date: Sat, 18 Jul 2026 12:52:03 +0000
+Message-ID: <542889.merged.1784379123@nixpkgs.nixlore.dev>
+In-Reply-To: <542889@nixpkgs.nixlore.dev>
+References: <542889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542889
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3565b9c7ef9ce9d101561c55e0a67596e377ba28.
+Merged into master as aea96299798385de24e651ceb1931bb2177068e0.
