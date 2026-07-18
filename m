@@ -1,21 +1,44 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-swap: add `loadModels` option
-Date: Sat, 18 Jul 2026 15:36:22 +0000
-Message-ID: <541069.c5011841318@nixpkgs.nixlore.dev>
-In-Reply-To: <541069@nixpkgs.nixlore.dev>
-References: <541069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-duo: 8.89.0 -> 9.3.0
+Date: Sat, 18 Jul 2026 16:40:32 +0000
+Message-ID: <541308.c5012068857@nixpkgs.nixlore.dev>
+In-Reply-To: <541308@nixpkgs.nixlore.dev>
+References: <541308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541069#issuecomment-5011841318
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541308#issuecomment-5012068857
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks. Since llama-swap is a generic AI proxy/lb I'm against having llama.cpp specific code acting in the llama-swap part, especially since the actual `services.llama-cpp` module has no equivalent.
-> 
-> I think this PR could be re-purposed to be within the `services.llama-cpp` module. You could make the pre-load target configurable so it could be put infront of `llama-swap.service`, maybe `wantedBy`. And with a proper pre-service oneshot job it shouldn't need `TimeoutStartSec = infinity` AFAICT
+## :white_check_mark: `nixpkgs-review` result
 
-Refusing to have llama-cpp specific code in llama-swap NixOS module in this case makes little sense because it will end up being used with llama-cpp anyway, I know that stable-diffusion-cpp exists but most people are using llama-swap primarily with llama-cpp, there is nothing preventing the llama-swap module having special logic for BOTH llama and diffusion cpp because it is a generic interface like you said.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Also the `llama-cpp` NixOS module is perfectly capable of downloading models from hf repos as it is now because it directly runs the llama-cpp server and it can download models in peace, llama-swap however is the one that requires just can't help but kill llama-server over and over so it needs some help from NixOS, so it would be very unfair of you to tell me to shove the logic that will primarily help llama-swap into the llama-cpp NixOS module which will not benefit from it at all because it already can do it.
+Command: `nixpkgs-review pr 541308`
+Commit: [`134a578a79a90d27d3c19cecf57d16384f54819f`](https://github.com/NixOS/nixpkgs/commit/134a578a79a90d27d3c19cecf57d16384f54819f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/134a578a79a90d27d3c19cecf57d16384f54819f..pull/541308/head))
+Merge: [`0d1ac40214ffc6ca59580a6242fb03c34521474e`](https://github.com/NixOS/nixpkgs/commit/0d1ac40214ffc6ca59580a6242fb03c34521474e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29652103353/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-duo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gitlab-duo
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gitlab-duo
