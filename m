@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kenis1108" <kenis1108@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] telegram-desktop: 6.9.3 -> 7.0.2
-Date: Sat, 18 Jul 2026 07:16:19 +0000
-Message-ID: <541925.merged.1784358979@nixpkgs.nixlore.dev>
-In-Reply-To: <541925@nixpkgs.nixlore.dev>
-References: <541925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-switch: use cargo-tauri.hook for Darwin .app bundle
+Date: Sat, 18 Jul 2026 07:47:03 +0000
+Message-ID: <541721.c5010471593@nixpkgs.nixlore.dev>
+In-Reply-To: <541721@nixpkgs.nixlore.dev>
+References: <541721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541925
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541721#issuecomment-5010471593
+X-GitHub-Login: kenis1108
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16797db436ef4eba2e4173417bee4f27ded9cfef.
+@getchoo @happysalada cc
