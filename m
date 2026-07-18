@@ -1,15 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-mqtt-forwarder: 4.5.1 -> 4.6.0
-Date: Sat, 18 Jul 2026 13:25:18 +0000
-Message-ID: <542622.c5011422784@nixpkgs.nixlore.dev>
-In-Reply-To: <542622@nixpkgs.nixlore.dev>
-References: <542622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.14.4 -> 0.15.2
+Date: Sat, 18 Jul 2026 13:29:05 +0000
+Message-ID: <542954.c5011434216@nixpkgs.nixlore.dev>
+In-Reply-To: <542954@nixpkgs.nixlore.dev>
+References: <542954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542622#issuecomment-5011422784
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542954#issuecomment-5011434216
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+duplicate of #539969
