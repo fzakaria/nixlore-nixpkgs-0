@@ -1,27 +1,28 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latexml-oxide: init at 0.7.6
-Date: Sat, 18 Jul 2026 20:20:23 +0000
-Message-ID: <543239.rc3609124699@nixpkgs.nixlore.dev>
-In-Reply-To: <543239.rc3609116300@nixpkgs.nixlore.dev>
-References: <543239@nixpkgs.nixlore.dev> <543239.rc3609116300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ghrepo-stats: migrate to pyproject, remove outdated patch of requires
+Date: Sat, 18 Jul 2026 20:20:39 +0000
+Message-ID: <543202.c5012782913@nixpkgs.nixlore.dev>
+In-Reply-To: <543202@nixpkgs.nixlore.dev>
+References: <543202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#discussion_r3609124699
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543202#issuecomment-5012782913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/latexml-oxide/package.nix b/pkgs/by-name/la/latexml-oxide/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    cargo run --release -- --init=plain.tex
-> +    cargo run --release -- --init=latex.ltx
-> +  '';
-> +
-> +  postInstall = ''
-> +    install -d "$out"/share/latexml-oxide/resources/dumps
-> +    install -t "$out"/share/latexml-oxide/resources/dumps resources/dumps/*.txt
-> +  '';
+## `nixpkgs-review` result
 
-I forgot to remove `doCheck = false`! We can definitely run the tests, best to leave them in place.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543202`
+Commit: `4b4448482a3cdc82e05ca94da71966d004fe43b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghrepo-stats (python314Packages.ghrepo-stats)
+- python313Packages.ghrepo-stats
