@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writefreely: 0.16.0 -> 0.17.0
-Date: Sat, 18 Jul 2026 21:20:42 +0000
-Message-ID: <543109.c5012969038@nixpkgs.nixlore.dev>
-In-Reply-To: <543109@nixpkgs.nixlore.dev>
-References: <543109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jank: init at 0.1.0
+Date: Sat, 18 Jul 2026 21:30:57 +0000
+Message-ID: <543118.c5013000255@nixpkgs.nixlore.dev>
+In-Reply-To: <543118@nixpkgs.nixlore.dev>
+References: <543118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543109#issuecomment-5012969038
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543118#issuecomment-5013000255
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543323
+There's e.g. many comments that don't belong there.
