@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgit2: 1.9.4 -> 1.9.7
-Date: Sat, 18 Jul 2026 16:58:30 +0000
-Message-ID: <543272.patch.5c365368a625@nixpkgs.nixlore.dev>
-In-Reply-To: <543272@nixpkgs.nixlore.dev>
-References: <543272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunar: 4.20.8 -> 4.20.9
+Date: Sat, 18 Jul 2026 16:59:37 +0000
+Message-ID: <543257.merged.1784393977@nixpkgs.nixlore.dev>
+In-Reply-To: <543257@nixpkgs.nixlore.dev>
+References: <543257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543272/commits/5c365368a625a39d5262bd3db12d73cc2b46fcf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543257
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgit2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index c17240378a92..f6fec301ef4a 100644
---- a/pkgs/by-name/li/libgit2/package.nix
-+++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgit2";
--  version = "1.9.4";
-+  version = "1.9.7";
-   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
- 
-   outputs = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libgit2";
-     repo = "libgit2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZKUiz3pdFE2SKxh53X2oyr7hs32Njj5YVA0OXDXz7h0=";
-+    hash = "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=";
-   };
- 
-   cmakeFlags = [
+Merged into master as 8eb05c5760f14a46a6fea51490898df9d3d590ef.
