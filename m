@@ -1,22 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc966: bootstrap natively on riscv64-linux
-Date: Sat, 18 Jul 2026 08:38:35 +0000
-Message-ID: <541587.r4728156730@nixpkgs.nixlore.dev>
-In-Reply-To: <541587@nixpkgs.nixlore.dev>
-References: <541587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 1.0.2 -> 1.0.3
+Date: Sat, 18 Jul 2026 08:39:06 +0000
+Message-ID: <542012.c5010615257@nixpkgs.nixlore.dev>
+In-Reply-To: <542012@nixpkgs.nixlore.dev>
+References: <542012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541587#pullrequestreview-4728156730
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542012#issuecomment-5010615257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 240 commits from the `haskell-updates` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `haskell-updates` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto b5d95a3fd3b1b97a2236fe1a19b0a82647af2313 920b50911db03baf73eefd7cf456413d804bbbb6
-  git push --force-with-lease
-  ```
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-542012-to-release-26.05 origin/release-26.05
+cd .worktree/backport-542012-to-release-26.05
+git switch --create backport-542012-to-release-26.05
+git cherry-pick -x 72cda5d985e5ad32b2a02471122d884c8702c791
+```
