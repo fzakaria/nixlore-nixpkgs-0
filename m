@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] equibop: prefix `LD_LIBRARY_PATH` with GCC
-Date: Sat, 18 Jul 2026 19:07:29 +0000
-Message-ID: <517966.c5012546615@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 19:13:07 +0000
+Message-ID: <517966.merged.1784401987@nixpkgs.nixlore.dev>
 In-Reply-To: <517966@nixpkgs.nixlore.dev>
 References: <517966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517966#issuecomment-5012546615
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517966
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 517966`
-Commit: `47cc49caf713b721453b2c14a64107de057743c0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- equibop
+Merged into master as 901ef349fbea09b568c780166a7c553f2ca0fe20.
