@@ -1,27 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc2dash: init at 3.1.0
-Date: Sat, 18 Jul 2026 18:01:23 +0000
-Message-ID: <539078.rc3608888240@nixpkgs.nixlore.dev>
-In-Reply-To: <539078.rc3608160255@nixpkgs.nixlore.dev>
-References: <539078@nixpkgs.nixlore.dev> <539078.rc3608160255@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 18:12:01 +0000
+Message-ID: <539078.r4729033297@nixpkgs.nixlore.dev>
+In-Reply-To: <539078@nixpkgs.nixlore.dev>
+References: <539078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539078#discussion_r3608888240
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539078#pullrequestreview-4729033297
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doc2dash/package.nix b/pkgs/by-name/do/doc2dash/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  meta = {
-> +    changelog = "https://github.com/hynek/doc2dash/releases/tag/${finalAttrs.src.tag}";
-> +    description = "Create docsets for Dash.app-compatible API browsers";
-> +    homepage = "https://doc2dash.hynek.me";
-> +    license = with lib.licenses; [ mit ];
-> +    maintainers = [ lib.maintainers.pyrox0 ];
-> +    mainProgram = "doc2dash";
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+Approved.
 
-Awesome, I'll remove it.
+Built and tested on aarch64-darwin
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
