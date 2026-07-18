@@ -1,42 +1,41 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/frigate: document roles-vs-enabled distinction and config ephemerality
-Date: Sat, 18 Jul 2026 14:49:28 +0000
-Message-ID: <541301.rc3608564222@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 14:56:21 +0000
+Message-ID: <541301.rc3608575065@nixpkgs.nixlore.dev>
 In-Reply-To: <541301.patch.dcd1519b18cc@nixpkgs.nixlore.dev>
 References: <541301@nixpkgs.nixlore.dev> <541301.patch.dcd1519b18cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541301#discussion_r3608564222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541301#discussion_r3608575065
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -271,6 +291,13 @@ in
+> @@ -89,7 +89,27 @@ let
 > [...]
->          Frigate configuration as a nix attribute set.
->  
-> +        The configuration file served to Frigate is generated from this
-> +        option and copied into place on every start of the service, so any
-> +        change made through Frigate's admin UI (the config editor and the
-> +        per-camera Detect / Motion / Record toggles), the config API, or
-> +        MQTT config updates is overwritten on the next start. Declare all
-> +        desired configuration here rather than editing it at runtime.
+> +                      `cameras.<name>.detect.enabled` is `true`
+> +                    - `record` stores recording segments only when
+> +                      `cameras.<name>.record.enabled` is `true`
+> +
+> +                    For example, a camera with the `detect` role but no
+> +                    `detect.enabled = true` will still capture a detect
+> +                    stream and run motion detection (motion is on by
+> +                    default), but will never produce object detections.
 
-We should instruct the user that they can make changes in the webui that ultimately need to be persisted into the NixOS configuration before restarting Frigate. Also, I don't think we should try to create an exhaustive list of what is affected.
+I don't think we should go beyond the upstream documentation like that in options documentation. Feel free to point these things out on a Wiki article instead.
 
-This is helpful, because the webui offers interactive things like configuring bounding boxes on live camera feeds that would be difficult to create manually.
+The reference configuration already states
 
-
-```suggestion
-        The configuration file served to Frigate is generated from this
-        option and copied into {file}`/run/frigate/frigate.yml` each time
-        `frigate.service` starts. Any runtime configuration changes made through
-        Frigate's Web UI are discarded on the next start.
-
-        Runtime editing can still be useful for interactively developing a
-        configuration, for example, drawing bounding boxes or masks in the
-        Web UI, but any changes you want to keep must be copied back into
-        `{option}`services.frigate.settings` before restarting Frigate. 
 ```
+          # Required: list of roles for this stream. valid values are: audio,detect,record
+          # NOTICE: In addition to assigning the audio, detect, and record roles
+          # they must also be enabled in the camera config.
+          roles:
+            - audio
+            - detect
+            - record
+```
+
+I think we should avoid duplicating and expanding on that here, since it is prone to cause drift and a maintenance burden.
