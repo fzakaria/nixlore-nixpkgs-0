@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-progs: 7.0 -> 7.1
-Date: Sat, 18 Jul 2026 10:03:09 +0000
-Message-ID: <543181.patch.7ba2995d80ad@nixpkgs.nixlore.dev>
-In-Reply-To: <543181@nixpkgs.nixlore.dev>
-References: <543181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Backport release-26.05] stardust-xr-*: <many> -> 0.51.1 & various improvements
+Date: Sat, 18 Jul 2026 10:03:28 +0000
+Message-ID: <543162.merged.1784369008@nixpkgs.nixlore.dev>
+In-Reply-To: <543162@nixpkgs.nixlore.dev>
+References: <543162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543181/commits/7ba2995d80ad1bdf937062a6a177926170a03251
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543162
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bt/btrfs-progs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bt/btrfs-progs/package.nix b/pkgs/by-name/bt/btrfs-progs/package.nix
-index e5034da09c2e..52d1d0bb827c 100644
---- a/pkgs/by-name/bt/btrfs-progs/package.nix
-+++ b/pkgs/by-name/bt/btrfs-progs/package.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "btrfs-progs";
--  version = "7.0";
-+  version = "7.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${finalAttrs.version}.tar.xz";
--    hash = "sha256-wobWh2y81yMnoLQX5M/SgDU+wj43tUn9vNeACoMtmpk=";
-+    hash = "sha256-0fVcwpcTmMkULqp50gPmPVhqO0uGf5VmZKHWgyLNTjQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-26.05 as 957b4a4fbd3555d67df32b570ea20e4fcfe4fdbc.
