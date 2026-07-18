@@ -1,15 +1,15 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: pnpm 9 EOL
-Date: Sat, 18 Jul 2026 16:09:52 +0000
-Message-ID: <529285.c5011948668@nixpkgs.nixlore.dev>
-In-Reply-To: <529285@nixpkgs.nixlore.dev>
-References: <529285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exfatprogs: 1.3.2 -> 1.4.2
+Date: Sat, 18 Jul 2026 17:21:27 +0000
+Message-ID: <529210.merged.1784395287@nixpkgs.nixlore.dev>
+In-Reply-To: <529210@nixpkgs.nixlore.dev>
+References: <529210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529285#issuecomment-5011948668
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529210
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aonsoku had a new release which updated the pnp version, nixpkgs PR: #543259
+Merged into master as 95883016c17a0c0c0a96907df28d433050c48425.
