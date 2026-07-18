@@ -1,82 +1,33 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.beets: 2.11.0 -> 2.12.0
-Date: Sat, 18 Jul 2026 11:26:35 +0000
-Message-ID: <542921.c5011076327@nixpkgs.nixlore.dev>
-In-Reply-To: <542921@nixpkgs.nixlore.dev>
-References: <542921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/grub: add test cases
+Date: Sat, 18 Jul 2026 11:50:10 +0000
+Message-ID: <542581.c5011140312@nixpkgs.nixlore.dev>
+In-Reply-To: <542581@nixpkgs.nixlore.dev>
+References: <542581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542921#issuecomment-5011076327
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542581#issuecomment-5011140312
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I ran these tests against GRUB 2.14 (per https://github.com/NixOS/nixpkgs/pull/481112). The hash-password test failed, because an assertion string had changed, so I've updated this test so the assertion works with GRUB 2.12 and GRUB 2.14. These tests will now pass if/when https://github.com/NixOS/nixpkgs/pull/481112 is merged.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+I've squashed that into the PR, but the diff was this:
 
-Command: `nixpkgs-review pr 542921`
-Commit: [`c01708459919f3a00c91288361538d1d45a7645d`](https://github.com/NixOS/nixpkgs/commit/c01708459919f3a00c91288361538d1d45a7645d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c01708459919f3a00c91288361538d1d45a7645d..pull/542921/head))
-Merge: [`7becf9abb62442fb582fa8f838a5d12e422d888f`](https://github.com/NixOS/nixpkgs/commit/7becf9abb62442fb582fa8f838a5d12e422d888f)
+```
+diff --git a/nixos/tests/grub/hashed-password.nix b/nixos/tests/grub/hashed-password.nix
+index 1e6c5b2fd0c7..7a1291ca6e3e 100644
+--- a/nixos/tests/grub/hashed-password.nix
++++ b/nixos/tests/grub/hashed-password.nix
+@@ -60,7 +60,7 @@
+     grub_select_all_configurations()
+     with subtest("Invalid hashedPassword credentials are rejected"):
+         grub_login_as("bob", "wrongsecret")
+-        machine.wait_for_console_text("error: access denied.")
++        machine.wait_for_console_text("access denied")
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29642353617/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- beets (python313Packages.beets)
-- beets-minimal (python313Packages.beets-minimal)
-- python313Packages.beetcamp
-- python313Packages.beets-alternatives
-- python313Packages.beets-audible
-- python313Packages.beets-filetote
-- python314Packages.beetcamp
-- python314Packages.beets
-- python314Packages.beets-alternatives
-- python314Packages.beets-audible
-- python314Packages.beets-filetote
-- python314Packages.beets-minimal
-- redlist
-- supergee
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- beets (python313Packages.beets)
-- beets-minimal (python313Packages.beets-minimal)
-- python313Packages.beetcamp
-- python313Packages.beets-alternatives
-- python313Packages.beets-audible
-- python313Packages.beets-filetote
-- python314Packages.beetcamp
-- python314Packages.beets
-- python314Packages.beets-alternatives
-- python314Packages.beets-audible
-- python314Packages.beets-filetote
-- python314Packages.beets-minimal
-- redlist
-- supergee
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 13 packages built:
-
-- beets (python313Packages.beets)
-- beets-minimal (python313Packages.beets-minimal)
-- python313Packages.beetcamp
-- python313Packages.beets-alternatives
-- python313Packages.beets-audible
-- python313Packages.beets-filetote
-- python314Packages.beetcamp
-- python314Packages.beets
-- python314Packages.beets-alternatives
-- python314Packages.beets-audible
-- python314Packages.beets-filetote
-- python314Packages.beets-minimal
-- redlist
+     grub_select_all_configurations()
+     with subtest("Valid hashedPassword credentials are accepted"):
+```
