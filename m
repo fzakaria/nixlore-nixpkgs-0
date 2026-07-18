@@ -1,15 +1,18 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/style.css: add dark mode to sidebar
-Date: Sat, 18 Jul 2026 10:34:59 +0000
-Message-ID: <543184.merged.1784370899@nixpkgs.nixlore.dev>
-In-Reply-To: <543184@nixpkgs.nixlore.dev>
-References: <543184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.falcon: refactor
+Date: Sat, 18 Jul 2026 10:36:15 +0000
+Message-ID: <543185.r4728328908@nixpkgs.nixlore.dev>
+In-Reply-To: <543185@nixpkgs.nixlore.dev>
+References: <543185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543184
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543185#pullrequestreview-4728328908
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7bf460f24508d16aa282fc32b84b30f2fa13574.
+The PR's base branch is set to `master`, and this PR causes 949 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
