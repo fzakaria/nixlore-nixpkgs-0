@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lubelogger: 1.6.8 -> 1.7.0
-Date: Sat, 18 Jul 2026 20:30:47 +0000
-Message-ID: <543314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lubelogger: 1.6.8 -> 1.7.0
+Date: Sat, 18 Jul 2026 20:30:48 +0000
+Message-ID: <543314.patch.e47bd08b06f5@nixpkgs.nixlore.dev>
+In-Reply-To: <543314@nixpkgs.nixlore.dev>
+References: <543314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543314/commits/e47bd08b06f5bce152238c1fe638e757b26e22fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542853.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a83fbfb6d9a312c697d1cf4c62d54bcbc577104b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543314
-base-commit: 01b8588d2c0394131b26c42dd45da8668f7878d1
+ pkgs/by-name/lu/lubelogger/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
+index 9acfee56e99d..9b860480c5a6 100644
+--- a/pkgs/by-name/lu/lubelogger/package.nix
++++ b/pkgs/by-name/lu/lubelogger/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "lubelogger";
+-  version = "1.6.8";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hargata";
+     repo = "lubelog";
+     rev = "v${version}";
+-    hash = "sha256-ePzR6TmByUBWGuOEg8WKMpvQT7qHGkZuBF8CkTwMtuY=";
++    hash = "sha256-I4GGlkEirqxiwIqczsCe9ns0ImOOalqg+pWKXx3o1Fo=";
+   };
+ 
+   projectFile = "CarCareTracker.sln";
