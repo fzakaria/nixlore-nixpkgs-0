@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextvi: 6.1 -> 7.0
-Date: Sat, 18 Jul 2026 13:39:41 +0000
-Message-ID: <543236.patch.b778befd7903@nixpkgs.nixlore.dev>
-In-Reply-To: <543236@nixpkgs.nixlore.dev>
-References: <543236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.42.1 -> 1.43
+Date: Sat, 18 Jul 2026 13:41:07 +0000
+Message-ID: <543191.c5011472738@nixpkgs.nixlore.dev>
+In-Reply-To: <543191@nixpkgs.nixlore.dev>
+References: <543191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543236/commits/b778befd7903e2aa773bcae474831b3130931c6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543191#issuecomment-5011472738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextvi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Kupac wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
-index 5611001eac0e..16ecd75d1520 100644
---- a/pkgs/by-name/ne/nextvi/package.nix
-+++ b/pkgs/by-name/ne/nextvi/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nextvi";
--  version = "6.1";
-+  version = "7.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyx0r";
-     repo = "nextvi";
-     tag = finalAttrs.version;
--    hash = "sha256-SysBH4+Rp1M9HtdGUAHErmc+148/fTAtYrY/QQG2OS4=";
-+    hash = "sha256-corF/cPmkCkpqg2UVLrMHL33pgp3ffBohbQzq95b+Ws=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Kupac is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Kupac is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
