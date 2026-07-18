@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-unifi-access: 1.3.0 -> 1.6.1
-Date: Sat, 18 Jul 2026 21:53:28 +0000
-Message-ID: <543331.r4729360456@nixpkgs.nixlore.dev>
-In-Reply-To: <543331@nixpkgs.nixlore.dev>
-References: <543331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd/tmpfiles: add provision.conf
+Date: Sat, 18 Jul 2026 21:53:40 +0000
+Message-ID: <543333.r4729360665@nixpkgs.nixlore.dev>
+In-Reply-To: <543333@nixpkgs.nixlore.dev>
+References: <543333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543331#pullrequestreview-4729360456
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543333#pullrequestreview-4729360665
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
