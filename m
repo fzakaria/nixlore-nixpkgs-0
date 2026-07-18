@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixi: 0.72.1 -> 0.76.1
-Date: Sat, 18 Jul 2026 05:56:06 +0000
-Message-ID: <543130.patch.73bd9ae7ffd9@nixpkgs.nixlore.dev>
-In-Reply-To: <543130@nixpkgs.nixlore.dev>
-References: <543130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libmysofa: 1.3.3 -> 1.3.4
+Date: Sat, 18 Jul 2026 05:57:21 +0000
+Message-ID: <543128.merged.1784354241@nixpkgs.nixlore.dev>
+In-Reply-To: <543128@nixpkgs.nixlore.dev>
+References: <543128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543130/commits/73bd9ae7ffd93689df23dcd1b9e888fa9d16e152
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543128
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
-index 99206e494649..379aa3e6cc8a 100644
---- a/pkgs/by-name/pi/pixi/package.nix
-+++ b/pkgs/by-name/pi/pixi/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pixi";
--  version = "0.72.1";
-+  version = "0.76.1";
- 
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "pixi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+6qMOJFFzOJyAoa20yYaS0tjBW0A+dNgZ4/ABYHSx60=";
-+    hash = "sha256-QfzYDaJ7Y1lWGx7T+mpICSKTDcKy91BFdxjfukWvRNk=";
-   };
- 
--  cargoHash = "sha256-7cW+HIZ15ziD2fVrOtA5oY4g6K9V6SbvNt9HGs5iGPU=";
-+  cargoHash = "sha256-B+poN+awcBnkFTPZg6ODDZ1VCH1GsQPR8tqKT7l63mU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into staging-26.05 as 65b00d618d873c7c33c8f0c4a6c34ea5ac2b97f1.
