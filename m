@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matleborgne" <matleborgne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python315: 3.15.0b3 -> 3.15.0b4
-Date: Sat, 18 Jul 2026 15:23:40 +0000
-Message-ID: <543247.c5011800173@nixpkgs.nixlore.dev>
-In-Reply-To: <543247@nixpkgs.nixlore.dev>
-References: <543247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated version for GNOME 50 compatibility
+Date: Sat, 18 Jul 2026 15:26:45 +0000
+Message-ID: <543255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543247#issuecomment-5011800173
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543255
+X-GitHub-Login: matleborgne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Off by one on the version, sorry.
+
+
+
+## Things done
+
+Updated version for compatibility with GNOME 50.
+Changed version, rev and hash.
+
+Tested with my fork, perfectly fine.
+On x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543255
+base-commit: 293d6abedf0478e681a4dfcfcb35b30fc796a32f
