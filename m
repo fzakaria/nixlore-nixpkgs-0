@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyiceberg: allow rich 15
-Date: Sat, 18 Jul 2026 20:32:59 +0000
-Message-ID: <542007.merged.1784406779@nixpkgs.nixlore.dev>
-In-Reply-To: <542007@nixpkgs.nixlore.dev>
-References: <542007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skops: Disable tests throwing a deprecation warning
+Date: Sat, 18 Jul 2026 20:34:24 +0000
+Message-ID: <542005.c5012826606@nixpkgs.nixlore.dev>
+In-Reply-To: <542005@nixpkgs.nixlore.dev>
+References: <542005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542007
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542005#issuecomment-5012826606
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 230871f34e32a21ac5f3efc76db2c7210bef7aea.
+oh, there is a [build failure](https://hydra.nixos.org/build/336830018) which this fixes. 
+I see the warnings are caused by code in the module itself and not just the tests. Are these deprecation failures warnings-turned-into-errors in only in pytest, or would they trigger failures at runtime as well?
