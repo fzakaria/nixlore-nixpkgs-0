@@ -1,24 +1,27 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update
-Date: Fri, 17 Jul 2026 19:47:02 +0000
-Message-ID: <531963.c5006920871@nixpkgs.nixlore.dev>
-In-Reply-To: <531963@nixpkgs.nixlore.dev>
-References: <531963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rush-lyrics: init at 6.5.1
+Date: Sat, 18 Jul 2026 17:27:16 +0000
+Message-ID: <531990.rc3608833987@nixpkgs.nixlore.dev>
+In-Reply-To: <531990.patch.40f0c14b9ed1@nixpkgs.nixlore.dev>
+References: <531990@nixpkgs.nixlore.dev> <531990.patch.40f0c14b9ed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531963#issuecomment-5006920871
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531990#discussion_r3608833987
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gnomeExtensions.user-themes-x` seems broken:
-```
-The settings of extension user-theme-x@tuberry.github.io had an error:
-Error: Requiring Gly, version none: Typelib file for namespace 'Gly' (any version) not found
+> diff --git a/pkgs/by-name/ru/rush-lyrics/package.nix b/pkgs/by-name/ru/rush-lyrics/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +
+> +    # Strip Android KMP library plugin and configuration
+> +    for file in shared/*/build.gradle.kts; do
+> +      substituteInPlace "$file" \
+> +        --replace-fail "alias(libs.plugins.android.kotlin.multiplatform.library)" ""
+> +    done
+> +
+> +    # Remove Android blocks
 
-Stack trace:
-  require@resource:///org/gnome/gjs/modules/esm/gi.js:16:28
-  @gi://Gly:3:25
-  _init/GLib.MainLoop.prototype.runAsync/</<@resource:///org/gnome/gjs/modules/core/overrides/GLib.js:264:34  
-```
+Should we do this with a patch instead? This seems rather complicated and big.
