@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jank: init at 0.1.0
-Date: Sat, 18 Jul 2026 21:30:57 +0000
-Message-ID: <543118.c5013000255@nixpkgs.nixlore.dev>
-In-Reply-To: <543118@nixpkgs.nixlore.dev>
-References: <543118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msnap: init at 0.6.1
+Date: Sat, 18 Jul 2026 21:37:40 +0000
+Message-ID: <543252.c5013020766@nixpkgs.nixlore.dev>
+In-Reply-To: <543252@nixpkgs.nixlore.dev>
+References: <543252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543118#issuecomment-5013000255
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543252#issuecomment-5013020766
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's e.g. many comments that don't belong there.
+@coolcuber done 👍🏼
