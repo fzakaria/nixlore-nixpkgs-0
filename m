@@ -1,15 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] edgetx: 2.11.3 -> 2.11.5
-Date: Sat, 18 Jul 2026 09:44:35 +0000
-Message-ID: <500343.merged.1784367875@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 09:45:12 +0000
+Message-ID: <500343.c5010799149@nixpkgs.nixlore.dev>
 In-Reply-To: <500343@nixpkgs.nixlore.dev>
 References: <500343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500343
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500343#issuecomment-5010799149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56f1d727b974b7f2f2e3b322e2330a25d31eed16.
+Successfully created backport PR for `release-26.05`:
+- #543176
