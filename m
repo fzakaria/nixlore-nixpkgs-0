@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cef-binary: 149.0.5 -> 151.3.16
-Date: Sat, 18 Jul 2026 23:25:10 +0000
-Message-ID: <541867.r4729487711@nixpkgs.nixlore.dev>
-In-Reply-To: <541867@nixpkgs.nixlore.dev>
-References: <541867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skops: Disable tests throwing a deprecation warning
+Date: Sat, 18 Jul 2026 23:29:09 +0000
+Message-ID: <542005.merged.1784417349@nixpkgs.nixlore.dev>
+In-Reply-To: <542005@nixpkgs.nixlore.dev>
+References: <542005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541867#pullrequestreview-4729487711
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542005
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Downgrade. Update script seems to go by release date, not by version.
+Merged into master as 5fa513a47e277144ab217fc34da6e44ddd1b4b2d.
