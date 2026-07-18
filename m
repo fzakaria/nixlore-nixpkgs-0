@@ -1,48 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] ruff: 0.15.21 -> 0.15.22
-Date: Sat, 18 Jul 2026 17:08:24 +0000
-Message-ID: <543276.patch.e433f0b122ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge master into staging-nixos
+Date: Sat, 18 Jul 2026 17:08:25 +0000
+Message-ID: <543276.patch.396c3ebf9bbd@nixpkgs.nixlore.dev>
 In-Reply-To: <543276@nixpkgs.nixlore.dev>
 References: <543276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/e433f0b122ac2a10c2f272641bedd1c5c735f09a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/396c3ebf9bbde21b7c5bc79ad3f0c5568d00ba9c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.22
-Diff: https://github.com/astral-sh/ruff/compare/0.15.21...0.15.22
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index d6140bf99b75..866f615d0339 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.15.21";
-+  version = "0.15.22";
- 
-   __structuredAttrs = true;
- 
-@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-dhBdz4jgE2ZoQsTdKmzyzGHC1fDQ54sz2g5m01TETSY=";
-+    hash = "sha256-pa42J3M5iwSjfnuatqOOR9DEqzyVtdBbMk6JIRbu12Q=";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-usviiAc7tWy/fqxE5fD/1B8rsUY0UnSA5EKgk0JLDpA=";
-+  cargoHash = "sha256-jDm0pIrq09ETU+djMLsKSFZJzRx0lKSUx6kjJ4hAkvE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit 396c3ebf9bbde21b7c5bc79ad3f0c5568d00ba9c is a merge and has no patch of its own.]
