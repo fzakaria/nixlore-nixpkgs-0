@@ -1,35 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cutter: 2.4.1 -> 2.5.0
-Date: Sat, 18 Jul 2026 16:54:08 +0000
-Message-ID: <543269.c5012113595@nixpkgs.nixlore.dev>
-In-Reply-To: <543269@nixpkgs.nixlore.dev>
-References: <543269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.74.0 -> 0.74.1
+Date: Sat, 18 Jul 2026 16:54:51 +0000
+Message-ID: <543256.merged.1784393691@nixpkgs.nixlore.dev>
+In-Reply-To: <543256@nixpkgs.nixlore.dev>
+References: <543256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543269#issuecomment-5012113595
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543256
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- apkleaks
-- cutter
-- cutterPlugins.jsdec
-- cutterPlugins.rz-ghidra
-- jadx
-- python313Packages.rzpipe
-- python314Packages.rzpipe
-- quark-engine
-- rizin
-- rizinPlugins.rz-ghidra
+Merged into master as 0b420829ce85c6f8931a74065d1a5c0c4bcdcb0f.
