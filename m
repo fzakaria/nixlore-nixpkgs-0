@@ -1,23 +1,15 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cloudflare-warp: 2026.3.846.0 -> 2026.6.836.0 (Darwin: 2026.6.822.0)
-Date: Sat, 18 Jul 2026 18:54:51 +0000
-Message-ID: <542553.rc3608976161@nixpkgs.nixlore.dev>
-In-Reply-To: <542553.patch.5207a59834f5@nixpkgs.nixlore.dev>
-References: <542553@nixpkgs.nixlore.dev> <542553.patch.5207a59834f5@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 18:54:54 +0000
+Message-ID: <542553.r4729087333@nixpkgs.nixlore.dev>
+In-Reply-To: <542553@nixpkgs.nixlore.dev>
+References: <542553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542553#discussion_r3608976161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542553#pullrequestreview-4729087333
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
-> @@ -198,7 +333,7 @@ stdenv.mkDerivation (finalAttrs: {
->              rg '([^/]+)\.yaml\b' --only-matching --replace '$1'
->          )"
->  
-> -        for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
-> +        for platform in x86_64-linux aarch64-linux; do
-
-does darwin not need this anymore?
+Changes requested.
