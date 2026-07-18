@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rush-lyrics: init at 6.5.1
-Date: Sat, 18 Jul 2026 17:27:16 +0000
-Message-ID: <531990.rc3608833987@nixpkgs.nixlore.dev>
-In-Reply-To: <531990.patch.40f0c14b9ed1@nixpkgs.nixlore.dev>
-References: <531990@nixpkgs.nixlore.dev> <531990.patch.40f0c14b9ed1@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 17:47:46 +0000
+Message-ID: <531990.rc3608866719@nixpkgs.nixlore.dev>
+In-Reply-To: <531990.rc3608833987@nixpkgs.nixlore.dev>
+References: <531990@nixpkgs.nixlore.dev> <531990.rc3608833987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531990#discussion_r3608833987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531990#discussion_r3608866719
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Remove Android blocks
 
-Should we do this with a patch instead? This seems rather complicated and big.
+Good idea. I've moved the Android-removal into `remove-android.patch` to simplify the `postPatch` :)
