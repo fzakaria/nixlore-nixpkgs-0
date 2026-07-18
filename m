@@ -1,87 +1,63 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nixos/nspawn-container: hash name, remove assertion
-Date: Sat, 18 Jul 2026 17:07:03 +0000
-Message-ID: <543276.patch.814dbea27faa@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nixosTests.grafana: switch to nspawn containers
+Date: Sat, 18 Jul 2026 17:07:04 +0000
+Message-ID: <543276.patch.2e6f5555de91@nixpkgs.nixlore.dev>
 In-Reply-To: <543276@nixpkgs.nixlore.dev>
 References: <543276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/814dbea27faaa9fa4d7b20541c23237b0a4a386f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/2e6f5555de91951c95a1d5010b92b2edf6da2ea6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the code comment is copied from the commit that added the assertion
-
-https://github.com/NixOS/nixpkgs/commit/af0238c70efc80925c31d293da3bf8affca6437f
 ---
- .../nspawn-container/default.nix              | 28 -------------------
- .../run-nspawn/src/run_nspawn/__init__.py     |  8 ++++++
- 2 files changed, 8 insertions(+), 28 deletions(-)
+ nixos/tests/grafana/basic.nix             | 4 ++--
+ nixos/tests/grafana/provision/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
-index 82a06929e925..621f2bcb9f33 100644
---- a/nixos/modules/virtualisation/nspawn-container/default.nix
-+++ b/nixos/modules/virtualisation/nspawn-container/default.nix
-@@ -81,34 +81,6 @@ in
-           which is prohibited within the Nix build sandbox where the test is run.
-         '';
-       }
--      {
--        # Check every interface defined in allInterfaces.
--        # Containers try to create a bridge "${config.system.name}-${interfaceName}"
--        assertion = lib.all (
--          iface:
--          let
--            hostName = "${config.system.name}-${iface.name}";
--          in
--          lib.stringLength hostName <= 15
--        ) (lib.attrValues cfg.allInterfaces);
--
--        message =
--          let
--            offendingInterfaces = lib.filter (
--              iface: lib.stringLength "${config.system.name}-${iface.name}" > 15
--            ) (lib.attrValues cfg.allInterfaces);
--            offenderList = map (
--              i:
--              "${config.system.name}-${i.name} (${toString (lib.stringLength "${config.system.name}-${i.name}")} chars)"
--            ) offendingInterfaces;
--          in
--          ''
--            The following generated host interface names exceed the Linux 15-character limit:
--              ${lib.concatStringsSep "\n            " offenderList}
--
--            Please shorten 'config.system.name' or the interface names in 'virtualisation.interfaces'.
--          '';
--      }
-     ];
+diff --git a/nixos/tests/grafana/basic.nix b/nixos/tests/grafana/basic.nix
+index eb024be44fa9..2221960135c5 100644
+--- a/nixos/tests/grafana/basic.nix
++++ b/nixos/tests/grafana/basic.nix
+@@ -84,7 +84,7 @@ import ../make-test-python.nix (
+       };
+     };
  
-     virtualisation.systemd-nspawn.options = [
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-index f733ad1845c4..9d5d73433e66 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-@@ -1,6 +1,7 @@
- import contextlib
- import dataclasses
- import fcntl
-+import hashlib
- import logging
- import os
- import signal
-@@ -124,6 +125,13 @@ def mk_veth(
-     vlan: int,
- ) -> typing.Generator[None, None, None]:
-     host_intf_name = f"{container_name}-{container_intf_name}"
-+    # If the names for systemd-nspawn containers are too long,
-+    # the generated bridge interface names will surpass the
-+    # kernel limit IFNAMSIZ (15 characters + '\0').
-+    if len(host_intf_name) > 15:
-+        hashed = hashlib.sha256(host_intf_name.encode()).hexdigest()[:6]
-+        host_intf_name = f"{host_intf_name[:8]}-{hashed}"
-+
-     with ensure_vlan_bridge(vlan) as bridge_name:
-         logger.info("creating interface %s", host_intf_name)
-         run_ip(
+-    nodes = builtins.mapAttrs (
++    containers = builtins.mapAttrs (
+       _: val:
+       mkMerge [
+         val
+@@ -97,7 +97,7 @@ import ../make-test-python.nix (
+ 
+     meta.maintainers = [ ];
+ 
+-    inherit nodes;
++    inherit containers;
+ 
+     testScript = ''
+       start_all()
+diff --git a/nixos/tests/grafana/provision/default.nix b/nixos/tests/grafana/provision/default.nix
+index 8fed76d5b282..9109aa58a99a 100644
+--- a/nixos/tests/grafana/provision/default.nix
++++ b/nixos/tests/grafana/provision/default.nix
+@@ -183,7 +183,7 @@ import ../../make-test-python.nix (
+         };
+     };
+ 
+-    nodes = builtins.mapAttrs (
++    containers = builtins.mapAttrs (
+       _: val:
+       mkMerge [
+         val
+@@ -196,7 +196,7 @@ import ../../make-test-python.nix (
+ 
+     meta.maintainers = [ ];
+ 
+-    inherit nodes;
++    inherit containers;
+ 
+     testScript = ''
+       start_all()
