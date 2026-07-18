@@ -1,15 +1,15 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: Fix build by relaxing dependencies
-Date: Sat, 18 Jul 2026 08:28:02 +0000
-Message-ID: <543042.c5010584407@nixpkgs.nixlore.dev>
-In-Reply-To: <543042@nixpkgs.nixlore.dev>
-References: <543042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cmdline: migrate to pyproject
+Date: Sat, 18 Jul 2026 08:29:32 +0000
+Message-ID: <542886.c5010588427@nixpkgs.nixlore.dev>
+In-Reply-To: <542886@nixpkgs.nixlore.dev>
+References: <542886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543042#issuecomment-5010584407
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542886#issuecomment-5010588427
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me :+1:
+Whoops, my rg didn't see that coming 😅
