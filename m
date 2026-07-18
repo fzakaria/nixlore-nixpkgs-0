@@ -1,15 +1,15 @@
-From: "soopyc" <soopyc@users.noreply.github.com>
+From: "ArikRahman" <ArikRahman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writefreely: 0.16.0 -> 0.17.0
-Date: Sat, 18 Jul 2026 21:03:01 +0000
-Message-ID: <543109.c5012914390@nixpkgs.nixlore.dev>
-In-Reply-To: <543109@nixpkgs.nixlore.dev>
-References: <543109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jank: init at 0.1.0
+Date: Sat, 18 Jul 2026 21:03:49 +0000
+Message-ID: <543118.c5012916951@nixpkgs.nixlore.dev>
+In-Reply-To: <543118@nixpkgs.nixlore.dev>
+References: <543118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543109#issuecomment-5012914390
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543118#issuecomment-5012916951
+X-GitHub-Login: ArikRahman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+What's wrong with it?
