@@ -1,55 +1,49 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qui: 1.22.0 -> 1.23.0
-Date: Sat, 18 Jul 2026 07:24:16 +0000
-Message-ID: <543149.patch.7d7b6a9d4873@nixpkgs.nixlore.dev>
-In-Reply-To: <543149@nixpkgs.nixlore.dev>
-References: <543149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.127.0 -> 1.129.1
+Date: Sat, 18 Jul 2026 07:27:37 +0000
+Message-ID: <543150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543149/commits/7d7b6a9d48739346a4078c6c7e50463b0f217991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543150
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/qui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+We're two releases behind, again. 1.128.1 is security.
 
-diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index 918ae87b7121..bdbf019d1f29 100644
---- a/pkgs/by-name/qu/qui/package.nix
-+++ b/pkgs/by-name/qu/qui/package.nix
-@@ -14,12 +14,12 @@
- }:
- buildGo126Module (finalAttrs: {
-   pname = "qui";
--  version = "1.22.0";
-+  version = "1.23.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "qui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-psIkTzayXgK7OKEjRz8NJfQVVH6Xn5qp1GdRlEEPaxw=";
-+    hash = "sha256-RprALTd610Krh1q5yr0HIbNwb8TDbUvgbFfMMrsJT+E=";
-   };
- 
-   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
-@@ -44,7 +44,7 @@ buildGo126Module (finalAttrs: {
-         ;
-       pnpm = pnpm_11;
-       fetcherVersion = 4;
--      hash = "sha256-53bj1QlfihIyKsQK5o3FsA9qWZJrNPWEJ441UK9nWR0=";
-+      hash = "sha256-aty/BRc3WqdnN3yynH4EbyledU3NtKu9E+3vP4KAdsk=";
-     };
- 
-     postBuild = ''
-@@ -56,7 +56,7 @@ buildGo126Module (finalAttrs: {
-     '';
-   });
- 
--  vendorHash = "sha256-n+CCRQk46j/ljAfFap3mgwxs4JF9Qr/TLqZILghgbU4=";
-+  vendorHash = "sha256-6DX2s/y5nHYI5Jz2zs+ROGM+xk4K5yTwEwGkNiYhlcc=";
- 
-   preBuild = ''
-     cp -r ${finalAttrs.qui-web}/* web/dist
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543150
+base-commit: d4cea0450b20a315512ecf6f089bd0d4099a747a
