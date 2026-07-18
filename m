@@ -1,15 +1,15 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.XMLLibXML: patch for CVE-2026-8177
-Date: Thu, 16 Jul 2026 21:52:59 +0000
-Message-ID: <518848.c4996934244@nixpkgs.nixlore.dev>
-In-Reply-To: <518848@nixpkgs.nixlore.dev>
-References: <518848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadow: enable upstream system tests
+Date: Sat, 18 Jul 2026 06:13:17 +0000
+Message-ID: <519044.c5010196945@nixpkgs.nixlore.dev>
+In-Reply-To: <519044@nixpkgs.nixlore.dev>
+References: <519044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518848#issuecomment-4996934244
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519044#issuecomment-5010196945
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Double-checking. With #533010 this PR is obsolete, right?
+This blocks eval for nixos/unstable, as `nixosTests.shadow` is the channel-blocking set and now it disappeared.  (there's `nixosTests.shadow.login` and `nixosTests.shadow.system`)  This is defined in nixpkgs' `nixos/release-combined.nix`
