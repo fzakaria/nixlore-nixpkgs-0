@@ -1,24 +1,48 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/services: fix reload/readiness bugs and add compliance coverage
-Date: Sat, 18 Jul 2026 08:49:17 +0000
-Message-ID: <540857.rc3608021851@nixpkgs.nixlore.dev>
-In-Reply-To: <540857.rc3605156048@nixpkgs.nixlore.dev>
-References: <540857@nixpkgs.nixlore.dev> <540857.rc3605156048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] astro-language-server: 2.6.10 -> 2.6.11
+Date: Sat, 18 Jul 2026 08:50:38 +0000
+Message-ID: <540588.c5010646760@nixpkgs.nixlore.dev>
+In-Reply-To: <540588@nixpkgs.nixlore.dev>
+References: <540588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540857#discussion_r3608021851
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540588#issuecomment-5010646760
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/modular-service-compliance.nix b/pkgs/build-support/testers/modular-service-compliance.nix
-> @@ -45,6 +45,11 @@ let
->            ];
->            warnings = [ "compliance child warning" ];
->          };
-> +        # A sub-service exercising reload derivation from a reload signal.
-> +        services.reloader = {
-> +          process.argv = [ "${coreutils}/bin/true" ];
+## :x: `nixpkgs-review` result
 
-i'm not sure the dashing is scheduler-agnostic, so for now settled for having the dashing happen on the systemd/nixos side
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 540588`
+Commit: [`7c26d4c7f95966dfac0bc57a013bd34d413ce2cd`](https://github.com/NixOS/nixpkgs/commit/7c26d4c7f95966dfac0bc57a013bd34d413ce2cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c26d4c7f95966dfac0bc57a013bd34d413ce2cd..pull/540588/head))
+Merge: [`8204305a907185cb0a3dd2faffc2931a3505c6fc`](https://github.com/NixOS/nixpkgs/commit/8204305a907185cb0a3dd2faffc2931a3505c6fc)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29637964075/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- astro-language-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- astro-language-server
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- astro-language-server
