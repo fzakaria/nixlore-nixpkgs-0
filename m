@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.agentic-threat-hunting-framework: 0.13.0 -> 0.16.0
-Date: Sat, 18 Jul 2026 10:00:33 +0000
-Message-ID: <543180.patch.207cd2e3765c@nixpkgs.nixlore.dev>
-In-Reply-To: <543180@nixpkgs.nixlore.dev>
-References: <543180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland, egl-wayland2: update to latest upstream commits
+Date: Sat, 18 Jul 2026 10:02:43 +0000
+Message-ID: <543165.r4728283342@nixpkgs.nixlore.dev>
+In-Reply-To: <543165@nixpkgs.nixlore.dev>
+References: <543165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543180/commits/207cd2e3765cb95728c5c2969eab8964bc8a578c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543165#pullrequestreview-4728283342
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../agentic-threat-hunting-framework/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix b/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
-index 8ab717e97e7f..422fc20dd437 100644
---- a/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
-+++ b/pkgs/development/python-modules/agentic-threat-hunting-framework/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "agentic-threat-hunting-framework";
--  version = "0.13.0";
-+  version = "0.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Nebulock-Inc";
-     repo = "agentic-threat-hunting-framework";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5E9nUSGwEuGdt04M0rRoHES8Klco6j5X1TLa/E7KdgM=";
-+    hash = "sha256-KyrWJlfrpb7vjOVZvIw9f4KZCxpFZtwhmD0oFxQJ7RE=";
-   };
- 
-   build-system = [ setuptools ];
+Thanks for the contribution. I reviewed the commit structure and message against `CONTRIBUTING.md` and `pkgs/README.md`.
+
+The current commit does not follow the package commit conventions. Package updates should use the `pkg-name: old -> new` format and include a release-notes, changelog, or equivalent upstream reference in the commit message. The comma-separated prefix is also not a documented package prefix, which matters because package prefixes are used to queue automatic builds.
+
+Since these update two independently versioned upstream projects, please split them into two logical commits:
+
+- `egl-wayland: 1.1.21 -> 1.1.21-unstable-2026-01-06`
+- `egl-wayland2: 1.0.1 -> 1.0.1-unstable-2026-07-07`
+
+Please include the corresponding upstream comparison URL in each commit body.
+
+Reviewed: commit structure and commit-message conformity with `CONTRIBUTING.md` and `pkgs/README.md`.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
