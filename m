@@ -1,17 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
-Date: Sat, 18 Jul 2026 18:38:34 +0000
-Message-ID: <543092.c5012455815@nixpkgs.nixlore.dev>
-In-Reply-To: <543092@nixpkgs.nixlore.dev>
-References: <543092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfrida-core: 17.15.4 -> 17.16.0
+Date: Sat, 18 Jul 2026 18:48:58 +0000
+Message-ID: <543161.r4729087667@nixpkgs.nixlore.dev>
+In-Reply-To: <543161@nixpkgs.nixlore.dev>
+References: <543161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5012455815
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543161#pullrequestreview-4729087667
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Should I apply [#142](https://github.com/NuvioMedia/NuvioDesktop/pull/142)?~~ done
+Approved.
 
-This is the experimental Linux in-app video player support which would make the app much more usable but well... that would deviate from upstream
+Reviewed-by: nilathedragon <nilathedragon@users.noreply.github.com>
