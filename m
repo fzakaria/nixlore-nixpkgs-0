@@ -1,19 +1,16 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Sat, 18 Jul 2026 19:46:22 +0000
-Message-ID: <543303.c5012669229@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 19:51:09 +0000
+Message-ID: <543303.c5012684370@nixpkgs.nixlore.dev>
 In-Reply-To: <543303@nixpkgs.nixlore.dev>
 References: <543303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#issuecomment-5012669229
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#issuecomment-5012684370
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-       >        error: In module /nix/store/gny25l8gy9nqs1wcvpza20xg4nc4j7zv-source/nixos/modules/services/networking/bpfilter.nix: expected an option declaration at option path `networking.bpfilter.chains.*.config.name` but got an attribute set with type override
-       > Cacheable portion of option doc build failed.
-       > Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
-       >
-       > Rebuild your configuration with `--show-trace` to find the offending location. Remove the references to restricted arguments (eg by escaping their antiquotations or adding a `defaultText`) or disable the sandboxed build for the failing module by setting `meta.buildDocsInSandbox = false`.
+`meta.buildDocsInSandbox = false` sound like anti-pattern, but https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20meta.buildDocsInSandbox%20%3D%20false&type=code exist
+i'll try asap
