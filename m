@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] chez-racket: fix eval on unsupported systems
-Date: Sat, 18 Jul 2026 19:42:40 +0000
-Message-ID: <543306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chez-racket: fix eval on unsupported systems
+Date: Sat, 18 Jul 2026 19:42:41 +0000
+Message-ID: <543306.patch.d452df076006@nixpkgs.nixlore.dev>
+In-Reply-To: <543306@nixpkgs.nixlore.dev>
+References: <543306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543306/commits/d452df076006a1a690a05d54b54c6af790a23204
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541203.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 93d36b4ae1af4659c17f80ab5871aae935b85a9d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543306
-base-commit: 01b8588d2c0394131b26c42dd45da8668f7878d1
+ pkgs/by-name/ch/chez-racket/package.nix | 2 +-
+ pkgs/by-name/ch/chez-racket/shared.nix  | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chez-racket/package.nix b/pkgs/by-name/ch/chez-racket/package.nix
+index 37a0dd0cce7c..240b72ba14a5 100644
+--- a/pkgs/by-name/ch/chez-racket/package.nix
++++ b/pkgs/by-name/ch/chez-racket/package.nix
+@@ -15,7 +15,7 @@ let
+     else if stdenv.hostPlatform.isPower then
+       "ppc${toString stdenv.hostPlatform.parsed.cpu.bits}"
+     else
+-      throw "Add ${stdenv.hostPlatform.parsed.cpu.arch} to chezArch to enable building chez-racket";
++      throw "Add ${stdenv.hostPlatform.parsed.cpu.name} to chezArch to enable building chez-racket";
+ 
+   chezOs =
+     if stdenv.hostPlatform.isDarwin then
+diff --git a/pkgs/by-name/ch/chez-racket/shared.nix b/pkgs/by-name/ch/chez-racket/shared.nix
+index aa38643ee4f4..fc7b9f2f9051 100644
+--- a/pkgs/by-name/ch/chez-racket/shared.nix
++++ b/pkgs/by-name/ch/chez-racket/shared.nix
+@@ -56,7 +56,9 @@ stdenv.mkDerivation (
+       homepage = "https://github.com/racket/ChezScheme";
+       license = lib.licenses.asl20;
+       maintainers = [ ];
+-      platforms = lib.platforms.unix;
++      platforms = lib.intersectLists lib.platforms.unix (
++        lib.platforms.x86 ++ lib.platforms.aarch64 ++ lib.platforms.arm ++ lib.platforms.power
++      );
+     };
+   }
+ )
