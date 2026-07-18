@@ -1,21 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.15.0 -> 8.18.0
-Date: Sat, 18 Jul 2026 18:43:28 +0000
-Message-ID: <538739.c5012471143@nixpkgs.nixlore.dev>
-In-Reply-To: <538739@nixpkgs.nixlore.dev>
-References: <538739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endless-sky: 0.11.1 -> 0.11.2
+Date: Sat, 18 Jul 2026 19:34:31 +0000
+Message-ID: <538685.c5012631601@nixpkgs.nixlore.dev>
+In-Reply-To: <538685@nixpkgs.nixlore.dev>
+References: <538685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538739#issuecomment-5012471143
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538685#issuecomment-5012631601
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just bumped to `8.18.0`
-
-https://github.com/user-attachments/assets/33d1ac3b-b8b9-4347-950c-4f174fb2ac1b
-
----
-
-`8.19.0` requires newer `gn` version which just got merged into `staging` https://github.com/NixOS/nixpkgs/pull/541615, so I prefer to wait a little bit for that bump.
+The related error (missing shared libraries) has now been fixed on master. Someone with commit bit should be able to rebase to master.
