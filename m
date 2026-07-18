@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Qusic" <Qusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.74.3 -> 0.74.7
-Date: Sat, 18 Jul 2026 21:11:17 +0000
-Message-ID: <543320.patch.beb5a0e92990@nixpkgs.nixlore.dev>
-In-Reply-To: <543320@nixpkgs.nixlore.dev>
-References: <543320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quickemu: use architecture-specific UEFI firmware
+Date: Sat, 18 Jul 2026 21:12:23 +0000
+Message-ID: <543321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543320/commits/beb5a0e92990dbf37e5db460c09838c14e18cdb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543321
+X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Use host-architecture firmware when augmenting Quickemu firmware candidates:
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 5c3638e6d70f..743950b8f3ef 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -73,13 +73,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.74.3";
-+  version = "0.74.7";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JXmtoHe0CwO1nKOPi82+cxhJ3tf3XZUCpDstk8U6s94=";
-+    hash = "sha256-Rmi54gS1yOlbBYUUit49p5WwnhfwPd/G5Wq209Wdv/4=";
-   };
- 
-   overrideModAttrs = final: prev: {
-@@ -88,7 +88,7 @@ buildGoModule (finalAttrs: {
-     name = "netbird-${finalAttrs.version}-go-modules";
-   };
- 
--  vendorHash = "sha256-5dZu6lmfwaUHusAlFS1qqorFbpa4anCUQDtg4Tv5mxw=";
-+  vendorHash = "sha256-bcz8XaME182Rh346VQhTO5E3hb5WmCIjB1Q6dvOu3iY=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (componentName == "ui") pkg-config;
- 
+- On x86_64, inject OVMF into the x86 guest list and use `OVMFFull.variablesMs` so Secure Boot gets the Microsoft keys.
+- On aarch64, inject AAVMF into the ARM guest list.
+- Cross-architecture guests continue to use the matching firmware bundled with QEMU.
+
+This ports the Secure Boot VARS correction from quickemu-project/quickemu#1879 without inserting host-native firmware into a different guest architecture list.
+
+## Validation
+
+- `nixfmt --check pkgs/by-name/qu/quickemu/package.nix`
+- Ran `nixpkgs-review` against nixos-unstable on x86_64-linux; `quickemu` and `quickgui` built successfully.
+- Built the `passthru.tests` version test.
+- Exercised all installed binaries using their help/version output or, for `quickreport`, report generation.
+- Evaluated the Quickemu derivation on x86_64-linux, aarch64-linux, aarch64-darwin, riscv64-linux, and loongarch64-linux.
+- Applied the generated `postPatch` to the source for x86_64 and aarch64 and verified the resulting OVMF/AAVMF pairs.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits `CONTRIBUTING.md`, `pkgs/README.md`, `maintainers/README.md` and other READMEs.
+- [x] Follows the automation/AI policy.
+
+## Automation disclosure
+
+Assisted by Pi coding agent using gpt-5.6-sol. The resulting changes and PR text were manually reviewed before submission.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543321
+base-commit: c8cc2fc99c489e553a317d29fb90cae2413c20f4
