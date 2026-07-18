@@ -1,15 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msnap: init at 0.6.1
-Date: Sat, 18 Jul 2026 21:04:04 +0000
-Message-ID: <543252.c5012917776@nixpkgs.nixlore.dev>
-In-Reply-To: <543252@nixpkgs.nixlore.dev>
-References: <543252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yaswfp: fix version scheme
+Date: Sat, 18 Jul 2026 21:04:46 +0000
+Message-ID: <543069.merged.1784408686@nixpkgs.nixlore.dev>
+In-Reply-To: <543069@nixpkgs.nixlore.dev>
+References: <543069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543252#issuecomment-5012917776
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543069
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coolcuber thanks for the suggestions! is it fine now?
+Merged into master as c8cc2fc99c489e553a317d29fb90cae2413c20f4.
