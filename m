@@ -1,29 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Mx2uller" <Mx2uller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plyx: init at 0.2.2
-Date: Sat, 18 Jul 2026 13:56:49 +0000
-Message-ID: <542872.rc3608486979@nixpkgs.nixlore.dev>
-In-Reply-To: <542872.rc3604723204@nixpkgs.nixlore.dev>
-References: <542872@nixpkgs.nixlore.dev> <542872.rc3604723204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sview: 26_02 -> 26_07
+Date: Sat, 18 Jul 2026 13:56:58 +0000
+Message-ID: <542664.rc3608487235@nixpkgs.nixlore.dev>
+In-Reply-To: <542664.rc3608483251@nixpkgs.nixlore.dev>
+References: <542664@nixpkgs.nixlore.dev> <542664.rc3608483251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542872#discussion_r3608486979
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542664#discussion_r3608487235
+X-GitHub-Login: Mx2uller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plyx/package.nix b/pkgs/by-name/pl/plyx/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
+> @@ -24,13 +24,13 @@
 > [...]
-> +  checkFlags = [
-> +    # Disable tests that require internet access, which is not available during builds.
-> +    "--skip=fonts::tests::test_download_lexend"
-> +  ];
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
+> +  version = "26.07";
+>  
+>    src = fetchFromGitHub {
+>      owner = "gkv311";
+>      repo = "sview";
+> -    tag = version;
+> -    hash = "sha256-UIA8bDGYVN8Zw23PkKprYrvcMubHzoquaSArLShu+aw=";
+> +    tag = lib.replaceStrings ["."] ["_"] version;
 
-> Not all target platforms support executing scripts?
-
-Yes, in case of cross compilation we can't execute the binary.
+Without lists I get evaluation error that string is passed but list is expected.  I am not sure what I am doing wrong.
