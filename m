@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.autobean-refactor: init at 0.3.1
-Date: Sat, 18 Jul 2026 17:17:08 +0000
-Message-ID: <540918.c5012187756@nixpkgs.nixlore.dev>
-In-Reply-To: <540918@nixpkgs.nixlore.dev>
-References: <540918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-ping-exporter: 1.1.4 -> 1.2.1
+Date: Sat, 18 Jul 2026 17:23:31 +0000
+Message-ID: <540776.merged.1784395411@nixpkgs.nixlore.dev>
+In-Reply-To: <540776@nixpkgs.nixlore.dev>
+References: <540776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540918#issuecomment-5012187756
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540776
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase to drop the other commit
+Merged into master as 27b5fff5a245d9cce0a92e0c618a2a28df3474c1.
