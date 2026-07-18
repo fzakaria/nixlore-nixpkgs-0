@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.types-freezegun: migrate to pyproject
-Date: Sat, 18 Jul 2026 17:19:57 +0000
-Message-ID: <540359.merged.1784395197@nixpkgs.nixlore.dev>
-In-Reply-To: <540359@nixpkgs.nixlore.dev>
-References: <540359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions new: fuzzy-search,prettier-sql-vscode,vscode-thunder-client,vscode-versionlens
+Date: Sat, 18 Jul 2026 17:24:25 +0000
+Message-ID: <540448.merged.1784395465@nixpkgs.nixlore.dev>
+In-Reply-To: <540448@nixpkgs.nixlore.dev>
+References: <540448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540359
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540448
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a56f2549e19678b4ec136d3efad4365d8675bbcd.
+Merged into master as bebc1647a10c3189cf1f3b1fea212d0478b59642.
