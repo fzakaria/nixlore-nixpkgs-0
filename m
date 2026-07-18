@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-07-03 -> 0-unstable-2026-07-16
-Date: Sat, 18 Jul 2026 18:28:30 +0000
-Message-ID: <542464.merged.1784399310@nixpkgs.nixlore.dev>
-In-Reply-To: <542464@nixpkgs.nixlore.dev>
-References: <542464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.61.0 -> 2.62.0
+Date: Sat, 18 Jul 2026 18:28:52 +0000
+Message-ID: <542449.c5012424654@nixpkgs.nixlore.dev>
+In-Reply-To: <542449@nixpkgs.nixlore.dev>
+References: <542449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542464
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542449#issuecomment-5012424654
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b637c1b80ea46ab8bad7b9f739ad9603a6e7dc98.
+@NixOS/nixpkgs-merge-bot merge
