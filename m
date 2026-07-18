@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yamadashy" <yamadashy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [haskell-updates] haskellPackages: stackage Nightly 2026-06-26 -> Nightly 2026-07-13
-Date: Sat, 18 Jul 2026 06:07:31 +0000
-Message-ID: <543047.merged.1784354851@nixpkgs.nixlore.dev>
-In-Reply-To: <543047@nixpkgs.nixlore.dev>
-References: <543047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] repomix: 1.14.0 -> 1.15.0
+Date: Sat, 18 Jul 2026 07:00:11 +0000
+Message-ID: <542982.c5010325179@nixpkgs.nixlore.dev>
+In-Reply-To: <542982@nixpkgs.nixlore.dev>
+References: <542982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543047
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542982#issuecomment-5010325179
+X-GitHub-Login: yamadashy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 920b50911db03baf73eefd7cf456413d804bbbb6.
+@NixOS/nixpkgs-merge-bot merge
