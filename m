@@ -1,47 +1,52 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Revert "overlayfs: Use depends"
-Date: Sat, 18 Jul 2026 20:47:38 +0000
-Message-ID: <543316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/filesystems-overlayfs: Remove redundant test
+Date: Sat, 18 Jul 2026 20:47:39 +0000
+Message-ID: <543316.patch.f7f65e154b62@nixpkgs.nixlore.dev>
+In-Reply-To: <543316@nixpkgs.nixlore.dev>
+References: <543316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543316/commits/f7f65e154b62e895e6c807c7b44661516b724641
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This test doesn't actually test anything, because
+`useStage1BaseDirectories` has no effect for file systems that don't
+match `fsNeededForBoot`. It will be replaced with a test that does.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543316
-base-commit: 5a73ac66258f75c57e5ec075d67f4da48b0e0347
+ nixos/tests/filesystems-overlayfs.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
+
+diff --git a/nixos/tests/filesystems-overlayfs.nix b/nixos/tests/filesystems-overlayfs.nix
+index f79f45187be9..79c75af81f1b 100644
+--- a/nixos/tests/filesystems-overlayfs.nix
++++ b/nixos/tests/filesystems-overlayfs.nix
+@@ -38,14 +38,6 @@ in
+           };
+           neededForBoot = true;
+         };
+-        "/initrd-real-root-overlay" = {
+-          overlay = {
+-            lowerdir = [ userspaceLowerdir ];
+-            upperdir = "/run/upper"; # from initrd
+-            workdir = "/run/work"; # from initrd
+-            useStage1BaseDirectories = false;
+-          };
+-        };
+         "/userspace-overlay" = {
+           overlay = {
+             lowerdir = [ userspaceLowerdir ];
+@@ -77,11 +69,6 @@ in
+       machine.succeed("touch /initrd-overlay/writable.txt")
+       machine.succeed("findmnt --kernel --types overlay /initrd-overlay")
+ 
+-    with subtest("Userspace overlay with upper/workdir in initrd"):
+-      machine.wait_for_file("/initrd-real-root-overlay/userspace.txt", 5)
+-      machine.succeed("touch /initrd-real-root-overlay/writable.txt")
+-      machine.succeed("findmnt --kernel --types overlay /initrd-real-root-overlay")
+-
+     with subtest("Userspace overlay"):
+       machine.wait_for_file("/userspace-overlay/userspace.txt", 5)
+       machine.succeed("touch /userspace-overlay/writable.txt")
