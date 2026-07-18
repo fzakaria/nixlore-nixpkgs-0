@@ -1,35 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mediawiki: 1.45.3 -> 1.45.4
-Date: Sat, 18 Jul 2026 13:11:11 +0000
-Message-ID: <542988.r4728560312@nixpkgs.nixlore.dev>
-In-Reply-To: <542988@nixpkgs.nixlore.dev>
-References: <542988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plyx: init at 0.2.2
+Date: Sat, 18 Jul 2026 13:13:01 +0000
+Message-ID: <542872.rc3608424318@nixpkgs.nixlore.dev>
+In-Reply-To: <542872.rc3604723204@nixpkgs.nixlore.dev>
+References: <542872@nixpkgs.nixlore.dev> <542872.rc3604723204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542988#pullrequestreview-4728560312
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542872#discussion_r3608424318
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pl/plyx/package.nix b/pkgs/by-name/pl/plyx/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  checkFlags = [
+> +    # Disable tests that require internet access, which is not available during builds.
+> +    "--skip=fonts::tests::test_download_lexend"
+> +  ];
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
 
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542988 --additional-package mediawiki.tests`
-Commit: `f86737b89aaac04dc23c39ef9f8bef218d20a2b0`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mediawiki
-- mediawiki.tests.mysql
-- mediawiki.tests.postgresql
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+I'm not sure what this line does, could you explain it to me?  Not all target platforms support executing scripts?
