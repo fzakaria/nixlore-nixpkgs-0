@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] Merge master into staging-nixos
-Date: Sat, 18 Jul 2026 17:08:12 +0000
-Message-ID: <543276.patch.9ccc06e10724@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Merge master into staging-nixos
+Date: Sat, 18 Jul 2026 17:08:13 +0000
+Message-ID: <543276.patch.8a81b2085263@nixpkgs.nixlore.dev>
 In-Reply-To: <543276@nixpkgs.nixlore.dev>
 References: <543276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/9ccc06e10724d4769e6e8cb2d67548a6cbcabe8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/8a81b2085263713cca7c93a95462c522d79060f3
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9ccc06e10724d4769e6e8cb2d67548a6cbcabe8a is a merge and has no patch of its own.]
+[nixlore: commit 8a81b2085263713cca7c93a95462c522d79060f3 is a merge and has no patch of its own.]
