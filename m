@@ -1,91 +1,58 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] stardust-xr-*: enable strictDeps and __structuredAttrs where not already enabled
-Date: Sat, 18 Jul 2026 08:41:39 +0000
-Message-ID: <543162.patch.530e8b73141c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] stardust-xr-atmosphere: 0-unstable-2024-08-22 -> 0.51.1
+Date: Sat, 18 Jul 2026 08:41:40 +0000
+Message-ID: <543162.patch.090b2beb19d0@nixpkgs.nixlore.dev>
 In-Reply-To: <543162@nixpkgs.nixlore.dev>
 References: <543162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543162/commits/530e8b73141c6288a99e014c18018e7a1d72fe8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543162/commits/090b2beb19d02a03c850d085cb89eb3b399b04f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a625f44f426aab6118e25643cee2416a71e47f67)
+(cherry picked from commit 148b37d4b417d16c1c0b6f5b0ea1a5c0fd0bab66)
 ---
- pkgs/by-name/st/stardust-xr-atmosphere/package.nix | 3 +++
- pkgs/by-name/st/stardust-xr-flatland/package.nix   | 3 +++
- pkgs/by-name/st/stardust-xr-gravity/package.nix    | 3 +++
- pkgs/by-name/st/stardust-xr-protostar/package.nix  | 3 +++
- pkgs/by-name/st/stardust-xr-server/package.nix     | 1 +
- 5 files changed, 13 insertions(+)
+ .../st/stardust-xr-atmosphere/package.nix       | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/st/stardust-xr-atmosphere/package.nix b/pkgs/by-name/st/stardust-xr-atmosphere/package.nix
-index 5c99b40077d5..fc8ae688c16c 100644
+index fc8ae688c16c..692e83a85559 100644
 --- a/pkgs/by-name/st/stardust-xr-atmosphere/package.nix
 +++ b/pkgs/by-name/st/stardust-xr-atmosphere/package.nix
-@@ -20,6 +20,9 @@ rustPlatform.buildRustPackage {
+@@ -7,18 +7,23 @@
+   nix-update-script,
+ }:
  
-   cargoHash = "sha256-eQjRbavmUW2iw0OEC/DPk2FflTc4QCn0K/c4Og+sGW4=";
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stardust-xr-atmosphere";
+-  version = "0-unstable-2024-08-22";
++  version = "0.51.1";
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   passthru = {
-     tests.versionTest = testers.testVersion {
-       package = stardust-xr-atmosphere;
-diff --git a/pkgs/by-name/st/stardust-xr-flatland/package.nix b/pkgs/by-name/st/stardust-xr-flatland/package.nix
-index 2603dcf906ad..7cf260b25ce4 100644
---- a/pkgs/by-name/st/stardust-xr-flatland/package.nix
-+++ b/pkgs/by-name/st/stardust-xr-flatland/package.nix
-@@ -20,6 +20,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-oM4nQUEc3iq1x4uRp8Kw5WtE/L5b6VlLOfElMT9Tk98=";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-diff --git a/pkgs/by-name/st/stardust-xr-gravity/package.nix b/pkgs/by-name/st/stardust-xr-gravity/package.nix
-index c2d9525a33f6..d0dc92a150ab 100644
---- a/pkgs/by-name/st/stardust-xr-gravity/package.nix
-+++ b/pkgs/by-name/st/stardust-xr-gravity/package.nix
-@@ -16,6 +16,9 @@ rustPlatform.buildRustPackage {
-     hash = "sha256-upw0MjGccSI1B10wabKPMGrEo7ATfg4a7Hzaucbf99w=";
+   src = fetchFromGitHub {
+     owner = "stardustxr";
+     repo = "atmosphere";
+-    rev = "0c8bfb91e8ca32a4895f858067334ed265517309";
+-    hash = "sha256-pk1+kkPV6fx+7Xz9hKFFVw402iztcvNC31zVCc3hfTY=";
++    tag = finalAttrs.version;
++    hash = "sha256-FH9Y+p17bGczRhLEfxVqc1peg9Aubw1pu7QOYb6RWvc=";
    };
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
+-  cargoHash = "sha256-eQjRbavmUW2iw0OEC/DPk2FflTc4QCn0K/c4Og+sGW4=";
++  cargoHash = "sha256-TVAm6BdIAE+gxWkpEUqF3R99UKhIGGSZK9qQ7urR7Uc=";
 +
-   cargoHash = "sha256-tkWY+dLFDnyir6d0supR3Z202p5i4UewY+J66mL1x/o=";
++  postInstall = ''
++    mkdir -p $out/share/atmosphere
++    cp -r default_envs $out/share/atmosphere
++  '';
  
-   passthru.updateScript = nix-update-script { };
-diff --git a/pkgs/by-name/st/stardust-xr-protostar/package.nix b/pkgs/by-name/st/stardust-xr-protostar/package.nix
-index eae4f7f54cc5..fd0024923497 100644
---- a/pkgs/by-name/st/stardust-xr-protostar/package.nix
-+++ b/pkgs/by-name/st/stardust-xr-protostar/package.nix
-@@ -20,6 +20,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-9XJ+nnvpTzr/3ii9dFkfZDex/++W5Mq9k0bh2Y6tueA=";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   checkFlags = [
-     # ---- xdg::test_get_desktop_files stdout ----
-     # thread 'xdg::test_get_desktop_files' panicked at protostar/src/xdg.rs:98:5:
-diff --git a/pkgs/by-name/st/stardust-xr-server/package.nix b/pkgs/by-name/st/stardust-xr-server/package.nix
-index 9dc11bb8123a..9c7f10c922ae 100644
---- a/pkgs/by-name/st/stardust-xr-server/package.nix
-+++ b/pkgs/by-name/st/stardust-xr-server/package.nix
-@@ -38,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-5HQkrkupBohmopGJh9t3JndVTU6cjbW0LgtBPb+YAr0=";
- 
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
    strictDeps = true;
-   nativeBuildInputs = [
-     pkg-config
+@@ -40,4 +45,4 @@ rustPlatform.buildRustPackage {
+     teams = with lib.teams; [ stardust-xr ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
