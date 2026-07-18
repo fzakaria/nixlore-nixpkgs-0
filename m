@@ -1,16 +1,22 @@
-From: "njvdnbus" <njvdnbus@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add documentation for writers
-Date: Sat, 18 Jul 2026 10:19:54 +0000
-Message-ID: <543177.c5010895923@nixpkgs.nixlore.dev>
-In-Reply-To: <543177@nixpkgs.nixlore.dev>
-References: <543177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: enable zstd support
+Date: Sat, 18 Jul 2026 10:26:12 +0000
+Message-ID: <543183.r4728317971@nixpkgs.nixlore.dev>
+In-Reply-To: <543183@nixpkgs.nixlore.dev>
+References: <543183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543177#issuecomment-5010895923
-X-GitHub-Login: njvdnbus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543183#pullrequestreview-4728317971
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @drupol 
-This is my first PR on this repo; I'm currently at EuroPython. If you have time, feel free to have a look!
+The PR's base branch is set to `master`, but 1017 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto bdc4412fd88ebc9ee92e97d01ebcf809dd4ad095 e6f60a365ab54065c844c28d0d5a9468b732e88a
+  git push --force-with-lease
+  ```
