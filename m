@@ -1,15 +1,27 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: support sqlite3 3.4.0
-Date: Sat, 18 Jul 2026 13:52:10 +0000
-Message-ID: <542585.closed.1784382730@nixpkgs.nixlore.dev>
-In-Reply-To: <542585@nixpkgs.nixlore.dev>
-References: <542585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sview: 26_02 -> 26_07
+Date: Sat, 18 Jul 2026 13:54:17 +0000
+Message-ID: <542664.rc3608483251@nixpkgs.nixlore.dev>
+In-Reply-To: <542664.patch.0df8d818864e@nixpkgs.nixlore.dev>
+References: <542664@nixpkgs.nixlore.dev> <542664.patch.0df8d818864e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542585
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542664#discussion_r3608483251
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
+> @@ -24,13 +24,13 @@
+> [...]
+> +  version = "26.07";
+>  
+>    src = fetchFromGitHub {
+>      owner = "gkv311";
+>      repo = "sview";
+> -    tag = version;
+> -    hash = "sha256-UIA8bDGYVN8Zw23PkKprYrvcMubHzoquaSArLShu+aw=";
+> +    tag = lib.replaceStrings ["."] ["_"] version;
+
+The singular version `lib.replaceString` takes two simple string params instead of lists
