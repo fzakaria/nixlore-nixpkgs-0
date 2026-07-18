@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AWildLeon" <AWildLeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyopengl: 3.1.10 -> 4.0.0a1
-Date: Sat, 18 Jul 2026 21:02:35 +0000
-Message-ID: <543318.patch.83068c46d4de@nixpkgs.nixlore.dev>
-In-Reply-To: <543318@nixpkgs.nixlore.dev>
-References: <543318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] technitium-dns-server{,-library}: modernize package
+Date: Sat, 18 Jul 2026 21:06:28 +0000
+Message-ID: <543319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543318/commits/83068c46d4de32ef4d66459f9ab48055332bf26b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543319
+X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyopengl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#205690
+Made use of __structuredAttrs and finalAttrs
 
-diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
-index 45c51b847d29..16006f448fdd 100644
---- a/pkgs/development/python-modules/pyopengl/default.nix
-+++ b/pkgs/development/python-modules/pyopengl/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyopengl";
--  version = "3.1.10";
-+  version = "4.0.0a1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mcfletch";
-     repo = "pyopengl";
-     tag = finalAttrs.version;
--    hash = "sha256-U/7J3EoxKHp/dR2LAzTiwR5wcjZbUBuT5Dt3c76xxj4=";
-+    hash = "sha256-EcqwafnivM93cF4CPhtKWR5pRuzPih5nzoDPQpxfMXc=";
-   };
- 
-   patches = lib.optionals (finalAttrs.passthru.runtimeLibs != [ ]) [
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543319
+base-commit: c8cc2fc99c489e553a317d29fb90cae2413c20f4
