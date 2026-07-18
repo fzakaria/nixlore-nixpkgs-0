@@ -1,55 +1,41 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/flaresolverr: fetch local webpage
-Date: Sat, 18 Jul 2026 13:50:58 +0000
-Message-ID: <543242.patch.bd3f7f442916@nixpkgs.nixlore.dev>
-In-Reply-To: <543242@nixpkgs.nixlore.dev>
-References: <543242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.26 -> 8.12.28
+Date: Sat, 18 Jul 2026 13:52:41 +0000
+Message-ID: <543199.c5011507548@nixpkgs.nixlore.dev>
+In-Reply-To: <543199@nixpkgs.nixlore.dev>
+References: <543199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543242/commits/bd3f7f442916a6d61fe13cea0fb85946f60e1a2d
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543199#issuecomment-5011507548
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that the browser is started and working.
----
- nixos/tests/flaresolverr.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/flaresolverr.nix b/nixos/tests/flaresolverr.nix
-index 19b95565bcb8..2b24951d5ed3 100644
---- a/nixos/tests/flaresolverr.nix
-+++ b/nixos/tests/flaresolverr.nix
-@@ -10,11 +10,30 @@
-         enable = true;
-         port = 8888;
-       };
-+
-+      services.nginx = {
-+        enable = true;
-+        virtualHosts.localhost = {
-+          locations."/" = {
-+            return = "200 'hello world'";
-+            extraConfig = ''
-+              default_type text/plain;
-+            '';
-+          };
-+        };
-+      };
-     };
- 
--  testScript = ''
-+  testScript = /* python */ ''
-+    import json
-+
-     machine.wait_for_unit("flaresolverr.service")
-     machine.wait_for_open_port(8888)
-     machine.succeed("curl --fail http://localhost:8888/")
-+
-+    res = machine.succeed("""curl --fail http://localhost:8888/v1 -X POST --json '{ "cmd": "request.get", "url": "http://localhost/", "maxTimeout": 10000 }'""")
-+    res = json.loads(res)
-+    response = res["solution"]["response"]
-+    assert "hello world" in response, f"Could not find 'hello world' in response: {response}"
-   '';
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543199`
+Commit: `f0caeb8a635766fadc152e9234577f58f11521ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
