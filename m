@@ -1,44 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.47.4 -> 0.48.0
-Date: Sat, 18 Jul 2026 11:46:43 +0000
-Message-ID: <543156.c5011131129@nixpkgs.nixlore.dev>
-In-Reply-To: <543156@nixpkgs.nixlore.dev>
-References: <543156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] virtualbox: 7.2.10 -> 7.2.12
+Date: Sat, 18 Jul 2026 11:47:07 +0000
+Message-ID: <543208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543156#issuecomment-5011131129
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #542514.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 543156`
-Commit: [`f0d0d168406ee799e3b20c29b241c9361ea9fa09`](https://github.com/NixOS/nixpkgs/commit/f0d0d168406ee799e3b20c29b241c9361ea9fa09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0d0d168406ee799e3b20c29b241c9361ea9fa09..pull/543156/head))
-Merge: [`3c76cdbee88364a181078748e5096f8b78bfd058`](https://github.com/NixOS/nixpkgs/commit/3c76cdbee88364a181078748e5096f8b78bfd058)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29642994399/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kitty
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kitty
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kitty
+GitHub: https://github.com/NixOS/nixpkgs/pull/543208
+base-commit: d6874a16767dfc7f356eb33933627ff21da8c877
