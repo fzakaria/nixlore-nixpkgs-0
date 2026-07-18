@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunar: 4.20.8 -> 4.20.9
-Date: Sat, 18 Jul 2026 16:54:02 +0000
-Message-ID: <543257.c5012113248@nixpkgs.nixlore.dev>
-In-Reply-To: <543257@nixpkgs.nixlore.dev>
-References: <543257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cutter: 2.4.1 -> 2.5.0
+Date: Sat, 18 Jul 2026 16:54:08 +0000
+Message-ID: <543269.c5012113595@nixpkgs.nixlore.dev>
+In-Reply-To: <543269@nixpkgs.nixlore.dev>
+References: <543269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543257#issuecomment-5012113248
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543269#issuecomment-5012113595
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 543257`
-Commit: `16ba0c80ab393eb18fbf818e95e5c22dc2e73d43`
+Command: `nixpkgs-review`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 10 packages built:
 
-- thunar (thunar-unwrapped)
-- thunar-archive-plugin
-- thunar-dropbox-plugin
-- thunar-media-tags-plugin
-- thunar-shares-plugin
-- thunar-vcs-plugin
-- xfce4-screensaver
-- xfdesktop
+- apkleaks
+- cutter
+- cutterPlugins.jsdec
+- cutterPlugins.rz-ghidra
+- jadx
+- python313Packages.rzpipe
+- python314Packages.rzpipe
+- quark-engine
+- rizin
+- rizinPlugins.rz-ghidra
