@@ -1,51 +1,48 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] R: move to pkgs/by-name
-Date: Sat, 18 Jul 2026 07:10:50 +0000
-Message-ID: <543145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] R: move default withRecommendedPackages value into package file
+Date: Sat, 18 Jul 2026 07:10:51 +0000
+Message-ID: <543145.patch.cb246a649cfd@nixpkgs.nixlore.dev>
+In-Reply-To: <543145@nixpkgs.nixlore.dev>
+References: <543145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543145/commits/cb246a649cfd8187a3413dd878b71c2b5305d65c
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting https://github.com/NixOS/nixpkgs/pull/539315
-
-2nd attempt at https://github.com/NixOS/nixpkgs/pull/543001
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543145
-base-commit: a60a16a038546088dd43e738a9fce348e3969dcc
+ pkgs/applications/science/math/R/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix              | 5 +----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index ae24685dc1ee..64099defb95b 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -33,7 +33,7 @@
+   lapack,
+   curl,
+   tzdata,
+-  withRecommendedPackages ? true,
++  withRecommendedPackages ? false,
+   enableStrictBarrier ? false,
+   enableMemoryProfiling ? false,
+   # R as of writing does not support outputting both .so and .a files; it outputs:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cdb5c6198cf..e6a328326105 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7129,10 +7129,7 @@ with pkgs;
+ 
+   ### DEVELOPMENT / R MODULES
+ 
+-  R = callPackage ../applications/science/math/R {
+-    # TODO: split docs into a separate output
+-    withRecommendedPackages = false;
+-  };
++  R = callPackage ../applications/science/math/R { };
+ 
+   rWrapper = callPackage ../development/r-modules/wrapper.nix {
+     recommendedPackages = with rPackages; [
