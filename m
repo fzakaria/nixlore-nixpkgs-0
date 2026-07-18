@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "srd424" <srd424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-cpp: init at 2.6.2
-Date: Sat, 18 Jul 2026 17:13:49 +0000
-Message-ID: <542542.merged.1784394829@nixpkgs.nixlore.dev>
-In-Reply-To: <542542@nixpkgs.nixlore.dev>
-References: <542542@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi: 26.05 8.1.4087.48 undefined symbol: av_dynamic_hdr_smpte2094_app5_to_t35
+Date: Sat, 18 Jul 2026 18:03:53 +0000
+Message-ID: <542284.c5012339802@nixpkgs.nixlore.dev>
+In-Reply-To: <542284@nixpkgs.nixlore.dev>
+References: <542284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542284#issuecomment-5012339802
+X-GitHub-Login: srd424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8d31cb1b5214369813c507822f230a65fe6d4e8.
+I'm getting in a bit of a muddle, but realised I should have mentioned I'm setting  `proprietaryCodecs = true;` in an override. Here's my home-manager module:
+```
+  programs.vivaldi = {
+    enable = true;
+    package = (pkgs.vivaldi.override {
+      proprietaryCodecs = true;
+      enableWidevine = false; # I think this is the default anyway
+    });
+    [..]
+};
+```
+This seems to have an impact, but I'm confused about what combinations have worked, or failed with which error messages. I will break for supper and start afresh later :)
