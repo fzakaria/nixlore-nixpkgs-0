@@ -1,49 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: 3.5.1 -> 3.5.2
-Date: Sat, 18 Jul 2026 23:23:21 +0000
-Message-ID: <543329.c5013327001@nixpkgs.nixlore.dev>
-In-Reply-To: <543329@nixpkgs.nixlore.dev>
-References: <543329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ray: 2.56.0 -> 2.56.1
+Date: Sat, 18 Jul 2026 23:26:54 +0000
+Message-ID: <543353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543329#issuecomment-5013327001
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543353
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.56.1
 
-Command: `nixpkgs-review pr 543329`
-Commit: [`c96e374bf01d0871758450269dc711318c2adf66`](https://github.com/NixOS/nixpkgs/commit/c96e374bf01d0871758450269dc711318c2adf66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c96e374bf01d0871758450269dc711318c2adf66..pull/543329/head))
-Merge: [`6b81bc7931cb1462795546a4d3a0cb47b0036570`](https://github.com/NixOS/nixpkgs/commit/6b81bc7931cb1462795546a4d3a0cb47b0036570)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @AWildLeon (114652332)
-Logs: https://github.com/AWildLeon/nixpkgs-review-gha/actions/runs/29665034793/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- htop
-- htop-vim
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- htop
-- htop-vim
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- htop
-- htop-vim
+GitHub: https://github.com/NixOS/nixpkgs/pull/543353
+base-commit: 0c70e19b135db9baaf91739aff326f6dc11a43f7
