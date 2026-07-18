@@ -1,64 +1,30 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm: 11.11.0 -> 11.13.1
-Date: Sat, 18 Jul 2026 09:16:14 +0000
-Message-ID: <543065.c5010721587@nixpkgs.nixlore.dev>
-In-Reply-To: <543065@nixpkgs.nixlore.dev>
-References: <543065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmeters: 1.10.0 -> 1.11.0
+Date: Sat, 18 Jul 2026 09:17:38 +0000
+Message-ID: <543079.c5010725615@nixpkgs.nixlore.dev>
+In-Reply-To: <543079@nixpkgs.nixlore.dev>
+References: <543079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543065#issuecomment-5010721587
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543079#issuecomment-5010725615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@magnetophon wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 543065`
-Commit: `edeb8f16cf2dfa4ffcd1f410ab3fc5189e720ee8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- authelia
-- autobrr
-- backrest
-- deadlock-mod-manager
-- element-desktop
-- element-web (element-web-unwrapped)
-- emmet-language-server
-- folo
-- it-tools
-- lessc
-- matrix-authentication-service
-- misskey
-- nezha
-- nezha-theme-user
-- openlist
-- openspec
-- pgrok
-- pnpm
-- qui
-- rmfakecloud
-- sketchybar-app-font
-- styx
-- synchrony
-- tabby-agent
-- taler-challenger
-- taler-mdb
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- vimPlugins.nvim-vtsls
-- vtsls
-- wox
-- your_spotify
-- zulip
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
