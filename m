@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/bot: label llm-assisted PRs accordingly
-Date: Sat, 18 Jul 2026 12:56:32 +0000
-Message-ID: <542798.c5011335522@nixpkgs.nixlore.dev>
-In-Reply-To: <542798@nixpkgs.nixlore.dev>
-References: <542798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cmdline: migrate to pyproject
+Date: Sat, 18 Jul 2026 12:57:54 +0000
+Message-ID: <542886.merged.1784379474@nixpkgs.nixlore.dev>
+In-Reply-To: <542886@nixpkgs.nixlore.dev>
+References: <542886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542798#issuecomment-5011335522
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we maybe bikeshed the label color? I think
-
-https://github.com/user-attachments/assets/e182c78c-33d8-4907-8680-d723e82c9125
-
-is a bit too muddy, and it might discourage both contributors and reviewers
+Merged into master as e4ee182e6289bdd985a254988afaf1e638c37000.
