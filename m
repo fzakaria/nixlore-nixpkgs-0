@@ -1,15 +1,30 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server-library: 15.3.0 -> 15.4.0
-Date: Sat, 18 Jul 2026 23:09:25 +0000
-Message-ID: <543133.closed.1784416165@nixpkgs.nixlore.dev>
-In-Reply-To: <543133@nixpkgs.nixlore.dev>
-References: <543133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.60 -> 0.0.61
+Date: Sat, 18 Jul 2026 23:25:27 +0000
+Message-ID: <543155.c5013332689@nixpkgs.nixlore.dev>
+In-Reply-To: <543155@nixpkgs.nixlore.dev>
+References: <543155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543133
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543155#issuecomment-5013332689
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543155`
+Commit: `96cc6f414b6155963aeae9570cec625b270c161b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- ty
