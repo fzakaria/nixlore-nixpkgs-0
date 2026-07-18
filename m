@@ -1,15 +1,15 @@
-From: "ArikRahman" <ArikRahman@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jank: init at 0.1.0
-Date: Sat, 18 Jul 2026 21:03:49 +0000
-Message-ID: <543118.c5012916951@nixpkgs.nixlore.dev>
-In-Reply-To: <543118@nixpkgs.nixlore.dev>
-References: <543118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.18 -> 0.4.19
+Date: Sat, 18 Jul 2026 21:04:02 +0000
+Message-ID: <543158.merged.1784408642@nixpkgs.nixlore.dev>
+In-Reply-To: <543158@nixpkgs.nixlore.dev>
+References: <543158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543118#issuecomment-5012916951
-X-GitHub-Login: ArikRahman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543158
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's wrong with it?
+Merged into master as e7418421e42af13441959de80c882dd8ab50d900.
