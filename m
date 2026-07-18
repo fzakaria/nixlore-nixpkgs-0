@@ -1,29 +1,38 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] latexml-oxide: init at 0.7.6
-Date: Sat, 18 Jul 2026 20:22:29 +0000
-Message-ID: <543239.rc3609127903@nixpkgs.nixlore.dev>
-In-Reply-To: <543239.rc3609116300@nixpkgs.nixlore.dev>
-References: <543239@nixpkgs.nixlore.dev> <543239.rc3609116300@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 20:23:52 +0000
+Message-ID: <543239.rc3609130119@nixpkgs.nixlore.dev>
+In-Reply-To: <543239.patch.c0aa3eaf3959@nixpkgs.nixlore.dev>
+References: <543239@nixpkgs.nixlore.dev> <543239.patch.c0aa3eaf3959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#discussion_r3609127903
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#discussion_r3609130119
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/la/latexml-oxide/package.nix b/pkgs/by-name/la/latexml-oxide/package.nix
-> @@ -0,0 +1,68 @@
+> @@ -0,0 +1,66 @@
 > [...]
-> +    cargo run --release -- --init=plain.tex
-> +    cargo run --release -- --init=latex.ltx
-> +  '';
+> +    libxml2
+> +    libxslt
+> +  ];
 > +
-> +  postInstall = ''
-> +    install -d "$out"/share/latexml-oxide/resources/dumps
-> +    install -t "$out"/share/latexml-oxide/resources/dumps resources/dumps/*.txt
-> +  '';
+> +  # use kpsewhich in PATH instead of linking to libkpathsea, which Nixpkgs does not provide
+> +  env.KPATHSEA_SKIP_TOOLCHAIN_CHECK = 1;
+> +  # requires #![feature(thread_local)]
+> +  env.RUSTC_BOOTSTRAP = 1;
 
-> we can use this to make sure the resulting executable is at least _running_.
+```suggestion
+  env.RUSTC_BOOTSTRAP = 1;
+  # required for bindgen
+  env.LIBCLANG_PATH = "${lib.getLib libclang}/lib";
+```
+I got
+```
+ Unable to find libclang: "couldn't find any valid shared libraries matching: ['libclang.so', 'libclang-*.so', 'libclang.so.*', 'libclang-*.so.*'], set the `LIBCLANG_PATH` environment variable to a path where one of these files can be found (invalid: [])"
+```
+and it looks like some other Rust packages that use bindgen do the same thing (see [`pkgs.moxnotify`](https://github.com/NixOS/nixpkgs/blob/293d6abedf0478e681a4dfcfcb35b30fc796a32f/pkgs/by-name/mo/moxnotify/package.nix#L57)).
 
-Incidentally, the ~`postInstall`~ `postBuild` step runs the binaries. Is it ok if I ignore the cross compiling issue for the moment?
+Edit: Sorry, I just remembered that the `lib.getLib *package*` pattern is preferred to `*package*.lib`.
