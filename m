@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dimkauzh" <dimkauzh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.rfcat: disable for python >= 3.13
-Date: Sat, 18 Jul 2026 09:35:49 +0000
-Message-ID: <543171.rc3608099037@nixpkgs.nixlore.dev>
-In-Reply-To: <543171.patch.344f2c8189fd@nixpkgs.nixlore.dev>
-References: <543171@nixpkgs.nixlore.dev> <543171.patch.344f2c8189fd@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 09:37:07 +0000
+Message-ID: <543171.rc3608101126@nixpkgs.nixlore.dev>
+In-Reply-To: <543171.rc3608099037@nixpkgs.nixlore.dev>
+References: <543171@nixpkgs.nixlore.dev> <543171.rc3608099037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543171#discussion_r3608099037
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543171#discussion_r3608101126
+X-GitHub-Login: dimkauzh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      changelog = "https://github.com/atlas0fd00m/rfcat/releases/tag/v${version}";
 > +    broken = true;
 
-It would be nice to add a summary of PR body here to motivate this change for the future maintainers.
+> It would be nice to add a summary of PR body here to motivate this change for the future maintainers.
+
+Okidoki!
