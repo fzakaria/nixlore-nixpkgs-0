@@ -1,27 +1,15 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.61.0 -> 2.62.0
-Date: Sat, 18 Jul 2026 18:28:25 +0000
-Message-ID: <542449.c5012423206@nixpkgs.nixlore.dev>
-In-Reply-To: <542449@nixpkgs.nixlore.dev>
-References: <542449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-07-03 -> 0-unstable-2026-07-16
+Date: Sat, 18 Jul 2026 18:28:30 +0000
+Message-ID: <542464.merged.1784399310@nixpkgs.nixlore.dev>
+In-Reply-To: <542464@nixpkgs.nixlore.dev>
+References: <542464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542449#issuecomment-5012423206
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542464
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542449`
-Commit: `b4ac441b773702a96304e28b4e3b9cb4d3074018`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kimai
+Merged into master as b637c1b80ea46ab8bad7b9f739ad9603a6e7dc98.
