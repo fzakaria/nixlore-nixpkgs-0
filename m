@@ -1,59 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] mutter: 50.2 -> 50.3
-Date: Sat, 18 Jul 2026 22:13:06 +0000
-Message-ID: <543345.patch.b5f9ec601282@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pangomm_2_48: 2.56.1 -> 2.56.2
+Date: Sat, 18 Jul 2026 22:13:07 +0000
+Message-ID: <543345.patch.d43473666e61@nixpkgs.nixlore.dev>
 In-Reply-To: <543345@nixpkgs.nixlore.dev>
 References: <543345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543345/commits/b5f9ec6012825e2f4c3d25fa8cc14919496b1489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543345/commits/d43473666e6119e057b1d32262ac64b6f26bcfba
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/50.2...50.3
+https://gitlab.gnome.org/GNOME/pangomm/-/compare/2.56.1...2.56.2
 ---
- pkgs/by-name/mu/mutter/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/pangomm/2.48.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 88a35c0432be..7f905483147a 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -1,6 +1,5 @@
- {
-   fetchurl,
--  fetchpatch,
-   runCommand,
-   lib,
-   stdenv,
-@@ -73,7 +72,7 @@
+diff --git a/pkgs/development/libraries/pangomm/2.48.nix b/pkgs/development/libraries/pangomm/2.48.nix
+index 3cc2d8a93b28..e0b881b8277a 100644
+--- a/pkgs/development/libraries/pangomm/2.48.nix
++++ b/pkgs/development/libraries/pangomm/2.48.nix
+@@ -14,7 +14,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "50.2";
-+  version = "50.3";
+ stdenv.mkDerivation rec {
+   pname = "pangomm";
+-  version = "2.56.1";
++  version = "2.56.2";
  
    outputs = [
      "out"
-@@ -84,18 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-/ejfinRlAMUfHJJbUeV8PdhwByM771Yweegx9Tv6O1Y=";
-+    hash = "sha256-JWY/p6/JakwJJEiZDA2mZLfwTdjZ9eO5vitJixswPLQ=";
+     url = "mirror://gnome/sources/pangomm/${lib.versions.majorMinor version}/pangomm-${version}.tar.xz";
+-    hash = "sha256-U59apg6b3GuVW7RI4qYswUVidE32kCWAQPu3S/iFdV0=";
++    hash = "sha256-8emEyFqFtqDmFhY2ZSH1HdgoKgcrtF0VtQhHYrYvTA4=";
    };
  
--  patches = [
--    # mutter 50.2 spams logs, clutter_input_focus_set_cursor_location
--    # https://gitlab.gnome.org/GNOME/mutter/-/work_items/4840
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/f1570318ec3e9a38615eb91708bb71628ab8bcfd.patch";
--      hash = "sha256-73GI2DTgoEBUQGa7nTUIur/ZuDHgDu4SwjUWHBRCyuo=";
--    })
--  ];
--
-   mesonFlags = [
-     "-Degl_device=true"
-     "-Dinstalled_tests=false" # TODO: enable these
+   nativeBuildInputs = [
