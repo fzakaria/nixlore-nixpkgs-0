@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-mqtt-forwarder: 4.5.1 -> 4.6.0
-Date: Sat, 18 Jul 2026 13:41:06 +0000
-Message-ID: <542622.c5011472695@nixpkgs.nixlore.dev>
-In-Reply-To: <542622@nixpkgs.nixlore.dev>
-References: <542622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plyx: init at 0.2.2
+Date: Sat, 18 Jul 2026 13:44:31 +0000
+Message-ID: <542872.rc3608468760@nixpkgs.nixlore.dev>
+In-Reply-To: <542872.rc3604703904@nixpkgs.nixlore.dev>
+References: <542872@nixpkgs.nixlore.dev> <542872.rc3604703904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542622#issuecomment-5011472695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542872#discussion_r3608468760
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stv0g wants to merge this PR.
+> diff --git a/pkgs/by-name/pl/plyx/package.nix b/pkgs/by-name/pl/plyx/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "plyx";
+> +  version = "0.2.2";
+> +  src = fetchFromGitHub {
+> +    owner = "TheRedDeveloper";
+> +    repo = "plyx";
+> +    rev = "04d53da83294d91550929628eeb547b8722dab8a";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: stv0g is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: stv0g is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I've added upstream to tag their commits, and they have done so, so I'll simply replace this with something that fetches the tag.
