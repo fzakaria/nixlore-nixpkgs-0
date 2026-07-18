@@ -1,15 +1,24 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Sat, 18 Jul 2026 19:42:04 +0000
-Message-ID: <543303.c5012655025@nixpkgs.nixlore.dev>
-In-Reply-To: <543303@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chez-racket: fix eval on unsupported systems
+Date: Sat, 18 Jul 2026 19:42:40 +0000
+Message-ID: <543306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#issuecomment-5012655025
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-both issues are weird to me since i literally took https://github.com/NixOS/nixpkgs/blob/4e94c42362849610166bff285a6c81b9cd6abc0c/nixos/modules/services/networking/nftables.nix#L43-L45
+Bot-based backport to `release-26.05`, triggered by a label in #541203.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543306
+base-commit: 01b8588d2c0394131b26c42dd45da8668f7878d1
