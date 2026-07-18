@@ -1,17 +1,31 @@
-From: "goertzenator" <goertzenator@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Sat, 18 Jul 2026 16:28:48 +0000
-Message-ID: <537215.c5012011088@nixpkgs.nixlore.dev>
-In-Reply-To: <537215@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian-headless: init at 0.0.14
+Date: Sat, 18 Jul 2026 18:33:49 +0000
+Message-ID: <537074.rc3608942439@nixpkgs.nixlore.dev>
+In-Reply-To: <537074.rc3513000308@nixpkgs.nixlore.dev>
+References: <537074@nixpkgs.nixlore.dev> <537074.rc3513000308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5012011088
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537074#discussion_r3608942439
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some digging around... the Linux version attempts no self-update like Windows and others.  So I guess that's not even an option here.
+> diff --git a/pkgs/by-name/ob/obsidian-headless/package.nix b/pkgs/by-name/ob/obsidian-headless/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/lib/obsidian-headless
+> +    cp -r cli.js btime node_modules package.json $out/lib/obsidian-headless/
 
-Re Discord:  I see that host update is disabled, but there's still some module self-update mechanism at play.  I gave up trying to understand it.
+Ah,  according to the docs `prune --prod`[ removes packages](https://pnpm.io/cli/install)   listed under devDependencies in package.json, but there aren't any listed, so it wouldn't do anything, right? Wouldn't harm anything I guess, either.
+
+`--ignore-scripts` is already part of the [pnpmConfigHook](https://github.com/NixOS/nixpkgs/blob/9740540cc167ac0f511b99094a69a8dc3c32dcbd/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh#L90).
+
+Honestly don't know about `CI=true`
