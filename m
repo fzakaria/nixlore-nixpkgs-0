@@ -1,17 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.beets: 2.11.0 -> 2.12.0
-Date: Sat, 18 Jul 2026 02:54:21 +0000
-Message-ID: <542921.r4727467021@nixpkgs.nixlore.dev>
-In-Reply-To: <542921@nixpkgs.nixlore.dev>
-References: <542921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmd-server: use pnpm_11, fix fetchPnpmDeps pnpm locking, adopt
+Date: Sat, 18 Jul 2026 03:06:55 +0000
+Message-ID: <543040.r4727489305@nixpkgs.nixlore.dev>
+In-Reply-To: <543040@nixpkgs.nixlore.dev>
+References: <543040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542921#pullrequestreview-4727467021
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543040#pullrequestreview-4727489305
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
