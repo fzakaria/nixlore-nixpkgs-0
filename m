@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/immich: nvidia gpu not working
-Date: Sat, 18 Jul 2026 16:34:38 +0000
-Message-ID: <543096.c5012037067@nixpkgs.nixlore.dev>
-In-Reply-To: <543096@nixpkgs.nixlore.dev>
-References: <543096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nss_latest: 3.125 -> 3.126
+Date: Sat, 18 Jul 2026 16:42:05 +0000
+Message-ID: <543240.merged.1784392925@nixpkgs.nixlore.dev>
+In-Reply-To: <543240@nixpkgs.nixlore.dev>
+References: <543240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543096#issuecomment-5012037067
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543240
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try it tomorrow, thank you😀
+Merged into release-26.05 as 1ab52c082b41f3cadfd9d1e1180901c06d9e7876.
