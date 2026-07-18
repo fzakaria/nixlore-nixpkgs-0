@@ -1,20 +1,27 @@
-From: "srd424" <srd424@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi: 26.05 8.1.4087.48 undefined symbol: av_dynamic_hdr_smpte2094_app5_to_t35
-Date: Sat, 18 Jul 2026 18:07:18 +0000
-Message-ID: <542284.c5012352234@nixpkgs.nixlore.dev>
-In-Reply-To: <542284@nixpkgs.nixlore.dev>
-References: <542284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.61.0 -> 2.62.0
+Date: Sat, 18 Jul 2026 18:28:25 +0000
+Message-ID: <542449.c5012423206@nixpkgs.nixlore.dev>
+In-Reply-To: <542449@nixpkgs.nixlore.dev>
+References: <542449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542284#issuecomment-5012352234
-X-GitHub-Login: srd424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542449#issuecomment-5012423206
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think:
-- ~plain nixos-26.05 branch and `proprietaryCodecs = false` - fails with `/nix/store/5ipbfw8xqgyda7591h9kwr7rcv1x5n43-vivaldi-8.1.4087.48/bin/.vivaldi-wrapped: error while loading shared libraries: libffmpeg.so: cannot open shared object file: No such file or directory`~ [1]
-- [542467](https://github.com/NixOS/nixpkgs/pull/542467) and `proprietaryCodecs = false` - **works**
-- `proprietaryCodecs = true` fails with the original error in this bug report, regardless of whether [542467](https://github.com/NixOS/nixpkgs/pull/542467) is applied or not :(
+## `nixpkgs-review` result
 
-**Edit:** [1] - this seems to have gone away after #543292 ? Either that or something else was wrong locally. I am more and more confused.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542449`
+Commit: `b4ac441b773702a96304e28b4e3b9cb4d3074018`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kimai
