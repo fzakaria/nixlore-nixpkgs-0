@@ -1,47 +1,27 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 324 -> 325
-Date: Sat, 18 Jul 2026 00:01:33 +0000
-Message-ID: <543091.patch.0e70c1279d86@nixpkgs.nixlore.dev>
-In-Reply-To: <543091@nixpkgs.nixlore.dev>
-References: <543091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alot: 0.11 -> 0.12
+Date: Sat, 18 Jul 2026 00:02:28 +0000
+Message-ID: <543090.c5008658983@nixpkgs.nixlore.dev>
+In-Reply-To: <543090@nixpkgs.nixlore.dev>
+References: <543090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543091/commits/0e70c1279d86d56452a3ae01c5c0fdfec164b6c5
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543090#issuecomment-5008658983
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://diffoscope.org/news/diffoscope-325-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index ae45896fed38..6a55cf5a1eab 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -107,12 +107,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "324";
-+  version = "325";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-+OsGilo9bgNWbg/Jl6/CGAdLXlA8fzfh4HrIN1VMxOE=";
-+    hash = "sha256-z8mdVWYo/UHfNIQy/XSDYSMAytIwXk/R3FRm4IsikIc=";
-   };
- 
-   outputs = [
-@@ -141,7 +141,7 @@ python.pkgs.buildPythonApplication rec {
-   build-system = with python.pkgs; [ setuptools ];
- 
-   # Most of the non-Python dependencies here are optional command-line tools for various file-format parsers.
--  # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-+  # To help figuring out what's missing from the list, run: ./pkgs/by-name/di/diffoscope/list-missing-tools.sh
-   #
-   # Still missing these tools:
-   # Android-specific tools:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543090`
+Commit: `4e31eef320450491f1984dc8d747da838b15d4c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alot
