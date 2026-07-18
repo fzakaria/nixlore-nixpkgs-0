@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-26.05]: qpwgraph: 1.0.1 -> 1.0.3
-Date: Sat, 18 Jul 2026 13:03:55 +0000
-Message-ID: <543215.merged.1784379835@nixpkgs.nixlore.dev>
-In-Reply-To: <543215@nixpkgs.nixlore.dev>
-References: <543215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.212 -> 2.1.214
+Date: Sat, 18 Jul 2026 13:09:10 +0000
+Message-ID: <543159.merged.1784380150@nixpkgs.nixlore.dev>
+In-Reply-To: <543159@nixpkgs.nixlore.dev>
+References: <543159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543215
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543159
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e089ad675b86be9cb6b992a1cdc707cd6688d4ac.
+Merged into master as 55101f259aaebc916e8da16184829b00861a6c55.
