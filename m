@@ -1,15 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.2.0 -> 1.2.1
-Date: Sat, 18 Jul 2026 07:16:02 +0000
-Message-ID: <543119.c5010373060@nixpkgs.nixlore.dev>
-In-Reply-To: <543119@nixpkgs.nixlore.dev>
-References: <543119@nixpkgs.nixlore.dev>
+Subject: Re: nixos/run0: `enable = false` doesn't disable run0
+Date: Sat, 18 Jul 2026 07:16:16 +0000
+Message-ID: <543081.c5010373791@nixpkgs.nixlore.dev>
+In-Reply-To: <543081@nixpkgs.nixlore.dev>
+References: <543081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543119#issuecomment-5010373060
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543081#issuecomment-5010373791
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+iirc `systemd-run0` controls both `systemd-run` and `run0`
