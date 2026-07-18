@@ -1,27 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "thesleepyraven" <thesleepyraven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudflare-warp: 2026.3.846.0 -> 2026.6.836.0 (Darwin: 2026.6.822.0)
-Date: Sat, 18 Jul 2026 18:49:50 +0000
-Message-ID: <542553.rc3608967955@nixpkgs.nixlore.dev>
-In-Reply-To: <542553.patch.5207a59834f5@nixpkgs.nixlore.dev>
-References: <542553@nixpkgs.nixlore.dev> <542553.patch.5207a59834f5@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mycustomapplication
+Date: Sat, 18 Jul 2026 18:52:29 +0000
+Message-ID: <542550.c5012498725@nixpkgs.nixlore.dev>
+In-Reply-To: <542550@nixpkgs.nixlore.dev>
+References: <542550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542553#discussion_r3608967955
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542550#issuecomment-5012498725
+X-GitHub-Login: thesleepyraven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
-> @@ -135,44 +206,108 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      ''}
->    '';
-> 
->    doInstallCheck = stdenv.hostPlatform.isLinux;
-> 
-> -  # The Sparkle.framework in the upstream macOS package contains a broken symlink
-> -  # (XPCServices -> Versions/Current/XPCServices) where the target doesn't exist.
-> -  # This is present in the official installed app and doesn't affect functionality.
-
-was this fixed? if so, you should remove the `dontCheckForBrokenSymlinks`
+@geri1701 thanks for your suggestion. but you should have kept the pr open and let the core maintainers decide what should have been done. they wouldve merged it when needed and now it may be difficult to find it in open requests unless they also noted that the pr is closed by you. but if closing the pr when this is supposed to be deferred is part of code of operations that i may have skipped over, then i am sorry for this unnecessary suggestion but this is my opinion.
