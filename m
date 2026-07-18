@@ -1,48 +1,24 @@
-From: "Miroslav Valov" <91765698+mivalov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 9.10.0 -> 9.11.0
-Date: Sat, 18 Jul 2026 23:43:32 +0000
-Message-ID: <543356.patch.09117c21cc52@nixpkgs.nixlore.dev>
-In-Reply-To: <543356@nixpkgs.nixlore.dev>
-References: <543356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.{albucore,albumentations}: fix build
+Date: Sat, 18 Jul 2026 23:47:34 +0000
+Message-ID: <543357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543356/commits/09117c21cc52e81af38f60898737cad7cc91516b
-X-GitHub-Login: mivalov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v9.11.0
-https://github.com/kovidgoyal/calibre/blob/v9.11.0/Changelog.txt
-https://github.com/kovidgoyal/calibre/compare/v9.10.0...v9.11.0
----
- pkgs/by-name/ca/calibre/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #541212.
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index e02365cf7ef9..2b71eee9f958 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -40,11 +40,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "9.10.0";
-+  version = "9.11.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-U7iid8dm5sP7Xfsm+ikRn0oSm/j5qVS0I1qWPIowwwE=";
-+    hash = "sha256-UNQuOzLsURb2sd8JlTf0vsrza/7ez59YG3Q/Edi2yzY=";
-   };
- 
-   patches =
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (fetchpatch {
-         name = "0007-Hardening-Qt-code-${debian-tag}.patch";
-         url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
--        hash = "sha256-lKp/omNicSBiQUIK+6OOc8ysM6LImn5GxWhpXr4iX+U=";
-+        hash = "sha256-/xXkxFJNRnjH8RmXcotrPI6rZ+I1ENjikl1eLU0NEjQ=";
-       })
-     ]
-     ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543357
+base-commit: ad83408fd94406e28699da1647d264d8aad7eaff
