@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc966: bootstrap natively on riscv64-linux
-Date: Sat, 18 Jul 2026 08:39:47 +0000
-Message-ID: <541587.closed.1784363987@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 08:39:48 +0000
+Message-ID: <541587.reopened.1784363988@nixpkgs.nixlore.dev>
 In-Reply-To: <541587@nixpkgs.nixlore.dev>
 References: <541587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
