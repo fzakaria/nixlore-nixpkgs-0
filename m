@@ -1,52 +1,58 @@
 From: "Samiser" <github@me.samiser.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cutterPlugins.rz-ghidra: 0.8.0 -> 0.9.0
-Date: Sat, 18 Jul 2026 16:45:10 +0000
-Message-ID: <543269.patch.b36f050e5b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cutter: 2.4.1 -> 2.5.0
+Date: Sat, 18 Jul 2026 16:45:11 +0000
+Message-ID: <543269.patch.2622575c3da8@nixpkgs.nixlore.dev>
 In-Reply-To: <543269@nixpkgs.nixlore.dev>
 References: <543269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543269/commits/b36f050e5b516cb695c106f3a0d719d0fb27d97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543269/commits/2622575c3da8f4d6b50bcf987500ff5be5b84e6c
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires zlib for the Ghidra decompiler.
+Remove fix-shiboken6-type-index-case.patch, it's included upstream in 2.5.0.
 ---
- pkgs/by-name/ri/rizin/rz-ghidra.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/cu/cutter/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ri/rizin/rz-ghidra.nix b/pkgs/by-name/ri/rizin/rz-ghidra.nix
-index b37b81838643..f6386247fbc9 100644
---- a/pkgs/by-name/ri/rizin/rz-ghidra.nix
-+++ b/pkgs/by-name/ri/rizin/rz-ghidra.nix
-@@ -11,17 +11,18 @@
-   enableCutterPlugin ? true,
-   cutter,
-   qt6,
-+  zlib,
- }:
+diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
+index 3da5d1f86b02..4872bb232346 100644
+--- a/pkgs/by-name/cu/cutter/package.nix
++++ b/pkgs/by-name/cu/cutter/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   stdenv,
+   # for passthru.plugins
+   pkgs,
+@@ -19,24 +18,16 @@
+ let
+   cutter = stdenv.mkDerivation rec {
+     pname = "cutter";
+-    version = "2.4.1";
++    version = "2.5.0";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rz-ghidra";
--  version = "0.8.0";
-+  version = "0.9.0";
+     src = fetchFromGitHub {
+       owner = "rizinorg";
+       repo = "cutter";
+       rev = "v${version}";
+-      hash = "sha256-fNOznaFzWJ4Dve9U1+E4xPaznnyxae2jHNaBCdJzDyQ=";
++      hash = "sha256-dnVbtAp7TorPQx4qdK43L2pXMcnWvOYjhRC3MJBrAmM=";
+       fetchSubmodules = true;
+     };
  
-   src = fetchFromGitHub {
-     owner = "rizinorg";
-     repo = "rz-ghidra";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uI0EnuHAuyrXYKDijh5Tg/WcQ/5yyZnW3d5MMHZxnqA=";
-+    hash = "sha256-R9wPmt2WoK4wlTXb0JUX+0Fk8JQgGagb8vZQmjxLXn8=";
-     fetchSubmodules = true;
-   };
- 
-@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     openssl
-     pugixml
-     rizin
-+    zlib
-   ]
-   ++ lib.optionals enableCutterPlugin [
-     cutter
+-    patches = [
+-      (fetchpatch2 {
+-        name = "fix-shiboken6-type-index-case.patch";
+-        url = "https://github.com/rizinorg/cutter/commit/07fea9c772dc573588dc2e5771f0740ee1883738.patch?full_index=1";
+-        hash = "sha256-/C/s+Ui5F7MCxbzbChQ5Tv/oUHUQxXmk9xOnNI80xwQ=";
+-      })
+-    ];
+-
+     nativeBuildInputs = [
+       cmake
+       pkg-config
