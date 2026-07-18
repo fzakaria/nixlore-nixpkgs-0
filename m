@@ -1,37 +1,59 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] mm-common: 1.0.7 -> 1.0.8
-Date: Sat, 18 Jul 2026 22:13:05 +0000
-Message-ID: <543345.patch.bbe8ee46ae72@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] mutter: 50.2 -> 50.3
+Date: Sat, 18 Jul 2026 22:13:06 +0000
+Message-ID: <543345.patch.b5f9ec601282@nixpkgs.nixlore.dev>
 In-Reply-To: <543345@nixpkgs.nixlore.dev>
 References: <543345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543345/commits/bbe8ee46ae72372cffabf8d17d5a38822d6fdd45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543345/commits/b5f9ec6012825e2f4c3d25fa8cc14919496b1489
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mm-common/-/compare/1.0.7...1.0.8
+https://gitlab.gnome.org/GNOME/mutter/-/compare/50.2...50.3
 ---
- pkgs/by-name/mm/mm-common/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/mutter/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/mm/mm-common/package.nix b/pkgs/by-name/mm/mm-common/package.nix
-index 72e4d1427c04..b1f3765c829a 100644
---- a/pkgs/by-name/mm/mm-common/package.nix
-+++ b/pkgs/by-name/mm/mm-common/package.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index 88a35c0432be..7f905483147a 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -1,6 +1,5 @@
+ {
+   fetchurl,
+-  fetchpatch,
+   runCommand,
+   lib,
+   stdenv,
+@@ -73,7 +72,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "mm-common";
--  version = "1.0.7";
-+  version = "1.0.8";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mutter";
+-  version = "50.2";
++  version = "50.3";
+ 
+   outputs = [
+     "out"
+@@ -84,18 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mm-common/${lib.versions.majorMinor version}/mm-common-${version}.tar.xz";
--    sha256 = "SUq/zngUGCWbHp2IiMc69N5LbzvjbMddm6qLqg8qejk=";
-+    sha256 = "sYnuY26DnRLADavvrgmf1IirI1jewk0mR2HAEZULAqk=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/ejfinRlAMUfHJJbUeV8PdhwByM771Yweegx9Tv6O1Y=";
++    hash = "sha256-JWY/p6/JakwJJEiZDA2mZLfwTdjZ9eO5vitJixswPLQ=";
    };
  
-   strictDeps = true;
+-  patches = [
+-    # mutter 50.2 spams logs, clutter_input_focus_set_cursor_location
+-    # https://gitlab.gnome.org/GNOME/mutter/-/work_items/4840
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/f1570318ec3e9a38615eb91708bb71628ab8bcfd.patch";
+-      hash = "sha256-73GI2DTgoEBUQGa7nTUIur/ZuDHgDu4SwjUWHBRCyuo=";
+-    })
+-  ];
+-
+   mesonFlags = [
+     "-Degl_device=true"
+     "-Dinstalled_tests=false" # TODO: enable these
