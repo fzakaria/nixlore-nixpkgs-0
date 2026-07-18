@@ -1,32 +1,29 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash-clipboard: create symlinks, allow setting serviceArguments
-Date: Sat, 18 Jul 2026 13:54:17 +0000
-Message-ID: <542997.c5011512504@nixpkgs.nixlore.dev>
-In-Reply-To: <542997@nixpkgs.nixlore.dev>
-References: <542997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plyx: init at 0.2.2
+Date: Sat, 18 Jul 2026 13:56:49 +0000
+Message-ID: <542872.rc3608486979@nixpkgs.nixlore.dev>
+In-Reply-To: <542872.rc3604723204@nixpkgs.nixlore.dev>
+References: <542872@nixpkgs.nixlore.dev> <542872.rc3604723204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542997#issuecomment-5011512504
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542872#discussion_r3608486979
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pl/plyx/package.nix b/pkgs/by-name/pl/plyx/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  checkFlags = [
+> +    # Disable tests that require internet access, which is not available during builds.
+> +    "--skip=fonts::tests::test_download_lexend"
+> +  ];
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Not all target platforms support executing scripts?
 
-Command: `nixpkgs-review pr 542997`
-Commit: `d16f417901796e2055a8b21b4a246eebf23f0caa`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- stash-clipboard
+Yes, in case of cross compilation we can't execute the binary.
