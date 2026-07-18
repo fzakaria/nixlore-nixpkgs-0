@@ -1,49 +1,31 @@
-From: "outfoxxed" <outfoxxed@users.noreply.github.com>
+From: "outfoxxed" <outfoxxed@outfoxxed.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtdeclarative: avoid caching qml from store path symlinks
-Date: Sat, 18 Jul 2026 06:26:43 +0000
-Message-ID: <543135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtdeclarative: avoid caching qml from store path symlinks
+Date: Sat, 18 Jul 2026 06:26:44 +0000
+Message-ID: <543135.patch.b80cc82f3755@nixpkgs.nixlore.dev>
+In-Reply-To: <543135@nixpkgs.nixlore.dev>
+References: <543135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543135/commits/b80cc82f3755f834caca1da6bd0b02c4b6c4d93c
 X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes #541178, stops caching store paths through symlinks.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543135
-base-commit: c1bc2da54535e1985d3137b4de5e5ec80a6ce01e
+ .../qt-6/modules/qtdeclarative/dont-cache-nix-store-paths.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/dont-cache-nix-store-paths.patch b/pkgs/development/libraries/qt-6/modules/qtdeclarative/dont-cache-nix-store-paths.patch
+index ef5d108db10c..cf363bdec4dd 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/dont-cache-nix-store-paths.patch
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/dont-cache-nix-store-paths.patch
+@@ -4,7 +4,7 @@
+          return false;
+      }
+  
+-+    if (unitUrl.path().startsWith(QStringLiteral("@nixStore@"))) {
+++    if (QFileInfo(unitUrl.path()).canonicalFilePath().startsWith(QStringLiteral("@nixStore@"))) {
+ +        // We don't store bytecode for bare QML files in the nix store as the
+ +        // paths will change every time the application updates, filling caches
+ +        // endlessly with junk.
