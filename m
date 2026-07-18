@@ -1,64 +1,151 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Tyce Herrman" <Tyce.Herrman@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlx: 0.31.2 -> 0.32.0
-Date: Sat, 18 Jul 2026 15:57:24 +0000
-Message-ID: <543261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlx: 0.31.2 -> 0.32.0
+Date: Sat, 18 Jul 2026 15:57:25 +0000
+Message-ID: <543261.patch.33762cf880b0@nixpkgs.nixlore.dev>
+In-Reply-To: <543261@nixpkgs.nixlore.dev>
+References: <543261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543261/commits/33762cf880b0a3523424e37e91953aee8206a235
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `python3Packages.mlx` to 0.32.0.
+Point MLX CMake at nanobind.src with FETCHCONTENT_SOURCE_DIR_NANOBIND instead of carrying a stale source patch.
 
-MLX 0.32.0 expects nanobind 2.13.0, now available on `master` after #541843. Its CMake `FetchContent` block changed enough that the existing `dont-fetch-nanobind.patch` no longer applies. Instead of carrying another fragile textual patch, this points CMake at nixpkgs' nanobind source with `FETCHCONTENT_SOURCE_DIR_NANOBIND`.
+Remove the unused Darwin patch; MLX_BUILD_METAL=false skips that path.
 
-The old Darwin patch is removed as well; the derivation already sets `MLX_BUILD_METAL=false`, so that patched Metal path is not used by this source build.
-
-Changelog: https://github.com/ml-explore/mlx/releases/tag/v0.32.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Additional checks run:
-
-- [x] `git diff --check`
-- [x] `nix eval --impure --raw --expr 'let pkgs = import ./. {}; in pkgs.python3Packages.mlx.version'` -> `0.32.0`
-- [x] `nix eval --impure --raw --expr 'let pkgs = import ./. {}; in pkgs.python3Packages.nanobind.version'` -> `2.13.0`
-- [x] `nix build --impure --no-link .#legacyPackages.x86_64-linux.python3Packages.mlx --dry-run`
-
-A local `aarch64-darwin` MLX source build got past patching/configure/compile and then failed during wheel install with `ffi_trampoline_table_alloc_block_invoke`, which appears to be the broader Darwin/libffi issue tracked in #541367 rather than the update-bot patch failure addressed here.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543261
-base-commit: 781b33addf8458a563730449bc3810758f6df6f9
+ .../mlx/darwin-build-fixes.patch              | 16 ----------------
+ .../python-modules/mlx/default.nix            | 18 +++---------------
+ .../mlx/dont-fetch-nanobind.patch             | 19 -------------------
+ 3 files changed, 3 insertions(+), 50 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mlx/darwin-build-fixes.patch
+ delete mode 100644 pkgs/development/python-modules/mlx/dont-fetch-nanobind.patch
+
+diff --git a/pkgs/development/python-modules/mlx/darwin-build-fixes.patch b/pkgs/development/python-modules/mlx/darwin-build-fixes.patch
+deleted file mode 100644
+index e25e6da7d070..000000000000
+--- a/pkgs/development/python-modules/mlx/darwin-build-fixes.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index ab8aea44..9e1b06f4 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -100,10 +100,7 @@ elseif(MLX_BUILD_METAL)
+-   endif()
+- 
+-   # Throw an error if xcrun not found
+--  execute_process(
+--    COMMAND zsh "-c" "/usr/bin/xcrun -sdk macosx --show-sdk-version"
+--    OUTPUT_VARIABLE MACOS_SDK_VERSION
+--    OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+-+  set(MACOS_SDK_VERSION @sdkVersion@)
+- 
+-   if(${MACOS_SDK_VERSION} LESS 14.0)
+-     message(
+diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+index b70ed7de68e8..b21b0223778f 100644
+--- a/pkgs/development/python-modules/mlx/default.nix
++++ b/pkgs/development/python-modules/mlx/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  replaceVars,
+   nanobind,
+ 
+   # build-system
+@@ -12,7 +11,6 @@
+   typing-extensions,
+ 
+   # buildInputs
+-  apple-sdk,
+   fmt,
+   nlohmann_json,
+   # linux-only
+@@ -20,7 +18,6 @@
+ 
+   # tests
+   numpy,
+-  psutil,
+   pytestCheckHook,
+   python,
+   runCommand,
+@@ -42,7 +39,7 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "mlx";
+-  version = "0.31.2";
++  version = "0.32.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -50,18 +47,12 @@ buildPythonPackage (finalAttrs: {
+     owner = "ml-explore";
+     repo = "mlx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0Oxacz61WGWZrpWw+fMQjEQfwOx1l1L2d0kWl54/LrQ=";
++    hash = "sha256-yHpTyRf9FOPbdyDWSM7b6VC72STnUpgCMLbDxLbdaqs=";
+   };
+ 
+   patches = [
+     # Use nix packages instead of fetching their sources
+-    ./dont-fetch-nanobind.patch
+     ./dont-fetch-json.patch
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    (replaceVars ./darwin-build-fixes.patch {
+-      sdkVersion = apple-sdk.version;
+-    })
+   ];
+ 
+   postPatch = ''
+@@ -92,10 +83,8 @@ buildPythonPackage (finalAttrs: {
+         (lib.cmakeBool "MLX_BUILD_METAL" false)
+         (lib.cmakeBool "USE_SYSTEM_FMT" true)
+         (lib.cmakeOptionType "filepath" "FETCHCONTENT_SOURCE_DIR_GGUFLIB" "${gguf-tools}")
++        (lib.cmakeOptionType "filepath" "FETCHCONTENT_SOURCE_DIR_NANOBIND" "${nanobind.src}")
+         (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-I${lib.getDev nlohmann_json}/include/nlohmann")
+-
+-        # Cmake cannot find nanobind-config.cmake by itself
+-        (lib.cmakeFeature "nanobind_DIR" "${nanobind}/${python.sitePackages}/nanobind/cmake")
+       ]
+       ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+         (lib.cmakeBool "MLX_ENABLE_X64_MAC" true)
+@@ -122,7 +111,6 @@ buildPythonPackage (finalAttrs: {
+   # Run the mlx Python test suite.
+   nativeCheckInputs = [
+     numpy
+-    psutil
+     pytestCheckHook
+   ];
+ 
+diff --git a/pkgs/development/python-modules/mlx/dont-fetch-nanobind.patch b/pkgs/development/python-modules/mlx/dont-fetch-nanobind.patch
+deleted file mode 100644
+index c9822ae1e2c7..000000000000
+--- a/pkgs/development/python-modules/mlx/dont-fetch-nanobind.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index a2395d02..6d24df02 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -354,13 +354,7 @@ if(MLX_BUILD_PYTHON_BINDINGS)
+-     Python 3.10
+-     COMPONENTS Interpreter Development.Module
+-     REQUIRED)
+--  FetchContent_Declare(
+--    nanobind
+--    GIT_REPOSITORY https://github.com/wjakob/nanobind.git
+--    GIT_TAG v2.12.0
+--    GIT_SHALLOW TRUE
+--    EXCLUDE_FROM_ALL)
+--  FetchContent_MakeAvailable(nanobind)
+-+  find_package(nanobind CONFIG REQUIRED)
+-   add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/python/src)
+- endif()
+- 
