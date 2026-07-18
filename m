@@ -1,54 +1,22 @@
-From: "Samiser" <github@me.samiser.xyz>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "watchexec: fix build on darwin by linking with lld"
-Date: Sat, 18 Jul 2026 19:02:01 +0000
-Message-ID: <543296.patch.4a1084b09705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: fix darwin build with lld + revert
+Date: Sat, 18 Jul 2026 19:02:21 +0000
+Message-ID: <543296.r4729107249@nixpkgs.nixlore.dev>
 In-Reply-To: <543296@nixpkgs.nixlore.dev>
 References: <543296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543296/commits/4a1084b09705bbb8de098a60f49e3f0612b68b5e
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543296#pullrequestreview-4729107249
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1f17084b7b2ceeb823f75f6f43e41cda57d09694.
----
- pkgs/by-name/wa/watchexec/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/wa/watchexec/package.nix b/pkgs/by-name/wa/watchexec/package.nix
-index 784dfe8f14a5..0bf91b22f52a 100644
---- a/pkgs/by-name/wa/watchexec/package.nix
-+++ b/pkgs/by-name/wa/watchexec/package.nix
-@@ -4,7 +4,6 @@
-   rustPlatform,
-   fetchFromGitHub,
-   installShellFiles,
--  llvmPackages,
-   nix-update-script,
- }:
- 
-@@ -21,21 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-ZwF5nNI2ESwgaH129MhcJPlhtmxqwhhQ9W49u9bilRk=";
- 
--  nativeBuildInputs = [
--    installShellFiles
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # TODO: Remove once #536365 reaches this branch
--    llvmPackages.lld
--  ];
-+  nativeBuildInputs = [ installShellFiles ];
- 
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-     NIX_LDFLAGS = toString [
-       "-framework"
-       "AppKit"
-     ];
--    # TODO: Remove once #536365 reaches this branch
--    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-   };
- 
-   checkFlags = [
+The PR's base branch is set to `staging-next`, but 9 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 1957116e72f9923508bcb53d7a68a84707fb5238 91515356d2cfa2dda2f7cba8cac960fb17df631f
+  git push --force-with-lease
+  ```
