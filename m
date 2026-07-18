@@ -1,28 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use absolute path in thumbnailer files
-Date: Fri, 17 Jul 2026 11:17:36 +0000
-Message-ID: <480060.c5002663179@nixpkgs.nixlore.dev>
-In-Reply-To: <480060@nixpkgs.nixlore.dev>
-References: <480060@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fetchedMavenDeps
+Date: Sat, 18 Jul 2026 15:48:50 +0000
+Message-ID: <480108.c5011881273@nixpkgs.nixlore.dev>
+In-Reply-To: <480108@nixpkgs.nixlore.dev>
+References: <480108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480060#issuecomment-5002663179
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480108#issuecomment-5011881273
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall Sorry for causing problems. It seems `freecad` does not need patching anymore, so the relevant part should be removed (https://github.com/NixOS/nixpkgs/pull/542809).
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I checked Hydra for the logs of all the packages changed by this PR and only these 3 are currently failing:
-- `dia`
-- `f3d`
-- `freecad`
-
-Checking the last successful builds for these confirmed that:
-- `dia` (https://hydra.nixos.org/build/332938198)
-- `f3d` (https://hydra.nixos.org/build/334275641)
-
-still require patching. So `freecad` seems to be the only package broken by this PR.
-
-I also found that `ffmpegthumbnailer` still requires patching (https://github.com/NixOS/nixpkgs/pull/542910).
+https://discourse.nixos.org/t/maven-hash-mismatch-between-nix-build-and-nixpkgs-review/79025/4
