@@ -1,79 +1,63 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: wechat
-Date: Sat, 18 Jul 2026 03:55:04 +0000
-Message-ID: <543114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: stop OCR after matching text
+Date: Sat, 18 Jul 2026 04:04:23 +0000
+Message-ID: <543115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543114
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543115
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+wait_for_text() currently waits for every OCR variant before checking
+whether any matches. A slow processed variant can therefore block a test
+even when raw OCR already found the text.
 
-- Unstable (26.11)
+Refactor OCR execution into a cancellable result stream while retaining
+the existing list-returning helper. This allows to consume variant
+results as they complete, bailing out on the first match.
 
-### Steps to reproduce
+Additionally, a screenshot can be taken before a UI update is rendered,
+so also race raw OCR from fresh screenshots after 1, 2, and 4 seconds.
+Cancellation interrupts the backoff waits and active OCR subprocesses.
 
-`NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs#wechat`
+In my testing, firefox_decrypt's QEMU test script fell from 462.26 to
+25.16 seconds (18.4x faster). Its quit-dialog wait fell from 426.53 to
+1.18 seconds (361x faster).
 
+## Things done
 
-This should reproduce build failure as well but my flake registry is pinned to an older version:
-`NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#wechat`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-error: hash mismatch in fixed-output derivation '/nix/store/k1y8qq1x1kbh231kkkdb087idd5q3mg1-WeChatLinux_x86_64.AppImage.drv':
-         specified: sha256-XxAvFnlljqurGPDgRr+DnuCKbdVvgXBPh02DLHY3Oz8=
-            got:    sha256-+r5Ebu40GVGG2m2lmCFQ/JkiDsN/u7XEtnLrB98602w=
-```
-
-### Additional context
-
-Maybe related to #472412?
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.3, NixOS, 26.11 (Zokor), 26.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Determinate Nix 3.21.5) 2.34.8`
- - nixpkgs: `/nix/store/ifpab9hxqmk2biwy594da8ipxzsp3y4s-source`
-
-### Notify maintainers
-
-@Prince213
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/543114
+GitHub: https://github.com/NixOS/nixpkgs/pull/543115
+base-commit: 7231e891d9d1a41fb30a0a57d6a57d47b41cf621
