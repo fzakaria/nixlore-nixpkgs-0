@@ -1,15 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nixos/nspawn-container: hash name, remove assertion (#539117)
-Date: Sat, 18 Jul 2026 17:07:14 +0000
-Message-ID: <543276.patch.2a4e1762f575@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] openssh: 10.3p1 -> 10.4p1
+Date: Sat, 18 Jul 2026 17:07:15 +0000
+Message-ID: <543276.patch.fe385d83f2c4@nixpkgs.nixlore.dev>
 In-Reply-To: <543276@nixpkgs.nixlore.dev>
 References: <543276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/2a4e1762f575f2d13c5a5ac29ee7142b8126b6bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543276/commits/fe385d83f2c4d5c5f5a4d7f2c858d6aba585a31d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2a4e1762f575f2d13c5a5ac29ee7142b8126b6bc is a merge and has no patch of its own.]
+---
+ pkgs/tools/networking/openssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index f8f82a93a828..25b2bc331b9d 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -14,11 +14,11 @@ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "10.3p1";
++    version = "10.4p1";
+ 
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-VmgqNruS3PS08Bb9jsjnQFm3mo3iXBXWcNcx59GORfQ=";
++      hash = "sha256-72Am3SrqjVYFljjV0yYpAsiSzrqfiDlYNeDQbT+2Mjg=";
+     };
+ 
+     extraPatches = [
