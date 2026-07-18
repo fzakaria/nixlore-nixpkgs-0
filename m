@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnat13: fix build on darwin
-Date: Sat, 18 Jul 2026 05:02:23 +0000
-Message-ID: <542352.merged.1784350943@nixpkgs.nixlore.dev>
-In-Reply-To: <542352@nixpkgs.nixlore.dev>
-References: <542352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy: use setuptools_80 at runtime
+Date: Sat, 18 Jul 2026 06:54:25 +0000
+Message-ID: <542501.c5010309644@nixpkgs.nixlore.dev>
+In-Reply-To: <542501@nixpkgs.nixlore.dev>
+References: <542501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542352
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542501#issuecomment-5010309644
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4c9e7ea7ad6b1501196ed507b029c471a633e5d8.
+> LGTM. v4.0.0, which is out, removes the runtime dependency altogether. Is there a reason we're still on v3.x?
+
+Aside from complexity, no, updating to v4 that wouldn't be a small fast fix. Think I can do this in separate PR, but I think that should not block this fix.
