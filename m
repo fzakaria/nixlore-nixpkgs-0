@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian-headless: init at 0.0.14
-Date: Sat, 18 Jul 2026 16:23:25 +0000
-Message-ID: <537074.rc3608728871@nixpkgs.nixlore.dev>
-In-Reply-To: <537074.rc3513000308@nixpkgs.nixlore.dev>
-References: <537074@nixpkgs.nixlore.dev> <537074.rc3513000308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
+Date: Sat, 18 Jul 2026 16:28:48 +0000
+Message-ID: <537215.c5012011088@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537074#discussion_r3608728871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5012011088
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/obsidian-headless/package.nix b/pkgs/by-name/ob/obsidian-headless/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/lib/obsidian-headless
-> +    cp -r cli.js btime node_modules package.json $out/lib/obsidian-headless/
+I did some digging around... the Linux version attempts no self-update like Windows and others.  So I guess that's not even an option here.
 
-I was more after ``CI=true pnpm --ignore-scripts --prod prune`` or similar.
+Re Discord:  I see that host update is disabled, but there's still some module self-update mechanism at play.  I gave up trying to understand it.
