@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jsqu4re" <jsqu4re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitizen: 4.13.9 -> 4.16.4
-Date: Sat, 18 Jul 2026 16:53:18 +0000
-Message-ID: <539725.merged.1784393598@nixpkgs.nixlore.dev>
-In-Reply-To: <539725@nixpkgs.nixlore.dev>
-References: <539725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
+Date: Sat, 18 Jul 2026 19:59:27 +0000
+Message-ID: <539946.rc3609093010@nixpkgs.nixlore.dev>
+In-Reply-To: <539946.rc3608745873@nixpkgs.nixlore.dev>
+References: <539946@nixpkgs.nixlore.dev> <539946.rc3608745873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539725
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#discussion_r3609093010
+X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3df6fd2139d5e0abd43196b733e4afcfc72694.
+> diff --git a/pkgs/by-name/wt/wtp/package.nix b/pkgs/by-name/wt/wtp/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  subPackages = [ "cmd/wtp" ];
+> +  __structuredAttrs = true;
+> +
+> +  nativeCheckInputs = [ gitMinimal ];
+> +
+> +  preCheck = ''
+> +    if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+
+Done :)
