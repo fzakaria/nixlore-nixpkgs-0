@@ -1,30 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313.pkgs.signalbot: init at 0.19.1
-Date: Thu, 09 Jul 2026 14:38:02 +0000
-Message-ID: <444104.rc3552461480@nixpkgs.nixlore.dev>
-In-Reply-To: <444104.patch.d845aacef9ba@nixpkgs.nixlore.dev>
-References: <444104@nixpkgs.nixlore.dev> <444104.patch.d845aacef9ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdvd: init at 0-unstable-2026-09-19
+Date: Sat, 18 Jul 2026 19:41:41 +0000
+Message-ID: <444436.rc3609062959@nixpkgs.nixlore.dev>
+In-Reply-To: <444436.rc2384407063@nixpkgs.nixlore.dev>
+References: <444436@nixpkgs.nixlore.dev> <444436.rc2384407063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444104#discussion_r3552461480
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444436#discussion_r3609062959
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/signalbot/default.nix b/pkgs/development/python-modules/signalbot/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/cd/cdvd/package.nix b/pkgs/by-name/cd/cdvd/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  websockets,
-> +  pydantic,
-> +  packaging,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "signalbot";
-> +  version = "0.19.1";
-> +  format = "pyproject";
+> +  buildInputs = [ ncurses ];
+> +
+> +  nativeBuildInputs = [ tinyxxd ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D dvd $out/bin/${finalAttrs.meta.mainProgram}
 
-```suggestion
-  pyproject = true;
-```
-Is preferred
+Let's patch the makefile then.
