@@ -1,15 +1,15 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/discourse: discourse-assets-2026.1.4 build fails with "mini_racer_extension.so: undefined symbol: _ZN6icu_788ByteSink15GetAppendBufferEiiPciPi"
-Date: Fri, 17 Jul 2026 20:04:27 +0000
-Message-ID: <538128.closed.1784318667@nixpkgs.nixlore.dev>
-In-Reply-To: <538128@nixpkgs.nixlore.dev>
-References: <538128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove happy-river
+Date: Sat, 18 Jul 2026 03:19:52 +0000
+Message-ID: <538233.c5009696657@nixpkgs.nixlore.dev>
+In-Reply-To: <538233@nixpkgs.nixlore.dev>
+References: <538233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538128
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538233#issuecomment-5009696657
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+They commented in April of this year: https://github.com/NixOS/nixpkgs/pull/416192#issuecomment-4276613436
