@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] astro-language-server: 2.6.10 -> 2.6.11
-Date: Sat, 18 Jul 2026 08:51:55 +0000
-Message-ID: <540588.c5010651775@nixpkgs.nixlore.dev>
-In-Reply-To: <540588@nixpkgs.nixlore.dev>
-References: <540588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.{langchain,langgraph}: updates
+Date: Sat, 18 Jul 2026 10:52:59 +0000
+Message-ID: <540836.r4728350379@nixpkgs.nixlore.dev>
+In-Reply-To: <540836@nixpkgs.nixlore.dev>
+References: <540836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540588#issuecomment-5010651775
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540836#pullrequestreview-4728350379
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like aarch64-darwin platform regressed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
