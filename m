@@ -1,19 +1,27 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
-Date: Sat, 18 Jul 2026 17:26:57 +0000
-Message-ID: <532402.c5012219235@nixpkgs.nixlore.dev>
-In-Reply-To: <532402@nixpkgs.nixlore.dev>
-References: <532402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pod2mdoc: modernize
+Date: Sat, 18 Jul 2026 18:36:19 +0000
+Message-ID: <532131.c5012448775@nixpkgs.nixlore.dev>
+In-Reply-To: <532131@nixpkgs.nixlore.dev>
+References: <532131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402#issuecomment-5012219235
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532131#issuecomment-5012448775
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Downgraded to latest version that is used by szurubooru, only package using this.
-> 
-> https://github.com/rr-/szurubooru/blob/master/server/requirements.txt#L14 does not say this
+## `nixpkgs-review` result
 
-Besides the point, maubot currently uses SQLAlchemy as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532131`
+Commit: `5144ab1b8119fc19a40b467da05083d6b8f1ae8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pod2mdoc
