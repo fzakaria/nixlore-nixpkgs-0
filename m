@@ -1,42 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "inschrift-spruch-raum" <inschrift-spruch-raum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writefreely: 0.16.0 -> 0.17.0
-Date: Sat, 18 Jul 2026 03:46:49 +0000
-Message-ID: <543109.patch.7acc0de55cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <543109@nixpkgs.nixlore.dev>
-References: <543109@nixpkgs.nixlore.dev>
+Subject: mesa:Provide NixOS-WSL support for mesa.
+Date: Sat, 18 Jul 2026 03:47:18 +0000
+Message-ID: <543110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543109/commits/7acc0de55cd5efb2ccc831e4cd1e41dcbb71a0fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543110
+X-GitHub-Login: inschrift-spruch-raum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/writefreely/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/wr/writefreely/package.nix b/pkgs/by-name/wr/writefreely/package.nix
-index 3f6f39f36f8f..6ba5b9a8a2f7 100644
---- a/pkgs/by-name/wr/writefreely/package.nix
-+++ b/pkgs/by-name/wr/writefreely/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "writefreely";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "writefreely";
-     repo = "writefreely";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-VM5TkQAohxGmtbQs9ZWxCqF4kJ/9wtihz+p1twd+W9E=";
-+    sha256 = "sha256-sGCOFydegbD7m9OXNv3xsWFHy6kSZrIikGpci9y5nAw=";
-   };
- 
--  vendorHash = "sha256-5X+EYV1RFbzB26gi7IYcNpWtNlkTaK2SnDxYJL1AlaA=";
-+  vendorHash = "sha256-e9usNyJHwmRNMjovhuL7Z4Ll7f58DgA1v1/hfJTZ4pg=";
- 
-   ldflags = [
-     "-s"
+- Unstable (26.11)
+
+### Describe the bug
+
+NixOS-WSL has been unable to use hardware acceleration properly all along.
+https://github.com/nix-community/NixOS-WSL/issues/454
+
+After community investigation, @songpola compiled the following report:
+https://github.com/songpola/debug-nixos-amd-gpu-accel
+
+### Steps to reproduce
+
+vulkaninfo --summary
+
+### Expected behaviour
+
+The GPU should be visible, not just llvmpipe.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+In https://github.com/songpola/debug-nixos-amd-gpu-accel#the-dependency-chain
+
+Loading libssl.so by libd3d12core.so and amdxc64.so is the task of NixOS-WSL, while loading libd3d12.so by libvulkan_dzn.so requires upstream assistance.
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.33.2-microsoft-standard-WSL2, NixOS, 26.11 (Zokor), 26.11.20260715.753cc8a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos, nixos-wsl, nixpkgs"`
+ - nixpkgs: `/nix/store/7hlsbdxjq2mgczhlipabzn52sarzx0yd-source`
+
+### Notify maintainers
+
+@K900 @vcunat 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/543110
