@@ -1,17 +1,15 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/style.css: add dark mode to sidebar
-Date: Sat, 18 Jul 2026 10:12:51 +0000
-Message-ID: <543184.rc3608153143@nixpkgs.nixlore.dev>
-In-Reply-To: <543184.patch.a98c685b182f@nixpkgs.nixlore.dev>
-References: <543184@nixpkgs.nixlore.dev> <543184.patch.a98c685b182f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.32.0 -> 0.32.1
+Date: Sat, 18 Jul 2026 10:13:21 +0000
+Message-ID: <543056.merged.1784369601@nixpkgs.nixlore.dev>
+In-Reply-To: <543056@nixpkgs.nixlore.dev>
+References: <543056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543184#discussion_r3608153143
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543056
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/style.css b/doc/style.css
-
-This needs to be turned to darkmode aswell.
+Merged into master as 977f0425d78271982f78dff929f9c3077217b6a3.
