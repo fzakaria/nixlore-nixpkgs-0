@@ -1,25 +1,16 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: =?utf-8?q?Dawid_Ci=C4=99=C5=BCarkiewicz?= <dpc@dpc.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: run Fish profile integration only in login shells
-Date: Sat, 18 Jul 2026 05:49:52 +0000
-Message-ID: <543129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: run Fish profile integration only in login shells
+Date: Sat, 18 Jul 2026 05:49:53 +0000
+Message-ID: <543129.patch.f5f349025ad8@nixpkgs.nixlore.dev>
+In-Reply-To: <543129@nixpkgs.nixlore.dev>
+References: <543129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543129/commits/f5f349025ad8455f2124488177e08f77877d1b30
 X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Hello. I had a misfortune of needing to install Flatpak and later noticed that opening a new tmux pane would sometimes print linker warnings such as:
-```text
-'g_io_module_load': .../gpaste-45.3/lib/libgpaste-2.so: undefined symbol: g_io_module_load
-Failed to load module: .../gpaste-45.3/lib/libgpaste-2.so
-```
-Might be in part caused by some sandboxing I'm doing, but it doesn't seem reasonable for that thing to insert itself into every shell invocation just to insert its desktop icons do XDG dirs somewhere (IIUC).
-
-I had clanker used to debug this and write a patch, but I'm a reasonable human being overseeing it.
-
-Opening as a draft not to forget, will drive it for a day to see if I haven't broke something.
 
 ### Summary
 
@@ -28,39 +19,45 @@ Restrict Flatpak's Fish profile integration to login shells. This prevents non-l
 ### Details
 
 Flatpak ships `profile/flatpak.fish` in its source tarball rather than nixpkgs, so add and apply a downstream patch. The patch documents that Fish sources vendor configuration for every process and guards the integration with `status is-login`; because the script only adjusts `XDG_DATA_DIRS`, descendant shells inherit the initialized value.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543129
-base-commit: e2a6999bbf6f09f08de023c7e2e922658d746ca4
+ pkgs/by-name/fl/flatpak/fish-login-shell.patch | 13 +++++++++++++
+ pkgs/by-name/fl/flatpak/package.nix            |  6 ++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flatpak/fish-login-shell.patch
+
+diff --git a/pkgs/by-name/fl/flatpak/fish-login-shell.patch b/pkgs/by-name/fl/flatpak/fish-login-shell.patch
+new file mode 100644
+index 000000000000..3961f30ec3a4
+--- /dev/null
++++ b/pkgs/by-name/fl/flatpak/fish-login-shell.patch
+@@ -0,0 +1,13 @@
++diff --git a/profile/flatpak.fish b/profile/flatpak.fish
++index ee15074b..9277bfc2 100644
++--- a/profile/flatpak.fish
+++++ b/profile/flatpak.fish
++@@ -1,4 +1,7 @@
++-if type -q flatpak
+++# Fish sources vendor configuration for every shell, including `fish -c`.
+++# Descendants inherit XDG_DATA_DIRS, so only initialize it in a login shell
+++# instead of invoking `flatpak --installations` for every Fish process.
+++if status is-login; and type -q flatpak
++     # Fast-path: skip spawning `flatpak --installations` when the canonical
++     # user installation's exports/share is already present in $XDG_DATA_DIRS.
++     set -x --path XDG_DATA_DIRS $XDG_DATA_DIRS
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index 54f07a4a6c8b..8935efb9a8b2 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -115,6 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/NixOS/nixpkgs/issues/53441
+     ./unset-env-vars.patch
+ 
++    # Flatpak installs flatpak.fish as vendor configuration, which Fish sources
++    # for every shell, including non-interactive `fish -c` processes. Restrict
++    # the integration to login shells: it only changes XDG_DATA_DIRS, which
++    # descendant shells inherit, and avoids repeatedly running Flatpak.
++    ./fish-login-shell.patch
++
+     # The icon validator needs to access the gdk-pixbuf loaders in the Nix store
+     # and cannot bind FHS paths since those are not available on NixOS.
+     finalAttrs.passthru.icon-validator-patch
