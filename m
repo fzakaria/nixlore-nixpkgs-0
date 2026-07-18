@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pod2mdoc: modernize
-Date: Sat, 18 Jul 2026 18:41:40 +0000
-Message-ID: <532131.merged.1784400100@nixpkgs.nixlore.dev>
-In-Reply-To: <532131@nixpkgs.nixlore.dev>
-References: <532131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xd: build with webui
+Date: Sat, 18 Jul 2026 19:19:21 +0000
+Message-ID: <532193.c5012584241@nixpkgs.nixlore.dev>
+In-Reply-To: <532193@nixpkgs.nixlore.dev>
+References: <532193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532131
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532193#issuecomment-5012584241
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee405030f14c89e414c2d8c8b1dbf0b9a47a7f70.
+yes, the webui is embedded
+https://github.com/majestrate/XD/blob/940575120b8136e75603c542bb046bf6f9f0a210/lib/rpc/assets/web.go#L11-L17
