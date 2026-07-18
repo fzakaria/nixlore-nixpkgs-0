@@ -1,31 +1,58 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pyskyqhub: modernize
-Date: Sat, 18 Jul 2026 22:04:03 +0000
-Message-ID: <543341.patch.30c32092dc09@nixpkgs.nixlore.dev>
-In-Reply-To: <543341@nixpkgs.nixlore.dev>
-References: <543341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Piper-tts 1.4.2->1.6.0 and add libpiper
+Date: Sat, 18 Jul 2026 22:06:09 +0000
+Message-ID: <543342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543341/commits/30c32092dc09e48d0a9c7ac525a356193e816dbc
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543342
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyskyqhub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pyskyqhub/default.nix b/pkgs/development/python-modules/pyskyqhub/default.nix
-index 596447041dda..a642f2b32947 100644
---- a/pkgs/development/python-modules/pyskyqhub/default.nix
-+++ b/pkgs/development/python-modules/pyskyqhub/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ aiohttp ];
-+  dependencies = [ aiohttp ];
- 
-   # Tests require physical hardware
-   doCheck = false;
+First commit
+- I have updated piper-tts to 1.6.0.
+- enabled the inbuilt tests
+- added a version test
+
+Second commit
+- added libpiper to $libpiper
+- enabled the inbuilt tests
+
+libpiper it going to be used in the next version of speechd.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543342
+base-commit: e9518a982afd402d4e3dc71c2d5449e80b76998a
