@@ -1,44 +1,50 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-seek: 0.1.0 -> 0.2.0
-Date: Sat, 18 Jul 2026 18:47:10 +0000
-Message-ID: <543291.c5012482744@nixpkgs.nixlore.dev>
-In-Reply-To: <543291@nixpkgs.nixlore.dev>
-References: <543291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm: 11.13.1 -> 11.15.0
+Date: Sat, 18 Jul 2026 18:48:18 +0000
+Message-ID: <543294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543291#issuecomment-5012482744
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543294
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/pnpm/pnpm/releases/tag/v11.14.0
+https://github.com/pnpm/pnpm/releases/tag/v11.15.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+## Things done
 
-Command: `nixpkgs-review pr 543291`
-Commit: [`7d8fa310aeed3ce62956a2f28c7a9b8ecabd01c1`](https://github.com/NixOS/nixpkgs/commit/7d8fa310aeed3ce62956a2f28c7a9b8ecabd01c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d8fa310aeed3ce62956a2f28c7a9b8ecabd01c1..pull/543291/head))
-Merge: [`a3d33601c30abc157a4ec0ea093848714b863ab7`](https://github.com/NixOS/nixpkgs/commit/a3d33601c30abc157a4ec0ea093848714b863ab7)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/29656221941/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-seek
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-seek
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cargo-seek
+GitHub: https://github.com/NixOS/nixpkgs/pull/543294
+base-commit: 2d7e2691712223f705ffe724258ecff65918b4bf
