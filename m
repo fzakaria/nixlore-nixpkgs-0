@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seanime: 3.9.1 -> 3.10.1
-Date: Sat, 18 Jul 2026 17:57:32 +0000
-Message-ID: <543280.c5012318166@nixpkgs.nixlore.dev>
-In-Reply-To: <543280@nixpkgs.nixlore.dev>
-References: <543280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.stanza: 1.13.0 -> 1.14.0
+Date: Sat, 18 Jul 2026 17:58:20 +0000
+Message-ID: <543274.c5012320707@nixpkgs.nixlore.dev>
+In-Reply-To: <543274@nixpkgs.nixlore.dev>
+References: <543274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543280#issuecomment-5012318166
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543274#issuecomment-5012320707
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thegu5 wants to merge this PR.
+Unfortunately, upstream introduced a breaking change:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thegu5 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thegu5 is a maintainer of all touched packages on the master branch.
+> Note: lemmatizer models from v1.13.0 are not compatible with v1.14.0. Please re-download or convert existing models. https://github.com/stanfordnlp/stanza/pull/1627
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+My understanding of the backport policy is that we need to backport manually:
+
+https://github.com/NixOS/nixpkgs/pull/543283
+
+(but I'd very much like to be wrong here)
