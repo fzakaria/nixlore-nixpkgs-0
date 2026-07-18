@@ -1,19 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyxel: 2.9.7 -> 2.9.8
-Date: Sat, 18 Jul 2026 08:32:22 +0000
-Message-ID: <542229.r4728149259@nixpkgs.nixlore.dev>
-In-Reply-To: <542229@nixpkgs.nixlore.dev>
-References: <542229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.0.2 -> 3.0.3
+Date: Sat, 18 Jul 2026 08:39:12 +0000
+Message-ID: <542289.c5010615551@nixpkgs.nixlore.dev>
+In-Reply-To: <542289@nixpkgs.nixlore.dev>
+References: <542289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542229#pullrequestreview-4728149259
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542289#issuecomment-5010615551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-542289-to-release-26.05 origin/release-26.05
+cd .worktree/backport-542289-to-release-26.05
+git switch --create backport-542289-to-release-26.05
+git cherry-pick -x 3e0bc9ea985af13ccc7804efc5dcc31657b4a0e3
+```
