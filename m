@@ -1,97 +1,64 @@
-From: "staticdev" <staticdev-support@proton.me>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloudPackages: add diagramming app
-Date: Sat, 18 Jul 2026 15:54:31 +0000
-Message-ID: <543260.patch.34154f1cf1e5@nixpkgs.nixlore.dev>
-In-Reply-To: <543260@nixpkgs.nixlore.dev>
-References: <543260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mlx: 0.31.2 -> 0.32.0
+Date: Sat, 18 Jul 2026 15:57:24 +0000
+Message-ID: <543261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543260/commits/34154f1cf1e516104119b238e8c1cb1a9f4c474d
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543261
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-5)
----
- pkgs/servers/nextcloud/packages/32.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/33.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/34.json             | 10 ++++++++++
- pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
- 4 files changed, 31 insertions(+)
+Updates `python3Packages.mlx` to 0.32.0.
 
-diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
-index 920cc3f6d1cd..9c3afac7e3b1 100644
---- a/pkgs/servers/nextcloud/packages/32.json
-+++ b/pkgs/servers/nextcloud/packages/32.json
-@@ -89,6 +89,16 @@
-       "agpl"
-     ]
-   },
-+  "drawio": {
-+    "hash": "sha256-CPwTRdS9pHNzIeLYSqSbY9nVUGqBT3awr9IlKng0baI=",
-+    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.1.2/drawio-v4.1.2.tar.gz",
-+    "version": "4.1.2",
-+    "description": "Integrates the diagrams.net diagram editor with Nextcloud. Users can create and edit .drawio diagrams and .dwb whiteboards directly within the Nextcloud file manager.\n\n**Features:**\n\n- Create and edit diagrams and whiteboards from the Nextcloud \"+\" menu\n- Click any .drawio or .dwb file to open the editor inline\n- Autosave with optimistic conflict detection\n- Inline diagram previews in Text, Collectives, Talk, Notes, and Deck\n- Supports public share links (read-only and editable)\n- Offline mode for privacy-sensitive deployments\n- Configurable editor URL for self-hosted diagrams.net instances",
-+    "homepage": "https://github.com/arnowelzel/drawio-nextcloud",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "end_to_end_encryption": {
-     "hash": "sha256-Tlv1zPWp8mLpZFrsxcbfqqro1tx5XGS+vgxrEYWe054=",
-     "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.18.3/end_to_end_encryption-v1.18.3.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
-index 0c8146f1a13a..fb38f293f2b8 100644
---- a/pkgs/servers/nextcloud/packages/33.json
-+++ b/pkgs/servers/nextcloud/packages/33.json
-@@ -89,6 +89,16 @@
-       "agpl"
-     ]
-   },
-+  "drawio": {
-+    "hash": "sha256-nVcO2V0zo7VdL/o8c6IRbiIqFnGBH7NdqL/eefQ/ip0=",
-+    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.3.0/drawio-v4.3.0.tar.gz",
-+    "version": "4.3.0",
-+    "description": "Integrates the diagrams.net diagram editor with Nextcloud. Users can create and edit .drawio diagrams and .dwb whiteboards directly within the Nextcloud file manager.\n\n**Features:**\n\n- Create and edit diagrams and whiteboards from the Nextcloud \"+\" menu\n- Click any .drawio or .dwb file to open the editor inline\n- Autosave with optimistic conflict detection\n- Inline diagram previews in Text, Collectives, Talk, Notes, and Deck\n- Supports public share links (read-only and editable)\n- Offline mode for privacy-sensitive deployments\n- Configurable editor URL for self-hosted diagrams.net instances",
-+    "homepage": "https://github.com/arnowelzel/drawio-nextcloud",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "end_to_end_encryption": {
-     "hash": "sha256-NfnIdc2Q8GgfgjqD8PeTS+O5vTWMBld+vCX/6ng/Im8=",
-     "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v2.2.1/end_to_end_encryption-v2.2.1.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/34.json b/pkgs/servers/nextcloud/packages/34.json
-index 98ee7bc73eb1..cd8ae39f661c 100644
---- a/pkgs/servers/nextcloud/packages/34.json
-+++ b/pkgs/servers/nextcloud/packages/34.json
-@@ -89,6 +89,16 @@
-       "agpl"
-     ]
-   },
-+  "drawio": {
-+    "hash": "sha256-nVcO2V0zo7VdL/o8c6IRbiIqFnGBH7NdqL/eefQ/ip0=",
-+    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.3.0/drawio-v4.3.0.tar.gz",
-+    "version": "4.3.0",
-+    "description": "Integrates the diagrams.net diagram editor with Nextcloud. Users can create and edit .drawio diagrams and .dwb whiteboards directly within the Nextcloud file manager.\n\n**Features:**\n\n- Create and edit diagrams and whiteboards from the Nextcloud \"+\" menu\n- Click any .drawio or .dwb file to open the editor inline\n- Autosave with optimistic conflict detection\n- Inline diagram previews in Text, Collectives, Talk, Notes, and Deck\n- Supports public share links (read-only and editable)\n- Offline mode for privacy-sensitive deployments\n- Configurable editor URL for self-hosted diagrams.net instances",
-+    "homepage": "https://github.com/arnowelzel/drawio-nextcloud",
-+    "licenses": [
-+      "agpl"
-+    ]
-+  },
-   "end_to_end_encryption": {
-     "hash": "sha256-NfnIdc2Q8GgfgjqD8PeTS+O5vTWMBld+vCX/6ng/Im8=",
-     "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v2.2.1/end_to_end_encryption-v2.2.1.tar.gz",
-diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-index cb451cbe40f5..af5d73fe8b4d 100644
---- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-+++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
-@@ -9,6 +9,7 @@
- , "cospend": "agpl3Plus"
- , "dav_push": "agpl3Plus"
- , "deck": "agpl3Plus"
-+, "drawio": "agpl3Plus"
- , "end_to_end_encryption": "agpl3Plus"
- , "files_automatedtagging" : "agpl3Plus"
- , "files_linkeditor": "agpl3Plus"
+MLX 0.32.0 expects nanobind 2.13.0, now available on `master` after #541843. Its CMake `FetchContent` block changed enough that the existing `dont-fetch-nanobind.patch` no longer applies. Instead of carrying another fragile textual patch, this points CMake at nixpkgs' nanobind source with `FETCHCONTENT_SOURCE_DIR_NANOBIND`.
+
+The old Darwin patch is removed as well; the derivation already sets `MLX_BUILD_METAL=false`, so that patched Metal path is not used by this source build.
+
+Changelog: https://github.com/ml-explore/mlx/releases/tag/v0.32.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Additional checks run:
+
+- [x] `git diff --check`
+- [x] `nix eval --impure --raw --expr 'let pkgs = import ./. {}; in pkgs.python3Packages.mlx.version'` -> `0.32.0`
+- [x] `nix eval --impure --raw --expr 'let pkgs = import ./. {}; in pkgs.python3Packages.nanobind.version'` -> `2.13.0`
+- [x] `nix build --impure --no-link .#legacyPackages.x86_64-linux.python3Packages.mlx --dry-run`
+
+A local `aarch64-darwin` MLX source build got past patching/configure/compile and then failed during wheel install with `ffi_trampoline_table_alloc_block_invoke`, which appears to be the broader Darwin/libffi issue tracked in #541367 rather than the update-bot patch failure addressed here.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543261
+base-commit: 781b33addf8458a563730449bc3810758f6df6f9
