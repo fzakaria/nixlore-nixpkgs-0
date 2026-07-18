@@ -1,15 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mas: add updateScript
-Date: Thu, 16 Jul 2026 17:36:22 +0000
-Message-ID: <509753.merged.1784223382@nixpkgs.nixlore.dev>
-In-Reply-To: <509753@nixpkgs.nixlore.dev>
-References: <509753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devShell interface
+Date: Sat, 18 Jul 2026 17:32:48 +0000
+Message-ID: <509697.c5012237436@nixpkgs.nixlore.dev>
+In-Reply-To: <509697@nixpkgs.nixlore.dev>
+References: <509697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509753
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#issuecomment-5012237436
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3214d90b87f3ceb41412caa2bd9842051304f33d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/making-nixpkgs-less-dependent-on-bash/76443/86
