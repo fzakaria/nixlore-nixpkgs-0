@@ -1,51 +1,19 @@
-From: "bepz" <bepz@bepz.dev>
+From: "j10ccc" <j10ccc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aigpy: use finalAttrs and dependencies
-Date: Sat, 18 Jul 2026 10:45:05 +0000
-Message-ID: <543190.patch.21e4b18a701f@nixpkgs.nixlore.dev>
-In-Reply-To: <543190@nixpkgs.nixlore.dev>
-References: <543190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonoscli: 0.3.3 -> 0.3.4
+Date: Sat, 18 Jul 2026 10:47:05 +0000
+Message-ID: <543107.r4728342289@nixpkgs.nixlore.dev>
+In-Reply-To: <543107@nixpkgs.nixlore.dev>
+References: <543107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543190/commits/21e4b18a701fc57306485f256ed8ebc3319766ea
-X-GitHub-Login: bepz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543107#pullrequestreview-4728342289
+X-GitHub-Login: j10ccc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aigpy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aigpy/default.nix b/pkgs/development/python-modules/aigpy/default.nix
-index 1edd7c40b371..f64620255bc9 100644
---- a/pkgs/development/python-modules/aigpy/default.nix
-+++ b/pkgs/development/python-modules/aigpy/default.nix
-@@ -11,19 +11,19 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aigpy";
-   version = "2022.7.8.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-1kQced6YdC/wvegqFVhZfej4+4aemGXvKysKjejP13w=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     mutagen
-     requests
-     colorama
-@@ -39,4 +39,4 @@ buildPythonPackage rec {
-     maintainers = [ lib.maintainers.misterio77 ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+Reviewed and tested. Diff is clean (only version + src hash). Independently verified the source hash matches. Built natively on aarch64-darwin (bot tested x86_64-linux) — unchanged vendorHash still valid, binary runs and reports 0.3.4 correctly. Upstream changes are bugfix + dep bumps only, no packaging changes needed.
+
+Reviewed-by: j10ccc <j10ccc@users.noreply.github.com>
