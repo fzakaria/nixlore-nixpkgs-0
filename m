@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.grafana_grafana: 4.40.1 -> 4.41.0
-Date: Sat, 18 Jul 2026 09:52:30 +0000
-Message-ID: <543179.patch.651d84852a91@nixpkgs.nixlore.dev>
-In-Reply-To: <543179@nixpkgs.nixlore.dev>
-References: <543179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.i3-py: migrate to pyproject, use finalAttrs, use hash attribute
+Date: Sat, 18 Jul 2026 09:52:48 +0000
+Message-ID: <543172.c5010819278@nixpkgs.nixlore.dev>
+In-Reply-To: <543172@nixpkgs.nixlore.dev>
+References: <543172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543179/commits/651d84852a915b20016eadc4d6a93aa8c5ac4fb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543172#issuecomment-5010819278
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0c2d87864f76..5bf775598082 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -481,11 +481,11 @@
-     "vendorHash": "sha256-N0AYv7XGmo7D1gcDGsmO9JoBGRiJWj10OZptWgO7NPs="
-   },
-   "grafana_grafana": {
--    "hash": "sha256-UE18qAYXDChi/uvTwUtSfBfS0izcLA+kBvSKm5pnx7A=",
-+    "hash": "sha256-ZZpk0I9MIiGpS354rER+HZNsB5S0U+fQaaCu5Lu5BL4=",
-     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
-     "owner": "grafana",
-     "repo": "terraform-provider-grafana",
--    "rev": "v4.40.1",
-+    "rev": "v4.41.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-AyVCuqbVPoEMgcDmJsyJDstYFkukoDq7iIkfbvlAiE0="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543172`
+Commit: [`e7f2d4132c36ffd4a58ce22957b19a2f67d36d85`](https://github.com/NixOS/nixpkgs/commit/e7f2d4132c36ffd4a58ce22957b19a2f67d36d85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7f2d4132c36ffd4a58ce22957b19a2f67d36d85..pull/543172/head))
+Merge: [`a600226d65888d047926baec1f0b212c3b9966f0`](https://github.com/NixOS/nixpkgs/commit/a600226d65888d047926baec1f0b212c3b9966f0)
+
+Triggered by @bepz (862532)
+Logs: https://github.com/bepz/nixpkgs-review-gha/actions/runs/29639785520/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- i3minator
+- python313Packages.i3-py
+- python314Packages.i3-py
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- i3minator
+- python313Packages.i3-py
+- python314Packages.i3-py
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.i3-py
+- python314Packages.i3-py
