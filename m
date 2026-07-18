@@ -1,25 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.selectolax: 0.4.10 -> 0.4.11
-Date: Sat, 18 Jul 2026 10:58:26 +0000
-Message-ID: <543070.rc3608217660@nixpkgs.nixlore.dev>
-In-Reply-To: <543070.patch.c438dab486b9@nixpkgs.nixlore.dev>
-References: <543070@nixpkgs.nixlore.dev> <543070.patch.c438dab486b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beets-filetote: remove unneeded check inputs
+Date: Sat, 18 Jul 2026 10:58:57 +0000
+Message-ID: <543082.rc3608218396@nixpkgs.nixlore.dev>
+In-Reply-To: <543082.patch.083d79ca3430@nixpkgs.nixlore.dev>
+References: <543082@nixpkgs.nixlore.dev> <543082.patch.083d79ca3430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543070#discussion_r3608217660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543082#discussion_r3608218396
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lexbor/package.nix b/pkgs/by-name/le/lexbor/package.nix
-> @@ -7,13 +7,13 @@
+> diff --git a/pkgs/development/python-modules/beets-filetote/default.nix b/pkgs/development/python-modules/beets-filetote/default.nix
+> @@ -50,10 +50,6 @@ buildPythonPackage (finalAttrs: {
 >  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "lexbor";
-> -  version = "3.0.0-unstable-2026-05-26";
-> +  version = "3.0.0-unstable-2026-07-15-07";
+>    nativeCheckInputs = [
+>      pytestCheckHook
+> -    beets-audible
 
-```suggestion
-  version = "3.0.0-unstable-2026-07-15";
-```
+Please clean up the inputs
