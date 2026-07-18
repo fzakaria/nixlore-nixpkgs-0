@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] socket-vmnet: init at 1.2.2; minikube: add socket_vmnet support
-Date: Sat, 18 Jul 2026 16:51:17 +0000
-Message-ID: <543157.rc3608777323@nixpkgs.nixlore.dev>
-In-Reply-To: <543157.rc3608275096@nixpkgs.nixlore.dev>
-References: <543157@nixpkgs.nixlore.dev> <543157.rc3608275096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated version for GNOME 50 compatibility
+Date: Sat, 18 Jul 2026 16:54:10 +0000
+Message-ID: <543255.rc3608781890@nixpkgs.nixlore.dev>
+In-Reply-To: <543255.patch.f2c2e97176a3@nixpkgs.nixlore.dev>
+References: <543255@nixpkgs.nixlore.dev> <543255.patch.f2c2e97176a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543157#discussion_r3608777323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543255#discussion_r3608781890
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/socket_vmnet/package.nix b/pkgs/by-name/so/socket_vmnet/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "socket_vmnet";
+> diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+> @@ -10,13 +10,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "gnome-shell-extension-pop-shell";
+> -  version = "1.2.0-unstable-2025-10-01";
+> +  version = "master-branch-2026-07";
 
-It should unless it isn't. 😅 We also lowercase things and add minus when resolving camel cases and similar stuff.
+Wrong version string
+
+```suggestion
+  version = "1.2.0-unstable-2026-03-31";
+```
