@@ -1,40 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maddy: 0.9.4 -> 0.9.5
-Date: Sat, 18 Jul 2026 14:34:27 +0000
-Message-ID: <543248.patch.414facfd3055@nixpkgs.nixlore.dev>
-In-Reply-To: <543248@nixpkgs.nixlore.dev>
-References: <543248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python315: 3.15.0b3 -> 3.15.0b4
+Date: Sat, 18 Jul 2026 14:34:29 +0000
+Message-ID: <543249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543248/commits/414facfd30557895ef923d2998cb90cf5312d5f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543249
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/foxcpp/maddy/compare/v0.9.4...v0.9.5
-(cherry picked from commit f2abedd11a7353624f40740d412ec8cbdf9ef91d)
----
- pkgs/by-name/ma/maddy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #543247.
 
-diff --git a/pkgs/by-name/ma/maddy/package.nix b/pkgs/by-name/ma/maddy/package.nix
-index 21a391e5a717..6221bbf256dd 100644
---- a/pkgs/by-name/ma/maddy/package.nix
-+++ b/pkgs/by-name/ma/maddy/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "maddy";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "foxcpp";
-     repo = "maddy";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-U7czabdpOC+vb5ERFbbS5W4h7pOCwbEZuXbU/MXRvW4=";
-+    sha256 = "sha256-Lt5uj7DCu6Tx47Xdzg+CjGN543LCj2x8ph+1wvD3GCQ=";
-   };
- 
-   vendorHash = "sha256-8dMS2kFlQ762u4Ifv1O1Capr8Jb7wsQuHSsJvHwa0j0=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543249
+base-commit: fb4ed27a6e0f8f44880ccee4a07f2eba9ca8bf72
