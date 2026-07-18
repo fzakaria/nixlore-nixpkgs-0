@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kalamine: add setup hook and helper functions
-Date: Sat, 18 Jul 2026 02:42:40 +0000
-Message-ID: <542443.c5009558132@nixpkgs.nixlore.dev>
+Date: Sat, 18 Jul 2026 02:59:28 +0000
+Message-ID: <542443.c5009630129@nixpkgs.nixlore.dev>
 In-Reply-To: <542443@nixpkgs.nixlore.dev>
 References: <542443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542443#issuecomment-5009558132
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542443#issuecomment-5009630129
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not necessarily unfortunately... this is a reproducible builds issue and is common. `rg 1970-01-01` for some common strategies to mitigate this. if you can override the time stamp, it might help
+I think it's annoying to have a dependency (`libfaketime`) just for a setup hook. Perhaps the better way would be to generate the checksums using `runCommand`, tests would only fail if they are run across midnight.
+
+This would account for (possible but unlikely) semantic changes in `kalamine`, but would not be *hard* data.
