@@ -1,24 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latexml-oxide: init at 0.7.6
-Date: Sat, 18 Jul 2026 20:24:07 +0000
-Message-ID: <543239.rc3609130454@nixpkgs.nixlore.dev>
-In-Reply-To: <543239.patch.c0aa3eaf3959@nixpkgs.nixlore.dev>
-References: <543239@nixpkgs.nixlore.dev> <543239.patch.c0aa3eaf3959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ghrepo-stats: migrate to pyproject, remove outdated patch of requires
+Date: Sat, 18 Jul 2026 20:26:45 +0000
+Message-ID: <543202.merged.1784406405@nixpkgs.nixlore.dev>
+In-Reply-To: <543202@nixpkgs.nixlore.dev>
+References: <543202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#discussion_r3609130454
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543202
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/latexml-oxide/package.nix b/pkgs/by-name/la/latexml-oxide/package.nix
-> @@ -0,0 +1,66 @@
-> +{
-> +  lib,
-> +  fetchCrate,
-
-```suggestion
-  fetchCrate,
-  libclang,
-```
+Merged into master as ae8155e8f13c3e19a541cec54e2b5a4fe2b7dd89.
