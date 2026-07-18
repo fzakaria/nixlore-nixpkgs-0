@@ -1,19 +1,30 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "CrystalSplitter" <CrystalSplitter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-lsp: include `pet-server` and wrap all binaries
-Date: Sat, 18 Jul 2026 01:38:50 +0000
-Message-ID: <542897.r4727314072@nixpkgs.nixlore.dev>
-In-Reply-To: <542897@nixpkgs.nixlore.dev>
-References: <542897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opentabletdriver: Match OTD Upstream systemd environment checks
+Date: Sat, 18 Jul 2026 02:01:02 +0000
+Message-ID: <543033.c5009338281@nixpkgs.nixlore.dev>
+In-Reply-To: <543033@nixpkgs.nixlore.dev>
+References: <543033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542897#pullrequestreview-4727314072
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543033#issuecomment-5009338281
+X-GitHub-Login: CrystalSplitter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(Manually ran this locally, then after the PR went up)
 
-I've forgotten why we use propagtedBuildInputs here. Everything else looks good however.
+## `nixpkgs-review` result
 
-Reviewed-by: Alizter <Alizter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543033`
+Commit: `25e5b2a4089e9459ea521994835cbf3dd0a1eab5`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
