@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_ipmi-oem_in_FreeIPMI_before_1.6.18_has_exploitable_buffer_o?= =?utf-8?q?verflows_on_=E2=80=A6?=
-Date: Fri, 17 Jul 2026 15:32:53 +0000
-Message-ID: <528278.closed.1784302373@nixpkgs.nixlore.dev>
-In-Reply-To: <528278@nixpkgs.nixlore.dev>
-References: <528278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: 0.11.0 -> 0.14.0
+Date: Sat, 18 Jul 2026 09:19:11 +0000
+Message-ID: <528550.c5010729857@nixpkgs.nixlore.dev>
+In-Reply-To: <528550@nixpkgs.nixlore.dev>
+References: <528550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528278
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528550#issuecomment-5010729857
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
