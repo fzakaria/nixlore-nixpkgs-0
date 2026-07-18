@@ -1,15 +1,15 @@
-From: "ZZBaron" <ZZBaron@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot 4.7: Forward+ and Mobile Renderer not working with nvidia GPU
-Date: Sat, 18 Jul 2026 17:33:04 +0000
-Message-ID: <542797.closed.1784395984@nixpkgs.nixlore.dev>
-In-Reply-To: <542797@nixpkgs.nixlore.dev>
-References: <542797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-esr: build on 32-bit
+Date: Sat, 18 Jul 2026 17:36:49 +0000
+Message-ID: <542781.merged.1784396209@nixpkgs.nixlore.dev>
+In-Reply-To: <542781@nixpkgs.nixlore.dev>
+References: <542781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542797
-X-GitHub-Login: ZZBaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542781
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as eeefc5b6482c2156d5c6cc418e1ff5f943fbe50b.
