@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skops: Disable tests throwing a deprecation warning
-Date: Sat, 18 Jul 2026 20:29:17 +0000
-Message-ID: <542005.c5012810411@nixpkgs.nixlore.dev>
-In-Reply-To: <542005@nixpkgs.nixlore.dev>
-References: <542005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyiceberg: allow rich 15
+Date: Sat, 18 Jul 2026 20:32:59 +0000
+Message-ID: <542007.merged.1784406779@nixpkgs.nixlore.dev>
+In-Reply-To: <542007@nixpkgs.nixlore.dev>
+References: <542007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542005#issuecomment-5012810411
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542007
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...does it actually make sense to disable these?
-> 
-> Don't we want to catch the moment matplotlib drops these deprecated functions with a build failure?
-
-I haven't been able to disable the deprecation warning otherwise. It's less than optimal, but for tight now it's a broken build.
+Merged into master as 230871f34e32a21ac5f3efc76db2c7210bef7aea.
