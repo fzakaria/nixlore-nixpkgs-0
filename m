@@ -1,15 +1,17 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: migrate from electron_40 to electron_42
-Date: Sat, 18 Jul 2026 08:49:17 +0000
-Message-ID: <542528.c5010642649@nixpkgs.nixlore.dev>
-In-Reply-To: <542528@nixpkgs.nixlore.dev>
-References: <542528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] rocketchat-desktop: 4.14.1 -> 4.15.6
+Date: Sat, 18 Jul 2026 09:31:36 +0000
+Message-ID: <542538.r4728237899@nixpkgs.nixlore.dev>
+In-Reply-To: <542538@nixpkgs.nixlore.dev>
+References: <542538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542528#issuecomment-5010642649
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542538#pullrequestreview-4728237899
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/537831 is now merged
+Approved.
+
+Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
