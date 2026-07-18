@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libmysofa: 1.3.3 -> 1.3.4
-Date: Sat, 18 Jul 2026 05:40:57 +0000
-Message-ID: <543128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmysofa: 1.3.3 -> 1.3.4
+Date: Sat, 18 Jul 2026 05:40:58 +0000
+Message-ID: <543128.patch.0301fee6c9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <543128@nixpkgs.nixlore.dev>
+References: <543128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543128/commits/0301fee6c9cef55cffbc067b09b7536307080959
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #486773.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0565c966047ffa8a76f9a1baf5b3bdcab037ce7c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543128
-base-commit: 0360c9bdc0879d0013e545852fc26d1e12f17d81
+ pkgs/by-name/li/libmysofa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libmysofa/package.nix b/pkgs/by-name/li/libmysofa/package.nix
+index b32265cc07a7..ae140ada101d 100644
+--- a/pkgs/by-name/li/libmysofa/package.nix
++++ b/pkgs/by-name/li/libmysofa/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libmysofa";
+-  version = "1.3.3";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "hoene";
+     repo = "libmysofa";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-jvib1hGPJEY2w/KjlD7iTtRy1s8LFG+Qhb2d6xdpUyc=";
++    hash = "sha256-gP/RjKzMx8JIYcyiivBGvy3kIdwHMEKY6abssyVUKNQ=";
+   };
+ 
+   outputs = [
