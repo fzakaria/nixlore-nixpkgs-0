@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.{albucore,albumentations}: fix build
-Date: Sat, 18 Jul 2026 23:47:34 +0000
-Message-ID: <543357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Package.albucore: fix build
+Date: Sat, 18 Jul 2026 23:47:35 +0000
+Message-ID: <543357.patch.839049de1b0f@nixpkgs.nixlore.dev>
+In-Reply-To: <543357@nixpkgs.nixlore.dev>
+References: <543357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543357/commits/839049de1b0f0285daeb724e3fc7923a6ae4620d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541212.
+pkg_resources is removed in setuptools 82 ([src][1])
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+  [1]: https://github.com/pypa/setuptools/blob/v82.0.0/NEWS.rst
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8a4dad5b702587042978fa159394f5c18480b4e1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543357
-base-commit: ad83408fd94406e28699da1647d264d8aad7eaff
+ pkgs/development/python-modules/albucore/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/albucore/default.nix b/pkgs/development/python-modules/albucore/default.nix
+index f1b98394fb77..8000174085d1 100644
+--- a/pkgs/development/python-modules/albucore/default.nix
++++ b/pkgs/development/python-modules/albucore/default.nix
+@@ -22,6 +22,13 @@ buildPythonPackage rec {
+     hash = "sha256-frVMPW3au/6vPRY89GIt7chCPkUMl13DpPqCPqIjz/o=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail \
++        'from pkg_resources import DistributionNotFound, get_distribution' \
++        'from importlib.metadata import PackageNotFoundError as DistributionNotFound, distribution as get_distribution'
++  '';
++
+   pythonRelaxDeps = [ "opencv-python" ];
+ 
+   build-system = [ setuptools ];
