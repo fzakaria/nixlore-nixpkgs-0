@@ -1,49 +1,46 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [26.05] electron_43: init at 43.1.0
-Date: Sat, 18 Jul 2026 08:54:11 +0000
-Message-ID: <543163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gclient2nix: update, fix for electron_43
+Date: Sat, 18 Jul 2026 08:54:12 +0000
+Message-ID: <543163.patch.4424e4b7cd11@nixpkgs.nixlore.dev>
+In-Reply-To: <543163@nixpkgs.nixlore.dev>
+References: <543163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543163/commits/4424e4b7cd1102b0032f9bb201ced9bd126da0bd
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partial backport of #537831 without dropping `x86_64-darwin` support.
+Fixes error:
 
-## Things done
+```
+KeyError: "host_cpu was used as a variable, but was not declared in the vars dict (file 'DEPS', line 114)"
+```
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://chromium.googlesource.com/webpagereplay.git/+/b2b856131e36c99e9de9c419fe8ca02f857082ba/DEPS#114
+(cherry picked from commit c6eb78bad219df56465dff8ade35dd2c4829df17)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543163
-base-commit: 89d03900e0831564799eb2ae30c2902cff71915d
+ pkgs/by-name/gc/gclient2nix/gclient2nix.py | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gc/gclient2nix/gclient2nix.py b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+index b26ef247d2e4..214b0da47f67 100755
+--- a/pkgs/by-name/gc/gclient2nix/gclient2nix.py
++++ b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+@@ -60,7 +60,14 @@ class Repo:
+         )
+ 
+         deps_file = self.get_file("DEPS")
+-        evaluated = gclient_eval.Parse(deps_file, vars_override=repo_vars, filename="DEPS")
++        evaluated = gclient_eval.Parse(
++            deps_file,
++            filename="DEPS",
++            vars_override=repo_vars,
++            # KeyError: "host_cpu was used as a variable, but was not declared in the vars dict (file 'DEPS', line 114)"
++            # https://chromium.googlesource.com/webpagereplay.git/+/b2b856131e36c99e9de9c419fe8ca02f857082ba/DEPS#114
++            builtin_vars= {"host_cpu": "*host_cpu_placeholder*"} if path == "src/third_party/webpagereplay" else None,
++        )
+ 
+         repo_vars = dict(evaluated.get("vars", {})) | repo_vars
+ 
