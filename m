@@ -1,107 +1,139 @@
 From: "KunyaKud" <wafuu@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pillow-jxl-plugin: init at 1.3.8
-Date: Sat, 18 Jul 2026 19:43:14 +0000
-Message-ID: <543307.patch.4cb2a3be50c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hydrus: update dependecies, set mainProgram
+Date: Sat, 18 Jul 2026 19:43:15 +0000
+Message-ID: <543307.patch.b2d2067d5367@nixpkgs.nixlore.dev>
 In-Reply-To: <543307@nixpkgs.nixlore.dev>
 References: <543307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543307/commits/4cb2a3be50c272eeebd9b57fa2f9696e84090b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543307/commits/b2d2067d5367147cc7a775a4e780588b0cf65e76
 X-GitHub-Login: KunyaKud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pillow-jxl-plugin/default.nix             | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/pillow-jxl-plugin/default.nix
+ pkgs/by-name/hy/hydrus/package.nix | 80 ++++++++++++++----------------
+ 1 file changed, 37 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow-jxl-plugin/default.nix b/pkgs/development/python-modules/pillow-jxl-plugin/default.nix
-new file mode 100644
-index 000000000000..4d6363dd7ac1
---- /dev/null
-+++ b/pkgs/development/python-modules/pillow-jxl-plugin/default.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pytestCheckHook,
-+  fetchPypi,
-+  rustPlatform,
-+  maturin,
-+  cmake,
-+  packaging,
-+  pillow,
-+  numpy,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pillow-jxl-plugin";
-+  version = "1.3.8";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  # Contains Cargo.lock
-+  src = fetchPypi {
-+    pname = "pillow_jxl_plugin";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-RDD9d1eJl0IHnFSKfSU31tY88PHTIxgAlbwPbwPZ1Po=";
-+  };
-+
-+  build-system = [ maturin ];
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+    cmake
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-IiVTlKtKkfZnRXme7QFA5MS8PPiL8+riOYOEoNaHHXc=";
-+  };
-+
-+  dependencies = [
-+    packaging
-+    pillow
-+  ];
-+
-+  doCheck = false;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pillow_jxl"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/Isotr0py/pillow-jpegxl-plugin/releases/tag/v${finalAttrs.version}";
-+    description = "Pillow plugin that adds support for JPEG XL files";
-+    homepage = "https://github.com/Isotr0py/pillow-jpegxl-plugin";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [
-+      dandellion
-+      KunyaKud
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 115f30770f75..d6955be39201 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13202,6 +13202,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
+index 25e9c5f44ad9..4380dd756f5d 100644
+--- a/pkgs/by-name/hy/hydrus/package.nix
++++ b/pkgs/by-name/hy/hydrus/package.nix
+@@ -7,11 +7,8 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   writableTmpDirAsHomeHook,
+-  swftools,
+   ffmpeg,
+   miniupnpc,
+-
+-  enableSwftools ? false,
+ }:
  
-   pillow-jpls = callPackage ../development/python-modules/pillow-jpls { };
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -35,6 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   buildInputs = [
+     qt6.qtbase
+     qt6.qtcharts
++    qt6.qtmultimedia
+   ];
  
-+  pillow-jxl-plugin = callPackage ../development/python-modules/pillow-jxl-plugin { };
+   desktopItems = [
+@@ -53,37 +51,40 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     })
+   ];
+ 
+-  dependencies = with python3Packages; [
+-    beautifulsoup4
+-    cbor2
+-    chardet
+-    cloudscraper
+-    dateparser
+-    html5lib
+-    lxml
+-    lz4
+-    numpy
+-    opencv4
+-    olefile
+-    pillow
+-    pillow-heif
+-    psutil
+-    psd-tools
+-    pympler
+-    pyopenssl
+-    pyqt6
+-    pyqt6-charts
+-    pysocks
+-    python-dateutil
+-    python3Packages.mpv
+-    pyyaml
+-    qtpy
+-    requests
+-    show-in-file-manager
+-    send2trash
+-    service-identity
+-    twisted
+-  ];
++  dependencies =
++    with python3Packages;
++    [
++      beautifulsoup4
++      cbor2
++      chardet
++      dateparser
++      html5lib
++      lxml
++      lz4
++      mpv
++      numpy
++      opencv4
++      olefile
++      pillow
++      pillow-heif
++      pillow-jxl-plugin
++      psutil
++      pympler
++      pyopenssl
++      pyqt6
++      pyqt6-charts
++      pysocks
++      python-dateutil
++      pyyaml
++      qtpy
++      requests
++      show-in-file-manager
++      send2trash
++      service-identity
++      twisted
++    ]
++    ++ python3Packages.twisted.optional-dependencies.tls
++    ++ python3Packages.twisted.optional-dependencies.http2;
+ 
+   nativeCheckInputs =
+     (with python3Packages; [
+@@ -121,15 +122,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     # desktop item
+     mkdir -p "$out/share/icons/hicolor/scalable/apps"
+     ln -s "$doc/share/doc/hydrus/assets/hydrus-white.svg" "$out/share/icons/hicolor/scalable/apps/hydrus-client.svg"
+-  ''
+-  + lib.optionalString enableSwftools ''
+-    mkdir -p $out/${python3Packages.python.sitePackages}/bin
+-    # swfrender seems to have to be called sfwrender_linux
+-    # not sure if it can be loaded through PATH, but this is simpler
+-    # $out/python3Packages.python.sitePackages/bin is correct NOT .../hydrus/bin
+-    ln -s ${swftools}/bin/swfrender $out/${python3Packages.python.sitePackages}/bin/swfrender_linux
+-  ''
+-  + ''
 +
-   pillowfight = callPackage ../development/python-modules/pillowfight { };
+     runHook postInstall
+   '';
  
-   pims = callPackage ../development/python-modules/pims { };
+@@ -159,6 +152,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   meta = {
+     description = "Danbooru-like image tagging and searching system for the desktop";
++    mainProgram = "hydrus-client";
+     license = lib.licenses.wtfpl;
+     homepage = "https://hydrusnetwork.github.io/hydrus/";
+     changelog = "https://github.com/hydrusnetwork/hydrus/releases/tag/${finalAttrs.src.tag}";
