@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.29.0 -> 3.30.0
-Date: Sat, 18 Jul 2026 22:26:38 +0000
-Message-ID: <543349.patch.ab1881b74ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <543349@nixpkgs.nixlore.dev>
-References: <543349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Piper-tts 1.4.2->1.6.0 and add libpiper
+Date: Sat, 18 Jul 2026 22:26:39 +0000
+Message-ID: <543342.c5013164073@nixpkgs.nixlore.dev>
+In-Reply-To: <543342@nixpkgs.nixlore.dev>
+References: <543342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543349/commits/ab1881b74ab9e694dd6ff2662c2c98cfde601b29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543342#issuecomment-5013164073
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index d6ef4cb0bf35..14453b349c0f 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -72,13 +72,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.29.0";
-+  version = "3.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-LTRV1vRTMR8015iFXZIEjz6ApN5kg1+T2nGZWJ873zY=";
-+    hash = "sha256-Fy7TB7cRHXB86deb86eg05Cwf9SHU0C/Qnfj5Ylmjug=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543342`
+Commit: `6de797663f0e3b7f3c504ea40ffeca238436ea49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- calibre
+- convertx
+- piper-tts
+- unbook
+- wyoming-piper
