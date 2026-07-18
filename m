@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokapi: add cli-uploader as gokapi-cli
-Date: Sat, 18 Jul 2026 16:45:53 +0000
-Message-ID: <542248.merged.1784393153@nixpkgs.nixlore.dev>
-In-Reply-To: <542248@nixpkgs.nixlore.dev>
-References: <542248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lammps: add `extraNativeBuildInputs` and remove cuda
+Date: Sat, 18 Jul 2026 16:47:17 +0000
+Message-ID: <542190.merged.1784393237@nixpkgs.nixlore.dev>
+In-Reply-To: <542190@nixpkgs.nixlore.dev>
+References: <542190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542190
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f50fc76b1d69287939845a7cd34166f19a13f960.
+Merged into master as d9d4d1e6b12eb16c1ddd43a4725fdf2a972c03f5.
