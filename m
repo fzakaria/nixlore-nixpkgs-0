@@ -1,47 +1,31 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.hie-bios: restrict to 0.19
-Date: Sun, 19 Jul 2026 12:45:20 +0000
-Message-ID: <543505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.hie-bios: restrict to 0.19
+Date: Sun, 19 Jul 2026 12:45:21 +0000
+Message-ID: <543505.patch.31f495afe9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <543505@nixpkgs.nixlore.dev>
+References: <543505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543505/commits/31f495afe9aebf99bfc75e1b5783f0ea4bf23fbe
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543505
-base-commit: da941382a6c90af6c2736ab66560de8b29dbc127
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 4f666946cf5f..5d63ae1ac2f9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -34,6 +34,8 @@ default-package-overrides:
+   - futhark-manifest == 1.8.0.0
+   # 2026-01-30: Needs to match hasql from Stackage LTS 24
+   - hasql-notifications < 0.2.5.0
++  # 2026-07-19: ghcide/haskell-debugger don't yet support hie-bios 0.20
++  - hie-bios < 0.20
+   # 2025-09-13: hnix 0.17.0 doesn't support hnix-store-core >= 0.8
+   # https://github.com/haskell-nix/hnix/pull/1112
+   # Note: When removing this, also remove hnix-store-core from maintainers/scripts/haskell/update-stackage.sh
