@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-rules-dat: 202607092306 -> 202607182241
-Date: Sun, 19 Jul 2026 05:03:17 +0000
-Message-ID: <543416.patch.40467322ea8b@nixpkgs.nixlore.dev>
-In-Reply-To: <543416@nixpkgs.nixlore.dev>
-References: <543416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.4.141 -> 6.4.144
+Date: Sun, 19 Jul 2026 05:03:18 +0000
+Message-ID: <543417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543416/commits/40467322ea8be8b1632527da6213d826d4561215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543417
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-rules-dat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/rapid7/metasploit-framework/compare/6.4.141...6.4.144
 
-diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-index f5b813ce1aaf..f741b7a82582 100644
---- a/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-+++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-@@ -5,7 +5,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "v2ray-rules-dat";
--  version = "202607092306";
-+  version = "202607182241";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,11 +25,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru = {
-     geoipDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geoip.dat";
--      hash = "sha256-g3l3GfrMCS4hD4+ODl4LC9/gaskKOko9amqy14GpF64=";
-+      hash = "sha256-rzMquI60uxXjzRDwP1VC6QZV7kvVvw4jlJz70eRrwg8=";
-     };
-     geositeDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
--      hash = "sha256-E1Vs8u0vkDtgXQNHJejL0Xenl/fYn5IE9npD2M0Js8o=";
-+      hash = "sha256-wfz4r43we+6qI4gxMwmHQXIZoPXUV+foqMFVC7GVnj8=";
-     };
-     updateScript = ./update.sh;
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543417
+base-commit: 3fb191d0cb34d9eb44fe7627ad1e11e4ae464d30
