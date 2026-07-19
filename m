@@ -1,27 +1,27 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] keyguard: 2.3.4 -> 3.2.0
-Date: Sat, 18 Jul 2026 16:29:10 +0000
-Message-ID: <495316.c5012012259@nixpkgs.nixlore.dev>
-In-Reply-To: <495316@nixpkgs.nixlore.dev>
-References: <495316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-diagrams: init at 0.9.0
+Date: Sun, 19 Jul 2026 12:09:35 +0000
+Message-ID: <495231.rc3610518487@nixpkgs.nixlore.dev>
+In-Reply-To: <495231.rc2908212083@nixpkgs.nixlore.dev>
+References: <495231@nixpkgs.nixlore.dev> <495231.rc2908212083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495316#issuecomment-5012012259
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495231#discussion_r3610518487
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ku/kube-diagrams/package.nix b/pkgs/by-name/ku/kube-diagrams/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    cp -r bin/* $out/bin/
+> +    chmod +x $out/bin/*-diagrams
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 495316`
-Commit: `913d81fd922fceef8310688c481f3621e2a48797`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keyguard
+Than we need to patch that and change that path.
