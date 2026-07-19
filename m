@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rust-petname: 3.0.0 -> 3.1.0
-Date: Sun, 19 Jul 2026 07:33:25 +0000
-Message-ID: <541505.merged.1784446405@nixpkgs.nixlore.dev>
-In-Reply-To: <541505@nixpkgs.nixlore.dev>
-References: <541505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add optional BrlAPI support
+Date: Sun, 19 Jul 2026 08:52:23 +0000
+Message-ID: <541371.c5015099916@nixpkgs.nixlore.dev>
+In-Reply-To: <541371@nixpkgs.nixlore.dev>
+References: <541371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541371#issuecomment-5015099916
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f0fdd94fe8bd763a4b4a11d2f0eba188184e635c.
+This commit blocks the `nixpkgs-unstable` channel, e.g. test via
+```
+nix eval -f pkgs/top-level/release.nix unstable.drvPath
+```
+
+Apparently the mechanism is that we have `qemu.aarch64-darwin` in channel blockers (transitively) and this pulled `bluez` which is not supported on aarch64-darwin.  I expect we fix this via something like
+```nix
+brlttySupport ? !minimal && !stdenv.hostPlatform.isDarwin
+```
