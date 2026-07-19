@@ -1,17 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dasel: 3.8.1 -> 3.11.2, fix version check
-Date: Sun, 19 Jul 2026 07:42:58 +0000
-Message-ID: <542363.r4730352369@nixpkgs.nixlore.dev>
-In-Reply-To: <542363@nixpkgs.nixlore.dev>
-References: <542363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingfisher: 1.106.0 -> 1.107.0
+Date: Sun, 19 Jul 2026 07:44:50 +0000
+Message-ID: <542471.r4730354671@nixpkgs.nixlore.dev>
+In-Reply-To: <542471@nixpkgs.nixlore.dev>
+References: <542471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542363#pullrequestreview-4730352369
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542471#pullrequestreview-4730354671
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
