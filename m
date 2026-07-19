@@ -1,111 +1,100 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.hepdata-validator: init at 0.3.6
-Date: Sun, 19 Jul 2026 20:49:30 +0000
-Message-ID: <543620.patch.b0edb6c558fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.hepdata-converter: init at 0.3.3
+Date: Sun, 19 Jul 2026 20:49:31 +0000
+Message-ID: <543620.patch.b50475f27da0@nixpkgs.nixlore.dev>
 In-Reply-To: <543620@nixpkgs.nixlore.dev>
 References: <543620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543620/commits/b0edb6c558fde991d3467fc58d89be5eec046cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543620/commits/b50475f27da00a2e86e6cfbb6f401544bc6e0126
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JSON schema and validation code for HEPData submissions.
+Library providing means of conversion between the oldhepdata format
+and the new one, and the new one to csv / yoda / root etc.
 
 Assisted-by: Claude Sonnet 5
 ---
- .../hepdata-validator/default.nix             | 69 +++++++++++++++++++
+ .../hepdata-converter/default.nix             | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/hepdata-validator/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hepdata-converter/default.nix
 
-diff --git a/pkgs/development/python-modules/hepdata-validator/default.nix b/pkgs/development/python-modules/hepdata-validator/default.nix
+diff --git a/pkgs/development/python-modules/hepdata-converter/default.nix b/pkgs/development/python-modules/hepdata-converter/default.nix
 new file mode 100644
-index 000000000000..a2b4bcd2524c
+index 000000000000..1dc289c89e32
 --- /dev/null
-+++ b/pkgs/development/python-modules/hepdata-validator/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/hepdata-converter/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  click,
-+  jsonschema,
-+  packaging,
-+  pyyaml,
-+  requests,
++  hepdata-validator,
++  root,
++  yoda,
 +  pytestCheckHook,
-+  pytest-cov,
-+  mock,
++  coverage,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "hepdata-validator";
-+  version = "0.3.6";
++  pname = "hepdata-converter";
++  version = "0.3.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "HEPData";
-+    repo = "hepdata-validator";
++    repo = "hepdata-converter";
 +    tag = finalAttrs.version;
-+    hash = "sha256-Cp5UF6ULnZhebwOuVKImwtz3ceL2iXFyDNH3RQPgpIA=";
++    hash = "sha256-1aq+7JM/4J5gfnzkYTOdhXoXm8KJEB5xuqLTCeKSBsE=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    click
-+    jsonschema
-+    packaging
-+    pyyaml
-+    requests
++    hepdata-validator
++    # ROOT and yoda writers are loaded unconditionally at import time.
++    root
++    yoda
 +  ];
 +
 +  nativeCheckInputs = [
-+    mock
-+    pytest-cov
++    coverage
 +    pytestCheckHook
 +  ];
 +
-+  # These tests require network access to download or resolve schemas.
 +  disabledTestPaths = [
-+    "testsuite/test_schema_downloader.py"
-+    "testsuite/test_schema_resolver.py"
++    # Fails with newer ROOT due to a mismatch in produced histogram names.
++    "hepdata_converter/testsuite/test_rootwriter.py::ROOTWriterTestSuite::test_simple_parse"
++    # yoda in nixpkgs is not built with HDF5 support.
++    "hepdata_converter/testsuite/test_yodawriter.py::YODAWriterTestSuite::test_parse_h5"
 +  ];
 +
-+  disabledTests = [
-+    # These require network access.
-+    "test_valid_schema_with_no_local_copy"
-+    "test_valid_submission_dir_remote_schema"
-+    "test_valid_submission_dir_remote_schema_no_autoloading"
-+    "test_valid_submission_dir_remote_schema_multiple_loads"
-+    "test_invalid_remote_schema"
-+  ];
-+
-+  pythonImportsCheck = [ "hepdata_validator" ];
++  pythonImportsCheck = [ "hepdata_converter" ];
 +
 +  meta = {
-+    description = "JSON schema and validation code for HEPData submissions";
-+    homepage = "https://github.com/HEPData/hepdata-validator";
-+    changelog = "https://github.com/HEPData/hepdata-validator/releases/tag/${finalAttrs.version}";
++    description = "Library providing means of conversion between oldhepdata format and the new one, and the new one to csv / yoda / root etc";
++    homepage = "https://github.com/HEPData/hepdata-converter";
++    changelog = "https://github.com/HEPData/hepdata-converter/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ veprbl ];
++    mainProgram = "hepdata-converter";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f7165a3f3e8..92c7ae1eed8b 100644
+index 92c7ae1eed8b..02edb2db80b8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -7490,6 +7490,8 @@ self: super: with self; {
  
    helper = callPackage ../development/python-modules/helper { };
  
-+  hepdata-validator = callPackage ../development/python-modules/hepdata-validator { };
++  hepdata-converter = callPackage ../development/python-modules/hepdata-converter { };
 +
-   hepmc3 = toPythonModule (pkgs.hepmc3.override { inherit python; });
+   hepdata-validator = callPackage ../development/python-modules/hepdata-validator { };
  
-   hepunits = callPackage ../development/python-modules/hepunits { };
+   hepmc3 = toPythonModule (pkgs.hepmc3.override { inherit python; });
