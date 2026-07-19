@@ -1,41 +1,45 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.css-parser: enable tests
-Date: Sun, 19 Jul 2026 21:59:24 +0000
-Message-ID: <543632.patch.f9e9e8955256@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.css-parser: migrate to pyproject
+Date: Sun, 19 Jul 2026 21:59:25 +0000
+Message-ID: <543632.patch.024cb92304f6@nixpkgs.nixlore.dev>
 In-Reply-To: <543632@nixpkgs.nixlore.dev>
 References: <543632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543632/commits/f9e9e8955256a004c44f43e2c3ccc7375012ef4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543632/commits/024cb92304f6d787fc5b82af1c5c0194b5d61c83
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/css-parser/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/css-parser/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/css-parser/default.nix b/pkgs/development/python-modules/css-parser/default.nix
-index e06881f1a144..98e111a9a59a 100644
+index 98e111a9a59a..7726c3323a24 100644
 --- a/pkgs/development/python-modules/css-parser/default.nix
 +++ b/pkgs/development/python-modules/css-parser/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+@@ -3,18 +3,21 @@
    buildPythonPackage,
    fetchPypi,
-+  pytestCheckHook,
+   pytestCheckHook,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-@@ -14,9 +15,7 @@ buildPythonPackage rec {
+   pname = "css-parser";
+   version = "1.0.10";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
      hash = "sha256-vx6XKtMzROkyBpZPtM2QjZ3e+fzQwB+pPg1zRnU5Q2M=";
    };
  
--  # Test suite not included in tarball yet
--  # See https://github.com/ebook-utils/css-parser/pull/2
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
  
    pythonImportsCheck = [ "css_parser" ];
- 
