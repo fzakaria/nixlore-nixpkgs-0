@@ -1,15 +1,23 @@
-From: "bbaserdem" <bbaserdem@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3.13-beets-copyartifacts_0.1.5_?= =?utf-8?q?=E2=86=92_0.1.6?=
-Date: Thu, 09 Jul 2026 17:50:42 +0000
-Message-ID: <476424.c4928004438@nixpkgs.nixlore.dev>
-In-Reply-To: <476424@nixpkgs.nixlore.dev>
-References: <476424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: make xrandr a propagated build input
+Date: Sun, 19 Jul 2026 12:32:44 +0000
+Message-ID: <476233.rc3610553579@nixpkgs.nixlore.dev>
+In-Reply-To: <476233.rc3548606514@nixpkgs.nixlore.dev>
+References: <476233@nixpkgs.nixlore.dev> <476233.rc3548606514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476424#issuecomment-4928004438
-X-GitHub-Login: bbaserdem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476233#discussion_r3610553579
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to using beets-filetote; so no longer tracking the issue myself. But will leave it open.
+> diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
+> @@ -39,10 +39,13 @@ buildPythonApplication rec {
+>      wrapGAppsHook3
+>    ];
+>  
+> +  propagatedBuildInputs = [
+> +    xrandr
+
+patching was awkward so I went with `makeWrapperArgs` https://github.com/NixOS/nixpkgs/pull/543498
