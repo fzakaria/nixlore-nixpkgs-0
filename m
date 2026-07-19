@@ -1,30 +1,24 @@
-From: "MATE-linux" <mdontsov2010@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] extera-next: restrict to Linux platform
-Date: Sun, 19 Jul 2026 15:43:52 +0000
-Message-ID: <543532.patch.8a810d7ca9e0@nixpkgs.nixlore.dev>
-In-Reply-To: <543532@nixpkgs.nixlore.dev>
-References: <543532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.7.4 -> 26.7.16
+Date: Sun, 19 Jul 2026 15:43:54 +0000
+Message-ID: <543533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543532/commits/8a810d7ca9e0bab1cca5cdf0a6f1f22825dc1dea
-X-GitHub-Login: MATE-linux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543533
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/extera-next/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #543452.
 
-diff --git a/pkgs/by-name/ex/extera-next/package.nix b/pkgs/by-name/ex/extera-next/package.nix
-index 31ea61d0ebe4..d2d7beaf1e5f 100644
---- a/pkgs/by-name/ex/extera-next/package.nix
-+++ b/pkgs/by-name/ex/extera-next/package.nix
-@@ -70,6 +70,7 @@ flutter341.buildFlutterApplication (
-         MATE-linux
-       ];
-       badPlatforms = lib.platforms.darwin;
-+      platforms = lib.platforms.linux;
-     }
-     // lib.optionalAttrs (targetFlutterPlatform == "linux") {
-       mainProgram = "extera-next";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543533
+base-commit: b03047ba150979c3d0860103e618174ace2ddaf1
