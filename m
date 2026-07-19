@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.matter-ble-proxy: 1.2.2 -> 1.2.7
-Date: Sun, 19 Jul 2026 22:00:42 +0000
-Message-ID: <543633.patch.8373c58d4bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <543633@nixpkgs.nixlore.dev>
-References: <543633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hercules: 4.8 -> 4.9.1
+Date: Sun, 19 Jul 2026 22:01:47 +0000
+Message-ID: <543609.c5017532639@nixpkgs.nixlore.dev>
+In-Reply-To: <543609@nixpkgs.nixlore.dev>
+References: <543609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543633/commits/8373c58d4bc8a560e92109845e215b2ac9b49a7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543609#issuecomment-5017532639
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matter-ble-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/matter-ble-proxy/default.nix b/pkgs/development/python-modules/matter-ble-proxy/default.nix
-index 6c66bd13325d..3ea2eba75067 100644
---- a/pkgs/development/python-modules/matter-ble-proxy/default.nix
-+++ b/pkgs/development/python-modules/matter-ble-proxy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "matter-ble-proxy";
--  version = "1.2.2";
-+  version = "1.2.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "matter-js";
-     repo = "matterjs-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7dNocUAfRAvK3bdU0gK5ADZ2EhVPn6W5rX96T2gSYqM=";
-+    hash = "sha256-VZgC+tBb/xCtX1wNOG9r30vCzoBVERAVgrhRQTAsfI8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/python_ble_proxy";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543609`
+Commit: `ed20164679d7997c2e531a667051855f4b29d3a7`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hercules
