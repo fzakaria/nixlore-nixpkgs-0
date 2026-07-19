@@ -1,21 +1,21 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libertinus: use installFonts
-Date: Sat, 18 Jul 2026 20:27:50 +0000
-Message-ID: <515634.c5012805602@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 07:23:22 +0000
+Message-ID: <515634.c5014851531@nixpkgs.nixlore.dev>
 In-Reply-To: <515634@nixpkgs.nixlore.dev>
 References: <515634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515634#issuecomment-5012805602
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515634#issuecomment-5014851531
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I see what's happening. When using latex and fonts installed system-wide, latex will also scan system font directories when specifying a font by its filename as opposed to just by name, so you can write `\setmathfont{LibertinusMath-Regular.otf}`
+> its filename as opposed to just by name, so you can write \setmathfont{LibertinusMath-Regular.otf}
 
-But, when doing it as part of a derivation like this, the only knowledge of font paths comes solely from fontconfig, which only gives out the ttf. At least that's my theory.
+Yes, using filenames allows you to pick a specific format, but it's rather annoying when variants (weight, italic, math, etc.) are stored in different files and you have to specify each one.
 
-I really don't love the idea of splitting outputs a bunch, since it makes the general use case more annoying.
+> I really don't love the idea of splitting outputs a bunch, since it makes the general use case more annoying.
 
-You can give Kpathsea a hand by setting `OSFONTDIR = pkgs.lib.makeSearchPath "share/fonts" [ pkgs.libertinus ];` which will let you refer to filenames again.
+Even for uses outside LaTeX, does TrueType provide something that OpenType can't? Otherwise they're redundant.
