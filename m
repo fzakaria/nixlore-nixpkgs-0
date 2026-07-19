@@ -1,15 +1,15 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yokadi: migrate to pyproject
-Date: Sun, 19 Jul 2026 17:55:56 +0000
-Message-ID: <543330.merged.1784483756@nixpkgs.nixlore.dev>
-In-Reply-To: <543330@nixpkgs.nixlore.dev>
-References: <543330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.11.19 -> 3.12.17
+Date: Sun, 19 Jul 2026 17:57:52 +0000
+Message-ID: <543448.merged.1784483872@nixpkgs.nixlore.dev>
+In-Reply-To: <543448@nixpkgs.nixlore.dev>
+References: <543448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543448
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e30d8dec5b125998fbe5d89542992f5cb8300b5.
+Merged into master as 6c5b16bce1900a838a37ab5f1a3139d2a9638559.
