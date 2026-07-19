@@ -1,26 +1,27 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tilt: 0.37.3 -> 0.37.5
-Date: Sun, 19 Jul 2026 18:50:29 +0000
-Message-ID: <543581.r4731289865@nixpkgs.nixlore.dev>
-In-Reply-To: <543581@nixpkgs.nixlore.dev>
-References: <543581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: remove rustc bootstrap
+Date: Sun, 19 Jul 2026 18:54:19 +0000
+Message-ID: <543584.c5016972077@nixpkgs.nixlore.dev>
+In-Reply-To: <543584@nixpkgs.nixlore.dev>
+References: <543584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543581#pullrequestreview-4731289865
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543584#issuecomment-5016972077
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Verified this backport against the current `release-26.05` tip:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- the stable patch ID exactly matches source commit `50a76acaf9e42c4a6e3c1f6abb9cd05f77128598`;
-- the change applies cleanly to current Stable;
-- `tilt` 0.37.5 builds successfully on x86_64-linux;
-- `tilt version`, `tilt --help`, and Bash completion generation pass.
+Command: `nixpkgs-review pr 543584`
+Commit: `58fee7f4f7524452cf0a04153c66c0b77b0dab40`
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+---
+### `x86_64-linux`
 
-Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- eww
