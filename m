@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: make version easily overridable
-Date: Sun, 19 Jul 2026 11:45:41 +0000
-Message-ID: <543372.merged.1784461541@nixpkgs.nixlore.dev>
-In-Reply-To: <543372@nixpkgs.nixlore.dev>
-References: <543372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-06-16 -> 0-unstable-2026-07-18
+Date: Sun, 19 Jul 2026 11:47:20 +0000
+Message-ID: <543425.r4730688047@nixpkgs.nixlore.dev>
+In-Reply-To: <543425@nixpkgs.nixlore.dev>
+References: <543425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543372
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543425#pullrequestreview-4730688047
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 416ec98d6c0624b03edf782c1e92af6c83ecad2b.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
