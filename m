@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-theme-user: 2.4.0 -> 2.4.2
-Date: Sun, 19 Jul 2026 10:08:35 +0000
-Message-ID: <543466.patch.80f00642e0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <543466@nixpkgs.nixlore.dev>
-References: <543466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Sun, 19 Jul 2026 10:08:47 +0000
+Message-ID: <543446.c5015315790@nixpkgs.nixlore.dev>
+In-Reply-To: <543446@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543466/commits/80f00642e0cad742c1a855634ee7337919e9ddab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#issuecomment-5015315790
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha-theme-user/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
-index ab249772459c..291081db0722 100644
---- a/pkgs/by-name/ne/nezha-theme-user/package.nix
-+++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
-@@ -13,13 +13,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "nezha-theme-user";
--  version = "2.4.0";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "hamster1963";
-     repo = "nezha-dash-v2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ikrRkYrJnTRaBk3u6Ju0csRW9K3Udydh/JFTi/GxVOs=";
-+    hash = "sha256-n1q9mjheW2J500mEPhBaGHuMAEVtddxXCyLC+Au/8Ts=";
-   };
- 
-   postPatch = ''
-@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-5lzMFY+PYHSQTWSewfLaspgeRq5PwWnU0ZzHYPzSMwE=";
-+    hash = "sha256-OPI4xMOJA5TJ1XAAFqawXPUQePgNKe2ES+g2MsIstFo=";
-   };
-   npmConfigHook = pnpmConfigHook;
- 
+Additionally, if you need to preload any configuration to nushell before user configuration is loaded the correct approach is to generate the config file and write it to share/nushell/vendor/autoload
