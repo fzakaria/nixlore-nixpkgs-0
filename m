@@ -1,169 +1,47 @@
-From: "crertel" <chris@kedagital.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grok-build: init @ 0.2.82
-Date: Sun, 19 Jul 2026 19:58:52 +0000
-Message-ID: <543608.patch.3cd05f91f19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] grok-build: 0.2.82 -> 0.2.93
+Date: Sun, 19 Jul 2026 19:58:53 +0000
+Message-ID: <543608.patch.427c9dace6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <543608@nixpkgs.nixlore.dev>
 References: <543608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543608/commits/3cd05f91f19d7ba6af81312118f2c735efdf8131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543608/commits/427c9dace6f4ce71c0e6373e6cbe660988327d35
 X-GitHub-Login: 1eedaegon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: grok-build via Grok Build 0.2.82
-(cherry picked from commit 3b7103bd9184d91fd48f1b932e9664b86550d4bc)
+(cherry picked from commit 6ea5ad24535fa63062c54a0f208eae260997a545)
 ---
- pkgs/by-name/gr/grok-build/package.nix | 100 +++++++++++++++++++++++++
- pkgs/by-name/gr/grok-build/update.sh   |  34 +++++++++
- 2 files changed, 134 insertions(+)
- create mode 100644 pkgs/by-name/gr/grok-build/package.nix
- create mode 100755 pkgs/by-name/gr/grok-build/update.sh
+ pkgs/by-name/gr/grok-build/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/gr/grok-build/package.nix b/pkgs/by-name/gr/grok-build/package.nix
-new file mode 100644
-index 000000000000..b18d5fc6f390
---- /dev/null
+index b18d5fc6f390..41384599d35e 100644
+--- a/pkgs/by-name/gr/grok-build/package.nix
 +++ b/pkgs/by-name/gr/grok-build/package.nix
-@@ -0,0 +1,100 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  installShellFiles,
-+  autoPatchelfHook,
-+  versionCheckHook,
-+  runCommand,
-+  testers,
-+  grok-build,
-+}:
-+let
-+  version = "0.2.82";
-+
-+  throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
-+
-+  platform = {
-+    x86_64-linux = "linux-x86_64";
-+    aarch64-linux = "linux-aarch64";
-+    x86_64-darwin = "macos-x86_64";
-+    aarch64-darwin = "macos-aarch64";
-+  };
-+
-+  sourceData = lib.mapAttrs (
-+    system: upstreamPlatform:
-+    fetchurl {
-+      url = "https://x.ai/cli/grok-${version}-${upstreamPlatform}";
-+      hash =
-+        {
-+          x86_64-linux = "sha256-x0+vJ1FB4WVIgCQY6/EHY5R+uqAPJCe7gPAiq6Y2iP4=";
-+          aarch64-linux = "sha256-tHJ8YAeG1ko++xn3OmyLlRsHWzXW+nypUZoIlBFQelg=";
-+          x86_64-darwin = "sha256-wCiGbPt50wH/he2VJhdqFD2rUiUznZL0Hj8hUo4+s5Y=";
-+          aarch64-darwin = "sha256-HkyKeLBQ2TVj4g9iKkGjT46WuAV1sclYrT8JUxb+YYk=";
-+        }
-+        .${system};
-+    }
-+  ) platform;
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "grok-build";
-+  inherit version;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = sourceData.${stdenvNoCC.hostPlatform.system} or throwSystem;
-+
-+  dontUnpack = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ]
-+  ++ lib.optionals stdenvNoCC.hostPlatform.isElf [ autoPatchelfHook ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 "$src" "$out/bin/grok"
-+    ln -s grok "$out/bin/agent"
-+
-+    ${lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-+      installShellCompletion --cmd grok \
-+        --bash <("$out/bin/grok" completions bash) \
-+        --fish <("$out/bin/grok" completions fish) \
-+        --zsh <("$out/bin/grok" completions zsh)
-+    ''}
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # ensure is a symlink
-+    test -L "$out/bin/agent"
-+
-+    # ensure agent points at grok
-+    [ "$(readlink -f "$out/bin/agent")" = "$(readlink -f "$out/bin/grok")" ]
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "Command-line coding agent by xAI";
-+    homepage = "https://docs.x.ai/build/overview";
-+    downloadPage = "https://x.ai/cli/stable";
-+    license = lib.licenses.unfreeRedistributable;
-+    maintainers = with lib.maintainers; [ crertel ];
-+    platforms = lib.attrNames sourceData;
-+    mainProgram = "grok";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/by-name/gr/grok-build/update.sh b/pkgs/by-name/gr/grok-build/update.sh
-new file mode 100755
-index 000000000000..371f2853e8ad
---- /dev/null
-+++ b/pkgs/by-name/gr/grok-build/update.sh
-@@ -0,0 +1,34 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl common-updater-scripts
-+
-+set -euo pipefail
-+
-+version="$(curl -fsSL https://x.ai/cli/stable)"
-+
-+currentVersion=$(
-+  nix-instantiate --eval --raw -E "with import ./. {}; grok-build.version or (lib.getVersion grok-build)"
-+)
-+
-+if [[ "$currentVersion" == "$version" ]]; then
-+  echo "package is up-to-date: $version"
-+  exit 0
-+fi
-+
-+update-source-version grok-build "${version}" || true
-+
-+for system in "aarch64-darwin macos-aarch64" "aarch64-linux linux-aarch64" "x86_64-darwin macos-x86_64" "x86_64-linux linux-x86_64"; do
-+  # shellcheck disable=SC2086
-+  set -- ${system}
-+
-+  arch="${1}"
-+  platform="${2}"
-+
-+  url="https://x.ai/cli/grok-${version}-${platform}"
-+  hash=$(
-+    nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(
-+      nix-prefetch-url "${url}"
-+    )"
-+  )
-+
-+  update-source-version grok-build "${version}" "${hash}" --system="${arch}" --ignore-same-version
-+done
+@@ -10,7 +10,7 @@
+   grok-build,
+ }:
+ let
+-  version = "0.2.82";
++  version = "0.2.93";
+ 
+   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
+ 
+@@ -27,10 +27,10 @@ let
+       url = "https://x.ai/cli/grok-${version}-${upstreamPlatform}";
+       hash =
+         {
+-          x86_64-linux = "sha256-x0+vJ1FB4WVIgCQY6/EHY5R+uqAPJCe7gPAiq6Y2iP4=";
+-          aarch64-linux = "sha256-tHJ8YAeG1ko++xn3OmyLlRsHWzXW+nypUZoIlBFQelg=";
+-          x86_64-darwin = "sha256-wCiGbPt50wH/he2VJhdqFD2rUiUznZL0Hj8hUo4+s5Y=";
+-          aarch64-darwin = "sha256-HkyKeLBQ2TVj4g9iKkGjT46WuAV1sclYrT8JUxb+YYk=";
++          x86_64-linux = "sha256-Tgc407VVDzyEK8CuafRogVxjKcAIoRDQwnppTcNAETU=";
++          aarch64-linux = "sha256-7a4g6SoKM/7ewao0iPPjgI2MTKISj8jzE/vYGOPpX18=";
++          x86_64-darwin = "sha256-8xDJT3lft4OY97M4cxF00Uq6IpqJWJXlyHlpr78/ypU=";
++          aarch64-darwin = "sha256-Kpe6Z1vZkqqbmB4ug3dkYNlPRptRDAuO/ii1DSNtdnw=";
+         }
+         .${system};
+     }
