@@ -1,15 +1,17 @@
-From: "mansaliacom" <mansaliacom@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gradient-blue-theme: init at 48.6
-Date: Sun, 19 Jul 2026 07:32:36 +0000
-Message-ID: <541042.c5014876402@nixpkgs.nixlore.dev>
-In-Reply-To: <541042@nixpkgs.nixlore.dev>
-References: <541042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop ccellado
+Date: Sun, 19 Jul 2026 11:15:11 +0000
+Message-ID: <540964.r4730646902@nixpkgs.nixlore.dev>
+In-Reply-To: <540964@nixpkgs.nixlore.dev>
+References: <540964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541042#issuecomment-5014876402
-X-GitHub-Login: mansaliacom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540964#pullrequestreview-4730646902
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseded by #543433
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
