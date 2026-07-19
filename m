@@ -1,15 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
-Date: Sun, 19 Jul 2026 22:14:56 +0000
-Message-ID: <543270.c5017572684@nixpkgs.nixlore.dev>
-In-Reply-To: <543270@nixpkgs.nixlore.dev>
-References: <543270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/devenv: init
+Date: Sun, 19 Jul 2026 22:36:16 +0000
+Message-ID: <543412.r4731596843@nixpkgs.nixlore.dev>
+In-Reply-To: <543412@nixpkgs.nixlore.dev>
+References: <543412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270#issuecomment-5017572684
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543412#pullrequestreview-4731596843
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage one test still fails for me on lunarlake, passes on i7-13700K
+Approved.
+
+I'm not sure we need to allow disabling integrations with shells, but rather just add integration if shell is enabled. 
+
+Either way, having it enabled for shell by default is a good thing. 
+
+Missing nushell?
+
+Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
