@@ -1,27 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepspeed: init at 0.19.2
-Date: Sun, 19 Jul 2026 09:17:42 +0000
-Message-ID: <541806.rc3610277300@nixpkgs.nixlore.dev>
-In-Reply-To: <541806.rc3608765033@nixpkgs.nixlore.dev>
-References: <541806@nixpkgs.nixlore.dev> <541806.rc3608765033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-07-15
+Date: Sun, 19 Jul 2026 09:18:57 +0000
+Message-ID: <541843.c5015177115@nixpkgs.nixlore.dev>
+In-Reply-To: <541843@nixpkgs.nixlore.dev>
+References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541806#discussion_r3610277300
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843#issuecomment-5015177115
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deepspeed/default.nix b/pkgs/development/python-modules/deepspeed/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  cudaPackages,
-> +  symlinkJoin,
-> +}:
-> +
-> +let
-> +  cudaVersion = cudaPackages.cudaMajorMinorVersion;
-> +
-> +  # torch exposes cudaCapabilities / cudaSupport as passthru attrs
-
-thanks, suggestion applied :)
+You look at the latest line in https://hydra.nixos.org/jobset/nixpkgs/staging-next &ndash; there are green/red/gray numbers, counting successes/failures/queued.
