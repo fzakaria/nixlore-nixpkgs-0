@@ -1,15 +1,23 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kin-openapi: 0.141.0 -> 0.142.0
-Date: Sun, 19 Jul 2026 08:18:15 +0000
-Message-ID: <543443.c5015002325@nixpkgs.nixlore.dev>
-In-Reply-To: <543443@nixpkgs.nixlore.dev>
-References: <543443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfect_dark: fix hash
+Date: Sun, 19 Jul 2026 08:19:35 +0000
+Message-ID: <543386.c5015006129@nixpkgs.nixlore.dev>
+In-Reply-To: <543386@nixpkgs.nixlore.dev>
+References: <543386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543443#issuecomment-5015002325
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543386#issuecomment-5015006129
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Wow, that's super weird...
+
+`nix build -L --impure github:NixOS/nixpkgs#perfect_dark` succeed because I have the built artifact in my nix store, but
+
+`nix build --rebuild  -L --impure github:NixOS/nixpkgs#perfect_dark` fails because of the hash mismatch.
+
+I'm 100% sure it used to build on my machine (the proof it being in my store) but I don't have any logs for it, and hydra also won't because `unfree`...
+
+I would like to investigate this a little bit more before moving on with simply updating the hash if you don't mind.
