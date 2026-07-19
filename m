@@ -1,41 +1,46 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nocturne: 1.4.0 -> 1.4.2
-Date: Sun, 19 Jul 2026 15:50:33 +0000
-Message-ID: <543535.patch.35a6ed3041cc@nixpkgs.nixlore.dev>
-In-Reply-To: <543535@nixpkgs.nixlore.dev>
-References: <543535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.235.0.3 -> 1.235.1.0
+Date: Sun, 19 Jul 2026 15:51:29 +0000
+Message-ID: <543529.c5016360974@nixpkgs.nixlore.dev>
+In-Reply-To: <543529@nixpkgs.nixlore.dev>
+References: <543529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543535/commits/35a6ed3041cc76d5d2f35ea325f91d10f1ffe930
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543529#issuecomment-5016360974
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Jeffser/Nocturne/compare/1.4.0...1.4.2
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Jeffser/Nocturne/releases
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543529`
+Commit: [`07b2cf5b05ae2b89e0443f93e3b17978a45f6681`](https://github.com/NixOS/nixpkgs/commit/07b2cf5b05ae2b89e0443f93e3b17978a45f6681) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07b2cf5b05ae2b89e0443f93e3b17978a45f6681..pull/543529/head))
+Merge: [`17d9debccd9d632f83401be0cf2cccfa0c8ce43f`](https://github.com/NixOS/nixpkgs/commit/17d9debccd9d632f83401be0cf2cccfa0c8ce43f)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/29693579756/attempts/1
+
 ---
- pkgs/by-name/no/nocturne/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/by-name/no/nocturne/package.nix b/pkgs/by-name/no/nocturne/package.nix
-index 6311c3fbff99..e58831e39008 100644
---- a/pkgs/by-name/no/nocturne/package.nix
-+++ b/pkgs/by-name/no/nocturne/package.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nocturne";
--  version = "1.4.0";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Nocturne";
-     tag = finalAttrs.version;
--    hash = "sha256-M6lhnfCbMShbw+ABUAp4uFC6uZdL1MxB0HgWcIEmTL0=";
-+    hash = "sha256-q2jN1X/2Iayzqf+2d1roQ9dbZKGqWy3sXC78lKXLzPM=";
-   };
- 
-   __structuredAttrs = true;
+- cudatext (cudatext-qt)
+- cudatext-gtk
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- cudatext (cudatext-qt)
+- cudatext-gtk
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
