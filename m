@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vomba" <vomba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ttkbootstrap: 1.20.4 -> 2.0.0
-Date: Sun, 19 Jul 2026 08:10:27 +0000
-Message-ID: <543449.patch.8cf30075e773@nixpkgs.nixlore.dev>
-In-Reply-To: <543449@nixpkgs.nixlore.dev>
-References: <543449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.11.19 -> 3.12.17
+Date: Sun, 19 Jul 2026 08:11:07 +0000
+Message-ID: <543448.c5014981670@nixpkgs.nixlore.dev>
+In-Reply-To: <543448@nixpkgs.nixlore.dev>
+References: <543448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543449/commits/8cf30075e773b06a4e18f0cf6005c6ec5982e19e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543448#issuecomment-5014981670
+X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ttkbootstrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## nixpkgs-review result
 
-diff --git a/pkgs/development/python-modules/ttkbootstrap/default.nix b/pkgs/development/python-modules/ttkbootstrap/default.nix
-index 386be1658fa3..8bafd521cf0f 100644
---- a/pkgs/development/python-modules/ttkbootstrap/default.nix
-+++ b/pkgs/development/python-modules/ttkbootstrap/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "ttkbootstrap";
--  version = "1.20.4";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "israel-dryer";
-     repo = "ttkbootstrap";
-     tag = "v${version}";
--    hash = "sha256-1w9DFeJEJjcCaRkgvQAddUafYKHlFZRIT/BnyAQAKW4=";
-+    hash = "sha256-YegCKfT1KOZJ5ngNFFz8SQckyWQ4ywR71kqlOX9NWPQ=";
-   };
- 
-   build-system = [
+Result of `nixpkgs-review pr 543448` run on **aarch64-darwin**:
+
+```
+1 package built:
+code-cursor
+```
