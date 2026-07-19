@@ -1,55 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 150.0.4078.65 -> 150.0.4078.83
-Date: Sun, 19 Jul 2026 18:49:08 +0000
-Message-ID: <543583.patch.903abf98e9a8@nixpkgs.nixlore.dev>
-In-Reply-To: <543583@nixpkgs.nixlore.dev>
-References: <543583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eww: remove rustc bootstrap
+Date: Sun, 19 Jul 2026 18:49:23 +0000
+Message-ID: <543584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543583/commits/903abf98e9a8d945c309a2cff29902302d364331
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543584
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- pkgs/by-name/ms/msedgedriver/package.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+eww has not been on nightly for over two years now, this is not needed anymore
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 32c6100777b5..c1f04fdda10c 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -164,11 +164,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "150.0.4078.65";
-+  version = "150.0.4078.83";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-mt8fx6gJE5PGFiMLeceJ5rmLmwmQXaxx7VY8yPIQqyE=";
-+    hash = "sha256-uTn6/f4Q9eifaJr5/U6i7KmJAtJKxHeaUsdV+omcqlQ=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
-diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
-index 663bcc23ce70..eb5f3eb3ff4d 100644
---- a/pkgs/by-name/ms/msedgedriver/package.nix
-+++ b/pkgs/by-name/ms/msedgedriver/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "msedgedriver";
--  version = "150.0.4078.65";
-+  version = "150.0.4078.83";
- 
-   src = fetchzip {
-     url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_linux64.zip";
--    hash = "sha256-TwGjt8Hw4rvwW2OwkIcqRzKLXu1dRL7/9n+Zq3VmKag=";
-+    hash = "sha256-hmzL3ucHgKxPT1/WwqfWUWndSMUEf7n0Z0Wh9Rgm/MU=";
-     stripRoot = false;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543584
+base-commit: b42cdf5843a142509c177ccc90068725b725af94
