@@ -1,77 +1,28 @@
-From: "PRESFIL" <PRESFIL@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qbittorrent: Incorrectly displayed theme after #534570
-Date: Sun, 19 Jul 2026 20:04:06 +0000
-Message-ID: <543610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] invidious: patch CVE-2026-58447
+Date: Sun, 19 Jul 2026 20:06:48 +0000
+Message-ID: <543606.r4731401094@nixpkgs.nixlore.dev>
+In-Reply-To: <543606@nixpkgs.nixlore.dev>
+References: <543606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543610
-X-GitHub-Login: PRESFIL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543606#pullrequestreview-4731401094
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.11)
+Verified the exact backport head `a9855787eea2`:
 
-### Describe the bug
+- the stable patch ID matches source commit `4c54c8b8794c`
+- `git range-diff` differs only by the expected cherry-pick provenance
+- the parent matches the current `release-26.05` tip, and the pre-change Invidious package expression is byte-identical to the source PR base
+- all applicable checks are green
 
-`qbittorrent` has started displaying the theme incorrectly.
+This is a narrow security fix appropriate for Stable. LGTM.
 
-I successfully bisected the bug to #534570, but pinpointing the certain commit proved problematic.
-Perhaps the issue is a Qt update.
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
 
-### Steps to reproduce
-
-1. Start `qbittorrent`
-
-### Expected behaviour
-
-`qbittorrent` should display the Breeze theme (the default one) correctly.
-
-### Screenshots
-
-https://github.com/user-attachments/assets/07bd9108-0404-4518-b522-2dbb9ee4324a
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-Perhaps, related issue #543432. During bisection, `megasync` issue either occurred simultaneously with `qbittorrent`, or was absent simultaneously with `qbittorrent`, which led me to believe it was a general issue related to Qt (both use Qt).
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.12-zen1, NixOS, 26.11 (Zokor), 26.11.20260616.567a49d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/pfwrb65dsv8phlsf1m98bvz11cvgb290-source`
- - desktop environment: KDE Plasma 6 + Breeze Theme
-
-### Notify maintainers
-
-@Anton-Latukha @kashw2
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/543610
+Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
