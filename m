@@ -1,33 +1,42 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] veilid: 0.5.6 -> 0.5.7
-Date: Sun, 19 Jul 2026 20:28:41 +0000
-Message-ID: <543562.r4731427814@nixpkgs.nixlore.dev>
-In-Reply-To: <543562@nixpkgs.nixlore.dev>
-References: <543562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weaviate: 1.38.3 -> 1.38.5
+Date: Sun, 19 Jul 2026 21:02:31 +0000
+Message-ID: <543564.c5017363833@nixpkgs.nixlore.dev>
+In-Reply-To: <543564@nixpkgs.nixlore.dev>
+References: <543564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543562#pullrequestreview-4731427814
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543564#issuecomment-5017363833
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Looks good.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
 
-## `nixpkgs-review` result
+Command: `nixpkgs-review pr 543564`
+Commit: [`ae333564da25a5b0caeb9e26bed4093139b8c492`](https://github.com/NixOS/nixpkgs/commit/ae333564da25a5b0caeb9e26bed4093139b8c492) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae333564da25a5b0caeb9e26bed4093139b8c492..pull/543564/head))
+Merge: [`9d443161ece3c0c9a15ba1264479919ecb212d0f`](https://github.com/NixOS/nixpkgs/commit/9d443161ece3c0c9a15ba1264479919ecb212d0f)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543562`
-Commit: `e2ae50636540e41d54348203400b57a89e3b957c`
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/29703409674/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
+- weaviate
 
-- veilid
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+- weaviate
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- weaviate
