@@ -1,34 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtb: 6.7.1-unstable-2026-05-16 -> 6.7.1-unstable-2026-07-13
-Date: Sun, 19 Jul 2026 23:01:48 +0000
-Message-ID: <537667.c5017705368@nixpkgs.nixlore.dev>
-In-Reply-To: <537667@nixpkgs.nixlore.dev>
-References: <537667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vtk: fix build with gdal-3.13; vtk_9_6: 9.6.0 -> 9.6.2; python3Packages.vtk: drop wslink; vtk: propagate qttools;
+Date: Sun, 19 Jul 2026 23:12:58 +0000
+Message-ID: <537721.r4731655360@nixpkgs.nixlore.dev>
+In-Reply-To: <537721@nixpkgs.nixlore.dev>
+References: <537721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537667#issuecomment-5017705368
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537721#pullrequestreview-4731655360
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537667`
-Commit: `567b3d194db7e8db4f6938f446d8c9d89f3d36d1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xtb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xtb
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
