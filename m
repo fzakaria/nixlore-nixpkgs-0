@@ -1,25 +1,22 @@
 From: "tbracquart" <tbracquart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
-Date: Sun, 19 Jul 2026 19:48:45 +0000
-Message-ID: <543442.c5017142763@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 19:48:56 +0000
+Message-ID: <543442.c5017143263@nixpkgs.nixlore.dev>
 In-Reply-To: <543442@nixpkgs.nixlore.dev>
 References: <543442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#issuecomment-5017142763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#issuecomment-5017143263
 X-GitHub-Login: tbracquart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review!
+Hello, and thank you for checking.
 
-I've addressed all the points: simplified the descriptions, removed the
-test (since it was only testing the firewall module rather than
-kdeconnect itself), and squashed the formatting fix into the main
-commit.
+The branch-check bot flagged this because the PR touches
+`nixos/tests/all-tests.nix`. The change there is just removing a line
+(the test was dropped per the review feedback above), not adding a new
+one — so it shouldn't trigger the mass rebuild the bot is warning about.
 
-I also fixed the module so `enable` and `openFirewall` are truly
-independent — the firewall now opens regardless of whether the package
-itself is installed, which was the actual use case I had in mind for
-this option.
+Happy to retarget to staging if that's still preferred, just let me know.
