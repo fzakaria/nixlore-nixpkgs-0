@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] unimap: adopt
-Date: Sun, 19 Jul 2026 19:28:37 +0000
-Message-ID: <543597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unimap: adopt
+Date: Sun, 19 Jul 2026 19:28:38 +0000
+Message-ID: <543597.patch.59698cc47f67@nixpkgs.nixlore.dev>
+In-Reply-To: <543597@nixpkgs.nixlore.dev>
+References: <543597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543597/commits/59698cc47f67b5a0910a6e9c945a83823388e8bd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543572.
+See https://github.com/NixOS/nixpkgs/issues/458096.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
+(cherry picked from commit e0ad052d15ee915a6a5e1d25b8f383293048feb9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543597
-base-commit: 02843429163c564c72433e12b642be31a2a2eb9b
+ pkgs/by-name/un/unimap/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/un/unimap/package.nix b/pkgs/by-name/un/unimap/package.nix
+index a97d7f501f2d..d02ed9f5f80f 100644
+--- a/pkgs/by-name/un/unimap/package.nix
++++ b/pkgs/by-name/un/unimap/package.nix
+@@ -51,7 +51,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/Edu4rdSHL/unimap";
+     changelog = "https://github.com/Edu4rdSHL/unimap/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      sheeeng
++    ];
+     mainProgram = "unimap";
+   };
+ })
