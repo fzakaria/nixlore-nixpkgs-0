@@ -1,17 +1,15 @@
-From: "torstenboettjer" <torstenboettjer@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rescile-ce: init at 0.1.185
-Date: Sun, 19 Jul 2026 05:07:07 +0000
-Message-ID: <539662.c5014478467@nixpkgs.nixlore.dev>
-In-Reply-To: <539662@nixpkgs.nixlore.dev>
-References: <539662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: fix cross compilation patch
+Date: Sun, 19 Jul 2026 07:50:18 +0000
+Message-ID: <539851.merged.1784447418@nixpkgs.nixlore.dev>
+In-Reply-To: <539851@nixpkgs.nixlore.dev>
+References: <539851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539662#issuecomment-5014478467
-X-GitHub-Login: torstenboettjer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539851
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is correct, ChatGPT was used for standard deterministic formater and text transformation as well as translating maschine output. Not for the contribution itself.
-
-Assisted-by: ChatGPT
+Merged into master as 6f6eab5b83ec65a0adce539a9ec5c79279b5204b.
