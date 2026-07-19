@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] upiano: adopt
-Date: Sun, 19 Jul 2026 18:06:43 +0000
-Message-ID: <543570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upiano: adopt
+Date: Sun, 19 Jul 2026 18:06:44 +0000
+Message-ID: <543570.patch.8a132a9b43c4@nixpkgs.nixlore.dev>
+In-Reply-To: <543570@nixpkgs.nixlore.dev>
+References: <543570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543570/commits/8a132a9b43c4883c273235ea0675328fa36bbc8a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543293.
+See https://github.com/NixOS/nixpkgs/issues/458096.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
+(cherry picked from commit 176a4e9bc335431cf70d005bf42667fe0cd7f52e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543570
-base-commit: 48cba9010d247c6da523bff7357ce5084d22d884
+ pkgs/by-name/up/upiano/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/up/upiano/package.nix b/pkgs/by-name/up/upiano/package.nix
+index fed28acd9e07..7119a508594d 100644
+--- a/pkgs/by-name/up/upiano/package.nix
++++ b/pkgs/by-name/up/upiano/package.nix
+@@ -39,7 +39,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     description = "Piano in your terminal";
+     homepage = "https://github.com/eliasdorneles/upiano";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      sheeeng
++    ];
+     mainProgram = "upiano";
+   };
+ })
