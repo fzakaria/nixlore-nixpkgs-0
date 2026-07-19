@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liquid-dsp: move to by-name/
-Date: Sun, 19 Jul 2026 22:37:51 +0000
-Message-ID: <543544.merged.1784500671@nixpkgs.nixlore.dev>
-In-Reply-To: <543544@nixpkgs.nixlore.dev>
-References: <543544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/immichframe: increase resources
+Date: Sun, 19 Jul 2026 22:38:43 +0000
+Message-ID: <543394.merged.1784500723@nixpkgs.nixlore.dev>
+In-Reply-To: <543394@nixpkgs.nixlore.dev>
+References: <543394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543544
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543394
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f706a8e2b971b2af23ece1d9f4e853b46f3f4453.
+Merged into master as a8329d52353c0a6a75ce27c80adbfcf0741045ee.
