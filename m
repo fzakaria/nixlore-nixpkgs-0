@@ -1,25 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alekseysidorov" <alekseysidorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.falcon: refactor
-Date: Sun, 19 Jul 2026 20:35:58 +0000
-Message-ID: <543185.rc3611310813@nixpkgs.nixlore.dev>
-In-Reply-To: <543185.rc3611306885@nixpkgs.nixlore.dev>
-References: <543185@nixpkgs.nixlore.dev> <543185.rc3611306885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundationdb: enable aarch64-darwin build
+Date: Sun, 19 Jul 2026 22:05:40 +0000
+Message-ID: <543229.rc3611443313@nixpkgs.nixlore.dev>
+In-Reply-To: <543229.rc3609413656@nixpkgs.nixlore.dev>
+References: <543229@nixpkgs.nixlore.dev> <543229.rc3609413656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543185#discussion_r3611310813
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543229#discussion_r3611443313
+X-GitHub-Login: alekseysidorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/falcon/default.nix b/pkgs/development/python-modules/falcon/default.nix
-> @@ -14,6 +14,7 @@
->    cbor2,
->    httpx,
->    msgpack,
-> +  msgspec,
->    mujson,
->    orjson,
->    pytest7CheckHook,
+> diff --git a/pkgs/by-name/fo/foundationdb/package.nix b/pkgs/by-name/fo/foundationdb/package.nix
+> @@ -173,7 +203,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      homepage = "https://www.foundationdb.org";
+>      license = lib.licenses.asl20;
+> -    platforms = [ "x86_64-linux" ] ++ lib.optionals (!(avxEnabled version)) [ "aarch64-linux" ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +    ]
+> +    ++ lib.optionals (!(avxEnabled version)) [
+> +      "aarch64-darwin"
 
-Correct. This is the function argument up here and down there it is being referenced.
+Hm, yes it's typo.
