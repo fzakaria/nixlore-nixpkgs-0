@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nightconcept" <nightconcept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 675 -> 679
-Date: Sat, 18 Jul 2026 19:03:15 +0000
-Message-ID: <515005.merged.1784401395@nixpkgs.nixlore.dev>
-In-Reply-To: <515005@nixpkgs.nixlore.dev>
-References: <515005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 2.1.5 -> 2.1.10
+Date: Sun, 19 Jul 2026 17:28:46 +0000
+Message-ID: <514847.c5016694019@nixpkgs.nixlore.dev>
+In-Reply-To: <514847@nixpkgs.nixlore.dev>
+References: <514847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515005
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514847#issuecomment-5016694019
+X-GitHub-Login: nightconcept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 654b5062c6f46d789ab1b4929f55ed980f0debe0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 514847`
+Commit: `e77fc0ac7d25739c75fdeabf1ea33d9c39179c14`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lefthook
