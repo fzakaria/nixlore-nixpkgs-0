@@ -1,85 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.4.4 -> 1.4.5
-Date: Sun, 19 Jul 2026 00:39:01 +0000
-Message-ID: <543360.c5013540436@nixpkgs.nixlore.dev>
-In-Reply-To: <543360@nixpkgs.nixlore.dev>
-References: <543360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awkward-cpp: enable tests
+Date: Sun, 19 Jul 2026 00:39:06 +0000
+Message-ID: <543369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543360#issuecomment-5013540436
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543369
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 543360 --additional-package borgbackup.tests`
-Commit: `162282246652bff6a2f80d5fd7ebfeac9cb4885a`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- emborg (python314Packages.emborg)
-- python313Packages.emborg
-
-  :white_check_mark: 8 packages built:
-
-- borgbackup
-- borgbackup.tests.borgbackup
-- borgmatic
-- deja-dup
-- pika-backup
-- prometheus-borgmatic-exporter
-- vorta
-- weblate
-
----
-
-emborg
-<pre>                            &#x27;⟪EMBORG⟫/tests/configs/test6patterns&#x27;,
-                            &#x27;⟪EMBORG⟫/tests/configs/test7&#x27;,
-                            &#x27;⟪EMBORG⟫/tests/configs/test7patterns&#x27;,
-                            &#x27;⟪EMBORG⟫/tests/configs/test8&#x27;,
-                        ]:
-                            each = each.replace(&quot;⟪EMBORG⟫&quot;, emborg_dir_wo_slash)
-&gt;                           assert each in paths
-E                           AssertionError: assert &#x27;build/source/tests/configs/subdir&#x27; in [&#x27;build/source/tests/configs&#x27;, &#x27;build/source/tests/configs/README&#x27;, &#x27;build/source/tests/configs/overdue.conf&#x27;, &#x27;build/source/tests/configs/settings&#x27;, &#x27;build/source/tests/configs/test0&#x27;, &#x27;build/source/tests/configs/test1&#x27;, ...]
-
-tests/test_emborg.py:348: AssertionError
------------------------------ Captured stdout call -----------------------------
-run_before_borg on test0
-run_after_borg on test0
-=========================== short test summary info ============================
-FAILED tests/test_emborg.py::test_emborg_with_configs[93] - AssertionError: Test ‘bathmat’ fails.
-FAILED tests/test_emborg.py::test_emborg_with_configs[94] - AssertionError: Test ‘allot’ fails.
-FAILED tests/test_emborg.py::test_emborg_with_configs[95] - AssertionError: Test ‘clutter’ fails.
-FAILED tests/test_emborg.py::test_emborg_with_configs[96] - AssertionError: Test ‘interior’ fails.
-FAILED tests/test_emborg.py::test_emborg_api - AssertionError: assert &#x27;build/source/tests/configs/subdir&#x27; in [&#x27;build/sourc...
-============= 5 failed, 86 passed, 21 skipped in 196.06s (0:03:16) =============</pre>
-
-python313Packages.emborg
-<pre>                            &#x27;⟪EMBORG⟫/tests/configs/test6patterns&#x27;,
-                            &#x27;⟪EMBORG⟫/tests/configs/test7&#x27;,
-                            &#x27;⟪EMBORG⟫/tests/configs/test7patterns&#x27;,
-                            &#x27;⟪EMBORG⟫/tests/configs/test8&#x27;,
-                        ]:
-                            each = each.replace(&quot;⟪EMBORG⟫&quot;, emborg_dir_wo_slash)
-&gt;                           assert each in paths
-E                           AssertionError: assert &#x27;build/source/tests/configs/subdir&#x27; in [&#x27;build/source/tests/configs&#x27;, &#x27;build/source/tests/configs/README&#x27;, &#x27;build/source/tests/configs/overdue.conf&#x27;, &#x27;build/source/tests/configs/settings&#x27;, &#x27;build/source/tests/configs/test0&#x27;, &#x27;build/source/tests/configs/test1&#x27;, ...]
-
-tests/test_emborg.py:348: AssertionError
------------------------------ Captured stdout call -----------------------------
-run_before_borg on test0
-run_after_borg on test0
-=========================== short test summary info ============================
-FAILED tests/test_emborg.py::test_emborg_with_configs[93] - AssertionError: Test ‘bathmat’ fails.
-FAILED tests/test_emborg.py::test_emborg_with_configs[94] - AssertionError: Test ‘allot’ fails.
-FAILED tests/test_emborg.py::test_emborg_with_configs[95] - AssertionError: Test ‘clutter’ fails.
-FAILED tests/test_emborg.py::test_emborg_with_configs[96] - AssertionError: Test ‘interior’ fails.
-FAILED tests/test_emborg.py::test_emborg_api - AssertionError: assert &#x27;build/source/tests/configs/subdir&#x27; in [&#x27;build/sourc...
-============= 5 failed, 86 passed, 21 skipped in 277.23s (0:04:37) =============</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/543369
+base-commit: 18b9d20e5a5e90933abb4fb99d1d2fbc8c42ccef
