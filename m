@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nocturne: 1.3.2 -> 1.4.2
-Date: Sun, 19 Jul 2026 15:50:31 +0000
-Message-ID: <543535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nocturne: 1.3.2 -> 1.4.0
+Date: Sun, 19 Jul 2026 15:50:32 +0000
+Message-ID: <543535.patch.5c37261b8a41@nixpkgs.nixlore.dev>
+In-Reply-To: <543535@nixpkgs.nixlore.dev>
+References: <543535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543535/commits/5c37261b8a419f97ea0c38d6f34dcaf748fe83f7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Jeffser/Nocturne/compare/1.3.2...1.4.0
 
 Changelog: https://github.com/Jeffser/Nocturne/releases
-
-https://github.com/user-attachments/assets/db39e029-2c67-4be9-a9d8-668380069e10
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543535
-base-commit: 631a383a75cb55385259260a6d941fc74bc2eb0e
+ pkgs/by-name/no/nocturne/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/no/nocturne/package.nix b/pkgs/by-name/no/nocturne/package.nix
+index ace2388284fd..6311c3fbff99 100644
+--- a/pkgs/by-name/no/nocturne/package.nix
++++ b/pkgs/by-name/no/nocturne/package.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nocturne";
+-  version = "1.3.2";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Jeffser";
+     repo = "Nocturne";
+     tag = finalAttrs.version;
+-    hash = "sha256-uXsl438K0Ew0fdrKtGf28VkHQ76loDWKLJkounzqhEQ=";
++    hash = "sha256-M6lhnfCbMShbw+ABUAp4uFC6uZdL1MxB0HgWcIEmTL0=";
+   };
+ 
+   __structuredAttrs = true;
