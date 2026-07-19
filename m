@@ -1,150 +1,197 @@
 From: "Andrew Zah" <zah@andrewzah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nushell: add withPlugins using makeBinaryWrapper
-Date: Sun, 19 Jul 2026 07:55:38 +0000
-Message-ID: <543446.patch.197bd2c6a07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/nushell: add module
+Date: Sun, 19 Jul 2026 07:55:39 +0000
+Message-ID: <543446.patch.885c272a438a@nixpkgs.nixlore.dev>
 In-Reply-To: <543446@nixpkgs.nixlore.dev>
 References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446/commits/197bd2c6a07b3ea22df2019ecc954504148e0264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446/commits/885c272a438aa50e187c7e355a16f082b893140f
 X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds a test.
+* adds `programs.nushell.{enable,package,plugins}`.
+* adds a test to check that plugins get loaded correctly.
 ---
- pkgs/by-name/nu/nushell/package.nix           |  4 ++
- .../nu/nushell/plugins/test-with-plugins.nix  | 29 +++++++++
- pkgs/by-name/nu/nushell/with-plugins.nix      | 64 +++++++++++++++++++
- 3 files changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/nu/nushell/plugins/test-with-plugins.nix
- create mode 100644 pkgs/by-name/nu/nushell/with-plugins.nix
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/nushell.nix | 65 +++++++++++++++++++++++++++
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/nushell.nix            | 71 ++++++++++++++++++++++++++++++
+ 4 files changed, 138 insertions(+)
+ create mode 100644 nixos/modules/programs/nushell.nix
+ create mode 100644 nixos/tests/nushell.nix
 
-diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
-index 380417bc1f7d..672a91666371 100644
---- a/pkgs/by-name/nu/nushell/package.nix
-+++ b/pkgs/by-name/nu/nushell/package.nix
-@@ -17,6 +17,7 @@
-   curlMinimal,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
-+  callPackage,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -102,6 +103,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru = {
-     shellPath = "/bin/nu";
-     updateScript = nix-update-script { };
-+
-+    withPlugins = plugins: callPackage ./with-plugins.nix { inherit plugins; };
-+    tests.withPlugins = callPackage ./plugins/test-with-plugins.nix { };
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/nu/nushell/plugins/test-with-plugins.nix b/pkgs/by-name/nu/nushell/plugins/test-with-plugins.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b9b3fade7ea3..1f58ba9b39be 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -290,6 +290,7 @@
+   ./programs/noisetorch.nix
+   ./programs/npm.nix
+   ./programs/ns-usbloader.nix
++  ./programs/nushell.nix
+   ./programs/nxdumpclient.nix
+   ./programs/oblogout.nix
+   ./programs/obs-studio.nix
+diff --git a/nixos/modules/programs/nushell.nix b/nixos/modules/programs/nushell.nix
 new file mode 100644
-index 000000000000..a2bcfd3a2df4
+index 000000000000..a588ef71a71d
 --- /dev/null
-+++ b/pkgs/by-name/nu/nushell/plugins/test-with-plugins.nix
-@@ -0,0 +1,29 @@
++++ b/nixos/modules/programs/nushell.nix
+@@ -0,0 +1,65 @@
 +{
-+  runCommand,
-+  nushell,
-+  nushellPlugins,
++  config,
++  lib,
++  pkgs,
++  ...
 +}:
 +let
-+  nuWithPlugins = nushell.withPlugins (
-+    with nushellPlugins;
-+    [
-+      formats
-+      polars
-+    ]
-+  );
++  cfg = config.programs.nushell;
 +in
-+runCommand "nushell-with-plugins-test" { } ''
-+    mkdir $out
-+
-+    # Verify that a wrapped nushell loads plugins without XDG_DATA_DIRS
-+    # and/or a config, etc.
-+    output=$(env -u XDG_DATA_DIRS HOME=/homeless-shelter ${nuWithPlugins}/bin/nu --no-config-file -c "'a=1
-+  b=2' | from ini | to json")
-+
-+    if ! echo "$output" | grep -q '"a": "1"'; then
-+      echo "FAIL: formats plugin did not load: 'from ini' produced no expected output."
-+      echo "--- output ---"
-+      echo "$output"
-+      exit 1
-+    fi
-+''
-diff --git a/pkgs/by-name/nu/nushell/with-plugins.nix b/pkgs/by-name/nu/nushell/with-plugins.nix
-new file mode 100644
-index 000000000000..748c67395d09
---- /dev/null
-+++ b/pkgs/by-name/nu/nushell/with-plugins.nix
-@@ -0,0 +1,64 @@
 +{
-+  lib,
-+  symlinkJoin,
-+  makeBinaryWrapper,
-+  nushell,
-+  plugins ? [ ],
-+}:
-+/*
-+  `plugins`
-+   :  A list of nushell plugins to install alongside nushell. Here's an example:
++  options.programs.nushell = {
++    enable = lib.mkEnableOption "nushell";
 +
-+      ~~~
-+      pkgs.nushell.withPlugins [
-+        nushellPlugins.formats
-+        nushellPlugins.query
-+        nushellPlugins.polars
-+      ]
-+      ~~~
++    package = lib.mkPackageOption pkgs "nushell" { };
 +
-+    Plugins get placed in lib/nushell/plugins and get loaded via the
-+    --plugins CLI flag. They'll work in both interactive and non-interactive
-+    shells, but the downside is if you want to change or disable plugins,
-+    you'll have to rebuild.
++    plugins = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      example = lib.literalExpression "[ pkgs.nushellPlugins.formats ]";
++      description = ''
++        List of nushell plugins to install to `lib/nushell/plugins/`.
 +
-+    So: use `nushell.withPlugins` for devShells and non-interactive shells
-+    where you can't modify the plugin registry first (e.g. if there's no
-+    writeable home directory). Use nixos' `programs.nushell.plugins` for
-+    interactive shells.
-+*/
-+symlinkJoin {
-+  inherit (nushell) version;
-+  pname = "${nushell.pname}-with-plugins";
++        Plugins are registered via nushell's vendor autoload on the first
++        interactive launch of each user. After registration, plugins persist
++        in the user's `plugin.msgpackz` and can be managed at runtime with
++        `plugin rm` and `plugin add`.
 +
-+  paths = [ nushell ] ++ plugins;
++        See https://www.nushell.sh/book/plugins.html.
++      '';
++    };
 +
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+  postBuild = ''
-+    # Move plugin binaries from bin/ to lib/nushell/plugins/ so they
-+    # don't pollute PATH.
-+    mkdir -p $out/lib/nushell/plugins
++    autoloads = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      description = ''
++        Vendor autoload scripts to install. The default location is
++        `share/nushell/vendor/autoload/<name>.nu`.
 +
-+    # `nu --plugins` is not variadic despite the docs; each plugin needs its
-+    # own `--plugins` flag. See https://www.nushell.sh/book/plugins.html
-+    pluginFlags=""
-+    ${lib.concatMapStringsSep "\n" (
-+      p:
-+      let
-+        pluginName = baseNameOf (lib.getExe p);
-+      in
-+      ''
-+        mv "$out/bin/${pluginName}" "$out/lib/nushell/plugins/${pluginName}"
-+        pluginFlags="$pluginFlags --plugins $out/lib/nushell/plugins/${pluginName}"
-+      ''
-+    ) plugins}
++        By default, when `programs.nushell.plugins` is non-empty, a
++        script that registers the listed plugins via `plugin add` is
++        generated here.
 +
-+    wrapProgram $out/bin/nu --add-flags "$pluginFlags"
++        Set this to override the generated script(s).
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    programs.nushell.autoloads = lib.mkDefault (
++      lib.optional (cfg.plugins != [ ]) (
++        pkgs.writeTextDir "share/nushell/vendor/autoload/50-nixos-plugins.nu" (
++          lib.concatLines (map (p: "plugin add ${lib.getExe p}") cfg.plugins)
++        )
++      )
++    );
++
++    environment.systemPackages = [
++      cfg.package
++    ]
++    ++ cfg.plugins
++    ++ cfg.autoloads;
++
++    environment.pathsToLink = [ "/share/nushell" ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 93de2aeb2ded..9eac63329dff 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1228,6 +1228,7 @@ in
+   ntfy-sh-migration = handleTest ./ntfy-sh-migration.nix { };
+   ntpd = runTest ./ntpd.nix;
+   ntpd-rs = runTest ./ntpd-rs.nix;
++  nushell = runTest ./nushell.nix;
+   nvidia-container-toolkit = runTest ./nvidia-container-toolkit.nix;
+   nvme-rs = runTest ./nvme-rs.nix;
+   nvmetcfg = runTest ./nvmetcfg.nix;
+diff --git a/nixos/tests/nushell.nix b/nixos/tests/nushell.nix
+new file mode 100644
+index 000000000000..1ea2c62ad9f7
+--- /dev/null
++++ b/nixos/tests/nushell.nix
+@@ -0,0 +1,71 @@
++{ pkgs, ... }: {
++  name = "nushell";
++  meta.maintainers = pkgs.nushell.meta.maintainers;
++
++  # Tests the case of plugins being specified.
++  nodes.machine = { ... }: {
++    programs.nushell = {
++      enable = true;
++      plugins = with pkgs.nushellPlugins; [
++        formats
++        query
++      ];
++    };
++
++    users.users.test = {
++      isNormalUser = true;
++      password = "test";
++      shell = pkgs.nushell;
++    };
++    services.getty.autologinUser = "test";
++  };
++
++  # Tests the case where no plugins are specified (the default).
++  nodes.noPlugins = { ... }: {
++    programs.nushell = {
++      enable = true;
++      plugins = [ ];
++    };
++    users.users.test = {
++      isNormalUser = true;
++      password = "test";
++      shell = pkgs.nushell;
++    };
++    services.getty.autologinUser = "test";
++  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("default.target")
++
++    with subtest("interactive shell loads plugins via vendor autoload"):
++        machine.wait_until_tty_matches("1", "Welcome to Nushell")
++        machine.sleep(2)
++
++        machine.send_chars("plugin list | to json | save -f /tmp/plugins.json\n")
++        machine.sleep(2)
++
++        output = machine.succeed("cat /tmp/plugins.json")
++        assert "formats" in output, f"formats plugin not loaded in interactive session:\n{output}"
++        assert "query" in output, f"query plugin not loaded in interactive session:\n{output}"
++
++    with subtest("non-interactive invocation finds plugins via the registry"):
++        # The first interactive launch should have registered the plugins via
++        # `plugin add`, making them available for non-interactive shells.
++        machine.succeed(
++          "su - test -c 'nu -c \"plugin list | where name == formats | length\"' | grep 1"
++        )
++        machine.succeed(
++          "su - test -c 'nu -c \"plugin list | where name == query | length\"' | grep 1"
++        )
++
++    with subtest("empty plugins list does not produce vendor autoload file"):
++        noPlugins.wait_for_unit("default.target")
++        noPlugins.succeed(
++          "test ! -f /run/current-system/sw/share/nushell/vendor/autoload/50-nixos-plugins.nu"
++        )
++        noPlugins.succeed(
++          "su - test -c 'nu -c \"plugin list | length\"' | grep 0"
++        )
 +  '';
-+
-+  meta = removeAttrs nushell.meta [
-+    "name"
-+    "outputsToInstall"
-+    "position"
-+  ];
 +}
