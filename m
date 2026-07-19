@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "npavlinek" <npavlinek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 26.7.4 -> 26.7.16
-Date: Sun, 19 Jul 2026 15:43:55 +0000
-Message-ID: <543533.patch.c8c8294c07aa@nixpkgs.nixlore.dev>
-In-Reply-To: <543533@nixpkgs.nixlore.dev>
-References: <543533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yokadi: migrate to pyproject
+Date: Sun, 19 Jul 2026 15:45:05 +0000
+Message-ID: <543330.r4731028141@nixpkgs.nixlore.dev>
+In-Reply-To: <543330@nixpkgs.nixlore.dev>
+References: <543330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543533/commits/c8c8294c07aab5b4bdaeee901f9b9e4b0786e207
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543330#pullrequestreview-4731028141
+X-GitHub-Login: npavlinek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d2e3cbf2757bf60d21129239663ceb892f1ee3fc)
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 977b507059fa..d68cd95826b9 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lockbook-desktop";
--  version = "26.7.4";
-+  version = "26.7.16";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = finalAttrs.version;
--    hash = "sha256-gwpobBTugTTTtd/mWVoyiU0E/NjWCTfMnMF0reWLKrA=";
-+    hash = "sha256-/aZNHeE0bfW5bYOFEboWUMIl0b4FbkdOKXxMEPUqJF0=";
-   };
- 
--  cargoHash = "sha256-EH3uIjz2M+Ytkx/gD0gwslUrDVPvm5+hwOGoDtAdblg=";
-+  cargoHash = "sha256-1cbsmCHNEiN0qxSa+5v5I1/WpFuVgAWuNfMERFviSmU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: npavlinek <npavlinek@users.noreply.github.com>
