@@ -1,19 +1,24 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-07-07 -> 0-unstable-2026-07-16
-Date: Sun, 19 Jul 2026 07:36:44 +0000
-Message-ID: <543378.r4730343646@nixpkgs.nixlore.dev>
-In-Reply-To: <543378@nixpkgs.nixlore.dev>
-References: <543378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] checkstyle: 13.7.0 -> 13.8.0
+Date: Sun, 19 Jul 2026 07:36:58 +0000
+Message-ID: <543436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543378#pullrequestreview-4730343646
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #543420.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543436
+base-commit: cad33486d8647d2ac3f62250f3b464d74e22dc62
