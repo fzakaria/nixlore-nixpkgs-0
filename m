@@ -1,48 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-grpc-java: 1.82.1 -> 1.82.2
-Date: Sun, 19 Jul 2026 07:36:23 +0000
-Message-ID: <543435.patch.d1e3a38cdbae@nixpkgs.nixlore.dev>
-In-Reply-To: <543435@nixpkgs.nixlore.dev>
-References: <543435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-07-07 -> 0-unstable-2026-07-16
+Date: Sun, 19 Jul 2026 07:36:44 +0000
+Message-ID: <543378.c5014887354@nixpkgs.nixlore.dev>
+In-Reply-To: <543378@nixpkgs.nixlore.dev>
+References: <543378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543435/commits/d1e3a38cdbae313668a5a4d52e175bd4793b6389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543378#issuecomment-5014887354
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80efe59cad9701779708c70a2006bab7fd3a3904)
----
- pkgs/by-name/pr/protoc-gen-grpc-java/data.nix | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix b/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix
-index 694bd75a468d..faeb16773810 100644
---- a/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix
-+++ b/pkgs/by-name/pr/protoc-gen-grpc-java/data.nix
-@@ -1,14 +1,14 @@
- {
--  version = "1.82.1";
-+  version = "1.82.2";
-   hashes = {
--    linux-aarch_64 = "sha256-VTDKjBMzFj5CocdqK1EEIOBsdTIckXMrNGOlRyByCc8=";
--    linux-ppcle_64 = "sha256-/NCzmrhbTDaYhJBntW6n6yA5tvtsvdVldMlK7WfV6RY=";
--    linux-s390_64 = "sha256-Bk83rw8iGsniyNcivgQRjx/GOWB0kv4Wo01b4YTG0Pk=";
--    linux-x86_32 = "sha256-Ai7h2w1ZGWlS/tAdiT/dpd6wt3VM4rpPiQuv5rDbfCY=";
--    linux-x86_64 = "sha256-OnXRqIuP5E9KHVy48ixz+PzI1WOu2QV/9epISyLNry8=";
--    osx-aarch_64 = "sha256-hm3WySlSQu/J5rg8pWlpOStcPnODqn1b7pKL1N5CkSQ=";
--    osx-x86_64 = "sha256-hm3WySlSQu/J5rg8pWlpOStcPnODqn1b7pKL1N5CkSQ=";
--    windows-x86_32 = "sha256-CWZAubE98Aftf7Mjd2caROxsWSxS+JQGf4YB+FEwiwo=";
--    windows-x86_64 = "sha256-XmhjMhJ/djRizOkSh+i7PtZn2RL9jVV5PcBkgwpYw0o=";
-+    linux-aarch_64 = "sha256-RVdT8rpH1WHd5vQb+o3BP81ipuwFZ/Bv8Hr8BC7shwA=";
-+    linux-ppcle_64 = "sha256-Jcjpo21XWjCeCMcWmjM5tPtQYwd5JZ0pUsfFXMAF95Q=";
-+    linux-s390_64 = "sha256-Oe9brWzFO1aP3xcVhR8Uq40nJFTzyxDAtp0+3ErynjI=";
-+    linux-x86_32 = "sha256-AlnBc3VBeV+jMn6T0QFWurd+0hywSihi7snop81bO2E=";
-+    linux-x86_64 = "sha256-5SKpbtVprxNAXhzqODcPZ+I7U81RSjELWQKQ71/lYF4=";
-+    osx-aarch_64 = "sha256-LNFM4zTJiLO5XHWT/iaipbQWgN2HwyjNxTMps/XlzYo=";
-+    osx-x86_64 = "sha256-LNFM4zTJiLO5XHWT/iaipbQWgN2HwyjNxTMps/XlzYo=";
-+    windows-x86_32 = "sha256-yrbPXrPSn+iaI16zCPh1rteFh1Q18sQuR9UWo+xMToQ=";
-+    windows-x86_64 = "sha256-vfdo65O6o8ctW+qVdcWuH5sQDXypn4ktNHMCv6uJ0gw=";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543378`
+Commit: [`17a444725cb0ef9d84958c0e2e2b67e4d1f9314e`](https://github.com/NixOS/nixpkgs/commit/17a444725cb0ef9d84958c0e2e2b67e4d1f9314e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17a444725cb0ef9d84958c0e2e2b67e4d1f9314e..pull/543378/head))
+Merge: [`6f48e0530f833b37093cb2b3d4c0a4a5dd09ede9`](https://github.com/NixOS/nixpkgs/commit/6f48e0530f833b37093cb2b3d4c0a4a5dd09ede9)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/29677692221/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wezterm
