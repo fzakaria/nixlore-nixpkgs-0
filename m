@@ -1,22 +1,30 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
-Date: Sun, 19 Jul 2026 07:23:57 +0000
-Message-ID: <541608.rc3610106591@nixpkgs.nixlore.dev>
-In-Reply-To: <541608.rc3574631745@nixpkgs.nixlore.dev>
-References: <541608@nixpkgs.nixlore.dev> <541608.rc3574631745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustywind: 0.24.3 -> 0.25.2
+Date: Sun, 19 Jul 2026 07:28:33 +0000
+Message-ID: <541703.c5014865351@nixpkgs.nixlore.dev>
+In-Reply-To: <541703@nixpkgs.nixlore.dev>
+References: <541703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541608#discussion_r3610106591
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541703#issuecomment-5014865351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -24,6 +24,7 @@ let
->      GRANIAN_HOST = cfg.address;
->      GRANIAN_PORT = toString cfg.port;
->      GRANIAN_WORKERS_KILL_TIMEOUT = "60";
-> +    REQUESTS_CA_BUNDLE = config.security.pki.caBundle;
+@JarvisCraft wants to merge this PR.
 
-https://requests.readthedocs.io/en/latest/user/advanced/#ca-certificates seems to be the correct link ^^
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
