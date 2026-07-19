@@ -1,51 +1,15 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: patch CVE-2026-58447
-Date: Sun, 19 Jul 2026 12:57:33 +0000
-Message-ID: <543507.patch.4c54c8b8794c@nixpkgs.nixlore.dev>
-In-Reply-To: <543507@nixpkgs.nixlore.dev>
-References: <543507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-add: update patch
+Date: Sun, 19 Jul 2026 13:01:17 +0000
+Message-ID: <543503.c5015812181@nixpkgs.nixlore.dev>
+In-Reply-To: <543503@nixpkgs.nixlore.dev>
+References: <543503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543507/commits/4c54c8b8794c7a32970827d34d61974464a03bcf
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543503#issuecomment-5015812181
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/iv-org/invidious/commit/77ad41678b45c4f6815940123f1796fc51259f45
-
-https://tracker.security.nixos.org/suggestions/by-id/10419/
-
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/by-name/in/invidious/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index 589f0e55d209..57d6250fee35 100644
---- a/pkgs/by-name/in/invidious/package.nix
-+++ b/pkgs/by-name/in/invidious/package.nix
-@@ -3,6 +3,7 @@
-   callPackage,
-   crystal,
-   fetchFromGitHub,
-+  fetchpatch2,
-   librsvg,
-   pkg-config,
-   libxml2,
-@@ -41,6 +42,15 @@ crystal.buildCrystalPackage rec {
-     inherit (versions.invidious) hash;
-   };
- 
-+  patches = [
-+    # Remove with the first release containing this commit.
-+    (fetchpatch2 {
-+      name = "CVE-2026-58447.patch";
-+      url = "https://github.com/iv-org/invidious/commit/77ad41678b45c4f6815940123f1796fc51259f45.patch?full_index=1";
-+      hash = "sha256-0pf6eu0ckQ2gYHLr2tEDy+1dvAhVjepG26kuxuHbZl8=";
-+    })
-+  ];
-+
-   postPatch =
-     let
-       # Replacing by the value (templates) of the variables ensures that building
+The patch no longer applies on 0.2.1, and even after fixing that (https://github.com/Bodigrim/cabal-add/pull/12) HLS fails during configure due to inconsistency so I downgraded back
