@@ -1,15 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-podman-exporter: init at 2.0.0
-Date: Sat, 18 Jul 2026 16:27:36 +0000
-Message-ID: <507097.c5012006937@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 14:59:16 +0000
+Message-ID: <507097.c5016188241@nixpkgs.nixlore.dev>
 In-Reply-To: <507097@nixpkgs.nixlore.dev>
 References: <507097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-5012006937
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-5016188241
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 507097`
+Commit: `b859cd0bd7be2b0ea7d5810dab7c537e9c650a59`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- prometheus-podman-exporter
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- prometheus-podman-exporter
