@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upiano: adopt
-Date: Sun, 19 Jul 2026 18:06:45 +0000
-Message-ID: <543293.c5016820950@nixpkgs.nixlore.dev>
-In-Reply-To: <543293@nixpkgs.nixlore.dev>
-References: <543293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 1.5.0 -> 1.6.0
+Date: Sun, 19 Jul 2026 18:10:28 +0000
+Message-ID: <543389.r4731238187@nixpkgs.nixlore.dev>
+In-Reply-To: <543389@nixpkgs.nixlore.dev>
+References: <543389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543293#issuecomment-5016820950
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543389#pullrequestreview-4731238187
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543570
+Approved.
+
+Reviewed-by: i-am-logger <i-am-logger@users.noreply.github.com>
