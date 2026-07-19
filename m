@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] archon-lite: 9.3.172 -> 9.4.36
-Date: Sun, 19 Jul 2026 18:36:54 +0000
-Message-ID: <543578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] archon-lite: 9.3.172 -> 9.4.36
+Date: Sun, 19 Jul 2026 18:36:55 +0000
+Message-ID: <543578.patch.bd539cf70c1d@nixpkgs.nixlore.dev>
+In-Reply-To: <543578@nixpkgs.nixlore.dev>
+References: <543578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543578/commits/bd539cf70c1dcc785153d071e2ade1e48cb39087
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543566.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f54df095479861765490319b51041fdb11ea8ae5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543578
-base-commit: 070e96c30ea7f84ab66dc6cfa1dd85d060008638
+ pkgs/by-name/ar/archon-lite/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/archon-lite/package.nix b/pkgs/by-name/ar/archon-lite/package.nix
+index d5177c4a810d..adc73facd7ad 100644
+--- a/pkgs/by-name/ar/archon-lite/package.nix
++++ b/pkgs/by-name/ar/archon-lite/package.nix
+@@ -6,10 +6,10 @@
+ }:
+ let
+   pname = "archon-lite";
+-  version = "9.3.172";
++  version = "9.4.36";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-archon-lite/releases/download/v${version}/archon-lite-v${version}.AppImage";
+-    hash = "sha256-Jl1/40jtdG9acb2SSef4G91hs/b1UdOp6gPnoGPnQ60=";
++    hash = "sha256-th48nSDIi2iugtiqjgkI7/QZtBq+BRQjRs1pKweDArI=";
+   };
+ 
+   extracted = appimageTools.extractType2 { inherit pname version src; };
