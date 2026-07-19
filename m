@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/headscale: deprecate `settings.ephemeral_node_inactivity_timeout`
-Date: Sun, 19 Jul 2026 23:38:32 +0000
-Message-ID: <540175.rc3611577160@nixpkgs.nixlore.dev>
-In-Reply-To: <540175.patch.88db3956dd19@nixpkgs.nixlore.dev>
-References: <540175@nixpkgs.nixlore.dev> <540175.patch.88db3956dd19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waytator: init at 1.2.4
+Date: Sun, 19 Jul 2026 23:46:16 +0000
+Message-ID: <540465.c5017824637@nixpkgs.nixlore.dev>
+In-Reply-To: <540465@nixpkgs.nixlore.dev>
+References: <540465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540175#discussion_r3611577160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465#issuecomment-5017824637
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -609,10 +609,23 @@ in
-> [...]
-> -      [ "services" "headscale" "ephemeralNodeInactivityTimeout" ]
-> -      [ "services" "headscale" "settings" "ephemeral_node_inactivity_timeout" ]
-> -    )
-> +    (mkRenamedOptionModuleWith {
-> +      from = [
-> +        "services"
-> +        "headscale"
-> +        "settings"
+:+1: Thanks for the suggestion! Built and verified functions on my side. Seems to work as far as I can tell. :)
 
-Could it be that this is not working with freeform settings?
-
-Because I get the same error.
+edit: Can confirm the OCR (tesseract) still works.
