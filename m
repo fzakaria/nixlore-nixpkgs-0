@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.caido-sdk-client: enable tests
-Date: Sun, 19 Jul 2026 07:56:01 +0000
-Message-ID: <543376.merged.1784447761@nixpkgs.nixlore.dev>
-In-Reply-To: <543376@nixpkgs.nixlore.dev>
-References: <543376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyskyqhub: migrate to pyproject
+Date: Sun, 19 Jul 2026 07:56:36 +0000
+Message-ID: <543341.merged.1784447796@nixpkgs.nixlore.dev>
+In-Reply-To: <543341@nixpkgs.nixlore.dev>
+References: <543341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543341
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d034fcdcdc1348205002908de9784acf1744d44.
+Merged into master as 051caa69bf87c1e12e388de56d778008ba64cd3d.
