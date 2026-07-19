@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-theme-user: 2.4.0 -> 2.4.2
-Date: Sun, 19 Jul 2026 15:21:32 +0000
-Message-ID: <543525.patch.5c146096fe46@nixpkgs.nixlore.dev>
-In-Reply-To: <543525@nixpkgs.nixlore.dev>
-References: <543525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.7.4 -> 26.7.16
+Date: Sun, 19 Jul 2026 15:26:44 +0000
+Message-ID: <543452.r4730998467@nixpkgs.nixlore.dev>
+In-Reply-To: <543452@nixpkgs.nixlore.dev>
+References: <543452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543525/commits/5c146096fe466bc8f76e9214db3ab8a77a23ea8f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543452#pullrequestreview-4730998467
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80f00642e0cad742c1a855634ee7337919e9ddab)
----
- pkgs/by-name/ne/nezha-theme-user/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
-index ab249772459c..291081db0722 100644
---- a/pkgs/by-name/ne/nezha-theme-user/package.nix
-+++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
-@@ -13,13 +13,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "nezha-theme-user";
--  version = "2.4.0";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "hamster1963";
-     repo = "nezha-dash-v2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ikrRkYrJnTRaBk3u6Ju0csRW9K3Udydh/JFTi/GxVOs=";
-+    hash = "sha256-n1q9mjheW2J500mEPhBaGHuMAEVtddxXCyLC+Au/8Ts=";
-   };
- 
-   postPatch = ''
-@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-5lzMFY+PYHSQTWSewfLaspgeRq5PwWnU0ZzHYPzSMwE=";
-+    hash = "sha256-OPI4xMOJA5TJ1XAAFqawXPUQePgNKe2ES+g2MsIstFo=";
-   };
-   npmConfigHook = pnpmConfigHook;
- 
+Reviewed-by: Parth <Parth@users.noreply.github.com>
