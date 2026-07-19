@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minikube: kvm2 driver does not work
-Date: Fri, 17 Jul 2026 20:09:22 +0000
-Message-ID: <532961.c5007078982@nixpkgs.nixlore.dev>
-In-Reply-To: <532961@nixpkgs.nixlore.dev>
-References: <532961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pysptk: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests
+Date: Sun, 19 Jul 2026 22:12:14 +0000
+Message-ID: <532986.closed.1784499134@nixpkgs.nixlore.dev>
+In-Reply-To: <532986@nixpkgs.nixlore.dev>
+References: <532986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532961#issuecomment-5007078982
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that #515059 is merged, can you verify that the kvm2 driver now works as expected, @avdv, and close this issue accordingly?
+Closed without merging.
