@@ -1,21 +1,17 @@
-From: "linusfri" <linusfri@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Eden: fix glib gio error
-Date: Sun, 19 Jul 2026 13:48:56 +0000
-Message-ID: <541893.c5015961474@nixpkgs.nixlore.dev>
-In-Reply-To: <541893@nixpkgs.nixlore.dev>
-References: <541893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: allow pandas 3
+Date: Sun, 19 Jul 2026 15:02:40 +0000
+Message-ID: <542004.c5016199875@nixpkgs.nixlore.dev>
+In-Reply-To: <542004@nixpkgs.nixlore.dev>
+References: <542004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541893#issuecomment-5015961474
-X-GitHub-Login: linusfri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542004#issuecomment-5016199875
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm unsure if this is needed, eden is a qt app and I don't have any problems with using file dialogs on my system, though I don't use gnome.
+> This is still a draft @sarahec, do you intend to make further changes ? the failing builds appear as unrelated but likely due to packages relying on `pkg_resources` deprecated in the latest version of setuptools (should I open an issue for that?).
 
-That's really strange. I cannot use eden at all until i apply the fix in this PR. Is gnome maybe not correctly configured on my end? Although that also seems strange..
-
-Also, if i were to "fix" gnome on my end if there even is a problem with it, this does not feel like the right way to go. The package should not depend on something on my machine in that way, right?
-
-There has to be other people using GNOME that has the same problem?
+Thank you for the reminder. It's good to go.
