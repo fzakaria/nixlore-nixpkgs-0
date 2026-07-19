@@ -1,46 +1,45 @@
-From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 9.10.0 -> 9.11.0
-Date: Sun, 19 Jul 2026 06:23:32 +0000
-Message-ID: <543424.patch.265db46113b7@nixpkgs.nixlore.dev>
-In-Reply-To: <543424@nixpkgs.nixlore.dev>
-References: <543424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jadx: 1.5.5 -> 1.5.6
+Date: Sun, 19 Jul 2026 06:24:41 +0000
+Message-ID: <543418.c5014694524@nixpkgs.nixlore.dev>
+In-Reply-To: <543418@nixpkgs.nixlore.dev>
+References: <543418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543424/commits/265db46113b7741669c6fa61b094a70eb5370996
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543418#issuecomment-5014694524
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e4abac4b0b0d962df865161585f94365138a0d4)
----
- pkgs/by-name/ca/calibre/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index a0e277f5221a..3366415baac9 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -40,11 +40,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "9.10.0";
-+  version = "9.11.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-U7iid8dm5sP7Xfsm+ikRn0oSm/j5qVS0I1qWPIowwwE=";
-+    hash = "sha256-UNQuOzLsURb2sd8JlTf0vsrza/7ez59YG3Q/Edi2yzY=";
-   };
- 
-   patches =
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (fetchpatch {
-         name = "0007-Hardening-Qt-code-${debian-tag}.patch";
-         url = "https://github.com/debian-calibre/calibre/raw/refs/tags/debian/${debian-tag}/debian/patches/hardening/0007-Hardening-Qt-code.patch";
--        hash = "sha256-lKp/omNicSBiQUIK+6OOc8ysM6LImn5GxWhpXr4iX+U=";
-+        hash = "sha256-/xXkxFJNRnjH8RmXcotrPI6rZ+I1ENjikl1eLU0NEjQ=";
-       })
-     ]
-     ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543418`
+Commit: [`e4378c08cc72a70d162338ea60930434477982a3`](https://github.com/NixOS/nixpkgs/commit/e4378c08cc72a70d162338ea60930434477982a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4378c08cc72a70d162338ea60930434477982a3..pull/543418/head))
+Merge: [`8f108efafdd01c541b047c5c59044733ef70899f`](https://github.com/NixOS/nixpkgs/commit/8f108efafdd01c541b047c5c59044733ef70899f)
+
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/29676229160/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/7d6cdqf4qz67lpd6b1kdgy80wyb140h3-jadx-1.5.6 \
+  /nix/store/i08zaxvn5laf8frnhfsm82jzclfzq29k-apkleaks-2.6.3-dist \
+  /nix/store/wzb21qvz28fa295i9z02bkm4isbyzcn7-apkleaks-2.6.3
+```
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- apkleaks
+- jadx
