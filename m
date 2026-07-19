@@ -1,23 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/devenv: init
-Date: Sun, 19 Jul 2026 22:36:16 +0000
-Message-ID: <543412.r4731596843@nixpkgs.nixlore.dev>
-In-Reply-To: <543412@nixpkgs.nixlore.dev>
-References: <543412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquid-dsp: move to by-name/
+Date: Sun, 19 Jul 2026 22:37:51 +0000
+Message-ID: <543544.merged.1784500671@nixpkgs.nixlore.dev>
+In-Reply-To: <543544@nixpkgs.nixlore.dev>
+References: <543544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543412#pullrequestreview-4731596843
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543544
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm not sure we need to allow disabling integrations with shells, but rather just add integration if shell is enabled. 
-
-Either way, having it enabled for shell by default is a good thing. 
-
-Missing nushell?
-
-Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
+Merged into master as f706a8e2b971b2af23ece1d9f4e853b46f3f4453.
