@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakku: 1.3.3 -> 1.5.0
-Date: Sun, 19 Jul 2026 17:09:25 +0000
-Message-ID: <543457.merged.1784480965@nixpkgs.nixlore.dev>
-In-Reply-To: <543457@nixpkgs.nixlore.dev>
-References: <543457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 3.5.4 -> 3.5.5
+Date: Sun, 19 Jul 2026 17:09:49 +0000
+Message-ID: <543413.r4731153348@nixpkgs.nixlore.dev>
+In-Reply-To: <543413@nixpkgs.nixlore.dev>
+References: <543413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543413#pullrequestreview-4731153348
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79204d9b3e7f593410b00de43f536c71da085265.
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
