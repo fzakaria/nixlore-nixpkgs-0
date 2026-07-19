@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llmfit: 1.1.2 -> 1.1.3
-Date: Sun, 19 Jul 2026 19:51:23 +0000
-Message-ID: <543605.patch.d8ea7256dbd4@nixpkgs.nixlore.dev>
-In-Reply-To: <543605@nixpkgs.nixlore.dev>
-References: <543605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoenixd: 0.8.0 -> 0.9.0
+Date: Sun, 19 Jul 2026 19:51:42 +0000
+Message-ID: <543603.merged.1784490702@nixpkgs.nixlore.dev>
+In-Reply-To: <543603@nixpkgs.nixlore.dev>
+References: <543603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543605/commits/d8ea7256dbd49239c7f3cbba29b778952aa6f49e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543603
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llmfit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
-index c328d95b7d7d..8834c1cf457b 100644
---- a/pkgs/by-name/ll/llmfit/package.nix
-+++ b/pkgs/by-name/ll/llmfit/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "llmfit";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "AlexsJones";
-     repo = "llmfit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c5q5ok/81JVGUB02oj3fQuHIiQv2aNeXb3L5VprskCs=";
-+    hash = "sha256-y+1BhtxClXAUkPXsLZ0uHHk230Lcn2UdO4DVm/JWpFA=";
-   };
- 
--  cargoHash = "sha256-GoMA0G3YXIkHeeIbW4/bOKSeAf2cQk5Tb1e4Rivwx/U=";
-+  cargoHash = "sha256-9HorFfdvPgUAkorDvZmZAsLSgejQEuGTFZu0A/ueoZE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Merged into master as 0d3b1e9c672f9963a8bcee87dec1b05ba3aca570.
