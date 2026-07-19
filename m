@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "szhekpisov" <szhekpisov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.8.0 -> 0.8.1
-Date: Sun, 19 Jul 2026 14:17:56 +0000
-Message-ID: <543512.c5016054392@nixpkgs.nixlore.dev>
-In-Reply-To: <543512@nixpkgs.nixlore.dev>
-References: <543512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffyml: 1.7.0 -> 1.7.1
+Date: Sun, 19 Jul 2026 14:18:46 +0000
+Message-ID: <543489.c5016056907@nixpkgs.nixlore.dev>
+In-Reply-To: <543489@nixpkgs.nixlore.dev>
+References: <543489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543512#issuecomment-5016054392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543489#issuecomment-5016056907
+X-GitHub-Login: szhekpisov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> Can we add `__darwinAllowLocalNetworking = true;` to hopefully fix the darwin tests?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Hi @SuperSandro2000 , thank you - done, please check.
