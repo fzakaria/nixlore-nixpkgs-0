@@ -1,41 +1,16 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.13.0 -> 12.13.1
-Date: Sun, 19 Jul 2026 16:58:21 +0000
-Message-ID: <543551.patch.40139b73b931@nixpkgs.nixlore.dev>
-In-Reply-To: <543551@nixpkgs.nixlore.dev>
-References: <543551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.13.0 -> 12.13.1
+Date: Sun, 19 Jul 2026 16:58:22 +0000
+Message-ID: <543301.c5016595351@nixpkgs.nixlore.dev>
+In-Reply-To: <543301@nixpkgs.nixlore.dev>
+References: <543301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543551/commits/40139b73b9316456340cc1e04c939920f508e3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543301#issuecomment-5016595351
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.13.1
-(cherry picked from commit 3ea33d855253089dc58e26880d7db45da37dde22)
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index ccd14b90f46f..dbe9e1dad928 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -55,14 +55,14 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.13.0";
-+  version = "12.13.1";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-wrHZ4vgWNw0tbcNpZesU5SoV2gqle1MJcPjj6lNMwOw=";
-+    hash = "sha256-f2YVcb2bq1//A0SX1bfLLkGfp04REHgzg8o3dsN1Kh0=";
-   };
- 
-   vendorHash = "sha256-du7fXehcxZ70Lsr5VCkz646G0Us/XwM4Sl98HXimoao=";
+Successfully created backport PR for `release-26.05`:
+- #543551
