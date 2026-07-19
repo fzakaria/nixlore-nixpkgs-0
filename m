@@ -1,47 +1,39 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zapzap: 6.5.2.5 -> 7.0
-Date: Sun, 19 Jul 2026 10:27:01 +0000
-Message-ID: <543474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zapzap: 6.5.2.5 -> 7.0
+Date: Sun, 19 Jul 2026 10:27:02 +0000
+Message-ID: <543474.patch.c04f9788a422@nixpkgs.nixlore.dev>
+In-Reply-To: <543474@nixpkgs.nixlore.dev>
+References: <543474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543474/commits/c04f9788a4222bf1647b8b658fa5e571895fee2f
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543474
-base-commit: 1efececa734469b8ccf794f461c7c22c4d1caa90
+ pkgs/by-name/za/zapzap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+index 0ae9f8dce25b..6f00cbb73383 100644
+--- a/pkgs/by-name/za/zapzap/package.nix
++++ b/pkgs/by-name/za/zapzap/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "zapzap";
+-  version = "6.5.2.5";
++  version = "7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rafatosta";
+     repo = "zapzap";
+     tag = finalAttrs.version;
+-    hash = "sha256-VybcZNB0k1DwAmluQpEMuM7cHKI8sGyG284g9E3YcP8=";
++    hash = "sha256-0LrIx7k9b0+zsmezjF6CmJo4nqU7GPW1HHWAUVVnbzk=";
+   };
+ 
+   nativeBuildInputs = [
