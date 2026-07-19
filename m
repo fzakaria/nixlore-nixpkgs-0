@@ -1,15 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "aldoborrero" <aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit-cli: 2.17.0 -> 2.18.0
-Date: Sun, 19 Jul 2026 17:29:21 +0000
-Message-ID: <543549.c5016695843@nixpkgs.nixlore.dev>
-In-Reply-To: <543549@nixpkgs.nixlore.dev>
-References: <543549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython hooks: keep bytecode out of dist-info directories
+Date: Sun, 19 Jul 2026 17:29:24 +0000
+Message-ID: <543502.closed.1784482164@nixpkgs.nixlore.dev>
+In-Reply-To: <543502@nixpkgs.nixlore.dev>
+References: <543502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543549#issuecomment-5016695843
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543502
+X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
