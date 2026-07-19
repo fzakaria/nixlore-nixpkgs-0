@@ -1,49 +1,51 @@
-From: "lumi-me-not" <lumi-me-not@users.noreply.github.com>
+From: "lumi" <lumi@suwi.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove lumi
-Date: Sun, 19 Jul 2026 20:11:20 +0000
-Message-ID: <543612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove lumi
+Date: Sun, 19 Jul 2026 20:11:21 +0000
+Message-ID: <543612.patch.74f1e0fd88ab@nixpkgs.nixlore.dev>
+In-Reply-To: <543612@nixpkgs.nixlore.dev>
+References: <543612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543612/commits/74f1e0fd88ab1fdbf858d6ba2107cbf3ca82892b
 X-GitHub-Login: lumi-me-not
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Removing myself from the list of maintainers, as I don't use NixOS anymore.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543612
-base-commit: 6386fc43da08644d64154a45b30110baf09fd3fd
+ maintainers/maintainer-list.nix     | 6 ------
+ pkgs/by-name/sh/shotgun/package.nix | 4 +---
+ 2 files changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 17fef91ebf6f..275e67c6df39 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16684,12 +16684,6 @@
+     githubId = 10746692;
+     name = "Leopold Luley";
+   };
+-  lumi = {
+-    email = "lumi@pew.im";
+-    github = "lumi-me-not";
+-    githubId = 26020062;
+-    name = "lumi";
+-  };
+   luminarleaf = {
+     github = "LuminarLeaf";
+     githubId = 80571430;
+diff --git a/pkgs/by-name/sh/shotgun/package.nix b/pkgs/by-name/sh/shotgun/package.nix
+index c3126dd8b418..5c3c0f535d80 100644
+--- a/pkgs/by-name/sh/shotgun/package.nix
++++ b/pkgs/by-name/sh/shotgun/package.nix
+@@ -21,9 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Minimal X screenshot utility";
+     homepage = "https://github.com/neXromancers/shotgun";
+     license = lib.licenses.mpl20;
+-    maintainers = with lib.maintainers; [
+-      lumi
+-    ];
++    maintainers = [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "shotgun";
+   };
