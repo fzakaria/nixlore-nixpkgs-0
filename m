@@ -1,54 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemctl-tui: 0.6.1 -> 0.7.0
-Date: Sun, 19 Jul 2026 18:28:32 +0000
-Message-ID: <543576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemctl-tui: 0.6.1 -> 0.7.0
+Date: Sun, 19 Jul 2026 18:28:33 +0000
+Message-ID: <543576.patch.ef3c20474a37@nixpkgs.nixlore.dev>
+In-Reply-To: <543576@nixpkgs.nixlore.dev>
+References: <543576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543576/commits/ef3c20474a37e1cea27433c9767357f556002a30
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-## Things done
-
 Diff: https://github.com/rgwood/systemctl-tui/compare/v0.6.1...v0.7.0
+
 Changelog: https://github.com/rgwood/systemctl-tui/releases/tag/v0.7.0
-
-cc @siph
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543576
-base-commit: 6c8d6f2640cf5de91bb8ee0c3923a67332059efe
+ pkgs/by-name/sy/systemctl-tui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sy/systemctl-tui/package.nix b/pkgs/by-name/sy/systemctl-tui/package.nix
+index aec78727361b..d900b24d966c 100644
+--- a/pkgs/by-name/sy/systemctl-tui/package.nix
++++ b/pkgs/by-name/sy/systemctl-tui/package.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "systemctl-tui";
+-  version = "0.6.1";
++  version = "0.7.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rgwood";
+     repo = "systemctl-tui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+vPzfnRFNXY1ajhvFLyQ9j6ReaEclKSOtjsD+/as9u0=";
++    hash = "sha256-g6WVIuesNK/21IdvlEJjhYbKZ94o+OGPaCY7v/45pEs=";
+   };
+ 
+-  cargoHash = "sha256-RXb9ITIoUtJb9SO2r2m2ukNk3EEuSrcijZ1GjzgEnYg=";
++  cargoHash = "sha256-tfUrDBP2GAnwBkpWy+8qs42QrQCZUFebfvQsnjQ2dtw=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
