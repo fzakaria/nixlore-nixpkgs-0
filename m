@@ -1,116 +1,74 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/devenv: init
-Date: Sun, 19 Jul 2026 04:01:59 +0000
-Message-ID: <543412.patch.20273096a528@nixpkgs.nixlore.dev>
-In-Reply-To: <543412@nixpkgs.nixlore.dev>
-References: <543412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 18.13.1 -> 18.15.1
+Date: Sun, 19 Jul 2026 04:07:36 +0000
+Message-ID: <543398.c5014183926@nixpkgs.nixlore.dev>
+In-Reply-To: <543398@nixpkgs.nixlore.dev>
+References: <543398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543412/commits/20273096a5288cde2c290aaf5dfe86f250ad770b
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543398#issuecomment-5014183926
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/programs/devenv.nix             | 63 +++++++++++++++++++
- 3 files changed, 66 insertions(+)
- create mode 100644 nixos/modules/programs/devenv.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 687661258f3c..8609adb69bf9 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -42,6 +42,8 @@
- 
- - [UniFi Endpoint](https://ui.com/download/app/identity-desktop), Ubiquiti's UniFi Identity VPN and WiFi client. Available as [programs.unifi-endpoint](#opt-programs.unifi-endpoint.enable).
- 
-+- [devenv](https://devenv.sh/), fast, declarative, reproducible and composable developer environments. Available as [programs.devenv](#opt-programs.devenv.enable).
-+
- - [Moonlight Qt](https://moonlight-stream.org/), a client for playing your PC games on almost any device. Available as [programs.moonlight-qt](#opt-programs.moonlight-qt.enable).
- 
- - [udp514-journal](https://github.com/eworm-de/udp514-journal), a service to forward remote syslog messages to systemd-journal. Available as [services.udp514-journal](#opt-services.udp514-journal.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f327ecaa845e..c5f483085eea 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -204,6 +204,7 @@
-   ./programs/cpu-energy-meter.nix
-   ./programs/criu.nix
-   ./programs/dconf.nix
-+  ./programs/devenv.nix
-   ./programs/digitalbitbox/default.nix
-   ./programs/direnv.nix
-   ./programs/dmrconfig.nix
-diff --git a/nixos/modules/programs/devenv.nix b/nixos/modules/programs/devenv.nix
-new file mode 100644
-index 000000000000..2133271fef2a
---- /dev/null
-+++ b/nixos/modules/programs/devenv.nix
-@@ -0,0 +1,63 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.devenv;
-+
-+  hook = shell: "${lib.getExe cfg.package} hook ${shell}";
-+in
-+{
-+  options.programs.devenv = {
-+    enable = lib.mkEnableOption "devenv, fast, declarative, reproducible and composable developer environments";
-+
-+    package = lib.mkPackageOption pkgs "devenv" { };
-+
-+    enableBashIntegration = lib.mkEnableOption "auto-activation of devenv environments in Bash" // {
-+      default = true;
-+    };
-+
-+    enableFishIntegration = lib.mkEnableOption "auto-activation of devenv environments in Fish" // {
-+      default = true;
-+    };
-+
-+    enableNushellIntegration =
-+      lib.mkEnableOption "auto-activation of devenv environments in Nushell"
-+      // {
-+        default = true;
-+      };
-+
-+    enableZshIntegration = lib.mkEnableOption "auto-activation of devenv environments in Zsh" // {
-+      default = true;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    programs.bash.interactiveShellInit = lib.mkIf cfg.enableBashIntegration ''
-+      eval "$(${hook "bash"})"
-+    '';
-+
-+    programs.fish.interactiveShellInit = lib.mkIf cfg.enableFishIntegration ''
-+      ${hook "fish"} | source
-+    '';
-+
-+    programs.nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
-+      source ${
-+        pkgs.runCommand "devenv-nushell-config.nu" { } ''
-+          ${hook "nu"} > "$out"
-+        ''
-+      }
-+    '';
-+
-+    programs.zsh.interactiveShellInit = lib.mkIf cfg.enableZshIntegration ''
-+      eval "$(${hook "zsh"})"
-+    '';
-+  };
-+
-+  meta.maintainers = pkgs.devenv.meta.maintainers;
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bc6c4d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/bc6c4d673419aee6052eae07601568886ef8ce86))
+
+Command: `nixpkgs-review pr 543398`
+Commit: [`83f439aa801e67aa59b0627ac51468f0e69880cf`](https://github.com/NixOS/nixpkgs/commit/83f439aa801e67aa59b0627ac51468f0e69880cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83f439aa801e67aa59b0627ac51468f0e69880cf..pull/543398/head))
+Merge: [`464fc7f5a5e6c4440aed3765add4637a209a45b3`](https://github.com/NixOS/nixpkgs/commit/464fc7f5a5e6c4440aed3765add4637a209a45b3)
+
+Triggered by @pineapplehunter (8869894)
+Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/29671975686/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://niks3.gweb.ihavenojob.work' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    niks3-cache:RW+9UW/AgeDvEawJndPbzNVYQcDPjXA4J23srAi5+sE=
+  ' \
+  /nix/store/qnh83djl8pm2rlsgqx16pyvwash6gz20-super-productivity-18.15.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://niks3.gweb.ihavenojob.work' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    niks3-cache:RW+9UW/AgeDvEawJndPbzNVYQcDPjXA4J23srAi5+sE=
+  ' \
+  /nix/store/hwz6z6h01j3g0qmdwzdl7av22spnlnsm-super-productivity-18.15.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://niks3.gweb.ihavenojob.work' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    niks3-cache:RW+9UW/AgeDvEawJndPbzNVYQcDPjXA4J23srAi5+sE=
+  ' \
+  /nix/store/h6dil7qd7bbjyhlpbap7gr2psgni5yra-super-productivity-18.15.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- super-productivity
