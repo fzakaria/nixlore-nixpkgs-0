@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edhm-ui: 3.0.69 -> 3.0.70
-Date: Sun, 19 Jul 2026 11:18:13 +0000
-Message-ID: <543484.patch.0943d5cbff61@nixpkgs.nixlore.dev>
-In-Reply-To: <543484@nixpkgs.nixlore.dev>
-References: <543484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2200 -> 0.24.2237
+Date: Sun, 19 Jul 2026 11:18:16 +0000
+Message-ID: <543485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543484/commits/0943d5cbff6148c9ec942f2bf0b1edba5d7367e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #543451.
 
-diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
-index c3e9f4aebc30..cfd0561164b6 100644
---- a/pkgs/by-name/ed/edhm-ui/package.nix
-+++ b/pkgs/by-name/ed/edhm-ui/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edhm-ui";
--  version = "3.0.69";
-+  version = "3.0.70";
- 
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
--    hash = "sha256-t/K8VohJjjP/VgreHZWYtlsMXp1gp9Gme/joHywfeH4=";
-+    hash = "sha256-jAvUWrjQl8dmXxd99ONYqgdnPkzDQwdSEf8ar2nLEds=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543485
+base-commit: 8aad786075e3a39c555934fb15665d0c0f876fab
