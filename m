@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethtool: 7.0 -> 7.1
-Date: Sun, 19 Jul 2026 17:43:57 +0000
-Message-ID: <541144.r4731201457@nixpkgs.nixlore.dev>
-In-Reply-To: <541144@nixpkgs.nixlore.dev>
-References: <541144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.13.0 -> 1.15.0
+Date: Sun, 19 Jul 2026 17:44:31 +0000
+Message-ID: <541386.merged.1784483071@nixpkgs.nixlore.dev>
+In-Reply-To: <541386@nixpkgs.nixlore.dev>
+References: <541386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541144#pullrequestreview-4731201457
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541386
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> ❌ 32 packages failed to build:
-
-AFAICT, they were all failing before.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as e1d57514c471d5e7dcb352126c3ecba4d3680888.
