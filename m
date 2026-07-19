@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jailer: 16.11 -> 17.2.1
-Date: Fri, 10 Jul 2026 13:19:37 +0000
-Message-ID: <488563.c4935747719@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 06:49:31 +0000
+Message-ID: <488563.c5014757508@nixpkgs.nixlore.dev>
 In-Reply-To: <488563@nixpkgs.nixlore.dev>
 References: <488563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488563#issuecomment-4935747719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488563#issuecomment-5014757508
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for jailer is: Tool for database subsetting and relational data
 
 meta.homepage for jailer is: https://github.com/Wisser/Jailer
 
-meta.changelog for jailer is: https://github.com/Wisser/Jailer/releases/tag/v17.1.4
+meta.changelog for jailer is: https://github.com/Wisser/Jailer/releases/tag/v17.2
 
 ###### Updates performed
 - Version update
@@ -33,7 +33,7 @@ meta.changelog for jailer is: https://github.com/Wisser/Jailer/releases/tag/v17.
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 17.1.4 in filename of file in /nix/store/4kpnq7x96r3m9kiqfpx8x2yfa86qi1la-jailer-17.1.4
+- found 17.2 in filename of file in /nix/store/9bqgsmx1i8nq5qghd5ghr5vhzb2bc9fy-jailer-17.2
 
 ---
 
@@ -52,7 +52,7 @@ jailer
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/4kpnq7x96r3m9kiqfpx8x2yfa86qi1la-jailer-17.1.4 \
+nix-store -r /nix/store/9bqgsmx1i8nq5qghd5ghr5vhzb2bc9fy-jailer-17.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A jailer https://github.com/r-ryantm/nixpkgs/archive/58af729ec242b444adada0d0e7d05376d5fc0bd2.tar.gz
+nix-build -A jailer https://github.com/r-ryantm/nixpkgs/archive/987fb4193df819a23fc40c77f6f42e43fc3a5bc6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/58af729ec242b444adada0d0e7d05376d5fc0bd2#jailer
+nix build github:r-ryantm/nixpkgs/987fb4193df819a23fc40c77f6f42e43fc3a5bc6#jailer
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4kpnq7x96r3m9kiqfpx8x2yfa86qi1la-jailer-17.1.4
-ls -la /nix/store/4kpnq7x96r3m9kiqfpx8x2yfa86qi1la-jailer-17.1.4/bin
+ls -la /nix/store/9bqgsmx1i8nq5qghd5ghr5vhzb2bc9fy-jailer-17.2
+ls -la /nix/store/9bqgsmx1i8nq5qghd5ghr5vhzb2bc9fy-jailer-17.2/bin
 ```
 ---
 
@@ -91,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `58af729ec242b444adada0d0e7d05376d5fc0bd2`
+Commit: `987fb4193df819a23fc40c77f6f42e43fc3a5bc6`
 
 ---
 ### `x86_64-linux`
