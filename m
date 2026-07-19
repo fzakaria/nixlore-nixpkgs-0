@@ -1,21 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aonsoku: 0.14.0 -> 0.15.0
-Date: Sun, 19 Jul 2026 17:03:55 +0000
-Message-ID: <543259.r4731145141@nixpkgs.nixlore.dev>
-In-Reply-To: <543259@nixpkgs.nixlore.dev>
-References: <543259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pakku: 1.3.3 -> 1.5.0
+Date: Sun, 19 Jul 2026 17:04:30 +0000
+Message-ID: <543457.c5016615616@nixpkgs.nixlore.dev>
+In-Reply-To: <543457@nixpkgs.nixlore.dev>
+References: <543457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543259#pullrequestreview-4731145141
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543457#issuecomment-5016615616
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Redlonghead wants to merge this PR.
 
-Diff looks good and GUI opens, thanks!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Redlonghead is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Redlonghead is a maintainer of all touched packages on the master branch.
 
-aarch64-darwin failure is non-blocking, related issue: https://github.com/NixOS/nixpkgs/issues/525627
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
