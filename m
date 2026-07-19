@@ -1,51 +1,24 @@
-From: "lumi" <lumi@suwi.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove lumi
-Date: Sun, 19 Jul 2026 20:11:21 +0000
-Message-ID: <543612.patch.74f1e0fd88ab@nixpkgs.nixlore.dev>
-In-Reply-To: <543612@nixpkgs.nixlore.dev>
-References: <543612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pnpm: 11.13.1 -> 11.15.0
+Date: Sun, 19 Jul 2026 20:14:08 +0000
+Message-ID: <543613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543612/commits/74f1e0fd88ab1fdbf858d6ba2107cbf3ca82892b
-X-GitHub-Login: lumi-me-not
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix     | 6 ------
- pkgs/by-name/sh/shotgun/package.nix | 4 +---
- 2 files changed, 1 insertion(+), 9 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #543294.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 17fef91ebf6f..275e67c6df39 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16684,12 +16684,6 @@
-     githubId = 10746692;
-     name = "Leopold Luley";
-   };
--  lumi = {
--    email = "lumi@pew.im";
--    github = "lumi-me-not";
--    githubId = 26020062;
--    name = "lumi";
--  };
-   luminarleaf = {
-     github = "LuminarLeaf";
-     githubId = 80571430;
-diff --git a/pkgs/by-name/sh/shotgun/package.nix b/pkgs/by-name/sh/shotgun/package.nix
-index c3126dd8b418..5c3c0f535d80 100644
---- a/pkgs/by-name/sh/shotgun/package.nix
-+++ b/pkgs/by-name/sh/shotgun/package.nix
-@@ -21,9 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Minimal X screenshot utility";
-     homepage = "https://github.com/neXromancers/shotgun";
-     license = lib.licenses.mpl20;
--    maintainers = with lib.maintainers; [
--      lumi
--    ];
-+    maintainers = [ ];
-     platforms = lib.platforms.linux;
-     mainProgram = "shotgun";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543613
+base-commit: 8e63ffd15bd473134ac7f1603c8c6a7792dde145
