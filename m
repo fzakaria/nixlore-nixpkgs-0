@@ -1,16 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-theme-user: 2.4.0 -> 2.4.2
+Subject: [PATCH 1/1] nezha-theme-user: 2.4.0 -> 2.4.2
 Date: Sun, 19 Jul 2026 15:21:32 +0000
-Message-ID: <543466.c5016262008@nixpkgs.nixlore.dev>
-In-Reply-To: <543466@nixpkgs.nixlore.dev>
-References: <543466@nixpkgs.nixlore.dev>
+Message-ID: <543525.patch.5c146096fe46@nixpkgs.nixlore.dev>
+In-Reply-To: <543525@nixpkgs.nixlore.dev>
+References: <543525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543466#issuecomment-5016262008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543525/commits/5c146096fe466bc8f76e9214db3ab8a77a23ea8f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543525
+(cherry picked from commit 80f00642e0cad742c1a855634ee7337919e9ddab)
+---
+ pkgs/by-name/ne/nezha-theme-user/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
+index ab249772459c..291081db0722 100644
+--- a/pkgs/by-name/ne/nezha-theme-user/package.nix
++++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "nezha-theme-user";
+-  version = "2.4.0";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hamster1963";
+     repo = "nezha-dash-v2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ikrRkYrJnTRaBk3u6Ju0csRW9K3Udydh/JFTi/GxVOs=";
++    hash = "sha256-n1q9mjheW2J500mEPhBaGHuMAEVtddxXCyLC+Au/8Ts=";
+   };
+ 
+   postPatch = ''
+@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-5lzMFY+PYHSQTWSewfLaspgeRq5PwWnU0ZzHYPzSMwE=";
++    hash = "sha256-OPI4xMOJA5TJ1XAAFqawXPUQePgNKe2ES+g2MsIstFo=";
+   };
+   npmConfigHook = pnpmConfigHook;
+ 
