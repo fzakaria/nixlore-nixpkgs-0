@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpreplay: 4.5.2 -> 4.6.1
-Date: Sun, 19 Jul 2026 19:02:01 +0000
-Message-ID: <543588.patch.c66100fd1315@nixpkgs.nixlore.dev>
-In-Reply-To: <543588@nixpkgs.nixlore.dev>
-References: <543588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] vigra: migrate to by-name, use strictDeps and finalAttrs
+Date: Sun, 19 Jul 2026 19:04:02 +0000
+Message-ID: <543589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543588/commits/c66100fd1315bcd61ce4af19f51e849e50ef8452
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tc/tcpreplay/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #540525.
 
-diff --git a/pkgs/by-name/tc/tcpreplay/package.nix b/pkgs/by-name/tc/tcpreplay/package.nix
-index f75218d2b36d..a56c250c78b2 100644
---- a/pkgs/by-name/tc/tcpreplay/package.nix
-+++ b/pkgs/by-name/tc/tcpreplay/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tcpreplay";
--  version = "4.5.2";
-+  version = "4.6.1";
- 
-   src = fetchurl {
-     url = "https://github.com/appneta/tcpreplay/releases/download/v${finalAttrs.version}/tcpreplay-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-zP87spRpoEzMIO0LUY4+Q8Sntah2M52UNb/Z23/l0PE=";
-+    sha256 = "sha256-zDZCgWBz+x2Ws68230+2bBH1I9pCf5W3sMTJneqlOvs=";
-   };
- 
-   buildInputs = [ libpcap ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543589
+base-commit: a82c45a888e7cd0ec08c7713036d21a9ddd3e166
