@@ -1,41 +1,30 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semcode: init at 0.1.1
-Date: Sun, 19 Jul 2026 03:38:28 +0000
-Message-ID: <543230.c5014049348@nixpkgs.nixlore.dev>
-In-Reply-To: <543230@nixpkgs.nixlore.dev>
-References: <543230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime-octagram: 0-unstable-2024-11-18 -> 0-unstable-2026-07-11
+Date: Sun, 19 Jul 2026 04:07:48 +0000
+Message-ID: <543244.c5014184622@nixpkgs.nixlore.dev>
+In-Reply-To: <543244@nixpkgs.nixlore.dev>
+References: <543244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543230#issuecomment-5014049348
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543244#issuecomment-5014184622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@azuwis wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: azuwis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: azuwis is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 543230`
-Commit: [`db3a0adc20f1607551194c34105635dcbad9e28f`](https://github.com/NixOS/nixpkgs/commit/db3a0adc20f1607551194c34105635dcbad9e28f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db3a0adc20f1607551194c34105635dcbad9e28f..pull/543230/head))
-Merge: [`0663e4315d51333c6fde640db69b3265c43cb236`](https://github.com/NixOS/nixpkgs/commit/0663e4315d51333c6fde640db69b3265c43cb236)
-
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/29670931093/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- semcode
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- semcode
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
