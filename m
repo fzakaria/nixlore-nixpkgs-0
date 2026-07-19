@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stamp: add missing glib-networking dependency
-Date: Sun, 19 Jul 2026 10:20:00 +0000
-Message-ID: <543460.merged.1784456400@nixpkgs.nixlore.dev>
-In-Reply-To: <543460@nixpkgs.nixlore.dev>
-References: <543460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix libxkbcommon runtime lookup
+Date: Sun, 19 Jul 2026 10:22:21 +0000
+Message-ID: <543444.r4730579023@nixpkgs.nixlore.dev>
+In-Reply-To: <543444@nixpkgs.nixlore.dev>
+References: <543444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543460
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543444#pullrequestreview-4730579023
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4eb90ffb69b194ca993952610f2f11cbf2f8c736.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
