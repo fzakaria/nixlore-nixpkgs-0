@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] vigra: migrate to by-name, use strictDeps and finalAttrs
-Date: Sun, 19 Jul 2026 19:04:02 +0000
-Message-ID: <543589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vigra: move args out of top-level
+Date: Sun, 19 Jul 2026 19:04:03 +0000
+Message-ID: <543589.patch.bfdfcd493c95@nixpkgs.nixlore.dev>
+In-Reply-To: <543589@nixpkgs.nixlore.dev>
+References: <543589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543589/commits/bfdfcd493c95e86298b11b7ba32a4d054ba0b63c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540525.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d0fd6f83bbd6b5f23899dbfd3ab9226741d3965b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543589
-base-commit: a82c45a888e7cd0ec08c7713036d21a9ddd3e166
+ pkgs/development/libraries/vigra/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix              | 4 +---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
+index 14760defa896..0ecdf55075c5 100644
+--- a/pkgs/development/libraries/vigra/default.nix
++++ b/pkgs/development/libraries/vigra/default.nix
+@@ -32,11 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+     boost
+     fftw
+     fftwSinglePrec
+-    hdf5
++    (hdf5.override {
++      apiVersion = "v110";
++    })
+     libjpeg
+     libpng
+     libtiff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3eb0e538a622..7d91d1df9a8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7145,9 +7145,7 @@ with pkgs;
+     inherit (llvmPackages) openmp;
+   };
+ 
+-  vigra = callPackage ../development/libraries/vigra {
+-    hdf5 = hdf5.override { apiVersion = "v110"; };
+-  };
++  vigra = callPackage ../development/libraries/vigra { };
+ 
+   vte-gtk4 = vte.override {
+     gtkVersion = "4";
