@@ -1,49 +1,50 @@
-From: "player131007" <player131007@users.noreply.github.com>
+From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/exfat: support exfat in initrd
-Date: Sun, 19 Jul 2026 03:48:03 +0000
-Message-ID: <543411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/exfat: support exfat in initrd
+Date: Sun, 19 Jul 2026 03:48:04 +0000
+Message-ID: <543411.patch.fedde8827529@nixpkgs.nixlore.dev>
+In-Reply-To: <543411@nixpkgs.nixlore.dev>
+References: <543411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543411/commits/fedde8827529fc723af1c77efd51a7f6ee49a340
 X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the kernel version check. It should be okay since we only ship 5.10+ kernels, right?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543411
-base-commit: 36747ba3110f709516ef11fd52a0d35e97a8c26c
+ nixos/modules/tasks/filesystems/exfat.nix | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/exfat.nix b/nixos/modules/tasks/filesystems/exfat.nix
+index 9b013c8e9b85..633290c33d63 100644
+--- a/nixos/modules/tasks/filesystems/exfat.nix
++++ b/nixos/modules/tasks/filesystems/exfat.nix
+@@ -4,19 +4,14 @@
+   pkgs,
+   ...
+ }:
+-
+-with lib;
+-
++let
++  inInitrd = config.boot.initrd.supportedFilesystems.exfat or false;
++  inSystem = config.boot.supportedFilesystems.exfat or false;
++in
+ {
+-  config = mkIf (config.boot.supportedFilesystems.exfat or false) {
+-    system.fsPackages =
+-      if config.boot.kernelPackages.kernelOlder "5.7" then
+-        [
+-          pkgs.exfat # FUSE
+-        ]
+-      else
+-        [
+-          pkgs.exfatprogs # non-FUSE
+-        ];
++  config = {
++    system.fsPackages = lib.mkIf (inInitrd || inSystem) [ pkgs.exfatprogs ];
++
++    boot.initrd.availableKernelModules = lib.mkIf inInitrd [ "exfat" ];
+   };
+ }
