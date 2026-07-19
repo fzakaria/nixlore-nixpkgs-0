@@ -1,56 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vigra: fix hdf5 discovery
-Date: Sun, 19 Jul 2026 23:26:38 +0000
-Message-ID: <543634.c5017775661@nixpkgs.nixlore.dev>
-In-Reply-To: <543634@nixpkgs.nixlore.dev>
-References: <543634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.datadiff: migrate to pyproject
+Date: Sun, 19 Jul 2026 23:33:21 +0000
+Message-ID: <543650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543634#issuecomment-5017775661
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543650
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+- https://github.com/NixOS/nixpkgs/issues/515974
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+## Things done
 
-Command: `nixpkgs-review pr 543634 -a vigra.tests`
-Commit: [`640837cdf5351f55beadd0c894a193ea24fbb971`](https://github.com/NixOS/nixpkgs/commit/640837cdf5351f55beadd0c894a193ea24fbb971) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/640837cdf5351f55beadd0c894a193ea24fbb971..pull/543634/head))
-Merge: [`eb8f50b76bef2a79d6b229be17be662549ed9b8b`](https://github.com/NixOS/nixpkgs/commit/eb8f50b76bef2a79d6b229be17be662549ed9b8b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @ShamrockLee (44064051)
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/29705619114/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- digikam
-- enblend-enfuse
-- hugin
-- saga
-- vigra
-- vigra.tests.check
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- digikam
-- enblend-enfuse
-- hugin
-- saga
-- vigra
-- vigra.tests.check
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- saga
-- vigra.tests.check
-:white_check_mark: 1 package built:
-
-- vigra
+GitHub: https://github.com/NixOS/nixpkgs/pull/543650
+base-commit: 7daae245a0f7cda4a2a7a515ed00859d1d468206
