@@ -1,12 +1,12 @@
 From: "Cyril Dettling" <cyril.dettling@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] aeroflare: apply review suggestion for passthru.tests.version
-Date: Sun, 19 Jul 2026 18:01:36 +0000
-Message-ID: <543567.patch.c9e7d7cf6696@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] aeroflare: apply review suggestion for description
+Date: Sun, 19 Jul 2026 18:01:37 +0000
+Message-ID: <543567.patch.6b3703f42412@nixpkgs.nixlore.dev>
 In-Reply-To: <543567@nixpkgs.nixlore.dev>
 References: <543567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543567/commits/c9e7d7cf6696b5bf867e4204b1450a3d2b577178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543567/commits/6b3703f42412f974374cadd3d992a379d1e1126d
 X-GitHub-Login: ItzEmoji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Horu <73709188+HigherOrderLogic@users.noreply.github.com>
 ---
- pkgs/by-name/ae/aeroflare/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/by-name/ae/aeroflare/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ae/aeroflare/package.nix b/pkgs/by-name/ae/aeroflare/package.nix
-index 896569d4cfca..f7e9f8f6f312 100644
+index f7e9f8f6f312..bf0af20d4289 100644
 --- a/pkgs/by-name/ae/aeroflare/package.nix
 +++ b/pkgs/by-name/ae/aeroflare/package.nix
-@@ -29,11 +29,7 @@ buildGoModule (finalAttrs: {
-     "cmd/aeroflare"
-     "cmd/aeroflare-ci"
-   ];
--  passthru.tests.version = pkgs.runCommand "aeroflare-version" { } ''
--    ${finalAttrs.finalPackage}/bin/aeroflare version \
--      | grep "^aeroflare version ${finalAttrs.version}$"
--    touch "$out"
--  '';
-+  versionCheckProgramArg = "version";
+@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "version";
  
    meta = with lib; {
-     description = "The OCI-based Nix-Binary-Cache written in Go";
+-    description = "The OCI-based Nix-Binary-Cache written in Go";
++    description = "OCI-based Nix-Binary-Cache written in Go";
+     homepage = "https://github.com/itzemoji/aeroflare";
+     changelog = "https://github.com/itzemoji/aeroflare/blob/v${finalAttrs.version}/CHANGELOG.md";
+     platforms = platforms.unix;
