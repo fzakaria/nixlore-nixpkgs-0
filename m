@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailmanPackages.hyperkitty: backport mistune fix
-Date: Sun, 19 Jul 2026 11:05:31 +0000
-Message-ID: <542263.c5015472546@nixpkgs.nixlore.dev>
-In-Reply-To: <542263@nixpkgs.nixlore.dev>
-References: <542263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redmine: Drop pidfile
+Date: Sun, 19 Jul 2026 11:21:27 +0000
+Message-ID: <542469.merged.1784460087@nixpkgs.nixlore.dev>
+In-Reply-To: <542469@nixpkgs.nixlore.dev>
+References: <542469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542263#issuecomment-5015472546
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542469
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543480
+Merged into master as 59842e9422d1945c1836cb3809785f25d9c40de9.
