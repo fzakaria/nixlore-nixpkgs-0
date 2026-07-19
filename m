@@ -1,17 +1,30 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-rs: 0.14.4 -> 0.15.3
-Date: Sun, 19 Jul 2026 23:00:18 +0000
-Message-ID: <534714.c5017700828@nixpkgs.nixlore.dev>
-In-Reply-To: <534714@nixpkgs.nixlore.dev>
-References: <534714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipinfo: init at 5.3.0
+Date: Sun, 19 Jul 2026 23:01:28 +0000
+Message-ID: <534855.rc3611522661@nixpkgs.nixlore.dev>
+In-Reply-To: <534855.patch.f77cf7b50dcf@nixpkgs.nixlore.dev>
+References: <534855@nixpkgs.nixlore.dev> <534855.patch.f77cf7b50dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534714#issuecomment-5017700828
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534855#discussion_r3611522661
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, makes sense. The meson flag override is already floating around in some other places, it would be nice to have a proper `disabledTests` feature for meson.
+> diff --git a/pkgs/development/python-modules/ipinfo/default.nix b/pkgs/development/python-modules/ipinfo/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  dependencies = [
+> +    aiohttp
+> +    cachetools
+> +    requests
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/ipinfo/python";
 
-I forgot to write about this earlier, but I also added some previously unpackaged plugins in this patch, added some plugin list verification logic as well as some tests for the generated pkg-config files. But you've probably already seen that.
+```suggestion
+    homepage = "https://github.com/ipinfo/python";
+    changelog = "https://github.com/ipinfo/python/releases/tag/v${finalAttrs.version}";
+```
