@@ -1,15 +1,29 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] veilid: 0.5.6 -> 0.5.7
-Date: Sun, 19 Jul 2026 21:47:24 +0000
-Message-ID: <543562.merged.1784497644@nixpkgs.nixlore.dev>
-In-Reply-To: <543562@nixpkgs.nixlore.dev>
-References: <543562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] aeroflare: init at 1.11.0
+Date: Sun, 19 Jul 2026 22:42:42 +0000
+Message-ID: <543567.rc3611491728@nixpkgs.nixlore.dev>
+In-Reply-To: <543567.patch.aae71f663dbe@nixpkgs.nixlore.dev>
+References: <543567@nixpkgs.nixlore.dev> <543567.patch.aae71f663dbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543562
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543567#discussion_r3611491728
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5ba0753e9340e5778a379b6f4ed2a678e9bb1986.
+> diff --git a/pkgs/by-name/ae/aeroflare/package.nix b/pkgs/by-name/ae/aeroflare/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pname = "aeroflare";
+> +  version = "1.11.0";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "itzemoji";
+> +    repo = "aeroflare";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
