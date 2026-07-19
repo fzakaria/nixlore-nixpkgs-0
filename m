@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xjadeo: fix build on darwin
-Date: Sun, 19 Jul 2026 04:53:11 +0000
-Message-ID: <542031.merged.1784436791@nixpkgs.nixlore.dev>
-In-Reply-To: <542031@nixpkgs.nixlore.dev>
-References: <542031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.82.1 -> 1.82.2
+Date: Sun, 19 Jul 2026 06:54:07 +0000
+Message-ID: <542029.c5014770456@nixpkgs.nixlore.dev>
+In-Reply-To: <542029@nixpkgs.nixlore.dev>
+References: <542029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542031
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542029#issuecomment-5014770456
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef4e7119dfa412b6545508c09e99907b12e34b78.
+@NixOS/nixpkgs-merge-bot merge
