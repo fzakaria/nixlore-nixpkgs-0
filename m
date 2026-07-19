@@ -1,23 +1,71 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perfect_dark: fix hash
-Date: Sun, 19 Jul 2026 08:19:35 +0000
-Message-ID: <543386.c5015006129@nixpkgs.nixlore.dev>
-In-Reply-To: <543386@nixpkgs.nixlore.dev>
-References: <543386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] b4: expose misc/ source tree via passthru.src-misc & emacs & vim plugin
+Date: Sun, 19 Jul 2026 08:21:57 +0000
+Message-ID: <543347.rc3610186581@nixpkgs.nixlore.dev>
+In-Reply-To: <543347.rc3610176554@nixpkgs.nixlore.dev>
+References: <543347@nixpkgs.nixlore.dev> <543347.rc3610176554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543386#issuecomment-5015006129
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543347#discussion_r3610186581
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, that's super weird...
+> diff --git a/pkgs/by-name/b4/b4/package.nix b/pkgs/by-name/b4/b4/package.nix
+> @@ -31,6 +32,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      textual
+>    ];
+>  
+> +  passthru = {
+> +    src-misc = fetchgit {
+> +      url = "https://git.kernel.org/pub/scm/utils/b4/b4.git";
+> +      rev = "v${finalAttrs.version}";
+> +      hash = "sha256-NjYL3RKQpjDkU98qbXyl/cvLTJYVAfIowm8E2Rg8AgI=";
 
-`nix build -L --impure github:NixOS/nixpkgs#perfect_dark` succeed because I have the built artifact in my nix store, but
+I just ran `nixpkgs-review` via GHA (https://github.com/jian-lin/niriga) and it seems to also disagree with your hash.
 
-`nix build --rebuild  -L --impure github:NixOS/nixpkgs#perfect_dark` fails because of the hash mismatch.
+## `nixpkgs-review` result
 
-I'm 100% sure it used to build on my machine (the proof it being in my store) but I don't have any logs for it, and hydra also won't because `unfree`...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would like to investigate this a little bit more before moving on with simply updating the hash if you don't mind.
+Command: `nixpkgs-review pr 543347 --additional-package emacs.pkgs.b4-review-mode`
+Commit: `a2f98a5826b479bf568fdac2d68cd0c1d6636359`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- emacs.pkgs.b4-review-mode
+- vimPlugins.b4-review-vim
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543347 --additional-package emacs.pkgs.b4-review-mode`
+Commit: `a2f98a5826b479bf568fdac2d68cd0c1d6636359`
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- emacs.pkgs.b4-review-mode
+- vimPlugins.b4-review-vim
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543347 --additional-package emacs.pkgs.b4-review-mode`
+Commit: `a2f98a5826b479bf568fdac2d68cd0c1d6636359`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- emacs.pkgs.b4-review-mode
+- vimPlugins.b4-review-vim
