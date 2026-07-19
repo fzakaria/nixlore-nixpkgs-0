@@ -1,15 +1,15 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: support aarch64-darwin
-Date: Sun, 19 Jul 2026 19:54:53 +0000
-Message-ID: <542339.c5017160754@nixpkgs.nixlore.dev>
-In-Reply-To: <542339@nixpkgs.nixlore.dev>
-References: <542339@nixpkgs.nixlore.dev>
+Subject: Re: texlivePackages.minted: Cannot build LaTeX pdf
+Date: Sun, 19 Jul 2026 20:10:55 +0000
+Message-ID: <542483.c5017210384@nixpkgs.nixlore.dev>
+In-Reply-To: <542483@nixpkgs.nixlore.dev>
+References: <542483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542339#issuecomment-5017160754
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542483#issuecomment-5017210384
+X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto #542427 (post-#542338 on master).
+This seems related to https://github.com/gpoore/minted/issues/463. ~I will close this when latexminted will switch to v0.7.0 or v0.7.1.~
