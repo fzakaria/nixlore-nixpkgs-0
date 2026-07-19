@@ -1,45 +1,82 @@
-From: "Colin" <colin@uninsane.org>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stamp: add missing glib-networking dependency
-Date: Sun, 19 Jul 2026 09:25:25 +0000
-Message-ID: <543460.patch.de27704fc5c7@nixpkgs.nixlore.dev>
-In-Reply-To: <543460@nixpkgs.nixlore.dev>
-References: <543460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
+Date: Sun, 19 Jul 2026 09:26:11 +0000
+Message-ID: <543270.c5015196995@nixpkgs.nixlore.dev>
+In-Reply-To: <543270@nixpkgs.nixlore.dev>
+References: <543270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543460/commits/de27704fc5c79f864b7a7f0674e7ad5c63221664
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270#issuecomment-5015196995
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise it fails to load mail folders, and instead logs
-> Error getting folder: TLS support is not available
+## `nixpkgs-review` result
 
-it's common for desktop environments, terminals, etc to leak
-their own gio dependencies (like glib-networking) into child
-environments; launch with `env -u GIO_EXTRA_MODULES stamp` for
-a more reliable repro.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543270`
+Commit: `9d6048756a944f388be1fab228aad0b9557ea518`
+
 ---
- pkgs/by-name/st/stamp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/st/stamp/package.nix b/pkgs/by-name/st/stamp/package.nix
-index 553e879c4285..ca8aa92575b1 100644
---- a/pkgs/by-name/st/stamp/package.nix
-+++ b/pkgs/by-name/st/stamp/package.nix
-@@ -11,6 +11,7 @@
-   webkitgtk_6_0,
-   blueprint-compiler,
-   evolution-data-server-gtk4,
-+  glib-networking,
-   gst_all_1,
-   libportal-gtk4,
-   libpsl,
-@@ -44,6 +45,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     evolution-data-server-gtk4
-+    glib-networking
-     gst_all_1.gstreamer
-     libadwaita
-     libportal-gtk4
+  :x: 4 packages failed to build:
+
+- python313Packages.albucore
+- python313Packages.albumentationsx
+- python314Packages.albucore
+- python314Packages.albumentationsx
+
+  :white_check_mark: 3 packages built:
+
+- immich-machine-learning
+- python313Packages.insightface
+- python314Packages.insightface
+
+---
+
+python313Packages.albucore
+<pre>=========================== short test summary info ============================
+FAILED tests/test_normalize_per_image.py::test_normalize_consistency_across_shapes[uint8-image] - AssertionError:
+Not equal to tolerance rtol=1e-05, atol=1e-05
+Normalization inconsistent between single image and volume for image
+Mismatched elements: 12288 / 12288 (100%)
+First 5 mismatches are at indices:
+ [0, 0, 0]: -0.343720942735672 (ACTUAL), -20.0 (DESIRED)
+ [0, 0, 1]: 1.2508255243301392 (ACTUAL), 20.0 (DESIRED)
+ [0, 0, 2]: 1.318390965461731 (ACTUAL), 20.0 (DESIRED)
+ [0, 1, 0]: -0.43831267952919006 (ACTUAL), -20.0 (DESIRED)
+ [0, 1, 1]: 0.6967881321907043 (ACTUAL), 20.0 (DESIRED)
+Max absolute difference among violations: 19.994106
+Max relative difference among violations: 0.9997053
+ ACTUAL: array([[[-0.343721,  1.250826,  1.318391],
+        [-0.438313,  0.696788, -0.897758],
+        [ 1.440009,  1.021103, -0.478852],...
+ DESIRED: array([[[-20.,  20.,  20.],
+        [-20.,  20., -20.],
+        [ 20.,  20., -20.],...
+======================== 1 failed, 1703 passed in 7.38s ========================</pre>
+
+python314Packages.albucore
+<pre>=========================== short test summary info ============================
+FAILED tests/test_normalize_per_image.py::test_normalize_consistency_across_shapes[uint8-image] - AssertionError:
+Not equal to tolerance rtol=1e-05, atol=1e-05
+Normalization inconsistent between single image and volume for image
+Mismatched elements: 12288 / 12288 (100%)
+First 5 mismatches are at indices:
+ [0, 0, 0]: -0.343720942735672 (ACTUAL), -20.0 (DESIRED)
+ [0, 0, 1]: 1.2508255243301392 (ACTUAL), 20.0 (DESIRED)
+ [0, 0, 2]: 1.318390965461731 (ACTUAL), 20.0 (DESIRED)
+ [0, 1, 0]: -0.43831267952919006 (ACTUAL), -20.0 (DESIRED)
+ [0, 1, 1]: 0.6967881321907043 (ACTUAL), 20.0 (DESIRED)
+Max absolute difference among violations: 19.994106
+Max relative difference among violations: 0.9997053
+ ACTUAL: array([[[-0.343721,  1.250826,  1.318391],
+        [-0.438313,  0.696788, -0.897758],
+        [ 1.440009,  1.021103, -0.478852],...
+ DESIRED: array([[[-20.,  20.,  20.],
+        [-20.,  20., -20.],
+        [ 20.,  20., -20.],...
+======================== 1 failed, 1703 passed in 7.53s ========================</pre>
