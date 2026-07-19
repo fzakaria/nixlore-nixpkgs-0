@@ -1,28 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pyskyqhub: migrate to pyproject
-Date: Sun, 19 Jul 2026 07:51:20 +0000
-Message-ID: <543341.c5014928062@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 07:51:34 +0000
+Message-ID: <543341.r4730362960@nixpkgs.nixlore.dev>
 In-Reply-To: <543341@nixpkgs.nixlore.dev>
 References: <543341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543341#issuecomment-5014928062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543341#pullrequestreview-4730362960
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 543341`
-Commit: `30c32092dc09e48d0a9c7ac525a356193e816dbc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyskyqhub
-- python314Packages.pyskyqhub
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
