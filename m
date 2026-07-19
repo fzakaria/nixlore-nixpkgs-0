@@ -1,22 +1,56 @@
-From: "tbracquart" <tbracquart@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
-Date: Sun, 19 Jul 2026 19:48:56 +0000
-Message-ID: <543442.c5017143263@nixpkgs.nixlore.dev>
-In-Reply-To: <543442@nixpkgs.nixlore.dev>
-References: <543442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
+Date: Sun, 19 Jul 2026 19:49:23 +0000
+Message-ID: <543270.c5017144588@nixpkgs.nixlore.dev>
+In-Reply-To: <543270@nixpkgs.nixlore.dev>
+References: <543270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#issuecomment-5017143263
-X-GitHub-Login: tbracquart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270#issuecomment-5017144588
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, and thank you for checking.
+## `nixpkgs-review` result
 
-The branch-check bot flagged this because the PR touches
-`nixos/tests/all-tests.nix`. The change there is just removing a line
-(the test was dropped per the review feedback above), not adding a new
-one — so it shouldn't trigger the mass rebuild the bot is warning about.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Happy to retarget to staging if that's still preferred, just let me know.
+Command: `nixpkgs-review pr 543270`
+Commit: `d6a93cab0d9461545d33935e2de5f6e1364d9d87`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich-machine-learning
+- python313Packages.albucore
+- python313Packages.albumentationsx
+- python313Packages.insightface
+- python314Packages.albucore
+- python314Packages.albumentationsx
+- python314Packages.insightface
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich-machine-learning
+- python313Packages.albucore
+- python313Packages.albumentationsx
+- python313Packages.insightface
+- python314Packages.albucore
+- python314Packages.albumentationsx
+- python314Packages.insightface
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.albucore
+- python313Packages.albumentationsx
+- python314Packages.albucore
+- python314Packages.albumentationsx
