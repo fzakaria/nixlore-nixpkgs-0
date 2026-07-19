@@ -1,51 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sharkiq: migrate to finalAttrs
-Date: Sun, 19 Jul 2026 22:49:19 +0000
-Message-ID: <543644.patch.687cf4084732@nixpkgs.nixlore.dev>
-In-Reply-To: <543644@nixpkgs.nixlore.dev>
-References: <543644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hepdata-lib: init at 0.21.0
+Date: Sun, 19 Jul 2026 22:50:08 +0000
+Message-ID: <543620.rc3611501851@nixpkgs.nixlore.dev>
+In-Reply-To: <543620.patch.b50475f27da0@nixpkgs.nixlore.dev>
+References: <543620@nixpkgs.nixlore.dev> <543620.patch.b50475f27da0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543644/commits/687cf4084732218aa6ba03ac3c134906e4eaac0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543620#discussion_r3611501851
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sharkiq/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/hepdata-converter/default.nix b/pkgs/development/python-modules/hepdata-converter/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  hepdata-validator,
+> +  root,
+> +  yoda,
+> +  pytestCheckHook,
+> +  coverage,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-diff --git a/pkgs/development/python-modules/sharkiq/default.nix b/pkgs/development/python-modules/sharkiq/default.nix
-index af38902180b4..105e3b90424f 100644
---- a/pkgs/development/python-modules/sharkiq/default.nix
-+++ b/pkgs/development/python-modules/sharkiq/default.nix
-@@ -9,7 +9,7 @@
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "sharkiq";
-   version = "1.5.1";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "JeffResc";
-     repo = "sharkiq";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-24/cJJ4RaM6twVorJ0pQ/LDHZBTP/rxCiwNozNLS82M=";
-   };
- 
-@@ -45,8 +45,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API for Shark IQ robots";
-     homepage = "https://github.com/JeffResc/sharkiq";
--    changelog = "https://github.com/JeffResc/sharkiq/releases/tag/${src.tag}";
-+    changelog = "https://github.com/JeffResc/sharkiq/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
