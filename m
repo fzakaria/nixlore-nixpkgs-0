@@ -1,27 +1,19 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: skip flakey test
-Date: Sun, 19 Jul 2026 15:44:37 +0000
-Message-ID: <542047.c5016338638@nixpkgs.nixlore.dev>
-In-Reply-To: <542047@nixpkgs.nixlore.dev>
-References: <542047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-07-15
+Date: Sun, 19 Jul 2026 18:05:39 +0000
+Message-ID: <541843.c5016817265@nixpkgs.nixlore.dev>
+In-Reply-To: <541843@nixpkgs.nixlore.dev>
+References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542047#issuecomment-5016338638
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843#issuecomment-5016817265
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR skipped
-
-```
-topology::test::reload::topology_reload_preserves_enrichment_table_state
-```
-
-but I'm also experiencing flakiness with
-
-```
-topology::test::reload::topology_reload_reuses_removed_enrichment_table_source_key
-```
-
-Oddly it only seems to be flaky when building on Aarch64. Maybe the tests just have tight timing constraints?
+- [x] `rocmPackages` are almost all dead, as llvm patches don't apply anymore
+  https://hydra.nixos.org/build/338450544/nixlog/1/tail
+  I don't know why the rocm's llvm is done this way, but 4f7c60edb1be820 clashed with that.
+  Maintainers: @nixos/rocm I guess.
+  https://github.com/NixOS/nixpkgs/pull/543676
