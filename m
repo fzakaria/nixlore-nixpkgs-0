@@ -1,92 +1,112 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] gnomeExtensions.desktop-icons-ng-ding: update patch
-Date: Sun, 19 Jul 2026 17:39:08 +0000
-Message-ID: <543561.patch.766cbd52381d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] gnomeExtensions.easyScreenCast: 1.12.0 -> 1.13.2
+Date: Sun, 19 Jul 2026 17:39:09 +0000
+Message-ID: <543561.patch.127f6348f854@nixpkgs.nixlore.dev>
 In-Reply-To: <543561@nixpkgs.nixlore.dev>
 References: <543561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561/commits/766cbd52381de782bd9bf65f802c1a52852557e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561/commits/127f6348f85426320980e7cb9abdcdc6dacb3bf5
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome/extensions/extensionOverrides.nix   |  1 -
- .../ding_at_rastersoft.com.patch              | 28 ++++---------------
- 2 files changed, 6 insertions(+), 23 deletions(-)
+ .../extensions/EasyScreenCast/default.nix     | 14 ++++++----
+ .../EasyScreenCast/fix-gi-path.patch          | 26 ++++++-------------
+ 2 files changed, 17 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-index 1a453fe9a1fc..7664c6488a07 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -109,7 +109,6 @@ lib.trivial.pipe super [
-         xdg_utils = xdg-utils;
-         gtk3_gsettings_path = glib.getSchemaPath gtk3;
-         nautilus_gsettings_path = glib.getSchemaPath nautilus;
--        typelib_path = "${gtk3}/lib/girepository-1.0";
-       })
-     ];
-   }))
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch
-index b8510ea788ec..b15750687b47 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch
-+++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch
-@@ -9,23 +9,15 @@ index 56875b5..3216e79 100755
-  /* DING: Desktop Icons New Generation for GNOME Shell
-   *
- diff --git a/app/ding.js b/app/ding.js
--index 9a1550a..7bd25fc 100755
-+index 6bf7309..923e0b6 100755
- --- a/app/ding.js
- +++ b/app/ding.js
- @@ -1,4 +1,4 @@
- -#!/usr/bin/env gjs
- +#!@gjs@/bin/gjs
-- 
-+
-  /* DING: Desktop Icons New Generation for GNOME Shell
-   *
--@@ -18,6 +18,7 @@
--  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
--  */
-- 'use strict';
--+imports.gi.GIRepository.Repository.dup_default().prepend_search_path('@typelib_path@');
-- imports.gi.versions.Gtk = '3.0';
-- const Gtk = imports.gi.Gtk;
-- const Gio = imports.gi.Gio;
- diff --git a/app/fileItemMenu.js b/app/fileItemMenu.js
- index 4fae9ef..5127eff 100644
- --- a/app/fileItemMenu.js
-@@ -67,26 +59,18 @@ index 94ec3c7..823dd5c 100644
-          nautilusCompression = null;
-      } else {
+diff --git a/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix b/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
+index d80c4faaec90..3144112659c3 100644
+--- a/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
++++ b/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
+   replaceVars,
+   glib,
+@@ -8,17 +8,18 @@
+   gettext,
+   jq,
+   intltool,
++  nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gnome-shell-extension-EasyScreenCast";
+-  version = "1.12.0";
++  version = "1.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "EasyScreenCast";
+     repo = "EasyScreenCast";
+     rev = finalAttrs.version;
+-    hash = "sha256-+DVuUClLhPEVN2VIBkJJI51V9TTS5Q9y6wflEGyt6AY=";
++    hash = "sha256-VYf5RHZHe6QIzQRW/oZ2tEHIo184xPqqx+hKAcCwOMg=";
+   };
+ 
+   patches = [
+@@ -36,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [ "INSTALLBASE=$(out)/share/gnome-shell/extensions" ];
+ 
+-  passthru.extensionUuid = "EasyScreenCast@iacopodeenosee.gmail.com";
++  passthru = {
++    extensionUuid = "EasyScreenCast@iacopodeenosee.gmail.com";
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "Simplifies the use of the video recording function integrated in gnome shell";
+diff --git a/pkgs/desktops/gnome/extensions/EasyScreenCast/fix-gi-path.patch b/pkgs/desktops/gnome/extensions/EasyScreenCast/fix-gi-path.patch
+index 376df7eb8e13..af430c52a445 100644
+--- a/pkgs/desktops/gnome/extensions/EasyScreenCast/fix-gi-path.patch
++++ b/pkgs/desktops/gnome/extensions/EasyScreenCast/fix-gi-path.patch
+@@ -1,8 +1,8 @@
  diff --git a/extension.js b/extension.js
--index 0f8a317..c768649 100644
-+index d6cb19c..ea9a93a 100644
+-index 32a7c7c..a7ed98e 100644
++index ef82bdc..2cdeab7 100644
  --- a/extension.js
  +++ b/extension.js
--@@ -17,6 +17,7 @@
--  */
-- 'use strict';
-- import Clutter from 'gi://Clutter'
--+import GIRepository from 'gi://GIRepository';
-- import GLib from 'gi://GLib'
-- import Gio from 'gi://Gio'
-- import Meta from 'gi://Meta'
--@@ -396,9 +397,9 @@ export default class DING extends Extension {
-+@@ -297,9 +297,9 @@ export default class DING extends Extension {
-                      contents += String.fromCharCode(readData[i]);
-                  }
-              }
- -            let path = `gjs ${GLib.build_filenamev([this.path, 'app', 'ding.js'])}`;
- +            let path = `@gjs@/bin/gjs ${GLib.build_filenamev([this.path, 'app', 'ding.js'])}`;
-              if (contents.startsWith(path)) {
---                let proc = new Gio.Subprocess({argv: ['/bin/kill', filename]});
--+                let proc = new Gio.Subprocess({argv: ['@util_linux@/bin/kill', filename]});
-+-                let proc = new Gio.Subprocess({ argv: ['/bin/kill', filename] });
-++                let proc = new Gio.Subprocess({ argv: ['@util_linux@/bin/kill', filename] });
-                  proc.init(null);
-                  proc.wait(null);
-              }
+-@@ -720,7 +720,7 @@ const EasyScreenCastIndicator = GObject.registerClass({
++@@ -731,7 +731,7 @@ const EasyScreenCastIndicator = GObject.registerClass({
+              Lib.TalkativeLog('-*-execute post command');
+  
+              // launch cmd after registration
+@@ -12,25 +12,15 @@ index 32a7c7c..a7ed98e 100644
+              const mapObj = {
+                  _fpath: pathFile,
+ diff --git a/prefs.js b/prefs.js
+-index b58b160..2298d5a 100644
++index 7e21b53..730eec3 100644
+ --- a/prefs.js
+ +++ b/prefs.js
+-@@ -709,7 +709,7 @@ const EasyScreenCastSettingsWidget = GObject.registerClass({
+-                 Lib.TalkativeLog('-^-NOT SET xdg-user video');
+- 
+-                 ctx.CtrlExe.Execute(
+--                    '/usr/bin/sh -c "echo $HOME"',
+-+                    '/bin/sh -c "echo $HOME"',
+-                     true,
+-                     (success, out) => {
+-                         Lib.TalkativeLog(`-^-CALLBACK sync S: ${success} out: ${out}`);
+-@@ -879,7 +879,7 @@ const EasyScreenCastSettingsWidget = GObject.registerClass({
+-                 );
++@@ -834,7 +834,7 @@ const EasyScreenCastSettingsWidget = GObject.registerClass({
++                 refBufferLog.text = '';
+  
+                  ctx.CtrlExe.Execute(
+ -                    'journalctl /usr/bin/gnome-shell --since "15 min ago" --output=cat --no-pager',
+ +                    'journalctl @gnomeShell@/bin/.gnome-shell-wrapped --since "15 min ago" --output=cat --no-pager',
+-                     false,
+-                     success => {
+-                         Lib.TalkativeLog(`-^-CALLBACK async S= ${success}`);
+-
++                     (result, stdout) => {
++                         Lib.TalkativeLog(`-^-CALLBACK async S= ${result}`);
++                         refBufferLog.text = stdout;
