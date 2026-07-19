@@ -1,27 +1,24 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellModules.darcs: drop unused fgl
-Date: Sun, 19 Jul 2026 13:59:41 +0000
-Message-ID: <543351.rc3610688851@nixpkgs.nixlore.dev>
-In-Reply-To: <543351.rc3610430320@nixpkgs.nixlore.dev>
-References: <543351@nixpkgs.nixlore.dev> <543351.rc3610430320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tinyauth: 5.0.7 -> 5.1.1
+Date: Sun, 19 Jul 2026 14:02:10 +0000
+Message-ID: <543518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543351#discussion_r3610688851
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2042,14 +2042,29 @@ with haskellLib;
-> [...]
-> +  darcs =
-> +    overrideCabal
-> +      (drv: {
-> +        # fgl isn’t used; removing it avoids Template Haskell & its
-> +        # cross-compilation failures.
-> +        #
-> +        # See: https://hub.darcs.net/darcs/darcs-reviewed/patch/3a8e57ef9fed776f62a3538f8842b6593546e368
-> +        libraryHaskellDepends = builtins.filter (x: x.pname or "" != "fgl") drv.libraryHaskellDepends;
+Bot-based backport to `release-26.05`, triggered by a label in #542394.
 
-Oh, I didn’t know that. Not too familiar with Haskell tooling… just want to get cross-compilation.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543518
+base-commit: e825c5111724d555a21e1817c3b8427098a9dc7f
