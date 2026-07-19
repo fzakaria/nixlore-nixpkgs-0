@@ -1,17 +1,27 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-mcp-server: 1.5.0 -> 1.6.0
-Date: Sun, 19 Jul 2026 18:10:28 +0000
-Message-ID: <543389.r4731238187@nixpkgs.nixlore.dev>
-In-Reply-To: <543389@nixpkgs.nixlore.dev>
-References: <543389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edhm-ui: 3.0.69 -> 3.0.70
+Date: Sun, 19 Jul 2026 18:21:11 +0000
+Message-ID: <543484.c5016867828@nixpkgs.nixlore.dev>
+In-Reply-To: <543484@nixpkgs.nixlore.dev>
+References: <543484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543389#pullrequestreview-4731238187
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543484#issuecomment-5016867828
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: i-am-logger <i-am-logger@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543484`
+Commit: `0943d5cbff6148c9ec942f2bf0b1edba5d7367e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- edhm-ui
