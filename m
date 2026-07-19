@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pakku: 1.3.3 -> 1.5.0
-Date: Sun, 19 Jul 2026 17:32:23 +0000
-Message-ID: <543553.c5016706083@nixpkgs.nixlore.dev>
-In-Reply-To: <543553@nixpkgs.nixlore.dev>
-References: <543553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.5.6 -> 0.5.7
+Date: Sun, 19 Jul 2026 17:36:06 +0000
+Message-ID: <543547.r4731188328@nixpkgs.nixlore.dev>
+In-Reply-To: <543547@nixpkgs.nixlore.dev>
+References: <543547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543553#issuecomment-5016706083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543547#pullrequestreview-4731188328
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Redlonghead wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Redlonghead is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Redlonghead is a maintainer of all touched packages on the release-26.05 branch.
+Looks good.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543547 --additional-package veilid.tests`
+Commit: `4add54119e13fc28400956015caebc06dd692aff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- veilid
+- veilid.tests.veilid-version
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
