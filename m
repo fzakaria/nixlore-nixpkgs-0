@@ -1,86 +1,28 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kphotoalbum: output of build is empty
-Date: Sun, 19 Jul 2026 03:19:27 +0000
-Message-ID: <543403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/immichframe: increase resources
+Date: Sun, 19 Jul 2026 03:19:44 +0000
+Message-ID: <543394.c5013959067@nixpkgs.nixlore.dev>
+In-Reply-To: <543394@nixpkgs.nixlore.dev>
+References: <543394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543403
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543394#issuecomment-5013959067
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-the produced output of the package is empty
-
-### Steps to reproduce
-
-run `"$(nix-build -A tree)/bin/tree" "$(nix-build -A kphotoalbum)"` from within the nixpkgs directory/checkout
-```
-wroclaw in wroclaw-hp in …/nixpkgs on  master [$?]
-❯ "$(nix-build -A tree)/bin/tree" "$(nix-build -A kphotoalbum)"
-/nix/store/wdqh6qg8glmhazgq96li6xxv2hxgja9z-kphotoalbum-6.1.0
-└── nix-support
-    └── propagated-build-inputs
-
-2 directories, 1 file
-```
-
-### Expected behaviour
-
-have bin/kphotoalbum in the output
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-https://hydra.nixos.org/build/337383670
-build log show no compilation being performed
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.3, NixOS, 26.05 (Yarara), 26.05.git.74cc63f702f7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/mya5q1qfik0nvh6x6sfvgbvchpqzhmn8-nixpkgs-self`
-
-### Notify maintainers
-
-@peterhoeg
+Command: `nixpkgs-review pr 543394 --additional-package immichframe.tests`
+Commit: `28fa386592591ea087d7d454279cbde6ef11043a`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/543403
+- immichframe.tests.immichframe
+- tests.lib-tests
