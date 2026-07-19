@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] forgejo-cli: 0.5.0 -> 0.6.0
-Date: Sun, 19 Jul 2026 17:44:53 +0000
-Message-ID: <543513.merged.1784483093@nixpkgs.nixlore.dev>
-In-Reply-To: <543513@nixpkgs.nixlore.dev>
-References: <543513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yokadi: migrate to pyproject
+Date: Sun, 19 Jul 2026 17:55:56 +0000
+Message-ID: <543330.merged.1784483756@nixpkgs.nixlore.dev>
+In-Reply-To: <543330@nixpkgs.nixlore.dev>
+References: <543330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543513
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543330
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 76a6fa2f35b23c3c26576b0e0c6f6b504dccc78a.
+Merged into master as 2e30d8dec5b125998fbe5d89542992f5cb8300b5.
