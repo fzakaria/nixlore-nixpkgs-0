@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kingfisher: 1.106.0 -> 1.107.0
-Date: Sun, 19 Jul 2026 07:50:18 +0000
-Message-ID: <542471.merged.1784447418@nixpkgs.nixlore.dev>
-In-Reply-To: <542471@nixpkgs.nixlore.dev>
-References: <542471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflare-warp: 2026.3.846.0 -> 2026.6.836.0 (Darwin: 2026.6.822.0)
+Date: Sun, 19 Jul 2026 08:41:46 +0000
+Message-ID: <542553.rc3610213379@nixpkgs.nixlore.dev>
+In-Reply-To: <542553.rc3608966085@nixpkgs.nixlore.dev>
+References: <542553@nixpkgs.nixlore.dev> <542553.rc3608966085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542471
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542553#discussion_r3610213379
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5fb86f7606c542cf13ce0988a73549580311083.
+> diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
+> @@ -135,44 +206,108 @@ stdenv.mkDerivation (finalAttrs: {
+>          mv etc $out
+>          patchelf --replace-needed libpcap.so.0.8 ${libpcap}/lib/libpcap.so $out/bin/warp-dex
+>          mv lib/systemd/system $out/lib/systemd/
+> +
+> +        # Upstream changed paths to /bin/ in newer versions
+
+I removed the comment
