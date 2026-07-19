@@ -1,51 +1,48 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softnet: 0.7.1 -> 0.21.1
-Date: Sun, 19 Jul 2026 23:03:32 +0000
-Message-ID: <543646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softnet: 0.7.1 -> 0.21.1
+Date: Sun, 19 Jul 2026 23:03:33 +0000
+Message-ID: <543646.patch.5b08d4431c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <543646@nixpkgs.nixlore.dev>
+References: <543646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543646/commits/5b08d4431c9d82da36e511a5d70b69bfa4fae05d
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For changes see https://github.com/openai/softnet/releases and more specifically openai/softnet#166.
-
-Note also that the auto-updater has been failing for quite a while: https://nixpkgs-update-logs.nix-community.org/softnet/2025-10-26.log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543646
-base-commit: 136ea50568420fed03db0cb87377182bcdc735f6
+ pkgs/by-name/so/softnet/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/so/softnet/package.nix b/pkgs/by-name/so/softnet/package.nix
+index 11c5395db2a5..afbb3f1258ca 100644
+--- a/pkgs/by-name/so/softnet/package.nix
++++ b/pkgs/by-name/so/softnet/package.nix
+@@ -5,11 +5,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "softnet";
+-  version = "0.7.1";
++  version = "0.21.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/cirruslabs/softnet/releases/download/${finalAttrs.version}/softnet.tar.gz";
+-    sha256 = "1g274x524xc85hfzxi3vb4xp720bjgk740bp6hc92d1ikmp0b664";
++    url = "https://github.com/openai/softnet/releases/download/${finalAttrs.version}/softnet.tar.gz";
++    hash = "sha256-vhxz1Hxbn/26Ie++Zbi2QLnUYlCt5YisSVDbziQRq6Y=";
+   };
+   sourceRoot = ".";
+ 
+@@ -24,8 +24,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Software networking with isolation for Tart";
+-    homepage = "https://github.com/cirruslabs/softnet";
+-    license = lib.licenses.agpl3Plus;
++    homepage = "https://github.com/openai/softnet";
++    license = lib.licenses.fsl11Asl20;
+     maintainers = with lib.maintainers; [ emilytrau ];
+     platforms = [ "aarch64-darwin" ];
+     # Source build will be possible after darwin SDK 12.0 bump
