@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] protoc-gen-grpc-java: 1.82.1 -> 1.82.2
-Date: Sun, 19 Jul 2026 10:03:52 +0000
-Message-ID: <543435.c5015301684@nixpkgs.nixlore.dev>
-In-Reply-To: <543435@nixpkgs.nixlore.dev>
-References: <543435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] checkstyle: 13.7.0 -> 13.8.0
+Date: Sun, 19 Jul 2026 10:03:56 +0000
+Message-ID: <543436.c5015301889@nixpkgs.nixlore.dev>
+In-Reply-To: <543436@nixpkgs.nixlore.dev>
+References: <543436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543435#issuecomment-5015301684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543436#issuecomment-5015301889
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
