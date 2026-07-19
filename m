@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyskyqhub: migrate to pyproject
-Date: Sun, 19 Jul 2026 07:56:36 +0000
-Message-ID: <543341.merged.1784447796@nixpkgs.nixlore.dev>
-In-Reply-To: <543341@nixpkgs.nixlore.dev>
-References: <543341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Sun, 19 Jul 2026 07:58:05 +0000
+Message-ID: <543446.c5014946075@nixpkgs.nixlore.dev>
+In-Reply-To: <543446@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543341
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#issuecomment-5014946075
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 051caa69bf87c1e12e388de56d778008ba64cd3d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/package-nushell-missing-support-for-ini-format/79003/6
