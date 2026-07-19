@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vytas7" <vytas7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.falcon: refactor
-Date: Sun, 19 Jul 2026 20:12:22 +0000
-Message-ID: <543185.r4731401302@nixpkgs.nixlore.dev>
-In-Reply-To: <543185@nixpkgs.nixlore.dev>
-References: <543185@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 20:23:25 +0000
+Message-ID: <543185.rc3611293099@nixpkgs.nixlore.dev>
+In-Reply-To: <543185.rc3611270058@nixpkgs.nixlore.dev>
+References: <543185@nixpkgs.nixlore.dev> <543185.rc3611270058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543185#pullrequestreview-4731401302
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543185#discussion_r3611293099
+X-GitHub-Login: vytas7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This particular update was already done in ff01b0ce8f71da3aa0c16e005bf00ef08fc992a2 (in staging-next right now and expected to hit master in the next 48h) I'm afraid. We can however pick up all your other changes and maybe look at my review comments.
+> diff --git a/pkgs/development/python-modules/falcon/default.nix b/pkgs/development/python-modules/falcon/default.nix
+
+Indeed, Falcon supports all recent Pytest versions including 9.1. (I actually fixed 9.1-compatibility just in the 4.3.1 patches.)
+
+@hoh could you accept this change? :slightly_smiling_face:
