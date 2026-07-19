@@ -1,15 +1,17 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Sun, 19 Jul 2026 17:28:55 +0000
-Message-ID: <543303.c5016694510@nixpkgs.nixlore.dev>
-In-Reply-To: <543303@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-cli: 2.17.0 -> 2.18.0
+Date: Sun, 19 Jul 2026 17:29:07 +0000
+Message-ID: <543549.r4731178946@nixpkgs.nixlore.dev>
+In-Reply-To: <543549@nixpkgs.nixlore.dev>
+References: <543549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#issuecomment-5016694510
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543549#pullrequestreview-4731178946
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, i have a major issue in commits, i'll fix it asap
+Approved.
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
