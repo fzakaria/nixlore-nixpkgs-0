@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Juskashi" <Juskashi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame: 0-unstable-2026-06-16 -> 0-unstable-2026-07-18
-Date: Sun, 19 Jul 2026 06:36:52 +0000
-Message-ID: <543425.patch.82a23a5af08a@nixpkgs.nixlore.dev>
-In-Reply-To: <543425@nixpkgs.nixlore.dev>
-References: <543425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] tokentopper: init at 0.6.1
+Date: Sun, 19 Jul 2026 06:41:02 +0000
+Message-ID: <543426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543425/commits/82a23a5af08a22149784c807ef499aa4a4ef157b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543426
+X-GitHub-Login: Juskashi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/mame.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+TokenTopper is a Professional AI Usage Index for Claude Code, Codex, and OpenCode. This adds the 0.5.1 CLI as a top-level by-name package, an update script, a privacy-contract smoke test, and the upstream maintainer entry.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/mame.nix b/pkgs/applications/emulators/libretro/cores/mame.nix
-index 07ae7fd1b2e7..e54c1d6e6f5b 100644
---- a/pkgs/applications/emulators/libretro/cores/mame.nix
-+++ b/pkgs/applications/emulators/libretro/cores/mame.nix
-@@ -9,13 +9,13 @@
- }:
- mkLibretroCore {
-   core = "mame";
--  version = "0-unstable-2026-06-16";
-+  version = "0-unstable-2026-07-18";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame";
--    rev = "0108c5ef3a2261a20c54186ce76cfb4d9ea384a4";
--    hash = "sha256-O/L6+JFCOZtRec40S4xMaKh7A8HteZ5L8GQjrhhRfUw=";
-+    rev = "e2f8a31819e9e510dd06ab11f0d387ca7789776e";
-+    hash = "sha256-LzN5rbo8kev8aogIMTQMLXseZBzx2XtDGGEUtABW92M=";
-     fetchSubmodules = true;
-   };
- 
+The package was evaluated and built in a Nix sandbox against current Nixpkgs master. Its installed CLI version, public JSON schema, absence of machine identity in public JSON, and passthru smoke test were verified in [the upstream-preparation workflow](https://github.com/Kalmantic/tokentopper/actions/runs/29676607119).
+
+Automation disclosure: this commit and PR summary were prepared with OpenAI Codex (GPT-5). The package expression was checked with deterministic fixed-output hashes and the sandboxed workflow above. This draft must be reviewed by the submitting human before it is marked ready.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Package tests at `passthru.tests`.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files.
+- [x] Fits the Nixpkgs contribution and package conventions.
+- [x] Follows the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543426
+base-commit: 7267c55255cdc13cfda3174fc4cc3a84ec37b3f8
