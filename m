@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-07-15
-Date: Sun, 19 Jul 2026 18:05:39 +0000
-Message-ID: <541843.c5016817265@nixpkgs.nixlore.dev>
-In-Reply-To: <541843@nixpkgs.nixlore.dev>
-References: <541843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskreen: 2.0.4 -> 3.2.16
+Date: Sun, 19 Jul 2026 19:10:07 +0000
+Message-ID: <542033.c5017021941@nixpkgs.nixlore.dev>
+In-Reply-To: <542033@nixpkgs.nixlore.dev>
+References: <542033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843#issuecomment-5016817265
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542033#issuecomment-5017021941
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `rocmPackages` are almost all dead, as llvm patches don't apply anymore
-  https://hydra.nixos.org/build/338450544/nixlog/1/tail
-  I don't know why the rocm's llvm is done this way, but 4f7c60edb1be820 clashed with that.
-  Maintainers: @nixos/rocm I guess.
-  https://github.com/NixOS/nixpkgs/pull/543676
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542033`
+Commit: `a1f1ce91f4d41bebf6b594ea0e836545376724ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deskreen
