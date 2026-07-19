@@ -1,42 +1,49 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softnet: 0.7.1 -> 0.21.1
-Date: Sun, 19 Jul 2026 23:10:29 +0000
-Message-ID: <543646.c5017732383@nixpkgs.nixlore.dev>
-In-Reply-To: <543646@nixpkgs.nixlore.dev>
-References: <543646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.csscompressor: enable tests
+Date: Sun, 19 Jul 2026 23:12:48 +0000
+Message-ID: <543648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543646#issuecomment-5017732383
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543648
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npd`](https://github.com/samestep/npd/tree/4a8d595576ddb7d78d9c6f8a47799cd2fbf31e0a) · fd1efa6296b41d19965710e36de4c278e051d5e7 → bc95019c4ce4e105b1bfa6bcae5d5714306da7d3
+## Things done
 
-Expand this for a reproducible command.
-```sh
-npd --base fd1efa6296b41d19965710e36de4c278e051d5e7 --head 7165619d525e7ca1be4b88ad16299fc47f10e22c --patch 7165619d525e7ca1be4b88ad16299fc47f10e22c...bc95019c4ce4e105b1bfa6bcae5d5714306da7d3 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ⏩ = didn't try to build
-- ❔ = couldn't try to build
-- ➖ = doesn't exist
+- https://github.com/NixOS/nixpkgs/issues/515974
 
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-⏩ → ⏩ · **1 package**
-- `softnet`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### `aarch64-linux`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-⏩ → ⏩ · **1 package**
-- `softnet`
-
-### `aarch64-darwin`
-
-✅ → ✅ · **1 package**
-- `softnet`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543648
+base-commit: 445140d020e8649b2c46eb8707c0cf1882d0ad8d
