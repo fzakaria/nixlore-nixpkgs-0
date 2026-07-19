@@ -1,35 +1,30 @@
 From: "tar" <git@mothzarella.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mothzarella
-Date: Sun, 19 Jul 2026 19:34:09 +0000
-Message-ID: <543601.patch.e8b3ba9c8633@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vesktop: add mothzarella as maintainer
+Date: Sun, 19 Jul 2026 19:34:10 +0000
+Message-ID: <543601.patch.4324a172654c@nixpkgs.nixlore.dev>
 In-Reply-To: <543601@nixpkgs.nixlore.dev>
 References: <543601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543601/commits/e8b3ba9c86338c9808fac01efd52f02061994a15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543601/commits/4324a172654c0d0a1e0877dd5e9cc785d76b7bdc
 X-GitHub-Login: mothzarella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ve/vesktop/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 17fef91ebf6f..6ee61fcf82de 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18986,6 +18986,12 @@
-     githubId = 10601196;
-     name = "Jérémie Ferry";
-   };
-+  mothzarella = {
-+    email = "git@mothzarella.dev";
-+    github = "mothzarella";
-+    githubId = 68356265;
-+    name = "tar";
-+  };
-   motiejus = {
-     email = "motiejus@jakstys.lt";
-     github = "motiejus";
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 13c5d5da879d..b289e021dfea 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -191,6 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       getchoo
++      mothzarella
+       Scrumplex
+       vgskye
+       pluiedev
