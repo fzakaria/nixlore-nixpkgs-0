@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piliplus: 2.0.9.2 -> 2.1.0
-Date: Sun, 19 Jul 2026 01:49:04 +0000
-Message-ID: <543387.c5013727710@nixpkgs.nixlore.dev>
-In-Reply-To: <543387@nixpkgs.nixlore.dev>
-References: <543387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.casaconfig: mark doCheck to false
+Date: Sun, 19 Jul 2026 01:50:10 +0000
+Message-ID: <543377.rc3609595611@nixpkgs.nixlore.dev>
+In-Reply-To: <543377.patch.dd9047299d31@nixpkgs.nixlore.dev>
+References: <543377@nixpkgs.nixlore.dev> <543377.patch.dd9047299d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543387#issuecomment-5013727710
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543377#discussion_r3609595611
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/casaconfig/default.nix b/pkgs/development/python-modules/casaconfig/default.nix
+> @@ -20,6 +21,12 @@ buildPythonPackage (finalAttrs: {
+>  
+>    dependencies = [ certifi ];
+>  
+> +  pythonImportsCheck = [ "casaconfig" ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  doCheck = false; # test requires network
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+What's the matter of adding a hook that provides a check phase but disable checks?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+BTW does that import check thing work with this?
