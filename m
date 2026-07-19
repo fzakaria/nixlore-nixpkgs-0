@@ -1,55 +1,33 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vigra: move args out of top-level
-Date: Sun, 19 Jul 2026 19:04:03 +0000
-Message-ID: <543589.patch.bfdfcd493c95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vigra: add strictDeps and structuredAttrs
+Date: Sun, 19 Jul 2026 19:04:04 +0000
+Message-ID: <543589.patch.d1f866861eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <543589@nixpkgs.nixlore.dev>
 References: <543589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543589/commits/bfdfcd493c95e86298b11b7ba32a4d054ba0b63c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543589/commits/d1f866861eb6b30d6019bb507e1282f91328491f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d0fd6f83bbd6b5f23899dbfd3ab9226741d3965b)
+(cherry picked from commit b80bfae8d11a9d91f282de7763d011976dd302de)
 ---
- pkgs/development/libraries/vigra/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix              | 4 +---
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/vigra/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/libraries/vigra/default.nix b/pkgs/development/libraries/vigra/default.nix
-index 14760defa896..0ecdf55075c5 100644
+index 0ecdf55075c5..c095fbf53c01 100644
 --- a/pkgs/development/libraries/vigra/default.nix
 +++ b/pkgs/development/libraries/vigra/default.nix
-@@ -32,11 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -31,6 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-pknZHHIIhjfOxdp+qCOOGvo0W5ByTHXRiIQzzN7Z6M4=";
    };
  
-   nativeBuildInputs = [ cmake ];
++  strictDeps = true;
++  __structuredAttrs = true;
 +
+   nativeBuildInputs = [ cmake ];
+ 
    buildInputs = [
-     boost
-     fftw
-     fftwSinglePrec
--    hdf5
-+    (hdf5.override {
-+      apiVersion = "v110";
-+    })
-     libjpeg
-     libpng
-     libtiff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3eb0e538a622..7d91d1df9a8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7145,9 +7145,7 @@ with pkgs;
-     inherit (llvmPackages) openmp;
-   };
- 
--  vigra = callPackage ../development/libraries/vigra {
--    hdf5 = hdf5.override { apiVersion = "v110"; };
--  };
-+  vigra = callPackage ../development/libraries/vigra { };
- 
-   vte-gtk4 = vte.override {
-     gtkVersion = "4";
