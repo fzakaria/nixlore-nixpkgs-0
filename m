@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-control: add updateScript
-Date: Sun, 19 Jul 2026 21:30:18 +0000
-Message-ID: <538276.merged.1784496618@nixpkgs.nixlore.dev>
-In-Reply-To: <538276@nixpkgs.nixlore.dev>
-References: <538276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynauty: init at 2.8.8.1
+Date: Sun, 19 Jul 2026 22:56:08 +0000
+Message-ID: <538068.rc3611510396@nixpkgs.nixlore.dev>
+In-Reply-To: <538068.patch.bdb4fc76fed2@nixpkgs.nixlore.dev>
+References: <538068@nixpkgs.nixlore.dev> <538068.patch.bdb4fc76fed2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538276
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538068#discussion_r3611510396
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d0ae09c4dbe97cd612e2560ea68e57c9f87d04f.
+> diff --git a/pkgs/development/python-modules/pynauty/default.nix b/pkgs/development/python-modules/pynauty/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  gnumake,
+> +  pytestCheckHook,
+> +  pythonOlder,
+> +  setuptools,
+> +  wheel,
+> +}:
+> +
+> +buildPythonPackage rec {
+
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
