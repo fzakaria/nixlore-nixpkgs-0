@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7zz: 26.0.1 -> 26.0.2; _7zz-rar: move to pkgs/by-name
-Date: Sun, 19 Jul 2026 18:29:02 +0000
-Message-ID: <543354.c5016892810@nixpkgs.nixlore.dev>
-In-Reply-To: <543354@nixpkgs.nixlore.dev>
-References: <543354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add confy-tui
+Date: Sun, 19 Jul 2026 18:31:23 +0000
+Message-ID: <543546.rc3611116625@nixpkgs.nixlore.dev>
+In-Reply-To: <543546.patch.304f5ed0bedd@nixpkgs.nixlore.dev>
+References: <543546@nixpkgs.nixlore.dev> <543546.patch.304f5ed0bedd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543354#issuecomment-5016892810
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543546#discussion_r3611116625
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/co/confy-tui/package.nix b/pkgs/by-name/co/confy-tui/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  lib,
+> +  python3,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7268
+```suggestion
+python3Packages.buildPythonApplication (finalAttrs: {
+```
