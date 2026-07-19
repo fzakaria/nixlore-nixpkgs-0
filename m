@@ -1,44 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.overturemaps: use finalAttrs
-Date: Sun, 19 Jul 2026 00:19:58 +0000
-Message-ID: <543365.patch.f28dc95c580a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.overturemaps: remove tqdm relax
+Date: Sun, 19 Jul 2026 00:19:59 +0000
+Message-ID: <543365.patch.58fc18660223@nixpkgs.nixlore.dev>
 In-Reply-To: <543365@nixpkgs.nixlore.dev>
 References: <543365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543365/commits/f28dc95c580a173e762aa4a0bd01d3cfb72117c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543365/commits/58fc18660223a8c17c68c783100ddfb4f2f52bda
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ov/overturemaps/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ov/overturemaps/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/ov/overturemaps/package.nix b/pkgs/by-name/ov/overturemaps/package.nix
-index 2c49a5341f32..daf16136201d 100644
+index daf16136201d..1e6f0daa5572 100644
 --- a/pkgs/by-name/ov/overturemaps/package.nix
 +++ b/pkgs/by-name/ov/overturemaps/package.nix
-@@ -4,13 +4,13 @@
-   fetchPypi,
- }:
+@@ -30,9 +30,6 @@ python3Packages.buildPythonPackage (finalAttrs: {
+     tqdm
+   ];
  
--python3Packages.buildPythonPackage rec {
-+python3Packages.buildPythonPackage (finalAttrs: {
-   pname = "overturemaps";
-   version = "1.0.1";
-   pyproject = true;
+-  # Drop once tqdm 4.67.3 reaches master
+-  pythonRelaxDeps = [ "tqdm" ];
+-
+   pythonImportsCheck = [ "overturemaps" ];
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-yKl13Y9kRCGHzoqeZIQEac/PrByTCtCQFaz8sUgeVIs=";
-   };
- 
-@@ -58,4 +58,4 @@ python3Packages.buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ crimeminister ];
-   };
--}
-+})
+   preCheck = ''
