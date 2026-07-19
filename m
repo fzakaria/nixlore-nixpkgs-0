@@ -1,47 +1,52 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grok-build: 0.2.82 -> 0.2.93
-Date: Sun, 19 Jul 2026 19:58:53 +0000
-Message-ID: <543608.patch.427c9dace6f4@nixpkgs.nixlore.dev>
-In-Reply-To: <543608@nixpkgs.nixlore.dev>
-References: <543608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hercules: 4.8 -> 4.9.1
+Date: Sun, 19 Jul 2026 20:00:38 +0000
+Message-ID: <543609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543608/commits/427c9dace6f4ce71c0e6373e6cbe660988327d35
-X-GitHub-Login: 1eedaegon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543609
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ea5ad24535fa63062c54a0f208eae260997a545)
----
- pkgs/by-name/gr/grok-build/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Release Notes: https://sdl-hercules-390.github.io/html/hercrnot.html#4.9.1
+Commits between releases: https://github.com/SDL-Hercules-390/hyperion/compare/Release_4.8...Release_4.9.1
 
-diff --git a/pkgs/by-name/gr/grok-build/package.nix b/pkgs/by-name/gr/grok-build/package.nix
-index b18d5fc6f390..41384599d35e 100644
---- a/pkgs/by-name/gr/grok-build/package.nix
-+++ b/pkgs/by-name/gr/grok-build/package.nix
-@@ -10,7 +10,7 @@
-   grok-build,
- }:
- let
--  version = "0.2.82";
-+  version = "0.2.93";
- 
-   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
- 
-@@ -27,10 +27,10 @@ let
-       url = "https://x.ai/cli/grok-${version}-${upstreamPlatform}";
-       hash =
-         {
--          x86_64-linux = "sha256-x0+vJ1FB4WVIgCQY6/EHY5R+uqAPJCe7gPAiq6Y2iP4=";
--          aarch64-linux = "sha256-tHJ8YAeG1ko++xn3OmyLlRsHWzXW+nypUZoIlBFQelg=";
--          x86_64-darwin = "sha256-wCiGbPt50wH/he2VJhdqFD2rUiUznZL0Hj8hUo4+s5Y=";
--          aarch64-darwin = "sha256-HkyKeLBQ2TVj4g9iKkGjT46WuAV1sclYrT8JUxb+YYk=";
-+          x86_64-linux = "sha256-Tgc407VVDzyEK8CuafRogVxjKcAIoRDQwnppTcNAETU=";
-+          aarch64-linux = "sha256-7a4g6SoKM/7ewao0iPPjgI2MTKISj8jzE/vYGOPpX18=";
-+          x86_64-darwin = "sha256-8xDJT3lft4OY97M4cxF00Uq6IpqJWJXlyHlpr78/ypU=";
-+          aarch64-darwin = "sha256-Kpe6Z1vZkqqbmB4ug3dkYNlPRptRDAuO/ii1DSNtdnw=";
-         }
-         .${system};
-     }
+Basically a bunch of *important* fixes.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543609
+base-commit: 5f043ba791c07def9b1003187d105f2a8e02c1c5
