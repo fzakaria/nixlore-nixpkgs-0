@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.4.4 -> 1.4.5
-Date: Sun, 19 Jul 2026 13:27:17 +0000
-Message-ID: <543360.c5015893070@nixpkgs.nixlore.dev>
-In-Reply-To: <543360@nixpkgs.nixlore.dev>
-References: <543360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-cli: 0.5.0 -> 0.6.0
+Date: Sun, 19 Jul 2026 13:27:25 +0000
+Message-ID: <543504.merged.1784467645@nixpkgs.nixlore.dev>
+In-Reply-To: <543504@nixpkgs.nixlore.dev>
+References: <543504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543360#issuecomment-5015893070
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543504
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is and I already pinged the maintainer. But I don't think we should wait too long before merging anyway because it looks like emborg's tests are simply too strict.
+Merged into master as 351683a2a58266c6d6067b9b0e5efb291bd32dfa.
