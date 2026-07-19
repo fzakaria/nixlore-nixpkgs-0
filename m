@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.graphqlclient: migrate to pyproject
-Date: Sun, 19 Jul 2026 22:02:01 +0000
-Message-ID: <543282.r4731553023@nixpkgs.nixlore.dev>
-In-Reply-To: <543282@nixpkgs.nixlore.dev>
-References: <543282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zashboard: 3.14.0 -> 3.15.0
+Date: Sun, 19 Jul 2026 22:02:48 +0000
+Message-ID: <543534.merged.1784498568@nixpkgs.nixlore.dev>
+In-Reply-To: <543534@nixpkgs.nixlore.dev>
+References: <543534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543282#pullrequestreview-4731553023
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 7a02fc88f94fdb476e152201da26632eedc03dcf.
