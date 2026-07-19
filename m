@@ -1,35 +1,61 @@
 From: "phluxjr" <noreply@phluxjr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add phluxjr
-Date: Sun, 19 Jul 2026 16:31:12 +0000
-Message-ID: <543546.patch.148342b2232a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] confy-tui: init at 3.0.0
+Date: Sun, 19 Jul 2026 16:31:13 +0000
+Message-ID: <543546.patch.304f5ed0bedd@nixpkgs.nixlore.dev>
 In-Reply-To: <543546@nixpkgs.nixlore.dev>
 References: <543546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543546/commits/148342b2232aa0eb14c6151d77ae5aac2654cff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543546/commits/304f5ed0bedd0e71014f78e158528400405c33aa
 X-GitHub-Login: phluxjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/co/confy-tui/package.nix | 36 +++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/co/confy-tui/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index be893bb67a64..2fc10e3cf623 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22085,6 +22085,12 @@
-     githubId = 421510;
-     name = "Noé Rubinstein";
-   };
-+  phluxjr = {
-+    email = "phluxjr@phluxjr.net";
-+    github = "phluxjr";
-+    githubId = 185956030;
-+    name = "phluxjr";
+diff --git a/pkgs/by-name/co/confy-tui/package.nix b/pkgs/by-name/co/confy-tui/package.nix
+new file mode 100644
+index 000000000000..ea852b704127
+--- /dev/null
++++ b/pkgs/by-name/co/confy-tui/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "confy-tui";
++  version = "3.0.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "phluxjr";
++    repo = "confy";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-yhzmkIPrOckDxoB10RBX5ul/rYzVKtU6l6O1Zm69e9c=";
 +  };
-   pho = {
-     email = "phofin@gmail.com";
-     github = "pho";
++
++  build-system = [
++    python3Packages.hatchling
++  ];
++
++  postInstall = ''
++    install -Dm644 confy.1 $out/share/man/man1/confy.1
++  '';
++
++  meta = {
++    description = "config manager tui for linux/unix systems";
++    homepage = "https://github.com/phluxjr/confy";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ phluxjr ];
++    mainProgram = "confy";
++    platforms = lib.platforms.unix;
++  };
++})
