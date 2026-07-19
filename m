@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mailmanPackages.hyperkitty: backport mistune fix
-Date: Sun, 19 Jul 2026 11:05:29 +0000
-Message-ID: <543480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailmanPackages.hyperkitty: backport mistune fix
+Date: Sun, 19 Jul 2026 11:05:30 +0000
+Message-ID: <543480.patch.5f43a5c34c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <543480@nixpkgs.nixlore.dev>
+References: <543480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543480/commits/5f43a5c34c4f5b156e4c2976bf8681843e2a1df1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542263.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ac529af6b74c654c92031438214d425318e333ba)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543480
-base-commit: 39f6fc1ae3b7f7ba18af04c84713f668cc7929d8
+ pkgs/servers/mail/mailman/hyperkitty.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index e4a7ba3ecda4..d4c93f3d1922 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
+@@ -35,6 +35,12 @@ buildPythonPackage (finalAttrs: {
+       url = "https://gitlab.com/mailman/hyperkitty/-/commit/e815be11752ac6a3e839b155f0c43808619c56b0.patch";
+       hash = "sha256-fsJyNsh3l5iR9WgsiEsHlptkN+nlWoop0m2STyucDEc=";
+     })
++    # Fix test with mistune >= 3.3
++    (fetchpatch {
++      url = "https://gitlab.com/mailman/hyperkitty/-/commit/7e8aa0150d8dcaef66039db3a0205dfd4160a265.patch";
++      excludes = [ "pyproject.toml" ];
++      hash = "sha256-BpjnLugUU0nyn3XN0zZ0eEeK0sFd64GOUaQsen6fFyw=";
++    })
+   ];
+ 
+   prePatch = ''
