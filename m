@@ -1,48 +1,49 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.9.6 -> 0.10.0
-Date: Sun, 19 Jul 2026 08:36:44 +0000
-Message-ID: <543440.c5015053949@nixpkgs.nixlore.dev>
-In-Reply-To: <543440@nixpkgs.nixlore.dev>
-References: <543440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] b4: expose misc/ source tree via passthru.src-misc & emacs & vim plugin
+Date: Sun, 19 Jul 2026 08:37:54 +0000
+Message-ID: <543347.rc3610208116@nixpkgs.nixlore.dev>
+In-Reply-To: <543347.rc3609304613@nixpkgs.nixlore.dev>
+References: <543347@nixpkgs.nixlore.dev> <543347.rc3609304613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543440#issuecomment-5015053949
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543347#discussion_r3610208116
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/b4-review-vim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/b4-review-vim/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  vimUtils,
+> +  b4,
+> +}:
+> +vimUtils.buildVimPlugin {
+> +  pname = "b4-review-vim";
+> +  inherit (b4) version;
+> +
+> +  src = "${b4.src-misc}/misc/vim";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+One advantage of setting `sourceRoot` is that you can build `src` directly:
 
-Command: `nixpkgs-review pr 543440`
-Commit: [`4050db98fead6a61a551bc98338dbb28831db8f5`](https://github.com/NixOS/nixpkgs/commit/4050db98fead6a61a551bc98338dbb28831db8f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4050db98fead6a61a551bc98338dbb28831db8f5..pull/543440/head))
-Merge: [`e1d3f75c2d1213ed06caae415c2bd420495f222b`](https://github.com/NixOS/nixpkgs/commit/e1d3f75c2d1213ed06caae415c2bd420495f222b)
+not set `sourceRoot`
 
-Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/29678697094
+```console
+nix-repl> :b emacs.pkgs.b4-review-mode.src
+error: expression does not evaluate to a derivation, so I can't build it
+```
+
+set `sourceRoot`:
+
+```console
+nix-repl> :b emacs.pkgs.b4-review-mode.src
+
+This derivation produced the following outputs:
+  out -> /nix/store/9mfq9870wcqvkqn48qlmb4jd012j0ghk-b4-0.15.2.tar.gz
+```
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note that @PerchunPak's suggestion should be improved, see
 
-- vimPlugins.fff-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.fff-nvim
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.fff-nvim
+https://github.com/NixOS/nixpkgs/blob/6a9414ea8f269b4dc7be8d9d7800ea7f8065934f/nixos/doc/manual/release-notes/rl-2311.section.md?plain=1#L878-L882
