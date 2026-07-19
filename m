@@ -1,39 +1,15 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.TemplateToolkit: 3.101 -> 3.106
-Date: Sun, 19 Jul 2026 14:40:15 +0000
-Message-ID: <543520.patch.1dab000f41ba@nixpkgs.nixlore.dev>
-In-Reply-To: <543520@nixpkgs.nixlore.dev>
-References: <543520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxfmt: 0.58.0 -> 0.59.0
+Date: Sun, 19 Jul 2026 14:40:46 +0000
+Message-ID: <543516.merged.1784472046@nixpkgs.nixlore.dev>
+In-Reply-To: <543516@nixpkgs.nixlore.dev>
+References: <543516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543520/commits/1dab000f41ba92a128575356ec6d9febcb8e498b
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543516
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release includes the fix for CVE-2026-5090.
-
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6b166ee6490f..365f12071f42 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -33164,10 +33164,10 @@ with self;
- 
-   TemplateToolkit = buildPerlPackage {
-     pname = "Template-Toolkit";
--    version = "3.101";
-+    version = "3.106";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AB/ABW/Template-Toolkit-3.101.tar.gz";
--      hash = "sha256-0qMt1sIeSzfGqT34CHyp6IDPrmE6Pl766jB7C9yu21g=";
-+      url = "mirror://cpan/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz";
-+      hash = "sha256-x0dAUL6AIB8ftV8KVpucCrbBw/DOu9fmAb2ptARu7IU=";
-     };
-     doCheck = !stdenv.hostPlatform.isDarwin;
-     propagatedBuildInputs = [ AppConfig ];
+Merged into master as 15452443d8aff50fdc3155178a476b5156aefbd5.
