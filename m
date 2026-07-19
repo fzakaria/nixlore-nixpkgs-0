@@ -1,56 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
-Date: Sun, 19 Jul 2026 19:49:23 +0000
-Message-ID: <543270.c5017144588@nixpkgs.nixlore.dev>
-In-Reply-To: <543270@nixpkgs.nixlore.dev>
-References: <543270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.39.6 -> 0.39.8
+Date: Sun, 19 Jul 2026 19:49:44 +0000
+Message-ID: <543531.r4731380144@nixpkgs.nixlore.dev>
+In-Reply-To: <543531@nixpkgs.nixlore.dev>
+References: <543531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270#issuecomment-5017144588
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543531#pullrequestreview-4731380144
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543270`
-Commit: `d6a93cab0d9461545d33935e2de5f6e1364d9d87`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- immich-machine-learning
-- python313Packages.albucore
-- python313Packages.albumentationsx
-- python313Packages.insightface
-- python314Packages.albucore
-- python314Packages.albumentationsx
-- python314Packages.insightface
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- immich-machine-learning
-- python313Packages.albucore
-- python313Packages.albumentationsx
-- python313Packages.insightface
-- python314Packages.albucore
-- python314Packages.albumentationsx
-- python314Packages.insightface
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.albucore
-- python313Packages.albumentationsx
-- python314Packages.albucore
-- python314Packages.albumentationsx
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
