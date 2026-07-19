@@ -1,56 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] vigra: migrate to by-name, use strictDeps and finalAttrs
-Date: Sun, 19 Jul 2026 21:07:08 +0000
-Message-ID: <543589.c5017379141@nixpkgs.nixlore.dev>
-In-Reply-To: <543589@nixpkgs.nixlore.dev>
-References: <543589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] statime: init at 0.4.0
+Date: Sun, 19 Jul 2026 21:08:58 +0000
+Message-ID: <543624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543589#issuecomment-5017379141
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543624
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+`statime` by `pendulum-project` init. used `nix-init` to create package, tested run-ability with basic config, cannot test PTP as whole since i lack h/w that can use PTP.
 
-Command: `nixpkgs-review pr 543589 -a vigra.tests`
-Commit: [`a54d4d7aecfc27839432e10184a1bc3a069da3d8`](https://github.com/NixOS/nixpkgs/commit/a54d4d7aecfc27839432e10184a1bc3a069da3d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a54d4d7aecfc27839432e10184a1bc3a069da3d8..pull/543589/head))
-Merge: [`3a49adfa2de172dcd3bf3175a385f9547f088f17`](https://github.com/NixOS/nixpkgs/commit/3a49adfa2de172dcd3bf3175a385f9547f088f17)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @ShamrockLee (44064051)
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/29700020327/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- digikam
-- enblend-enfuse
-- hugin
-- saga
-- vigra
-- vigra.tests.check
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- digikam
-- enblend-enfuse
-- hugin
-- saga
-- vigra
-- vigra.tests.check
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- vigra.tests.check
-:white_check_mark: 2 packages built:
-
-- saga
-- vigra
+GitHub: https://github.com/NixOS/nixpkgs/pull/543624
+base-commit: 07b1045a9a5073f7403f6008c336913413939fdf
