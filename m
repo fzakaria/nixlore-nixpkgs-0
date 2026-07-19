@@ -1,15 +1,50 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "MATE-linux" <MATE-linux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.22.0 -> 3.29.0
-Date: Sun, 19 Jul 2026 15:43:48 +0000
-Message-ID: <543524.c5016336096@nixpkgs.nixlore.dev>
-In-Reply-To: <543524@nixpkgs.nixlore.dev>
-References: <543524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] extera-next: init at unstable-2026-07-17
+Date: Sun, 19 Jul 2026 15:43:50 +0000
+Message-ID: <543532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543524#issuecomment-5016336096
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543532
+X-GitHub-Login: MATE-linux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+`Assisted-by: AI translation (DeepSeek)`
+
+#### Description of changes
+Added Extera Next application version unstable-2026-07-17 as package `extera-next`.
+
+#### Build and testing
+- [x] Built with sandboxing enabled
+- [x] Built on platform: `x86_64-linux`
+- [x] No existing NixOS tests
+- [x] No dependent packages
+- [x] Tested execution of binaries: `./result/bin/extera-next`
+
+#### Compliance with standards
+- [x] My commits follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+- [x] I have read the [review and merge conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#review-and-merge-conventions)
+- [x] I understand that my contribution will be licensed under the terms of [COPYING](https://github.com/NixOS/nixpkgs/blob/master/COPYING)
+
+#### Additional information:
+- This is a Matrix client, a fork of Fluffychat. Tested on `x86_64-linux`: logged in successfully, messages decrypt correctly. Package placed in `pkgs/by-name/ex/extera-next/`.
+- Source code: https://github.com/ExteraApp/Extera, unstable version built from a tested and known working commit tagged as `bump version`.
+- Official project website: https://extera.xyz/
+- The application uses OpenGL 3.0. If the application crashes with error:
+```
+No provider of glBlitFramebuffer found.  Requires one of:
+   Desktop OpenGL 3.0
+   GL_ARB_framebuffer_object
+   OpenGL ES 3.0
+   GL_EXT_framebuffer_blit
+   GL_NV_framebuffer_blit
+```
+it is recommended to use software rendering:
+```bash
+LIBGL_ALWAYS_SOFTWARE=1 extera-next
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543532
+base-commit: ec42ee0dc1728005f61a9f4224104af5fb1b008e
