@@ -1,46 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.csscompressor: use finalAttrs
-Date: Sun, 19 Jul 2026 23:12:51 +0000
-Message-ID: <543648.patch.31ad6d7d4432@nixpkgs.nixlore.dev>
-In-Reply-To: <543648@nixpkgs.nixlore.dev>
-References: <543648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] texlive: make overlaying texlive.pkgs possible
+Date: Sun, 19 Jul 2026 23:14:10 +0000
+Message-ID: <543649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543648/commits/31ad6d7d443245e827f015566e9a91d63c4d40c7
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/csscompressor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #536377.
 
-diff --git a/pkgs/development/python-modules/csscompressor/default.nix b/pkgs/development/python-modules/csscompressor/default.nix
-index 3936baf4e8f8..b90bab5c3b4d 100644
---- a/pkgs/development/python-modules/csscompressor/default.nix
-+++ b/pkgs/development/python-modules/csscompressor/default.nix
-@@ -6,14 +6,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "csscompressor";
-   version = "0.9.5";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "afa22badbcf3120a4f392e4d22f9fff485c044a1feda4a950ecc5eba9dd31a05";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-r6IrrbzzEgpPOS5NIvn/9IXARKH+2kqVDsxeup3TGgU=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -26,4 +26,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543649
+base-commit: 93eb0059c5a1967a6a82931de993dd55b630e9ed
