@@ -1,54 +1,39 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.TemplateToolkit: 3.101 -> 3.106
-Date: Sun, 19 Jul 2026 14:40:14 +0000
-Message-ID: <543520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.TemplateToolkit: 3.101 -> 3.106
+Date: Sun, 19 Jul 2026 14:40:15 +0000
+Message-ID: <543520.patch.1dab000f41ba@nixpkgs.nixlore.dev>
+In-Reply-To: <543520@nixpkgs.nixlore.dev>
+References: <543520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543520/commits/1dab000f41ba92a128575356ec6d9febcb8e498b
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Template Toolkit to 3.106. Version 3.103 and later include the fix for [CVE-2026-5090](https://www.cve.org/CVERecord?id=CVE-2026-5090), implemented upstream in [Template2#337](https://github.com/abw/Template2/pull/337). The fix escapes single quotes in `Template::Plugin::HTML` and the `html` filter.
-
-- [Upstream changes](https://metacpan.org/release/TODDR/Template-Toolkit-3.106/changes)
-- [NixOS security tracker suggestion](https://tracker.security.nixos.org/suggestions/by-id/7091/)
+This release includes the fix for CVE-2026-5090.
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR: 17 packages built successfully.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543520
-base-commit: 4e4b4616e1d6cf7204a4a1117304b402591e9359
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 6b166ee6490f..365f12071f42 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -33164,10 +33164,10 @@ with self;
+ 
+   TemplateToolkit = buildPerlPackage {
+     pname = "Template-Toolkit";
+-    version = "3.101";
++    version = "3.106";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/A/AB/ABW/Template-Toolkit-3.101.tar.gz";
+-      hash = "sha256-0qMt1sIeSzfGqT34CHyp6IDPrmE6Pl766jB7C9yu21g=";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz";
++      hash = "sha256-x0dAUL6AIB8ftV8KVpucCrbBw/DOu9fmAb2ptARu7IU=";
+     };
+     doCheck = !stdenv.hostPlatform.isDarwin;
+     propagatedBuildInputs = [ AppConfig ];
