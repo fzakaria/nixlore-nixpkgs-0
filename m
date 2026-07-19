@@ -1,53 +1,49 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.12.1 -> 0.13.0
-Date: Sun, 19 Jul 2026 10:40:27 +0000
-Message-ID: <543472.c5015402211@nixpkgs.nixlore.dev>
-In-Reply-To: <543472@nixpkgs.nixlore.dev>
-References: <543472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] far2l: update dependencies
+Date: Sun, 19 Jul 2026 10:44:13 +0000
+Message-ID: <543477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543472#issuecomment-5015402211
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543477
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update far2l version to master one, as package is frequently updated with some fixes, which are not backported to release. Remove dependencies which are not relevant now.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 543472`
-Commit: `4e592b9705b75ff33cb464bbddef2da525a268a4`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- aquamarine
-- grimblast
-- hdrop
-- hyprland
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-darkwindow
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.imgborders
-- hyprlauncher
-- hyprmoncfg
-- hyprpanel
-- hyprpaper
-- hyprpwcenter
-- hyprshade
-- hyprshell
-- hyprshot
-- hyprshutdown
-- hyprtoolkit
-- nwg-panel
-- xdg-desktop-portal-hyprland
+GitHub: https://github.com/NixOS/nixpkgs/pull/543477
+base-commit: 8c2aee38350491da9f92fa883a3cf0fea733bcb6
