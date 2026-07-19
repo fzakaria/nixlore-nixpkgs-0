@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
-Date: Sun, 19 Jul 2026 16:14:03 +0000
-Message-ID: <543470.c5016436506@nixpkgs.nixlore.dev>
-In-Reply-To: <543470@nixpkgs.nixlore.dev>
-References: <543470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statix: 0.5.8-unstable-2026-07-10 -> 0.5.8-unstable-2026-07-17
+Date: Sun, 19 Jul 2026 16:14:09 +0000
+Message-ID: <543495.merged.1784477649@nixpkgs.nixlore.dev>
+In-Reply-To: <543495@nixpkgs.nixlore.dev>
+References: <543495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543470#issuecomment-5016436506
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543470`
-Commit: `f8daa56f1a239c80dc77192fb9d57d412a5d0813`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vesktop
+Merged into master as 6fcc462ae9901305f6bdc419cb37bce1d86c2d26.
