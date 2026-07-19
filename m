@@ -2,14 +2,14 @@ From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] koboldcpp: 1.110 -> 1.117.1
 Date: Sun, 19 Jul 2026 13:48:31 +0000
-Message-ID: <543015.c5015960114@nixpkgs.nixlore.dev>
+Message-ID: <543015.closed.1784468911@nixpkgs.nixlore.dev>
 In-Reply-To: <543015@nixpkgs.nixlore.dev>
 References: <543015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543015#issuecomment-5015960114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543015
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of: https://github.com/NixOS/nixpkgs/pull/537338
+Closed without merging.
