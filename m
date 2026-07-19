@@ -1,42 +1,51 @@
-From: "vimlinuz" <vimlinuz@gmail.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdwatch: 0.2.5 -> 0.2.6
-Date: Sun, 19 Jul 2026 15:40:48 +0000
-Message-ID: <543530.patch.b0354efb2544@nixpkgs.nixlore.dev>
-In-Reply-To: <543530@nixpkgs.nixlore.dev>
-References: <543530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocketbase: 0.39.6 -> 0.39.8
+Date: Sun, 19 Jul 2026 15:42:33 +0000
+Message-ID: <543531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543530/commits/b0354efb2544821a4be67f4d35f2d253e029f9d3
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543531
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdwatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+pocketbase: 0.39.6 -> 0.39.8
+Diff: https://github.com/pocketbase/pocketbase/compare/v0.39.6...v0.39.8
+Changelog: https://github.com/pocketbase/pocketbase/releases/tag/v0.39.8
 
-diff --git a/pkgs/by-name/md/mdwatch/package.nix b/pkgs/by-name/md/mdwatch/package.nix
-index cf761ae0919d..a15ff37e4a66 100644
---- a/pkgs/by-name/md/mdwatch/package.nix
-+++ b/pkgs/by-name/md/mdwatch/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdwatch";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "vimlinuz";
-     repo = "mdwatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vTwuhhMK0Rr3z1OCqTg8EaYQ3fuFe5S3WHQie/Spw98=";
-+    hash = "sha256-SyuxEabAjeCX9/GQWXRsHofC/07BuYmf2eqmtbxl4To=";
-   };
- 
--  cargoHash = "sha256-e3fB3UutnPYX1dxAlK0uu1n589W92MddSxWwDPWQQJc=";
-+  cargoHash = "sha256-dd+gG9znTY4Nqx406HlZmLdxAsRrOa0oVHIpPXo97aA=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543531
+base-commit: 98cbe903455ea07e3b2041f38fc658e3df0b5d57
