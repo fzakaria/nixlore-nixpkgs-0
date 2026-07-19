@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: remove rustc bootstrap
-Date: Sun, 19 Jul 2026 19:36:59 +0000
-Message-ID: <543584.merged.1784489819@nixpkgs.nixlore.dev>
-In-Reply-To: <543584@nixpkgs.nixlore.dev>
-References: <543584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] eww: remove rustc bootstrap
+Date: Sun, 19 Jul 2026 19:37:37 +0000
+Message-ID: <543602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543584
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13ec0ee4d8071e3b240f4a3ce1c6545ea443e378.
+Bot-based backport to `release-26.05`, triggered by a label in #543584.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543602
+base-commit: 10dab22e2ceeca61d0c4e2f91126bad843fd6e5a
