@@ -1,50 +1,41 @@
-From: "MATE-linux" <MATE-linux@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] extera-next: init at unstable-2026-07-17
-Date: Sun, 19 Jul 2026 15:43:50 +0000
-Message-ID: <543532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mozart2{,-binary}: migrate to by-name, use strictDeps and structuredAttrs, use finalAttrs
+Date: Sun, 19 Jul 2026 15:43:51 +0000
+Message-ID: <543526.c5016336263@nixpkgs.nixlore.dev>
+In-Reply-To: <543526@nixpkgs.nixlore.dev>
+References: <543526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543532
-X-GitHub-Login: MATE-linux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543526#issuecomment-5016336263
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Assisted-by: AI translation (DeepSeek)`
+## :white_check_mark: `nixpkgs-review` result
 
-#### Description of changes
-Added Extera Next application version unstable-2026-07-17 as package `extera-next`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-#### Build and testing
-- [x] Built with sandboxing enabled
-- [x] Built on platform: `x86_64-linux`
-- [x] No existing NixOS tests
-- [x] No dependent packages
-- [x] Tested execution of binaries: `./result/bin/extera-next`
+Command: `nixpkgs-review pr 543526`
+Commit: [`b9a2920c0e7b3c9d23bd37419163b7da8e00df95`](https://github.com/NixOS/nixpkgs/commit/b9a2920c0e7b3c9d23bd37419163b7da8e00df95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9a2920c0e7b3c9d23bd37419163b7da8e00df95..pull/543526/head))
+Merge: [`4c1017f063b43184cc8c807fb9a1cd70355cd2a7`](https://github.com/NixOS/nixpkgs/commit/4c1017f063b43184cc8c807fb9a1cd70355cd2a7)
 
-#### Compliance with standards
-- [x] My commits follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
-- [x] I have read the [review and merge conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#review-and-merge-conventions)
-- [x] I understand that my contribution will be licensed under the terms of [COPYING](https://github.com/NixOS/nixpkgs/blob/master/COPYING)
-
-#### Additional information:
-- This is a Matrix client, a fork of Fluffychat. Tested on `x86_64-linux`: logged in successfully, messages decrypt correctly. Package placed in `pkgs/by-name/ex/extera-next/`.
-- Source code: https://github.com/ExteraApp/Extera, unstable version built from a tested and known working commit tagged as `bump version`.
-- Official project website: https://extera.xyz/
-- The application uses OpenGL 3.0. If the application crashes with error:
-```
-No provider of glBlitFramebuffer found.  Requires one of:
-   Desktop OpenGL 3.0
-   GL_ARB_framebuffer_object
-   OpenGL ES 3.0
-   GL_EXT_framebuffer_blit
-   GL_NV_framebuffer_blit
-```
-it is recommended to use software rendering:
-```bash
-LIBGL_ALWAYS_SOFTWARE=1 extera-next
-```
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/29692954059/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543532
-base-commit: ec42ee0dc1728005f61a9f4224104af5fb1b008e
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozart2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mozart2
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
