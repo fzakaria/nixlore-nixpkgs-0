@@ -1,32 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.clarabel: set __structuredAttrs
-Date: Sun, 19 Jul 2026 01:21:59 +0000
-Message-ID: <543381.patch.d40e5f39f6de@nixpkgs.nixlore.dev>
-In-Reply-To: <543381@nixpkgs.nixlore.dev>
-References: <543381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.click-log: enable tests
+Date: Sun, 19 Jul 2026 01:23:52 +0000
+Message-ID: <543382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543381/commits/d40e5f39f6deafed624155ce1327c49a5fe0a0a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543382
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarabel/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/clarabel/default.nix b/pkgs/development/python-modules/clarabel/default.nix
-index 6f9de3f4477b..0f650f7f928b 100644
---- a/pkgs/development/python-modules/clarabel/default.nix
-+++ b/pkgs/development/python-modules/clarabel/default.nix
-@@ -17,6 +17,9 @@ buildPythonPackage (finalAttrs: {
-   version = "0.11.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-+  # upstream does not provide Cargo.lock outside of PyPI
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
-     hash = "sha256-58QcR/Dlmuq5mu//nlivSodT7lJpu+7L1VJvxvQblZg=";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543382
+base-commit: 091e08b2b8e507eed83baf947d340914b933061a
