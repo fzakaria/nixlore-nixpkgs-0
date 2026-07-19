@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mivalov" <mivalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.11.0 -> 3.11.1
-Date: Sun, 19 Jul 2026 09:00:58 +0000
-Message-ID: <543437.reopened.1784451658@nixpkgs.nixlore.dev>
-In-Reply-To: <543437@nixpkgs.nixlore.dev>
-References: <543437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 9.10.0 -> 9.11.0
+Date: Sun, 19 Jul 2026 09:03:27 +0000
+Message-ID: <543356.c5015132917@nixpkgs.nixlore.dev>
+In-Reply-To: <543356@nixpkgs.nixlore.dev>
+References: <543356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543356#issuecomment-5015132917
+X-GitHub-Login: mivalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I had missed that, thanks for noticing.
