@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.29.0 -> 3.30.0
-Date: Sun, 19 Jul 2026 17:08:46 +0000
-Message-ID: <543538.merged.1784480926@nixpkgs.nixlore.dev>
-In-Reply-To: <543538@nixpkgs.nixlore.dev>
-References: <543538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] far2l: update dependencies
+Date: Sun, 19 Jul 2026 17:09:00 +0000
+Message-ID: <543477.rc3610991473@nixpkgs.nixlore.dev>
+In-Reply-To: <543477.patch.7d349cf5dbd8@nixpkgs.nixlore.dev>
+References: <543477@nixpkgs.nixlore.dev> <543477.patch.7d349cf5dbd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543538
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543477#discussion_r3610991473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 73e4ddffaa28a265f1410d5948e496c58220fbb0.
+> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
+> @@ -16,28 +15,69 @@
+> [...]
+> +  withIncsrch ? true, # Incremental search plugin
+> +  withInside ? true, # Inside plugin
+> +  withSimpleindent ? true, # Simple indent plugin
+> +  withTmppanel ? true, # Temporary panel plugin
+> +  withHexitor ? true, # Hex editor plugin
+> +  withOpenwith ? true, # Open with plugin
+> +  withEdsort ? true, # Editor sort plugin
+> +  withMemo ? true, # Memo plugin
+
+Should we instead pass in a list of plugins to enable/disable?
