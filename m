@@ -1,37 +1,17 @@
-From: "Polina Vishneva" <poli@0iq.dev>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: install the Tcl package into its own subdirectory
-Date: Sun, 19 Jul 2026 20:59:06 +0000
-Message-ID: <543623.patch.4aabc07914eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: install the Tcl package into its own subdirectory
+Date: Sun, 19 Jul 2026 21:04:15 +0000
+Message-ID: <543623.r4731478539@nixpkgs.nixlore.dev>
 In-Reply-To: <543623@nixpkgs.nixlore.dev>
 References: <543623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543623/commits/4aabc07914eb1386ec2914026f289d609624c87c
-X-GitHub-Login: poli0iq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543623#pullrequestreview-4731478539
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tcl's second libsqlite3*, if put in lib/, gets dlopened by libgda6
-instead of the actual library, which leads to a segfault.
-
-Follow what other Tcl modules do (e.g. sqlcipher): install it
-separately.
----
- pkgs/development/libraries/sqlite/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 07ebaf36371c..f73e92022b74 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -76,7 +76,8 @@ stdenv.mkDerivation rec {
-   # on a per-output basis.
-   setOutputFlags = false;
- 
--  env.TCLLIBDIR = "${placeholder "out"}/lib";
-+  # Follow other Tcl modules.
-+  env.TCLLIBDIR = "${placeholder "out"}/lib/sqlite${version}";
- 
-   configureFlags = [
-     "--bindir=${placeholder "bin"}/bin"
+The PR's base branch is set to `master`, but this PR causes 61976 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
