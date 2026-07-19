@@ -1,19 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libaom: 3.12.1 -> 3.15.0
-Date: Fri, 17 Jul 2026 12:11:52 +0000
-Message-ID: <521697.c5003133234@nixpkgs.nixlore.dev>
-In-Reply-To: <521697@nixpkgs.nixlore.dev>
-References: <521697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomb: build extras/kdf-keys
+Date: Sun, 19 Jul 2026 13:08:16 +0000
+Message-ID: <521647.c5015834423@nixpkgs.nixlore.dev>
+In-Reply-To: <521647@nixpkgs.nixlore.dev>
+References: <521647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521697#issuecomment-5003133234
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521647#issuecomment-5015834423
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is security relevant. having trouble cross-referencing CVE IDs to versions since the CVE database entries are not particularly descriptive, but this seems to at *least* fix
-- CVE-2026-56208
-- CVE-2026-56209
-- CVE-2026-56210
-- CVE-2026-56211
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7264
