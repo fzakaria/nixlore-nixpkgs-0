@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdk-aac-encoder: 1.0.7 -> 1.0.8
-Date: Sun, 19 Jul 2026 00:56:34 +0000
-Message-ID: <543375.patch.61ea77dd419a@nixpkgs.nixlore.dev>
-In-Reply-To: <543375@nixpkgs.nixlore.dev>
-References: <543375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antimatter-dimensions: 0-unstable-2025-11-20 -> 0-unstable-2026-07-17
+Date: Sun, 19 Jul 2026 00:59:05 +0000
+Message-ID: <543361.c5013599777@nixpkgs.nixlore.dev>
+In-Reply-To: <543361@nixpkgs.nixlore.dev>
+References: <543361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543375/commits/61ea77dd419a04e0a5d818329731a8a4e6d0cdc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543361#issuecomment-5013599777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fd/fdk-aac-encoder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@amozeo wants to merge this PR.
 
-diff --git a/pkgs/by-name/fd/fdk-aac-encoder/package.nix b/pkgs/by-name/fd/fdk-aac-encoder/package.nix
-index c56e2f12d519..bd1c8017619d 100644
---- a/pkgs/by-name/fd/fdk-aac-encoder/package.nix
-+++ b/pkgs/by-name/fd/fdk-aac-encoder/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fdkaac";
--  version = "1.0.7";
-+  version = "1.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "nu774";
-     repo = "fdkaac";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Yx+adbWs1qmuK+geHjCj7i56URDLVrUdLbJ2gKrJ1Oo=";
-+    hash = "sha256-8fI3mbHPb6E5YXl4RaqU8P0ALldkOh+RKfecDX87m/s=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: amozeo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amozeo is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
