@@ -1,15 +1,183 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: 3.14.0 -> 3.15.0
-Date: Sun, 19 Jul 2026 21:39:03 +0000
-Message-ID: <543534.c5017470064@nixpkgs.nixlore.dev>
-In-Reply-To: <543534@nixpkgs.nixlore.dev>
-References: <543534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: 26.0.1 -> 26.0.2; _7zz-rar: move to pkgs/by-name
+Date: Sun, 19 Jul 2026 21:45:53 +0000
+Message-ID: <543354.r4731528662@nixpkgs.nixlore.dev>
+In-Reply-To: <543354@nixpkgs.nixlore.dev>
+References: <543354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543534#issuecomment-5017470064
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543354#pullrequestreview-4731528662
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Build failures are unrelated.
+Debian and Fedora also switched to the GH repo.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543354`
+Commit: `345d2059b5b4018de84c6f11b2d1f1049632ef95`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- nexusmods-app
+- nexusmods-app-unfree
+
+  :x: 3 packages failed to build:
+
+- isle-portable
+- librenms
+- voicevox
+
+  :white_check_mark: 143 packages built:
+
+- _7zz
+- _7zz-rar
+- adminer
+- agorakit
+- baikal
+- bookstack
+- composer-require-checker
+- davis
+- deployer
+- drupal
+- dumpyara
+- engelsystem
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- gamma-launcher
+- gearlever
+- grocy
+- invoiceplane
+- kdePackages.bomber
+- kdePackages.bovo
+- kdePackages.granatier
+- kdePackages.kapman
+- kdePackages.katomic
+- kdePackages.kblackbox
+- kdePackages.kblocks
+- kdePackages.kbounce
+- kdePackages.kbreakout
+- kdePackages.kdiamond
+- kdePackages.kfourinline
+- kdePackages.kgoldrunner
+- kdePackages.kigo
+- kdePackages.killbots
+- kdePackages.kiriki
+- kdePackages.kjumpingcube
+- kdePackages.klickety
+- kdePackages.klines
+- kdePackages.kmahjongg
+- kdePackages.kmines
+- kdePackages.knavalbattle
+- kdePackages.knetwalk
+- kdePackages.knights
+- kdePackages.kolf
+- kdePackages.kollision
+- kdePackages.konquest
+- kdePackages.kpat
+- kdePackages.kreversi
+- kdePackages.kshisen
+- kdePackages.ksirk
+- kdePackages.ksnakeduel
+- kdePackages.kspaceduel
+- kdePackages.ksquares
+- kdePackages.ksudoku
+- kdePackages.ktuberling
+- kdePackages.kubrick
+- kdePackages.libkdegames
+- kdePackages.libkmahjongg
+- kdePackages.lskat
+- kdePackages.palapeli
+- kdePackages.picmi
+- kdePackages.skladnik
+- kimai
+- laravel
+- movim
+- n98-magerun2
+- paratest
+- part-db
+- pdepend
+- peazip
+- pest
+- phel
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- postfixadmin
+- pretty-php
+- psysh
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- speedtest-tracker
+- strichliste
+- vimPlugins.phpactor
+- yaneuraou
+- yazi
