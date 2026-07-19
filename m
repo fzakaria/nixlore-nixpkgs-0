@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] wordpress_7_0: 7.0.0 -> 7.0.2, wordpress_6_9: 6.9.4 -> 6.9.5, wordpress_6_8: 6.8.5 -> 6.8.6
-Date: Sun, 19 Jul 2026 16:55:09 +0000
-Message-ID: <543217.merged.1784480109@nixpkgs.nixlore.dev>
-In-Reply-To: <543217@nixpkgs.nixlore.dev>
-References: <543217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] virtualbox: 7.2.10 -> 7.2.12
+Date: Sun, 19 Jul 2026 17:07:04 +0000
+Message-ID: <543208.merged.1784480824@nixpkgs.nixlore.dev>
+In-Reply-To: <543208@nixpkgs.nixlore.dev>
+References: <543208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543217
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543208
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8d14ab3e07068dee92a25e488256565f342c9b95.
+Merged into release-26.05 as 533a23430beb2576b75599147d43e873c1dcadd0.
