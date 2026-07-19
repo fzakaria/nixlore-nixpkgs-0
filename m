@@ -1,15 +1,78 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rns: 1.3.8 -> 1.3.9
-Date: Sun, 19 Jul 2026 07:22:48 +0000
-Message-ID: <543430.c5014849887@nixpkgs.nixlore.dev>
-In-Reply-To: <543430@nixpkgs.nixlore.dev>
-References: <543430@nixpkgs.nixlore.dev>
+Subject: megasync: Segfault after #534570
+Date: Sun, 19 Jul 2026 07:24:38 +0000
+Message-ID: <543432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543430#issuecomment-5014849887
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543432
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sideband is broken for some other reasons I can't really figure out. Actually, I don't use it. I also wouldn't be surprised it gets dropped at some point.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Describe the bug
+
+`megasync` crashes after update from `unstable`. I successfully bisected the bug to #534570,
+but pinpointing the certain commit proved problematic. Perhaps the issue is a Qt update.
+
+### Steps to reproduce
+
+1. Start `megasync` from gui or in bash to see segfault error message
+
+### Expected behaviour
+
+`megasync` should start successfully
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+`qbittorrent` also stopped displaying its theme properly (#543610). During bisection, `qbittorrent` issue either occurred simultaneously with `megasync`, or was absent simultaneously with `megasync`, which led me to believe it was a general issue related to Qt (both use Qt).
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.12-zen1, NixOS, 26.11 (Zokor), 26.11.20260616.567a49d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/pfwrb65dsv8phlsf1m98bvz11cvgb290-source`
+ - desktop environment: KDE Plasma 6 + Breeze Theme
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/543432
