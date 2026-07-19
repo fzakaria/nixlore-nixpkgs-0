@@ -1,15 +1,15 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.7.4 -> 26.7.16
-Date: Sun, 19 Jul 2026 18:52:56 +0000
-Message-ID: <543533.c5016967901@nixpkgs.nixlore.dev>
-In-Reply-To: <543533@nixpkgs.nixlore.dev>
-References: <543533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: /etc/os-release should not be required
+Date: Sun, 19 Jul 2026 18:53:48 +0000
+Message-ID: <543312.c5016970541@nixpkgs.nixlore.dev>
+In-Reply-To: <543312@nixpkgs.nixlore.dev>
+References: <543312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543533#issuecomment-5016967901
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543312#issuecomment-5016970541
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This doesn't appear to change the logic from AND to OR
