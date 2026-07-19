@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/immichframe: harden and fix tests
-Date: Sun, 19 Jul 2026 01:26:57 +0000
-Message-ID: <540256.rc3609567191@nixpkgs.nixlore.dev>
-In-Reply-To: <540256.patch.246189d433c7@nixpkgs.nixlore.dev>
-References: <540256@nixpkgs.nixlore.dev> <540256.patch.246189d433c7@nixpkgs.nixlore.dev>
+Date: Sun, 19 Jul 2026 01:29:16 +0000
+Message-ID: <540256.rc3609569768@nixpkgs.nixlore.dev>
+In-Reply-To: <540256.rc3609567191@nixpkgs.nixlore.dev>
+References: <540256@nixpkgs.nixlore.dev> <540256.rc3609567191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256#discussion_r3609567191
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540256#discussion_r3609569768
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  meta.maintainers = with lib.maintainers; [ numinit jfly ];
 
-```suggestion
-  meta.maintainers = with lib.maintainers; [
-    numinit
-    jfly
-  ];
-```
-to make the formatter happy
+Yep, just hit it with a nixfmt, should be good now
