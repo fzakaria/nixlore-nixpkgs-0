@@ -1,54 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/87] python3Packages.darabonba-core: 1.0.7 -> 1.0.8
-Date: Mon, 20 Jul 2026 10:40:27 +0000
-Message-ID: <543801.patch.769eb64f4c64@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/87] python3Packages.extract-msg: 0.55.0 -> 0.56.0
+Date: Mon, 20 Jul 2026 10:40:28 +0000
+Message-ID: <543801.patch.bfabe8c8fa8a@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/769eb64f4c64d9adb6178a13fe92663da50c4b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/bfabe8c8fa8a0c0c7229dfc885a1681eba4997f2
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aliyun/tea-python/blob/master/ChangeLog.md
----
- pkgs/development/python-modules/darabonba-core/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Diff: https://github.com/TeamMsgExtractor/msg-extractor/compare/v0.55.0...v0.56.0
 
-diff --git a/pkgs/development/python-modules/darabonba-core/default.nix b/pkgs/development/python-modules/darabonba-core/default.nix
-index 00b697641aca..418aa9f4360f 100644
---- a/pkgs/development/python-modules/darabonba-core/default.nix
-+++ b/pkgs/development/python-modules/darabonba-core/default.nix
-@@ -6,11 +6,12 @@
-   fetchPypi,
-   requests,
-   setuptools,
-+  websocket-client,
- }:
+Changelog: https://github.com/TeamMsgExtractor/msg-extractor/blob/v0.56.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/extract-msg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
+index d0cd36b0d317..50c7e0a484c3 100644
+--- a/pkgs/development/python-modules/extract-msg/default.nix
++++ b/pkgs/development/python-modules/extract-msg/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "darabonba-core";
--  version = "1.0.7";
-+  version = "1.0.8";
+   pname = "extract-msg";
+-  version = "0.55.0";
++  version = "0.56.0";
    pyproject = true;
  
-   __structuredAttrs = true;
-@@ -18,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "darabonba_core";
-     inherit (finalAttrs) version;
--    hash = "sha256-wt4u4mBoK0wIyexneT3maivfMWNjuRZfFSuayqFrTcM=";
-+    hash = "sha256-8WYZYLNo40LT02Q0voLSZLcKAcSehDkh2KTazSFzdq4=";
+   src = fetchFromGitHub {
+     owner = "TeamMsgExtractor";
+     repo = "msg-extractor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n/v3ubgzWlWqLXZfy1O7+FvTJoLMtgL7DFPL39SZnfM=";
++    hash = "sha256-Zp31WhQQMJlxg52AHsiqxyxqIy1BXpdBkyNIgg2V5aw=";
    };
  
-   build-system = [ setuptools ];
-@@ -27,6 +28,7 @@ buildPythonPackage (finalAttrs: {
-     aiohttp
-     alibabacloud-tea
-     requests
-+    websocket-client
-   ];
- 
-   pythonImportsCheck = [ "Tea" ];
+   pythonRelaxDeps = [
