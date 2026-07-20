@@ -1,35 +1,33 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: Remove explicit references to split outputs
-Date: Mon, 20 Jul 2026 19:29:03 +0000
-Message-ID: <543700.rc3616983095@nixpkgs.nixlore.dev>
-In-Reply-To: <543700.rc3615336645@nixpkgs.nixlore.dev>
-References: <543700@nixpkgs.nixlore.dev> <543700.rc3615336645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: nixos/test-driver: expose as a python library
+Date: Mon, 20 Jul 2026 19:29:54 +0000
+Message-ID: <543820.rc3616988745@nixpkgs.nixlore.dev>
+In-Reply-To: <543820.rc3615420106@nixpkgs.nixlore.dev>
+References: <543820@nixpkgs.nixlore.dev> <543820.rc3615420106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543700#discussion_r3616983095
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543820#discussion_r3616988745
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1243,33 +1243,33 @@ let
-> [...]
->      ];
->      gdalraster = [ pkgs.proj ];
->      gdtools =
->        with pkgs;
->        [
->          cairo
-> -        fontconfig.lib
-> +        fontconfig
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11753,6 +11753,10 @@ self: super: with self; {
+>      nixl = pkgs.nixl.override { python3Packages = self; };
+>    };
+>  
+> +  nixos-test-driver = toPythonModule (
+> +    callPackage ../../nixos/lib/test-driver { enableRuntimeDeps = false; }
 
-Indeed, the hash is different, but the closure size is identical
+> i wonder if/why this catches the right `systemd` package... There is one in the python packages that shadows `pkgs.systemd`.
 
-```
-❯ nix path-info --size --closure-size  ./gdtools-with-lib
-/nix/store/6jdll45x18xy5w3lclkqxsg7l2ybyflb-r-gdtools-0.5.1	    2882040	 2158043936
+I don't think that's true anymore. There used to be a `systemd` python package, but it has been renamed by now:
 
-❯ nix path-info --size --closure-size  ./gdtools
-/nix/store/5vfg03jxhd3glqxy02b2rrr3dzi70khy-r-gdtools-0.5.1	    2882040	 2158043936
-```
+>  systemd = throw "systemd was removed because it was misnamed; use systemd-python instead"; # added 2025-11-09
+
+But I am not 100% sure if the throw doesn't shadow the systemd package.
+
+> I think if we go that way we should have only one central callpackage call in nixpkgs for the whole package.
+
+Yes. I agree here. This is not ideal yet.
