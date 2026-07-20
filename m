@@ -1,65 +1,47 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaver: 0.23.0 -> 0.25.0
-Date: Mon, 20 Jul 2026 07:38:38 +0000
-Message-ID: <543745.patch.c278ccad9fab@nixpkgs.nixlore.dev>
-In-Reply-To: <543745@nixpkgs.nixlore.dev>
-References: <543745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.alibabacloud-ecs20140526: 7.9.1 -> 7.9.2
+Date: Mon, 20 Jul 2026 07:38:52 +0000
+Message-ID: <543746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543745/commits/c278ccad9fab56afc170150694659a1acc88c455
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543746
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weaver/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/we/weaver/package.nix b/pkgs/by-name/we/weaver/package.nix
-index 5b73ae64edad..5ebe53de3f0c 100644
---- a/pkgs/by-name/we/weaver/package.nix
-+++ b/pkgs/by-name/we/weaver/package.nix
-@@ -19,23 +19,23 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "weaver";
--  version = "0.23.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "weaver";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tq88qWrm243Go64LpH7kU89ryq2xm9nkIJI+ZeQU7IU=";
-+    hash = "sha256-nzj195qaFoz4oSYl3LgkmaNee3ouH7pgAWb7rTVtiZs=";
-   };
- 
--  cargoHash = "sha256-Qxx+BrioVBX5Yy6YVJAnYdNEZVqiZUJTnWNgc74sI44=";
-+  cargoHash = "sha256-6w9/yypMFNLGFXIrcUvbYNk6KRZMdiq8pIjH1rz+i4k=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     sourceRoot = "${finalAttrs.src.name}/ui";
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-9ifyIKFQiWKM0hzToibU4zuA64PmznqtpFWILFsFvGQ=";
-+    hash = "sha256-MxSZAqeM452Y6HjeApIaxTPg0fvl8LbMvILbbTQeb7A=";
-   };
-   pnpmRoot = "ui";
- 
-@@ -64,6 +64,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   checkFlags = [
-     # Skip tests requiring network
-     "--skip=test_cli_interface"
-+    "--skip=fail_on_default_is_violation"
-+    "--skip=fail_on_improvement_exits_one_for_violation_input"
-+    "--skip=fail_on_information_exits_one_for_violation_input"
-+    "--skip=fail_on_invalid_value_is_rejected"
-+    "--skip=fail_on_none_exits_zero"
-+    "--skip=fail_on_violation_exits_one"
-+    "--skip=no_stats_with_none_threshold_is_silent_and_exits_zero"
-+    "--skip=no_stats_with_violation_threshold_warns_and_exits_zero"
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543746
+base-commit: 27815f527afe5c2f2fd18095b224f0a718d8e7d8
