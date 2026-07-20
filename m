@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tty-clock: fix version scheme
-Date: Mon, 20 Jul 2026 19:10:04 +0000
-Message-ID: <543806.r4738121332@nixpkgs.nixlore.dev>
-In-Reply-To: <543806@nixpkgs.nixlore.dev>
-References: <543806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprland: 0.55.4 -> 0.56.0
+Date: Mon, 20 Jul 2026 19:10:45 +0000
+Message-ID: <543773.c5026144858@nixpkgs.nixlore.dev>
+In-Reply-To: <543773@nixpkgs.nixlore.dev>
+References: <543773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543806#pullrequestreview-4738121332
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543773#issuecomment-5026144858
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lol what was this scheme :)
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+I think non-official plugins can be updated in separate PRs.
