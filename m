@@ -1,51 +1,37 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckdb: fix formatting
-Date: Mon, 20 Jul 2026 15:12:04 +0000
-Message-ID: <543884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckdb: fix formatting
+Date: Mon, 20 Jul 2026 15:12:05 +0000
+Message-ID: <543884.patch.594e430227d5@nixpkgs.nixlore.dev>
+In-Reply-To: <543884@nixpkgs.nixlore.dev>
+References: <543884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543884/commits/594e430227d50486c8135c44418a7f4cf18fc4bc
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bad formatting was introduced in https://github.com/NixOS/nixpkgs/commit/4f1b1fac3d3d16854a998e3f2171f2f42e18dbae. I noticed this because CI failed when trying to merge https://github.com/NixOS/nixpkgs/pull/543647 ([logs](https://github.com/NixOS/nixpkgs/actions/runs/29751373427/job/88382507271)).
+Bad formatting was introduced in [1]. [2] is an example of CI failing
+because of this.
 
-The problem originated on `staging-next`, so I guess it would make the most sense to fix it there first and then merge into `staging`, which happens periodically anyway.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1] https://github.com/NixOS/nixpkgs/commit/4f1b1fac3d3d16854a998e3f2171f2f42e18dbae
+[2] https://github.com/NixOS/nixpkgs/actions/runs/29751373427/job/88382507271
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543884
-base-commit: 2164f859628ba72aa14b9f4e5316cd510f962d84
+ pkgs/by-name/du/duckdb/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+index 4497dbf3e10e..9c86d318fa57 100644
+--- a/pkgs/by-name/du/duckdb/package.nix
++++ b/pkgs/by-name/du/duckdb/package.nix
+@@ -157,8 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
+       runHook preInstallCheck
+       (($(ulimit -n) < 1024)) && ulimit -n 1024
+ 
+-      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}${
+-        lib.optionalString stdenv.hostPlatform.isx86_64 " >/dev/null" }
++      HOME="$(mktemp -d)" ${LD_LIBRARY_PATH}="$lib/lib" ./test/unittest ${toString excludes}${lib.optionalString stdenv.hostPlatform.isx86_64 " >/dev/null"}
+ 
+       runHook postInstallCheck
+     '';
