@@ -1,19 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 12.1.10 -> 12.1.11
-Date: Mon, 20 Jul 2026 13:11:02 +0000
-Message-ID: <542137.r4735206020@nixpkgs.nixlore.dev>
-In-Reply-To: <542137@nixpkgs.nixlore.dev>
-References: <542137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet: july 2026 releases
+Date: Mon, 20 Jul 2026 13:26:05 +0000
+Message-ID: <542304.merged.1784553965@nixpkgs.nixlore.dev>
+In-Reply-To: <542304@nixpkgs.nixlore.dev>
+References: <542304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542137#pullrequestreview-4735206020
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542304
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested successfully with JDK 21.
-
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+Merged into master as 9f37022845ecadac25e805f982c0eba86b8b694e.
