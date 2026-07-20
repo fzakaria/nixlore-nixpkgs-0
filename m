@@ -1,56 +1,49 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/openvswitch: test transient port cleanup
-Date: Mon, 20 Jul 2026 02:13:11 +0000
-Message-ID: <543675.patch.ed4375e2d060@nixpkgs.nixlore.dev>
-In-Reply-To: <543675@nixpkgs.nixlore.dev>
-References: <543675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.llvm: backport select-ptr patchset so sdag fix applies
+Date: Mon, 20 Jul 2026 02:15:33 +0000
+Message-ID: <543676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543675/commits/ed4375e2d0608e2cd194c4e20c2976816b3e2eaf
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543676
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verify that ports marked as transient do not persist across a reboot.
+https://github.com/NixOS/nixpkgs/pull/541843#issuecomment-5016817265
 
-Assisted-by: Codex gpt-5.6-sol high
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/openvswitch.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/tests/openvswitch.nix b/nixos/tests/openvswitch.nix
-index a6296c2a36a2..2403da089c73 100644
---- a/nixos/tests/openvswitch.nix
-+++ b/nixos/tests/openvswitch.nix
-@@ -50,7 +50,8 @@
- 
-   testScript = # python
-     ''
--      start_all()
-+      node1.start(allow_reboot=True)
-+      node2.start()
-       node1.wait_for_unit("ovsdb.service")
-       node1.wait_for_unit("ovs-vswitchd.service")
-       node2.wait_for_unit("ovsdb.service")
-@@ -80,5 +81,20 @@
-           node1.wait_for_unit("vs0-netdev.service")
- 
-           check_marker_flow()
-+
-+      with subtest("Transient ports are removed after reboot"):
-+          node1.succeed(
-+              "ovs-vsctl --no-wait add-br transient-test-br"
-+              " -- add-port transient-test-br transient-test-port"
-+              " -- set Interface transient-test-port type=internal"
-+              " -- set Port transient-test-port other_config:transient=true"
-+          )
-+          node1.succeed("ovs-vsctl port-to-br transient-test-port")
-+
-+          node1.reboot()
-+          node1.wait_for_unit("ovsdb.service")
-+          node1.wait_for_unit("ovs-vswitchd.service")
-+
-+          node1.fail("ovs-vsctl port-to-br transient-test-port")
-     '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/543676
+base-commit: 920db0f2d7043396419e15b7c5ccc1050203700b
