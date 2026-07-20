@@ -1,17 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchYarnDeps: make registry URL configurable
-Date: Mon, 20 Jul 2026 09:37:52 +0000
-Message-ID: <532667.c5020815530@nixpkgs.nixlore.dev>
-In-Reply-To: <532667@nixpkgs.nixlore.dev>
-References: <532667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Mon, 20 Jul 2026 10:25:35 +0000
+Message-ID: <532778.c5021220187@nixpkgs.nixlore.dev>
+In-Reply-To: <532778@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532667#issuecomment-5020815530
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-5021220187
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this derivation has no listed maintainer and I want to prevent this PR from going stale, giving a friendly ping to @screendriver (as Yarn maintainer) and @philiptaron (since you've reviewed past changes here).
-
-Does this change make sense to you? I'd appreciate any feedback you might have.
+Ignore and let maintainers figure it out.
