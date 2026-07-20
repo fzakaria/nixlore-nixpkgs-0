@@ -1,27 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgp: 2.6.1 -> 2.7
+Subject: Re: [PATCH 0/3] python3Packages.feedgen: migrate to pyproject
 Date: Mon, 20 Jul 2026 23:38:16 +0000
-Message-ID: <543848.c5028372434@nixpkgs.nixlore.dev>
-In-Reply-To: <543848@nixpkgs.nixlore.dev>
-References: <543848@nixpkgs.nixlore.dev>
+Message-ID: <544010.r4739755985@nixpkgs.nixlore.dev>
+In-Reply-To: <544010@nixpkgs.nixlore.dev>
+References: <544010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543848#issuecomment-5028372434
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544010#pullrequestreview-4739755985
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543848`
-Commit: `9ac6af5377adbb61355bb9ecda1e021bfd51b689`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rgp
+The PR's base branch is set to `master`, but this PR causes 5390 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
