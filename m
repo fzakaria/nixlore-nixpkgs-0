@@ -1,23 +1,17 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fusee-nano: fix version scheme
-Date: Mon, 20 Jul 2026 13:54:29 +0000
-Message-ID: <543810.rc3614798457@nixpkgs.nixlore.dev>
-In-Reply-To: <543810.rc3614412344@nixpkgs.nixlore.dev>
-References: <543810@nixpkgs.nixlore.dev> <543810.rc3614412344@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 13:54:42 +0000
+Message-ID: <543810.r4735562794@nixpkgs.nixlore.dev>
+In-Reply-To: <543810@nixpkgs.nixlore.dev>
+References: <543810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543810#discussion_r3614798457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543810#pullrequestreview-4735562794
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fusee-nano/package.nix b/pkgs/by-name/fu/fusee-nano/package.nix
-> @@ -7,7 +7,7 @@
->  
->  stdenv.mkDerivation {
->    pname = "fusee-nano";
-> -  version = "unstable-2023-05-17";
-> +  version = "0.5.3-unstable-2023-05-17";
+Approved.
 
-Thanks, I guess we are fine with 17th then :)
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
