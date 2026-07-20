@@ -1,27 +1,20 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: Add administration wrapper
-Date: Mon, 20 Jul 2026 12:59:58 +0000
-Message-ID: <543621.rc3614440856@nixpkgs.nixlore.dev>
-In-Reply-To: <543621.patch.31d40a5345d7@nixpkgs.nixlore.dev>
-References: <543621@nixpkgs.nixlore.dev> <543621.patch.31d40a5345d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.present-nvim: init at 0-unstable-2025-03-03
+Date: Mon, 20 Jul 2026 13:00:15 +0000
+Message-ID: <543844.c5022510312@nixpkgs.nixlore.dev>
+In-Reply-To: <543844@nixpkgs.nixlore.dev>
+References: <543844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543621#discussion_r3614440856
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543844#issuecomment-5022510312
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-> @@ -34,6 +39,18 @@ in
-> [...]
-> +        type = bool;
-> +        default = true;
-> +        example = false;
-> +        description = ''
-> +          Add a wrapped Navidrome to PATH for CLI admin tasks.
-> +          This wrapped Navidrome will be called "navidrome-service".
-> +
-> +          NOTE: This will not have the EnvironmentFile applied.
+## `nixpkgs-review` result
 
-Could/should we source the EnvironmentFile if it's set? Why would we not?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543844`
+Commit: `6b552208ea3bf352b8286848fa702677102f5a84`
