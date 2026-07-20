@@ -1,35 +1,39 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasmtime: 46.0.1 -> 47.0.1
-Date: Mon, 20 Jul 2026 21:38:24 +0000
-Message-ID: <543981.patch.c961d666adf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wasmtime: 46.0.1 -> 47.0.1
+Date: Mon, 20 Jul 2026 21:38:25 +0000
+Message-ID: <543981.patch.8f338010e5b1@nixpkgs.nixlore.dev>
 In-Reply-To: <543981@nixpkgs.nixlore.dev>
 References: <543981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543981/commits/c961d666adf57466556432dff64d202c749e6c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543981/commits/8f338010e5b134b3a45f9ae140d5054723da9c2d
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/wasmtime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 20a9c8e2da3e..b7b11b349f56 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -20,9 +20,9 @@ let
-       cargoHash = "sha256-EhuGBZchVyB9G5eRt/8QKN6grcP5AjFJMyGFdkfvT7g=";
-     };
-     main = {
--      version = "46.0.1";
--      hash = "sha256-rPIO+wQSu5KWT/v3Wbjs29p5Aoqpnpb+TwSTT5CRb6U=";
--      cargoHash = "sha256-cJD5iq342giBP+YdTem0/nOsMhI7DKRL4iiai5xayv8=";
-+      version = "47.0.1";
-+      hash = "sha256-/4ZOL5s4L3NyoTYTkMYXmRXT9Suy81E+dGuInyMlOdM=";
-+      cargoHash = "sha256-ETPn0tZZDkQSqjg0QavR9yCbqjMPEbvwZb8GIl2VgGQ=";
-     };
+diff --git a/pkgs/development/python-modules/wasmtime/default.nix b/pkgs/development/python-modules/wasmtime/default.nix
+index 3eea7f3f5268..3cc70aebe1b4 100644
+--- a/pkgs/development/python-modules/wasmtime/default.nix
++++ b/pkgs/development/python-modules/wasmtime/default.nix
+@@ -18,14 +18,14 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "wasmtime";
+-  version = "46.0.1";
++  version = "47.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasmtime-py";
+     tag = finalAttrs.version;
+-    hash = "sha256-PWMrmr9PPi98lQe5+KaY4bPLOYyJ5qYugMJwVwwnuwA=";
++    hash = "sha256-EtozWiHv354jDu0pHAI2vnx1c53Ldq4WBhTSFPZICSs=";
    };
-   source = sources.${variant};
+ 
+   postPatch = ''
