@@ -1,33 +1,30 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: nixos/test-driver: expose as a python library
-Date: Mon, 20 Jul 2026 19:29:54 +0000
-Message-ID: <543820.rc3616988745@nixpkgs.nixlore.dev>
-In-Reply-To: <543820.rc3615420106@nixpkgs.nixlore.dev>
-References: <543820@nixpkgs.nixlore.dev> <543820.rc3615420106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.66.0 -> 0.67.0
+Date: Mon, 20 Jul 2026 19:31:19 +0000
+Message-ID: <543846.c5026345351@nixpkgs.nixlore.dev>
+In-Reply-To: <543846@nixpkgs.nixlore.dev>
+References: <543846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543820#discussion_r3616988745
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543846#issuecomment-5026345351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -11753,6 +11753,10 @@ self: super: with self; {
->      nixl = pkgs.nixl.override { python3Packages = self; };
->    };
->  
-> +  nixos-test-driver = toPythonModule (
-> +    callPackage ../../nixos/lib/test-driver { enableRuntimeDeps = false; }
+@DerRockWolf wants to merge this PR.
 
-> i wonder if/why this catches the right `systemd` package... There is one in the python packages that shadows `pkgs.systemd`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DerRockWolf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DerRockWolf is a maintainer of all touched packages on the master branch.
 
-I don't think that's true anymore. There used to be a `systemd` python package, but it has been renamed by now:
-
->  systemd = throw "systemd was removed because it was misnamed; use systemd-python instead"; # added 2025-11-09
-
-But I am not 100% sure if the throw doesn't shadow the systemd package.
-
-> I think if we go that way we should have only one central callpackage call in nixpkgs for the whole package.
-
-Yes. I agree here. This is not ideal yet.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
