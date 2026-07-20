@@ -1,24 +1,94 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] freetube: 0.24.1 -> 0.25.0
-Date: Mon, 20 Jul 2026 07:52:20 +0000
-Message-ID: <543751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.24.1 -> 0.25.0
+Date: Mon, 20 Jul 2026 07:52:21 +0000
+Message-ID: <543751.patch.41390c904c82@nixpkgs.nixlore.dev>
+In-Reply-To: <543751@nixpkgs.nixlore.dev>
+References: <543751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543751/commits/41390c904c820e6210dbccfed52060d14d64f134
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542837.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.0-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.24.1-beta...v0.25.0-beta
+(cherry picked from commit 6dfe0a890fb281d8d424816de60caeff7bc55f4d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543751
-base-commit: 5619fdd19f86f108cf619f8df3ed14aa41a6e475
+ pkgs/by-name/fr/freetube/package.nix | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index 89da9140443b..efe62d5ca082 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -2,13 +2,14 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  fetchYarnDeps,
++  fetchPnpmDeps,
+   replaceVars,
+   makeDesktopItem,
+ 
+   nodejs,
+-  yarnConfigHook,
+-  yarnBuildHook,
++  pnpmConfigHook,
++  pnpmBuildHook,
++  pnpm_10,
+   makeShellWrapper,
+   copyDesktopItems,
+   electron,
+@@ -17,18 +18,22 @@
+ }:
+ let
+   description = "Open Source YouTube app for privacy";
++  pnpm = pnpm_10;
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.24.1";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-oo5ozdP3d82jY8OOYrt568MoSfPmwBoitdtgESiRMlE=";
++    hash = "sha256-oXa+3BXLVDTaLUzt0imgTtZ4/NywibFzul/y0wymnWk=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   # Darwin requires writable Electron dist
+   postUnpack =
+     if stdenvNoCC.hostPlatform.isDarwin then
+@@ -48,15 +53,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ./targets.patch
+   ];
+ 
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-9rO/XYfOf1TEQOpb5clCfdTiuDeynpnk6L4WpcIIWGk=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-xHlxmeMtMd9/ImheeMH1K22MC0zmIzzgAHXzK+tLnQc=";
+   };
+ 
+   nativeBuildInputs = [
+     nodejs
+-    yarnConfigHook
+-    yarnBuildHook
++    pnpmConfigHook
++    pnpmBuildHook
++    pnpm
+     makeShellWrapper
+     copyDesktopItems
+   ];
