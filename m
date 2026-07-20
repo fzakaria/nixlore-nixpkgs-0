@@ -1,53 +1,39 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Malix | Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] weave: init at 0.3.6
-Date: Mon, 20 Jul 2026 01:34:20 +0000
-Message-ID: <543667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add malix
+Date: Mon, 20 Jul 2026 01:34:21 +0000
+Message-ID: <543667.patch.09dc6df6646a@nixpkgs.nixlore.dev>
+In-Reply-To: <543667@nixpkgs.nixlore.dev>
+References: <543667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543667/commits/09dc6df6646aab26ac91c2b59c6a50fd5dcbb6eb
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init [weave](https://ataraxy-labs.github.io/weave/) (https://github.com/Ataraxy-Labs/weave), "Entity-level semantic merge driver for Git" at 0.3.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy] -> I used it for the review, the rest is basically boilerplate config from other rust projects
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## Related
-
-- [ ] #543678
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543667
-base-commit: 800db4cdb75ff6d5d33c62d2835bcd73f192cd2f
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3a26d7cfad55..8a0b3fc18553 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17012,6 +17012,16 @@
+     githubId = 117918464;
+     keys = [ { fingerprint = "B5ED 595C 8C7E 133C 6B68  63C8 CFEF 1E35 0351 F72D"; } ];
+   };
++  malix = {
++    name = "Malix - Alix Brunet";
++    github = "Malix-Labs";
++    githubId = 76160668;
++    email = "alixbrunetcontact+nixpkgs@gmail.com";
++    keys = [
++      { fingerprint = "cgtiI0dV+OGTuIFFuuCPWZPgF5OaiSkmZzobIdoWQO0"; } # SSH
++      { fingerprint = "369E2AB995539B6F30AAC24C600394C79ED874E5"; } # OpenPGP
++    ];
++  };
+   malo = {
+     email = "mbourgon@gmail.com";
+     github = "malob";
