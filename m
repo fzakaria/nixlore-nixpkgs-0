@@ -1,27 +1,27 @@
 From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gimp3: fix Darwin build
-Date: Mon, 20 Jul 2026 00:07:42 +0000
-Message-ID: <513484.rc3611612181@nixpkgs.nixlore.dev>
-In-Reply-To: <513484.rc3420686247@nixpkgs.nixlore.dev>
-References: <513484@nixpkgs.nixlore.dev> <513484.rc3420686247@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 00:08:35 +0000
+Message-ID: <513484.rc3611613032@nixpkgs.nixlore.dev>
+In-Reply-To: <513484.rc3209752726@nixpkgs.nixlore.dev>
+References: <513484@nixpkgs.nixlore.dev> <513484.rc3209752726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513484#discussion_r3611612181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513484#discussion_r3611613032
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -265,19 +302,33 @@ stdenv.mkDerivation (finalAttrs: {
+> @@ -81,6 +83,40 @@ let
 > [...]
-> +  }
-> +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-> +    # Needed when running GIMP during the build.
-> +    BABL_PATH = "${babl}/lib/babl-0.1";
-> +    GEGL_PATH = "${gegl}/lib/gegl-0.4";
-> +
-> +    # Needed so GIMP uses the loader cache from the local librsvg override.
-> +    GDK_PIXBUF_MODULE_FILE = "${librsvgForGimp}/${gdk-pixbuf.binaryDir}/loaders.cache";
+> +      libfyaml.overrideAttrs (previousAttrs: {
+> +        postInstall = (previousAttrs.postInstall or "") + ''
+> +          substituteInPlace "$dev/lib/pkgconfig/libfyaml.pc" \
+> +            --replace-fail " none required" ""
+> +        '';
+> +      })
+> +    else
+> +      libfyaml;
 
-No, this will be cleaned up
+`staging-next` and `staging` have been merged into `master`, I have been able to remove that
