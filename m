@@ -1,40 +1,29 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pzip: adopt
-Date: Mon, 20 Jul 2026 07:55:27 +0000
-Message-ID: <543750.c5019974955@nixpkgs.nixlore.dev>
-In-Reply-To: <543750@nixpkgs.nixlore.dev>
-References: <543750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-ecs20140526: 7.9.1 -> 7.9.2
+Date: Mon, 20 Jul 2026 07:55:59 +0000
+Message-ID: <543746.c5019979000@nixpkgs.nixlore.dev>
+In-Reply-To: <543746@nixpkgs.nixlore.dev>
+References: <543746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543750#issuecomment-5019974955
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543746#issuecomment-5019979000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 543750`
-Commit: [`1a3c2a73c4bac4aa24e3fcf6ba61fda0dc741f9f`](https://github.com/NixOS/nixpkgs/commit/1a3c2a73c4bac4aa24e3fcf6ba61fda0dc741f9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a3c2a73c4bac4aa24e3fcf6ba61fda0dc741f9f..pull/543750/head))
-Merge: [`8e26a22374913ee4806d38a7ea0e76c2a4cde71f`](https://github.com/NixOS/nixpkgs/commit/8e26a22374913ee4806d38a7ea0e76c2a4cde71f)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/29725864081/attempts/1
-
+Command: `nixpkgs-review pr 543746`
+Commit: `0424b302add278edb5f3c0507f178c4b33010bd9`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 3 packages built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- prowler
+- python313Packages.alibabacloud-ecs20140526
+- python314Packages.alibabacloud-ecs20140526
