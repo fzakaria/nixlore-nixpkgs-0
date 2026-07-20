@@ -1,19 +1,27 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
-Date: Mon, 20 Jul 2026 19:37:46 +0000
-Message-ID: <543611.c5026411865@nixpkgs.nixlore.dev>
-In-Reply-To: <543611@nixpkgs.nixlore.dev>
-References: <543611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: Remove explicit references to split outputs
+Date: Mon, 20 Jul 2026 19:40:24 +0000
+Message-ID: <543700.rc3617055404@nixpkgs.nixlore.dev>
+In-Reply-To: <543700.rc3615336645@nixpkgs.nixlore.dev>
+References: <543700@nixpkgs.nixlore.dev> <543700.rc3615336645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5026411865
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543700#discussion_r3617055404
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a bunch of these errors with gamemode enabled in a game's settings :
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1243,33 +1243,33 @@ let
+> [...]
+>      ];
+>      gdalraster = [ pkgs.proj ];
+>      gdtools =
+>        with pkgs;
+>        [
+>          cairo
+> -        fontconfig.lib
+> +        fontconfig
 
-`gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory`
-
-Was probably already the case before, but we should add support for gamemode.
+Great, so let's embrace the cleaner version then ;)
