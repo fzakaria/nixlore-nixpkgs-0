@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kontainer: 1.4.1 -> 1.5.0
-Date: Mon, 20 Jul 2026 19:31:21 +0000
-Message-ID: <543870.c5026345659@nixpkgs.nixlore.dev>
-In-Reply-To: <543870@nixpkgs.nixlore.dev>
-References: <543870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: opentype-feature-freezer: 1.0.1 -> 1.32.3
+Date: Mon, 20 Jul 2026 19:32:52 +0000
+Message-ID: <543952.c5026362936@nixpkgs.nixlore.dev>
+In-Reply-To: <543952@nixpkgs.nixlore.dev>
+References: <543952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543870#issuecomment-5026345659
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543952#issuecomment-5026362936
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@griffi-gh wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: griffi-gh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: griffi-gh is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 543952`
+Commit: `fe7386bbc1deaa64dc2b2a27b5063270c1a1e78d`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.notobuilder
+- python314Packages.notobuilder
+
+  :white_check_mark: 5 packages built:
+
+- jetbrains-mono
+- python313Packages.gftools
+- python313Packages.opentype-feature-freezer
+- python314Packages.gftools
+- python314Packages.opentype-feature-freezer
