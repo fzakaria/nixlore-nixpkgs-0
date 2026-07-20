@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tesla-fleet-api: 1.6.4 -> 1.7.6
-Date: Mon, 20 Jul 2026 18:51:43 +0000
-Message-ID: <543774.merged.1784573503@nixpkgs.nixlore.dev>
-In-Reply-To: <543774@nixpkgs.nixlore.dev>
-References: <543774@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/62] staging-next-26.05 iteration 3 - 2026-07-20
+Date: Mon, 20 Jul 2026 18:52:43 +0000
+Message-ID: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a75ba9a4dd6e6d650b23654d44c793819149b9a.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.05-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.05: https://github.com/NixOS/nixpkgs/pull/538950
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543944
+base-commit: 8623c4c20aa4ca2f5fb81510d2944066c3fb0d96
