@@ -1,17 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statime: init at 0.4.0
-Date: Mon, 20 Jul 2026 17:43:11 +0000
-Message-ID: <543624.r4737452795@nixpkgs.nixlore.dev>
-In-Reply-To: <543624@nixpkgs.nixlore.dev>
-References: <543624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piknik: adopt
+Date: Mon, 20 Jul 2026 17:44:23 +0000
+Message-ID: <543920.closed.1784569463@nixpkgs.nixlore.dev>
+In-Reply-To: <543920@nixpkgs.nixlore.dev>
+References: <543920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543624#pullrequestreview-4737452795
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543920
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+Closed without merging.
