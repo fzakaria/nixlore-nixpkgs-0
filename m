@@ -1,44 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] buildMozillaMach: revert apple-sdk 26.5 on 153.0 and newer
-Date: Mon, 20 Jul 2026 15:13:09 +0000
-Message-ID: <543885.patch.efda42ae727c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] firefox-unwrapped: 152.0.6 -> 153.0
+Date: Mon, 20 Jul 2026 15:13:10 +0000
+Message-ID: <543885.patch.2e6938e01053@nixpkgs.nixlore.dev>
 In-Reply-To: <543885@nixpkgs.nixlore.dev>
 References: <543885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543885/commits/efda42ae727c2a0b5be3fb7e00f7db95e08299e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543885/commits/2e6938e0105337d546ff436a8dffcd4361972c02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No backports for apple sdks and Mozilla is updating because Apple keeps
-depublishing older versions.
+https://www.firefox.com/en-US/firefox/153.0/releasenotes/
+(cherry picked from commit 8777b26d00ccbbe1260583d479c15145fb4fa847)
 ---
- pkgs/build-support/build-mozilla-mach/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index a91060148cba..f2b1a88afebf 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -348,6 +348,19 @@ buildStdenv.mkDerivation {
-       # https://bugzilla.mozilla.org/show_bug.cgi?id=2046162
-       ./153-cbindgen-0.29.4-compat.patch
-     ]
-+    ++
-+      lib.optionals (lib.versionAtLeast version "153" && lib.versionOlder apple-sdk_26.version "26.5")
-+        [
-+          (fetchpatch {
-+            url = "https://github.com/mozilla-firefox/firefox/commit/aeec1ac9fb000105dac8eb7b20de817c5fc231b9.patch";
-+            hash = "sha256-gF4zten+A1kgt2EMXQx77Q6vO+s26ZijgkNAJEZ+aUw=";
-+            revert = true;
-+            includes = [
-+              "build/moz.configure/toolchain.configure"
-+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
-+            ];
-+          })
-+        ]
-     ++ extraPatches;
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index c996851021db..d0251d267526 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
-   postPatch = ''
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "152.0.6";
++  version = "153.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "c4d877837d7007fb611c38d49d9b6dd3bc4c5c9ca900b54e722e140ce7ecd0924f69b5cedc7f8c1fe602e7efe1d7159b019de27999e29235cd631821bb13e6b0";
++    sha512 = "a1af5866e1c9a732818123f2f041bfd5993d093e96dd743b583312fb11d2b39d429df750f9ec22ded64b58a209bb1ecabc7aaf73057d7a64c7349e4da043d66d";
+   };
+ 
+   meta = {
