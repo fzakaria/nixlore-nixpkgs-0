@@ -1,44 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/87] tasks: 0.2.4 -> 0.3.1
-Date: Mon, 20 Jul 2026 10:40:35 +0000
-Message-ID: <543801.patch.bedab28006cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/87] python3Packages.alibabacloud-tea-openapi: 0.4.4 -> 0.4.5
+Date: Mon, 20 Jul 2026 10:40:36 +0000
+Message-ID: <543801.patch.4fd3e421a0a6@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/bedab28006cb1de0908f412f534261520195a517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/4fd3e421a0a6442642e98c80566ae4df2b896e08
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tasks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/alibabacloud-tea-openapi/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tasks/package.nix b/pkgs/by-name/ta/tasks/package.nix
-index 110552f449e8..fbbcc20bcc3f 100644
---- a/pkgs/by-name/ta/tasks/package.nix
-+++ b/pkgs/by-name/ta/tasks/package.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+index 2c59b457f730..d4000e6099d1 100644
+--- a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+@@ -12,13 +12,13 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tasks";
--  version = "0.2.4";
-+  version = "0.3.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "alibabacloud-tea-openapi";
+-  version = "0.4.4";
++  version = "0.4.5";
+   pyproject = true;
  
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "cosmic-utils";
-     repo = "tasks";
-     tag = finalAttrs.version;
--    hash = "sha256-u8TYKXFbrF2fseMNGNOBAkgCA53af5gi1PDKS2FIE5I=";
-+    hash = "sha256-gW9e+iYscJgwBdFf7QmYjnydUxrfAuS4VAoVce24eyk=";
+   src = fetchPypi {
+     pname = "alibabacloud_tea_openapi";
+     inherit (finalAttrs) version;
+-    hash = "sha256-GwkXvAPNSUF9pklF6ScxcW1T4uuHB7I19U5Ft0cyIc4=";
++    hash = "sha256-dfofQ2CkbkH1v1+NSRflLvtvZIhYObwTKMNVkGcMl7k=";
    };
  
--  cargoHash = "sha256-96uk8tQgvDbgZTC0ypzWRmWNToCUGnVefPyhI69nxxs=";
-+  cargoHash = "sha256-Ztgdtr91KvS5BssB3Sd6Z9HcZajyLZe7FYbzuF4uNXc=";
- 
-   nativeBuildInputs = [
-     libcosmicAppHook
+   pythonRelaxDeps = [ "cryptography" ];
