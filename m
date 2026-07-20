@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mmengine,mmcv}: pin setuptools at 80 to fix build
-Date: Mon, 20 Jul 2026 10:30:42 +0000
-Message-ID: <543622.r4734116219@nixpkgs.nixlore.dev>
-In-Reply-To: <543622@nixpkgs.nixlore.dev>
-References: <543622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.13.2 -> 4.14.0
+Date: Mon, 20 Jul 2026 10:31:24 +0000
+Message-ID: <543683.r4734120065@nixpkgs.nixlore.dev>
+In-Reply-To: <543683@nixpkgs.nixlore.dev>
+References: <543683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543622#pullrequestreview-4734116219
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543683#pullrequestreview-4734120065
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks
+Even works on darwin, maybe we should add support for it?
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
