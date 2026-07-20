@@ -1,127 +1,141 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.volvooncall: drop
-Date: Mon, 20 Jul 2026 23:54:30 +0000
-Message-ID: <544014.patch.087a32bcd97c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.amqtt: drop
+Date: Mon, 20 Jul 2026 23:54:31 +0000
+Message-ID: <544014.patch.fd874ff11fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <544014@nixpkgs.nixlore.dev>
 References: <544014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544014/commits/087a32bcd97cf5e12674a4089427da9e969da917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544014/commits/fd874ff11fa56270ed7877b2056385681fd7bb89
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The volvooncall integration was removed from Home Assistant in
-https://github.com/home-assistant/core/pull/150725.
+Its only reverse dependency was the now dropped volvooncall.
 ---
- .../python-modules/volvooncall/default.nix    | 73 -------------------
+ .../python-modules/amqtt/default.nix          | 88 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 75 deletions(-)
- delete mode 100644 pkgs/development/python-modules/volvooncall/default.nix
+ 3 files changed, 1 insertion(+), 90 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/amqtt/default.nix
 
-diff --git a/pkgs/development/python-modules/volvooncall/default.nix b/pkgs/development/python-modules/volvooncall/default.nix
+diff --git a/pkgs/development/python-modules/amqtt/default.nix b/pkgs/development/python-modules/amqtt/default.nix
 deleted file mode 100644
-index ccb531b46691..000000000000
---- a/pkgs/development/python-modules/volvooncall/default.nix
+index 47c55501b8b2..000000000000
+--- a/pkgs/development/python-modules/amqtt/default.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
+@@ -1,88 +0,0 @@
 -{
 -  lib,
--  aiohttp,
--  amqtt,
 -  buildPythonPackage,
--  certifi,
 -  docopt,
 -  fetchFromGitHub,
--  fetchpatch,
--  setuptools,
--  geopy,
--  mock,
--  pytest-asyncio_0,
+-  hypothesis,
+-  passlib,
+-  poetry-core,
+-  pytest-logdog,
+-  pytest-asyncio,
 -  pytestCheckHook,
+-  pythonAtLeast,
+-  pyyaml,
+-  setuptools,
+-  transitions,
+-  websockets,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "volvooncall";
--  version = "0.10.4";
+-buildPythonPackage {
+-  pname = "amqtt";
+-  version = "unstable-2022-05-29";
 -  pyproject = true;
 -
--  __structuredAttrs = true;
--
 -  src = fetchFromGitHub {
--    owner = "molobrakos";
--    repo = "volvooncall";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-xr3g93rt3jvxVZrZY7cFh5eBP3k0arsejsgvx8p5EV4=";
+-    owner = "Yakifo";
+-    repo = "amqtt";
+-    rev = "09ac98d39a711dcff0d8f22686916e1c2495144b";
+-    hash = "sha256-8T1XhBSOiArlUQbQ41LsUogDgOurLhf+M8mjIrrAC4s=";
 -  };
 -
--  patches = [
--    # Remove asynctest, https://github.com/molobrakos/volvooncall/pull/92
--    (fetchpatch {
--      name = "remove-asnyc.patch";
--      url = "https://github.com/molobrakos/volvooncall/commit/ef0df403250288c00ed4c600e9dfa79dcba8941e.patch";
--      hash = "sha256-U+hM7vzD9JSEUumvjPSLpVQcc8jAuZHG3/1dQ3wnIcA=";
--    })
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'transitions = "^0.8.0"' 'transitions = "*"' \
+-      --replace 'websockets = ">=9.0,<11.0"' 'websockets = "*"'
+-  '';
+-
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  propagatedBuildInputs = [
+-    docopt
+-    passlib
+-    pyyaml
+-    setuptools
+-    transitions
+-    websockets
 -  ];
 -
--  build-system = [ setuptools ];
--
--  dependencies = [ aiohttp ];
--
--  optional-dependencies = {
--    console = [
--      certifi
--      docopt
--      geopy
--    ];
--    mqtt = [
--      amqtt
--      certifi
--    ];
--  };
--
--  checkInputs = [
--    mock
--    pytest-asyncio_0
+-  nativeCheckInputs = [
+-    hypothesis
+-    pytest-logdog
+-    pytest-asyncio
 -    pytestCheckHook
--  ]
--  ++ finalAttrs.passthru.optional-dependencies.mqtt;
+-  ];
 -
--  pythonImportsCheck = [ "volvooncall" ];
+-  pytestFlags = [ "--asyncio-mode=auto" ];
+-
+-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
+-    # stuck in epoll
+-    "test_publish_qos0"
+-    "test_publish_qos1"
+-    "test_publish_qos1_retry"
+-    "test_publish_qos2"
+-    "test_publish_qos2_retry"
+-    "test_receive_qos0"
+-    "test_receive_qos1"
+-    "test_receive_qos2"
+-    "test_start_stop"
+-  ];
+-
+-  disabledTestPaths = [
+-    # Test are not ported from hbmqtt yet
+-    "tests/test_client.py"
+-  ];
+-
+-  preCheck = ''
+-    # Some tests need amqtt
+-    export PATH=$out/bin:$PATH
+-  '';
+-
+-  pythonImportsCheck = [ "amqtt" ];
 -
 -  meta = {
--    description = "Retrieve information from the Volvo On Call web service";
--    homepage = "https://github.com/molobrakos/volvooncall";
--    changelog = "https://github.com/molobrakos/volvooncall/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.unlicense;
--    mainProgram = "voc";
--    maintainers = with lib.maintainers; [ dotlambda ];
+-    description = "Python MQTT client and broker implementation";
+-    homepage = "https://amqtt.readthedocs.io/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 7d0e9ff77f4e..9ee784fb8f48 100644
+index 9ee784fb8f48..c249ebe6676a 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -693,6 +693,7 @@ mapAliases {
-   vega_datasets = throw "'vega_datasets' has been renamed to/replaced by 'vega-datasets'"; # Converted to throw 2025-10-29
-   ViennaRNA = throw "'ViennaRNA' has been renamed to/replaced by 'viennarna'"; # Converted to throw 2025-10-29
-   vncdo = vncdotool; # Added 2026-06-30
-+  volvooncall = "'volvooncall' was removed because Home Assistant dropped the integration"; # added 2026-07-20
-   vulcan-api = throw "vulcan-api has been removed. Their API has changed and they don't allow access from unofficial software anymore."; # added 2025-09-05
-   vxi11 = throw "'vxi11' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-27
-   Wand = throw "'Wand' has been renamed to/replaced by 'wand'"; # Converted to throw 2025-10-29
+@@ -86,6 +86,7 @@ mapAliases {
+   amazon-kclpy = throw "amazon-kclpy has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-03
+   amazon_kclpy = throw "'amazon_kclpy' has been renamed to/replaced by 'amazon-kclpy'"; # Converted to throw 2025-10-29
+   amqplib = throw "amqplib has been removed as it was unmaintained upstream"; # Added 2025-11-22
++  amqtt = throw "'amqtt' has been removed because it was broken and no longer used"; # added 2026-07-20
+   ancp-bids = ancpbids; # added 2026-06-18
+   ansible-vault-rw = ansible-vault; # Added 2026-07-10
+   ansiconv = throw "ansiconv has been removed because it was archived upstream"; # Added 2026-01-14
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29c261149fc0..9e6ceff67d06 100644
+index 9e6ceff67d06..7fb92973a610 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21863,8 +21863,6 @@ self: super: with self; {
+@@ -1067,8 +1067,6 @@ self: super: with self; {
  
-   volvocarsapi = callPackage ../development/python-modules/volvocarsapi { };
+   amqp = callPackage ../development/python-modules/amqp { };
  
--  volvooncall = callPackage ../development/python-modules/volvooncall { };
+-  amqtt = callPackage ../development/python-modules/amqtt { };
 -
-   vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { };
+   amshan = callPackage ../development/python-modules/amshan { };
  
-   vpk = callPackage ../development/python-modules/vpk { };
+   anchor-kr = callPackage ../development/python-modules/anchor-kr { };
