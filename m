@@ -1,47 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
-Date: Mon, 20 Jul 2026 19:25:38 +0000
-Message-ID: <529621.rc3616962442@nixpkgs.nixlore.dev>
-In-Reply-To: <529621.rc3508195326@nixpkgs.nixlore.dev>
-References: <529621@nixpkgs.nixlore.dev> <529621.rc3508195326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ihm: 2.10 -> 2.13
+Date: Mon, 20 Jul 2026 23:59:16 +0000
+Message-ID: <529766.c5028576141@nixpkgs.nixlore.dev>
+In-Reply-To: <529766@nixpkgs.nixlore.dev>
+References: <529766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#discussion_r3616962442
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529766#issuecomment-5028576141
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-> @@ -0,0 +1,476 @@
-> [...]
-> +                    and nothing else.
-> +
-> +                 5. Rename `${options.tokenFile}' to `${options.secrets}.server.connections.default.token_url'.
-> +              '')
-> +            ];
-> +
-> +            config = {
-> +              assertions = [
-
-Sure, why not. Implemented in latest force-push:
-
-```diff
-diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-index aa270dfc6806..83632285476c 100644
---- a/nixos/modules/services/continuous-integration/forgejo-runner.nix
-+++ b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-@@ -150,6 +150,12 @@ in
-                     `${options.runtimes.podman}' to dismiss this assertion.
-                   '';
-                 }
-+                {
-+                  assertion = config.settings.server.connections != { };
-+                  message = ''
-+                    The option `${options.settings}.server.connections' requires at least one connection.
-+                  '';
-+                }
-               ]
-               ++ (foldlAttrs (
-                 assertions: _: connection:
+```
+FAILED test/test_dumper.py::Tests::test_chem_comp_dumper - AssertionError: "#\nl[173 chars]89.093 'CCD Core'\nC1 non-polymer C1 . . 'C...
+FAILED test/test_dumper.py::Tests::test_custom_template_unused - AssertionError: "#\nl[1392 chars]XXX 0.000 1.000 2.000 0.500 9 2.000 1.000\...
+FAILED test/test_examples.py::Tests::test_mkmodbase_example - AssertionError: 454 != 451
+================= 3 failed, 118 passed, 3 deselected in 1.12s ==================
 ```
