@@ -1,75 +1,102 @@
-From: "ppdms" <ppdms@users.noreply.github.com>
+From: "Vasileios Papadimas" <papadimas@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ld64: fix undefined behavior in fixup iterators
-Date: Mon, 20 Jul 2026 09:58:02 +0000
-Message-ID: <543790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ld64: fix undefined behavior in fixup iterators
+Date: Mon, 20 Jul 2026 09:58:03 +0000
+Message-ID: <543790.patch.c9ee08b2aba7@nixpkgs.nixlore.dev>
+In-Reply-To: <543790@nixpkgs.nixlore.dev>
+References: <543790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543790/commits/c9ee08b2aba78bd7d240350084e2724bb4ae33b2
 X-GitHub-Login: ppdms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ld64` implements several `fixupsBegin()`/`fixupsEnd()` methods using
-`&_fixups[0]` and `&_fixups[_fixups.size()]`. Both expressions can evaluate
-out-of-bounds vector subscripts. With Clang 21, an affected `fixupsEnd()` is
-compiled to an intentional `brk #1`.
+Several synthesized atom implementations form iterator ranges by taking the address of vector elements at index zero and size. Those expressions are undefined for empty vectors or one-past-the-end, and Clang 21 can compile fixupsEnd() into a trap.
 
-This was observed while building Backrest 1.14.1 with its `tray` build tag on
-`aarch64-darwin`. `ld64` crashed in
-`ld::passes::stubs::Pass::process(ld::Internal&)` while processing synthesized
-Objective-C atoms.
+Use vector::data() to construct the ranges. This fixes an aarch64-darwin linker crash when building Backrest with Objective-C tray support.
 
-Use `vector::data()` to construct the iterator ranges and remove the package
-comment requiring release mode because of this undefined behavior.
-
-## Verification
-
-- `nix build` of the patched `ld64` 957.1 on `aarch64-darwin`
-  - builds successfully
-  - passes the package's self-hosting LTO install check
-- `nix build` of unmodified Backrest 1.14.1 against the patched linker on
-  `aarch64-darwin`
-  - builds with the `tray` tag enabled
-  - passes its package tests and version check
-- `git diff --check`
-
-This PR was prepared with assistance from OpenAI Codex
-(`gpt-5.6-sol high`) for root-cause analysis, patch preparation, and
-verification. I reviewed and understand the submitted changes.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (gpt-5.6-sol high)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543790
-base-commit: ce8a82fb44caf6c885489dfdf3b47752cf9df4b6
+ pkgs/by-name/ld/ld64/package.nix              |  3 +-
+ ...ndefined-behavior-in-fixup-iterators.patch | 50 +++++++++++++++++++
+ 2 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ld/ld64/patches/0022-Fix-undefined-behavior-in-fixup-iterators.patch
+
+diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+index ad2613836ff5..3fe99a8d8e3f 100644
+--- a/pkgs/by-name/ld/ld64/package.nix
++++ b/pkgs/by-name/ld/ld64/package.nix
+@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ./patches/0019-Deduplicate-RPATH-entries.patch
+     ./patches/0020-Remove-private-analytics-APIs.patch
+     ./patches/0021-Support-text-based-stubs-with-compatible-architectur.patch
++    ./patches/0022-Fix-undefined-behavior-in-fixup-iterators.patch
+   ];
+ 
+   prePatch = ''
+@@ -143,8 +144,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontUseCmakeConfigure = true; # CMake is only needed because it’s used by Meson to find LLVM.
+ 
+-  # Note for overrides: ld64 cannot be built as a debug build because of UB in its iteration implementations,
+-  # which trigger libc++ debug assertions due to trying to take the address of the first element of an empty vector.
+   mesonBuildType = "release";
+ 
+   mesonFlags = [
+diff --git a/pkgs/by-name/ld/ld64/patches/0022-Fix-undefined-behavior-in-fixup-iterators.patch b/pkgs/by-name/ld/ld64/patches/0022-Fix-undefined-behavior-in-fixup-iterators.patch
+new file mode 100644
+index 000000000000..d18f0567bc04
+--- /dev/null
++++ b/pkgs/by-name/ld/ld64/patches/0022-Fix-undefined-behavior-in-fixup-iterators.patch
+@@ -0,0 +1,50 @@
++From: Vasileios Papadimas <papadimas@protonmail.com>
++Date: Mon, 20 Jul 2026 12:00:00 +0300
++Subject: [PATCH] Fix undefined behavior in fixup iterators
++
++Taking the address of vector elements at index zero when the vector is
++empty, or at index size for the end iterator, is undefined behavior.
++Recent Clang versions exploit that undefined behavior and emit a trap for
++these implementations, causing ld64 to crash while processing synthesized
++Objective-C atoms.
++
++Use vector::data() to construct the iterator range without indexing outside
++the vector.
++
++Assisted-by: OpenAI Codex (gpt-5.6-sol high)
++---
++ src/ld/passes/dtrace_dof.cpp |  4 ++--
++ src/ld/passes/objc.cpp       | 16 ++++++++--------
++ 2 files changed, 10 insertions(+), 10 deletions(-)
++
++diff --git a/src/ld/passes/dtrace_dof.cpp b/src/ld/passes/dtrace_dof.cpp
++--- a/src/ld/passes/dtrace_dof.cpp
+++++ b/src/ld/passes/dtrace_dof.cpp
++@@ -56,2 +56,2 @@ public:
++-	virtual ld::Fixup::iterator				fixupsBegin() const				{ return &_fixups[0]; }
++-	virtual ld::Fixup::iterator				fixupsEnd() const				{ return &_fixups[_fixups.size()]; }
+++	virtual ld::Fixup::iterator				fixupsBegin() const				{ return const_cast<ld::Fixup*>(_fixups.data()); }
+++	virtual ld::Fixup::iterator				fixupsEnd() const				{ return const_cast<ld::Fixup*>(_fixups.data()) + _fixups.size(); }
++diff --git a/src/ld/passes/objc.cpp b/src/ld/passes/objc.cpp
++--- a/src/ld/passes/objc.cpp
+++++ b/src/ld/passes/objc.cpp
++@@ -251,2 +251,2 @@ public:
++-	virtual ld::Fixup::iterator				fixupsBegin() const	{ return (ld::Fixup*)&_fixups[0]; }
++-	virtual ld::Fixup::iterator				fixupsEnd()	const	{ return (ld::Fixup*)&_fixups[_fixups.size()]; }
+++	virtual ld::Fixup::iterator				fixupsBegin() const	{ return const_cast<ld::Fixup*>(_fixups.data()); }
+++	virtual ld::Fixup::iterator				fixupsEnd()	const	{ return const_cast<ld::Fixup*>(_fixups.data()) + _fixups.size(); }
++@@ -298,2 +298,2 @@ public:
++-	virtual ld::Fixup::iterator				fixupsBegin() const	{ return (ld::Fixup*)&_fixups[0]; }
++-	virtual ld::Fixup::iterator				fixupsEnd()	const	{ return (ld::Fixup*)&_fixups[_fixups.size()]; }
+++	virtual ld::Fixup::iterator				fixupsBegin() const	{ return const_cast<ld::Fixup*>(_fixups.data()); }
+++	virtual ld::Fixup::iterator				fixupsEnd()	const	{ return const_cast<ld::Fixup*>(_fixups.data()) + _fixups.size(); }
++@@ -338,2 +338,2 @@ public:
++-	virtual ld::Fixup::iterator				fixupsBegin() const	{ return (ld::Fixup*)&_fixups[0]; }
++-	virtual ld::Fixup::iterator				fixupsEnd()	const	{ return (ld::Fixup*)&_fixups[_fixups.size()]; }
+++	virtual ld::Fixup::iterator				fixupsBegin() const	{ return const_cast<ld::Fixup*>(_fixups.data()); }
+++	virtual ld::Fixup::iterator				fixupsEnd()	const	{ return const_cast<ld::Fixup*>(_fixups.data()) + _fixups.size(); }
++@@ -382,2 +382,2 @@ public:
++-	virtual ld::Fixup::iterator			fixupsBegin() const	{ return (ld::Fixup*)&_fixups[0]; }
++-	virtual ld::Fixup::iterator			fixupsEnd()	const	{ return (ld::Fixup*)&_fixups[_fixups.size()]; }
+++	virtual ld::Fixup::iterator			fixupsBegin() const	{ return const_cast<ld::Fixup*>(_fixups.data()); }
+++	virtual ld::Fixup::iterator			fixupsEnd()	const	{ return const_cast<ld::Fixup*>(_fixups.data()) + _fixups.size(); }
