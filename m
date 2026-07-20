@@ -1,59 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.android-backup: migrate to pyproject, use tag
-Date: Mon, 20 Jul 2026 18:49:08 +0000
-Message-ID: <543930.c5025954119@nixpkgs.nixlore.dev>
-In-Reply-To: <543930@nixpkgs.nixlore.dev>
-References: <543930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gomuks-desktop: init at 26.07
+Date: Mon, 20 Jul 2026 18:49:27 +0000
+Message-ID: <543940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930#issuecomment-5025954119
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 543930`
-Commit: [`22452819f22889aa980df01f18917c6b5f0cb058`](https://github.com/NixOS/nixpkgs/commit/22452819f22889aa980df01f18917c6b5f0cb058) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22452819f22889aa980df01f18917c6b5f0cb058..pull/543930/head))
-Merge: [`2272f3d3707b9f3bf83cc1dcf693f7359b9a08c0`](https://github.com/NixOS/nixpkgs/commit/2272f3d3707b9f3bf83cc1dcf693f7359b9a08c0)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @bepz (862532)
-Logs: https://github.com/bepz/nixpkgs-review-gha/actions/runs/29769064526/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
-
-- home-assistant-custom-components.xiaomi_miot
-- python313Packages.android-backup
-- python313Packages.python-miio
-- python314Packages.android-backup
-- python314Packages.python-miio
-- tests.home-assistant-components.xiaomi_miio
-
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
-
-- home-assistant-custom-components.xiaomi_miot
-- python313Packages.android-backup
-- python313Packages.python-miio
-- python314Packages.android-backup
-- python314Packages.python-miio
-- tests.home-assistant-components.xiaomi_miio
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
-
-- python313Packages.android-backup
-- python313Packages.python-miio
-- python314Packages.android-backup
-- python314Packages.python-miio
+GitHub: https://github.com/NixOS/nixpkgs/pull/543940
+base-commit: 70e6fbf9578f817dc369c4d9a2f47d9bd5e6f13f
