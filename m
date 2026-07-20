@@ -1,10 +1,12 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.61
-Date: Mon, 20 Jul 2026 19:16:02 +0000
-Message-ID: <543950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-copilot-cli: 1.0.26 -> 1.0.61
+Date: Mon, 20 Jul 2026 19:16:03 +0000
+Message-ID: <543950.patch.f322c396a721@nixpkgs.nixlore.dev>
+In-Reply-To: <543950@nixpkgs.nixlore.dev>
+References: <543950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543950/commits/f322c396a7210356a3b9cbccc9864ad528c06abc
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Fixes #520490, fixes #530877
 
-Replaces #531383, which seems to have stalled; I've taken the latest commit
-there and addressed the outstanding review comment.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: GitHub Copilot (GPT-5.4)
+Co-Authored-By: Copilot <198982749+Copilot@users.noreply.github.com>
+Co-Authored-By: Chaxiraxi <58859587+Chaxiraxi@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543950
-base-commit: c34eb600af9c518ad5e187a3cc6bbc07b873a770
+ pkgs/by-name/gi/github-copilot-cli/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
+index b71c9fd72969..9d6a28b0e490 100644
+--- a/pkgs/by-name/gi/github-copilot-cli/package.nix
++++ b/pkgs/by-name/gi/github-copilot-cli/package.nix
+@@ -15,7 +15,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "github-copilot-cli";
+-  version = "1.0.26";
++  version = "1.0.61";
+ 
+   # GitHub provide platform-specific SEA binaries as well as a "universal"
+   # package.  Use the universal package as it gives us a bit more flexibility
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # about how paths should be set up which don't reliably hold when using Nix.
+   src = fetchurl {
+     url = "https://github.com/github/copilot-cli/releases/download/v${finalAttrs.version}/github-copilot-${finalAttrs.version}.tgz";
+-    hash = "sha256-zNO0clQRfgw6CX9K8NaJXsoOhhNjBfK7KAr0AoL7Oqo=";
++    hash = "sha256-8Lks8lHa5XF9ZrC+fU/9VlzD1W32MbRZ7PZtL5YWLTA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   postInstall = ''
++    # Upstream bundles linuxmusl prebuilds in the universal tarball; they are
++    # not needed on glibc systems and make autoPatchelf fail on musl libc deps.
++    find "$out"/lib/github-copilot-cli -depth -path '*/linuxmusl-*' -exec rm -rf '{}' +
++
+     makeWrapper ${nodejs}/bin/node "$out"/bin/copilot \
+       --add-flag "$out"/lib/github-copilot-cli/index.js \
+       --add-flag --no-auto-update \
+@@ -82,6 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/github/copilot-cli";
+     changelog = "https://github.com/github/copilot-cli/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.unfree;
++    sourceProvenance = with lib.sourceTypes; [
++      binaryNativeCode # including contents of the prebuild directory
++      binaryBytecode # including WASM files
++      obfuscatedCode # including minified JavaScript
++    ];
+     maintainers = with lib.maintainers; [
+       dbreyfogle
+       me-and
