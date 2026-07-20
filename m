@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "eidoom" <eidoom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.26.0 -> 1.27.1
-Date: Mon, 20 Jul 2026 15:36:17 +0000
-Message-ID: <541892.merged.1784561777@nixpkgs.nixlore.dev>
-In-Reply-To: <541892@nixpkgs.nixlore.dev>
-References: <541892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.logbook: add typing-extensions dependency
+Date: Mon, 20 Jul 2026 15:44:09 +0000
+Message-ID: <541884.c5024160760@nixpkgs.nixlore.dev>
+In-Reply-To: <541884@nixpkgs.nixlore.dev>
+References: <541884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541892
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541884#issuecomment-5024160760
+X-GitHub-Login: eidoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5dd6b2d0195288edb35652b7837f5af2ee507b7.
+Hello, I've made the suggested edits, thanks for those. Do you have further feedback?
