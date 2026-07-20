@@ -1,20 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "3j14" <3j14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: add riscv64-linux support
-Date: Mon, 20 Jul 2026 09:24:59 +0000
-Message-ID: <533574.r4733669703@nixpkgs.nixlore.dev>
-In-Reply-To: <533574@nixpkgs.nixlore.dev>
-References: <533574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Mon, 20 Jul 2026 10:11:14 +0000
+Message-ID: <533880.c5021098421@nixpkgs.nixlore.dev>
+In-Reply-To: <533880@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533574#pullrequestreview-4733669703
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#issuecomment-5021098421
+X-GitHub-Login: 3j14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It works and is not invasive.
-I recommend merging together with https://github.com/NixOS/nixpkgs/pull/543396 to reduce the amount of rebuilds.
-
-Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
+@felbinger thanks for your feedback, I applied your suggestions.
