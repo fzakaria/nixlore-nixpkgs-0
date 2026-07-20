@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.2.31 -> 0.2.37
-Date: Mon, 20 Jul 2026 01:44:53 +0000
-Message-ID: <543626.c5018081596@nixpkgs.nixlore.dev>
-In-Reply-To: <543626@nixpkgs.nixlore.dev>
-References: <543626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.4.2 -> 11.4.4
+Date: Mon, 20 Jul 2026 01:49:09 +0000
+Message-ID: <543654.merged.1784512149@nixpkgs.nixlore.dev>
+In-Reply-To: <543654@nixpkgs.nixlore.dev>
+References: <543654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543626#issuecomment-5018081596
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1e11831fb47848816ed654bdf1e0419f271a24dd.
