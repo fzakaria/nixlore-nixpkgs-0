@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/62] Merge staging-next-26.05 into staging-26.05
-Date: Mon, 20 Jul 2026 18:53:13 +0000
-Message-ID: <543944.patch.0360c9bdc087@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/62] libmysofa: 1.3.3 -> 1.3.4
+Date: Mon, 20 Jul 2026 18:53:14 +0000
+Message-ID: <543944.patch.0301fee6c9ce@nixpkgs.nixlore.dev>
 In-Reply-To: <543944@nixpkgs.nixlore.dev>
 References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/0360c9bdc0879d0013e545852fc26d1e12f17d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/0301fee6c9cef55cffbc067b09b7536307080959
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0360c9bdc0879d0013e545852fc26d1e12f17d81 is a merge and has no patch of its own.]
+(cherry picked from commit 0565c966047ffa8a76f9a1baf5b3bdcab037ce7c)
+---
+ pkgs/by-name/li/libmysofa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libmysofa/package.nix b/pkgs/by-name/li/libmysofa/package.nix
+index b32265cc07a7..ae140ada101d 100644
+--- a/pkgs/by-name/li/libmysofa/package.nix
++++ b/pkgs/by-name/li/libmysofa/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libmysofa";
+-  version = "1.3.3";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "hoene";
+     repo = "libmysofa";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-jvib1hGPJEY2w/KjlD7iTtRy1s8LFG+Qhb2d6xdpUyc=";
++    hash = "sha256-gP/RjKzMx8JIYcyiivBGvy3kIdwHMEKY6abssyVUKNQ=";
+   };
+ 
+   outputs = [
