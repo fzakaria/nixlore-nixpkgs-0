@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] _4ti2: adopt
-Date: Mon, 20 Jul 2026 18:41:55 +0000
-Message-ID: <543934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _4ti2: adopt
+Date: Mon, 20 Jul 2026 18:41:56 +0000
+Message-ID: <543934.patch.ef7bdd602ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <543934@nixpkgs.nixlore.dev>
+References: <543934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543934/commits/ef7bdd602ef9189cb478fc8eba11eece67dab85a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543865.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 703ca176991e7001687c96072c3560c917520d4c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543934
-base-commit: fac7ce60fa6781e06cfa2c6dbe83edf8fb9c7232
+ pkgs/by-name/_4/_4ti2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/_4/_4ti2/package.nix b/pkgs/by-name/_4/_4ti2/package.nix
+index 775a034e64e0..f365bab13a44 100644
+--- a/pkgs/by-name/_4/_4ti2/package.nix
++++ b/pkgs/by-name/_4/_4ti2/package.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://4ti2.github.io/";
+     description = "Software package for algebraic, geometric and combinatorial problems on linear spaces";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ coolcuber ];
+     platforms = lib.platforms.all;
+   };
+ })
