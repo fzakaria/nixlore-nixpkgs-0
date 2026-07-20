@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/telemt: init module
-Date: Sun, 19 Jul 2026 23:15:12 +0000
-Message-ID: <504272.rc3611544855@nixpkgs.nixlore.dev>
-In-Reply-To: <504272.rc3258385212@nixpkgs.nixlore.dev>
-References: <504272@nixpkgs.nixlore.dev> <504272.rc3258385212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2rayn: 7.22.2 -> 7.24.1
+Date: Mon, 20 Jul 2026 07:24:08 +0000
+Message-ID: <504246.c5019759493@nixpkgs.nixlore.dev>
+In-Reply-To: <504246@nixpkgs.nixlore.dev>
+References: <504246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504272#discussion_r3611544855
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504246#issuecomment-5019759493
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/telemt/package.nix b/pkgs/by-name/te/telemt/package.nix
-> @@ -3,23 +3,34 @@
->    rustPlatform,
->    fetchFromGitHub,
->  }:
-> -rustPlatform.buildRustPackage rec {
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "telemt";
-> -  version = "3.3.28";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It will do, but it is also not a big deal.
-
-What is a big deal on the other hand is that we have a newer version on master already. Please rebase and that should drop this commit.
+https://discourse.nixos.org/t/outdated-vulnerable-applications-in-the-official-repository/79021/55
