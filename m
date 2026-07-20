@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_tootik:_0.20.2_=E2=86=92_0.23.3?=
-Date: Sat, 18 Jul 2026 16:48:30 +0000
-Message-ID: <526042.merged.1784393310@nixpkgs.nixlore.dev>
-In-Reply-To: <526042@nixpkgs.nixlore.dev>
-References: <526042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] repoconductor, himitsu-bako: init
+Date: Mon, 20 Jul 2026 08:42:36 +0000
+Message-ID: <525584.c5020335402@nixpkgs.nixlore.dev>
+In-Reply-To: <525584@nixpkgs.nixlore.dev>
+References: <525584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525584#issuecomment-5020335402
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9fc83438721e855fc85419fdc88b284d25afec.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7271
