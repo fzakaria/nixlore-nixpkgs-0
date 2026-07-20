@@ -1,27 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: Add administration wrapper
-Date: Mon, 20 Jul 2026 13:04:23 +0000
-Message-ID: <543621.rc3614467746@nixpkgs.nixlore.dev>
-In-Reply-To: <543621.patch.31d40a5345d7@nixpkgs.nixlore.dev>
-References: <543621@nixpkgs.nixlore.dev> <543621.patch.31d40a5345d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Date: Mon, 20 Jul 2026 13:05:09 +0000
+Message-ID: <543561.rc3614472360@nixpkgs.nixlore.dev>
+In-Reply-To: <543561.rc3611611733@nixpkgs.nixlore.dev>
+References: <543561@nixpkgs.nixlore.dev> <543561.rc3611611733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543621#discussion_r3614467746
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3614472360
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-> @@ -146,6 +163,36 @@ in
+> diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+> @@ -7,45 +7,67 @@
 > [...]
-> +        __structuredAttrs = true;
+>  
+> -  "nepali-date@biplab" = "nepali-calendar";
+> -  "nepali-calendar-gs-extension@subashghimire.info.np" = "nepali-calendar-2";
+> +  "clipboard-history@Diyar1877" = "clipboard-history";
+> +  "clipboard-history@alexsaveau.dev" = "clipboard-history-2";
 > +
-> +        nativeBuildInputs = [
-> +          makeBinaryWrapper
-> +        ];
-> +
-> +        postBuild = ''
-> +          makeWrapper "${lib.getExe cfg.finalPackage}" "$out/bin/navidrome-service" \
+> +  "clipboard-line-cleaner@epiphanius.github.io" = "clipboard-line-cleaner";
+> +  "clipboard-line-cleaner@example.com" = "clipboard-line-cleaner-2";
 
-We should document how to use this, also I wonder if we should call it `navidrome-cli`? Service here makes me think it's the systemd service. Just a suggestion open to other ideas.
+Hmm, `nix eval -f . gnomeExtensions.clipboard-line-cleaner.extensionUuid` returns `"clipboard-line-cleaner@example.com"` for me on `master`. Maybe the same author uploaded under a new ID? `clipboard-line-cleaner@example.com` is also the one that's present in `extensions.json` on `master`, `clipboard-line-cleaner@epiphanius.github.io` is not.
