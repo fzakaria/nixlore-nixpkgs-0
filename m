@@ -1,97 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/62] graphite2: 1.3.14 -> 1.3.15
-Date: Mon, 20 Jul 2026 18:53:09 +0000
-Message-ID: <543944.patch.c06c8bc716fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/62] Reapply "gawk: 5.4.0 -> 5.4.1"
+Date: Mon, 20 Jul 2026 18:53:10 +0000
+Message-ID: <543944.patch.e92481103ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <543944@nixpkgs.nixlore.dev>
 References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/c06c8bc716fec0b74d6bf98ccac0feefcea94635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/e92481103ed5dc10d1b21876ec1c26e894260220
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/silnrsi/graphite/releases/tag/1.3.15
-(cherry picked from commit 622480b3b0a933d5e80ef1306ae5b97c0e7ad75d)
----
- .../libraries/silgraphite/graphite2.nix       | 32 +++----------------
- 1 file changed, 5 insertions(+), 27 deletions(-)
+This reverts commit 4169bd40634aa5500d0ded4a74a90fed86b3aad9.
 
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index b5ed5a969db7..40ae39918d8c 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   llvmPackages,
--  fetchpatch,
-+  python3,
-   fetchurl,
-   pkg-config,
-   freetype,
-@@ -12,14 +12,14 @@
- }:
+(cherry picked from commit 293df3a7b17e35fb556ffd9f6463cfed0efb056b)
+---
+ pkgs/tools/text/gawk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 2cbdfd2fa593..bb345afdd482 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -25,11 +25,11 @@ assert (doCheck && stdenv.hostPlatform.isLinux) -> glibcLocales != null;
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.3.14";
-+  version = "1.3.15";
-   pname = "graphite2";
+ stdenv.mkDerivation rec {
+   pname = "gawk" + lib.optionalString interactive "-interactive";
+-  version = "5.4.0";
++  version = "5.4.1";
  
    src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/silnrsi/graphite/releases/download/${version}/${pname}-${version}.tgz";
--    sha256 = "1790ajyhk0ax8xxamnrk176gc9gvhadzy78qia4rd8jzm89ir7gr";
-+    hash = "sha256-xryLQlJyRmUpf3ytDFWJcoXGc/m45ts1IqzoM1k/4LE=";
+     url = "mirror://gnu/gawk/gawk-${version}.tar.xz";
+-    hash = "sha256-PdQw8M07RCjGw/avwCG5zTwfjJP3pojcJoykKKkLSsE=";
++    hash = "sha256-B/b3NCt/6+QxP8LCVCrZPWT+IK2HFyABCfEFqCb1/Tc=";
    };
  
-   outputs = [
-@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
-+    (python3.withPackages (ps: [ ps.fonttools ]))
-     cmake
-   ];
-   buildInputs = [
-@@ -40,14 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     }
-   );
- 
--  patches = [
--    # Fix build with gcc15
--    (fetchpatch {
--      url = "https://src.fedoraproject.org/rpms/graphite2/raw/deba28323b0a3b7a3dcfd06df1efc2195b102ed7/f/graphite2-1.3.14-gcc15.patch";
--      hash = "sha256-vkkGkHkcsj1mD3OHCHLWWgpcmFDv8leC4YQm+TsbIUw=";
--    })
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ ./macosx.patch ];
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [ ./macosx.patch ];
-   postPatch = ''
-     # disable broken 'nametabletest' test, fails on gcc-13:
-     #   https://github.com/silnrsi/graphite/pull/74
-@@ -61,22 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # headers are located in the dev output:
-     substituteInPlace CMakeLists.txt \
-       --replace-fail ' ''${CMAKE_INSTALL_PREFIX}/include' " ${placeholder "dev"}/include"
--
--    # Fix the build with CMake 4.
--    #
--    # See: <https://github.com/silnrsi/graphite/issues/98>
--    badCmakeFiles=(
--      CMakeLists.txt
--      src/CMakeLists.txt
--      tests/{bittwiddling,json,sparsetest,utftest}/CMakeLists.txt
--      gr2fonttest/CMakeLists.txt
--    )
--    for file in "''${badCmakeFiles[@]}"; do
--      substituteInPlace "$file" \
--        --replace-fail \
--          'CMAKE_MINIMUM_REQUIRED(VERSION 2.8.0 FATAL_ERROR)' \
--          'CMAKE_MINIMUM_REQUIRED(VERSION 3.10 FATAL_ERROR)'
--    done
-   '';
- 
-   cmakeFlags = lib.optionals static [
+   # When we do build separate interactive version, it makes sense to always include man.
