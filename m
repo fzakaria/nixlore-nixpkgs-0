@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] tzdata: 2026b -> 2026c
-Date: Mon, 20 Jul 2026 09:45:53 +0000
-Message-ID: <542549.merged.1784540753@nixpkgs.nixlore.dev>
-In-Reply-To: <542549@nixpkgs.nixlore.dev>
-References: <542549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: remove fuse
+Date: Mon, 20 Jul 2026 09:54:47 +0000
+Message-ID: <542244.r4733868505@nixpkgs.nixlore.dev>
+In-Reply-To: <542244@nixpkgs.nixlore.dev>
+References: <542244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542549
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542244#pullrequestreview-4733868505
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as a093f993a38c4c64b79ef0927b2e2a51a83b9339.
+Changes requested.
+
+https://github.com/PlakarKorp/plakar/blob/7c63f6b9ff376f02bc9a17abcdb3d2328ea20012/subcommands/mount/fuse/fuse.go#L75
+https://github.com/anacrolix/fuse/blob/9b743fba10ace56c49354230287b69310009d3a7/unmount_linux.go#L10
+
+It still tries to use `fusermount`. Have a look at how https://github.com/NixOS/nixpkgs/pull/527732 fixed it
