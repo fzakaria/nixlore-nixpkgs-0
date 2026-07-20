@@ -1,40 +1,24 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_yaziPlugins.clipboard:_0-unstable-2026-07-14_?= =?utf-8?q?=E2=86=92_0-unstable-2026-07-19?=
-Date: Mon, 20 Jul 2026 18:55:41 +0000
-Message-ID: <543945.patch.4533e25c3357@nixpkgs.nixlore.dev>
-In-Reply-To: <543945@nixpkgs.nixlore.dev>
-References: <543945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rocmPackages.aotriton: disable verbose logs for ninja install
+Date: Mon, 20 Jul 2026 18:55:51 +0000
+Message-ID: <543946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543945/commits/4533e25c3357b7585e506ee37204a5604a7ebe50
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/XYenon/clipboard.yazi/compare/4533c7f1b16196ad32749e35344bdc82a624871b...d4d19ea45836f279c0b99e1d234fe5ce4a154e4b
----
- pkgs/by-name/ya/yazi/plugins/clipboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #543692.
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix b/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
-index 3b4a38a4b0a8..7480109f824c 100644
---- a/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/clipboard/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "clipboard.yazi";
--  version = "0-unstable-2026-07-14";
-+  version = "0-unstable-2026-07-19";
- 
-   src = fetchFromGitHub {
-     owner = "XYenon";
-     repo = "clipboard.yazi";
--    rev = "4533c7f1b16196ad32749e35344bdc82a624871b";
--    hash = "sha256-lThDO1b9iq+N6x/F9fKEWlNPpgJBTfxpY2xjyZF22mM=";
-+    rev = "d4d19ea45836f279c0b99e1d234fe5ce4a154e4b";
-+    hash = "sha256-fawprH1+WysMcERWdCtgWulSHo4Pmu3eLLHbnKwvkIM=";
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543946
+base-commit: abf0a8c4ee9628ec2a8caa34d7533531328ccb3d
