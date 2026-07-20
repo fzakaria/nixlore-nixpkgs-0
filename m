@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kinnrai" <kinnrai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport staging-26.05] gst_all_1.gst-plugins-good: fix GStreamer-SA-2026-0021 and GStreamer-SA-2026-0022
-Date: Mon, 20 Jul 2026 07:13:45 +0000
-Message-ID: <542245.merged.1784531625@nixpkgs.nixlore.dev>
-In-Reply-To: <542245@nixpkgs.nixlore.dev>
-References: <542245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stats: refactor build to data-driven Nix functions
+Date: Mon, 20 Jul 2026 08:57:42 +0000
+Message-ID: <542371.c5020456472@nixpkgs.nixlore.dev>
+In-Reply-To: <542371@nixpkgs.nixlore.dev>
+References: <542371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542245
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542371#issuecomment-5020456472
+X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 43fbe88cf94797fbd0275bfce5a428ac2eae47df.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542371`
+Commit: `8755d789bbc42d60299b2860b7e2089816175816`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stats
