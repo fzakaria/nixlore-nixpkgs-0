@@ -1,10 +1,12 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sleek-grub-theme: unstable-2024-08-11 -> 0-unstable-2025-05-21
-Date: Mon, 20 Jul 2026 11:12:27 +0000
-Message-ID: <543819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sleek-grub-theme: unstable-2024-08-11 -> 0-unstable-2025-05-21
+Date: Mon, 20 Jul 2026 11:12:28 +0000
+Message-ID: <543819.patch.b484fe553ee0@nixpkgs.nixlore.dev>
+In-Reply-To: <543819@nixpkgs.nixlore.dev>
+References: <543819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543819/commits/b484fe553ee068f44da9865c5f2101cd65559457
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 - Conform to the version scheme. (#541820)
 - Upgrade to newest commit, the older version would have been 0-unstable-2024-08-11.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543819
-base-commit: 1b67c7f4a6c7ca5db30b67fbac97b8fa64334a39
+ pkgs/by-name/sl/sleek-grub-theme/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+index e7ae9353fbb4..33db59ef3c61 100644
+--- a/pkgs/by-name/sl/sleek-grub-theme/package.nix
++++ b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+@@ -15,13 +15,13 @@ assert builtins.elem withStyle [
+ 
+ stdenv.mkDerivation {
+   pname = "sleek-grub-theme";
+-  version = "unstable-2024-08-11";
++  version = "0-unstable-2025-05-21";
+ 
+   src = fetchFromGitHub {
+     owner = "sandesh236";
+     repo = "sleek--themes";
+-    rev = "0c47e645ccc2d72aa165e9d994f9d09f58de9f6d";
+-    hash = "sha256-H4s4CSR8DaH8RT9w40hkguNNcC0U8gHKS2FLt+FApeA=";
++    rev = "e103aa4cd655be6a38dbab37b1911c6ed9ef7765";
++    hash = "sha256-E3DSOZlszBRy2F172L7ZSSsDlkk3n9jGXl4hRWv2WF8=";
+   };
+ 
+   installPhase = ''
