@@ -1,28 +1,50 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Assistant" <Assistant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
-Date: Mon, 20 Jul 2026 15:40:44 +0000
-Message-ID: <543561.rc3615540888@nixpkgs.nixlore.dev>
-In-Reply-To: <543561.rc3613144466@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev> <543561.rc3613144466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncplay: apply TLS fix patch
+Date: Mon, 20 Jul 2026 15:41:57 +0000
+Message-ID: <543895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3615540888
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543895
+X-GitHub-Login: Assistant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -294,7 +303,17 @@ def scrape_extensions_index() -> list[dict[str, Any]]:
->  
->  
->  def fetch_extensions() -> list[dict[str, Any]]:
-> -    raw_extensions = scrape_extensions_index()
-> +    raw_extensions: list[dict[str, Any]] = []
-> +
-> +    try:
-> +        with open("./extension-index.json", "r") as f:
+Applied patch Syncplay/syncplay#775 which fixes incompatibility with newer versions of pyOpenSSL and is not available on a release yet.
+Fixes #543881.
 
-I'm seeing both `.gitignore` and `mktemp` being used a few times, so either should be fine.
+## Things done
 
-Cleaning up probably makes sense to avoid wasted processing when doing an update run and there's still a cached index from a potentially long time ago. Tagging by date would also be an option.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543895
+base-commit: f15235f5ae4ef6201212136e114207f0dd9775ff
