@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/87] lint-staged: 17.0.8 -> 17.1.0
-Date: Mon, 20 Jul 2026 10:39:47 +0000
-Message-ID: <543801.patch.6b70ecd3709c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/87]_nixtamal:_1.9.0_=E2=86=92_1.9.1?=
+Date: Mon, 20 Jul 2026 10:39:48 +0000
+Message-ID: <543801.patch.26d1087172fd@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/6b70ecd3709ce417f98db2eb5b61686c69a92087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/26d1087172fda67057faf85264a07c7198e82a15
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lint-staged/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lint-staged/package.nix b/pkgs/by-name/li/lint-staged/package.nix
-index 7413f841241d..ac777cac76af 100644
---- a/pkgs/by-name/li/lint-staged/package.nix
-+++ b/pkgs/by-name/li/lint-staged/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+index 4e3a206bcb08..057f38aeb3b2 100644
+--- a/pkgs/by-name/ni/nixtamal/package.nix
++++ b/pkgs/by-name/ni/nixtamal/package.nix
+@@ -21,7 +21,7 @@
  
- buildNpmPackage rec {
-   pname = "lint-staged";
--  version = "17.0.8";
-+  version = "17.1.0";
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "nixtamal";
+-  version = "1.9.0";
++  version = "1.9.1";
+   release_year = 2026;
  
-   src = fetchFromGitHub {
-     owner = "lint-staged";
-     repo = "lint-staged";
-     rev = "v${version}";
--    hash = "sha256-xjbEVAZhcMns5daTE68PCX2mib0Lz4HZKwxR1a8/ucU=";
-+    hash = "sha256-Gfrkqrm0CajvZllYMGxDEOCzXZijb3hMTovlvEJuepw=";
+   minimalOCamlVersion = "5.3";
+@@ -30,7 +30,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     url = "https://darcs.toastal.in.th/nixtamal/stable/";
+     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
+     rev = finalAttrs.version;
+-    hash = "sha256-Uybm9zTxIMFq82A4eCayeFCia/uW7HjhIquvO9LTfjE=";
++    hash = "sha256-Fadyi8BbGnQe/r84ZHXtuOEs+aZVwuQ/eTVlqLVN/KE=";
    };
  
--  npmDepsHash = "sha256-y9wEbsPNYAzmvXlaOe7H7E/dRBCbnLhxUtUd+oP9iiQ=";
-+  npmDepsHash = "sha256-615sJZU5ZXfern6CJtG8ILtaldF+A9jirJuFlm9X8wM=";
- 
-   dontNpmBuild = true;
- 
+   nativeBuildInputs = [
