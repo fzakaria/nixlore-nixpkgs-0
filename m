@@ -1,15 +1,15 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.7.0 -> 2026.7.1
-Date: Mon, 20 Jul 2026 07:22:28 +0000
-Message-ID: <543604.c5019748526@nixpkgs.nixlore.dev>
-In-Reply-To: <543604@nixpkgs.nixlore.dev>
-References: <543604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sharkiq: 1.5.0 -> 1.5.1
+Date: Mon, 20 Jul 2026 07:22:30 +0000
+Message-ID: <543644.merged.1784532150@nixpkgs.nixlore.dev>
+In-Reply-To: <543644@nixpkgs.nixlore.dev>
+References: <543644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543604#issuecomment-5019748526
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543644
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 27815f527afe5c2f2fd18095b224f0a718d8e7d8.
