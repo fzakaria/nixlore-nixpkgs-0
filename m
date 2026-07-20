@@ -1,36 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.extract-msg: 0.55.0 -> 0.56.0
-Date: Mon, 20 Jul 2026 07:52:12 +0000
-Message-ID: <543733.c5019952507@nixpkgs.nixlore.dev>
-In-Reply-To: <543733@nixpkgs.nixlore.dev>
-References: <543733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] freetube: 0.24.1 -> 0.25.0
+Date: Mon, 20 Jul 2026 07:52:20 +0000
+Message-ID: <543751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543733#issuecomment-5019952507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543751
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #542837.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 543733`
-Commit: `bfabe8c8fa8a0c0c7229dfc885a1681eba4997f2`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- parsedmarc (python314Packages.parsedmarc)
-- python313Packages.extract-msg
-- python313Packages.mail-parser
-- python313Packages.mailsuite
-- python313Packages.parsedmarc
-- python313Packages.pymisp
-- python314Packages.extract-msg
-- python314Packages.mail-parser
-- python314Packages.mailsuite
-- python314Packages.pymisp
+GitHub: https://github.com/NixOS/nixpkgs/pull/543751
+base-commit: 5619fdd19f86f108cf619f8df3ed14aa41a6e475
