@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "TwoUnderscorez" <TwoUnderscorez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mfcj4540dw driver
-Date: Sun, 19 Jul 2026 12:31:16 +0000
-Message-ID: <483119.rc3610551309@nixpkgs.nixlore.dev>
-In-Reply-To: <483119.patch.dff6df4a8e03@nixpkgs.nixlore.dev>
-References: <483119@nixpkgs.nixlore.dev> <483119.patch.dff6df4a8e03@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 18:23:09 +0000
+Message-ID: <483119.rc3616593636@nixpkgs.nixlore.dev>
+In-Reply-To: <483119.rc3610538009@nixpkgs.nixlore.dev>
+References: <483119@nixpkgs.nixlore.dev> <483119.rc3610538009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3610551309
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3616593636
+X-GitHub-Login: TwoUnderscorez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,20 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/mf/mfcj4540dw/package.nix b/pkgs/by-name/mf/mfcj4540dw/package.nix
 > @@ -0,0 +1,156 @@
 > [...]
+> +      --replace-fail "BR_PRT_PATH =~ " "BR_PRT_PATH = \"$out/${PRINTERS_DIR}/${MODEL}\"; #"\
+> +      --replace-fail "my \$BRCONV=" "my \$BRCONV=\"$out/${LPDDIR}/br${MODEL}filter\"; #"\
+> +      --replace-fail "\$PAPERINF=" "\$PAPERINF=\"$out/${INFDIR}/paperinfij2\" ;#"\
+> +      --replace-fail "\$IMAGABLE=" "\$IMAGABLE=\"$out/${INFDIR}/ImagingArea\" ;#"
 > +
-> +  meta = {
-> +    description = "Brother MFC-J4540DW driver";
-> +    downloadPage = "https://www.brother.com.au/en/support/mfc-j4540dw/downloads";
-> +    homepage = "http://www.brother.com/";
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    license = with lib.licenses; unfree;
-> +    maintainers = with lib.maintainers; [ TwoUnderscorez ];
+> +    # Patching hard-coded paths in binary ELFs
+> +    perl -pi -e 's|/opt/brother/Printers/|lopt/brother/Printers/|g' ${LPDDIR}/${ARCH}/br${MODEL}filter
+> +    perl -pi -e 's|/opt/brother/Printers/|lopt/brother/Printers/|g' ${LPDDIR}/${ARCH}/brprintconf_${MODEL}
 
-Shorter & simpler:
+@l0b0 Please note that I'm patching binary ELFs  here, and as far as I understand, using `sed` for that is a bad practice since `sed` is intended to be used with text files. There are many cases over the internet of users documenting their problems with  using `sed` on binary files, [here](https://unix.stackexchange.com/questions/346291/editing-binary-streams-containing-x00-bytes) is one of them.
 
-
-```suggestion
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    license = lib.licenses.unfree;
-    maintainers = [ lib.maintainers.TwoUnderscorez ];
-```
+I did a quick check and it seems like the `sed` on my computer correctly patches the string (probably because it's GNU `sed` ) but I don't think we should take that risk, let me know what you think.
