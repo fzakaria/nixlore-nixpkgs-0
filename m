@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Feature Request: NixOS test `testScript` in a separate file
-Date: Mon, 20 Jul 2026 09:31:25 +0000
-Message-ID: <537565.c5020760359@nixpkgs.nixlore.dev>
-In-Reply-To: <537565@nixpkgs.nixlore.dev>
-References: <537565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.30.0 -> 4.31.0
+Date: Mon, 20 Jul 2026 09:33:04 +0000
+Message-ID: <538035.c5020774711@nixpkgs.nixlore.dev>
+In-Reply-To: <538035@nixpkgs.nixlore.dev>
+References: <538035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537565#issuecomment-5020760359
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538035#issuecomment-5020774711
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you are right.  `builtins.readFile` allows moving the currently injected body into a `.py`  file, but it does not make it to a importable, or typecheck-able python module. So my suggestion does not cover that part of your request. Thanks for clarifying.
+@i-love-lean let's do that!
