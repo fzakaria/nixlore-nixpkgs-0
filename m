@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.android-backup: migrate to pyproject, use tag
-Date: Mon, 20 Jul 2026 20:37:05 +0000
-Message-ID: <543930.rc3617386031@nixpkgs.nixlore.dev>
-In-Reply-To: <543930.rc3617181872@nixpkgs.nixlore.dev>
-References: <543930@nixpkgs.nixlore.dev> <543930.rc3617181872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prst: 13.3 -> 14.0
+Date: Mon, 20 Jul 2026 20:45:50 +0000
+Message-ID: <543962.c5027113241@nixpkgs.nixlore.dev>
+In-Reply-To: <543962@nixpkgs.nixlore.dev>
+References: <543962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930#discussion_r3617386031
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543962#issuecomment-5027113241
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/android-backup/default.nix b/pkgs/development/python-modules/android-backup/default.nix
-
-Why not `enabledTestPaths = [ "android_backup/tests" ]`?
+@NixOS/nixpkgs-merge-bot merge
