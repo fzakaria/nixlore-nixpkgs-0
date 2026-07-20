@@ -1,15 +1,18 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kontainer: 1.4.1 -> 1.5.0
-Date: Mon, 20 Jul 2026 19:13:42 +0000
-Message-ID: <543870.c5026170130@nixpkgs.nixlore.dev>
-In-Reply-To: <543870@nixpkgs.nixlore.dev>
-References: <543870@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: trurl
+Date: Mon, 20 Jul 2026 19:14:22 +0000
+Message-ID: <543817.c5026176375@nixpkgs.nixlore.dev>
+In-Reply-To: <543817@nixpkgs.nixlore.dev>
+References: <543817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543870#issuecomment-5026170130
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543817#issuecomment-5026176375
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bisected to this commit on master: https://github.com/NixOS/nixpkgs/commit/940ca9b84b0a7b066ee8179dce01fbe03367ab46
+https://github.com/NixOS/nixpkgs/pull/534906
+
+aka it broke when curl was updated
