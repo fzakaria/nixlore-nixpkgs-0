@@ -1,80 +1,29 @@
-From: "Alberto Barradas" <abcsds@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-swap: init at 0.22.0
-Date: Mon, 20 Jul 2026 12:39:58 +0000
-Message-ID: <543837.patch.37e82f09f865@nixpkgs.nixlore.dev>
-In-Reply-To: <543837@nixpkgs.nixlore.dev>
-References: <543837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Date: Mon, 20 Jul 2026 12:40:12 +0000
+Message-ID: <543561.r4731709066@nixpkgs.nixlore.dev>
+In-Reply-To: <543561@nixpkgs.nixlore.dev>
+References: <543561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543837/commits/37e82f09f865851c1277ba673682ad2966f21d69
-X-GitHub-Login: abcsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#pullrequestreview-4731709066
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/realiti4/claude-swap
-Multi-account switcher for Claude Code with automatic rate-limit
-rotation, a usage dashboard, and parallel per-account sessions.
+Changes requested.
 
-Assisted-by: Claude Code (Claude Opus 4.8)
----
- pkgs/by-name/cl/claude-swap/package.nix | 50 +++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/cl/claude-swap/package.nix
+Thanks for your work on this!
 
-diff --git a/pkgs/by-name/cl/claude-swap/package.nix b/pkgs/by-name/cl/claude-swap/package.nix
-new file mode 100644
-index 000000000000..f3e4d7dd9b81
---- /dev/null
-+++ b/pkgs/by-name/cl/claude-swap/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "claude-swap";
-+  version = "0.22.0";
-+  disabled = python3Packages.pythonOlder "3.12";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "realiti4";
-+    repo = "claude-swap";
-+    tag = "v${version}";
-+    hash = "sha256-jRiICzOXSiLRxM24NEj+RCqzcDgCsLtLEc6Ge+1UpPQ=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    keyring
-+    textual
-+    truststore
-+  ];
-+
-+  pythonImportsCheck = [ "claude_swap" ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Switch between multiple Claude Code accounts, with automatic rate-limit rotation, usage dashboard, and parallel sessions";
-+    homepage = "https://github.com/realiti4/claude-swap";
-+    changelog = "https://github.com/realiti4/claude-swap/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "cswap";
-+    maintainers = [ lib.maintainers.abcsds ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+It took a while to review the full diff and test everything, but I think I have a good handle on the changes now. :)
+
+The only thing that's currently blocking imo is `nixosTests.gnome-extensions` failing. This line seems to be a culprit, at least for me locally (it's probably racy):
+
+https://github.com/NixOS/nixpkgs/blob/843cc709e90f5803e561b69a785ce14700af8fff/nixos/tests/gnome-extensions.nix#L149
+
+The first condition never fires because `getState(extension)` returns something like `"  State: ACTIVATING\n"` (see the regex), so we never actually wait if the status is `ACTIVATING`. Changing this condition to `"ACTIVATING" in getState(extension)` fixes a few subtests for me.
+
+But then there's also `system-monitor-next` failing to activate, which also causes `nixosTests.gnome-extensions` to fail (see my review comment on that for details).
+
+FYI, someone also mentioned in https://github.com/NixOS/nixpkgs/pull/531963#issuecomment-5006920871 that `gnomeExtensions.user-themes-x` is currently broken at runtime. In case that's a regression, it would be great to fix that as well.
