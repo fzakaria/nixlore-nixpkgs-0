@@ -1,25 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: build sevenzipjbinding on aarch64-darwin
-Date: Sun, 19 Jul 2026 15:43:58 +0000
-Message-ID: <525313.c5016336641@nixpkgs.nixlore.dev>
-In-Reply-To: <525313@nixpkgs.nixlore.dev>
-References: <525313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 9.2.0389 -> 9.2.0541
+Date: Mon, 20 Jul 2026 05:31:16 +0000
+Message-ID: <525069.c5019086719@nixpkgs.nixlore.dev>
+In-Reply-To: <525069@nixpkgs.nixlore.dev>
+References: <525069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525313#issuecomment-5016336641
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525069#issuecomment-5019086719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was linked in the Nixpkgs Review Requests room on Matrix, but I don't think it was linked by the PR author, so I will leave this comment here as well. I will also not pay this PR any further attention, since it involves LLM usage.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
----
-
-> Disclosure: all commits that are not `ghidra: build sevenzipjbinding on aarch64-darwin` were done with assistance of LLM (GPT-5.5)
-
-I don't think that declaring this in just the PR OP is compliant with the AI policy
-
-https://github.com/NixOS/nixpkgs/blob/4e4b4616e1d6cf7204a4a1117304b402591e9359/CONTRIBUTING.md#transparency
-
-> In the case of LLM‐based AI tooling used for commits, this **must** be in the form of an `Assisted-by:` Git commit trailer, including at least the tool name and the primary model name and version used for the contribution.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-525069-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-525069-to-staging-26.05
+git switch --create backport-525069-to-staging-26.05
+git cherry-pick -x fea17e2a81c81a3a8141d23f4dc306d246db9487
+```
