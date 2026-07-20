@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.9.3 -> 4.9.4
-Date: Mon, 20 Jul 2026 23:55:39 +0000
-Message-ID: <543980.c5028540117@nixpkgs.nixlore.dev>
-In-Reply-To: <543980@nixpkgs.nixlore.dev>
-References: <543980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.{automerge,libipldr}: fix build
+Date: Mon, 20 Jul 2026 23:56:41 +0000
+Message-ID: <543970.merged.1784591801@nixpkgs.nixlore.dev>
+In-Reply-To: <543970@nixpkgs.nixlore.dev>
+References: <543970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543980#issuecomment-5028540117
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543970
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> relay: fix authentication bypass with the "plain" password hash algorithm ([GHSA-68ff-gq39-pqjm](https://github.com/weechat/weechat/security/advisories/GHSA-68ff-gq39-pqjm))
+Merged into r-updates as 0f1d77edd2753788a89d7b8051b83529ede1a24e.
