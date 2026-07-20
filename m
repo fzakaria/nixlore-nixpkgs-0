@@ -1,15 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osqp-eigen: 0.11.0 -> 0.11.1
-Date: Mon, 20 Jul 2026 06:56:48 +0000
-Message-ID: <543393.c5019567168@nixpkgs.nixlore.dev>
-In-Reply-To: <543393@nixpkgs.nixlore.dev>
-References: <543393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.50 -> 0.3.51
+Date: Mon, 20 Jul 2026 07:04:27 +0000
+Message-ID: <543548.r4732752270@nixpkgs.nixlore.dev>
+In-Reply-To: <543548@nixpkgs.nixlore.dev>
+References: <543548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543393#issuecomment-5019567168
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543548#pullrequestreview-4732752270
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
