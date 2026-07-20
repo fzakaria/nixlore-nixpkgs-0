@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.melange:_7.0?= =?utf-8?q?.0_=E2=86=92_7.0.1?=
-Date: Mon, 20 Jul 2026 04:17:42 +0000
-Message-ID: <543699@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.melange:_7.0.0_=E2=86=92_7.0.1?=
+Date: Mon, 20 Jul 2026 04:17:43 +0000
+Message-ID: <543699.patch.318296b916f3@nixpkgs.nixlore.dev>
+In-Reply-To: <543699@nixpkgs.nixlore.dev>
+References: <543699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543699/commits/318296b916f35ec52ba7a358259bec09f2674468
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541366.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 161281cef79a51e06b3713f9a55109697adfc763)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543699
-base-commit: fca2dbd4c00c3063235e56bb91758e24fc67b7b8
+ pkgs/development/tools/ocaml/melange/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
+index ded48ecac77b..72bfbb821953 100644
+--- a/pkgs/development/tools/ocaml/melange/default.nix
++++ b/pkgs/development/tools/ocaml/melange/default.nix
+@@ -23,18 +23,18 @@ let
+   versionHash =
+     if lib.versionAtLeast ocaml.version "5.5" then
+       {
+-        version = "7.0.0-55";
+-        hash = "sha256:f71d2910599c230506efe01f43e02d16d4468fdaea34b537e9e3dfd7383cdf56";
++        version = "7.0.1-55";
++        hash = "sha256:8377c0860da82528ebde16a0133f270c1a03de35036bd44bbd8cfb87070a7afb";
+       }
+     else if lib.versionAtLeast ocaml.version "5.4" then
+       {
+-        version = "7.0.0-54";
+-        hash = "sha256:cb78172b329c1a0a1c120801d2b915c03c83d2027014ba88416e7cafc1251a7c";
++        version = "7.0.1-54";
++        hash = "sha256:49bf9d3dd10d0d7f58abe6755a40c246d36b5fbf6b5e189f2c634c47a9de7f33";
+       }
+     else if lib.versionAtLeast ocaml.version "5.3" then
+       {
+-        version = "7.0.0-53";
+-        hash = "sha256:2b3d94a770d1ce7d9cf43a83c1e61e176b0a13b7472c166bb6856121b5bd6e64";
++        version = "7.0.1-53";
++        hash = "sha256:25177453269467832be7b6416f1104132265a3309b9098e6b5185b9c0df05150";
+       }
+     else if lib.versionAtLeast ocaml.version "5.2" then
+       {
