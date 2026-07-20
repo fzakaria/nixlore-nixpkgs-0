@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsolv: 0.7.37 -> 0.7.39
-Date: Mon, 20 Jul 2026 18:36:12 +0000
-Message-ID: <543929.reopened.1784572572@nixpkgs.nixlore.dev>
-In-Reply-To: <543929@nixpkgs.nixlore.dev>
-References: <543929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _4ti2: adopt
+Date: Mon, 20 Jul 2026 18:41:18 +0000
+Message-ID: <543865.merged.1784572878@nixpkgs.nixlore.dev>
+In-Reply-To: <543865@nixpkgs.nixlore.dev>
+References: <543865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543929
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543865
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as fd1b98b13e4db93a0c819dae3ad3b64e1896735c.
