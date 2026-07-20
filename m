@@ -1,41 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/62] xvfb: 21.1.23 -> 21.1.24, drop rebuild avoidance
-Date: Mon, 20 Jul 2026 18:53:07 +0000
-Message-ID: <543944.patch.dff953e92f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/62] Merge staging-next-26.05 into staging-26.05
+Date: Mon, 20 Jul 2026 18:53:08 +0000
+Message-ID: <543944.patch.45b12490ad1d@nixpkgs.nixlore.dev>
 In-Reply-To: <543944@nixpkgs.nixlore.dev>
 References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/dff953e92f37bb8d1b2e92ace5edc2c74c90181b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/45b12490ad1d73b6e6428c87366808946712cb56
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-announcement: https://lists.x.org/archives/xorg-announce/2026-July/003718.html
-advisory: https://lists.x.org/archives/xorg-announce/2026-July/003716.html
-(cherry picked from commit d14289b44548ffacf8503650acd977a307cb2c6d)
----
- pkgs/by-name/xv/xvfb/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index 17cc2e9418ca..934fade5a795 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -38,14 +38,7 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xvfb";
- 
--  # TODO: commented out for rebuild avoidance after xorg-server update. revert
--  # on staging.
--  # inherit (xorg-server) src version;
--  version = "21.1.23";
--  src = fetchurl {
--    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
--    hash = "sha256-45gy5WF9ra8HL9+fDhnl0uHCoTYHrCgLrBq6n4/hRjQ=";
--  };
-+  inherit (xorg-server) src version;
- 
-   strictDeps = true;
- 
+[nixlore: commit 45b12490ad1d73b6e6428c87366808946712cb56 is a merge and has no patch of its own.]
