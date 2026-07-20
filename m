@@ -1,17 +1,27 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.31.0 -> 0.31.1
-Date: Mon, 20 Jul 2026 09:45:27 +0000
-Message-ID: <543766.r4733806052@nixpkgs.nixlore.dev>
-In-Reply-To: <543766@nixpkgs.nixlore.dev>
-References: <543766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-xt: enable aarch64-linux build
+Date: Mon, 20 Jul 2026 09:46:26 +0000
+Message-ID: <543782.c5020886956@nixpkgs.nixlore.dev>
+In-Reply-To: <543782@nixpkgs.nixlore.dev>
+References: <543782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543766#pullrequestreview-4733806052
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543782#issuecomment-5020886956
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543782`
+Commit: `819dca268d4811620d6a9a75c54bbb970dba20c2`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- surge-xt
