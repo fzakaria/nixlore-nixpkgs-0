@@ -1,19 +1,43 @@
-From: "carterworks" <carterworks@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave: app bundle cannot access its profile when launched through LaunchServices on macOS 27
-Date: Mon, 20 Jul 2026 16:31:47 +0000
-Message-ID: <541861.c5024621661@nixpkgs.nixlore.dev>
-In-Reply-To: <541861@nixpkgs.nixlore.dev>
-References: <541861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-07-15
+Date: Mon, 20 Jul 2026 16:40:59 +0000
+Message-ID: <541843.c5024708726@nixpkgs.nixlore.dev>
+In-Reply-To: <541843@nixpkgs.nixlore.dev>
+References: <541843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541861#issuecomment-5024621661
-X-GitHub-Login: carterworks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541843#issuecomment-5024708726
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@carterworks](https://github.com/carterworks) do you also not see an option in Settings to enable the app for Data management?
+Fine! Only one package failed
+error: Cannot build '/nix/store/nj2maaqyl4xy2s5z0bp5c2f0rkx0b0lx-python3.14-libvirt-12.4.0.drv'.
+```
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: libvirt
+Running phase: pythonMetadataCheckPhase
+@nix { "action": "setPhase", "phase": "pythonMetadataCheckPhase" }
+Executing pythonMetadataCheckPhase
+Traceback (most recent call last):
+  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 407, in from_name
+    return next(iter(cls.discover(name=name)))
+StopIteration
 
-https://github.com/user-attachments/assets/c842151a-81af-4520-b5a4-2f2d47cea028
+During handling of the above exception, another exception occurred:
 
-It doesn't look like macOS 27 has a "Privacy & Security > Data Management" setting. Brave is enabled for Full Disk Access though.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from importlib.metadata import version; import sys; print(version(sys.argv[1]))
+                                                              ~~~~~~~^^^^^^^^^^^^^
+  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 987, in version
+    return distribution(distribution_name).version
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 960, in distribution
+    return Distribution.from_name(distribution_name)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 409, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for libvirt
+```
