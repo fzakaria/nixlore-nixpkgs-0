@@ -1,41 +1,34 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: 4.7.1 -> 4.7.2
-Date: Mon, 20 Jul 2026 18:31:02 +0000
-Message-ID: <543933.patch.e212d6cda732@nixpkgs.nixlore.dev>
-In-Reply-To: <543933@nixpkgs.nixlore.dev>
-References: <543933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusee-nano: fix version scheme
+Date: Mon, 20 Jul 2026 18:33:13 +0000
+Message-ID: <543810.rc3616651164@nixpkgs.nixlore.dev>
+In-Reply-To: <543810.rc3614412344@nixpkgs.nixlore.dev>
+References: <543810@nixpkgs.nixlore.dev> <543810.rc3614412344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543933/commits/e212d6cda732ce51704243a3a62366a5767f88dd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543810#discussion_r3616651164
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes: https://libtiff.gitlab.io/libtiff/releases/v4.7.2.html
-diff: https://gitlab.com/libtiff/libtiff/-/compare/v4.7.1...v4.7.2
-(cherry picked from commit 3259398327131f38738e0971c8eca677f2df24de)
----
- pkgs/by-name/li/libtiff/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fu/fusee-nano/package.nix b/pkgs/by-name/fu/fusee-nano/package.nix
+> @@ -7,7 +7,7 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "fusee-nano";
+> -  version = "unstable-2023-05-17";
+> +  version = "0.5.3-unstable-2023-05-17";
 
-diff --git a/pkgs/by-name/li/libtiff/package.nix b/pkgs/by-name/li/libtiff/package.nix
-index 3b6ba2345148..ed35ef461bf8 100644
---- a/pkgs/by-name/li/libtiff/package.nix
-+++ b/pkgs/by-name/li/libtiff/package.nix
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libtiff";
--  version = "4.7.1";
-+  version = "4.7.2";
- 
-   src = fetchFromGitLab {
-     owner = "libtiff";
-     repo = "libtiff";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UiC6s86i7UavW86EKm74oPVlEacvoKmwW7KETjpnNaI=";
-+    hash = "sha256-60Lpg5WRfWMzlOoOUA+C6KLlYIZ+3BjXidOVqv4M2GA=";
-   };
- 
-   patches = [
+I wrote this cursed piece of code, in case you want to test it for other repos:
+```
+(
+git clone https://github.com/DavidBuchanan314/fusee-nano
+cd fusee-nano
+date -u -d"@$(git rev-list -1 --no-commit-header --format=%ct 2979d34f470d02f34594d8d59be1f5c7bf4bf73f)" "+%F" >&6
+cd ..
+rm -rf fusee-nano
+) 6>&1 1>/dev/null 2>/dev/null
+```
+
+The important function is mostly `git rev-list -1 --no-commit-header --format=%ct $commit_reference`, and then using `date -u -d@$timestamp +%F`.
