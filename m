@@ -1,41 +1,51 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] materialgram: 6.7.7.1 -> 7.0.5.1
-Date: Mon, 20 Jul 2026 18:14:10 +0000
-Message-ID: <543925.patch.7d6c77731baa@nixpkgs.nixlore.dev>
-In-Reply-To: <543925@nixpkgs.nixlore.dev>
-References: <543925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knot-dns: 3.5.5 -> 3.5.6
+Date: Mon, 20 Jul 2026 18:15:34 +0000
+Message-ID: <543926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925/commits/7d6c77731baabde79f6bc40db26947cf59a2655d
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543926
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kukuruzka165/materialgram/compare/v6.7.7.1...v7.0.5.1
+This is a bug-fix release with a security fix for ACL evaluation.
+https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.5.6
+https://lists.nic.cz/hyperkitty/list/knot-dns-users@lists.nic.cz/thread/ONBP3THCXE2QJBOHLM7U2OUR6BIHML7J/
 
-Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v7.0.5.1
-(cherry picked from commit 6c35b72eb621b3d4cb068f866fb82e560c50f06a)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ma/materialgram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
-index d63199543aac..36642598b45d 100644
---- a/pkgs/by-name/ma/materialgram/package.nix
-+++ b/pkgs/by-name/ma/materialgram/package.nix
-@@ -11,12 +11,12 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "materialgram-unwrapped";
--      version = "6.7.7.1";
-+      version = "7.0.5.1";
- 
-       src = fetchFromGitHub {
-         owner = "kukuruzka165";
-         repo = "materialgram";
--        hash = "sha256-Cy0ooQZOhfE+QBaRDblKXhmqYsKJ0TfeHsfJaVLVn8o=";
-+        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
-         tag = "v${finalAttrs.version}";
-         fetchSubmodules = true;
-       };
+GitHub: https://github.com/NixOS/nixpkgs/pull/543926
+base-commit: c548746b28701eac98c76f2ad2661efcac061775
