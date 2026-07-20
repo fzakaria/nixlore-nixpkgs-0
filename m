@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-normalize: use pythonRelaxDeps
-Date: Mon, 20 Jul 2026 07:17:12 +0000
-Message-ID: <543693.merged.1784531832@nixpkgs.nixlore.dev>
-In-Reply-To: <543693@nixpkgs.nixlore.dev>
-References: <543693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.7.0 -> 2026.7.1
+Date: Mon, 20 Jul 2026 07:22:28 +0000
+Message-ID: <543604.c5019748526@nixpkgs.nixlore.dev>
+In-Reply-To: <543604@nixpkgs.nixlore.dev>
+References: <543604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543693
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543604#issuecomment-5019748526
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ab387da2076a9be9310fc6594aa3f4c35380388.
+@NixOS/nixpkgs-merge-bot merge
