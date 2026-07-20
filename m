@@ -1,27 +1,36 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] yamtrack: init at 0.26.3; nixos/yamtrack: init module; package dependencies
-Date: Thu, 11 Jun 2026 15:37:53 +0000
-Message-ID: <501051.rc3397220606@nixpkgs.nixlore.dev>
-In-Reply-To: <501051.rc3384827127@nixpkgs.nixlore.dev>
-References: <501051@nixpkgs.nixlore.dev> <501051.rc3384827127@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 18:19:17 +0000
+Message-ID: <501051.c5025665838@nixpkgs.nixlore.dev>
+In-Reply-To: <501051@nixpkgs.nixlore.dev>
+References: <501051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501051#discussion_r3397220606
-X-GitHub-Login: dav-wolff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501051#issuecomment-5025665838
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yamtrack/package.nix b/pkgs/by-name/ya/yamtrack/package.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +  installPhase =
-> +    let
-> +      makeWrapper = name: executable: args: ''
-> +        makeWrapper ${executable} $out/bin/${name} \
-> +          --chdir $out/lib/yamtrack \
-> +          --set-default VERSION "v${finalAttrs.version} (nixpkgs)" \
-> +          --add-flags "${args}"
-> +      '';
+## `nixpkgs-review` result
 
-I found this easier as I'm more comfortable with nix code than bash loops.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501051`
+Commit: `991ac08fcfd4f73883139525e429310701b12476`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.django-decorator-include
+- python313Packages.django-select2
+- python314Packages.django-decorator-include
+- python314Packages.django-select2
+- yamtrack
