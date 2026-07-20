@@ -1,47 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openresolv: add changelog url pattern
-Date: Mon, 20 Jul 2026 22:03:03 +0000
-Message-ID: <543990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openresolv: add changelog url pattern
+Date: Mon, 20 Jul 2026 22:03:04 +0000
+Message-ID: <543990.patch.fc4bc79dcb83@nixpkgs.nixlore.dev>
+In-Reply-To: <543990@nixpkgs.nixlore.dev>
+References: <543990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543990/commits/fc4bc79dcb83505409d0fb4904585cfe203e2750
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543990
-base-commit: 14a94467e49564e8842c26044a9f132cacbb5de2
+ pkgs/by-name/op/openresolv/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openresolv/package.nix b/pkgs/by-name/op/openresolv/package.nix
+index b487493675ce..35922bde47ca 100644
+--- a/pkgs/by-name/op/openresolv/package.nix
++++ b/pkgs/by-name/op/openresolv/package.nix
+@@ -13,8 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "NetworkConfiguration";
+     repo = "openresolv";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-I86BHiSI3G4xlYRJC99elHw8RyUd3eHdkV5kiEGRXNE=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-I86BHiSI3G4xlYRJC99elHw8RyUd3eHdkV5kiEGRXNE=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
++    changelog = "https://github.com/NetworkConfiguration/openresolv/releases/tag/${finalAttrs.src.tag}";
+     description = "Program to manage /etc/resolv.conf";
+     mainProgram = "resolvconf";
+     homepage = "https://roy.marples.name/projects/openresolv";
