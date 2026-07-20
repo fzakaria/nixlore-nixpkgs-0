@@ -1,13 +1,13 @@
-From: "TwoUnderscorez" <TwoUnderscorez@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mfcj4540dw driver
-Date: Mon, 20 Jul 2026 18:23:09 +0000
-Message-ID: <483119.rc3616593636@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 18:28:04 +0000
+Message-ID: <483119.rc3616622057@nixpkgs.nixlore.dev>
 In-Reply-To: <483119.rc3610538009@nixpkgs.nixlore.dev>
 References: <483119@nixpkgs.nixlore.dev> <483119.rc3610538009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3616593636
-X-GitHub-Login: TwoUnderscorez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3616622057
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    perl -pi -e 's|/opt/brother/Printers/|lopt/brother/Printers/|g' ${LPDDIR}/${ARCH}/br${MODEL}filter
 > +    perl -pi -e 's|/opt/brother/Printers/|lopt/brother/Printers/|g' ${LPDDIR}/${ARCH}/brprintconf_${MODEL}
 
-@l0b0 Please note that I'm patching binary ELFs  here, and as far as I understand, using `sed` for that is a bad practice since `sed` is intended to be used with text files. There are many cases over the internet of users documenting their problems with  using `sed` on binary files, [here](https://unix.stackexchange.com/questions/346291/editing-binary-streams-containing-x00-bytes) is one of them.
+I'm pretty sure the advice about not using `sed` on binary files also applies to other programs primarily used for text, such as Perl. So I doubt using Perl is any better. Adding Perl also increases the complexity of the build and the size of the build inputs. Unless some Perl + sed expert says otherwise, I'd recommend _not_ using Perl for this.
 
-I did a quick check and it seems like the `sed` on my computer correctly patches the string (probably because it's GNU `sed` ) but I don't think we should take that risk, let me know what you think.
+I don't understand why you think GNU `sed` is special with regards to this issue.
