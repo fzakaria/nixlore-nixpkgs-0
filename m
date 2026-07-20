@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/62] [Backport staging-26.05] cacert: 3.125 -> 3.126 (#543212)
-Date: Mon, 20 Jul 2026 18:53:17 +0000
-Message-ID: <543944.patch.e3f1972a75db@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/62] Merge release-26.05 into staging-next-26.05
+Date: Mon, 20 Jul 2026 18:53:18 +0000
+Message-ID: <543944.patch.62eaae30cd05@nixpkgs.nixlore.dev>
 In-Reply-To: <543944@nixpkgs.nixlore.dev>
 References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/e3f1972a75dbf627b973dab0fd0f3c8ed32740bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/62eaae30cd05c04718500ddb44e7ef85cd45ddd5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e3f1972a75dbf627b973dab0fd0f3c8ed32740bf is a merge and has no patch of its own.]
+[nixlore: commit 62eaae30cd05c04718500ddb44e7ef85cd45ddd5 is a merge and has no patch of its own.]
