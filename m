@@ -1,59 +1,113 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plumbum: 1.10.0 -> 2.0.1
-Date: Mon, 20 Jul 2026 10:48:42 +0000
-Message-ID: <543807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plumbum: 1.10.0 -> 2.0.1
+Date: Mon, 20 Jul 2026 10:48:43 +0000
+Message-ID: <543807.patch.c99419b3ff82@nixpkgs.nixlore.dev>
+In-Reply-To: <543807@nixpkgs.nixlore.dev>
+References: <543807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543807/commits/c99419b3ff82019ea2045ff19521ed7c13d3f51a
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `python3Packages.plumbum` from 1.10.0 to 2.0.1 (released Jun 8, 2026).
+Bump to the latest version 2.0.1 (released Jun 8, 2026).
 
 - New runtime dependency: typing-extensions for Python < 3.13.
-- New test dependency: pytest-asyncio (>= 0.21.0) required by upstream.
-- Dropped disabled test test_incorrect_login (fixed upstream).
-- Dropped disabled test path tests/test_remote.py (fixed upstream).
-- New disabled test test_mount_table_parses_only_matching_lines (plumbum.cmd is now a real module; monkeypatching non-existent attributes fails).
-- New disabled test path tests/test_ssh_paths.py (requires ssh in sandbox).
+- New test dependencies.
+- Enabled most tests.
 - Adopt module.
 
 Assisted-by: OpenCode + DeepSeek v4 Flash
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. — 262 pass, 102 skip, 133 deselected.
-- [ ] Ran `nixpkgs-review` on this PR. — Not available (nix-env error in this env). Manual: copier and rpyc build fine.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. — N/A (Python library, no binaries).
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543807
-base-commit: 805b05500e77cbcda36a49999c82ff62fa256d7e
+ .../python-modules/plumbum/default.nix        | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plumbum/default.nix b/pkgs/development/python-modules/plumbum/default.nix
+index ce34c484568f..4b08a851a397 100644
+--- a/pkgs/development/python-modules/plumbum/default.nix
++++ b/pkgs/development/python-modules/plumbum/default.nix
+@@ -4,24 +4,29 @@
+   fetchFromGitHub,
+   hatch-vcs,
+   hatchling,
++  mount,
++  openssh,
+   paramiko,
++  ps,
+   psutil,
++  pytest-asyncio,
+   pytest-cov-stub,
+   pytest-mock,
+   pytest-timeout,
+   pytestCheckHook,
++  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "plumbum";
+-  version = "1.10.0";
++  version = "2.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tomerfiliba";
+     repo = "plumbum";
+     tag = "v${version}";
+-    hash = "sha256-ca9avbBJnMecuKljIrx3mYIGA50QXmhC/LP3hM9Uvcs=";
++    hash = "sha256-XwsEcAHvVhWQG5trznOvkfP8Al7kfMGSG2wR0sXY+eI=";
+   };
+ 
+   build-system = [
+@@ -29,12 +34,20 @@ buildPythonPackage rec {
+     hatch-vcs
+   ];
+ 
++  dependencies = [
++    typing-extensions
++  ];
++
+   optional-dependencies = {
+     ssh = [ paramiko ];
+   };
+ 
+   nativeCheckInputs = [
++    mount
++    openssh
++    ps
+     psutil
++    pytest-asyncio
+     pytest-cov-stub
+     pytest-mock
+     pytest-timeout
+@@ -46,19 +59,9 @@ buildPythonPackage rec {
+     export HOME=$TMP
+   '';
+ 
+-  disabledTests = [
++  pytestFlags = [
+     # broken in nix env
+-    "test_change_env"
+-    "test_dictlike"
+-    "test_local"
+-    # incompatible with pytest 7
+-    "test_incorrect_login"
+-  ];
+-
+-  disabledTestPaths = [
+-    # incompatible with pytest7
+-    # https://github.com/tomerfiliba/plumbum/issues/594
+-    "tests/test_remote.py"
++    "--deselect=tests/test_local.py::TestLocalMachine::test_local"
+   ];
+ 
+   meta = {
+@@ -66,6 +69,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/tomerfiliba/plumbum/releases/tag/v${version}";
+     homepage = "https://github.com/tomerfiliba/plumbum";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ yajo ];
+   };
+ }
