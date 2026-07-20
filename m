@@ -1,55 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2026.3 -> 1.2026.6, build from source
-Date: Mon, 20 Jul 2026 07:02:41 +0000
-Message-ID: <534611.c5019604878@nixpkgs.nixlore.dev>
-In-Reply-To: <534611@nixpkgs.nixlore.dev>
-References: <534611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-rs: 0.14.4 -> 0.15.3
+Date: Mon, 20 Jul 2026 08:14:32 +0000
+Message-ID: <534714.rc3612840266@nixpkgs.nixlore.dev>
+In-Reply-To: <534714.patch.80d94bb38e52@nixpkgs.nixlore.dev>
+References: <534714@nixpkgs.nixlore.dev> <534714.patch.80d94bb38e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534611#issuecomment-5019604878
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534714#discussion_r3612840266
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is the nix daemon repeatedly disconnecting in nixpkgs-review-gha https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/29723130549/job/88290200367#step:6:1892 ??
+> diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
+> @@ -126,7 +161,43 @@ let
+> [...]
+> +    "png"
+> +    "rtp"
+> +    "rtsp"
+> +    "tracers"
+> +    "videofx"
+> +    "webp"
+> +    "webrtc"
+> +  ];
 
-Local review builds work just fine:
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534611`
-Commit: `6aa7ffd9fc8c53f75389a9fa8669a615b4336a71`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- autosuspend
-- plantuml
-- plantuml-c4
-- python313Packages.mkdocs-build-plantuml
-- python313Packages.plantuml-markdown
-- python313Packages.sphinxcontrib-plantuml
-- python314Packages.mkdocs-build-plantuml
-- python314Packages.plantuml-markdown
-- python314Packages.sphinxcontrib-plantuml
-- vscode-extensions.jebbs.plantuml
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- plantuml
-- plantuml-c4
-- python313Packages.mkdocs-build-plantuml
-- python313Packages.plantuml-markdown
-- python313Packages.sphinxcontrib-plantuml
-- python314Packages.mkdocs-build-plantuml
-- python314Packages.plantuml-markdown
-- python314Packages.sphinxcontrib-plantuml
-- vscode-extensions.jebbs.plantuml
+Is this list actually complete? Looking at the build outputs, `gstrsflv.pc` and `gstrsvalidate.pc` seem to be missing
