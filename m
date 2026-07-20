@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dash: 0.5.13.4 -> 0.5.13.5
-Date: Mon, 20 Jul 2026 13:11:23 +0000
-Message-ID: <543847.patch.ac882579e91f@nixpkgs.nixlore.dev>
-In-Reply-To: <543847@nixpkgs.nixlore.dev>
-References: <543847@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_shira:_1.8.2_=E2=86=92_1.8.5?=
+Date: Mon, 20 Jul 2026 13:12:27 +0000
+Message-ID: <543764.c5022626140@nixpkgs.nixlore.dev>
+In-Reply-To: <543764@nixpkgs.nixlore.dev>
+References: <543764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543847/commits/ac882579e91f7a5cf2476a817c7f45b0d66fe697
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543764#issuecomment-5022626140
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dash/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/dash/package.nix b/pkgs/by-name/da/dash/package.nix
-index ada4d8812cb9..3e4a5241711a 100644
---- a/pkgs/by-name/da/dash/package.nix
-+++ b/pkgs/by-name/da/dash/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dash";
--  version = "0.5.13.4";
-+  version = "0.5.13.5";
- 
-   src = fetchurl {
-     url = "http://gondor.apana.org.au/~herbert/dash/files/dash-${finalAttrs.version}.tar.gz";
--    hash = "sha256-0Q39Qc2lkWVWDbOcqRXCxKdjb/8EKB2NLfd62Sx1Pis=";
-+    hash = "sha256-QAkBAaKkkfE+kB09SOkEFPJmNGKLm//zX/VANjwien0=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543764`
+Commit: `20eb653eb0dde2f3a9558f7379ae3bc2e7772190`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shira
