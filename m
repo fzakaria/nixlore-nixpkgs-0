@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopware-cli: 0.15.12 -> 0.16.8
-Date: Mon, 20 Jul 2026 01:57:48 +0000
-Message-ID: <543671.patch.9e62920d30c4@nixpkgs.nixlore.dev>
-In-Reply-To: <543671@nixpkgs.nixlore.dev>
-References: <543671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.kislerdm_neon: 0.13.0 -> 0.14.0
+Date: Mon, 20 Jul 2026 01:57:52 +0000
+Message-ID: <543669.merged.1784512672@nixpkgs.nixlore.dev>
+In-Reply-To: <543669@nixpkgs.nixlore.dev>
+References: <543669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543671/commits/9e62920d30c4318a07a63cb5499d7b9b80cdd0b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543669
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shopware-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sh/shopware-cli/package.nix b/pkgs/by-name/sh/shopware-cli/package.nix
-index 8d4f42e265cc..d9bb0f22b468 100644
---- a/pkgs/by-name/sh/shopware-cli/package.nix
-+++ b/pkgs/by-name/sh/shopware-cli/package.nix
-@@ -11,12 +11,12 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "shopware-cli";
--  version = "0.15.12";
-+  version = "0.16.8";
-   src = fetchFromGitHub {
-     repo = "shopware-cli";
-     owner = "shopware";
-     tag = finalAttrs.version;
--    hash = "sha256-9T04G88OPjdgHKWpuRAma5HGudVfep0cN5tR+MHL28Q=";
-+    hash = "sha256-PSgtcPEe14+fIJZIDAxbUsuezizQwi2pbBg8dDXNhAQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     dart-sass
-   ];
- 
--  vendorHash = "sha256-VdFA3Ax3aBsJN/MmJq7YYlP+4NVcDhXegVTCKA6MIQ0=";
-+  vendorHash = "sha256-e4VDsjRtgL0wca/gZfmAwMW53FKrAXHfnu2zUTgnpc4=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd shopware-cli \
+Merged into master as 13102efbbb350d403e121762bb34b20061a89f53.
