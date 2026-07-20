@@ -1,15 +1,15 @@
-From: "sage-toubeau" <sage-toubeau@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.71.0 -> 1.72.0
-Date: Mon, 20 Jul 2026 14:41:16 +0000
-Message-ID: <543104.c5023511585@nixpkgs.nixlore.dev>
-In-Reply-To: <543104@nixpkgs.nixlore.dev>
-References: <543104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
+Date: Mon, 20 Jul 2026 14:41:53 +0000
+Message-ID: <543092.c5023517455@nixpkgs.nixlore.dev>
+In-Reply-To: <543092@nixpkgs.nixlore.dev>
+References: <543092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543104#issuecomment-5023511585
-X-GitHub-Login: sage-toubeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5023517455
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The branch seems to work, but it's exactly what it says on the tin - experimental;
