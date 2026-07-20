@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/87] python3Packages.gehomesdk: 2026.5.4 -> 2026.7.2
-Date: Mon, 20 Jul 2026 10:40:29 +0000
-Message-ID: <543801.patch.abcedb9d4a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/87] python3Packages.mailchecker: 6.0.20 -> 6.0.21
+Date: Mon, 20 Jul 2026 10:40:30 +0000
+Message-ID: <543801.patch.c65f13687220@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/abcedb9d4a5b410ce7515801d30295eb6a54038f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/c65f13687220708f82dbecbc5c0c5d49b16394a2
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/simbaja/gehome/releases/tag/2026.7.2
+Changelog: https://github.com/FGRibreau/mailchecker/blob/v6.0.21/CHANGELOG.md
 ---
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
+ pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index 0dbf70b29378..93211b5ad7ea 100644
---- a/pkgs/development/python-modules/gehomesdk/default.nix
-+++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
+index 4563e2050f65..91844151de06 100644
+--- a/pkgs/development/python-modules/mailchecker/default.nix
++++ b/pkgs/development/python-modules/mailchecker/default.nix
+@@ -7,12 +7,12 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "gehomesdk";
--  version = "2026.5.4";
-+  version = "2026.7.2";
+ buildPythonPackage rec {
+   pname = "mailchecker";
+-  version = "6.0.20";
++  version = "6.0.21";
    pyproject = true;
  
    src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-zKYe7vIXSFbtTqaCLEAHQvuDRGGXqorqfFqVVpBWuJs=";
-+    hash = "sha256-dSx+fmQU8UJTVaBaNWyJh302CDb7LcyELSnL0B0sbjk=";
+     inherit pname version;
+-    hash = "sha256-lT4WxafcpOXbxJfInRjDx1x+mvZMBa7m0ASvr4oD64o=";
++    hash = "sha256-tMZoQDvDLPqpbnWFkUd4QpyddI5VjS5qu1mbEvCZeQQ=";
    };
  
    build-system = [ setuptools ];
