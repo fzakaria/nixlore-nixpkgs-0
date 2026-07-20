@@ -1,19 +1,27 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cline: init at 3.0.44
-Date: Mon, 20 Jul 2026 18:28:54 +0000
-Message-ID: <543246.c5025757210@nixpkgs.nixlore.dev>
-In-Reply-To: <543246@nixpkgs.nixlore.dev>
-References: <543246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
+Date: Mon, 20 Jul 2026 18:38:00 +0000
+Message-ID: <543092.c5025840872@nixpkgs.nixlore.dev>
+In-Reply-To: <543092@nixpkgs.nixlore.dev>
+References: <543092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543246#issuecomment-5025757210
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5025840872
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also want to note that this contribution was written with LLM assistance
+## `nixpkgs-review` result
 
-If so then you should add `Assisted-by: <tool name>` trailer to your commit message body.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-See the `CONTRIBUTING.md` file for more detail.
+Command: `nixpkgs-review pr 543092`
+Commit: `f48c4e759fda5e39c46683e009efea98bf7498ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nuvio-desktop
