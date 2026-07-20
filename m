@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "QS" <kaersagen@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_freecad:_fix_crash_on_GNOM?= =?utf-8?q?E/Wayland_when_opening/saving_files_by_addi=E2=80=A6?=
-Date: Mon, 20 Jul 2026 11:57:42 +0000
-Message-ID: <543828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: fix crash on GNOME/Wayland when opening/saving files by adding GSettings schemas to XDG_DATA_DIRS
+Date: Mon, 20 Jul 2026 11:57:43 +0000
+Message-ID: <543828.patch.c579b9d08e1f@nixpkgs.nixlore.dev>
+In-Reply-To: <543828@nixpkgs.nixlore.dev>
+References: <543828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543828/commits/c579b9d08e1f4a87d87e5968fcc6226b2a60a637
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #520037.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5b7ff1e07e61cc7c85551db3ac06b7880fa028aa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543828
-base-commit: 1cbbcdfe3381fe424ee841ff16a95b160cf9f31a
+ pkgs/by-name/fr/freecad/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+index 84ea9b6761bd..be6ac17a6033 100644
+--- a/pkgs/by-name/fr/freecad/package.nix
++++ b/pkgs/by-name/fr/freecad/package.nix
+@@ -30,6 +30,8 @@
+   nix-update-script,
+   gmsh,
+   which,
++  gtk3,
++  gsettings-desktop-schemas,
+ }:
+ let
+   pythonDeps = with python3Packages; [
+@@ -127,6 +129,7 @@ freecad-utils.makeCustomizable (
+         "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
+         "--prefix PATH : ${binPath}"
+         "--prefix PYTHONPATH : ${python3Packages.makePythonPath pythonDeps}"
++        "--prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}"
+       ];
+ 
+     postFixup = ''
