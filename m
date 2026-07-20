@@ -1,47 +1,42 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gomuks-desktop: init at 26.07
-Date: Mon, 20 Jul 2026 18:49:27 +0000
-Message-ID: <543940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add logn
+Date: Mon, 20 Jul 2026 18:49:28 +0000
+Message-ID: <543940.patch.8a263e32ac63@nixpkgs.nixlore.dev>
+In-Reply-To: <543940@nixpkgs.nixlore.dev>
+References: <543940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940/commits/8a263e32ac63d7fd3ace65066b65177fa96d302d
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543940
-base-commit: 70e6fbf9578f817dc369c4d9a2f47d9bd5e6f13f
+ maintainers/maintainer-list.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 122ea9f1f499..f1eaf0f299e2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16270,6 +16270,19 @@
+     github = "i-am-logger";
+     githubId = 1440852;
+   };
++  logn = {
++    name = "Logan Devine";
++    github = "thetayloredman";
++    githubId = 26350849;
++
++    email = "nixpkgs@zirco.dev";
++    matrix = "@logn:zirco.dev";
++    keys = [
++      {
++        fingerprint = "67FA AA65 5DBD 691E 7957  E095 1594 E544 D8F8 F21E";
++      }
++    ];
++  };
+   logo = {
+     email = "logo4poop@protonmail.com";
+     matrix = "@logo4poop:matrix.org";
