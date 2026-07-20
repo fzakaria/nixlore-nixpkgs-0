@@ -1,53 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.darabonba-core: 1.0.7 -> 1.0.8
-Date: Mon, 20 Jul 2026 08:07:26 +0000
-Message-ID: <543734.c5020059122@nixpkgs.nixlore.dev>
-In-Reply-To: <543734@nixpkgs.nixlore.dev>
-References: <543734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-04-23 -> 0.5.0
+Date: Mon, 20 Jul 2026 08:08:10 +0000
+Message-ID: <543755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543734#issuecomment-5020059122
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543755
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff : https://github.com/ruffle-rs/ruffle/compare/nightly-2026-04-23...v0.5.0
+Changelog :
+- https://github.com/ruffle-rs/ruffle/releases/tag/v0.4.1
+- https://github.com/ruffle-rs/ruffle/releases/tag/v0.4.0
+- https://github.com/ruffle-rs/ruffle/releases/tag/v0.5.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hi,
 
-Command: `nixpkgs-review pr 543734`
-Commit: `beebda8a8e4dee606e5cbd140ad295432d82a14c`
+I think that would be interesting to move on 0.4.1 & not on nightly.
+Or create a dedicated nightly version.
+Provided all the maintainers agree to it ?
+
+Best Regards
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- prowler
-- python313Packages.alibabacloud-actiontrail20200706
-- python313Packages.alibabacloud-cs20151215
-- python313Packages.alibabacloud-ecs20140526
-- python313Packages.alibabacloud-gateway-oss
-- python313Packages.alibabacloud-oss20190517
-- python313Packages.alibabacloud-ram20150501
-- python313Packages.alibabacloud-rds20140815
-- python313Packages.alibabacloud-sas20181203
-- python313Packages.alibabacloud-sls20201230
-- python313Packages.alibabacloud-sts20150401
-- python313Packages.alibabacloud-tea-openapi
-- python313Packages.alibabacloud-vpc20160428
-- python313Packages.darabonba-core
-- python314Packages.alibabacloud-actiontrail20200706
-- python314Packages.alibabacloud-cs20151215
-- python314Packages.alibabacloud-ecs20140526
-- python314Packages.alibabacloud-gateway-oss
-- python314Packages.alibabacloud-oss20190517
-- python314Packages.alibabacloud-ram20150501
-- python314Packages.alibabacloud-rds20140815
-- python314Packages.alibabacloud-sas20181203
-- python314Packages.alibabacloud-sls20201230
-- python314Packages.alibabacloud-sts20150401
-- python314Packages.alibabacloud-tea-openapi
-- python314Packages.alibabacloud-vpc20160428
-- python314Packages.darabonba-core
+GitHub: https://github.com/NixOS/nixpkgs/pull/543755
+base-commit: bdafd26fc996aa015fe42784389a781337012183
