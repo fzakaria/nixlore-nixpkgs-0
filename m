@@ -1,17 +1,17 @@
-From: "CrystalSplitter" <CrystalSplitter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opentabletdriver: Match OTD Upstream systemd environment checks
-Date: Mon, 20 Jul 2026 18:54:07 +0000
-Message-ID: <543033.c5025998334@nixpkgs.nixlore.dev>
-In-Reply-To: <543033@nixpkgs.nixlore.dev>
-References: <543033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.6.0_=E2=86=92_2.9.0?=
+Date: Mon, 20 Jul 2026 18:58:28 +0000
+Message-ID: <543035.c5026037145@nixpkgs.nixlore.dev>
+In-Reply-To: <543035@nixpkgs.nixlore.dev>
+References: <543035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543033#issuecomment-5025998334
-X-GitHub-Login: CrystalSplitter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543035#issuecomment-5026037145
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle friendly ping on this @gepbird, @thiagokokada, it's a very quick review hopefully. :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please let me know if I should update module release notes, in particular.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7277
