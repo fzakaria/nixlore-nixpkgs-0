@@ -1,65 +1,64 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] nixos/lib/utils: partially apply hasPrefix
-Date: Mon, 20 Jul 2026 14:35:20 +0000
-Message-ID: <543869.patch.ee166fb18246@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] python3,python2: partially apply hasSuffix
+Date: Mon, 20 Jul 2026 14:35:21 +0000
+Message-ID: <543869.patch.ac2d0c5710ce@nixpkgs.nixlore.dev>
 In-Reply-To: <543869@nixpkgs.nixlore.dev>
 References: <543869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/ee166fb182468742dee178b51a1364f5ad9f8bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/ac2d0c5710ce4dc9889168214fdbed4011dbe1d4
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/utils.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../development/interpreters/python/mk-python-derivation.nix | 4 +++-
+ .../misc/resholve/python2/mk-python-derivation.nix           | 5 ++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 692f0aac40a4..487b20f53d8c 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -43,6 +43,8 @@ in
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index bc44a7de7178..fdc896fa66ec 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -59,6 +59,8 @@ let
+     in
+     fixedWidthString len " " name;
  
- let
-   hasSlashSuffix = hasSuffix "/";
-+  isAbsolute = hasPrefix "/";
++  hasZipSuffix = hasSuffix "zip";
 +
-   # normalisePath adds a slash at the end of the path if it didn't already
-   # have one.
-   #
-@@ -62,6 +64,7 @@ let
-       mountPoint = normalisePath mount.mountPoint;
-       depends = map normalisePath mount.depends;
-     };
-+
-   utils = rec {
+   isPythonModule =
+     drv:
+     # all pythonModules have the pythonModule attribute
+@@ -317,7 +319,7 @@ lib.extendMkDerivation {
+       ++ optionals removeBinBytecode [
+         pythonRemoveBinBytecodeHook
+       ]
+-      ++ optionals (hasSuffix "zip" (finalAttrs.src.name or "")) [
++      ++ optionals (attrs ? src.name && hasZipSuffix attrs.src.name) [
+         unzip
+       ]
+       ++ optionals (format' == "setuptools") [
+diff --git a/pkgs/development/misc/resholve/python2/mk-python-derivation.nix b/pkgs/development/misc/resholve/python2/mk-python-derivation.nix
+index e6e660d704e5..c517b5393a24 100644
+--- a/pkgs/development/misc/resholve/python2/mk-python-derivation.nix
++++ b/pkgs/development/misc/resholve/python2/mk-python-derivation.nix
+@@ -27,6 +27,9 @@
+   eggBuildHook,
+   eggInstallHook,
+ }:
++let
++  hasZipSuffix = lib.hasSuffix "zip";
++in
+ lib.extendMkDerivation {
+   constructDrv = stdenv.mkDerivation;
  
-     # Copy configuration files to avoid having the entire sources in the system closure
-@@ -115,7 +118,6 @@ let
-       in
-       s:
-       let
--        isAbsolute = hasPrefix "/" s;
-         # path_simplify(): collapse duplicate slashes and drop "." components.
-         rawComponents = filter (c: c != "" && c != ".") (splitString "/" s);
-         # systemd accepts ".." only where it is redundant: a leading ".." in an
-@@ -128,7 +130,7 @@ let
-               acc: c:
-               if c == ".." then
-                 # A leading ".." in an absolute path is the only redundant case.
--                if isAbsolute && acc.components == [ ] then acc else acc // { normalized = false; }
-+                if isAbsolute s && acc.components == [ ] then acc else acc // { normalized = false; }
-               else
-                 acc // { components = acc.components ++ [ c ]; }
-             )
-@@ -144,7 +146,7 @@ let
-           else if simplified.components != [ ] then
-             concatStringsSep "/" simplified.components
-           # The root directory, and - matching systemd-escape - the empty string.
--          else if isAbsolute || s == "" then
-+          else if isAbsolute s || s == "" then
-             "/"
-           # A relative path that reduces to nothing (e.g. "."), which has no
-           # valid escaping.
+@@ -207,7 +210,7 @@ lib.extendMkDerivation {
+       ++ lib.optionals removeBinBytecode [
+         pythonRemoveBinBytecodeHook
+       ]
+-      ++ lib.optionals (lib.hasSuffix "zip" (attrs.src.name or "")) [
++      ++ lib.optionals (attrs ? src.name && hasZipSuffix attrs.src.name) [
+         unzip
+       ]
+       ++ lib.optionals (format == "setuptools") [
