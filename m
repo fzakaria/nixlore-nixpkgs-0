@@ -1,13 +1,13 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 3.13.6 -> 3.14.1
-Date: Fri, 17 Jul 2026 05:10:15 +0000
-Message-ID: <521466.closed.1784265015@nixpkgs.nixlore.dev>
-In-Reply-To: <521466@nixpkgs.nixlore.dev>
-References: <521466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfs: install userspace utils for the new NTFS(NTFSPLUS) driver
+Date: Mon, 20 Jul 2026 22:00:51 +0000
+Message-ID: <521502.closed.1784584851@nixpkgs.nixlore.dev>
+In-Reply-To: <521502@nixpkgs.nixlore.dev>
+References: <521502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521466
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521502
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
