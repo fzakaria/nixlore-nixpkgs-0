@@ -1,27 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vesta-viewer: fix crash on File > Save/Export
-Date: Mon, 20 Jul 2026 15:57:54 +0000
-Message-ID: <511270.rc3615650363@nixpkgs.nixlore.dev>
-In-Reply-To: <511270.rc3608955253@nixpkgs.nixlore.dev>
-References: <511270@nixpkgs.nixlore.dev> <511270.rc3608955253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
+Date: Mon, 20 Jul 2026 22:25:28 +0000
+Message-ID: <511127.c5027868242@nixpkgs.nixlore.dev>
+In-Reply-To: <511127@nixpkgs.nixlore.dev>
+References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511270#discussion_r3615650363
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127#issuecomment-5027868242
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesta-viewer/package.nix b/pkgs/by-name/ve/vesta-viewer/package.nix
-> @@ -83,14 +99,18 @@ let
-> [...]
->          icon = "VESTA";
->          categories = [ "Science" ];
-> -        mimeTypes = [ "application/x-vesta" ];
-> +        mimeTypes = [
-> +          "chemical/x-cif"
-> +          "chemical/x-pdb"
-> +          "chemical/x-xyz"
-> +        ];
-
-Okay. Apparently I was not fluent with desktop things.
+@magicquark Thanks! I gave this some more thought today and I think I found a solution to keep the package in `pkgs/by-name` while still making nixpkgs-vet happy and keeping the update script working. :)
