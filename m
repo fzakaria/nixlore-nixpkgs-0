@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.8.15 -> 2.8.16
-Date: Mon, 20 Jul 2026 07:51:35 +0000
-Message-ID: <543539.merged.1784533895@nixpkgs.nixlore.dev>
-In-Reply-To: <543539@nixpkgs.nixlore.dev>
-References: <543539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] extera-next: init at unstable-2026-07-17
+Date: Mon, 20 Jul 2026 07:55:01 +0000
+Message-ID: <543540.rc3612744751@nixpkgs.nixlore.dev>
+In-Reply-To: <543540.patch.8b75215ec9c3@nixpkgs.nixlore.dev>
+References: <543540@nixpkgs.nixlore.dev> <543540.patch.8b75215ec9c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543539
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543540#discussion_r3612744751
+X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7e4540b0848c4fa50c071b6e39829396dfeda78.
+> diff --git a/pkgs/by-name/ex/extera-next/package.nix b/pkgs/by-name/ex/extera-next/package.nix
+> @@ -0,0 +1,153 @@
+> [...]
+> +          installPhase = ''
+> +            runHook preInstall
+> +
+> +            mkdir $out
+> +            cp -r ./* $out/
+> +
+> +            runHook postInstall
+> +          '';
+
+Pretty sure this is the default installPhase
