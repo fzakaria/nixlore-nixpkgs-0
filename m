@@ -1,15 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: july 2026 releases
-Date: Mon, 20 Jul 2026 13:26:05 +0000
-Message-ID: <542304.merged.1784553965@nixpkgs.nixlore.dev>
-In-Reply-To: <542304@nixpkgs.nixlore.dev>
-References: <542304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: fix cross-compile by adding bootstrapping ocaml
+Date: Mon, 20 Jul 2026 14:24:23 +0000
+Message-ID: <542468.r4735813573@nixpkgs.nixlore.dev>
+In-Reply-To: <542468@nixpkgs.nixlore.dev>
+References: <542468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542304
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542468#pullrequestreview-4735813573
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f37022845ecadac25e805f982c0eba86b8b694e.
+Approved.
+
+I don’t understand, but does not look bad.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
