@@ -1,82 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: trurl
-Date: Mon, 20 Jul 2026 11:08:57 +0000
-Message-ID: <543817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfr: disable update check
+Date: Mon, 20 Jul 2026 11:09:36 +0000
+Message-ID: <543771.merged.1784545776@nixpkgs.nixlore.dev>
+In-Reply-To: <543771@nixpkgs.nixlore.dev>
+References: <543771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543817
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (26.05)
-
-### Steps to reproduce
-
-`nix-build -A trurl`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/338217171
-
-### Relevant log output
-
-```console
-34: failed	--url 'https://example.com/#%2e%61%13%Fa'
---- stdout --- 
-expected:
-'https://example.com/#.a%13%fa\n'
-got:
-'https://example.com/#.a%13%FA\n'
---- stderr --- 
-expected:
-''
-got:
-''
---- returncode --- 
-expected:
-0
-got:
-0
-```
-
-### Additional context
-
-Seems to be failing on master too: https://hydra.nixos.org/build/337070385
-
-### System metadata
-
-not on pc right now
-
-### Notify maintainers
-
-@christoph-heiss
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/543817
+Merged into master as 1b67c7f4a6c7ca5db30b67fbac97b8fa64334a39.
