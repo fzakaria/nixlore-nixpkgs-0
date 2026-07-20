@@ -1,48 +1,45 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/22] minimal-bootstrap/mes: partially apply removePrefix
-Date: Mon, 20 Jul 2026 14:35:26 +0000
-Message-ID: <543869.patch.567847e6654b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/22] nixos/xserver: partially apply removePrefix
+Date: Mon, 20 Jul 2026 14:35:27 +0000
+Message-ID: <543869.patch.a4c143739a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <543869@nixpkgs.nixlore.dev>
 References: <543869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/567847e6654b198fdd790cd7a98b45f580953f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/a4c143739a7f949eae3b469f748020079482ef37
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/xserver.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-index 7c3335ed1f21..3ed34e3ad2f6 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
-@@ -337,6 +337,7 @@ let
-   compiler =
-     let
-       objs = filter isString (split " " mes_SOURCES);
-+      removeSrcPrefix = lib.removePrefix "src/";
-     in
-     kaem.runCommand "${pname}-${version}"
-       {
-@@ -360,7 +361,7 @@ let
-             -I ${srcPrefix}/include/linux/${arch} \
-             -I ${srcPost}/mes-${version}/src \
-             -c \
--            -o ${lib.removePrefix "src/" obj}.o \
-+            -o ${removeSrcPrefix obj}.o \
-             ${srcPost}/mes-${version}/${obj}
-         '') objs}
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index e939931f8139..81823a6b7588 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -55,10 +55,12 @@ let
+       ;
+   };
  
-@@ -373,7 +374,7 @@ let
-           -nostdlib \
-           -o ''${out}/bin/mes \
-           ${libs}/lib/${arch}-mes/crt1.o \
--          ${lib.concatMapStringsSep " " (obj: "${lib.removePrefix "src/" obj}.o") objs}
-+          ${lib.concatMapStringsSep " " (obj: "${removeSrcPrefix obj}.o") objs}
-       '';
- in
- {
++  removeDriverPrefix = removePrefix "xf86-video-";
++
+   # Map video driver names to driver packages. FIXME: move into card-specific modules.
+   videoDrivers =
+     mapAttrs' (name: value: {
+-      name = removePrefix "xf86-video-" value.pname;
++      name = removeDriverPrefix value.pname;
+       value = {
+         modules = [ value ];
+       };
+@@ -466,7 +468,7 @@ in
+         ];
+         relatedPackages = mapAttrsToList (name: value: {
+           path = [ name ];
+-          title = removePrefix "xf86-video-" value.pname;
++          title = removeDriverPrefix value.pname;
+         }) knownVideoDriverPackages;
+ 
+         description = ''
