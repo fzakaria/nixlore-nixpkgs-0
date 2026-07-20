@@ -1,15 +1,15 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
-Date: Mon, 20 Jul 2026 15:53:32 +0000
-Message-ID: <539709.c5024250213@nixpkgs.nixlore.dev>
-In-Reply-To: <539709@nixpkgs.nixlore.dev>
-References: <539709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_prek_0.3.11_=E2=86=92_0.4.8?=
+Date: Mon, 20 Jul 2026 21:23:48 +0000
+Message-ID: <539598.c5027424531@nixpkgs.nixlore.dev>
+In-Reply-To: <539598@nixpkgs.nixlore.dev>
+References: <539598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#issuecomment-5024250213
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539598#issuecomment-5027424531
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and also, you should squash the fixup commits to keep a clean history
+Bumped to 0.4.10 in https://github.com/NixOS/nixpkgs/pull/543647
