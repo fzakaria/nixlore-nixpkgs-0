@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.19.1 -> 3.19.5
-Date: Mon, 20 Jul 2026 03:13:57 +0000
-Message-ID: <540263.c5018428019@nixpkgs.nixlore.dev>
-In-Reply-To: <540263@nixpkgs.nixlore.dev>
-References: <540263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
+Date: Mon, 20 Jul 2026 06:40:30 +0000
+Message-ID: <540488.r4732629722@nixpkgs.nixlore.dev>
+In-Reply-To: <540488@nixpkgs.nixlore.dev>
+References: <540488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540263#issuecomment-5018428019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#pullrequestreview-4732629722
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543688
+Approved.
+
+No code change whatsoever with this latest commit, just title change from the last one. I tested launching the browser from it anyway.
+
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
