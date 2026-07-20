@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: add patch for buffer overflow in netCDF driver
-Date: Mon, 20 Jul 2026 10:13:07 +0000
-Message-ID: <543748.merged.1784542387@nixpkgs.nixlore.dev>
-In-Reply-To: <543748@nixpkgs.nixlore.dev>
-References: <543748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: Remove explicit references to split outputs
+Date: Mon, 20 Jul 2026 10:14:00 +0000
+Message-ID: <543700.rc3613510259@nixpkgs.nixlore.dev>
+In-Reply-To: <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
+References: <543700@nixpkgs.nixlore.dev> <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543748
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543700#discussion_r3613510259
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 99d680eb44a1b5f7b78705c8195989a571e2f78a.
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -2070,7 +2070,7 @@ let
+>      ROracle = old.ROracle.overrideAttrs (attrs: {
+>        configureFlags = [
+>          "--with-oci-lib=${pkgs.oracle-instantclient.lib}/lib"
+> -        "--with-oci-inc=${pkgs.oracle-instantclient.dev}/include"
+
+Is this correct? Maybe you need `lib.getDev` (and perhaps `lib.getLib`) here?
