@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SUPERCILEX" <SUPERCILEX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 13.2.1 -> 13.2.4
-Date: Mon, 20 Jul 2026 23:45:48 +0000
-Message-ID: <541394.merged.1784591148@nixpkgs.nixlore.dev>
-In-Reply-To: <541394@nixpkgs.nixlore.dev>
-References: <541394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuc: 3.1.7 -> 3.2.0
+Date: Mon, 20 Jul 2026 23:53:26 +0000
+Message-ID: <541483.c5028518022@nixpkgs.nixlore.dev>
+In-Reply-To: <541483@nixpkgs.nixlore.dev>
+References: <541483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541394
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541483#issuecomment-5028518022
+X-GitHub-Login: SUPERCILEX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59f7396bb3f8b7f8787e1c6df1563060fab0d067.
+@NickCao can you approve this?
