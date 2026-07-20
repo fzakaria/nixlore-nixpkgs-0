@@ -1,275 +1,242 @@
 From: "Enjeck C." <patrathewhiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] doc: use present tense
-Date: Mon, 20 Jul 2026 03:13:18 +0000
-Message-ID: <543687.patch.df8a07c98e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] doc: use active voice and address the reader
+Date: Mon, 20 Jul 2026 03:13:19 +0000
+Message-ID: <543687.patch.632f43af119c@nixpkgs.nixlore.dev>
 In-Reply-To: <543687@nixpkgs.nixlore.dev>
 References: <543687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687/commits/df8a07c98e52a780d3f624c7887d71ed2a68d64b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687/commits/632f43af119c3222ccda343873afe649de9622f5
 X-GitHub-Login: enjeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/haskell.section.md | 79 ++++++++++-----------
- 1 file changed, 38 insertions(+), 41 deletions(-)
+ doc/languages-frameworks/haskell.section.md | 69 ++++++++++-----------
+ 1 file changed, 34 insertions(+), 35 deletions(-)
 
 diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index ec50817c4fad..b1e65835e73b 100644
+index b1e65835e73b..1cde05e628df 100644
 --- a/doc/languages-frameworks/haskell.section.md
 +++ b/doc/languages-frameworks/haskell.section.md
-@@ -83,12 +83,11 @@ default version for that package.](https://github.com/NixOS/nixpkgs/blob/haskell
+@@ -35,9 +35,8 @@ Hackage. Since Hackage allows names that are not valid Nix without escaping,
+ you need to take care when handling attribute names like `3dmodels`.
+ 
+ For packages that are part of [Stackage] (a curated set of known to be
+-compatible packages), we use the version prescribed by a Stackage snapshot
+-(usually the current LTS one) as the default version. For all other packages we
+-use the latest version from [Hackage](https://hackage.org) (the repository of
++compatible packages), Nixpkgs uses the version prescribed by a Stackage snapshot
++(usually the current LTS one) as the default version. For all other packages Nixpkgs uses the latest version from [Hackage](https://hackage.org) (the repository of
+ all open source Haskell packages). See [](#haskell-available-versions) for a few more details on this.
+ 
+ Roughly half of the 16K packages contained in `haskellPackages` don’t actually
+@@ -51,7 +50,7 @@ How you can help with that is
+ described in [Fixing a broken package](#haskell-fixing-a-broken-package).
+ -->
+ 
+-`haskellPackages` is built with our default compiler, but we also provide other releases of GHC and package sets built with them.
++`haskellPackages` is built with the default compiler, but Nixpkgs also provides other releases of GHC and package sets built with them.
+ Available compilers are collected under `haskell.compiler`.
+ 
+ Each of those compiler versions has a corresponding attribute set `packages` built with
+@@ -64,22 +63,22 @@ Every package set also re-exposes the GHC used to build its packages as `haskell
+ 
+ ### Available package versions {#haskell-available-versions}
+ 
+-We aim for a “blessed” package set which only contains one version of each
++Nixpkgs aims for a “blessed” package set which only contains one version of each
+ package, like [Stackage], which is a curated set of known to be compatible
+-packages. We use the version information from Stackage snapshots and extend it
++packages. Nixpkgs uses the version information from Stackage snapshots and extends it
+ with more packages. Normally in Nixpkgs the number of building Haskell packages
+ is roughly two to three times the size of Stackage. For choosing the version to
+-use for a certain package we use the following rules:
++use for a certain package Nixpkgs uses the following rules:
+ 
+ 1. By default, for `haskellPackages.foo` is the newest version of the package
+ `foo` found on [Hackage](https://hackage.org), which is the central registry
+ of all open source Haskell packages. Nixpkgs contains a reference to a pinned
+-Hackage snapshot, thus we use the state of Hackage as of the last time we
++Hackage snapshot, thus Nixpkgs uses the state of Hackage as of the last time it
+ updated this pin.
+-2. If the [Stackage] snapshot that we use (usually the newest LTS snapshot)
+-contains a package, [we use instead the version in the Stackage snapshot as
++2. If the [Stackage] snapshot that Nixpkgs uses (usually the newest LTS snapshot)
++contains a package, [Nixpkgs uses the version in the Stackage snapshot as the
+ default version for that package.](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml)
+-3. For some packages, which are not on Stackage, we have if necessary [manual
++3. For some packages that are not on Stackage, Nixpkgs has [manual
  overrides to set the default version to a version older than the newest on
  Hackage.](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml)
  4. For all packages, for which the newest Hackage version is not the default
--version, there will also be a `haskellPackages.foo_x_y_z` package with the
-+version, there is also a `haskellPackages.foo_x_y_z` package with the
- newest version. The `x_y_z` part encodes the version with dots replaced by
- underscores. When the newest version changes by a new release to Hackage the
--old package will disappear under that name and be replaced by a newer one under
--the name with the new version. The package name including the version will
--also disappear when the default version e.g. from Stackage catches up with the
-+old package disappears under that name and is replaced by a newer one under
-+the name with the new version. The package name including the version also disappears when the default version e.g. from Stackage catches up with the
+@@ -91,7 +90,7 @@ the name with the new version. The package name including the version also disap
  newest version from Hackage. E.g. if `haskellPackages.foo` gets updated from
  1.0.0 to 1.1.0 the package `haskellPackages.foo_1_1_0` becomes obsolete and
  gets dropped.
-@@ -109,20 +108,20 @@ files to loosen this a bit.
- ### Dependency resolution {#haskell-dependency-resolution}
+-5. For some packages, we also [manually add other `haskellPackages.foo_x_y_z`
++5. For some packages, Nixpkgs also [manually adds other `haskellPackages.foo_x_y_z`
+ versions](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml),
+ if they are required for a certain build.
  
- Normally when you build Haskell packages with `cabal-install`, `cabal-install`
--does dependency resolution. It will look at all Haskell package versions known
--on Hackage and try to pick for every (transitive) dependency of your build
-+does dependency resolution. It looks at all Haskell package versions known
-+on Hackage and tries to pick for every (transitive) dependency of your build
- exactly one version. Those versions need to satisfy all the version constraints
- given in the `.cabal` file of your package and all its dependencies.
- 
- The [Haskell builder in Nixpkgs](#haskell-mkderivation) does no such thing.
--It will take as input packages with names of the desired dependencies
--and check whether they fulfill the version bounds and fail if they don’t
-+It takes as input packages with names of the desired dependencies
-+and checks whether they fulfill the version bounds and fails if they don’t
- (by default, see `jailbreak` to circumvent this).
- 
- The `haskellPackages.callPackage` function does the package resolution.
--It will, e.g., use `haskellPackages.aeson`which has the default version as
-+It uses, e.g., `haskellPackages.aeson`which has the default version as
- described above for a package input of name `aeson`. (More general:
--`<packages>.callPackage f` will call `f` with named inputs provided from the
-+`<packages>.callPackage f` calls `f` with named inputs provided from the
- package set `<packages>`.)
- While this is the default behavior, it is possible to override the dependencies
- for a specific package, see
-@@ -140,7 +139,7 @@ restrictions of Nixpkgs, partially in the name of maintainability:
- * As described above we only build one version of most packages.
+@@ -136,7 +135,7 @@ restrictions of Nixpkgs, partially in the name of maintainability:
+ * Only the packages built with the default compiler see extensive testing of the
+   whole package set. For other GHC versions only a few essential packages are
+   tested and cached.
+-* As described above we only build one version of most packages.
++* As described above, Nixpkgs builds only one version of most packages.
  
  The experience using an older or newer packaged compiler or using different
--versions may be worse, because builds will not be cached on `cache.nixos.org`
-+versions may be worse, because builds are not cached on `cache.nixos.org`
- or may fail.
+ versions may be worse, because builds are not cached on `cache.nixos.org`
+@@ -151,7 +150,7 @@ maintenance work for `haskellPackages` is required. Besides that, it is not
+ possible to get the dependencies of a legacy project from Nixpkgs or to use a
+ specific stack solver for compiling a project.
  
- Thus, to get the best experience, make sure that your project can be compiled
-@@ -176,9 +175,9 @@ Older GHC versions might be kept longer, if there are in-tree consumers. We will
+-Even though we couldn’t use them directly in Nixpkgs, it would be desirable
++Even though Nixpkgs cannot use them directly, it would be desirable
+ to have tooling to generate working Nix package sets from build plans generated
+ by `cabal-install` or a specific Stackage snapshot via import-from-derivation.
+ Sadly we currently don’t have tooling for this. For this you might be
+@@ -162,16 +161,16 @@ completely incompatible with packages from `haskellPackages`.
+ 
+ ### GHC deprecation policy {#ghc-deprecation-policy}
+ 
+-We remove GHC versions according to the following policy:
++Nixpkgs removes GHC versions according to the following policy:
+ 
+ #### Major GHC versions {#major-ghc-deprecation}
+ 
+-We keep the following GHC major versions:
++Nixpkgs keeps the following GHC major versions:
+ 1. The current Stackage LTS as the default and all later major versions.
+-2. The two latest major versions older than our default.
++2. The two latest major versions older than the default.
+ 3. The currently recommended GHCup version and all later major versions.
+ 
+-Older GHC versions might be kept longer, if there are in-tree consumers. We will coordinate with the maintainers of those dependencies to find a way forward.
++Older GHC versions might be kept longer, if there are in-tree consumers. Nixpkgs coordinates with the maintainers of those dependencies to find a way forward.
  
  #### Minor GHC versions {#minor-ghc-deprecation}
  
--Every major version has a default minor version. The default minor version will be updated as soon as viable without breakage.
-+Every major version has a default minor version. The default minor version updates as soon as viable without breakage.
+@@ -282,8 +281,8 @@ package. Disabled by default.
+ : Whether to link executables dynamically. By default, executables are linked statically.
  
--Older minor versions for a supported major version will only be kept, if they are the last supported version of a major Stackage LTS release.
-+Older minor versions for a supported major version are kept only if they are the last supported version of a major Stackage LTS release.
+ `enableSharedLibraries`
+-: Whether to build shared Haskell libraries. This is enabled by default unless we are using
+-`pkgsStatic` or shared libraries have been disabled in GHC.
++: Whether to build shared Haskell libraries. This is enabled by default unless
++`pkgsStatic` is in use or shared libraries have been disabled in GHC.
  
- <!-- Policy introduced here: https://discourse.nixos.org/t/nixpkgs-ghc-deprecation-policy-user-feedback-necessary/64153 -->
+ `enableStaticLibraries`
+ : Whether to build static libraries. Enabled by default if supported.
+@@ -413,7 +412,7 @@ included if `doBenchmark == false`.
+ The other categorization relates to the way the package depends on the dependency:
  
-@@ -225,7 +224,7 @@ If `null` (which is the default value), the one included in `src` is used.
+ `*ToolDepends`
+-: Tools we need to run as part of the build process.
++: Tools that run as part of the build process.
+ They are added to the derivation's `nativeBuildInputs`.
  
- `env`
- : Extra environment variables to set during the build.
--These will also be set inside the [development environment defined by the `passthru.env` attribute in the returned derivation](#haskell-development-environments), but will not be set inside a development environment built with [](#haskell-shellFor) that includes this package.
-+These are also set inside the [development environment defined by the `passthru.env` attribute in the returned derivation](#haskell-development-environments), but are not set inside a development environment built with [](#haskell-shellFor) that includes this package.
- 
- `configureFlags`
- : Extra flags passed when executing the `configure` command of `Setup.hs`.
-@@ -331,7 +330,7 @@ Defaults to `false`.
- Defaults to `true` if supported.
- 
- `testTargets`
--: Names of the test suites to build and run. If unset, all test suites will be executed.
-+: Names of the test suites to build and run. If unset, all test suites are executed.
- 
- `preCompileBuildDriver`
- : Shell code to run before compiling `Setup.hs`.
-@@ -506,7 +505,7 @@ and `previousIntermediates` arguments.
- The basic idea is to first perform a full build of the package in question,
- save its intermediate build products for later, and then copy those build
- products into the build directory of an incremental build performed later.
--Then, GHC will use those build artifacts to avoid recompiling unchanged
-+Then GHC uses those build artifacts to avoid recompiling unchanged
- modules.
- 
- For more detail on how to store and use incremental build products, see
-@@ -525,18 +524,18 @@ let
-   # Incremental builds work with GHC >=9.4.
-   turtle = haskell.packages.ghc948.turtle;
- 
--  # This will do a full build of `turtle`, while writing the intermediate build products
-+  # This does a full build of `turtle`, while writing the intermediate build products
-   # (compiled modules, etc.) to the `intermediates` output.
-   turtle-full-build-with-incremental-output = overrideCabal (drv: {
-     doInstallIntermediates = true;
-     enableSeparateIntermediatesOutput = true;
-   }) turtle;
- 
--  # This will do an incremental build of `turtle` by copying the previously
-+  # This does an incremental build of `turtle` by copying the previously
-   # compiled modules and intermediate build products into the source tree
-   # before running the build.
-   #
--  # GHC will then naturally pick up and reuse these products, making this build
-+  # GHC then picks up and reuses these products, making this build
-   # complete much more quickly than the previous one.
-   turtle-incremental-build = overrideCabal (drv: {
-     previousIntermediates = turtle-full-build-with-incremental-output.intermediates;
-@@ -582,22 +581,20 @@ dependencies of `random`. Note that this environment does not mirror
- the environment used to build the package, but is intended as a convenient
- tool for development and simple debugging. `env` relies on the `ghcWithPackages`
- wrapper which automatically injects a pre-populated package-db into every
--GHC invocation. In contrast, using `nix-shell -A haskellPackages.random` will
--not result in an environment in which the dependencies are in GHCs package
--database. Instead, the Haskell builder will pass in all dependencies explicitly
-+GHC invocation. In contrast, using `nix-shell -A haskellPackages.random` does not result in an environment in which the dependencies are in GHCs package
-+database. Instead, the Haskell builder passes in all dependencies explicitly
+ `*HaskellDepends`
+@@ -549,7 +548,7 @@ turtle-incremental-build
+ In addition to building and installing Haskell software, Nixpkgs can also
+ provide development environments for Haskell projects. This has the advantage that you benefit from `cache.nixos.org` and no longer need to compile
+ all project dependencies yourself. While it is often very useful, this is not
+-the primary use case of our package set. Have a look at the section
++the primary use case of the package set. Have a look at the section
+ [](#haskell-available-versions) to learn which
+ versions of packages we provide and the section
+ [](#haskell-limitations), to judge whether a `haskellPackages`
+@@ -586,7 +585,7 @@ database. Instead, the Haskell builder passes in all dependencies explicitly
  via configure flags.
  
  `env` mirrors the normal derivation environment in one aspect: It does not include
- familiar development tools like `cabal-install`, since we rely on plain `Setup.hs`
--to build all packages. However, `cabal-install` will work as expected if in
-+to build all packages. However, `cabal-install` works as expected if in
+-familiar development tools like `cabal-install`, since we rely on plain `Setup.hs`
++familiar development tools like `cabal-install`, since Nixpkgs relies on plain `Setup.hs`
+ to build all packages. However, `cabal-install` works as expected if in
  `PATH` (e.g. when installed globally and using a `nix-shell` without `--pure`).
  A declarative and pure way of adding arbitrary development tools is provided
- via [](#haskell-shellFor).
+@@ -601,8 +600,8 @@ find a valid build plan locally. To prevent this you can either never run
+ the local Hackage db.
  
- When using `cabal-install` for dependency resolution you need to be a bit
--careful to achieve build purity. `cabal-install` will find and use all
--dependencies installed from the packages `env` via Nix, but it will also
--consult Hackage to potentially download and compile dependencies if it can’t
-+careful to achieve build purity. `cabal-install` finds and uses all
-+dependencies installed from the packages `env` via Nix, but it also consults Hackage to potentially download and compile dependencies if it can’t
- find a valid build plan locally. To prevent this you can either never run
- `cabal update`, remove the cabal database from your `~/.cabal` folder or run
- `cabal` with `--offline`. Note though, that for some usecases `cabal2nix` needs
-@@ -644,7 +641,7 @@ development environment inside `nix-shell`:
- `packages`
- : This argument is used to select the packages for which to build the
- development environment. This is a function that takes a Haskell package
--set and returns a list of packages. `shellFor` will pass the used package set to
-+set and returns a list of packages. `shellFor` passes the used package set to
- this function and include all dependencies of the returned package in the build
- environment. This means you can reuse Nix expressions of packages included in
- nixpkgs, but also use local Nix expressions like this: `hpkgs: [
-@@ -668,8 +665,8 @@ dependencies as well. Defaults to `[]`. (see also
- [](#haskell-derivation-deps))
+ Often you won't work on a package that is already part of `haskellPackages` or
+-Hackage, so we first need to write a Nix expression to obtain the development
+-environment from. We can generate one from an already
++Hackage, so you first need to write a Nix expression to obtain the development
++environment from. You can generate one from an already
+ existing cabal file using `cabal2nix`:
  
- `withHoogle`
--: If this is true, `hoogle` will be added to `nativeBuildInputs`.
--Additionally, its database will be populated with all included dependencies,
-+: If this is true, `hoogle` is added to `nativeBuildInputs`.
-+Additionally, its database is populated with all included dependencies,
- so you'll be able search through the documentation of your dependencies.
- Defaults to `false`.
+ ```console
+@@ -612,7 +611,7 @@ $ cabal2nix ./. > my-project.nix
+ ```
  
-@@ -681,7 +678,7 @@ dependencies. Defaults to `lib.id`.
- 
- `doBenchmark`
- : This is a shortcut for enabling `doBenchmark` via `genericBuilderArgsModifier`.
--Setting it to `true` will cause the development environment to include all
-+Setting it to `true` causes the development environment to include all
- benchmark dependencies which would be excluded by default. Defaults to `false`.
- 
- One neat property of `shellFor` is that it allows you to work on multiple
-@@ -752,14 +749,14 @@ pkgs.haskell-language-server.override {
- Where all strings `version` are allowed such that
- `haskell.packages.ghc${version}` is an existing package set.
- 
--When you run `haskell-language-server-wrapper` it will detect the GHC
-+When you run `haskell-language-server-wrapper` it detects the GHC
- version used by the project you are working on (by asking e.g. cabal or
--stack) and pick the appropriate versioned binary from your path.
-+stack) and picks the appropriate versioned binary from your path.
- 
- Be careful when installing HLS globally and using a pinned nixpkgs for a
- Haskell project in a `nix-shell`. If the Nixpkgs versions deviate to much
- (e.g., use different `glibc` versions) the `haskell-language-server-?.?.?`
--executable will try to detect these situations and refuse to start. It is
-+executable tries to detect these situations and refuses to start. It is
- recommended to obtain HLS via `nix-shell` from the Nixpkgs version pinned in
- there instead.
- 
-@@ -907,7 +904,7 @@ for this to work.
-   that may refer to other Haskell packages' store paths (like libraries and
-   documentation). This dramatically reduces the closure size of the resulting
-   derivation. Note that the executables are only statically linked against their
--  Haskell dependencies, but will still link dynamically against libc, GMP and
-+  Haskell dependencies, but still link dynamically against libc, GMP and
-   other system library dependencies.
- 
-   If a library or its dependencies use their Cabal-generated
-@@ -969,7 +966,7 @@ much smaller closure size.
- : Set the `broken` flag to `false` for `drv`.
- 
- `doDistribute drv`
--: Updates `hydraPlatforms` so that Hydra will build `drv`. This is
-+: Updates `hydraPlatforms` so that Hydra builds `drv`. This is
- sometimes necessary when working with versioned packages in
- `haskellPackages` which are not built by default.
- 
-@@ -1156,7 +1153,7 @@ requires executing the binaries in question.
- 
- [`cabal2nix`][cabal2nix] can generate Nix package definitions for arbitrary
- Haskell packages using [import from derivation][import-from-derivation].
--`cabal2nix` will generate Nix expressions that look like this:
-+`cabal2nix` generates Nix expressions that look like this:
+ The generated Nix expression evaluates to a function ready to be
+-`callPackage`-ed. For now, we can add a minimal `default.nix` that does this:
++`callPackage`-ed. You can add a minimal `default.nix` that does this:
  
  ```nix
- # cabal get mtl-2.2.1 && cd mtl-2.2.1 && cabal2nix .
-@@ -1180,8 +1177,8 @@ mkDerivation {
+ # Retrieve nixpkgs impurely from NIX_PATH. You can pin it instead.
+@@ -624,7 +623,7 @@ The generated Nix expression evaluates to a function ready to be
+ pkgs.haskellPackages.callPackage ./my-project.nix { }
+ ```
+ 
+-Using `nix-build default.nix` we can now build our project, but we can also
++Using `nix-build default.nix` you can now build your project, but you can also
+ enter a shell with all the package's dependencies available using `nix-shell
+ -A env default.nix`. If you have `cabal-install` installed globally, it'll work
+ inside the shell as expected.
+@@ -684,8 +683,8 @@ benchmark dependencies which would be excluded by default. Defaults to `false`.
+ One neat property of `shellFor` is that it allows you to work on multiple
+ packages using the same environment in conjunction with
+ [cabal.project files][cabal-project-files].
+-Say our example above depends on `distribution-nixpkgs` and we have a project
+-file set up for both, we can add the following `shell.nix` expression:
++Say your example above depends on `distribution-nixpkgs` and you have a project
++file set up for both, you can add the following `shell.nix` expression:
+ 
+ ```nix
+ {
+@@ -1133,7 +1132,7 @@ in this section. <!-- TODO(@sternenseemann): note about ifd section -->
+ `cabalSdist { src, name ? ... }`
+ : Generates the Cabal sdist tarball for `src`, suitable for uploading to Hackage.
+ Contrary to `haskell.lib.compose.sdistTarball`, it uses `cabal-install` over `Setup.hs`,
+-so it is usually faster: No build dependencies need to be downloaded, and we can
++so it is usually faster: No build dependencies need to be downloaded, and it can
+ skip compiling `Setup.hs`.
+ 
+ `buildFromCabalSdist drv`
+@@ -1177,7 +1176,7 @@ mkDerivation {
  }
  ```
  
--This expression should be called with `haskellPackages.callPackage`, which will
--supply [`haskellPackages.mkDerivation`](#haskell-mkderivation) and the Haskell
-+This expression should be called with `haskellPackages.callPackage`, which
-+supplies [`haskellPackages.mkDerivation`](#haskell-mkderivation) and the Haskell
+-This expression should be called with `haskellPackages.callPackage`, which
++Call this expression with `haskellPackages.callPackage`, which
+ supplies [`haskellPackages.mkDerivation`](#haskell-mkderivation) and the Haskell
  dependencies as arguments.
  
- `callCabal2nix name src args`
-@@ -1195,7 +1192,7 @@ dependencies as arguments.
-   `cabal2nix`.
+@@ -1249,7 +1248,7 @@ it does for the unstable branches.
  
-   `opts` are extra options for calling `cabal2nix`. If `opts` is a string, it
--  will be used as extra command line arguments for `cabal2nix`, e.g. `--subpath
-+  is used as extra command line arguments for `cabal2nix`, e.g. `--subpath
-   path/to/dir/containing/cabal-file`. Otherwise, `opts` should be an AttrSet
-   which can contain the following attributes:
+ ### Why is topic X not covered in this section? Why is section Y missing? {#haskell-why-not-covered}
  
-@@ -1206,7 +1203,7 @@ dependencies as arguments.
-   : A function which is used to modify the given `src` instead of the default
-     filter.
+-We have been working on [moving the Nixpkgs Haskell documentation back into the
++Nixpkgs is [moving the Nixpkgs Haskell documentation back into the
+ nixpkgs manual](https://github.com/NixOS/nixpkgs/issues/121403). <!-- krank:ignore-line -->
+ Since this process has not been completed yet, you may find some topics missing here
+ covered in the old [haskell4nix docs](https://haskell4nix.readthedocs.io/).
+@@ -1283,12 +1282,12 @@ prefer `haskell.lib.compose.disableLibraryProfiling` (see
+ continuing to substitute their dependencies and GHC.
+ :::
  
--    The default source filter will remove all files from `src` except for
-+    The default source filter removes all files from `src` except for
-     `.cabal` files and `package.yaml` files.
+-Since we need to change the profiling settings for the desired Haskell package
++Because you need to change the profiling settings for the desired Haskell package
+ set _and_ GHC (as the core libraries like `base`, `filepath` etc. are bundled
+ with GHC), it is recommended to use overlays for Nixpkgs to change them.
+ Since the interrelated parts, i.e. the package set and GHC, are connected
+-via the Nixpkgs fixpoint, we need to modify them both in a way that preserves
+-their connection (or else we'd have to wire it up again manually). This is
++via the Nixpkgs fixpoint, you need to modify them both in a way that preserves
++their connection (or else you'd have to wire it up again manually). This is
+ achieved by changing GHC and the package set in separate overlays to prevent
+ the package set from pulling in GHC from `prev`.
  
- <!--
-@@ -1277,7 +1274,7 @@ over output size. You may want to…
- ::: {.note}
- The method described below affects the build of all libraries in the
- respective Haskell package set as well as GHC. If your choices differ from
--Nixpkgs' default for your (host) platform, you will lose the ability to
-+Nixpkgs' default for your (host) platform, you lose the ability to
- substitute from the official binary cache.
- 
- If you are concerned about build times and thus want to disable profiling, it
