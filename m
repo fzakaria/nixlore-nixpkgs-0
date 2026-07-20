@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.native-sparse-attention-pytorch: init at 0.2.3
-Date: Mon, 20 Jul 2026 16:11:16 +0000
-Message-ID: <536962.c5024423443@nixpkgs.nixlore.dev>
-In-Reply-To: <536962@nixpkgs.nixlore.dev>
-References: <536962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asynch: init at 0.3.1
+Date: Mon, 20 Jul 2026 16:11:17 +0000
+Message-ID: <536995.c5024423577@nixpkgs.nixlore.dev>
+In-Reply-To: <536995@nixpkgs.nixlore.dev>
+References: <536995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536962#issuecomment-5024423443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536995#issuecomment-5024423577
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
