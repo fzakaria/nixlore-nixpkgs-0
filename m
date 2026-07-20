@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inline-snapshot: 0.34.2 -> 0.36.0
-Date: Mon, 20 Jul 2026 15:38:15 +0000
-Message-ID: <543695.rc3615525249@nixpkgs.nixlore.dev>
-In-Reply-To: <543695.patch.fa7a850096ad@nixpkgs.nixlore.dev>
-References: <543695@nixpkgs.nixlore.dev> <543695.patch.fa7a850096ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: fix treefmt
+Date: Mon, 20 Jul 2026 15:38:41 +0000
+Message-ID: <543886.c5024108141@nixpkgs.nixlore.dev>
+In-Reply-To: <543886@nixpkgs.nixlore.dev>
+References: <543886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543695#discussion_r3615525249
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543886#issuecomment-5024108141
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
-> @@ -19,18 +22,27 @@
->    typing-extensions,
->  }:
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "inline-snapshot";
-> -  version = "0.34.2";
-> +  version = "0.35.0";
-
-```suggestion
-  version = "0.35.2";
-```
+yeah it's very ugly. tried splitting it with the `}` on a newline from the content and nixfmt didn't like that either. could've done `\` in bash to make the line less long but it didn't seem worth the rebuilds for such a trivial thing, even if just a few.
