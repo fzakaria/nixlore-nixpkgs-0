@@ -1,15 +1,24 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.15.12 -> 0.16.8
-Date: Mon, 20 Jul 2026 05:29:53 +0000
-Message-ID: <543671.c5019080235@nixpkgs.nixlore.dev>
-In-Reply-To: <543671@nixpkgs.nixlore.dev>
-References: <543671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vim: 9.2.0389 -> 9.2.0541
+Date: Mon, 20 Jul 2026 05:31:21 +0000
+Message-ID: <543710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543671#issuecomment-5019080235
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #525069.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543710
+base-commit: 2834584747ffcacecda0a4c28d1a24c0998bc42d
