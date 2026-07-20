@@ -1,64 +1,41 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] python3,python2: partially apply hasSuffix
-Date: Mon, 20 Jul 2026 14:35:21 +0000
-Message-ID: <543869.patch.ac2d0c5710ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] lib/types/passwdEntry: partially apply hasInfix
+Date: Mon, 20 Jul 2026 14:35:22 +0000
+Message-ID: <543869.patch.34cb6a2f9b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <543869@nixpkgs.nixlore.dev>
 References: <543869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/ac2d0c5710ce4dc9889168214fdbed4011dbe1d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/34cb6a2f9b0cc89db287f0873c13a89941c38868
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/interpreters/python/mk-python-derivation.nix | 4 +++-
- .../misc/resholve/python2/mk-python-derivation.nix           | 5 ++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ lib/types.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index bc44a7de7178..fdc896fa66ec 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -59,6 +59,8 @@ let
+diff --git a/lib/types.nix b/lib/types.nix
+index 8ed7bec21713..6d6f471e51b4 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -91,6 +91,9 @@ let
      in
-     fixedWidthString len " " name;
+     if pos == null then "" else " at ${pos.file}:${toString pos.line}:${toString pos.column}";
  
-+  hasZipSuffix = hasSuffix "zip";
++  hasColonInfix = hasInfix ":";
++  hasNewlineInfix = hasInfix "\n";
 +
-   isPythonModule =
-     drv:
-     # all pythonModules have the pythonModule attribute
-@@ -317,7 +319,7 @@ lib.extendMkDerivation {
-       ++ optionals removeBinBytecode [
-         pythonRemoveBinBytecodeHook
-       ]
--      ++ optionals (hasSuffix "zip" (finalAttrs.src.name or "")) [
-+      ++ optionals (attrs ? src.name && hasZipSuffix attrs.src.name) [
-         unzip
-       ]
-       ++ optionals (format' == "setuptools") [
-diff --git a/pkgs/development/misc/resholve/python2/mk-python-derivation.nix b/pkgs/development/misc/resholve/python2/mk-python-derivation.nix
-index e6e660d704e5..c517b5393a24 100644
---- a/pkgs/development/misc/resholve/python2/mk-python-derivation.nix
-+++ b/pkgs/development/misc/resholve/python2/mk-python-derivation.nix
-@@ -27,6 +27,9 @@
-   eggBuildHook,
-   eggInstallHook,
- }:
-+let
-+  hasZipSuffix = lib.hasSuffix "zip";
-+in
- lib.extendMkDerivation {
-   constructDrv = stdenv.mkDerivation;
+   # Internal functor to help for migrating functor.wrapped to functor.payload.elemType
+   # Note that individual attributes can be overridden if needed.
+   elemTypeFunctor =
+@@ -580,7 +583,7 @@ rec {
  
-@@ -207,7 +210,7 @@ lib.extendMkDerivation {
-       ++ lib.optionals removeBinBytecode [
-         pythonRemoveBinBytecodeHook
-       ]
--      ++ lib.optionals (lib.hasSuffix "zip" (attrs.src.name or "")) [
-+      ++ lib.optionals (attrs ? src.name && hasZipSuffix attrs.src.name) [
-         unzip
-       ]
-       ++ lib.optionals (format == "setuptools") [
+   passwdEntry =
+     entryType:
+-    addCheck entryType (str: !(hasInfix ":" str || hasInfix "\n" str))
++    addCheck entryType (str: !(hasColonInfix str || hasNewlineInfix str))
+     // {
+       name = "passwdEntry ${entryType.name}";
+       description = "${
