@@ -1,25 +1,27 @@
 From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gimp3: fix Darwin build
-Date: Mon, 20 Jul 2026 00:07:22 +0000
-Message-ID: <513484.rc3611611902@nixpkgs.nixlore.dev>
-In-Reply-To: <513484.rc3236895051@nixpkgs.nixlore.dev>
-References: <513484@nixpkgs.nixlore.dev> <513484.rc3236895051@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 00:07:42 +0000
+Message-ID: <513484.rc3611612181@nixpkgs.nixlore.dev>
+In-Reply-To: <513484.rc3420686247@nixpkgs.nixlore.dev>
+References: <513484@nixpkgs.nixlore.dev> <513484.rc3420686247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513484#discussion_r3611611902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513484#discussion_r3611612181
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -81,6 +83,40 @@ let
->        pygobject3
->      ]
->    );
+> @@ -265,19 +302,33 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  }
+> +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+> +    # Needed when running GIMP during the build.
+> +    BABL_PATH = "${babl}/lib/babl-0.1";
+> +    GEGL_PATH = "${gegl}/lib/gegl-0.4";
 > +
-> +  librsvgForGimp =
+> +    # Needed so GIMP uses the loader cache from the local librsvg override.
+> +    GDK_PIXBUF_MODULE_FILE = "${librsvgForGimp}/${gdk-pixbuf.binaryDir}/loaders.cache";
 
-I agree, but same as https://github.com/NixOS/nixpkgs/pull/513484#discussion_r3213416232, keeping the scope of this PR to GIMP until a consensus is reached on how to fix it. Other PRs may be opened as that happens. 
-
-Thank you for sharing the existing PR, I tried it and found it to not work with recent changes in master, I commented over there
+No, this will be cleaned up
