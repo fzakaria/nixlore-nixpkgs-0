@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.2 -> 0.6.4
-Date: Mon, 20 Jul 2026 08:18:22 +0000
-Message-ID: <543735.merged.1784535502@nixpkgs.nixlore.dev>
-In-Reply-To: <543735@nixpkgs.nixlore.dev>
-References: <543735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.darabonba-core: 1.0.7 -> 1.0.8
+Date: Mon, 20 Jul 2026 08:18:44 +0000
+Message-ID: <543734.merged.1784535524@nixpkgs.nixlore.dev>
+In-Reply-To: <543734@nixpkgs.nixlore.dev>
+References: <543734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543734
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae467016fb1751a4019aa76deac5cd438288c825.
+Merged into master as 5b64f4be3a6449f0b8b98a706c392c124e0a667d.
