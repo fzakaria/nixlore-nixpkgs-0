@@ -1,36 +1,29 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pzip: adopt
-Date: Mon, 20 Jul 2026 07:50:01 +0000
-Message-ID: <543750.patch.1a3c2a73c4ba@nixpkgs.nixlore.dev>
-In-Reply-To: <543750@nixpkgs.nixlore.dev>
-References: <543750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.2 -> 0.6.4
+Date: Mon, 20 Jul 2026 07:50:13 +0000
+Message-ID: <543735.c5019939550@nixpkgs.nixlore.dev>
+In-Reply-To: <543735@nixpkgs.nixlore.dev>
+References: <543735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543750/commits/1a3c2a73c4bac4aa24e3fcf6ba61fda0dc741f9f
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543735#issuecomment-5019939550
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/458096.
+## `nixpkgs-review` result
 
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543735`
+Commit: `d934b746eca93eacb9373cd87f2714c380bde4b7`
+
 ---
- pkgs/by-name/pz/pzip/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pz/pzip/package.nix b/pkgs/by-name/pz/pzip/package.nix
-index 7d87526404a5..1e1502d40eeb 100644
---- a/pkgs/by-name/pz/pzip/package.nix
-+++ b/pkgs/by-name/pz/pzip/package.nix
-@@ -32,7 +32,9 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/ybirader/pzip";
-     changelog = "https://github.com/ybirader/pzip/releases/tag/${finalAttrs.src.rev}";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      sheeeng
-+    ];
-     mainProgram = "pzip";
-   };
- })
+  :white_check_mark: 3 packages built:
+
+- python313Packages.boschshcpy
+- python314Packages.boschshcpy
+- tests.home-assistant-components.bosch_shc
