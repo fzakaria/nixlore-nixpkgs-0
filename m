@@ -1,39 +1,94 @@
-From: "Malix | Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add malix
-Date: Mon, 20 Jul 2026 01:34:21 +0000
-Message-ID: <543667.patch.09dc6df6646a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weave: init at 0.3.6
+Date: Mon, 20 Jul 2026 01:34:22 +0000
+Message-ID: <543667.patch.f4229491c3bc@nixpkgs.nixlore.dev>
 In-Reply-To: <543667@nixpkgs.nixlore.dev>
 References: <543667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543667/commits/09dc6df6646aab26ac91c2b59c6a50fd5dcbb6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543667/commits/f4229491c3bc50d0b6135fac05f92478cea00d46
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/we/weave/package.nix | 69 +++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/we/weave/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3a26d7cfad55..8a0b3fc18553 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17012,6 +17012,16 @@
-     githubId = 117918464;
-     keys = [ { fingerprint = "B5ED 595C 8C7E 133C 6B68  63C8 CFEF 1E35 0351 F72D"; } ];
-   };
-+  malix = {
-+    name = "Malix - Alix Brunet";
-+    github = "Malix-Labs";
-+    githubId = 76160668;
-+    email = "alixbrunetcontact+nixpkgs@gmail.com";
-+    keys = [
-+      { fingerprint = "cgtiI0dV+OGTuIFFuuCPWZPgF5OaiSkmZzobIdoWQO0"; } # SSH
-+      { fingerprint = "369E2AB995539B6F30AAC24C600394C79ED874E5"; } # OpenPGP
-+    ];
+diff --git a/pkgs/by-name/we/weave/package.nix b/pkgs/by-name/we/weave/package.nix
+new file mode 100644
+index 000000000000..1f38eab1cfc0
+--- /dev/null
++++ b/pkgs/by-name/we/weave/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++  versionCheckHook,
++  pkg-config,
++  openssl,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "weave";
++  version = "0.3.6";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "ataraxy-labs";
++    repo = "weave";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-VlJUXAXlWpFGlJgAEhhdeX35AZV/G/IJlXEjU/7SfJg=";
 +  };
-   malo = {
-     email = "mbourgon@gmail.com";
-     github = "malob";
++
++  cargoHash = "sha256-ZPe9l3S88idwYrayT5mmagW/VdA0VlUHTDXVyHoOF1w=";
++
++  cargoBuildFlags = [
++    "--bin"
++    "weave"
++
++    "--bin"
++    "weave-driver"
++
++    "--bin"
++    "weave-mcp"
++  ];
++
++  cargoTestFlags = [
++    "--package"
++    "weave-cli"
++
++    "--package"
++    "weave-driver"
++
++    "--package"
++    "weave-mcp"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Entity-level semantic merge driver for Git";
++    homepage = "https://ataraxy-labs.github.io/weave/";
++    changelog = "https://github.com/ataraxy-labs/weave/releases/tag/v${finalAttrs.version}";
++    license =
++      with lib.licenses;
++      OR [
++        asl20
++        mit
++      ];
++    maintainers = with lib.maintainers; [ malix ];
++    mainProgram = "weave";
++  };
++})
