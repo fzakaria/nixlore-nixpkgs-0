@@ -1,42 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/87] python3Packages.extract-msg: 0.55.0 -> 0.56.0
-Date: Mon, 20 Jul 2026 10:40:28 +0000
-Message-ID: <543801.patch.bfabe8c8fa8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/87] python3Packages.gehomesdk: 2026.5.4 -> 2026.7.2
+Date: Mon, 20 Jul 2026 10:40:29 +0000
+Message-ID: <543801.patch.abcedb9d4a5b@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/bfabe8c8fa8a0c0c7229dfc885a1681eba4997f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/abcedb9d4a5b410ce7515801d30295eb6a54038f
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TeamMsgExtractor/msg-extractor/compare/v0.55.0...v0.56.0
-
-Changelog: https://github.com/TeamMsgExtractor/msg-extractor/blob/v0.56.0/CHANGELOG.md
+Changelog: https://github.com/simbaja/gehome/releases/tag/2026.7.2
 ---
- pkgs/development/python-modules/extract-msg/default.nix | 4 ++--
+ pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
-index d0cd36b0d317..50c7e0a484c3 100644
---- a/pkgs/development/python-modules/extract-msg/default.nix
-+++ b/pkgs/development/python-modules/extract-msg/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
+index 0dbf70b29378..93211b5ad7ea 100644
+--- a/pkgs/development/python-modules/gehomesdk/default.nix
++++ b/pkgs/development/python-modules/gehomesdk/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "extract-msg";
--  version = "0.55.0";
-+  version = "0.56.0";
+   pname = "gehomesdk";
+-  version = "2026.5.4";
++  version = "2026.7.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "TeamMsgExtractor";
-     repo = "msg-extractor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n/v3ubgzWlWqLXZfy1O7+FvTJoLMtgL7DFPL39SZnfM=";
-+    hash = "sha256-Zp31WhQQMJlxg52AHsiqxyxqIy1BXpdBkyNIgg2V5aw=";
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-zKYe7vIXSFbtTqaCLEAHQvuDRGGXqorqfFqVVpBWuJs=";
++    hash = "sha256-dSx+fmQU8UJTVaBaNWyJh302CDb7LcyELSnL0B0sbjk=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ setuptools ];
