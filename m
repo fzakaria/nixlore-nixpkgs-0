@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/87] cloudlog: 2.8.15 -> 2.8.16
-Date: Mon, 20 Jul 2026 10:39:58 +0000
-Message-ID: <543801.patch.8266002f8995@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/87] viceroy: 0.19.0 -> 0.20.1
+Date: Mon, 20 Jul 2026 10:39:59 +0000
+Message-ID: <543801.patch.eb158c4ba35b@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/8266002f89951123c3865bf89bbd3a50ae6a3858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/eb158c4ba35b5e0c295a89ece8b6b57f80a3536e
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cloudlog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/viceroy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cloudlog/package.nix b/pkgs/by-name/cl/cloudlog/package.nix
-index 1da92bab38a0..95d66a9b050b 100644
---- a/pkgs/by-name/cl/cloudlog/package.nix
-+++ b/pkgs/by-name/cl/cloudlog/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/vi/viceroy/package.nix b/pkgs/by-name/vi/viceroy/package.nix
+index b8b09a2b2a93..29cfe26a82f9 100644
+--- a/pkgs/by-name/vi/viceroy/package.nix
++++ b/pkgs/by-name/vi/viceroy/package.nix
+@@ -6,16 +6,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.8.15";
-+  version = "2.8.16";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "viceroy";
+-  version = "0.19.0";
++  version = "0.20.1";
  
    src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    hash = "sha256-WkOe1Y1pmyAqRfEy7PigiBGscfIJemqcEYTqvpNnwsc=";
-+    hash = "sha256-lu8ioYOFCv49vox1JjzzdPeM4RR6//uX+m+We7fj9Jc=";
+     owner = "fastly";
+     repo = "viceroy";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-LBjsA6theYcK29vB7v2WsGFSenH2wsyCNiJMdCUxo7c=";
++    hash = "sha256-8tQtDjw4+A+2e6LRaJtATpnaWa+kaD/9VU5lAW82U0k=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-gDozV3CSqzMiha1gITxntBf+YiZzveIKJcTFxNdqSfw=";
++  cargoHash = "sha256-+ZNvZwcHpez+3eOhsRNwTj3SariGAZhFL1i72Wn1CJ8=";
+ 
+   cargoTestFlags = [
+     "--package"
