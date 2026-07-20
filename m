@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockpit-zfs: 1.2.30 -> 1.2.33
-Date: Mon, 20 Jul 2026 23:01:45 +0000
-Message-ID: <544002.patch.0100014276bd@nixpkgs.nixlore.dev>
-In-Reply-To: <544002@nixpkgs.nixlore.dev>
-References: <544002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sqlalchemy_1_3: drop
+Date: Mon, 20 Jul 2026 23:02:43 +0000
+Message-ID: <543999.c5028093009@nixpkgs.nixlore.dev>
+In-Reply-To: <543999@nixpkgs.nixlore.dev>
+References: <543999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544002/commits/0100014276bd2c8091a3c4588388ecf52c1ccb4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543999#issuecomment-5028093009
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cockpit-zfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cockpit-zfs/package.nix b/pkgs/by-name/co/cockpit-zfs/package.nix
-index 5ead4c6b4786..23189d2644da 100644
---- a/pkgs/by-name/co/cockpit-zfs/package.nix
-+++ b/pkgs/by-name/co/cockpit-zfs/package.nix
-@@ -46,14 +46,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cockpit-zfs";
--  version = "1.2.30";
-+  version = "1.2.33";
- 
-   src = fetchFromGitHub {
-     owner = "45Drives";
-     repo = "cockpit-zfs";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-G24xNoKoBnlXxxyo9IJIoQW3PrktQxsx37/cX6QYfyE=";
-+    hash = "sha256-3KoCp4gcWYuama+7t1oQhif3/Ii/zSlhyeNTH3mvbNg=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543999`
+Commit: `cb8fa39c1d5e4010a2f2cb71b3cd9ab5cb0f1b3f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- szurubooru.server
