@@ -1,51 +1,301 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trurl: fix tests with curl 8.21.0
-Date: Mon, 20 Jul 2026 21:01:09 +0000
-Message-ID: <543973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trurl: fix tests with curl 8.21.0
+Date: Mon, 20 Jul 2026 21:01:10 +0000
+Message-ID: <543973.patch.ca615838aa11@nixpkgs.nixlore.dev>
+In-Reply-To: <543973@nixpkgs.nixlore.dev>
+References: <543973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543973/commits/ca615838aa11a5ec055a55a185d972a4c3d7137c
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #543817
-
-I also added myself as maintainer, if you don't mind @christoph-heiss
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543973
-base-commit: 2c42d98fef2034fcf5e9e64a7ba384aff3459d0e
+ pkgs/by-name/tr/trurl/package.nix             |   2 +-
+ .../tr/trurl/tests-uppercase-hex.patch        | 208 ++++++++++++++++--
+ 2 files changed, 187 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trurl/package.nix b/pkgs/by-name/tr/trurl/package.nix
+index 345b14b03c74..09e53d2f4e35 100644
+--- a/pkgs/by-name/tr/trurl/package.nix
++++ b/pkgs/by-name/tr/trurl/package.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/curl/trurl/commit/f22a2c45956f35702e437fb83ac05376f1956ec5.patch";
+       hash = "sha256-7CkUs5tMk77WKc7SlgE2NslHtU5cViKSGhHj3IBlpWo=";
+     })
+-    # https://github.com/curl/trurl/pull/441
++    # https://github.com/curl/trurl/pull/441 + fix for more tests
+     ./tests-uppercase-hex.patch
+   ];
+ 
+diff --git a/pkgs/by-name/tr/trurl/tests-uppercase-hex.patch b/pkgs/by-name/tr/trurl/tests-uppercase-hex.patch
+index 8308b8e2c15f..5e8e61fa6f51 100644
+--- a/pkgs/by-name/tr/trurl/tests-uppercase-hex.patch
++++ b/pkgs/by-name/tr/trurl/tests-uppercase-hex.patch
+@@ -1,37 +1,66 @@
++diff --git a/tests.json b/tests.json
++index 891271c..c8606b0 100644
+ --- a/tests.json
+ +++ b/tests.json
+-@@ -749,6 +749,7 @@
+-                 "query=user=me"
++@@ -473,12 +473,27 @@
++                 "https://example.com/#%2e%61%13%Fa"
+              ]
+          },
+ +        "excludes": ["uppercase-hex"],
+          "expected": {
+-             "stdout": "https://curl.se/hello?user%3dme\n",
++             "stdout": "https://example.com/#.a%13%fa\n",
+              "stderr": "",
+-@@ -761,6 +762,22 @@
+-                 "--url",
+-                 "https://curl.se/hello",
+-                 "--set",
+-+                "query=user=me"
++             "returncode": 0
++         }
++     },
+++    {
+++        "input": {
+++            "arguments": [
+++                "--url",
+++                "https://example.com/#%2e%61%13%Fa"
+ +            ]
+ +        },
+ +        "required": ["uppercase-hex"],
+ +        "expected": {
+-+            "stdout": "https://curl.se/hello?user%3Dme\n",
+++            "stdout": "https://example.com/#.a%13%FA\n",
+ +            "stderr": "",
+ +            "returncode": 0
+ +        }
+ +    },
++     {
++         "input": {
++             "arguments": [
++@@ -749,12 +764,29 @@
++                 "query=user=me"
++             ]
++         },
+++        "excludes": ["uppercase-hex"],
++         "expected": {
++             "stdout": "https://curl.se/hello?user%3dme\n",
++             "stderr": "",
++             "returncode": 0
++         }
++     },
+ +    {
+ +        "input": {
+ +            "arguments": [
+ +                "--url",
+ +                "https://curl.se/hello",
+ +                "--set",
+-                 "fragment= hello"
+-             ]
+-         },
+-@@ -2132,6 +2149,7 @@
+++                "query=user=me"
+++            ]
+++        },
+++        "required": ["uppercase-hex"],
+++        "expected": {
+++            "stdout": "https://curl.se/hello?user%3Dme\n",
+++            "stderr": "",
+++            "returncode": 0
+++        }
+++    },
++     {
++         "input": {
++             "arguments": [
++@@ -2132,12 +2164,33 @@
+                  "query:=a&b&a%26b"
+              ]
+          },
+@@ -39,10 +68,12 @@
+          "expected": {
+              "stdout": "http://localhost/ABC%5c%5c?a&b&a%26b\n",
+              "returncode": 0,
+-@@ -2141,6 +2159,26 @@
+-     {
+-         "input": {
+-             "arguments": [
++             "stderr": ""
++         }
++     },
+++    {
+++        "input": {
+++            "arguments": [
+ +                "-s",
+ +                "scheme:=http",
+ +                "-s",
+@@ -60,13 +91,37 @@
+ +            "stderr": ""
+ +        }
+ +    },
++     {
++         "input": {
++             "arguments": [
++@@ -2811,12 +2864,26 @@
++                 "https://example.com/one/t%61o/%2F%42/"
++             ]
++         },
+++        "excludes": ["uppercase-hex"],
++         "expected": {
++             "stdout": "https://example.com/one/tao/%2fB/\n",
++             "stderr": "",
++             "returncode": 0
++         }
++     },
+ +    {
+ +        "input": {
+ +            "arguments": [
+-                 "-g",
+-                 "{query:b}\\t{query-all:a}\\n{:query:b}\\t{:query-all:a}",
+-                 "https://example.org/foo?a=1&b=%23&a=%26#hello"
+-@@ -2825,11 +2863,27 @@
+++                "https://example.com/one/t%61o/%2F%42/"
+++            ]
+++        },
+++        "required": ["uppercase-hex"],
+++        "expected": {
+++            "stdout": "https://example.com/one/tao/%2FB/\n",
+++            "stderr": "",
+++            "returncode": 0
+++        }
+++    },
++     {
++         "input": {
++             "arguments": [
++@@ -2825,12 +2892,28 @@
+                  "path=%61"
+              ]
+          },
+@@ -76,7 +131,7 @@
+              "stderr": "",
+              "returncode": 0
+          }
+-+    },
++     },
+ +    {
+ +        "input": {
+ +            "arguments": [
+@@ -91,6 +146,115 @@
+ +            "stderr": "",
+ +            "returncode": 0
+ +        }
+++    },
++     {
++         "input": {
++             "arguments": [
++@@ -2991,36 +3074,78 @@
++                 "http://example.com/?a=%5D"
++             ]
++         },
+++        "excludes": ["uppercase-hex"],
++         "expected": {
++             "stdout": "http://example.com/?a=%5d\n",
++             "stderr": "",
++             "returncode": 0
++         }
++     },
+++    {
+++        "input": {
+++            "arguments": [
+++                "http://example.com/?a=%5D"
+++            ]
+++        },
+++        "required": ["uppercase-hex"],
+++        "expected": {
+++            "stdout": "http://example.com/?a=%5D\n",
+++            "stderr": "",
+++            "returncode": 0
+++        }
+++    },
++     {
++         "input": {
++             "arguments": [
++                 "http://example.com/?a=%5D&b=%5D"
++             ]
++         },
+++        "excludes": ["uppercase-hex"],
++         "expected": {
++             "stdout": "http://example.com/?a=%5d&b=%5d\n",
++             "stderr": "",
++             "returncode": 0
++         }
++     },
+++    {
+++        "input": {
+++            "arguments": [
+++                "http://example.com/?a=%5D&b=%5D"
+++            ]
+++        },
+++        "required": ["uppercase-hex"],
+++        "expected": {
+++            "stdout": "http://example.com/?a=%5D&b=%5D\n",
+++            "stderr": "",
+++            "returncode": 0
+++        }
+++    },
++     {
++         "input": {
++             "arguments": [
++                 "sftp://us%65r:pwd;giraffe@odd"
++             ]
++         },
+++        "excludes": ["uppercase-hex"],
++         "expected": {
++             "stdout": "sftp://user:pwd%3bgiraffe@odd/\n",
++             "stderr": "",
++             "returncode": 0
++         }
++     },
+++    {
+++        "input": {
+++            "arguments": [
+++                "sftp://us%65r:pwd;giraffe@odd"
+++            ]
+++        },
+++        "required": ["uppercase-hex"],
+++        "expected": {
+++            "stdout": "sftp://user:pwd%3Bgiraffe@odd/\n",
+++            "stderr": "",
+++            "returncode": 0
+++        }
+++    },
++     {
++         "input": {
++             "arguments": [
++@@ -3055,12 +3180,28 @@
++                 "[:password]"
++             ]
++         },
+++        "excludes": ["uppercase-hex"],
++         "expected": {
++             "stdout": "pwd%3bgiraffe\n",
++             "stderr": "",
++             "returncode": 0
++         }
+      },
+++    {
+++        "input": {
+++            "arguments": [
+++                "sftp://us%65r:pwd;giraffe@odd",
+++                "--get",
+++                "[:password]"
+++            ]
+++        },
+++        "required": ["uppercase-hex"],
+++        "expected": {
+++            "stdout": "pwd%3Bgiraffe\n",
+++            "stderr": "",
+++            "returncode": 0
+++        }
+++    },
+      {
+          "input": {
++             "arguments": [
