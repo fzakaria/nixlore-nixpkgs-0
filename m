@@ -1,40 +1,351 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaper: unpin from ffmpeg_4
-Date: Mon, 20 Jul 2026 20:07:39 +0000
-Message-ID: <543965.patch.07ba13e6dc07@nixpkgs.nixlore.dev>
-In-Reply-To: <543965@nixpkgs.nixlore.dev>
-References: <543965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2026-07-20
+Date: Mon, 20 Jul 2026 20:13:26 +0000
+Message-ID: <543898.c5026836270@nixpkgs.nixlore.dev>
+In-Reply-To: <543898@nixpkgs.nixlore.dev>
+References: <543898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543965/commits/07ba13e6dc072490fae4d3b8ea6df622c1d52594
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543898#issuecomment-5026836270
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reaper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reaper/package.nix b/pkgs/by-name/re/reaper/package.nix
-index dd34c1d76d44..5ba463a9a06d 100644
---- a/pkgs/by-name/re/reaper/package.nix
-+++ b/pkgs/by-name/re/reaper/package.nix
-@@ -13,7 +13,7 @@
-   lame,
-   libxml2_13,
-   libjack2,
--  ffmpeg_4-headless,
-+  ffmpeg-headless,
-   vlc,
-   xdg-utils,
-   xdotool,
-@@ -120,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
-               curl
-               lame
-               libxml2_13
--              ffmpeg_4-headless
-+              ffmpeg-headless
-               vlc
-               xdotool
-               stdenv.cc.cc
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543898`
+Commit: `961fdaadb359ec470ca7e95a35be5c276e66dff5`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 103 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.d
+- vimPlugins.nvim-treesitter-parsers.dart
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.faust
+- vimPlugins.nvim-treesitter-parsers.fish
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.fortran
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.git_rebase
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glimmer
+- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.groovy
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.htmldjango
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.ispc
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.kos
+- vimPlugins.nvim-treesitter-parsers.kotlin
+- vimPlugins.nvim-treesitter-parsers.koto
+- vimPlugins.nvim-treesitter-parsers.liquid
+- vimPlugins.nvim-treesitter-parsers.m68k
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.meson
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.pod
+- vimPlugins.nvim-treesitter-parsers.powershell
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.ql
+- vimPlugins.nvim-treesitter-parsers.qmldir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.r
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rego
+- vimPlugins.nvim-treesitter-parsers.requirements
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.slim
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tact
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vim
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-parsers.zsh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 103 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.d
+- vimPlugins.nvim-treesitter-parsers.dart
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.faust
+- vimPlugins.nvim-treesitter-parsers.fish
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.fortran
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.git_rebase
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glimmer
+- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.groovy
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.htmldjango
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.ispc
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.kos
+- vimPlugins.nvim-treesitter-parsers.kotlin
+- vimPlugins.nvim-treesitter-parsers.koto
+- vimPlugins.nvim-treesitter-parsers.liquid
+- vimPlugins.nvim-treesitter-parsers.m68k
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.meson
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.pod
+- vimPlugins.nvim-treesitter-parsers.powershell
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.ql
+- vimPlugins.nvim-treesitter-parsers.qmldir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.r
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rego
+- vimPlugins.nvim-treesitter-parsers.requirements
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.slim
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tact
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vim
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-parsers.zsh
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 103 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.beancount
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.cmake
+- vimPlugins.nvim-treesitter-parsers.cue
+- vimPlugins.nvim-treesitter-parsers.d
+- vimPlugins.nvim-treesitter-parsers.dart
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.djot
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.enforce
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.faust
+- vimPlugins.nvim-treesitter-parsers.fish
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.fortran
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.gap
+- vimPlugins.nvim-treesitter-parsers.git_rebase
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glimmer
+- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.gren
+- vimPlugins.nvim-treesitter-parsers.groovy
+- vimPlugins.nvim-treesitter-parsers.haskell
+- vimPlugins.nvim-treesitter-parsers.htmldjango
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.inko
+- vimPlugins.nvim-treesitter-parsers.ispc
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.jinja
+- vimPlugins.nvim-treesitter-parsers.jinja_inline
+- vimPlugins.nvim-treesitter-parsers.json5
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.kos
+- vimPlugins.nvim-treesitter-parsers.kotlin
+- vimPlugins.nvim-treesitter-parsers.koto
+- vimPlugins.nvim-treesitter-parsers.liquid
+- vimPlugins.nvim-treesitter-parsers.m68k
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.meson
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.pkl
+- vimPlugins.nvim-treesitter-parsers.pod
+- vimPlugins.nvim-treesitter-parsers.powershell
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.ql
+- vimPlugins.nvim-treesitter-parsers.qmldir
+- vimPlugins.nvim-treesitter-parsers.qmljs
+- vimPlugins.nvim-treesitter-parsers.query
+- vimPlugins.nvim-treesitter-parsers.r
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.rego
+- vimPlugins.nvim-treesitter-parsers.requirements
+- vimPlugins.nvim-treesitter-parsers.rescript
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.sflog
+- vimPlugins.nvim-treesitter-parsers.slim
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tact
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-parsers.vim
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-parsers.zsh
