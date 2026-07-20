@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.deltachat2: 0.10.0 -> 1.0.3
-Date: Mon, 20 Jul 2026 16:22:53 +0000
-Message-ID: <540600.closed.1784564573@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 16:22:54 +0000
+Message-ID: <540600.reopened.1784564574@nixpkgs.nixlore.dev>
 In-Reply-To: <540600@nixpkgs.nixlore.dev>
 References: <540600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
