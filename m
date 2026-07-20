@@ -1,27 +1,24 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: add aarch64-darwin support
-Date: Mon, 20 Jul 2026 12:59:08 +0000
-Message-ID: <543384.rc3614435958@nixpkgs.nixlore.dev>
-In-Reply-To: <543384.rc3610599395@nixpkgs.nixlore.dev>
-References: <543384@nixpkgs.nixlore.dev> <543384.rc3610599395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.9.2 -> 2.9.3
+Date: Mon, 20 Jul 2026 13:00:00 +0000
+Message-ID: <543396.c5022508113@nixpkgs.nixlore.dev>
+In-Reply-To: <543396@nixpkgs.nixlore.dev>
+References: <543396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543384#discussion_r3614435958
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543396#issuecomment-5022508113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/android-studio/darwin.nix b/pkgs/applications/editors/android-studio/darwin.nix
-> @@ -0,0 +1,192 @@
-> [...]
-> +            else
-> +              "https://developer.android.com/studio/preview/index.html";
-> +          license = with lib.licenses; [
-> +            asl20
-> +            unfree
-> +          ];
-> +          platforms = [
-> +            "x86_64-linux"
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-`meta.platforms` describes the package across all supported systems, so both platforms should remain. I agree keeping shared metadata in `darwin.nix` is confusing. I moved it into `default.nix` and now pass it to both platform builders.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-543396-to-release-26.05 origin/release-26.05
+cd .worktree/backport-543396-to-release-26.05
+git switch --create backport-543396-to-release-26.05
+git cherry-pick -x a3deafa536e5c5190c5a5c3cb5aed49f430ae48c
+```
