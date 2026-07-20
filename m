@@ -1,96 +1,76 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sem-vcs: init at 0.21.0
-Date: Mon, 20 Jul 2026 02:37:21 +0000
-Message-ID: <543678.patch.568855c7d1e5@nixpkgs.nixlore.dev>
-In-Reply-To: <543678@nixpkgs.nixlore.dev>
-References: <543678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.csscompressor: enable tests
+Date: Mon, 20 Jul 2026 02:38:47 +0000
+Message-ID: <543648.c5018272772@nixpkgs.nixlore.dev>
+In-Reply-To: <543648@nixpkgs.nixlore.dev>
+References: <543648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543678/commits/568855c7d1e55d7ff2b6f5a5ed5d82fd2bc11c7b
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543648#issuecomment-5018272772
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sem-vcs/package.nix | 71 +++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/se/sem-vcs/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/sem-vcs/package.nix b/pkgs/by-name/se/sem-vcs/package.nix
-new file mode 100644
-index 000000000000..e442308f3925
---- /dev/null
-+++ b/pkgs/by-name/se/sem-vcs/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  versionCheckHook,
-+  pkg-config,
-+  openssl,
-+  zstd,
-+  libgit2,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sem-vcs";
-+  version = "0.21.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ataraxy-labs";
-+    repo = "sem";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3lAcIxNM/4IFSj+7rMOjXsLZiIcAC4EESJBzWYkuDK0=";
-+  };
-+
-+  cargoHash = "sha256-0/nTkOrGIWDJ3b1LbcIjR4yIZ8s/e5CcbgJ4m1AfxBs=";
-+
-+  cargoRoot = "crates";
-+  buildAndTestSubdir = "crates";
-+
-+  # Disable self-update feature for package-managed builds
-+  buildNoDefaultFeatures = true;
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "sem"
-+
-+    "--bin"
-+    "sem-mcp"
-+  ];
-+
-+  # Integration tests expect git repository state and telemetry configuration
-+  doCheck = false;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    openssl
-+    zstd
-+    libgit2
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Semantic version control CLI";
-+    homepage = "https://github.com/ataraxy-labs/sem";
-+    changelog = "https://github.com/ataraxy-labs/sem/releases/tag/v${finalAttrs.version}";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        asl20
-+        mit
-+      ];
-+    maintainers = with lib.maintainers; [ malix ];
-+    mainProgram = "sem";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543648`
+Commit: `31ad6d7d443245e827f015566e9a91d63c4d40c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- healthchecks
+- mailman-web (mailmanPackages.web)
+- mailmanPackages.hyperkitty
+- ntfy-sh
+- pretix
+- python313Packages.csscompressor
+- python313Packages.django-compressor
+- python313Packages.django-libsass
+- python313Packages.mkdocs-minify-plugin
+- python314Packages.csscompressor
+- python314Packages.django-compressor
+- python314Packages.django-libsass
+- python314Packages.mkdocs-minify-plugin
+- weblate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- healthchecks
+- mailman-web (mailmanPackages.web)
+- mailmanPackages.hyperkitty
+- ntfy-sh
+- pretix
+- python313Packages.csscompressor
+- python313Packages.django-compressor
+- python313Packages.django-libsass
+- python313Packages.mkdocs-minify-plugin
+- python314Packages.csscompressor
+- python314Packages.django-compressor
+- python314Packages.django-libsass
+- python314Packages.mkdocs-minify-plugin
+- weblate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- healthchecks
+- ntfy-sh
+- python313Packages.csscompressor
+- python313Packages.django-compressor
+- python313Packages.django-libsass
+- python313Packages.mkdocs-minify-plugin
+- python314Packages.csscompressor
+- python314Packages.django-compressor
+- python314Packages.django-libsass
+- python314Packages.mkdocs-minify-plugin
