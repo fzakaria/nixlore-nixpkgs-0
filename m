@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg-server: re-enable strictflexarrays1 on darwin
-Date: Mon, 20 Jul 2026 02:50:03 +0000
-Message-ID: <543662.r4731909655@nixpkgs.nixlore.dev>
-In-Reply-To: <543662@nixpkgs.nixlore.dev>
-References: <543662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.31 -> 0.2.37
+Date: Mon, 20 Jul 2026 02:51:14 +0000
+Message-ID: <543626.merged.1784515874@nixpkgs.nixlore.dev>
+In-Reply-To: <543626@nixpkgs.nixlore.dev>
+References: <543626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543662#pullrequestreview-4731909655
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 990 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto cbf17f2c3c5b0d334a845361d1056beeed97e655 66b5ff6922dacc5290e626a4ab4a94a7d5d5e88a
-  git push --force-with-lease
-  ```
+Merged into master as 141f212d3652c61515ba4e9478c8093fca278bac.
