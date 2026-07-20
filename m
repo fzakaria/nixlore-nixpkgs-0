@@ -1,49 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mailchecker: migrate to finalAttrs
-Date: Mon, 20 Jul 2026 07:29:17 +0000
-Message-ID: <543740.patch.8df549cc5741@nixpkgs.nixlore.dev>
-In-Reply-To: <543740@nixpkgs.nixlore.dev>
-References: <543740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feishin: 1.15.0 -> 1.15.1
+Date: Mon, 20 Jul 2026 07:29:41 +0000
+Message-ID: <543741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543740/commits/8df549cc5741a4778c8965b041c5def84e6edaad
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543741
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailchecker/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/jeffvli/feishin/releases/tag/v1.15.1
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index 91844151de06..ac3702d649ba 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -5,13 +5,13 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mailchecker";
-   version = "6.0.21";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-tMZoQDvDLPqpbnWFkUd4QpyddI5VjS5qu1mbEvCZeQQ=";
-   };
- 
-@@ -25,8 +25,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module for temporary (disposable/throwaway) email detection";
-     homepage = "https://github.com/FGRibreau/mailchecker";
--    changelog = "https://github.com/FGRibreau/mailchecker/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/FGRibreau/mailchecker/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543741
+base-commit: 27815f527afe5c2f2fd18095b224f0a718d8e7d8
