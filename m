@@ -1,82 +1,34 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
-Date: Mon, 20 Jul 2026 09:53:51 +0000
-Message-ID: <543270.c5020945483@nixpkgs.nixlore.dev>
-In-Reply-To: <543270@nixpkgs.nixlore.dev>
-References: <543270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapzap: 6.5.2.5 -> 7.0
+Date: Mon, 20 Jul 2026 10:09:36 +0000
+Message-ID: <543474.rc3613485634@nixpkgs.nixlore.dev>
+In-Reply-To: <543474.patch.c3b56f4f371c@nixpkgs.nixlore.dev>
+References: <543474@nixpkgs.nixlore.dev> <543474.patch.c3b56f4f371c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270#issuecomment-5020945483
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543474#discussion_r3613485634
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+> @@ -7,14 +7,14 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "rafatosta";
+>      repo = "zapzap";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-VybcZNB0k1DwAmluQpEMuM7cHKI8sGyG284g9E3YcP8=";
+> +    hash = "sha256-0LrIx7k9b0+zsmezjF6CmJo4nqU7GPW1HHWAUVVnbzk=";
+>    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543270`
-Commit: `938185f0ed7859a270be725c715ce7acab74d7e2`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python313Packages.albucore
-- python313Packages.albumentationsx
-- python314Packages.albucore
-- python314Packages.albumentationsx
-
-  :white_check_mark: 3 packages built:
-
-- immich-machine-learning
-- python313Packages.insightface
-- python314Packages.insightface
-
----
-
-python313Packages.albucore
-<pre>=========================== short test summary info ============================
-FAILED tests/test_normalize_per_image.py::test_normalize_consistency_across_shapes[uint8-image] - AssertionError:
-Not equal to tolerance rtol=1e-05, atol=1e-05
-Normalization inconsistent between single image and volume for image
-Mismatched elements: 12288 / 12288 (100%)
-First 5 mismatches are at indices:
- [0, 0, 0]: -0.343720942735672 (ACTUAL), -20.0 (DESIRED)
- [0, 0, 1]: 1.2508255243301392 (ACTUAL), 20.0 (DESIRED)
- [0, 0, 2]: 1.318390965461731 (ACTUAL), 20.0 (DESIRED)
- [0, 1, 0]: -0.43831267952919006 (ACTUAL), -20.0 (DESIRED)
- [0, 1, 1]: 0.6967881321907043 (ACTUAL), 20.0 (DESIRED)
-Max absolute difference among violations: 19.994106
-Max relative difference among violations: 0.9997053
- ACTUAL: array([[[-0.343721,  1.250826,  1.318391],
-        [-0.438313,  0.696788, -0.897758],
-        [ 1.440009,  1.021103, -0.478852],...
- DESIRED: array([[[-20.,  20.,  20.],
-        [-20.,  20., -20.],
-        [ 20.,  20., -20.],...
-======================== 1 failed, 1703 passed in 7.65s ========================</pre>
-
-python314Packages.albucore
-<pre>=========================== short test summary info ============================
-FAILED tests/test_normalize_per_image.py::test_normalize_consistency_across_shapes[uint8-image] - AssertionError:
-Not equal to tolerance rtol=1e-05, atol=1e-05
-Normalization inconsistent between single image and volume for image
-Mismatched elements: 12288 / 12288 (100%)
-First 5 mismatches are at indices:
- [0, 0, 0]: -0.343720942735672 (ACTUAL), -20.0 (DESIRED)
- [0, 0, 1]: 1.2508255243301392 (ACTUAL), 20.0 (DESIRED)
- [0, 0, 2]: 1.318390965461731 (ACTUAL), 20.0 (DESIRED)
- [0, 1, 0]: -0.43831267952919006 (ACTUAL), -20.0 (DESIRED)
- [0, 1, 1]: 0.6967881321907043 (ACTUAL), 20.0 (DESIRED)
-Max absolute difference among violations: 19.994106
-Max relative difference among violations: 0.9997053
- ACTUAL: array([[[-0.343721,  1.250826,  1.318391],
-        [-0.438313,  0.696788, -0.897758],
-        [ 1.440009,  1.021103, -0.478852],...
- DESIRED: array([[[-20.,  20.,  20.],
-        [-20.,  20., -20.],
-        [ 20.,  20., -20.],...
-======================== 1 failed, 1703 passed in 7.73s ========================</pre>
+```suggestion
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/rafatosta/zapzap/pull/795.patch";
+      hash = "sha256-Eqy483+mJHLHsS21B8LnJ9oIqwTRCMVKhHBO8hleBh4=";
+    })
+  ];
+```
