@@ -1,19 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "medetcan" <medetcan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages_5.chickenEggs: fix some broken eggs
-Date: Mon, 20 Jul 2026 18:48:28 +0000
-Message-ID: <543186.r4737971189@nixpkgs.nixlore.dev>
-In-Reply-To: <543186@nixpkgs.nixlore.dev>
-References: <543186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cline: init at 3.0.44
+Date: Mon, 20 Jul 2026 18:51:37 +0000
+Message-ID: <543246.c5025975241@nixpkgs.nixlore.dev>
+In-Reply-To: <543246@nixpkgs.nixlore.dev>
+References: <543246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543186#pullrequestreview-4737971189
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543246#issuecomment-5025975241
+X-GitHub-Login: medetcan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Btw seems like source code is available at https://github.com/cline/cline/blob/main/apps/cli/package.json, any reason not to build from source?
 
-Nice!  This seems safe to backport.  Maybe add the label if you agree @nagy?
-
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+I followed through the pattern established by Claude. If I understood right, they are fetching the binaries from npm but I can change direction and try to build from source.
