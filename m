@@ -1,46 +1,30 @@
-From: "Sokhibjon Orzikulov" <sakhib@orzklv.uz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitte: 0.8.1 -> 0.9.0
-Date: Mon, 20 Jul 2026 18:50:46 +0000
-Message-ID: <543942.patch.55b0f7b85796@nixpkgs.nixlore.dev>
-In-Reply-To: <543942@nixpkgs.nixlore.dev>
-References: <543942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bbot: 2.7.2 -> 2.8.6
+Date: Mon, 20 Jul 2026 18:50:53 +0000
+Message-ID: <543876.c5025969060@nixpkgs.nixlore.dev>
+In-Reply-To: <543876@nixpkgs.nixlore.dev>
+References: <543876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543942/commits/55b0f7b85796e0a42961399895f69109fb912d5d
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543876#issuecomment-5025969060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitte/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@robsliwi wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gitte/package.nix b/pkgs/by-name/gi/gitte/package.nix
-index f6e6d0192c24..a1f8f3f5ba65 100644
---- a/pkgs/by-name/gi/gitte/package.nix
-+++ b/pkgs/by-name/gi/gitte/package.nix
-@@ -22,7 +22,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitte";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   __structuredAttrs = true;
- 
-@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ckruse";
-     repo = "Gitte";
-     tag = finalAttrs.version;
--    hash = "sha256-c7GhPn7/0PzRTYQbhfvlSUMJqHs4dRqeWRMBJG2eqdc=";
-+    hash = "sha256-k10Rqpf9fhcG+PU6WGr7Q2nVwZb0tLp2B2r3BNeicoI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-yR4MYQJQMjqEs++8RhQwDV+h/blSVgFqrGYUfrPUGOg=";
-+    hash = "sha256-eK8o/psq0eHwUlbfD0I/TwIqoA40Ay0eJ9CtZypZCi4=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: robsliwi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: robsliwi is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
