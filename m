@@ -1,68 +1,29 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-cli: 1.0.26 -> 1.0.61
-Date: Mon, 20 Jul 2026 19:16:03 +0000
-Message-ID: <543950.patch.f322c396a721@nixpkgs.nixlore.dev>
-In-Reply-To: <543950@nixpkgs.nixlore.dev>
-References: <543950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Date: Mon, 20 Jul 2026 19:16:19 +0000
+Message-ID: <543561.rc3616909557@nixpkgs.nixlore.dev>
+In-Reply-To: <543561.rc3616772454@nixpkgs.nixlore.dev>
+References: <543561@nixpkgs.nixlore.dev> <543561.rc3616772454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543950/commits/f322c396a7210356a3b9cbccc9864ad528c06abc
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3616909557
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #520490, fixes #530877
+> diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/system-monitor-next_at_paradoxxx.zero.gmail.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/system-monitor-next_at_paradoxxx.zero.gmail.com.patch
+> @@ -1,30 +1,113 @@
+> -diff --git a/extension.js b/extension.js
 
-Assisted-by: GitHub Copilot (GPT-5.4)
-Co-Authored-By: Copilot <198982749+Copilot@users.noreply.github.com>
-Co-Authored-By: Chaxiraxi <58859587+Chaxiraxi@users.noreply.github.com>
----
- pkgs/by-name/gi/github-copilot-cli/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+I tried adding it to only `extension.js`, but continued getting errors, at least in `nixosTests.gnome-extensions`
 
-diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
-index b71c9fd72969..9d6a28b0e490 100644
---- a/pkgs/by-name/gi/github-copilot-cli/package.nix
-+++ b/pkgs/by-name/gi/github-copilot-cli/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "github-copilot-cli";
--  version = "1.0.26";
-+  version = "1.0.61";
- 
-   # GitHub provide platform-specific SEA binaries as well as a "universal"
-   # package.  Use the universal package as it gives us a bit more flexibility
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # about how paths should be set up which don't reliably hold when using Nix.
-   src = fetchurl {
-     url = "https://github.com/github/copilot-cli/releases/download/v${finalAttrs.version}/github-copilot-${finalAttrs.version}.tgz";
--    hash = "sha256-zNO0clQRfgw6CX9K8NaJXsoOhhNjBfK7KAr0AoL7Oqo=";
-+    hash = "sha256-8Lks8lHa5XF9ZrC+fU/9VlzD1W32MbRZ7PZtL5YWLTA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   postInstall = ''
-+    # Upstream bundles linuxmusl prebuilds in the universal tarball; they are
-+    # not needed on glibc systems and make autoPatchelf fail on musl libc deps.
-+    find "$out"/lib/github-copilot-cli -depth -path '*/linuxmusl-*' -exec rm -rf '{}' +
-+
-     makeWrapper ${nodejs}/bin/node "$out"/bin/copilot \
-       --add-flag "$out"/lib/github-copilot-cli/index.js \
-       --add-flag --no-auto-update \
-@@ -82,6 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/github/copilot-cli";
-     changelog = "https://github.com/github/copilot-cli/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryNativeCode # including contents of the prebuild directory
-+      binaryBytecode # including WASM files
-+      obfuscatedCode # including minified JavaScript
-+    ];
-     maintainers = with lib.maintainers; [
-       dbreyfogle
-       me-and
+edit: I also tried with https://gist.github.com/nekowinston/98d22929f72c925234fe614fa1ed1cbe, but still no luck, complains about missing GTop:
+```
+machine # [   45.999337] .gnome-shell-wr[895]: Extension system-monitor-next@paradoxxx.zero.gmail.com: Error: Requiring GTop, version none: Typelib file for namespace 'GTop' (any version) not found
+machine #
+machine # Stack trace:
+machine #   require@resource:///org/gnome/gjs/modules/esm/gi.js:16:28
+machine #   @gi://GTop:3:25
+machine #   @resource:///org/gnome/shell/ui/init.js:20:20
+```
