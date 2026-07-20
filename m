@@ -1,32 +1,19 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsid: strictDeps + __structuredAttrs
-Date: Mon, 20 Jul 2026 19:37:29 +0000
-Message-ID: <543955.patch.6df51b8841d4@nixpkgs.nixlore.dev>
-In-Reply-To: <543955@nixpkgs.nixlore.dev>
-References: <543955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
+Date: Mon, 20 Jul 2026 19:37:46 +0000
+Message-ID: <543611.c5026411865@nixpkgs.nixlore.dev>
+In-Reply-To: <543611@nixpkgs.nixlore.dev>
+References: <543611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543955/commits/6df51b8841d407e175d040e2615bebb21483c15a
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5026411865
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/tsid/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Getting a bunch of these errors with gamemode enabled in a game's settings :
 
-diff --git a/pkgs/by-name/ts/tsid/package.nix b/pkgs/by-name/ts/tsid/package.nix
-index bab941e3b92e..ec43fc9c74f2 100644
---- a/pkgs/by-name/ts/tsid/package.nix
-+++ b/pkgs/by-name/ts/tsid/package.nix
-@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   meta = {
-     description = "Efficient Task Space Inverse Dynamics (TSID) based on Pinocchio";
-     homepage = "https://github.com/stack-of-tasks/tsid";
+`gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory`
+
+Was probably already the case before, but we should add support for gamemode.
