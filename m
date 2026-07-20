@@ -1,52 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] prismlauncher: 11.0.2 -> 11.0.3
-Date: Mon, 20 Jul 2026 13:30:04 +0000
-Message-ID: <542844.c5022803175@nixpkgs.nixlore.dev>
-In-Reply-To: <542844@nixpkgs.nixlore.dev>
-References: <542844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-07-07 -> 0-unstable-2026-07-13
+Date: Mon, 20 Jul 2026 13:39:49 +0000
+Message-ID: <542845.c5022895396@nixpkgs.nixlore.dev>
+In-Reply-To: <542845@nixpkgs.nixlore.dev>
+References: <542845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542844#issuecomment-5022803175
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542845#issuecomment-5022895396
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@malikwirin wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: malikwirin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: malikwirin is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 542844`
-Commit: [`3c2b53da89245c53233bd9d496b27e923d4cd31c`](https://github.com/NixOS/nixpkgs/commit/3c2b53da89245c53233bd9d496b27e923d4cd31c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c2b53da89245c53233bd9d496b27e923d4cd31c..pull/542844/head))
-Merge: [`a253204c25b0450d2574a06e912433fc3f02d25b`](https://github.com/NixOS/nixpkgs/commit/a253204c25b0450d2574a06e912433fc3f02d25b)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/29744966723/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- prismlauncher
-- prismlauncher-unwrapped
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- prismlauncher
-- prismlauncher-unwrapped
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- prismlauncher
-- prismlauncher-unwrapped
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- prismlauncher
-- prismlauncher-unwrapped
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
