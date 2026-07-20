@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vtk-9.5.2
-Date: Sun, 19 Jul 2026 23:18:50 +0000
-Message-ID: <542757.closed.1784503130@nixpkgs.nixlore.dev>
-In-Reply-To: <542757@nixpkgs.nixlore.dev>
-References: <542757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_{21,25,27,29,30,31}: fix 32-bit build
+Date: Mon, 20 Jul 2026 01:18:39 +0000
+Message-ID: <542815.c5018008210@nixpkgs.nixlore.dev>
+In-Reply-To: <542815@nixpkgs.nixlore.dev>
+References: <542815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542757
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542815#issuecomment-5018008210
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GaetanLepage, ping?
