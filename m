@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ArDrift" <ArDrift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mailchecker: 6.0.20 -> 6.0.21
-Date: Mon, 20 Jul 2026 08:01:31 +0000
-Message-ID: <543740.c5020016922@nixpkgs.nixlore.dev>
-In-Reply-To: <543740@nixpkgs.nixlore.dev>
-References: <543740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Date: Mon, 20 Jul 2026 08:01:42 +0000
+Message-ID: <543561.c5020018277@nixpkgs.nixlore.dev>
+In-Reply-To: <543561@nixpkgs.nixlore.dev>
+References: <543561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543740#issuecomment-5020016922
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#issuecomment-5020018277
+X-GitHub-Login: ArDrift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > FYI there's also #531963 with a fresh bump from 2 days ago.
+> 
+> ah oops 🤦 i'd be happy to just add my script changes there or whatever way around other people prefer
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543740`
-Commit: `8df549cc5741a4778c8965b041c5def84e6edaad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mailchecker
-- python313Packages.python-benedict
-- python314Packages.mailchecker
-- python314Packages.python-benedict
+Hey, author of the other PR (#531963) here, I'm also okay with closing mine since IMO yours is more thorough and already has all the changes in place. I'll follow the discussion to see how you and the reviewers decide.
