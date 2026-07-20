@@ -1,41 +1,43 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] Revert "telegram-desktop: build with minizip-ng"
-Date: Mon, 20 Jul 2026 18:13:59 +0000
-Message-ID: <543925.patch.cf5646ddf89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] telegram-desktop: 7.0.2 -> 7.0.9
+Date: Mon, 20 Jul 2026 18:14:00 +0000
+Message-ID: <543925.patch.376cf0e30eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <543925@nixpkgs.nixlore.dev>
 References: <543925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925/commits/cf5646ddf89d9b622126beb082a80f3be7198c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925/commits/376cf0e30eb0a146be556837a08afaf63dfc075c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 972f98b1b374b41b3bde77cae0db073627e02ce9.
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.0.2...v7.0.9
+
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.0.9
+(cherry picked from commit cebce1bc4b1c747a601320edc3e80f5b8ef9905e)
 ---
  .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 903218de8b30..880bc4da4c05 100644
+index 880bc4da4c05..cd4cb72637f3 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -20,7 +20,7 @@
-   ffmpeg_6,
-   protobuf,
-   openal-soft,
--  minizip-ng,
-+  minizip,
-   range-v3,
-   tl-expected,
-   hunspell,
-@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xxhash
-     ffmpeg_6
-     openal-soft
--    minizip-ng
-+    minizip
-     range-v3
-     tl-expected
-     rnnoise
+@@ -47,14 +47,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "7.0.2";
++  version = "7.0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-G/A5J2m1sXHD50zDmMD9ehnorAGRjnQ+YGMv6DEiJcQ=";
++    hash = "sha256-zpGfubIZtTmLjAgxYGcMy2N3Xlf9NOppcxsMSUS/KEA=";
+   };
+ 
+   nativeBuildInputs = [
