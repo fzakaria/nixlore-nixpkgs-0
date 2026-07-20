@@ -1,31 +1,30 @@
-From: "bobberb" <bobberb@half-done.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/doc: add release note for services.imapgoose
-Date: Mon, 20 Jul 2026 01:42:14 +0000
-Message-ID: <543668.patch.40d8ac8de362@nixpkgs.nixlore.dev>
-In-Reply-To: <543668@nixpkgs.nixlore.dev>
-References: <543668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.4.2 -> 11.4.4
+Date: Mon, 20 Jul 2026 01:43:48 +0000
+Message-ID: <543654.c5018078590@nixpkgs.nixlore.dev>
+In-Reply-To: <543654@nixpkgs.nixlore.dev>
+References: <543654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543668/commits/40d8ac8de362a872ada221bc9c43bc0a68207f01
-X-GitHub-Login: bobberb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543654#issuecomment-5018078590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+@OulipianSummer wants to merge this PR.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index d626c7d7b85d..8104f2958151 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -70,6 +70,8 @@
- 
- - [Pumpkin](https://pumpkinmc.org/), a Minecraft server implementation written entirely in Rust, focused on performance and configurability. Available as [services.pumpkin](#opt-services.pumpkin.enable).
- 
-+- [ImapGoose](https://git.sr.ht/~whynothugo/ImapGoose), a daemon that keeps local Maildir directories synchronised with IMAP servers. Available as [services.imapgoose.instances.\<name\>](options.html#opt-services.imapgoose.instances), which runs one daemon per configured user, each synchronising that user's IMAP accounts under its own OS user.
-+
- - [feishin](https://github.com/jeffvli/feishin), a modern self-hosted music player. Available as [services.feishin](#opt-services.feishin.enable).
- 
- - [Aurral](https://aurral.org), a Lidarr companion for self-hosted music discovery. Available as [services.aurral](#opt-services.aurral.enable).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: OulipianSummer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
