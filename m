@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.appthreat-vulnerability-db: 6.7.0 -> 6.7.2
-Date: Mon, 20 Jul 2026 08:16:18 +0000
-Message-ID: <543736.merged.1784535378@nixpkgs.nixlore.dev>
-In-Reply-To: <543736@nixpkgs.nixlore.dev>
-References: <543736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: init at 1.1.1-5
+Date: Mon, 20 Jul 2026 08:17:59 +0000
+Message-ID: <543744.c5020146728@nixpkgs.nixlore.dev>
+In-Reply-To: <543744@nixpkgs.nixlore.dev>
+References: <543744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543744#issuecomment-5020146728
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67f4b7e1912d7387ee74629a3e3518ba7f6dfaf8.
+Hah, you sure you don't want to join me as a maintainer?
