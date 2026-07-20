@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/man-db: create empty cache output
-Date: Mon, 20 Jul 2026 09:54:23 +0000
-Message-ID: <542640.r4733865121@nixpkgs.nixlore.dev>
-In-Reply-To: <542640@nixpkgs.nixlore.dev>
-References: <542640@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 10:30:32 +0000
+Message-ID: <542640.rc3613599474@nixpkgs.nixlore.dev>
+In-Reply-To: <542640.rc3613398553@nixpkgs.nixlore.dev>
+References: <542640@nixpkgs.nixlore.dev> <542640.rc3613398553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542640#pullrequestreview-4733865121
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542640#discussion_r3613599474
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/man.nix b/nixos/tests/man.nix
+> @@ -7,6 +7,10 @@ let
+>  
+>    machineNames = map machineSafe manImplementations;
+>  
+> +  emptyManualPages = pkgs.runCommand "empty-man-pages" { } ''
+
+Honestly, I don't know.
+I assumed the reported configuration represents a real use case and focused on making the derivation handle the empty input. You are right that disabling man-db would avoid the issue. Thank you.
