@@ -1,93 +1,38 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/87] freetube: 0.24.1 -> 0.25.0
-Date: Mon, 20 Jul 2026 10:39:45 +0000
-Message-ID: <543801.patch.6dfe0a890fb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/87] nvidia-mig-parted: 0.14.3 -> 0.14.4
+Date: Mon, 20 Jul 2026 10:39:46 +0000
+Message-ID: <543801.patch.62dc565851d2@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/6dfe0a890fb281d8d424816de60caeff7bc55f4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/62dc565851d220daaa7f8c7801144b4ce89f1210
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.0-beta
-Diff:
-https://github.com/FreeTubeApp/FreeTube/compare/v0.24.1-beta...v0.25.0-beta
 ---
- pkgs/by-name/fr/freetube/package.nix | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ pkgs/by-name/nv/nvidia-mig-parted/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index 89da9140443b..efe62d5ca082 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -2,13 +2,14 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
--  fetchYarnDeps,
-+  fetchPnpmDeps,
-   replaceVars,
-   makeDesktopItem,
+diff --git a/pkgs/by-name/nv/nvidia-mig-parted/package.nix b/pkgs/by-name/nv/nvidia-mig-parted/package.nix
+index 889ae0234aea..7be5061d3cac 100644
+--- a/pkgs/by-name/nv/nvidia-mig-parted/package.nix
++++ b/pkgs/by-name/nv/nvidia-mig-parted/package.nix
+@@ -6,13 +6,13 @@
  
-   nodejs,
--  yarnConfigHook,
--  yarnBuildHook,
-+  pnpmConfigHook,
-+  pnpmBuildHook,
-+  pnpm_10,
-   makeShellWrapper,
-   copyDesktopItems,
-   electron,
-@@ -17,18 +18,22 @@
- }:
- let
-   description = "Open Source YouTube app for privacy";
-+  pnpm = pnpm_10;
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.24.1";
-+  version = "0.25.0";
+ buildGoModule (finalAttrs: {
+   pname = "nvidia-mig-parted";
+-  version = "0.14.3";
++  version = "0.14.4";
  
    src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
-     tag = "v${finalAttrs.version}-beta";
--    hash = "sha256-oo5ozdP3d82jY8OOYrt568MoSfPmwBoitdtgESiRMlE=";
-+    hash = "sha256-oXa+3BXLVDTaLUzt0imgTtZ4/NywibFzul/y0wymnWk=";
+     owner = "NVIDIA";
+     repo = "mig-parted";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZguFYrq8bIjDxNas+4ynmWw37bLVJe2BYObRRbtSnHY=";
++    hash = "sha256-iizYj7JEfBiGfSuuysAIWA2EujxoKclsHho8EHUmuFc=";
    };
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   # Darwin requires writable Electron dist
-   postUnpack =
-     if stdenvNoCC.hostPlatform.isDarwin then
-@@ -48,15 +53,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     ./targets.patch
-   ];
- 
--  yarnOfflineCache = fetchYarnDeps {
--    yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-9rO/XYfOf1TEQOpb5clCfdTiuDeynpnk6L4WpcIIWGk=";
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-xHlxmeMtMd9/ImheeMH1K22MC0zmIzzgAHXzK+tLnQc=";
-   };
- 
-   nativeBuildInputs = [
-     nodejs
--    yarnConfigHook
--    yarnBuildHook
-+    pnpmConfigHook
-+    pnpmBuildHook
-+    pnpm
-     makeShellWrapper
-     copyDesktopItems
-   ];
+   vendorHash = null;
