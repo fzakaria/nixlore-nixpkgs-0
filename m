@@ -1,27 +1,17 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-xt: enable aarch64-linux build
-Date: Mon, 20 Jul 2026 09:46:26 +0000
-Message-ID: <543782.c5020886956@nixpkgs.nixlore.dev>
-In-Reply-To: <543782@nixpkgs.nixlore.dev>
-References: <543782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: clean redundant "out = " argument builtins.derivation
+Date: Mon, 20 Jul 2026 09:46:39 +0000
+Message-ID: <543685.r4733813505@nixpkgs.nixlore.dev>
+In-Reply-To: <543685@nixpkgs.nixlore.dev>
+References: <543685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543782#issuecomment-5020886956
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543685#pullrequestreview-4733813505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543782`
-Commit: `819dca268d4811620d6a9a75c54bbb970dba20c2`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- surge-xt
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
