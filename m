@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xorg-server: re-enable strictflexarrays1 on darwin
-Date: Mon, 20 Jul 2026 02:49:05 +0000
-Message-ID: <543662.closed.1784515745@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 02:49:07 +0000
+Message-ID: <543662.reopened.1784515747@nixpkgs.nixlore.dev>
 In-Reply-To: <543662@nixpkgs.nixlore.dev>
 References: <543662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
