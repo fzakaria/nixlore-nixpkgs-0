@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenly-cli: 1.2.0 -> 1.2.1
-Date: Mon, 20 Jul 2026 14:06:34 +0000
-Message-ID: <543490.r4735660672@nixpkgs.nixlore.dev>
-In-Reply-To: <543490@nixpkgs.nixlore.dev>
-References: <543490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.altgraph: modernize, enables tests
+Date: Mon, 20 Jul 2026 14:06:45 +0000
+Message-ID: <543367.c5023156494@nixpkgs.nixlore.dev>
+In-Reply-To: <543367@nixpkgs.nixlore.dev>
+References: <543367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543490#pullrequestreview-4735660672
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543367#issuecomment-5023156494
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+some future packages to investigate :eyes:
