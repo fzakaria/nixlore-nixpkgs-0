@@ -1,19 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ATLauncher: networking is completely broken
-Date: Mon, 20 Jul 2026 08:28:34 +0000
-Message-ID: <536972.c5020227749@nixpkgs.nixlore.dev>
-In-Reply-To: <536972@nixpkgs.nixlore.dev>
-References: <536972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.native-sparse-attention-pytorch: init at 0.2.3
+Date: Mon, 20 Jul 2026 16:11:16 +0000
+Message-ID: <536962.c5024423443@nixpkgs.nixlore.dev>
+In-Reply-To: <536962@nixpkgs.nixlore.dev>
+References: <536962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536972#issuecomment-5020227749
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536962#issuecomment-5024423443
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so this should be fixed by just updating the version in unstable
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I believe that's simply temporary where a new version of ATLauncher isn't yet hit by the rate limits or whatever is causing the network blocks.
-
-In some time, you'll likely face the same issues mentioned in this issue and in #396123
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7273
