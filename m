@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.feedgen: migrate to pyproject
-Date: Mon, 20 Jul 2026 23:38:16 +0000
-Message-ID: <544010.r4739755985@nixpkgs.nixlore.dev>
-In-Reply-To: <544010@nixpkgs.nixlore.dev>
-References: <544010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgp: 2.6.1 -> 2.7
+Date: Mon, 20 Jul 2026 23:38:17 +0000
+Message-ID: <543848.r4739756108@nixpkgs.nixlore.dev>
+In-Reply-To: <543848@nixpkgs.nixlore.dev>
+References: <543848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544010#pullrequestreview-4739755985
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543848#pullrequestreview-4739756108
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 5390 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Approved.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
