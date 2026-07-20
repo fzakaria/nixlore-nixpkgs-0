@@ -1,38 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-normalize: use pythonRelaxDeps
-Date: Mon, 20 Jul 2026 04:06:41 +0000
-Message-ID: <543693.patch.6862236e6aeb@nixpkgs.nixlore.dev>
-In-Reply-To: <543693@nixpkgs.nixlore.dev>
-References: <543693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-normalize: use pythonRelaxDeps
+Date: Mon, 20 Jul 2026 04:07:22 +0000
+Message-ID: <543693.rc3611974132@nixpkgs.nixlore.dev>
+In-Reply-To: <543693.patch.6862236e6aeb@nixpkgs.nixlore.dev>
+References: <543693@nixpkgs.nixlore.dev> <543693.patch.6862236e6aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543693/commits/6862236e6aeb98ba1d69e74d19df23095b175e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543693#discussion_r3611974132
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/ffmpeg-normalize/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ff/ffmpeg-normalize/package.nix b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
+> @@ -27,12 +27,9 @@ python3Packages.buildPythonApplication rec {
+>      ]
+>      ++ [ ffmpeg ];
 
-diff --git a/pkgs/by-name/ff/ffmpeg-normalize/package.nix b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-index 8944f7bda4c9..6cc041bf6f3b 100644
---- a/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-+++ b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-@@ -27,12 +27,9 @@ python3Packages.buildPythonApplication rec {
-     ]
-     ++ [ ffmpeg ];
- 
--  postPatch = with python3Packages; ''
--    substituteInPlace pyproject.toml \
--      --replace-fail \
--      'colorlog==6.7.0' \
--      'colorlog==${colorlog.version}'
--  '';
-+  pythonRelaxDeps = [
-+    "colorlog"
-+  ];
- 
-   checkPhase = ''
-     runHook preCheck
+@luftmensch-luftmensch @prusnak This should use `makeWrapperArgs` instead or the path to the binary should be patched into the code.
