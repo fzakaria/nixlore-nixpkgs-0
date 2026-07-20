@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.verboselogs: migrate to pyproject
-Date: Mon, 20 Jul 2026 16:36:19 +0000
-Message-ID: <542878.merged.1784565379@nixpkgs.nixlore.dev>
-In-Reply-To: <542878@nixpkgs.nixlore.dev>
-References: <542878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] prismlauncher: 11.0.2 -> 11.0.3
+Date: Mon, 20 Jul 2026 16:59:01 +0000
+Message-ID: <542844.c5024878936@nixpkgs.nixlore.dev>
+In-Reply-To: <542844@nixpkgs.nixlore.dev>
+References: <542844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542878
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542844#issuecomment-5024878936
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f9d9d854136d3038912afbd5d81bd55031e336.
+Seems like darwin failures are from the notoriously flaky `ResourceFolderModel` test. Changes LGTM
