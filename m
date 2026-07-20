@@ -1,40 +1,22 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.feedgen: enable tests
-Date: Mon, 20 Jul 2026 23:33:29 +0000
-Message-ID: <544010.patch.8741663b3713@nixpkgs.nixlore.dev>
-In-Reply-To: <544010@nixpkgs.nixlore.dev>
-References: <544010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vegafusion: patch failing tests
+Date: Mon, 20 Jul 2026 23:33:56 +0000
+Message-ID: <543893.rc3618233845@nixpkgs.nixlore.dev>
+In-Reply-To: <543893.patch.744520cec72f@nixpkgs.nixlore.dev>
+References: <543893@nixpkgs.nixlore.dev> <543893.patch.744520cec72f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544010/commits/8741663b371389fdc1423bd6c0eefc36a673b149
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543893#discussion_r3618233845
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/feedgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/vegafusion/default.nix b/pkgs/development/python-modules/vegafusion/default.nix
 
-diff --git a/pkgs/development/python-modules/feedgen/default.nix b/pkgs/development/python-modules/feedgen/default.nix
-index d490ae84722b..6f8e4440ab0f 100644
---- a/pkgs/development/python-modules/feedgen/default.nix
-+++ b/pkgs/development/python-modules/feedgen/default.nix
-@@ -5,6 +5,7 @@
-   setuptools,
-   python-dateutil,
-   lxml,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -24,8 +25,7 @@ buildPythonPackage (finalAttrs: {
-     lxml
-   ];
- 
--  # No tests in archive
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-     description = "Python module to generate ATOM feeds, RSS feeds and Podcasts";
+Per [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/928e9dcf55161a4ce1165d80e314f0e951a5c2a1/pkgs/README.md?plain=1#L644), this should be downloaded.
+
+```suggestion
+    # https://github.com/vega/vegafusion/pull/592
+    ./fix-test_transformer.patch
+```
