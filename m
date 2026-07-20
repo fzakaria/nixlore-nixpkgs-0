@@ -1,27 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.metbrewer: init at 0-unstable-2025-01-03
-Date: Sun, 19 Jul 2026 22:57:54 +0000
-Message-ID: <536963.rc3611514559@nixpkgs.nixlore.dev>
-In-Reply-To: <536963.patch.19f506216e3d@nixpkgs.nixlore.dev>
-References: <536963@nixpkgs.nixlore.dev> <536963.patch.19f506216e3d@nixpkgs.nixlore.dev>
+Subject: Re: ATLauncher: networking is completely broken
+Date: Mon, 20 Jul 2026 08:28:34 +0000
+Message-ID: <536972.c5020227749@nixpkgs.nixlore.dev>
+In-Reply-To: <536972@nixpkgs.nixlore.dev>
+References: <536972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536963#discussion_r3611514559
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536972#issuecomment-5020227749
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/metbrewer/default.nix b/pkgs/development/python-modules/metbrewer/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  version = "1,0.2";
-> +  format = "setuptools";
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "BlakeRMills";
-> +    repo = "MetBrewer";
-> +    rev = "${finalAttrs.version}";
+> so this should be fixed by just updating the version in unstable
 
-There is no rev 1,0.2, repo doesn't contain tags, so use latest commit hash
+I believe that's simply temporary where a new version of ATLauncher isn't yet hit by the rate limits or whatever is causing the network blocks.
+
+In some time, you'll likely face the same issues mentioned in this issue and in #396123
