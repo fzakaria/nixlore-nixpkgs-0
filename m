@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/62] [Backport staging-26.05] libmysofa: 1.3.3 -> 1.3.4 (#543128)
-Date: Mon, 20 Jul 2026 18:53:15 +0000
-Message-ID: <543944.patch.65b00d618d87@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/62] cacert: 3.125 -> 3.126
+Date: Mon, 20 Jul 2026 18:53:16 +0000
+Message-ID: <543944.patch.54094d3252b2@nixpkgs.nixlore.dev>
 In-Reply-To: <543944@nixpkgs.nixlore.dev>
 References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/65b00d618d873c7c33c8f0c4a6c34ea5ac2b97f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/54094d3252b24ac99fdcadca8a5098419bae8bff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 65b00d618d873c7c33c8f0c4a6c34ea5ac2b97f1 is a merge and has no patch of its own.]
+https://github.com/mozilla/nss/blob/master/doc/rst/releases/nss_3_126.rst
+(cherry picked from commit 9652e1332dde25759901369a315c665da85fb214)
+---
+ pkgs/by-name/ca/cacert/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index df6b082a92bc..c4052964cd91 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -20,7 +20,7 @@ let
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+ 
+-  version = "3.125";
++  version = "3.126";
+   meta = {
+     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
+     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
+         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
+       ];
+-    hash = "sha256-5XkSgI2u97Kw+k3yzPF+R66vJsg5o4+Fx2AD66/YZr0=";
++    hash = "sha256-gbfyV2MzouNg5nP5Etewt6dl2DbHMQA+NIpGysXTcZg=";
+   };
+ 
+   unpackPhase = ''
