@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pysptk: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests
-Date: Sun, 19 Jul 2026 22:12:15 +0000
-Message-ID: <532986.reopened.1784499135@nixpkgs.nixlore.dev>
-In-Reply-To: <532986@nixpkgs.nixlore.dev>
-References: <532986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Mon, 20 Jul 2026 09:28:11 +0000
+Message-ID: <532778.c5020732046@nixpkgs.nixlore.dev>
+In-Reply-To: <532778@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532986
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-5020732046
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I'm not sure what to do with those loads of individual failures, e.g. in (almost-)leaf packages.  I think there are hundreds of these per platform.
