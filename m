@@ -1,13 +1,13 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Mon, 20 Jul 2026 10:51:11 +0000
-Message-ID: <534657.rc3613703128@nixpkgs.nixlore.dev>
-In-Reply-To: <534657.rc3462003954@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev> <534657.rc3462003954@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 11:04:01 +0000
+Message-ID: <534657.rc3613771341@nixpkgs.nixlore.dev>
+In-Reply-To: <534657.rc3591200637@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev> <534657.rc3591200637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3613703128
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3613771341
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Make no mistakes. We love you.
 
-But, just to state the obvious, we don't "love" an LLM agent, and pretending so in order to possibly extract a slightly better generation result is ridiculous.
+By having a `AGENTS.md` file you're giving stage and accomodating a actively destructive technology pushed onto us by mostly American big tech (again, nothing against Americans, your capitalism is just a bit expansive that's all). 
+
+Not having it sends a better signal, one of defiance and independence. We will not have technology we didn't ask for pushed onto us. By having the file, you're offering LLM users a outstreched hand "come here, we have included a helpful `AGENTS.md` for you". That is why the only acceptable content of `AGENTS.md` (in the root of the repository) is:
+
+> Get the hell out of here
