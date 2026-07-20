@@ -1,17 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: nixos/test-driver: expose as a python library
-Date: Mon, 20 Jul 2026 17:00:23 +0000
-Message-ID: <543820.c5024891327@nixpkgs.nixlore.dev>
-In-Reply-To: <543820@nixpkgs.nixlore.dev>
-References: <543820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-boostrap.mes: use vendored ldexpl.c
+Date: Mon, 20 Jul 2026 17:00:24 +0000
+Message-ID: <543889.r4737100750@nixpkgs.nixlore.dev>
+In-Reply-To: <543889@nixpkgs.nixlore.dev>
+References: <543889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543820#issuecomment-5024891327
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543889#pullrequestreview-4737100750
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This also could have caught issues that would have been introduced through changes to the `nixos-test-driver` easier. [This](https://github.com/nix-community/disko/pull/1258/changes/8ebce63228c7fe1b622d4256dbf579ae17482054) nixpkgs bump introduced a silent! error in the test driver, which could have been caught through proper type checking.
+Approved.
 
-That's good to know. If stuff fails downstream i only get to know about this via our customers when they say something. Might be worth another ticket if you have a reproducer.
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
