@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-q2: 1.9.0 -> 1.10.0
-Date: Mon, 20 Jul 2026 18:35:53 +0000
-Message-ID: <517907.closed.1784572553@nixpkgs.nixlore.dev>
-In-Reply-To: <517907@nixpkgs.nixlore.dev>
-References: <517907@nixpkgs.nixlore.dev>
+Subject: Re: espanso: re-sign with stable identifier so macOS Accessibility persists across rebuilds
+Date: Mon, 20 Jul 2026 22:19:36 +0000
+Message-ID: <517790.c5027830485@nixpkgs.nixlore.dev>
+In-Reply-To: <517790@nixpkgs.nixlore.dev>
+References: <517790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517790#issuecomment-5027830485
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not yet. Currently getting the ld error that's been jamming things up. Maybe I can rebase on staging...
