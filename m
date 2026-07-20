@@ -1,15 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.3_=E2=86=92_1.22.4?=
-Date: Mon, 20 Jul 2026 23:22:14 +0000
-Message-ID: <543904.c5028205361@nixpkgs.nixlore.dev>
-In-Reply-To: <543904@nixpkgs.nixlore.dev>
-References: <543904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firefox: fix flaky dylib check due to SIGPIPE race
+Date: Mon, 20 Jul 2026 23:28:23 +0000
+Message-ID: <544009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543904#issuecomment-5028205361
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544009
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, nevermind. The changelog mentioned "safety patches" but in reality they don't affect the actual system security, they just allow a bad actor to break the game, which isn't a security concern
+Bot-based backport to `release-26.05`, triggered by a label in #540753.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544009
+base-commit: d0d1339c15721f07b19fd1b4aa424a059cf63c92
