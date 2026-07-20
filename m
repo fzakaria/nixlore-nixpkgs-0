@@ -1,27 +1,30 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] extera-next: init at unstable-2026-07-17
-Date: Mon, 20 Jul 2026 07:46:32 +0000
-Message-ID: <543540.rc3612702239@nixpkgs.nixlore.dev>
-In-Reply-To: <543540.patch.8b75215ec9c3@nixpkgs.nixlore.dev>
-References: <543540@nixpkgs.nixlore.dev> <543540.patch.8b75215ec9c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osqp-eigen: 0.11.0 -> 0.11.1
+Date: Mon, 20 Jul 2026 07:46:56 +0000
+Message-ID: <543393.c5019916608@nixpkgs.nixlore.dev>
+In-Reply-To: <543393@nixpkgs.nixlore.dev>
+References: <543393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543540#discussion_r3612702239
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543393#issuecomment-5019916608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/extera-next/package.nix b/pkgs/by-name/ex/extera-next/package.nix
-> @@ -0,0 +1,153 @@
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "ExteraApp";
-> +      repo = "Extera";
-> +      rev = "33a075b212f84e37b6e9587e4d465088c23131ae";
-> +      sha256 = "sha256-u1eTuzhzHae0P3VK8KOo87cIvu++a4Hj3w6r9nWNcvY=";
-> +    };
-> +
-> +    inherit pubspecLock;
+@nim65s wants to merge this PR.
 
-Maybe just do this directly? Move the declaration from the let..in block to here
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
