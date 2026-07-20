@@ -1,19 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade Nginx upstream recommend settings to use HTTP/2
-Date: Mon, 20 Jul 2026 07:05:57 +0000
-Message-ID: <543721.c5019627123@nixpkgs.nixlore.dev>
-In-Reply-To: <543721@nixpkgs.nixlore.dev>
-References: <543721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dicttoxml2: migrate to pyproject, finalAttrs, enable tests
+Date: Mon, 20 Jul 2026 07:09:42 +0000
+Message-ID: <543655.c5019653702@nixpkgs.nixlore.dev>
+In-Reply-To: <543655@nixpkgs.nixlore.dev>
+References: <543655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543721#issuecomment-5019627123
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543655#issuecomment-5019653702
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+## `nixpkgs-review` result
 
-I think is better to change in master & add backport tag.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Best Regards
+Command: `nixpkgs-review pr 543655`
+Commit: `78a32fbdbd4a67051672510b2a42b75f42c9d160`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.dicttoxml2
+- python313Packages.pyialarm
+- python314Packages.dicttoxml2
+- python314Packages.pyialarm
+- tests.home-assistant-components.ialarm
