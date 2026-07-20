@@ -1,42 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpbm: 11.15.1 -> 11.15.3
-Date: Mon, 20 Jul 2026 21:47:06 +0000
-Message-ID: <543984.patch.ca13224dfbe8@nixpkgs.nixlore.dev>
-In-Reply-To: <543984@nixpkgs.nixlore.dev>
-References: <543984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 4.9.3 -> 4.9.4
+Date: Mon, 20 Jul 2026 21:47:16 +0000
+Message-ID: <543980.c5027606491@nixpkgs.nixlore.dev>
+In-Reply-To: <543980@nixpkgs.nixlore.dev>
+References: <543980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543984/commits/ca13224dfbe825588a167658fecab2524be513d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543980#issuecomment-5027606491
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netpbm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netpbm/package.nix b/pkgs/by-name/ne/netpbm/package.nix
-index 4d338fb84d4c..99e5e3b373ed 100644
---- a/pkgs/by-name/ne/netpbm/package.nix
-+++ b/pkgs/by-name/ne/netpbm/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Determine version and revision from:
-   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
-   pname = "netpbm";
--  version = "11.15.1";
-+  version = "11.15.3";
- 
-   outputs = [
-     "bin"
-@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
--    rev = "5227";
--    sha256 = "sha256-Lr02cu7OAPv+wjKjPkA0wyZ0VvurUuCf5IJXjmCAE0I=";
-+    rev = "5264";
-+    sha256 = "sha256-5G2OitW25ZNsdBcVkKfLpFJWjTm9VcB3ca0QllOSugI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543980`
+Commit: `9de7d23162fa2c4789bf50f357f076d0898c8439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- weechat
+- weechat-matrix-rs
+- weechat-unwrapped
