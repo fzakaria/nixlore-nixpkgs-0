@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgp: 2.6.1 -> 2.7
-Date: Mon, 20 Jul 2026 23:43:50 +0000
-Message-ID: <543848.merged.1784591030@nixpkgs.nixlore.dev>
-In-Reply-To: <543848@nixpkgs.nixlore.dev>
-References: <543848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.Uno: fix build
+Date: Mon, 20 Jul 2026 23:43:52 +0000
+Message-ID: <543631.merged.1784591032@nixpkgs.nixlore.dev>
+In-Reply-To: <543631@nixpkgs.nixlore.dev>
+References: <543631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543848
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543631
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b05bdf9caa1050620f816899441542dc17d8c29.
+Merged into r-updates as a794f39a95714c5869e88b3a8a5510988fea8210.
