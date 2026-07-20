@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/87] python3Packages.sharkiq: 1.5.0 -> 1.5.1
-Date: Mon, 20 Jul 2026 10:40:03 +0000
-Message-ID: <543801.patch.4eaa45aad5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/87] python3Packages.dicttoxml2: migrate to pyproject
+Date: Mon, 20 Jul 2026 10:40:04 +0000
+Message-ID: <543801.patch.68b6beebbc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/4eaa45aad5c157854afd6c1ae8b54bc2910e829c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/68b6beebbc3d722b88f9fc370c0ea0da58f288f8
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sharkiq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dicttoxml2/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sharkiq/default.nix b/pkgs/development/python-modules/sharkiq/default.nix
-index 2c6b711197e5..af38902180b4 100644
---- a/pkgs/development/python-modules/sharkiq/default.nix
-+++ b/pkgs/development/python-modules/sharkiq/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/dicttoxml2/default.nix b/pkgs/development/python-modules/dicttoxml2/default.nix
+index 377f64c6a1e6..c36e3df0d6f0 100644
+--- a/pkgs/development/python-modules/dicttoxml2/default.nix
++++ b/pkgs/development/python-modules/dicttoxml2/default.nix
+@@ -2,18 +2,21 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "sharkiq";
--  version = "1.5.0";
-+  version = "1.5.1";
-   pyproject = true;
+   pname = "dicttoxml2";
+   version = "2.1.0";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "JeffResc";
-     repo = "sharkiq";
-     tag = "v${version}";
--    hash = "sha256-8BLPIvx4r5i0q5dPUdwB2KgPfGC6n14RFzWxJXpBD1Y=";
-+    hash = "sha256-24/cJJ4RaM6twVorJ0pQ/LDHZBTP/rxCiwNozNLS82M=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-Z8tynzN911KAjAIbcMjfijT4S54RGl26o34ADur01GI=";
    };
  
-   postPatch = ''
++  build-system = [ setuptools ];
++
+   # Module has no tests
+   doCheck = false;
+ 
