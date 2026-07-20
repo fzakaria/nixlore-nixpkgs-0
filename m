@@ -1,54 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ppdms" <ppdms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.buildPythonPackage: default to `__structuredAttrs = true`
-Date: Mon, 20 Jul 2026 21:07:29 +0000
-Message-ID: <543976.patch.9d99444486e8@nixpkgs.nixlore.dev>
-In-Reply-To: <543976@nixpkgs.nixlore.dev>
-References: <543976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ld64: fix undefined behavior in fixup iterators
+Date: Mon, 20 Jul 2026 21:09:57 +0000
+Message-ID: <543790.c5027311807@nixpkgs.nixlore.dev>
+In-Reply-To: <543790@nixpkgs.nixlore.dev>
+References: <543790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543976/commits/9d99444486e88456975a7277bf6d9bcb18120615
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543790#issuecomment-5027311807
+X-GitHub-Login: ppdms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md                          | 2 ++
- pkgs/development/interpreters/python/mk-python-derivation.nix | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+> This is a bit frustrating. I actually fixed this issue in my original PR for #307880, but since it was only triggering when ld64 was built with LTO, I dropped the patch in response to feedback. 😓
+> 
+> (There are also unaligned pointer access in several places, which is UB, but those have been an issue … yet.)
+> 
+> Does this also fix the issue with enabling `libcxxhardeningfast` (see #536365)? An easy test for that is removing the hardening disable and trying to build Glib. If the issue still exists, the linker should crash during the build.
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 3c11e848a37f..fb958d9a7133 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -66,6 +66,8 @@
- 
- - `nix-serve-ng` (and `haskellPackages.nix-serve-ng`) is now built against Lix instead of CppNix, following upstream which has switched to Lix as its supported Nix implementation.
- 
-+- `buildPythonPackage` and `buildPythonApplication` now set `__structuredAttrs = true` by default. You can explicitly set `__structuredAttrs = false` in packages broken by this change.
-+
- - Linux kernel configuration has been moved out of the `linux-kernel` field of the platform structure into the kernel builders:
-   - `linux-kernel.name` has been removed.
-   - `linux-kernel.target` is available as the `target` parameter and passthru attribute on the kernel builders.
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 48748b5eec77..88e32f7085a8 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -195,6 +195,8 @@ lib.extendMkDerivation {
- 
-       doCheck ? true,
- 
-+      __structuredAttrs ? true,
-+
-       ...
-     }@attrs:
- 
-@@ -397,7 +399,7 @@ lib.extendMkDerivation {
-           python
-         ];
- 
--      inherit strictDeps;
-+      inherit __structuredAttrs strictDeps;
- 
-       env = {
-         LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
+Yes. I just removed the `libcxxhardeningfast` disable and successfully built Glib (`nix build .#glib --no-link -L`) on aarch64-darwin with this patched ld64. Glib completed all 1611 build steps, including GIO, without the linker crashing. I'm including removal of the hardening disable in this PR. 
+
+Glib build log:
+[glib-libcxxhardeningfast.log](https://github.com/user-attachments/files/30204419/glib-libcxxhardeningfast.log)
