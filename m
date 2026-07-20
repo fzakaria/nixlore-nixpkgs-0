@@ -1,17 +1,27 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd_0_9_77: drop
-Date: Mon, 20 Jul 2026 12:58:33 +0000
-Message-ID: <543843.r4735113238@nixpkgs.nixlore.dev>
-In-Reply-To: <543843@nixpkgs.nixlore.dev>
-References: <543843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: Add administration wrapper
+Date: Mon, 20 Jul 2026 12:59:58 +0000
+Message-ID: <543621.rc3614440856@nixpkgs.nixlore.dev>
+In-Reply-To: <543621.patch.31d40a5345d7@nixpkgs.nixlore.dev>
+References: <543621@nixpkgs.nixlore.dev> <543621.patch.31d40a5345d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543843#pullrequestreview-4735113238
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543621#discussion_r3614440856
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -34,6 +39,18 @@ in
+> [...]
+> +        type = bool;
+> +        default = true;
+> +        example = false;
+> +        description = ''
+> +          Add a wrapped Navidrome to PATH for CLI admin tasks.
+> +          This wrapped Navidrome will be called "navidrome-service".
+> +
+> +          NOTE: This will not have the EnvironmentFile applied.
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Could/should we source the EnvironmentFile if it's set? Why would we not?
