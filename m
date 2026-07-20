@@ -1,22 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: Remove explicit references to split outputs
-Date: Mon, 20 Jul 2026 10:16:23 +0000
-Message-ID: <543700.rc3613522551@nixpkgs.nixlore.dev>
-In-Reply-To: <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
-References: <543700@nixpkgs.nixlore.dev> <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprland: 0.55.4 -> 0.56.0
+Date: Mon, 20 Jul 2026 10:18:27 +0000
+Message-ID: <543773.c5021162123@nixpkgs.nixlore.dev>
+In-Reply-To: <543773@nixpkgs.nixlore.dev>
+References: <543773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543700#discussion_r3613522551
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543773#issuecomment-5021162123
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -2088,7 +2088,7 @@ let
->  
->      RVowpalWabbit = old.RVowpalWabbit.overrideAttrs (attrs: {
->        configureFlags = [
-> -        "--with-boost=${pkgs.boost.dev}"
+> > This just crashes for me on startup. I don't have the time to debug right now.
+> 
+> Crashes for me too, it seems to be fixed by using the latest hyprutils from #543143.
+> 
+> Relevant discussion: [hyprwm/Hyprland#15426](https://github.com/hyprwm/Hyprland/discussions/15426)
 
-Is this correct? Maybe `lib.getDev` should be used?
+Indeed, seems to be working fine with hyprutils 0.14.0. I folded the hyprutils upgrade into this PR.
