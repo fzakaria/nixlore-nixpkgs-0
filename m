@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zizmor: 1.26.1 -> 1.27.0
-Date: Mon, 20 Jul 2026 21:59:54 +0000
-Message-ID: <543989.patch.8a3f38adfad7@nixpkgs.nixlore.dev>
-In-Reply-To: <543989@nixpkgs.nixlore.dev>
-References: <543989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {,python3Packages.}wasmtime: 46.0.1 -> 47.0.1
+Date: Mon, 20 Jul 2026 22:00:19 +0000
+Message-ID: <543981.c5027697985@nixpkgs.nixlore.dev>
+In-Reply-To: <543981@nixpkgs.nixlore.dev>
+References: <543981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543989/commits/8a3f38adfad7756ba185e442b1be8e354f16ed0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543981#issuecomment-5027697985
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zizmor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
-index 668d20d678fc..0c4a670ffc9f 100644
---- a/pkgs/by-name/zi/zizmor/package.nix
-+++ b/pkgs/by-name/zi/zizmor/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zizmor";
--  version = "1.26.1";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "zizmorcore";
-     repo = "zizmor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AL4y9lB60zvWhr5U6vzVyg0DhxFCaKkP8+6DWdg2vYA=";
-+    hash = "sha256-wiVAZ26JJB3C9WYiM5OfK83oT1HDr1jlfvcpELFHy0E=";
-   };
- 
--  cargoHash = "sha256-PGU9R6EKT+9ZdgxBgQqlvvmyEtDRG6zT2EdQPzlPIM0=";
-+  cargoHash = "sha256-Cbu0ur4WUURgrgITe5UCz5qTHR3F6PjxEqbm1t+lpBA=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543981 --package wasmtime --package python3Packages.wasmtime`
+Commit: `8f338010e5b134b3a45f9ae140d5054723da9c2d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.wasmtime
+- wasmtime
