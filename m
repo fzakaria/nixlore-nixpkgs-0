@@ -1,17 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
-Date: Mon, 20 Jul 2026 14:47:48 +0000
-Message-ID: <543561.c5023579592@nixpkgs.nixlore.dev>
-In-Reply-To: <543561@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.atari800: 0-unstable-2026-07-10 -> 0-unstable-2026-07-15
+Date: Mon, 20 Jul 2026 14:48:15 +0000
+Message-ID: <543760.r4736028964@nixpkgs.nixlore.dev>
+In-Reply-To: <543760@nixpkgs.nixlore.dev>
+References: <543760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#issuecomment-5023579592
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543760#pullrequestreview-4736028964
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed review, helped a lot. I think the `nixosTests.gnome-extensions` failure isn't just a bad script, I can get it to work when I skip (remove) `ddterm` in https://github.com/NixOS/nixpkgs/blob/9f2a55ff9fb233909636398182d36367ed49364d/nixos/tests/gnome-extensions.nix#L86-L90
-So it seems the extension might actually have trouble activating?
-`system-monitor-next` should be fixed, I haven't addressed `user-themes-x` yet.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
