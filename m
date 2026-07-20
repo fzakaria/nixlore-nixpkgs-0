@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: skip flakey test
-Date: Sun, 19 Jul 2026 23:16:06 +0000
-Message-ID: <542047.c5017747963@nixpkgs.nixlore.dev>
-In-Reply-To: <542047@nixpkgs.nixlore.dev>
-References: <542047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coq-hammer:_1.3.2_=E2=86=92_1.3.3?=
+Date: Mon, 20 Jul 2026 04:18:24 +0000
+Message-ID: <541564.merged.1784521104@nixpkgs.nixlore.dev>
+In-Reply-To: <541564@nixpkgs.nixlore.dev>
+References: <541564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542047#issuecomment-5017747963
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541564
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it built fine in hydra, but yes some of these are timing tests. In general I'd expect timing tests to be more likely to fail on hydra, given the compute contention. e.g. this build took 3 hours. https://hydra.nixos.org/build/337981621
-
-Are you not using the cache and that's why you're building vector?
+Merged into master as 8ae4dc8df7a78991d18f195fc4ec28c0a8b8577e.
