@@ -1,33 +1,631 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 12.5.0 -> 12.5.1
-Date: Mon, 20 Jul 2026 12:29:52 +0000
-Message-ID: <543832.c5022234913@nixpkgs.nixlore.dev>
-In-Reply-To: <543832@nixpkgs.nixlore.dev>
-References: <543832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] _7zz: 26.0.1 -> 26.0.2; _7zz-rar: move to pkgs/by-name
+Date: Mon, 20 Jul 2026 12:32:11 +0000
+Message-ID: <543629.c5022256975@nixpkgs.nixlore.dev>
+In-Reply-To: <543629@nixpkgs.nixlore.dev>
+References: <543629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543832#issuecomment-5022234913
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543629#issuecomment-5022256975
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Command: `nixpkgs-review pr 543832 --package nixosTests.limine`
-Commit: `96cabcae0b0013862b04c846f8b379c45d1ad0fa`
+Command: `nixpkgs-review pr 543629`
+Commit: [`1a9c4f47e744d93c7b9ddf7828ab49f25baf1b66`](https://github.com/NixOS/nixpkgs/commit/1a9c4f47e744d93c7b9ddf7828ab49f25baf1b66) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a9c4f47e744d93c7b9ddf7828ab49f25baf1b66..pull/543629/head))
+Merge: [`c84b25cdcdcb87673cc79c4df223435817068c07`](https://github.com/NixOS/nixpkgs/commit/c84b25cdcdcb87673cc79c4df223435817068c07)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29736756268/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 tests built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- nixosTests.limine.additionalFiles
-- nixosTests.limine.bios
-- nixosTests.limine.checksum
-- nixosTests.limine.distroName
-- nixosTests.limine.secureBoot
-- nixosTests.limine.specialisations
-- nixosTests.limine.uefi
+- nexusmods-app
+- nexusmods-app-unfree
+
+  :x: 1 package failed to build:
+
+- isle-portable
+
+  :white_check_mark: 145 packages built:
+
+- _7zz
+- _7zz-rar
+- adminer
+- agorakit
+- baikal
+- bookstack
+- composer-require-checker
+- davis
+- deployer
+- drupal
+- dumpyara
+- engelsystem
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- gamma-launcher
+- gearlever
+- grocy
+- invoiceplane
+- kdePackages.bomber
+- kdePackages.bovo
+- kdePackages.granatier
+- kdePackages.kapman
+- kdePackages.katomic
+- kdePackages.kblackbox
+- kdePackages.kblocks
+- kdePackages.kbounce
+- kdePackages.kbreakout
+- kdePackages.kdiamond
+- kdePackages.kfourinline
+- kdePackages.kgoldrunner
+- kdePackages.kigo
+- kdePackages.killbots
+- kdePackages.kiriki
+- kdePackages.kjumpingcube
+- kdePackages.klickety
+- kdePackages.klines
+- kdePackages.kmahjongg
+- kdePackages.kmines
+- kdePackages.knavalbattle
+- kdePackages.knetwalk
+- kdePackages.knights
+- kdePackages.kolf
+- kdePackages.kollision
+- kdePackages.konquest
+- kdePackages.kpat
+- kdePackages.kreversi
+- kdePackages.kshisen
+- kdePackages.ksirk
+- kdePackages.ksnakeduel
+- kdePackages.kspaceduel
+- kdePackages.ksquares
+- kdePackages.ksudoku
+- kdePackages.ktuberling
+- kdePackages.kubrick
+- kdePackages.libkdegames
+- kdePackages.libkmahjongg
+- kdePackages.lskat
+- kdePackages.palapeli
+- kdePackages.picmi
+- kdePackages.skladnik
+- kimai
+- laravel
+- librenms
+- movim
+- n98-magerun2
+- paratest
+- part-db
+- pdepend
+- peazip
+- pest
+- phel
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- postfixadmin
+- pretty-php
+- psysh
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- speedtest-tracker
+- strichliste
+- vimPlugins.phpactor
+- voicevox
+- yaneuraou
+- yazi
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- nexusmods-app
+- nexusmods-app-unfree
+
+  :x: 1 package failed to build:
+
+- isle-portable
+
+  :white_check_mark: 145 packages built:
+
+- _7zz
+- _7zz-rar
+- adminer
+- agorakit
+- baikal
+- bookstack
+- composer-require-checker
+- davis
+- deployer
+- drupal
+- dumpyara
+- engelsystem
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- gamma-launcher
+- gearlever
+- grocy
+- invoiceplane
+- kdePackages.bomber
+- kdePackages.bovo
+- kdePackages.granatier
+- kdePackages.kapman
+- kdePackages.katomic
+- kdePackages.kblackbox
+- kdePackages.kblocks
+- kdePackages.kbounce
+- kdePackages.kbreakout
+- kdePackages.kdiamond
+- kdePackages.kfourinline
+- kdePackages.kgoldrunner
+- kdePackages.kigo
+- kdePackages.killbots
+- kdePackages.kiriki
+- kdePackages.kjumpingcube
+- kdePackages.klickety
+- kdePackages.klines
+- kdePackages.kmahjongg
+- kdePackages.kmines
+- kdePackages.knavalbattle
+- kdePackages.knetwalk
+- kdePackages.knights
+- kdePackages.kolf
+- kdePackages.kollision
+- kdePackages.konquest
+- kdePackages.kpat
+- kdePackages.kreversi
+- kdePackages.kshisen
+- kdePackages.ksirk
+- kdePackages.ksnakeduel
+- kdePackages.kspaceduel
+- kdePackages.ksquares
+- kdePackages.ksudoku
+- kdePackages.ktuberling
+- kdePackages.kubrick
+- kdePackages.libkdegames
+- kdePackages.libkmahjongg
+- kdePackages.lskat
+- kdePackages.palapeli
+- kdePackages.picmi
+- kdePackages.skladnik
+- kimai
+- laravel
+- librenms
+- movim
+- n98-magerun2
+- paratest
+- part-db
+- pdepend
+- peazip
+- pest
+- phel
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- postfixadmin
+- pretty-php
+- psysh
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- speedtest-tracker
+- strichliste
+- vimPlugins.phpactor
+- voicevox
+- yaneuraou
+- yazi
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 6 packages failed to build:
+
+- airbuddy
+- febio-studio
+- isle-portable
+- jprofiler
+- macos-instantview
+- notesnook
+
+  :white_check_mark: 126 packages built:
+
+- _7zz
+- _7zz-rar
+- adminer
+- agorakit
+- aldente
+- baikal
+- bbedit
+- bookstack
+- caido-desktop
+- composer-require-checker
+- davis
+- dbgate
+- deployer
+- drupal
+- engelsystem
+- febio
+- firefly-iii-data-importer
+- flarum
+- freelens-bin
+- ghostty-bin
+- grocy
+- hamrs-pro
+- invoiceplane
+- kimai
+- laravel
+- linear
+- losslesscut-bin
+- lunar
+- macskk
+- meetingbar
+- mkl
+- movim
+- n98-magerun2
+- nosql-workbench
+- obsidian
+- orbstack
+- paratest
+- pdepend
+- pest
+- phel
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- plezy
+- postfixadmin
+- pretty-php
+- proton-vpn
+- protonmail-desktop
+- psysh
+- python313Packages.mkl-service
+- python314Packages.mkl-service
+- quba
+- quiet
+- roam-research
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- strichliste
+- tableplus
+- tetrio-desktop
+- unnaturalscrollwheels
+- vesta-viewer
+- vimPlugins.phpactor
+- voicevox
+- wechat
+- yaneuraou
+- yazi
+- yubiswitch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- airbuddy
+- isle-portable
+- jprofiler
+- macos-instantview
+- notesnook
+- perlPackages.DBDOracle (perl5Packages.DBDOracle)
+- roam-research
+
+  :white_check_mark: 131 packages built:
+
+- _7zz
+- _7zz-rar
+- adminer
+- agorakit
+- aldente
+- baikal
+- bbedit
+- bookstack
+- caido-desktop
+- composer-require-checker
+- davis
+- dbgate
+- deployer
+- drupal
+- engelsystem
+- firefly-iii-data-importer
+- flarum
+- freelens-bin
+- ghostty-bin
+- grocy
+- hamrs
+- hamrs-pro
+- invoiceplane
+- kimai
+- laravel
+- linear
+- losslesscut-bin
+- lunar
+- macskk
+- meetingbar
+- movim
+- n98-magerun2
+- nosql-workbench
+- obsidian
+- orbstack
+- paperlib
+- paratest
+- pdepend
+- pest
+- phel
+- php82Extensions.oci8
+- php82Extensions.pdo_oci
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Extensions.oci8
+- php83Extensions.pdo_oci
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpExtensions.oci8 (php84Extensions.oci8)
+- phpExtensions.pdo_oci (php84Extensions.pdo_oci)
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Extensions.oci8
+- php85Extensions.pdo_oci
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- plezy
+- positron-bin
+- postfixadmin
+- pretty-php
+- proton-vpn
+- protonmail-desktop
+- psysh
+- quba
+- quiet
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- strichliste
+- tableplus
+- tetrio-desktop
+- unnaturalscrollwheels
+- vimPlugins.phpactor
+- voicevox
+- wechat
+- yaneuraou
+- yazi
+- yubiswitch
