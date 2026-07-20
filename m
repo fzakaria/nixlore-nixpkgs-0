@@ -1,52 +1,64 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/87] WIP: nixos/test-driver: expose as a python library
-Date: Mon, 20 Jul 2026 10:39:43 +0000
-Message-ID: <543801@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/87] agi: migrate to finalAttrs
+Date: Mon, 20 Jul 2026 10:39:44 +0000
+Message-ID: <543801.patch.67ed43b67493@nixpkgs.nixlore.dev>
+In-Reply-To: <543801@nixpkgs.nixlore.dev>
+References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/67ed43b6749365627efc3e33e5b6012e415954cd
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose the NixOS test-driver as its own python library.
-
-This allows us to use it in a python module as well as python files,
-which makes integrations into editors, lsp's, linters, and typecheckers easier/feasible.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor Composer 2.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543801
-base-commit: b6239b6591ece9a383c13beca4f1b9a50096c791
+ pkgs/by-name/ag/agi/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ag/agi/package.nix b/pkgs/by-name/ag/agi/package.nix
+index 2b4f1c180195..e6476419c846 100644
+--- a/pkgs/by-name/ag/agi/package.nix
++++ b/pkgs/by-name/ag/agi/package.nix
+@@ -13,13 +13,13 @@
+   android-tools,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "agi";
+   version = "3.3.1";
+ 
+   src = fetchzip {
+-    url = "https://github.com/google/agi/releases/download/${version}/agi-${version}-linux.zip";
+-    sha256 = "sha256-Yawl6InBYSWNw3clHyGAeC2PVfXEzWmbd6vcYrqAPO0=";
++    url = "https://github.com/google/agi/releases/download/${finalAttrs.version}/agi-${finalAttrs.version}-linux.zip";
++    hash = "sha256-Yawl6InBYSWNw3clHyGAeC2PVfXEzWmbd6vcYrqAPO0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation rec {
+     cp -r lib $out
+ 
+     for i in 16 32 48 64 96 128 256 512 1024; do
+-      install -D ${src}/icon.png $out/share/icons/hicolor/''${i}x$i/apps/agi.png
++      install -D ${finalAttrs.src}/icon.png $out/share/icons/hicolor/''${i}x$i/apps/agi.png
+     done
+ 
+     runHook postInstall
+@@ -71,7 +71,7 @@ stdenvNoCC.mkDerivation rec {
+   meta = {
+     description = "Android GPU Inspector";
+     homepage = "https://gpuinspector.dev";
+-    changelog = "https://github.com/google/agi/releases/tag/v${version}";
++    changelog = "https://github.com/google/agi/releases/tag/v${finalAttrs.version}";
+     platforms = [ "x86_64-linux" ];
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ kashw2 ];
+@@ -80,4 +80,4 @@ stdenvNoCC.mkDerivation rec {
+       binaryNativeCode
+     ];
+   };
+-}
++})
