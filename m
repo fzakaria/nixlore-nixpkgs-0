@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.bsnes: 0-unstable-2026-04-20 -> 0-unstable-2026-07-19
-Date: Mon, 20 Jul 2026 09:43:24 +0000
-Message-ID: <543785.patch.d637e6660449@nixpkgs.nixlore.dev>
-In-Reply-To: <543785@nixpkgs.nixlore.dev>
-References: <543785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314Packages.python-lsp-black
+Date: Mon, 20 Jul 2026 09:44:13 +0000
+Message-ID: <543713.rc3613343030@nixpkgs.nixlore.dev>
+In-Reply-To: <543713.patch.cd7de3a50e46@nixpkgs.nixlore.dev>
+References: <543713@nixpkgs.nixlore.dev> <543713.patch.cd7de3a50e46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543785/commits/d637e6660449d58d410647d6349e420ddc01753d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543713#discussion_r3613343030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/bsnes.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
+> @@ -41,6 +42,11 @@ buildPythonPackage rec {
+>      ++ lib.optional (lib.versionAtLeast black.version "24.3.0") (fetchpatch {
+>        url = "https://github.com/python-lsp/python-lsp-black/commit/9298585a9d14d25920c33b188d79e820dc98d4a9.patch";
+>        hash = "sha256-4u0VIS7eidVEiKRW2wc8lJVkJwhzJD/M+uuqmTtiZ7E=";
+> +    })
+> +    # https://github.com/python-lsp/python-lsp-black/pull/65 (black >= 26.5)
+> +    ++ lib.optional (lib.versionAtLeast black.version "26.5.0") (fetchpatch {
 
-diff --git a/pkgs/applications/emulators/libretro/cores/bsnes.nix b/pkgs/applications/emulators/libretro/cores/bsnes.nix
-index 049d841d0541..59cf62693d39 100644
---- a/pkgs/applications/emulators/libretro/cores/bsnes.nix
-+++ b/pkgs/applications/emulators/libretro/cores/bsnes.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "bsnes";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-07-19";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "bsnes-libretro";
--    rev = "d62d219ac22f1ed179738d107d8a4da2c4289845";
--    hash = "sha256-XYCzXAFkSFNMlRjzH4zR3lpRguOqvAJM4TBcL9Feog8=";
-+    rev = "9c1285dda7dd6bb9a9951d37bcee8794ada640e6";
-+    hash = "sha256-hu4Odi+6A8OrpsNbWZI5JrBkFI1brsqp08fyOySFyr8=";
-   };
- 
-   makefile = "Makefile";
+Please remove all the black version conditions. No older version in nixpkgs exists.
