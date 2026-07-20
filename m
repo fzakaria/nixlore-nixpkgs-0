@@ -1,49 +1,65 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.{BinaryDosage,cmtkr,drogonR,lstar}: fix build
-Date: Mon, 20 Jul 2026 21:12:15 +0000
-Message-ID: <543977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.{BinaryDosage,cmtkr,drogonR,lstar}: fix build
+Date: Mon, 20 Jul 2026 21:12:16 +0000
+Message-ID: <543977.patch.99afaf5b879f@nixpkgs.nixlore.dev>
+In-Reply-To: <543977@nixpkgs.nixlore.dev>
+References: <543977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543977/commits/99afaf5b879f6ea8d39be5ceef16c7c3e48e97b8
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tageting https://github.com/NixOS/nixpkgs/pull/539315
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543977
-base-commit: c0f9bcbffcc3bfe98127e4a075d7b9f83235c9ab
+ pkgs/development/r-modules/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 91c6ece57b21..2661dee4c9ba 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -610,6 +610,7 @@ let
+     ];
+     diseq = [ pkgs.gsl ]; # for gsl-config
+     diversitree = [ pkgs.gsl ]; # for gsl-config
++    drogonR = [ pkgs.pkg-config ];
+     dynr = [ pkgs.gsl ]; # for gsl-config
+     eaf = [ pkgs.gsl ]; # for gsl-config
+     econetwork = [ pkgs.gsl ]; # for gsl-config via RcppGSL
+@@ -939,6 +940,7 @@ let
+     BayesSAE = [ pkgs.gsl ];
+     BayesVarSel = [ pkgs.gsl ];
+     BigDataStatMeth = [ pkgs.zlib ];
++    BinaryDosage = [ pkgs.zlib ];
+     BitSeq = [ pkgs.zlib ];
+     CNEr = with pkgs; [ zlib ];
+     Cairo = [ pkgs.cairo ];
+@@ -1200,6 +1202,7 @@ let
+     cit = [ pkgs.gsl ];
+     cld3 = [ pkgs.protobuf ];
+     clustermq = [ pkgs.zeromq ];
++    cmtkr = [ pkgs.zlib ];
+     cpp11bigwig = [ pkgs.zlib ];
+     cpp11qpdf = with pkgs; [
+       libjpeg
+@@ -1226,6 +1229,10 @@ let
+     ];
+     diversitree = [ pkgs.fftw ];
+     divest = [ pkgs.zlib ];
++    drogonR = with pkgs; [
++      openssl
++      zlib
++    ];
+     econetwork = [ pkgs.gsl ];
+     eds = [ pkgs.zlib ];
+     epialleleR = with pkgs; [
+@@ -1359,6 +1366,7 @@ let
+       cgl
+       clp
+     ];
++    lstar = [ pkgs.zlib ];
+     lwgeom = [ pkgs.proj ];
+     mBvs = [ pkgs.gsl ];
+     maftools = with pkgs; [
