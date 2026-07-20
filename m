@@ -1,40 +1,38 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/87]_nixtamal:_1.9.0_=E2=86=92_1.9.1?=
-Date: Mon, 20 Jul 2026 10:39:48 +0000
-Message-ID: <543801.patch.26d1087172fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/87] osqp-eigen: 0.11.0 -> 0.11.1
+Date: Mon, 20 Jul 2026 10:39:49 +0000
+Message-ID: <543801.patch.9ecdae4eb57b@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/26d1087172fda67057faf85264a07c7198e82a15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/9ecdae4eb57b3a331686a680a8beb8b1ac161757
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
+ pkgs/by-name/os/osqp-eigen/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-index 4e3a206bcb08..057f38aeb3b2 100644
---- a/pkgs/by-name/ni/nixtamal/package.nix
-+++ b/pkgs/by-name/ni/nixtamal/package.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/os/osqp-eigen/package.nix b/pkgs/by-name/os/osqp-eigen/package.nix
+index d7b4e313b56f..cd0f8714d548 100644
+--- a/pkgs/by-name/os/osqp-eigen/package.nix
++++ b/pkgs/by-name/os/osqp-eigen/package.nix
+@@ -11,13 +11,13 @@
  
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "nixtamal";
--  version = "1.9.0";
-+  version = "1.9.1";
-   release_year = 2026;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "osqp-eigen";
+-  version = "0.11.0";
++  version = "0.11.1";
  
-   minimalOCamlVersion = "5.3";
-@@ -30,7 +30,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     url = "https://darcs.toastal.in.th/nixtamal/stable/";
-     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
-     rev = finalAttrs.version;
--    hash = "sha256-Uybm9zTxIMFq82A4eCayeFCia/uW7HjhIquvO9LTfjE=";
-+    hash = "sha256-Fadyi8BbGnQe/r84ZHXtuOEs+aZVwuQ/eTVlqLVN/KE=";
+   src = fetchFromGitHub {
+     owner = "robotology";
+     repo = "osqp-eigen";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-SrQxRyzbheotCTSF7eBFr6nxJxWdze1hFhP/F06cb7g=";
++    hash = "sha256-dZL7c4tFjuEiB9AmZXWKGbZc9fNo9f07SpOrue53+yc=";
    };
  
-   nativeBuildInputs = [
+   cmakeFlags = [
