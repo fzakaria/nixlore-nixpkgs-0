@@ -1,22 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: Remove explicit references to split outputs
-Date: Mon, 20 Jul 2026 10:14:00 +0000
-Message-ID: <543700.rc3613510259@nixpkgs.nixlore.dev>
-In-Reply-To: <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
-References: <543700@nixpkgs.nixlore.dev> <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Date: Mon, 20 Jul 2026 10:15:20 +0000
+Message-ID: <543561.rc3613517327@nixpkgs.nixlore.dev>
+In-Reply-To: <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
+References: <543561@nixpkgs.nixlore.dev> <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543700#discussion_r3613510259
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3613517327
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -2070,7 +2070,7 @@ let
->      ROracle = old.ROracle.overrideAttrs (attrs: {
->        configureFlags = [
->          "--with-oci-lib=${pkgs.oracle-instantclient.lib}/lib"
-> -        "--with-oci-inc=${pkgs.oracle-instantclient.dev}/include"
+> diff --git a/pkgs/desktops/gnome/extensions/pidgin-im-integration/default.nix b/pkgs/desktops/gnome/extensions/pidgin-im-integration/default.nix
+> @@ -42,4 +41,4 @@ stdenv.mkDerivation rec {
+>      maintainers = [ ];
+>      broken = lib.versionAtLeast gnome-shell.version "3.32"; # Doesn't support 3.34
 
-Is this correct? Maybe you need `lib.getDev` (and perhaps `lib.getLib`) here?
+This extension is still marked as broken. Have you verified that it builds? OTOH [`shell-version`](https://github.com/muffinmad/pidgin-im-gnome-shell-extension/blob/v48/metadata.json#L8) also only lists GNOME 45 as supported, so we may want to consider dropping the manual packaging.
