@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.TemplateToolkit: 3.101 -> 3.106
-Date: Mon, 20 Jul 2026 15:11:51 +0000
-Message-ID: <543883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.TemplateToolkit: 3.101 -> 3.106
+Date: Mon, 20 Jul 2026 15:11:52 +0000
+Message-ID: <543883.patch.4ff38198b478@nixpkgs.nixlore.dev>
+In-Reply-To: <543883@nixpkgs.nixlore.dev>
+References: <543883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543883/commits/4ff38198b478c7c2486a932e8564f6b365855c56
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543520.
+This release includes the fix for CVE-2026-5090.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit 1dab000f41ba92a128575356ec6d9febcb8e498b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543883
-base-commit: d035ba30f4497b5f4a6300403305a57d7fb1d556
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d6568a86883c..5a9323a5d6fb 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -33002,10 +33002,10 @@ with self;
+ 
+   TemplateToolkit = buildPerlPackage {
+     pname = "Template-Toolkit";
+-    version = "3.101";
++    version = "3.106";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/A/AB/ABW/Template-Toolkit-3.101.tar.gz";
+-      hash = "sha256-0qMt1sIeSzfGqT34CHyp6IDPrmE6Pl766jB7C9yu21g=";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz";
++      hash = "sha256-x0dAUL6AIB8ftV8KVpucCrbBw/DOu9fmAb2ptARu7IU=";
+     };
+     doCheck = !stdenv.hostPlatform.isDarwin;
+     propagatedBuildInputs = [ AppConfig ];
