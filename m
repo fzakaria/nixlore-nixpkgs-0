@@ -1,15 +1,17 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.31.2 -> 0.32.0
-Date: Mon, 20 Jul 2026 16:55:20 +0000
-Message-ID: <543261.c5024844024@nixpkgs.nixlore.dev>
-In-Reply-To: <543261@nixpkgs.nixlore.dev>
-References: <543261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
+Date: Mon, 20 Jul 2026 16:56:21 +0000
+Message-ID: <543470.r4737070252@nixpkgs.nixlore.dev>
+In-Reply-To: <543470@nixpkgs.nixlore.dev>
+References: <543470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543261#issuecomment-5024844024
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543470#pullrequestreview-4737070252
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.mlx
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
