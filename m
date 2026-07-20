@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellijPlugins.zjstatus: 0.23.0 -> 0.24.0
-Date: Mon, 20 Jul 2026 15:25:43 +0000
-Message-ID: <543861.c5023976284@nixpkgs.nixlore.dev>
-In-Reply-To: <543861@nixpkgs.nixlore.dev>
-References: <543861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellijPlugins.zjframes: 0.23.0 -> 0.24.0
+Date: Mon, 20 Jul 2026 15:25:44 +0000
+Message-ID: <543862.c5023976454@nixpkgs.nixlore.dev>
+In-Reply-To: <543862@nixpkgs.nixlore.dev>
+References: <543862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543861#issuecomment-5023976284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543862#issuecomment-5023976454
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
