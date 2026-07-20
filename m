@@ -1,30 +1,49 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.epc: clarify license
-Date: Mon, 20 Jul 2026 22:04:41 +0000
-Message-ID: <543991.patch.fd6b3374e8e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.epc: enable tests
+Date: Mon, 20 Jul 2026 22:04:42 +0000
+Message-ID: <543991.patch.ca2027fb7561@nixpkgs.nixlore.dev>
 In-Reply-To: <543991@nixpkgs.nixlore.dev>
 References: <543991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543991/commits/fd6b3374e8e2dd3f96f433507a91917efd8067d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543991/commits/ca2027fb7561a1325dd322719d093450937d92a0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/epc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/epc/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/epc/default.nix b/pkgs/development/python-modules/epc/default.nix
-index 97ff188a3623..0c9d9c679feb 100644
+index 0c9d9c679feb..3ddce46c91c8 100644
 --- a/pkgs/development/python-modules/epc/default.nix
 +++ b/pkgs/development/python-modules/epc/default.nix
-@@ -24,6 +24,6 @@ buildPythonPackage (finalAttrs: {
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   sexpdata,
+   setuptools,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -19,7 +20,17 @@ buildPythonPackage (finalAttrs: {
+   build-system = [ setuptools ];
+ 
+   dependencies = [ sexpdata ];
+-  doCheck = false;
++
++  pythonImportsCheck = [ "epc" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    # imports nose
++    "epc/tests/test_py2py.py"
++  ];
++
++  __darwinAllowLocalNetworking = true;
+ 
    meta = {
      description = "EPC (RPC stack for Emacs Lisp) implementation in Python";
-     homepage = "https://github.com/tkf/python-epc";
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.gpl3Only;
-   };
- })
