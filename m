@@ -1,64 +1,93 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/87] agi: migrate to finalAttrs
-Date: Mon, 20 Jul 2026 10:39:44 +0000
-Message-ID: <543801.patch.67ed43b67493@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/87] freetube: 0.24.1 -> 0.25.0
+Date: Mon, 20 Jul 2026 10:39:45 +0000
+Message-ID: <543801.patch.6dfe0a890fb2@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/67ed43b6749365627efc3e33e5b6012e415954cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/6dfe0a890fb281d8d424816de60caeff7bc55f4d
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor Composer 2.5
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.0-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.24.1-beta...v0.25.0-beta
 ---
- pkgs/by-name/ag/agi/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/fr/freetube/package.nix | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ag/agi/package.nix b/pkgs/by-name/ag/agi/package.nix
-index 2b4f1c180195..e6476419c846 100644
---- a/pkgs/by-name/ag/agi/package.nix
-+++ b/pkgs/by-name/ag/agi/package.nix
-@@ -13,13 +13,13 @@
-   android-tools,
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index 89da9140443b..efe62d5ca082 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -2,13 +2,14 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  fetchYarnDeps,
++  fetchPnpmDeps,
+   replaceVars,
+   makeDesktopItem,
+ 
+   nodejs,
+-  yarnConfigHook,
+-  yarnBuildHook,
++  pnpmConfigHook,
++  pnpmBuildHook,
++  pnpm_10,
+   makeShellWrapper,
+   copyDesktopItems,
+   electron,
+@@ -17,18 +18,22 @@
  }:
+ let
+   description = "Open Source YouTube app for privacy";
++  pnpm = pnpm_10;
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.24.1";
++  version = "0.25.0";
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "agi";
-   version = "3.3.1";
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-oo5ozdP3d82jY8OOYrt568MoSfPmwBoitdtgESiRMlE=";
++    hash = "sha256-oXa+3BXLVDTaLUzt0imgTtZ4/NywibFzul/y0wymnWk=";
+   };
  
-   src = fetchzip {
--    url = "https://github.com/google/agi/releases/download/${version}/agi-${version}-linux.zip";
--    sha256 = "sha256-Yawl6InBYSWNw3clHyGAeC2PVfXEzWmbd6vcYrqAPO0=";
-+    url = "https://github.com/google/agi/releases/download/${finalAttrs.version}/agi-${finalAttrs.version}-linux.zip";
-+    hash = "sha256-Yawl6InBYSWNw3clHyGAeC2PVfXEzWmbd6vcYrqAPO0=";
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   # Darwin requires writable Electron dist
+   postUnpack =
+     if stdenvNoCC.hostPlatform.isDarwin then
+@@ -48,15 +53,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ./targets.patch
+   ];
+ 
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-9rO/XYfOf1TEQOpb5clCfdTiuDeynpnk6L4WpcIIWGk=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-xHlxmeMtMd9/ImheeMH1K22MC0zmIzzgAHXzK+tLnQc=";
    };
  
    nativeBuildInputs = [
-@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation rec {
-     cp -r lib $out
- 
-     for i in 16 32 48 64 96 128 256 512 1024; do
--      install -D ${src}/icon.png $out/share/icons/hicolor/''${i}x$i/apps/agi.png
-+      install -D ${finalAttrs.src}/icon.png $out/share/icons/hicolor/''${i}x$i/apps/agi.png
-     done
- 
-     runHook postInstall
-@@ -71,7 +71,7 @@ stdenvNoCC.mkDerivation rec {
-   meta = {
-     description = "Android GPU Inspector";
-     homepage = "https://gpuinspector.dev";
--    changelog = "https://github.com/google/agi/releases/tag/v${version}";
-+    changelog = "https://github.com/google/agi/releases/tag/v${finalAttrs.version}";
-     platforms = [ "x86_64-linux" ];
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ kashw2 ];
-@@ -80,4 +80,4 @@ stdenvNoCC.mkDerivation rec {
-       binaryNativeCode
-     ];
-   };
--}
-+})
+     nodejs
+-    yarnConfigHook
+-    yarnBuildHook
++    pnpmConfigHook
++    pnpmBuildHook
++    pnpm
+     makeShellWrapper
+     copyDesktopItems
+   ];
