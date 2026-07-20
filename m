@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-fish: unstable-2022-03-27 -> 8
-Date: Mon, 20 Jul 2026 23:46:31 +0000
-Message-ID: <543815.r4739813072@nixpkgs.nixlore.dev>
-In-Reply-To: <543815@nixpkgs.nixlore.dev>
-References: <543815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-zfs: 1.2.30 -> 1.2.33
+Date: Mon, 20 Jul 2026 23:46:35 +0000
+Message-ID: <544002.c5028452541@nixpkgs.nixlore.dev>
+In-Reply-To: <544002@nixpkgs.nixlore.dev>
+References: <544002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543815#pullrequestreview-4739813072
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544002#issuecomment-5028452541
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Now that we're using a conforming versioning scheme, please set `passthru.updateScript = nix-update-script { };` (and add nix-update-script to the argument attrs).
+@NixOS/nixpkgs-merge-bot merge
