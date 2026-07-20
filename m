@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbot: 2.7.2 -> 2.8.6
-Date: Mon, 20 Jul 2026 14:59:54 +0000
-Message-ID: <533082.c5023705140@nixpkgs.nixlore.dev>
-In-Reply-To: <533082@nixpkgs.nixlore.dev>
-References: <533082@nixpkgs.nixlore.dev>
+Subject: Re: libssh2 - Heap Buffer Over-read via sftp_symlink() in sftp.c
+Date: Mon, 20 Jul 2026 18:49:01 +0000
+Message-ID: <533226.c5025953080@nixpkgs.nixlore.dev>
+In-Reply-To: <533226@nixpkgs.nixlore.dev>
+References: <533226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533082#issuecomment-5023705140
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533226#issuecomment-5025953080
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543876
+https://github.com/NixOS/nixpkgs/pull/537250 / https://github.com/NixOS/nixpkgs/pull/537259
