@@ -1,27 +1,27 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
-Date: Mon, 20 Jul 2026 11:34:21 +0000
-Message-ID: <543446.rc3613953119@nixpkgs.nixlore.dev>
-In-Reply-To: <543446.rc3612908915@nixpkgs.nixlore.dev>
-References: <543446@nixpkgs.nixlore.dev> <543446.rc3612908915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mopidy: 3.4.2 -> 4.0.5
+Date: Mon, 20 Jul 2026 11:34:32 +0000
+Message-ID: <543550.rc3613954233@nixpkgs.nixlore.dev>
+In-Reply-To: <543550.patch.5470003c382b@nixpkgs.nixlore.dev>
+References: <543550@nixpkgs.nixlore.dev> <543550.patch.5470003c382b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#discussion_r3613953119
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543550#discussion_r3613954233
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nushell.nix b/nixos/tests/nushell.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/applications/audio/mopidy/youtube.nix b/pkgs/applications/audio/mopidy/youtube.nix
+> @@ -9,16 +9,20 @@
 > [...]
-> +        plugins = [ pkgs.nushellPlugins.formats ];
-> +        shellAliases = {
-> +          ll = "ls -l";
-> +        };
-> +      };
-> +    };
-> +
-> +  testScript = ''
+> +  src = fetchPypi {
+> +    pname = "mopidy_youtube";
+> +    inherit (finalAttrs) version;
+> +    hash = "sha256-KgD6cE10efNPyP0XWkpSl386Vgw+ad7Ogqo96ZGJs7w=";
+>    };
+>  
+> +  patches = [
+> +    # Remove when upstream serializes cache metadata without ModelJSONEncoder.
 
-@TLATER I updated both test files to be more useful. I didn't realize testing was getting overloaded though, so I can remove them. All they really do is check if nushell boots correctly and that the custom vendor-autoload works.
+Is there a pull request for it, or at least something that shows upstream has the intent to include this change? The patch looks like a feature to me, not a patch that is needed for Nixpkgs compatibility, or a bugfix that is merged upstream but not yet released. (Or am I misunderstanding that?) I don’t think Nixpkgs should include arbitrary package modifications, if people want them they can override the package in their personal setup. If this is something that upstream has accepted already, then using `fetchpatch` to fetch it from an authoritative source clarifies that.
