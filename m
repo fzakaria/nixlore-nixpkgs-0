@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2rayn: add andrewzah as maintainer
-Date: Mon, 20 Jul 2026 18:06:19 +0000
-Message-ID: <543406.c5025541217@nixpkgs.nixlore.dev>
-In-Reply-To: <543406@nixpkgs.nixlore.dev>
-References: <543406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: 26.0.1 -> 26.0.2; _7zz-rar: move to pkgs/by-name
+Date: Mon, 20 Jul 2026 18:46:34 +0000
+Message-ID: <543354.rc3616734634@nixpkgs.nixlore.dev>
+In-Reply-To: <543354.patch.345d2059b5b4@nixpkgs.nixlore.dev>
+References: <543354@nixpkgs.nixlore.dev> <543354.patch.345d2059b5b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543406#issuecomment-5025541217
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543354#discussion_r3616734634
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
+> @@ -138,7 +140,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        attrPath = "_7zz";
+> +        extraArgs = [ "--use-github-releases" ];
+> +      })
+> +      (nix-update-script {
+> +        attrPath = "_7zz-rar";
+> +        extraArgs = [ "--version=skip" ];
+> +      })
+> +    ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-543406-to-release-26.05 origin/release-26.05
-cd .worktree/backport-543406-to-release-26.05
-git switch --create backport-543406-to-release-26.05
-git cherry-pick -x 0b039838a8bb8082f9b1b4be57fb3188dd489e52
-```
+Wouldn't just setting the attrpath stop the -rar variant from running?
