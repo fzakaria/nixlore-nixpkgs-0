@@ -1,15 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-zfs: 1.2.30 -> 1.2.33
-Date: Mon, 20 Jul 2026 23:46:35 +0000
-Message-ID: <544002.c5028452541@nixpkgs.nixlore.dev>
-In-Reply-To: <544002@nixpkgs.nixlore.dev>
-References: <544002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fields: migrate to pyproject
+Date: Mon, 20 Jul 2026 23:47:14 +0000
+Message-ID: <544012.r4739817750@nixpkgs.nixlore.dev>
+In-Reply-To: <544012@nixpkgs.nixlore.dev>
+References: <544012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544002#issuecomment-5028452541
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544012#pullrequestreview-4739817750
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 2944 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
