@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fuse-python depends on fuse2
-Date: Sun, 19 Jul 2026 22:00:10 +0000
-Message-ID: <522986.c5017527861@nixpkgs.nixlore.dev>
-In-Reply-To: <522986@nixpkgs.nixlore.dev>
-References: <522986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dkimpy: migrate to pyproject, modernize
+Date: Mon, 20 Jul 2026 18:39:07 +0000
+Message-ID: <522806.merged.1784572747@nixpkgs.nixlore.dev>
+In-Reply-To: <522806@nixpkgs.nixlore.dev>
+References: <522806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522986#issuecomment-5017527861
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/g/bup-list/c/Nq7Br3uWNmg
-
-looks like the bup folks are working on it.
+Merged into master as aa41109400311880c1a17e909881db76c069f404.
