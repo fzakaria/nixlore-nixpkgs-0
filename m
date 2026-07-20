@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
-Date: Mon, 20 Jul 2026 17:02:56 +0000
-Message-ID: <543470.c5024915045@nixpkgs.nixlore.dev>
-In-Reply-To: <543470@nixpkgs.nixlore.dev>
-References: <543470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.31.2 -> 0.32.0
+Date: Mon, 20 Jul 2026 17:07:24 +0000
+Message-ID: <543261.c5024959983@nixpkgs.nixlore.dev>
+In-Reply-To: <543261@nixpkgs.nixlore.dev>
+References: <543261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543470#issuecomment-5024915045
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543261#issuecomment-5024959983
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543909
+@ofborg build python3Packages.mlx
