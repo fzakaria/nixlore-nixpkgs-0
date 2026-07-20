@@ -1,27 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "tbracquart" <tbracquart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7zz: 26.0.1 -> 26.0.2; _7zz-rar: move to pkgs/by-name
-Date: Mon, 20 Jul 2026 18:48:27 +0000
-Message-ID: <543354.rc3616746128@nixpkgs.nixlore.dev>
-In-Reply-To: <543354.rc3616734634@nixpkgs.nixlore.dev>
-References: <543354@nixpkgs.nixlore.dev> <543354.rc3616734634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
+Date: Mon, 20 Jul 2026 18:49:39 +0000
+Message-ID: <543442.c5025958462@nixpkgs.nixlore.dev>
+In-Reply-To: <543442@nixpkgs.nixlore.dev>
+References: <543442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543354#discussion_r3616746128
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#issuecomment-5025958462
+X-GitHub-Login: tbracquart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
-> @@ -138,7 +140,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        attrPath = "_7zz";
-> +        extraArgs = [ "--use-github-releases" ];
-> +      })
-> +      (nix-update-script {
-> +        attrPath = "_7zz-rar";
-> +        extraArgs = [ "--version=skip" ];
-> +      })
-> +    ];
+All feedback has been addressed:
+- Simplified descriptions per @SuperSandro2000's suggestions
+- Removed the test that wasn't really testing kdeconnect
+- Applied @Blul42's suggestion for a dynamic default
+- The `enable` and `openFirewall` options are now truly independent
 
-We want the rar variant to have a different hash.
+Ready for another look whenever convenient!
