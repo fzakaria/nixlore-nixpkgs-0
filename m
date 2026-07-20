@@ -1,66 +1,41 @@
-From: "Rine Amakawa" <Misaka13514@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] ayugram-desktop: 6.7.8 -> 7.0.9
-Date: Mon, 20 Jul 2026 18:14:09 +0000
-Message-ID: <543925.patch.8db657a95e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] materialgram: 6.7.7.1 -> 7.0.5.1
+Date: Mon, 20 Jul 2026 18:14:10 +0000
+Message-ID: <543925.patch.7d6c77731baa@nixpkgs.nixlore.dev>
 In-Reply-To: <543925@nixpkgs.nixlore.dev>
 References: <543925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925/commits/8db657a95e1e1a1b65ae5ff216e6c4c73284e4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925/commits/7d6c77731baabde79f6bc40db26947cf59a2655d
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AyuGram/AyuGramDesktop/compare/v6.7.8...v7.0.9
+Diff: https://github.com/kukuruzka165/materialgram/compare/v6.7.7.1...v7.0.5.1
 
-Changelog: https://github.com/AyuGram/AyuGramDesktop/releases/tag/v7.0.9
-(cherry picked from commit 55bde77ad55e06606504b9098f6aa28c2507ddd1)
+Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v7.0.5.1
+(cherry picked from commit 6c35b72eb621b3d4cb068f866fb82e560c50f06a)
 ---
- pkgs/by-name/ay/ayugram-desktop/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/by-name/ma/materialgram/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-index 75c9951003aa..0228b5cb060d 100644
---- a/pkgs/by-name/ay/ayugram-desktop/package.nix
-+++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
-@@ -1,9 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch2,
-   nix-update-script,
--  stdenvNoCC,
-   telegram-desktop,
-   withWebkit ? true,
- }:
-@@ -14,23 +12,19 @@ telegram-desktop.override {
+diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+index d63199543aac..36642598b45d 100644
+--- a/pkgs/by-name/ma/materialgram/package.nix
++++ b/pkgs/by-name/ma/materialgram/package.nix
+@@ -11,12 +11,12 @@ telegram-desktop.override {
    unwrapped = telegram-desktop.unwrapped.overrideAttrs (
      finalAttrs: previousAttrs: {
-       pname = "ayugram-desktop-unwrapped";
--      version = "6.7.8";
-+      version = "7.0.9";
+       pname = "materialgram-unwrapped";
+-      version = "6.7.7.1";
++      version = "7.0.5.1";
  
        src = fetchFromGitHub {
-         owner = "AyuGram";
-         repo = "AyuGramDesktop";
--        tag = "v${finalAttrs.version}";
--        hash = "sha256-X0g/zl5pJE8S5rkk7o81LiDNClLEMDyHVxmdoO4X9DE=";
-+        # tag = "v${finalAttrs.version}";
-+        # v7.0.9 tag contains a codegen bug due to an outdated submodule
-+        # https://github.com/AyuGram/codegen/pull/3
-+        rev = "db3b9891cb0b04ebb7d8c0e71ada3bcc669b910a";
-+        hash = "sha256-JSx6qPpVul3NX8stNZzZX/ckNBQ3uXZP7lofb6eWauM=";
+         owner = "kukuruzka165";
+         repo = "materialgram";
+-        hash = "sha256-Cy0ooQZOhfE+QBaRDblKXhmqYsKJ0TfeHsfJaVLVn8o=";
++        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
+         tag = "v${finalAttrs.version}";
          fetchSubmodules = true;
        };
- 
--      patches =
--        (previousAttrs.patches or [ ])
--        ++ (lib.optional stdenvNoCC.hostPlatform.isDarwin (fetchpatch2 {
--          url = "https://github.com/telegramdesktop/tdesktop/commit/923efd9e7ef8ff72d9b83973502e587682119e54.patch?full_index=1";
--          hash = "sha256-XcmH9SSI3K2SsFjHDEMnKA6YOyWF1kRVJJAWP2/vdf8=";
--        }));
--
-       passthru.updateScript = nix-update-script { };
- 
-       meta = previousAttrs.meta // {
