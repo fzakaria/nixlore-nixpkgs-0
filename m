@@ -1,33 +1,37 @@
-From: "niklasmohrin" <niklasmohrin@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: validator-nu: expose vnu-server and vnu-client
-Date: Mon, 20 Jul 2026 22:43:19 +0000
-Message-ID: <543998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: 0.1.48 -> 0.1.49
+Date: Mon, 20 Jul 2026 22:44:17 +0000
+Message-ID: <543903.c5027984894@nixpkgs.nixlore.dev>
+In-Reply-To: <543903@nixpkgs.nixlore.dev>
+References: <543903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543998
-X-GitHub-Login: niklasmohrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543903#issuecomment-5027984894
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NU validator comes with a server and client tool that can be used for fast command-line checking. The documentation can be found at https://validator.github.io/validator/docs/vnu-server.1.html and https://validator.github.io/validator/docs/vnu-client.1.html .
+## :white_check_mark: `nixpkgs-review` result
 
-The validator-nu package ships a single binary `vnu` which essentially does `java -jar vnu.jar "$@"`. From the vnu docs, I see that we can run the server by invoking the right class in this jar file, however just doing `vnu nu.validator.servlet.Main` does not work (it just prints nothing and exits).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-I got it to work by running
-```bash
-java -cp /nix/store/f563j7y7f9yz1pdwnxhd4irccf1l4780-validator-nu-25.12.12/share/java/vnu.jar nu.validator.servlet.Main
-java -cp /nix/store/f563j7y7f9yz1pdwnxhd4irccf1l4780-validator-nu-25.12.12/share/java/vnu.jar nu.validator.client.HttpClient /path/to/test/file.html
-```
-I think it would be a great addition to the validator-nu package if there would be either
-1. two additional binaries in `bin`, `vnu-server` and `vnu-client` which work as above, or
-2. a `vnu-java` binary which is essentially `java -cp vnu.jar <user supplied arguments>`
+Command: `nixpkgs-review pr 543903`
+Commit: [`4498c45926979e0ada9104e248de20e0409e8bd0`](https://github.com/NixOS/nixpkgs/commit/4498c45926979e0ada9104e248de20e0409e8bd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4498c45926979e0ada9104e248de20e0409e8bd0..pull/543903/head))
+Merge: [`3c5e2106a0d1dff58e2c3c7672d3eec180f11240`](https://github.com/NixOS/nixpkgs/commit/3c5e2106a0d1dff58e2c3c7672d3eec180f11240)
 
-I have very little experience with java packaging so I think I will be of little help in getting this right, but if there is anything I can do please let me know.
-
-Maintainer ping: @andersk
-
-Thanks for all your work on this :)
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/29784029758/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/543998
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgdog
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgdog
