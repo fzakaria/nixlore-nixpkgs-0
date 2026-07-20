@@ -1,49 +1,30 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coinmp: adopt
-Date: Mon, 20 Jul 2026 14:27:58 +0000
-Message-ID: <543866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coinmp: adopt
+Date: Mon, 20 Jul 2026 14:27:59 +0000
+Message-ID: <543866.patch.b7357fd5ff70@nixpkgs.nixlore.dev>
+In-Reply-To: <543866@nixpkgs.nixlore.dev>
+References: <543866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543866/commits/b7357fd5ff7025c66b29c7efb5b5ccc2224d4c70
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this package has no maintainer and I use it occasionally, I'd like to adopt it.  I'd also like to backport this commit to `release-26.05`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543866
-base-commit: f6d046b1271667953b03662689d310ff1f9d7f44
+ pkgs/by-name/co/coinmp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/co/coinmp/package.nix b/pkgs/by-name/co/coinmp/package.nix
+index 46959b52690a..4b90f42a304b 100644
+--- a/pkgs/by-name/co/coinmp/package.nix
++++ b/pkgs/by-name/co/coinmp/package.nix
+@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://projects.coin-or.org/CoinMP/";
+     description = "COIN-OR lightweight API for COIN-OR libraries CLP, CBC, and CGL";
++    maintainers = with lib.maintainers; [ coolcuber ];
+     platforms = lib.platforms.unix;
+     license = lib.licenses.epl10;
+   };
