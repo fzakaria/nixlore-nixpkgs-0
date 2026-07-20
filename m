@@ -1,34 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasks: 0.2.4 -> 0.3.1
-Date: Mon, 20 Jul 2026 09:51:45 +0000
-Message-ID: <543749.c5020928893@nixpkgs.nixlore.dev>
-In-Reply-To: <543749@nixpkgs.nixlore.dev>
-References: <543749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.15.2 -> 12.16.2
+Date: Mon, 20 Jul 2026 09:52:31 +0000
+Message-ID: <543788.r4733852977@nixpkgs.nixlore.dev>
+In-Reply-To: <543788@nixpkgs.nixlore.dev>
+References: <543788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543749#issuecomment-5020928893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543788#pullrequestreview-4733852977
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Pull request overview
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Updates the `floorp-bin-unwrapped` binary package to the upstream Floorp `12.16.2` release by refreshing the pinned release asset URLs and corresponding hashes in the per-platform source metadata.
 
-Command: `nixpkgs-review pr 543749`
-Commit: `bedab28006cb1de0908f412f534261520195a517`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tasks
+**Changes:**
+- Bump packaged Floorp version from `12.15.2` to `12.16.2`.
+- Update GitHub release download URLs for Linux (aarch64, x86_64) and macOS universal DMG.
+- Update SHA-256 digests to match the new upstream release assets.
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
-
-- tasks
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
