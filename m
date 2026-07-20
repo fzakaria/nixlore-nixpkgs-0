@@ -1,54 +1,60 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.{RFIF,gridmicrotex}: fix build
-Date: Mon, 20 Jul 2026 21:25:35 +0000
-Message-ID: <543978.patch.6afb306f04b4@nixpkgs.nixlore.dev>
-In-Reply-To: <543978@nixpkgs.nixlore.dev>
-References: <543978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] [Backport release-26.05] telegram-desktop (and forks): 6.8.1 -> 7.1.5
+Date: Mon, 20 Jul 2026 21:29:51 +0000
+Message-ID: <543925.c5027473150@nixpkgs.nixlore.dev>
+In-Reply-To: <543925@nixpkgs.nixlore.dev>
+References: <543925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543978/commits/6afb306f04b41dd767377a5b5d4f63c75e457ef8
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925#issuecomment-5027473150
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 91c6ece57b21..f25cf6df557e 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -441,6 +441,7 @@ let
-     RAppArmor = [ pkgs.pkg-config ];
-     RCurl = [ pkgs.curl ]; # for curl-config
-     RDieHarder = [ pkgs.gsl ]; # for gsl-config
-+    RFIF = [ pkgs.pkg-config ];
-     RGtk2 = [ pkgs.pkg-config ];
-     RJMCMCNucleosomes = [ pkgs.gsl ]; # for gsl-config
-     RKHSMetaMod = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-@@ -670,6 +671,7 @@ let
-     ];
-     git2r = [ pkgs.pkg-config ];
-     glpkAPI = [ pkgs.glpk ]; # detects prefix from glpsol binary
-+    gridmicrotex = [ pkgs.pkg-config ];
-     gsl = [ pkgs.gsl ]; # for gsl-config
-     gslnls = [ pkgs.gsl ]; # for gsl-config
-     h3o = with pkgs; [
-@@ -1019,6 +1021,7 @@ let
-       freetype
-     ];
-     RAppArmor = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libapparmor ];
-+    RFIF = [ pkgs.fftw ];
-     RGtk2 = [ pkgs.gtk2 ];
-     RITCH = [ pkgs.zlib ];
-     RKHSMetaMod = [ pkgs.gsl ];
-@@ -1278,6 +1281,7 @@ let
-     gpg = [ pkgs.gpgme ];
-     gpuMagic = [ pkgs.ocl-icd ];
-     gridGraphics = [ pkgs.which ];
-+    gridmicrotex = [ pkgs.freetype ];
-     h5vc = with pkgs; [
-       zlib
-       bzip2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543925`
+Commit: [`4c14e13a5f34570500e3aadebdb7027f83dba33e`](https://github.com/NixOS/nixpkgs/commit/4c14e13a5f34570500e3aadebdb7027f83dba33e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c14e13a5f34570500e3aadebdb7027f83dba33e..pull/543925/head))
+Merge: [`bc18f8af7aa0afe92257c78c16fc6c9ddd552ae9`](https://github.com/NixOS/nixpkgs/commit/bc18f8af7aa0afe92257c78c16fc6c9ddd552ae9)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/29767299540/attempts/1
+
+---
+### `x86_64-linux`
+:x: 3 packages failed to build:
+
+- _64gram
+- kotatogram-desktop
+- telegram-desktop
+:white_check_mark: 2 packages built:
+
+- ayugram-desktop
+- materialgram
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- _64gram
+- kotatogram-desktop
+- telegram-desktop
+:white_check_mark: 2 packages built:
+
+- ayugram-desktop
+- materialgram
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 3 packages failed to build:
+
+- _64gram
+- kotatogram-desktop
+- telegram-desktop
+:white_check_mark: 2 packages built:
+
+- ayugram-desktop
+- materialgram
