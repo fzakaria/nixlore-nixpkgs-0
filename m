@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [WIP] Deprecation warnings for maintainerless leaf packages
-Date: Mon, 20 Jul 2026 16:46:58 +0000
-Message-ID: <531180.c5024764420@nixpkgs.nixlore.dev>
-In-Reply-To: <531180@nixpkgs.nixlore.dev>
-References: <531180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.61
+Date: Mon, 20 Jul 2026 19:18:04 +0000
+Message-ID: <531383.c5026211466@nixpkgs.nixlore.dev>
+In-Reply-To: <531383@nixpkgs.nixlore.dev>
+References: <531383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531180#issuecomment-5024764420
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531383#issuecomment-5026211466
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-there-a-better-problems-maintainerless-for-system-auditing/79034/17
+As this PR seems to have stalled, and there's a security vulnerability in the current version (#520490), I've created #543950 building on this PR.
