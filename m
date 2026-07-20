@@ -1,27 +1,19 @@
-From: "tbracquart" <tbracquart@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
-Date: Mon, 20 Jul 2026 08:07:00 +0000
-Message-ID: <543442.rc3612803485@nixpkgs.nixlore.dev>
-In-Reply-To: <543442.rc3611390622@nixpkgs.nixlore.dev>
-References: <543442@nixpkgs.nixlore.dev> <543442.rc3611390622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Mon, 20 Jul 2026 08:11:49 +0000
+Message-ID: <543446.c5020093808@nixpkgs.nixlore.dev>
+In-Reply-To: <543446@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#discussion_r3612803485
-X-GitHub-Login: tbracquart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#issuecomment-5020093808
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-> @@ -19,23 +20,35 @@
->        nullable = true;
->        example = "gnomeExtensions.gsconnect";
->      };
-> +    openFirewall = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = true;
+@andrewzah I gave it some more thought yesterday and I think there are two completely different use cases here that I've conflated together. 
+One use case is user's login shell and here the approach taken by the Home Manager module is the correct one. 
+However, for devShells, nix-shell scripts etc it would actually be beneficial to have a package with exposed plugins so that people can use nushell with plugins automagically loaded in. 
 
-Thanks for the suggestion, applied! I tested it in three scenarios
-(enable=true alone, enable=false alone, and enable=false with
-openFirewall=true explicitly) to make sure both the new default
-behavior and the original use case still work as expected.
+I think the most correct solution that services all uses cases would be to implement both approaches, have `programs.nushell` module implementing plugin registration for login shells and have a wrapped package for devShells/nix-shell scripts.
