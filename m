@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.5.5 -> 3.5.6
-Date: Mon, 20 Jul 2026 18:30:08 +0000
-Message-ID: <543926.c5025768325@nixpkgs.nixlore.dev>
-In-Reply-To: <543926@nixpkgs.nixlore.dev>
-References: <543926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libtiff: 4.7.1 -> 4.7.2
+Date: Mon, 20 Jul 2026 18:31:01 +0000
+Message-ID: <543933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543926#issuecomment-5025768325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543933
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #543932
+Bot-based backport to `staging-26.05`, triggered by a label in #538822.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543933
+base-commit: 99d680eb44a1b5f7b78705c8195989a571e2f78a
