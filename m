@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_freecad:_fix_crash_on_GNOME/Wayland_when_openin?= =?utf-8?q?g/saving_files_by_addi=E2=80=A6?=
-Date: Mon, 20 Jul 2026 12:22:14 +0000
-Message-ID: <520037.c5022167140@nixpkgs.nixlore.dev>
-In-Reply-To: <520037@nixpkgs.nixlore.dev>
-References: <520037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] houdini: update link to download requireFile
+Date: Mon, 20 Jul 2026 14:13:43 +0000
+Message-ID: <519775.c5023228710@nixpkgs.nixlore.dev>
+In-Reply-To: <519775@nixpkgs.nixlore.dev>
+References: <519775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520037#issuecomment-5022167140
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519775#issuecomment-5023228710
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we maybe not merge PRs that make a conscious decision to entirely remove our template? The checkboxes for automation policy are non-optional (and neither are the others, but the AI one is the one i care about to not waste my time).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3168
