@@ -1,15 +1,32 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
-Date: Mon, 20 Jul 2026 20:21:49 +0000
-Message-ID: <543611.c5026906260@nixpkgs.nixlore.dev>
-In-Reply-To: <543611@nixpkgs.nixlore.dev>
-References: <543611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-desktop: init at 26.07
+Date: Mon, 20 Jul 2026 20:22:14 +0000
+Message-ID: <543940.rc3617302101@nixpkgs.nixlore.dev>
+In-Reply-To: <543940.patch.f3854ab53621@nixpkgs.nixlore.dev>
+References: <543940@nixpkgs.nixlore.dev> <543940.patch.f3854ab53621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5026906260
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940#discussion_r3617302101
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a bit of research, I think gamemode still works despite this, so I guess it's fine to leave it like this. But adding gamemode to the PATH of the wrapper, or adding the library path by setting LD_LIBRARY_PATH through the wrapper would probably fix the error message.
+> diff --git a/pkgs/by-name/go/gomuks-desktop/package.nix b/pkgs/by-name/go/gomuks-desktop/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +        --replace-fail 'await this.getElectronZipPath(downloadOpts)' '"electron.zip"'
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/share/gomuks-desktop
+> +    cp -r out/gomuks-desktop-*/* $out/share/gomuks-desktop
+
+The resources directory is enough, the other things are used from the electron that's used in the wrapping process.
+Most packages also copy locales and resources.pak, but I have made a PR to stop doing it: #542955
+
+```suggestion
+    cp -r out/gomuks-desktop-*/resources $out/share/gomuks-desktop
+```
