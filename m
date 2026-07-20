@@ -1,15 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.253.0 -> 1.254.0
-Date: Mon, 20 Jul 2026 21:49:23 +0000
-Message-ID: <543979.c5027621732@nixpkgs.nixlore.dev>
-In-Reply-To: <543979@nixpkgs.nixlore.dev>
-References: <543979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
+Date: Mon, 20 Jul 2026 21:50:59 +0000
+Message-ID: <543611.c5027632729@nixpkgs.nixlore.dev>
+In-Reply-To: <543611@nixpkgs.nixlore.dev>
+References: <543611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543979#issuecomment-5027621732
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5027632729
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+We already do have optional tools in here like `lsfg-vk`. Perhaps there can be some optional attributes like some tools have? Now that I think about it is probably unnecessary except for maybe `lsfg-vk`.
