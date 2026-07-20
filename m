@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libtiff: 4.7.1 -> 4.7.2
-Date: Mon, 20 Jul 2026 18:31:01 +0000
-Message-ID: <543933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtiff: 4.7.1 -> 4.7.2
+Date: Mon, 20 Jul 2026 18:31:02 +0000
+Message-ID: <543933.patch.e212d6cda732@nixpkgs.nixlore.dev>
+In-Reply-To: <543933@nixpkgs.nixlore.dev>
+References: <543933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543933/commits/e212d6cda732ce51704243a3a62366a5767f88dd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #538822.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+changes: https://libtiff.gitlab.io/libtiff/releases/v4.7.2.html
+diff: https://gitlab.com/libtiff/libtiff/-/compare/v4.7.1...v4.7.2
+(cherry picked from commit 3259398327131f38738e0971c8eca677f2df24de)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543933
-base-commit: 99d680eb44a1b5f7b78705c8195989a571e2f78a
+ pkgs/by-name/li/libtiff/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libtiff/package.nix b/pkgs/by-name/li/libtiff/package.nix
+index 3b6ba2345148..ed35ef461bf8 100644
+--- a/pkgs/by-name/li/libtiff/package.nix
++++ b/pkgs/by-name/li/libtiff/package.nix
+@@ -37,13 +37,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libtiff";
+-  version = "4.7.1";
++  version = "4.7.2";
+ 
+   src = fetchFromGitLab {
+     owner = "libtiff";
+     repo = "libtiff";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UiC6s86i7UavW86EKm74oPVlEacvoKmwW7KETjpnNaI=";
++    hash = "sha256-60Lpg5WRfWMzlOoOUA+C6KLlYIZ+3BjXidOVqv4M2GA=";
+   };
+ 
+   patches = [
