@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-rs: 0.14.4 -> 0.15.3
-Date: Mon, 20 Jul 2026 08:14:32 +0000
-Message-ID: <534714.rc3612840266@nixpkgs.nixlore.dev>
-In-Reply-To: <534714.patch.80d94bb38e52@nixpkgs.nixlore.dev>
-References: <534714@nixpkgs.nixlore.dev> <534714.patch.80d94bb38e52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 1.5.3 -> 1.5.4
+Date: Mon, 20 Jul 2026 10:12:36 +0000
+Message-ID: <534641.c5021111239@nixpkgs.nixlore.dev>
+In-Reply-To: <534641@nixpkgs.nixlore.dev>
+References: <534641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534714#discussion_r3612840266
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534641#issuecomment-5021111239
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-> @@ -126,7 +161,43 @@ let
-> [...]
-> +    "png"
-> +    "rtp"
-> +    "rtsp"
-> +    "tracers"
-> +    "videofx"
-> +    "webp"
-> +    "webrtc"
-> +  ];
-
-Is this list actually complete? Looking at the build outputs, `gstrsflv.pc` and `gstrsvalidate.pc` seem to be missing
+On x86_64-linux the tests became very verbose, so the log size would be ~274 MiB (!) which gets rejected by Hydra, so as a result we have no binaries either.  The two other platforms don't seem to suffer from that (less than 0.3 MiB logs).
