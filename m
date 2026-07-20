@@ -1,52 +1,45 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crush: 0.81.0 -> 0.86.0
-Date: Mon, 20 Jul 2026 17:11:46 +0000
-Message-ID: <543913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crush: 0.81.0 -> 0.86.0
+Date: Mon, 20 Jul 2026 17:11:47 +0000
+Message-ID: <543913.patch.224d8528d104@nixpkgs.nixlore.dev>
+In-Reply-To: <543913@nixpkgs.nixlore.dev>
+References: <543913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543913/commits/224d8528d1042bb305496512285375230654c4be
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/charmbracelet/crush/releases/tag/v0.85.0
+Diff: https://github.com/charmbracelet/crush/compare/v0.81.0...v0.86.0
 
-Bot auto update failed due to Golang 1.26.5 dependency:
-https://nixpkgs-update-logs.nix-community.org/crush/2026-07-15.log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/charmbracelet/crush/releases/tag/v0.86.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543913
-base-commit: 3035ece35cb85e8c4b9a8d5d71408c4dc6b0b17b
+ pkgs/by-name/cr/crush/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
+index 0114ecec0732..7f4e1e65fe08 100644
+--- a/pkgs/by-name/cr/crush/package.nix
++++ b/pkgs/by-name/cr/crush/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGo126Module (finalAttrs: {
+   pname = "crush";
+-  version = "0.81.0";
++  version = "0.86.0";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "crush";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FOvkCQxDW1dipzIzgQz2uvHIv6bm/TVV1WwhrvmBDWg=";
++    hash = "sha256-dUeXU65A9/d365a9Z+eUoHOR0RnJV9SAYsks+Vtz9js=";
+   };
+ 
+-  vendorHash = "sha256-4gHvyEqiFhEvZ90lJbXeI/1fMMo6L19P/PD5Eu5YUmI=";
++  vendorHash = "sha256-9WkkosPMwXsj32a5Zj4ZxphuB7aVteKq/YTzxP9Xmf0=";
+ 
+   ldflags = [
+     "-s"
