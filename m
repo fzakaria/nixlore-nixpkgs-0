@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rin-senpai" <rin-senpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysofa: 1.3.3 -> 1.3.4
-Date: Sat, 18 Jul 2026 05:40:58 +0000
-Message-ID: <486773.c5010103197@nixpkgs.nixlore.dev>
-In-Reply-To: <486773@nixpkgs.nixlore.dev>
-References: <486773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: disable automatic gain control
+Date: Mon, 20 Jul 2026 01:00:32 +0000
+Message-ID: <486833.c5017972662@nixpkgs.nixlore.dev>
+In-Reply-To: <486833@nixpkgs.nixlore.dev>
+References: <486833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486773#issuecomment-5010103197
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486833#issuecomment-5017972662
+X-GitHub-Login: rin-senpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #543128
+Closing since Discord added back the settings toggle for this.
