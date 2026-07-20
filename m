@@ -1,36 +1,27 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdfding: fix package version
-Date: Mon, 20 Jul 2026 10:46:49 +0000
-Message-ID: <543805.patch.a5d3bb2ef771@nixpkgs.nixlore.dev>
-In-Reply-To: <543805@nixpkgs.nixlore.dev>
-References: <543805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 12.11.0 -> 13.0.0
+Date: Mon, 20 Jul 2026 10:47:21 +0000
+Message-ID: <543799.c5021394815@nixpkgs.nixlore.dev>
+In-Reply-To: <543799@nixpkgs.nixlore.dev>
+References: <543799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543805/commits/a5d3bb2ef7715c29dca6c8d135b8a3dbedcb6209
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543799#issuecomment-5021394815
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 0e34747beca768cfef57c4c24c98d656137f4a06)
----
- pkgs/by-name/pd/pdfding/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index 654153ee2f7c..14be17f12abe 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -24,9 +24,10 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  # remove supervisor from dependencies
-+  # remove supervisor from dependencies and fix version
-   postPatch = ''
-     sed -i 's/supervisor.*$//' pyproject.toml
-+    sed -i 's/^version = .*$/version = "${finalAttrs.version}"/' pyproject.toml
-   '';
- 
-   dependencies =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543799`
+Commit: `d73a035db12d6482d46774d62db47d66c666cb78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flyway
