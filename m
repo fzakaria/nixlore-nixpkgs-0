@@ -1,39 +1,15 @@
-From: "programmerlexi" <lexi@reyer.name>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine: 12.5.0 -> 12.5.1
-Date: Mon, 20 Jul 2026 12:23:33 +0000
-Message-ID: <543832.patch.96cabcae0b00@nixpkgs.nixlore.dev>
-In-Reply-To: <543832@nixpkgs.nixlore.dev>
-References: <543832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: patch CVE-2026-14476
+Date: Mon, 20 Jul 2026 12:25:18 +0000
+Message-ID: <543769.merged.1784550318@nixpkgs.nixlore.dev>
+In-Reply-To: <543769@nixpkgs.nixlore.dev>
+References: <543769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543832/commits/96cabcae0b0013862b04c846f8b379c45d1ad0fa
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543769
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 502904f11810..1b5f6193612a 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "12.5.0";
-+  version = "12.5.1";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-U9XLJ3LqigBuE37i4yDYTvlP98V/iApkDReH2S55/Oc=";
-+    hash = "sha256-aGdx+IynrVBtI3Z5Zic/e5aVNWQeAFsxXr8xjIV1MTM=";
-   };
- 
-   enableParallelBuilding = true;
+Merged into master as ebcedbcc64ffc14d0b22b979c626bca55c6ec155.
