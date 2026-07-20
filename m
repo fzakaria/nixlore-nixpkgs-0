@@ -1,13 +1,13 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Mon, 20 Jul 2026 14:54:44 +0000
-Message-ID: <534657.rc3615226749@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 14:59:44 +0000
+Message-ID: <534657.rc3615261137@nixpkgs.nixlore.dev>
 In-Reply-To: <534657.rc3591200637@nixpkgs.nixlore.dev>
 References: <534657@nixpkgs.nixlore.dev> <534657.rc3591200637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3615226749
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3615261137
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Make no mistakes. We love you.
 
-let's remove the linux kernel while we're at it, its foundation board is like mostly companies now.
+Lets switch to GNU hurd! And Mir while we're at it.
 
-jokes aside, i believe open-weight options are gaining ground.
+> i believe open-weight options are gaining ground.
+
+Open-weight is meaningless, it's like open-binary executables. Non proprietary models are only the actually open source ones, which means one can be sure no copyright was infirnged while training.
