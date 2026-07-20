@@ -1,44 +1,41 @@
-From: "ajs124" <git@ajs124.de>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/62] tzdata: 2026b -> 2026c
-Date: Mon, 20 Jul 2026 18:53:06 +0000
-Message-ID: <543944.patch.bbffc29d60de@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/62] xvfb: 21.1.23 -> 21.1.24, drop rebuild avoidance
+Date: Mon, 20 Jul 2026 18:53:07 +0000
+Message-ID: <543944.patch.dff953e92f37@nixpkgs.nixlore.dev>
 In-Reply-To: <543944@nixpkgs.nixlore.dev>
 References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/bbffc29d60de77330153226a6e12c3200ef0fe56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/dff953e92f37bb8d1b2e92ace5edc2c74c90181b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/NVHSX2PAQIT44U5FCCEVNJJYXQMMTJSA/
-(cherry picked from commit 5526f30e5aced751a1c48f11d9114d9749b0e0ec)
+announcement: https://lists.x.org/archives/xorg-announce/2026-July/003718.html
+advisory: https://lists.x.org/archives/xorg-announce/2026-July/003716.html
+(cherry picked from commit d14289b44548ffacf8503650acd977a307cb2c6d)
 ---
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xv/xvfb/package.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index ad04029c4b80..75cb3cc49134 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -8,16 +8,16 @@
- 
+diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+index 17cc2e9418ca..934fade5a795 100644
+--- a/pkgs/by-name/xv/xvfb/package.nix
++++ b/pkgs/by-name/xv/xvfb/package.nix
+@@ -38,14 +38,7 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2026b";
-+  version = "2026c";
+   pname = "xvfb";
  
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-EUVD2fGaa/61vKQ2hq6hc9OHVaPbHy7sESZHrpLG9UQ=";
-+      hash = "sha256-5KF4pEd/PQ6nfMMYKP9yqjj+/41hqhPn6Z4ULp2QK+Q=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-N+nthCf101IcIvxY4pPL+wQ9cO7fEAOHCzPzY/Yco0Q=";
-+      hash = "sha256-sc/8Os5MTHzQ77ovet2G7D0LedpIvPA1gmcf08j+rOg=";
-     })
-   ];
+-  # TODO: commented out for rebuild avoidance after xorg-server update. revert
+-  # on staging.
+-  # inherit (xorg-server) src version;
+-  version = "21.1.23";
+-  src = fetchurl {
+-    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-45gy5WF9ra8HL9+fDhnl0uHCoTYHrCgLrBq6n4/hRjQ=";
+-  };
++  inherit (xorg-server) src version;
+ 
+   strictDeps = true;
  
