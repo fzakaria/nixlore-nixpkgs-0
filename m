@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.0 -> 0.18.3
-Date: Sun, 19 Jul 2026 16:11:07 +0000
-Message-ID: <528492.c5016426354@nixpkgs.nixlore.dev>
-In-Reply-To: <528492@nixpkgs.nixlore.dev>
-References: <528492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.maubot: migrate to pyproject
+Date: Mon, 20 Jul 2026 22:37:29 +0000
+Message-ID: <528120.r4739477279@nixpkgs.nixlore.dev>
+In-Reply-To: <528120@nixpkgs.nixlore.dev>
+References: <528120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528492#issuecomment-5016426354
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528120#pullrequestreview-4739477279
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7267
+Neither overriding the package set nor versioned attributes in `dependencies` are allowed in python3Packages.
+Anyway, maubot was moved to the top-level (where `overrideScope` can be used) in https://github.com/NixOS/nixpkgs/pull/541202.
