@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/87] fut: 3.3.5 -> 3.3.6
-Date: Mon, 20 Jul 2026 10:40:22 +0000
-Message-ID: <543801.patch.b67586200968@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/87] python3Packages.aioshelly: 13.26.2 -> 13.27.0
+Date: Mon, 20 Jul 2026 10:40:23 +0000
+Message-ID: <543801.patch.6a3f92969c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <543801@nixpkgs.nixlore.dev>
 References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/b67586200968a3583627728542a5a0d98616d48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801/commits/6a3f92969c6fd203dcddf8fa7347c9f5f48f3d6b
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/home-assistant-libs/aioshelly/compare/13.26.2...13.27.0
+
+Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/13.27.0
 ---
- pkgs/by-name/fu/fut/package.nix | 4 ++--
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fu/fut/package.nix b/pkgs/by-name/fu/fut/package.nix
-index 09e63c8b937a..fad7c0841dee 100644
---- a/pkgs/by-name/fu/fut/package.nix
-+++ b/pkgs/by-name/fu/fut/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index d911ebfa39e0..fb4f155688d5 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -17,14 +17,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fut";
--  version = "3.3.5";
-+  version = "3.3.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "aioshelly";
+-  version = "13.26.2";
++  version = "13.27.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "fusionlanguage";
-     repo = "fut";
-     tag = "fut-${finalAttrs.version}";
--    hash = "sha256-7TNnxt3r/6pOvzGwWA2IHkEO8PIX2eS1WQPOIHfKhB4=";
-+    hash = "sha256-DWx97eYGR/jrLiN8RkHdjsU+hjSNKRD8q1BSEkNtcDU=";
+     owner = "home-assistant-libs";
+     repo = "aioshelly";
+     tag = finalAttrs.version;
+-    hash = "sha256-LNMFFi3afbDFezr32zr85lNX1TIdo8BF04yDfc2AIA0=";
++    hash = "sha256-x+S9OLSCDjEyfSnuonas/onjdvEOqMbu+u4VPaH0jbA=";
    };
  
-   buildPhase = ''
+   build-system = [ setuptools ];
