@@ -1,71 +1,38 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages: opentype-feature-freezer: 1.0.1 -> 1.32.3
+Subject: [PATCH 1/1] srt: 1.5.5 -> 1.5.6
 Date: Mon, 20 Jul 2026 19:26:42 +0000
-Message-ID: <543952.patch.fe7386bbc1de@nixpkgs.nixlore.dev>
-In-Reply-To: <543952@nixpkgs.nixlore.dev>
-References: <543952@nixpkgs.nixlore.dev>
+Message-ID: <543953.patch.b2aab90a9cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <543953@nixpkgs.nixlore.dev>
+References: <543953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543952/commits/fe7386bbc1deaa64dc2b2a27b5063270c1a1e78d
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543953/commits/b2aab90a9cfcb16849ed41b5a5f8a2f8e220d194
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opentype-feature-freezer/default.nix        | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ pkgs/by-name/sr/srt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentype-feature-freezer/default.nix b/pkgs/development/python-modules/opentype-feature-freezer/default.nix
-index 4b5a23a0052b..57b0e34a41bd 100644
---- a/pkgs/development/python-modules/opentype-feature-freezer/default.nix
-+++ b/pkgs/development/python-modules/opentype-feature-freezer/default.nix
-@@ -5,26 +5,30 @@
-   gitUpdater,
-   pytestCheckHook,
-   fonttools,
-+  hatch-vcs,
-   hatchling,
-   biplist,
- }:
+diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
+index d02efdc3d4e6..6dc2f322e407 100644
+--- a/pkgs/by-name/sr/srt/package.nix
++++ b/pkgs/by-name/sr/srt/package.nix
+@@ -9,13 +9,13 @@
  
- buildPythonPackage rec {
-   pname = "opentype-feature-freezer";
--  version = "1.0.1";
-+  version = "1.32.3";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "srt";
+-  version = "1.5.5";
++  version = "1.5.6";
  
    src = fetchFromGitHub {
-     owner = "twardoch";
-     repo = "fonttools-opentype-feature-freezer";
-     tag = "v${version}";
--    hash = "sha256-8aJYQyUpcEOyzVHZ0LXfGJ1Tsxe5HICcfkFUdsI+/GI=";
-+    hash = "sha256-uwU9lsTK6XlKwar46DLTzjwtD/zQDJnC+Kq/sVNCNE0=";
+     owner = "Haivision";
+     repo = "srt";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-hOkLlmtF9dKqXZTjAeBntkkg5WsmsZN6DKhyakoIF1k=";
++    sha256 = "sha256-fdgj6URuMaem+ZVy7D8Hnf2Ev1HindevdvX0xyxCL4M=";
    };
  
-   build-system = [
-+    hatch-vcs
-     hatchling
-   ];
- 
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   dependencies = [ fonttools ];
- 
-   nativeCheckInputs = [
-@@ -41,15 +45,6 @@ buildPythonPackage rec {
-     "app/OTFeatureFreezer.py"
-   ];
- 
--  disabledTests = [
--    # File not found
--    "test_freeze"
--    # AssertionError: assert '' == '# Scripts an...m,pnum,tnum\n'
--    "test_report"
--    # assert False
--    "test_warn_substituting_glyphs_without_unicode"
--  ];
--
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
-   meta = {
+   nativeBuildInputs = [ cmake ];
