@@ -1,110 +1,63 @@
-From: "cybardev" <50134239+cybardev@users.noreply.github.com>
+From: "ThatLurker" <ThatLurker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cutefetch: init at 3.3.0
-Date: Mon, 20 Jul 2026 20:59:55 +0000
-Message-ID: <543971.patch.f16c5d14d6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <543971@nixpkgs.nixlore.dev>
-References: <543971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_weechat_4.9.3_=E2=86=92_4.9.4?=
+Date: Mon, 20 Jul 2026 21:00:15 +0000
+Message-ID: <543972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971/commits/f16c5d14d6e8ebbf9a22312791ed99f4176afaa3
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543972
+X-GitHub-Login: ThatLurker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cutefetch/package.nix | 85 +++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/cu/cutefetch/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cu/cutefetch/package.nix b/pkgs/by-name/cu/cutefetch/package.nix
-new file mode 100644
-index 000000000000..905ea2063d67
---- /dev/null
-+++ b/pkgs/by-name/cu/cutefetch/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  versionCheckHook,
-+  nix-update-script,
-+  bashNonInteractive,
-+  coreutils,
-+  findutils,
-+  gawk,
-+  gnugrep,
-+  gnused,
-+  ncurses,
-+  procps,
-+  wayland-utils,
-+  xdpyinfo,
-+  xprop,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "cutefetch";
-+  version = "3.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cybardev";
-+    repo = "cutefetch";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-OiQNIkaDuZHsKcLGtkhkbKr7oS0VVSYfYJvOTHH5gPo=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  dontPatchShebangs = true;
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "-v";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [ bashNonInteractive ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 cutefetch "$out/bin/cutefetch"
-+    patchShebangs --host "$out/bin/cutefetch"
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/cutefetch" \
-+      --prefix PATH : ${
-+        lib.makeBinPath (
-+          [
-+            coreutils
-+            findutils
-+            gawk
-+            gnugrep
-+            gnused
-+            ncurses
-+            procps
-+          ]
-+          ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+            wayland-utils
-+            xdpyinfo
-+            xprop
-+          ]
-+        )
-+      }
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tiny coloured fetch script with cute little animals";
-+    homepage = "https://github.com/cybardev/cutefetch";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "cutefetch";
-+    maintainers = with lib.maintainers; [
-+      cybardev
-+      Kalitsune
-+    ];
-+  };
-+})
+- Stable (26.05)
+
+### Package name
+
+weechat
+
+### Upstream version
+
+4.9.4
+
+### Nixpkgs version
+
+4.9.3
+
+### Changelog
+
+https://github.com/weechat/weechat/releases/tag/v4.9.4
+
+### Additional context
+
+Fixes a critical 10/10 security issue in the relay functionality
+https://weechat.org/doc/weechat/security/
+
+### Notify maintainers
+
+@wahjava 
+@mweinelt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/543972
