@@ -1,27 +1,26 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-swap: init at 0.22.0
-Date: Mon, 20 Jul 2026 12:44:24 +0000
-Message-ID: <543837.rc3614348220@nixpkgs.nixlore.dev>
-In-Reply-To: <543837.patch.37e82f09f865@nixpkgs.nixlore.dev>
-References: <543837@nixpkgs.nixlore.dev> <543837.patch.37e82f09f865@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 12:44:25 +0000
+Message-ID: <543837.r4735003039@nixpkgs.nixlore.dev>
+In-Reply-To: <543837@nixpkgs.nixlore.dev>
+References: <543837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543837#discussion_r3614348220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543837#pullrequestreview-4735003039
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-swap/package.nix b/pkgs/by-name/cl/claude-swap/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  nix-update-script,
-> +}:
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "claude-swap";
-> +  version = "0.22.0";
-> +  pyproject = true;
-> +
-> +  __structuredAttrs = true;
+## Pull request overview
 
-Upstream declares `requires-python = ">=3.12"` (pyproject.toml). Without a `disabled` guard, this derivation can still be evaluated/built with older Python package sets (e.g. when overridden), leading to build/test failures that are avoidable at evaluation time.
+This PR introduces a new Nixpkgs package for `claude-swap`, a Python CLI application that helps switch between multiple Claude Code accounts and manage sessions/usage.
+
+**Changes:**
+- Added a new Python application derivation for `claude-swap` pinned to upstream `v0.22.0`.
+- Declared runtime dependencies (`keyring`, `textual`, `truststore`) and enabled pytest-based checks.
+- Wired up an `updateScript` and basic package metadata (homepage/changelog/mainProgram/maintainer).
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
