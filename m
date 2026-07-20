@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.resource-poo?= =?utf-8?q?ling:_1.2_=E2=86=92_1.3?=
-Date: Mon, 20 Jul 2026 04:17:07 +0000
-Message-ID: <543697@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.resource-pooling:_1.2_=E2=86=92_1.3?=
+Date: Mon, 20 Jul 2026 04:17:08 +0000
+Message-ID: <543697.patch.03ec5fe9504a@nixpkgs.nixlore.dev>
+In-Reply-To: <543697@nixpkgs.nixlore.dev>
+References: <543697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543697/commits/03ec5fe9504ae0e316e7d1d9e1e57d4dab88ab96
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541351.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8403e336442f6806f683223b2ef00ac0020197bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543697
-base-commit: fca2dbd4c00c3063235e56bb91758e24fc67b7b8
+ .../ocaml-modules/resource-pooling/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/resource-pooling/default.nix b/pkgs/development/ocaml-modules/resource-pooling/default.nix
+index aef730c92adf..92d6749a65d0 100644
+--- a/pkgs/development/ocaml-modules/resource-pooling/default.nix
++++ b/pkgs/development/ocaml-modules/resource-pooling/default.nix
+@@ -2,28 +2,30 @@
+   lib,
+   fetchFromGitHub,
+   buildDunePackage,
+-  lwt_log,
++  logs,
++  lwt,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+-  version = "1.2";
++  version = "1.3";
+   pname = "resource-pooling";
+ 
+-  minimalOCamlVersion = "4.06";
+-
+   src = fetchFromGitHub {
+     owner = "ocsigen";
+     repo = "resource-pooling";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-GNYPxjMTo7y40y7aQdseuFyeVF/hSCZKXfEaH/WIO9w=";
++    tag = finalAttrs.version;
++    hash = "sha256-DkuFBPobl0HJ/n8N9u086oxiHe8s/KiwQ5pR5n8oKLc=";
+   };
+ 
+-  propagatedBuildInputs = [ lwt_log ];
++  propagatedBuildInputs = [
++    logs
++    lwt
++  ];
+ 
+   doCheck = true;
+ 
+   meta = {
+-    inherit (finalAttrs.src.meta) homepage;
++    homepage = "https://github.com/ocsigen/resource-pooling/";
+     description = "Library for pooling resources like connections, threads, or similar";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
