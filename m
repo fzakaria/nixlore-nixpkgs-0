@@ -1,19 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: update nodeModulesPath condition for Darwin platform
-Date: Mon, 20 Jul 2026 17:29:00 +0000
-Message-ID: <543825.r4737326560@nixpkgs.nixlore.dev>
-In-Reply-To: <543825@nixpkgs.nixlore.dev>
-References: <543825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] netbox_4_5: 4.5.9 -> 4.5.10
+Date: Mon, 20 Jul 2026 17:35:30 +0000
+Message-ID: <543916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543825#pullrequestreview-4737326560
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #542782.
 
-Approved automatically on behalf of @yuannan (8006928) following the successful run of `nixpkgs-review` ([Logs](https://github.com/yuannan/nixpkgs-review-gha/actions/runs/29763532590/attempts/1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543916
+base-commit: 2c1f90640b8aeeafe44f358e9b0f746c9812ebda
