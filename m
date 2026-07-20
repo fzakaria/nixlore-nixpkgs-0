@@ -1,19 +1,17 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bosun: drop
-Date: Mon, 20 Jul 2026 12:43:48 +0000
-Message-ID: <542416.r4734997881@nixpkgs.nixlore.dev>
-In-Reply-To: <542416@nixpkgs.nixlore.dev>
-References: <542416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsp-layout: fix version scheme
+Date: Mon, 20 Jul 2026 12:45:39 +0000
+Message-ID: <542417.r4735015198@nixpkgs.nixlore.dev>
+In-Reply-To: <542417@nixpkgs.nixlore.dev>
+References: <542417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542416#pullrequestreview-4734997881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542417#pullrequestreview-4735015198
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-> This repository was archived by the owner on Feb 13, 2025. It is now read-only.
 
 Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
