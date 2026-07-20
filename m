@@ -1,28 +1,55 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "bepz" <bepz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-desktop: init at 26.07
-Date: Mon, 20 Jul 2026 20:30:18 +0000
-Message-ID: <543940.rc3617347575@nixpkgs.nixlore.dev>
-In-Reply-To: <543940.patch.f3854ab53621@nixpkgs.nixlore.dev>
-References: <543940@nixpkgs.nixlore.dev> <543940.patch.f3854ab53621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.blockchain: drop
+Date: Mon, 20 Jul 2026 20:30:19 +0000
+Message-ID: <543968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940#discussion_r3617347575
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543968
+X-GitHub-Login: bepz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gomuks-desktop/package.nix b/pkgs/by-name/go/gomuks-desktop/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +
-> +    mkdir -p $out/share/icons/hicolor/512x512/apps
-> +    cp $src/desktop/icon.png $out/share/icons/hicolor/512x512/apps/gomuks-desktop.png
-> +
-> +    makeWrapper ${lib.getExe electron} $out/bin/gomuks-desktop \
-> +      --add-flags $out/share/gomuks-desktop/resources/app.asar \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-> +      --set-default GOMUKS_DESKTOP_BINARY_PATH $out/share/gomuks-desktop/resources/gomuks \
+- #515974
 
-Would it be possible to just set `GOMUKS_DESKTOP_BINARY_PATH` to the non-copied version of the `gomuks` binary?
-Then you could update the patch to just do an early `return` from `packageAfterCopy`
+Reasons for dropping the package:
+- homepage (git repository) seems to have been deleted
+- not compatible with Python >= 3.13
+
+I'm not sure if the reason "its source is unavailable" is the correct one :confused:
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543968
+base-commit: 9acc6884ece717d2d20a485da38fb2fc39d575a0
