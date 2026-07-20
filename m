@@ -1,53 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.vigra: init referencing pkgs.vigra
-Date: Mon, 20 Jul 2026 17:04:30 +0000
-Message-ID: <543910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] vigra: specify outputs
+Date: Mon, 20 Jul 2026 17:04:31 +0000
+Message-ID: <543910.patch.ce21b8916de6@nixpkgs.nixlore.dev>
+In-Reply-To: <543910@nixpkgs.nixlore.dev>
+References: <543910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543910/commits/ce21b8916de6a956226ac8a6e455d09ee7754a68
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR doesn't add `pytest` as a native dependency, as some test cases are still failing, and the upstream provides no test selection.
-It will requires some hacks to select the tests, so let's ship without pytest for now.
-
-This PR depends on the following PRs:
-- PR #543907
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543910
-base-commit: b7620ae184e5bf4020e5dfebec3dd33a1508beac
+ pkgs/by-name/vi/vigra/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/vi/vigra/package.nix b/pkgs/by-name/vi/vigra/package.nix
+index c095fbf53c01..f5bc2068aa20 100644
+--- a/pkgs/by-name/vi/vigra/package.nix
++++ b/pkgs/by-name/vi/vigra/package.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "vigra";
+   version = "1.12.3";
+ 
++  outputs = [ "out" ];
++
+   src = fetchFromGitHub {
+     owner = "ukoethe";
+     repo = "vigra";
