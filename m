@@ -1,43 +1,47 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "silicalet" <silicalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pybind11: clean redundant "out = " argument builtins.derivation
-Date: Mon, 20 Jul 2026 03:12:26 +0000
-Message-ID: <543685.patch.eda32540dd73@nixpkgs.nixlore.dev>
-In-Reply-To: <543685@nixpkgs.nixlore.dev>
-References: <543685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-verge-rev: 2.5.1 -> 2.5.2
+Date: Mon, 20 Jul 2026 03:13:11 +0000
+Message-ID: <543686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543685/commits/eda32540dd736a6566b96dcd4c0c698be137c7c7
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543686
+X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixcpp allows passing argument to builtins.derivation that conflict with
-output names, but it silently ignores them. For example,
+## Things done
 
-	derivation {
-	  name = "test";
-	  system = builtins.currentSystem;
-	  builder = "/bin/sh";
-	  args = ["-c" ": > $out"];
-	  out = "banana";
-	}
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-evaluates to the same derivation no matter the explicit value of "out".
-Any coercible value produces the same result.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pybind11/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 866dc6991c50..7e09806ce552 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -21,7 +21,6 @@ let
-   setupHook = makeSetupHook {
-     name = "pybind11-setup-hook";
-     substitutions = {
--      out = placeholder "out";
-       pythonInterpreter = python.pythonOnBuildForHost.interpreter;
-       pythonIncludeDir = "${python}/include/${python.libPrefix}";
-       pythonSitePackages = "${python}/${python.sitePackages}";
+GitHub: https://github.com/NixOS/nixpkgs/pull/543686
+base-commit: 3035ece35cb85e8c4b9a8d5d71408c4dc6b0b17b
