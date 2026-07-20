@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellijPlugins.zjframes: 0.23.0 -> 0.24.0
-Date: Mon, 20 Jul 2026 15:25:44 +0000
-Message-ID: <543862.c5023976454@nixpkgs.nixlore.dev>
-In-Reply-To: <543862@nixpkgs.nixlore.dev>
-References: <543862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: nixos/test-driver: expose as a python library
+Date: Mon, 20 Jul 2026 15:25:47 +0000
+Message-ID: <543820.rc3615442597@nixpkgs.nixlore.dev>
+In-Reply-To: <543820.rc3615420106@nixpkgs.nixlore.dev>
+References: <543820@nixpkgs.nixlore.dev> <543820.rc3615420106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543862#issuecomment-5023976454
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543820#discussion_r3615442597
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11753,6 +11753,10 @@ self: super: with self; {
+>      nixl = pkgs.nixl.override { python3Packages = self; };
+>    };
+>  
+> +  nixos-test-driver = toPythonModule (
+> +    callPackage ../../nixos/lib/test-driver { enableRuntimeDeps = false; }
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+Is it possible that this is indeed a problem here but the `pkgs.nixos-test-driver` package does not suffer from it and is the only one used by the real tests, while this here is practically only for IDEs as a dep?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I think if we go that way we should have only one central callpackage call in nixpkgs for the whole package. Otherwise it's difficult to explain why we have two driver packages.
