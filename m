@@ -1,21 +1,19 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.36.1 -> 0.37.0
-Date: Mon, 20 Jul 2026 07:01:16 +0000
-Message-ID: <543711.r4732735897@nixpkgs.nixlore.dev>
-In-Reply-To: <543711@nixpkgs.nixlore.dev>
-References: <543711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.llvm: backport select-ptr patchset so sdag fix applies
+Date: Mon, 20 Jul 2026 07:02:39 +0000
+Message-ID: <543676.r4732743185@nixpkgs.nixlore.dev>
+In-Reply-To: <543676@nixpkgs.nixlore.dev>
+References: <543676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543711#pullrequestreview-4732735897
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543676#pullrequestreview-4732743185
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+Looks reasonable.  I tried some builds with this, so it's certainly an improvement.  Let's take it already and see on Hydra; it's possible to improve later.
 
-Checked the patch does need removing and nixosTests.bpf passes as ofborg seems to be late/MIA lately; that's good enough for me.
-
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
