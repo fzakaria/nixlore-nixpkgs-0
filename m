@@ -1,20 +1,22 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
-Date: Mon, 20 Jul 2026 10:15:20 +0000
-Message-ID: <543561.rc3613517327@nixpkgs.nixlore.dev>
-In-Reply-To: <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev> <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: Remove explicit references to split outputs
+Date: Mon, 20 Jul 2026 10:16:23 +0000
+Message-ID: <543700.rc3613522551@nixpkgs.nixlore.dev>
+In-Reply-To: <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
+References: <543700@nixpkgs.nixlore.dev> <543700.patch.82f1434ecbfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3613517327
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543700#discussion_r3613522551
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/pidgin-im-integration/default.nix b/pkgs/desktops/gnome/extensions/pidgin-im-integration/default.nix
-> @@ -42,4 +41,4 @@ stdenv.mkDerivation rec {
->      maintainers = [ ];
->      broken = lib.versionAtLeast gnome-shell.version "3.32"; # Doesn't support 3.34
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -2088,7 +2088,7 @@ let
+>  
+>      RVowpalWabbit = old.RVowpalWabbit.overrideAttrs (attrs: {
+>        configureFlags = [
+> -        "--with-boost=${pkgs.boost.dev}"
 
-This extension is still marked as broken. Have you verified that it builds? OTOH [`shell-version`](https://github.com/muffinmad/pidgin-im-gnome-shell-extension/blob/v48/metadata.json#L8) also only lists GNOME 45 as supported, so we may want to consider dropping the manual packaging.
+Is this correct? Maybe `lib.getDev` should be used?
