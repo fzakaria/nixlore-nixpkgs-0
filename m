@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: 0.11.0 -> 0.12.0
-Date: Mon, 20 Jul 2026 14:04:51 +0000
-Message-ID: <543388.merged.1784556291@nixpkgs.nixlore.dev>
-In-Reply-To: <543388@nixpkgs.nixlore.dev>
-References: <543388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.bluemsx: 0-unstable-2026-07-04 -> 0-unstable-2026-07-19
+Date: Mon, 20 Jul 2026 14:04:54 +0000
+Message-ID: <543481.r4735646360@nixpkgs.nixlore.dev>
+In-Reply-To: <543481@nixpkgs.nixlore.dev>
+References: <543481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543481#pullrequestreview-4735646360
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8201935ef6a0ffd9985c010ffbc0ea06b45ea5a4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
