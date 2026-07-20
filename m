@@ -1,17 +1,15 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.214 -> 2.1.215
-Date: Mon, 20 Jul 2026 15:35:50 +0000
-Message-ID: <543880.r4736442518@nixpkgs.nixlore.dev>
-In-Reply-To: <543880@nixpkgs.nixlore.dev>
-References: <543880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: fix treefmt
+Date: Mon, 20 Jul 2026 15:36:03 +0000
+Message-ID: <543886.c5024081706@nixpkgs.nixlore.dev>
+In-Reply-To: <543886@nixpkgs.nixlore.dev>
+References: <543886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543880#pullrequestreview-4736442518
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543886#issuecomment-5024081706
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
+Thanks.  I hate this particular case of auto-formatting.  But at least it should be only a short-term thing.
