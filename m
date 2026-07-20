@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sabiql: 1.14.0 -> 1.15.1
-Date: Mon, 20 Jul 2026 11:48:43 +0000
-Message-ID: <543826.patch.adc25bcaab37@nixpkgs.nixlore.dev>
-In-Reply-To: <543826@nixpkgs.nixlore.dev>
-References: <543826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.5.1 -> 2.5.2
+Date: Mon, 20 Jul 2026 11:50:14 +0000
+Message-ID: <543686.c5021900748@nixpkgs.nixlore.dev>
+In-Reply-To: <543686@nixpkgs.nixlore.dev>
+References: <543686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543826/commits/adc25bcaab37897891faedeb6264fc0bb55ec650
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543686#issuecomment-5021900748
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sabiql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/sabiql/package.nix b/pkgs/by-name/sa/sabiql/package.nix
-index aca5cc3f8fc4..dbee31ee9e33 100644
---- a/pkgs/by-name/sa/sabiql/package.nix
-+++ b/pkgs/by-name/sa/sabiql/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sabiql";
--  version = "1.14.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "riii111";
-     repo = "sabiql";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Fm9AINbCoazT2OHPJUO7YHpLt1KpQ8jDfXAkX3Karl0=";
-+    hash = "sha256-vxkuYBakLzfZJyOPFD92kYB0QapfaLfwvw/La6kVQXY=";
-   };
- 
--  cargoHash = "sha256-915W5zpavggfPN7artvgxkErWsx9eZ6953RX/eLQagg=";
-+  cargoHash = "sha256-UN/3VFGZdjZjBGqCxgdiWUCuDS3p+3z/WqQ9CCwwQAA=";
- 
-   # Upstream use latest rust version need to patch use nixpkgs version
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 543686`
+Commit: [`69837176a0d6da238c7fb75fb20439f8063d2016`](https://github.com/NixOS/nixpkgs/commit/69837176a0d6da238c7fb75fb20439f8063d2016) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69837176a0d6da238c7fb75fb20439f8063d2016..pull/543686/head))
+Merge: [`c725f7c51b2134a1f509cd92eb23ad77409e56f2`](https://github.com/NixOS/nixpkgs/commit/c725f7c51b2134a1f509cd92eb23ad77409e56f2)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29737215982/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-verge-rev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-verge-rev
