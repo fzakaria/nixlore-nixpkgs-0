@@ -1,35 +1,19 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfding: fix package version
-Date: Mon, 20 Jul 2026 10:44:25 +0000
-Message-ID: <543803.patch.0e34747beca7@nixpkgs.nixlore.dev>
-In-Reply-To: <543803@nixpkgs.nixlore.dev>
-References: <543803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/87] WIP: nixos/test-driver: expose as a python library
+Date: Mon, 20 Jul 2026 10:44:30 +0000
+Message-ID: <543801.r4734195886@nixpkgs.nixlore.dev>
+In-Reply-To: <543801@nixpkgs.nixlore.dev>
+References: <543801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543803/commits/0e34747beca768cfef57c4c24c98d656137f4a06
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543801#pullrequestreview-4734195886
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/pd/pdfding/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index c5657c801ce9..98d67daf2c47 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -24,9 +24,10 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  # remove supervisor from dependencies
-+  # remove supervisor from dependencies and fix version
-   postPatch = ''
-     sed -i 's/supervisor.*$//' pyproject.toml
-+    sed -i 's/^version = .*$/version = "${finalAttrs.version}"/' pyproject.toml
-   '';
- 
-   dependencies =
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
