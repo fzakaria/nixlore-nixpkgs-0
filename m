@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2pd: 2.60.0 -> 2.61.0
-Date: Mon, 20 Jul 2026 21:39:58 +0000
-Message-ID: <543982.patch.f0b01852060b@nixpkgs.nixlore.dev>
-In-Reply-To: <543982@nixpkgs.nixlore.dev>
-References: <543982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] Firefox: 152.0.6 -> 153.0; 140.12.0esr -> 140.13.0esr; init at 153.0esr
+Date: Mon, 20 Jul 2026 21:40:59 +0000
+Message-ID: <543885.merged.1784583659@nixpkgs.nixlore.dev>
+In-Reply-To: <543885@nixpkgs.nixlore.dev>
+References: <543885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543982/commits/f0b01852060b27ae25a1ae781626396076641ff4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543885
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/i2/i2pd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/i2/i2pd/package.nix b/pkgs/by-name/i2/i2pd/package.nix
-index a99f43feac93..b58cfdb949b6 100644
---- a/pkgs/by-name/i2/i2pd/package.nix
-+++ b/pkgs/by-name/i2/i2pd/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "i2pd";
--  version = "2.60.0";
-+  version = "2.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = "i2pd";
-     tag = finalAttrs.version;
--    hash = "sha256-oVC31GpygznXbmjQ3qv3XZ58jZ9l6ibBoueuBM5Hk0M=";
-+    hash = "sha256-dfCeY64TGRoTMNvKZk5jrhyRc8b8K03KM7YV5w/pbUM=";
-   };
- 
-   postPatch = lib.optionalString (!stdenv.hostPlatform.isx86) ''
+Merged into release-26.05 as 9ba79f88f3241b982581ebcf781a5776ea2cd52a.
