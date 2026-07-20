@@ -1,58 +1,98 @@
 From: "Enjeck C." <patrathewhiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] doc: use sentence case for headings
-Date: Mon, 20 Jul 2026 03:13:13 +0000
-Message-ID: <543687.patch.8b5b0d906d1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] doc: use auto section cross-references
+Date: Mon, 20 Jul 2026 03:13:14 +0000
+Message-ID: <543687.patch.eca893e64a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <543687@nixpkgs.nixlore.dev>
 References: <543687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687/commits/8b5b0d906d1c6c5ed1835bf62f275d98571b0a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687/commits/eca893e64a8ac1f4011c72df1f1496220415eaec
 X-GitHub-Login: enjeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/haskell.section.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ doc/languages-frameworks/haskell.section.md | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
 diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index a90ffd7f03a5..a0f6dfcf1385 100644
+index a0f6dfcf1385..6dc2c17615a5 100644
 --- a/doc/languages-frameworks/haskell.section.md
 +++ b/doc/languages-frameworks/haskell.section.md
-@@ -161,7 +161,7 @@ completely incompatible with packages from `haskellPackages`.
+@@ -8,7 +8,7 @@ The secondary purpose is to provide support for Haskell development environments
+ including prebuilt Haskell libraries. However, in this area sacrifices have been
+ made due to self-imposed restrictions in Nixpkgs, to lessen the maintenance
+ effort and to improve performance. (More details in the subsection
+-[Limitations.](#haskell-limitations))
++[](#haskell-limitations))
  
- <!-- TODO(@maralorn) Link to package set generation docs in the contributors guide below. -->
+ ## Available packages {#haskell-available-packages}
  
--### GHC Deprecation Policy {#ghc-deprecation-policy}
-+### GHC deprecation policy {#ghc-deprecation-policy}
+@@ -38,7 +38,7 @@ For packages that are part of [Stackage] (a curated set of known to be
+ compatible packages), we use the version prescribed by a Stackage snapshot
+ (usually the current LTS one) as the default version. For all other packages we
+ use the latest version from [Hackage](https://hackage.org) (the repository of
+-basically all open source Haskell packages). See [below](#haskell-available-versions) for a few more details on this.
++basically all open source Haskell packages). See [](#haskell-available-versions) for a few more details on this.
  
- We remove GHC versions according to the following policy:
+ Roughly half of the 16K packages contained in `haskellPackages` don’t actually
+ build and are [marked as broken semi-automatically](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml).
+@@ -186,7 +186,7 @@ Older minor versions for a supported major version will only be kept, if they ar
  
-@@ -890,7 +890,7 @@ following overview. Refer to the
- [documentation of `haskellPackages.mkDerivation`](#haskell-mkderivation)
- for a more detailed description of the effects of the respective arguments.
+ Every Haskell package set has its own Haskell-aware `mkDerivation` which is used
+ to build its packages. Generally you won't have to interact with this builder
+-since [cabal2nix](#haskell-cabal2nix) can generate packages
++since [](#haskell-cabal2nix) can generate packages
+ using it for an arbitrary cabal package definition. Still it is useful to know
+ the parameters it takes when you need to
+ [override](#haskell-overriding-haskell-packages) a generated Nix expression.
+@@ -225,7 +225,7 @@ If `null` (which is the default value), the one included in `src` is used.
  
--##### Packaging Helpers {#haskell-packaging-helpers}
-+##### Packaging helpers {#haskell-packaging-helpers}
+ `env`
+ : Extra environment variables to set during the build.
+-These will also be set inside the [development environment defined by the `passthru.env` attribute in the returned derivation](#haskell-development-environments), but will not be set inside a development environment built with [`shellFor`](#haskell-shellFor) that includes this package.
++These will also be set inside the [development environment defined by the `passthru.env` attribute in the returned derivation](#haskell-development-environments), but will not be set inside a development environment built with [](#haskell-shellFor) that includes this package.
  
- `overrideSrc { src, version } drv`
- : Replace the source used for building `drv` with the path or derivation given
-@@ -982,7 +982,7 @@ sometimes necessary when working with versioned packages in
- altogether. Useful if it fails to evaluate cleanly and is causing
- noise in the evaluation errors tab on Hydra.
+ `configureFlags`
+ : Extra flags passed when executing the `configure` command of `Setup.hs`.
+@@ -485,8 +485,7 @@ recommended to use the more accurate ones listed above when possible.
+ ### Meta attributes {#haskell-derivation-meta}
  
--##### Development Helpers {#haskell-development-helpers}
-+##### Development helpers {#haskell-development-helpers}
+ `haskellPackages.mkDerivation` accepts the following attributes as direct
+-arguments which are transparently set in `meta` of the resulting derivation. See
+-the [Meta-attributes section](#chap-meta) for their documentation.
++arguments which are transparently set in `meta` of the resulting derivation. See [](#chap-meta) for their documentation.
  
- `sdistTarball drv`
- : Create a source distribution tarball like those found on Hackage
-@@ -1020,7 +1020,7 @@ for debugging with e.g. `gdb`.
+ * These attributes are populated with a default value if omitted:
+     * `homepage`: defaults to the Hackage page for `pname`.
+@@ -554,9 +553,9 @@ provide development environments for Haskell projects. This has the obvious
+ advantage that you benefit from `cache.nixos.org` and no longer need to compile
+ all project dependencies yourself. While it is often very useful, this is not
+ the primary use case of our package set. Have a look at the section
+-[available package versions](#haskell-available-versions) to learn which
++[](#haskell-available-versions) to learn which
+ versions of packages we provide and the section
+-[limitations](#haskell-limitations), to judge whether a `haskellPackages`
++[](#haskell-limitations), to judge whether a `haskellPackages`
+ based development environment for your project is feasible.
  
- <!-- TODO(@sternenseemann): shellAware -->
+ By default, every derivation built using
+@@ -595,7 +594,7 @@ familiar development tools like `cabal-install`, since we rely on plain `Setup.h
+ to build all packages. However, `cabal-install` will work as expected if in
+ `PATH` (e.g. when installed globally and using a `nix-shell` without `--pure`).
+ A declarative and pure way of adding arbitrary development tools is provided
+-via [`shellFor`](#haskell-shellFor).
++via [](#haskell-shellFor).
  
--##### Trivial Helpers {#haskell-trivial-helpers}
-+##### Trivial helpers {#haskell-trivial-helpers}
+ When using `cabal-install` for dependency resolution you need to be a bit
+ careful to achieve build purity. `cabal-install` will find and use all
+@@ -669,7 +668,7 @@ Defaults to `[]`.
+ : Expects a list of derivations to add as library dependencies, like `openssl`.
+ This is rarely necessary as the haskell package expressions usually track system
+ dependencies as well. Defaults to `[]`. (see also
+-[derivation dependencies](#haskell-derivation-deps))
++[](#haskell-derivation-deps))
  
- `doJailbreak drv`
- : Sets the `jailbreak` argument to `true` for `drv`.
+ `withHoogle`
+ : If this is true, `hoogle` will be added to `nativeBuildInputs`.
