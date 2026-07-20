@@ -1,65 +1,42 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.{BinaryDosage,cmtkr,drogonR,lstar}: fix build
-Date: Mon, 20 Jul 2026 21:12:16 +0000
-Message-ID: <543977.patch.99afaf5b879f@nixpkgs.nixlore.dev>
-In-Reply-To: <543977@nixpkgs.nixlore.dev>
-References: <543977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.7.5 -> 2026.7.10
+Date: Mon, 20 Jul 2026 21:18:20 +0000
+Message-ID: <543969.c5027380629@nixpkgs.nixlore.dev>
+In-Reply-To: <543969@nixpkgs.nixlore.dev>
+References: <543969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543977/commits/99afaf5b879f6ea8d39be5ceef16c7c3e48e97b8
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543969#issuecomment-5027380629
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 91c6ece57b21..2661dee4c9ba 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -610,6 +610,7 @@ let
-     ];
-     diseq = [ pkgs.gsl ]; # for gsl-config
-     diversitree = [ pkgs.gsl ]; # for gsl-config
-+    drogonR = [ pkgs.pkg-config ];
-     dynr = [ pkgs.gsl ]; # for gsl-config
-     eaf = [ pkgs.gsl ]; # for gsl-config
-     econetwork = [ pkgs.gsl ]; # for gsl-config via RcppGSL
-@@ -939,6 +940,7 @@ let
-     BayesSAE = [ pkgs.gsl ];
-     BayesVarSel = [ pkgs.gsl ];
-     BigDataStatMeth = [ pkgs.zlib ];
-+    BinaryDosage = [ pkgs.zlib ];
-     BitSeq = [ pkgs.zlib ];
-     CNEr = with pkgs; [ zlib ];
-     Cairo = [ pkgs.cairo ];
-@@ -1200,6 +1202,7 @@ let
-     cit = [ pkgs.gsl ];
-     cld3 = [ pkgs.protobuf ];
-     clustermq = [ pkgs.zeromq ];
-+    cmtkr = [ pkgs.zlib ];
-     cpp11bigwig = [ pkgs.zlib ];
-     cpp11qpdf = with pkgs; [
-       libjpeg
-@@ -1226,6 +1229,10 @@ let
-     ];
-     diversitree = [ pkgs.fftw ];
-     divest = [ pkgs.zlib ];
-+    drogonR = with pkgs; [
-+      openssl
-+      zlib
-+    ];
-     econetwork = [ pkgs.gsl ];
-     eds = [ pkgs.zlib ];
-     epialleleR = with pkgs; [
-@@ -1359,6 +1366,7 @@ let
-       cgl
-       clp
-     ];
-+    lstar = [ pkgs.zlib ];
-     lwgeom = [ pkgs.proj ];
-     mBvs = [ pkgs.gsl ];
-     maftools = with pkgs; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543969`
+Commit: [`e839d2252707ca85e2c903285962b02b8c1a89f0`](https://github.com/NixOS/nixpkgs/commit/e839d2252707ca85e2c903285962b02b8c1a89f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e839d2252707ca85e2c903285962b02b8c1a89f0..pull/543969/head))
+Merge: [`bdada62ce182e9df7986a4c0221ac3f08ae65b46`](https://github.com/NixOS/nixpkgs/commit/bdada62ce182e9df7986a4c0221ac3f08ae65b46)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/29776687072/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mise
