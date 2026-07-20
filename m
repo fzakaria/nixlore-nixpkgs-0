@@ -1,71 +1,49 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.exllamav3: 0.0.43 -> 1.1.0
-Date: Mon, 20 Jul 2026 15:16:26 +0000
-Message-ID: <543887.patch.8dae28f36c72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tabbyapi: 0-unstable-2026-06-27 -> 0-unstable-2026-07-18
+Date: Mon, 20 Jul 2026 15:16:27 +0000
+Message-ID: <543887.patch.235a75c4af31@nixpkgs.nixlore.dev>
 In-Reply-To: <543887@nixpkgs.nixlore.dev>
 References: <543887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543887/commits/8dae28f36c7296d6cb4ea29afc03b881122b037f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543887/commits/235a75c4af31f41cdcc2a4cab5aa4791a753bbed
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dfdf079ccd8114467b7d0894757e57edc945fcad)
+(cherry picked from commit ae9dcf6e3c334a54cb89ed56e4bc9fee2695fdb7)
 ---
- pkgs/development/python-modules/exllamav3/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/ta/tabbyapi/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-index ab7e43ef490f..64f380cd44fe 100644
---- a/pkgs/development/python-modules/exllamav3/default.nix
-+++ b/pkgs/development/python-modules/exllamav3/default.nix
-@@ -7,7 +7,6 @@
- 
-   setuptools,
- 
--  flash-attn,
-   flash-linear-attention,
-   formatron,
-   kbnf,
-@@ -22,21 +21,20 @@
-   tokenizers,
-   torch,
-   typing-extensions,
--  xformers,
+diff --git a/pkgs/by-name/ta/tabbyapi/package.nix b/pkgs/by-name/ta/tabbyapi/package.nix
+index cac9ebfe2c59..2ecf9cb6b700 100644
+--- a/pkgs/by-name/ta/tabbyapi/package.nix
++++ b/pkgs/by-name/ta/tabbyapi/package.nix
+@@ -7,14 +7,14 @@
  }:
- let
-   newerThanTuring = lib.filter (version: lib.versionOlder "7.9" version) torch.cudaCapabilities;
- in
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "exllamav3";
--  version = "0.0.43";
-+  version = "1.1.0";
+ python3Packages.buildPythonApplication {
+   pname = "tabbyapi";
+-  version = "0-unstable-2026-06-27";
++  version = "0-unstable-2026-07-18";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "turboderp-org";
-     repo = "exllamav3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-68v8ptvtOzRTnnRXrgU0emqmbCO0pECidgJ36bwm8/s=";
-+    hash = "sha256-JlZt1UuTMmjaQWhiQZxzbHK3WgYYoBjP9PMEizEfsLY=";
+     owner = "theroyallab";
+     repo = "tabbyAPI";
+-    rev = "3cf468c28362c28be1c8fc731ce1ccaf7b2206d0";
+-    hash = "sha256-s97YFyij2/oYlClmV2laDrCkkoK4uVZgRsn5WwftLag=";
++    rev = "0158fb48d76546a6475d1d63f6cd5b90932d1d11";
++    hash = "sha256-Bkpx3MyZg7Np5zXAsq8mgxdAFsHUZhy2NZ93XSLbJgk=";
    };
  
-   pythonRelaxDeps = [
-@@ -60,7 +58,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   ];
+   build-system = with python3Packages; [
+@@ -57,7 +57,6 @@ python3Packages.buildPythonApplication {
+       numpy
+       setuptools
  
-   dependencies = [
--    flash-attn
-     flash-linear-attention
-     formatron
-     kbnf
-@@ -74,7 +71,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     tokenizers
-     torch
-     typing-extensions
--    xformers
-   ];
- 
-   env = lib.optionalAttrs torch.cudaSupport {
+-      exllamav2
+       exllamav3
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
