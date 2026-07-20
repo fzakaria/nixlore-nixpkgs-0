@@ -1,15 +1,19 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18next-cli: 1.65.0 -> 1.66.2
-Date: Mon, 20 Jul 2026 11:42:09 +0000
-Message-ID: <543797.c5021836416@nixpkgs.nixlore.dev>
-In-Reply-To: <543797@nixpkgs.nixlore.dev>
-References: <543797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamguard-cli: 0.18.2 -> 0.18.4
+Date: Mon, 20 Jul 2026 11:42:49 +0000
+Message-ID: <543824.r4734586554@nixpkgs.nixlore.dev>
+In-Reply-To: <543824@nixpkgs.nixlore.dev>
+References: <543824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543797#issuecomment-5021836416
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543824#pullrequestreview-4734586554
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Very minor updates to the confirmation web requests.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
