@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osqp-eigen: 0.11.0 -> 0.11.1
+Subject: Re: [PATCH 0/1] cloudlog: 2.8.15 -> 2.8.16
 Date: Mon, 20 Jul 2026 07:51:35 +0000
-Message-ID: <543393.merged.1784533895@nixpkgs.nixlore.dev>
-In-Reply-To: <543393@nixpkgs.nixlore.dev>
-References: <543393@nixpkgs.nixlore.dev>
+Message-ID: <543539.merged.1784533895@nixpkgs.nixlore.dev>
+In-Reply-To: <543539@nixpkgs.nixlore.dev>
+References: <543539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543539
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aec6c0a2db330206ab14537dbbb889fe39335c10.
+Merged into master as b7e4540b0848c4fa50c071b6e39829396dfeda78.
