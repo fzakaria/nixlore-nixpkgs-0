@@ -1,61 +1,47 @@
-From: "Hoang Nguyen" <folliekazetani@protonmail.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: wrap with kubectl in PATH
-Date: Mon, 20 Jul 2026 09:28:10 +0000
-Message-ID: <543780.patch.ed261f75ee1c@nixpkgs.nixlore.dev>
-In-Reply-To: <543780@nixpkgs.nixlore.dev>
-References: <543780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cyclonedx-cli: 0.30.0 -> 0.32.0
+Date: Mon, 20 Jul 2026 09:28:24 +0000
+Message-ID: <543781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543780/commits/ed261f75ee1c771699327b2564aca5998cbc81d4
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543781
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: https://github.com/derailed/k9s/blob/5fedc44020a7f01e31328b5e611cb3365f66fba5/internal/view/exec.go#L59
----
- pkgs/by-name/k9/k9s/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
-index 386161b25861..c354f2441e8f 100644
---- a/pkgs/by-name/k9/k9s/package.nix
-+++ b/pkgs/by-name/k9/k9s/package.nix
-@@ -4,9 +4,11 @@
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-+  makeWrapper,
-   testers,
-   nix-update-script,
-   k9s,
-+  kubectl,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -48,7 +50,10 @@ buildGoModule (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-   postInstall = ''
-     # k9s requires a writeable log directory
-     # Otherwise an error message is printed
-@@ -60,6 +65,13 @@ buildGoModule (finalAttrs: {
-       --fish <($out/bin/k9s completion fish) \
-       --zsh <($out/bin/k9s completion zsh)
- 
-+    wrapProgram $out/bin/k9s \
-+      --suffix PATH : "${
-+        lib.makeBinPath [
-+          kubectl
-+        ]
-+      }"
-+
-     mkdir -p $out/share/k9s/skins
-     cp -r $src/skins/* $out/share/k9s/skins/
-   '';
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543781
+base-commit: 9f64f420309531624ed0ae20b661ae020cbfda5b
