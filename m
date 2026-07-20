@@ -1,27 +1,27 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
-Date: Mon, 20 Jul 2026 12:38:50 +0000
-Message-ID: <543446.rc3614316227@nixpkgs.nixlore.dev>
-In-Reply-To: <543446.rc3614046255@nixpkgs.nixlore.dev>
-References: <543446@nixpkgs.nixlore.dev> <543446.rc3614046255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mopidy: 3.4.2 -> 4.0.5
+Date: Mon, 20 Jul 2026 12:40:02 +0000
+Message-ID: <543550.rc3614322771@nixpkgs.nixlore.dev>
+In-Reply-To: <543550.rc3613868132@nixpkgs.nixlore.dev>
+References: <543550@nixpkgs.nixlore.dev> <543550.rc3613868132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#discussion_r3614316227
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543550#discussion_r3614322771
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nushell.nix b/nixos/modules/programs/nushell.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/audio/mopidy/mpd.nix b/pkgs/applications/audio/mopidy/mpd.nix
+> @@ -7,16 +7,19 @@
 > [...]
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.programs.nushell;
-> +
-> +  # Registers plugins via `plugin add` on first interactive launch.
-> +  vendorAutoload = pkgs.writeTextDir "share/nushell/vendor/autoload/99-nixos-plugins.nu" ''
+> +  version = "4.0.0";
+>    pyproject = true;
+>  
+>    src = fetchPypi {
+>      inherit (finalAttrs) version;
+> -    pname = "Mopidy-MPD";
+> -    hash = "sha256-CeLMRqj9cwBvQrOx7XHVV8MjDjwOosONVlsN2o+vTVM=";
+> +    pname = "mopidy_mpd";
 
-Makes sense, I adjusted the config to add `cfg.autoloads` and use `mkDefault`.
+`fetchPypi.pname` selects the published artifact name here, not the project display name. PyPI's 4.0.0 sdist is `mopidy_mpd-4.0.0.tar.gz`; the derivation resolves to `mirror://pypi/m/mopidy_mpd/mopidy_mpd-4.0.0.tar.gz`. The underscore is therefore required for this release.
