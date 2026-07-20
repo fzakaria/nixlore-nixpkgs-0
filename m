@@ -1,48 +1,78 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "jonathan-dd" <jonathan-dd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-04-23 -> 0.5.0
-Date: Mon, 20 Jul 2026 09:00:00 +0000
-Message-ID: <543755.c5020474500@nixpkgs.nixlore.dev>
-In-Reply-To: <543755@nixpkgs.nixlore.dev>
-References: <543755@nixpkgs.nixlore.dev>
+Subject: nixos/ly: Ly display manager KMSCON support missing in nixos
+Date: Mon, 20 Jul 2026 09:01:19 +0000
+Message-ID: <543770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543755#issuecomment-5020474500
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543770
+X-GitHub-Login: jonathan-dd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 543755`
-Commit: [`9f631e33465a8cc7f0390b6327dcd834c6a049c7`](https://github.com/NixOS/nixpkgs/commit/9f631e33465a8cc7f0390b6327dcd834c6a049c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f631e33465a8cc7f0390b6327dcd834c6a049c7..pull/543755/head))
-Merge: [`24c4f04af88736f5f1abb461504175a611611f92`](https://github.com/NixOS/nixpkgs/commit/24c4f04af88736f5f1abb461504175a611611f92)
+### Describe the bug
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29728569177/attempts/1
+The LY display manager has supported 256 color mode since 1.4.0. To make use of that feature, LY needs to run inside KMSCON instead of the normal tty. When not using specifically the NixOS version of the package, you can just enable ly-kmsconvt@.service and disable the normal ly@.service. But in the Nix package, there is no option to enable this behavior
+
+### Steps to reproduce
+
+1. Add services.displayManager.ly.enable = true; and services.kmscon.enable = true; to your config
+2. Realise there is no option to make ly use kmscon in the nix package
+
+### Expected behaviour
+
+An option like services.displayManager.ly.useKmscon 
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.38, NixOS, 26.05 (Yarara), 26.05.5449.293d6abedf04`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/5fwsm24383nffvwnl52qyyswybkiny82-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@zacharyarnaise
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- ruffle
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ruffle
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- ruffle
+GitHub: https://github.com/NixOS/nixpkgs/issues/543770
