@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbus-xmlgen: 5.4.0 -> 5.4.1
-Date: Mon, 20 Jul 2026 14:40:59 +0000
-Message-ID: <543664.merged.1784558459@nixpkgs.nixlore.dev>
-In-Reply-To: <543664@nixpkgs.nixlore.dev>
-References: <543664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: 2.61.0 -> 3.0.0
+Date: Mon, 20 Jul 2026 14:41:26 +0000
+Message-ID: <543855.merged.1784558486@nixpkgs.nixlore.dev>
+In-Reply-To: <543855@nixpkgs.nixlore.dev>
+References: <543855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543664
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3492fa0c05ea59a76fa0025ff725588142d39919.
+Merged into master as 3c163c1ab75896ee2c2d6b671940922ac9eded28.
