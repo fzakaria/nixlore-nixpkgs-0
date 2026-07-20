@@ -1,15 +1,73 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages: strip dynamic libraries
-Date: Mon, 20 Jul 2026 08:03:08 +0000
-Message-ID: <542871.reopened.1784534588@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 09:38:23 +0000
+Message-ID: <542871.c5020819793@nixpkgs.nixlore.dev>
 In-Reply-To: <542871@nixpkgs.nixlore.dev>
 References: <542871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871#issuecomment-5020819793
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542871`
+Commit: `0be7eabfc9ecbbd8a135a9818232a3b3bc32dfca`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.pkg-config.defaultPkgConfigPackages.tests-combined
+
+  :x: 4 packages failed to build:
+
+- python313Packages.otter-grader
+- python314Packages.otter-grader
+- sage
+- sageWithDoc
+
+  :white_check_mark: 36 packages built:
+
+- R
+- ark
+- breseq
+- diffoscope
+- git-unroll
+- jupyter-all
+- macaulay2
+- ocamlPackages.ocaml-r
+- ocamlPackages_latest.ocaml-r
+- postgresql14Packages.plr
+- postgresql15Packages.plr
+- postgresql16Packages.plr
+- postgresql17Packages.plr
+- postgresqlPackages.plr (postgresql18Packages.plr)
+- postgresql19Packages.plr
+- python313Packages.cnvkit
+- python313Packages.rchitect
+- python313Packages.rpy2
+- python313Packages.rpy2-rinterface
+- python313Packages.rpy2-robjects
+- python314Packages.cnvkit
+- python314Packages.rchitect
+- python314Packages.rpy2
+- python314Packages.rpy2-rinterface
+- python314Packages.rpy2-robjects
+- quarto
+- radian
+- resorter
+- rstudio
+- rstudioWrapper
+- spark (spark4, spark_4_0)
+- spark3 (spark_3_5)
+- spark_3_4
+- spip
+- tests.pkg-config.defaultPkgConfigPackages.libR
+- vscode-extensions.reditorsupport.r
