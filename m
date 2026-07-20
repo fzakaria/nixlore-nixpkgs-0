@@ -1,88 +1,44 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] nodejs: cleanup
-Date: Mon, 20 Jul 2026 14:35:17 +0000
-Message-ID: <543869.patch.d0f1b062877e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] lib/filesystem: partially apply hasSuffix and removeSuffix
+Date: Mon, 20 Jul 2026 14:35:18 +0000
+Message-ID: <543869.patch.a654c536fc08@nixpkgs.nixlore.dev>
 In-Reply-To: <543869@nixpkgs.nixlore.dev>
 References: <543869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/d0f1b062877e07888dec637d02aabc0d66277b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869/commits/a654c536fc08bc22aeea98457a273bfc38863c51
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move allowed names to higher scope and partially apply hasPrefix.
 ---
- pkgs/development/web/nodejs/symlink.nix | 51 +++++++++++++------------
- 1 file changed, 26 insertions(+), 25 deletions(-)
+ lib/filesystem.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/symlink.nix b/pkgs/development/web/nodejs/symlink.nix
-index 1dd0822d8db4..34d919b20f46 100644
---- a/pkgs/development/web/nodejs/symlink.nix
-+++ b/pkgs/development/web/nodejs/symlink.nix
-@@ -3,6 +3,31 @@
-   nodejs-slim,
-   symlinkJoin,
- }:
-+let
-+  hasDisallowedPrefix = lib.hasPrefix "__";
-+  allowedNames = [
-+    "override"
-+    "overrideAttrs"
-+    "overrideDerivation"
-+    "outputs"
-+    "outputName"
-+    "system"
-+    "type"
-+
-+    # Filter out arguments of `getOutput`
-+    "bin"
-+    "dev"
-+    "include"
-+    "lib"
-+    "man"
-+    "out"
-+    "static"
-+
-+    # Filter out outputs that didn't exist on 25.11
-+    "npm"
-+    "corepack"
-+  ];
-+in
- (symlinkJoin {
-   pname = "nodejs";
-   inherit (nodejs-slim) version passthru meta;
-@@ -22,31 +47,7 @@
-           })
-           (
-             builtins.filter (
--              name:
--              !lib.strings.hasPrefix "__" name
--              && !(builtins.elem name [
--                "override"
--                "overrideAttrs"
--                "overrideDerivation"
--                "outputs"
--                "outputName"
--                "system"
--                "type"
--
--                # Filter out arguments of `getOutput`
--                "bin"
--                "dev"
--                "include"
--                "lib"
--                "man"
--                "out"
--                "static"
--
--                # Filter out outputs that didn't exist on 25.11
--                "npm"
--                "corepack"
--              ])
--              && !(builtins.hasAttr name nodejs)
-+              name: !hasDisallowedPrefix name && !(builtins.elem name allowedNames) && !(nodejs ? ${name})
-             ) (builtins.attrNames nodejs-slim)
-           )
-       ))
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 9f05c05eb7cd..47ca72543ca6 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -375,6 +375,8 @@ in
+         recurseIntoAttrs
+         removeSuffix
+         ;
++      isNixFile = hasSuffix ".nix";
++      removeNixSuffix = removeSuffix ".nix";
+ 
+       # Generate an attrset corresponding to a given directory.
+       # This function is outside `packagesFromDirectoryRecursive`'s lambda expression,
+@@ -397,10 +399,10 @@ in
+                 }
+               );
+             }
+-          else if type == "regular" && hasSuffix ".nix" name then
++          else if type == "regular" && isNixFile name then
+             {
+               # call .nix files
+-              "${removeSuffix ".nix" name}" = callPackage path { };
++              "${removeNixSuffix name}" = callPackage path { };
+             }
+           else if type == "regular" then
+             {
