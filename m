@@ -1,38 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/spice-vdagent: Fix desktop resize with user service
-Date: Mon, 20 Jul 2026 02:14:04 +0000
-Message-ID: <542968.c5018170875@nixpkgs.nixlore.dev>
-In-Reply-To: <542968@nixpkgs.nixlore.dev>
-References: <542968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 8.2.0 -> 8.2.2
+Date: Mon, 20 Jul 2026 02:22:48 +0000
+Message-ID: <542953.c5018209892@nixpkgs.nixlore.dev>
+In-Reply-To: <542953@nixpkgs.nixlore.dev>
+References: <542953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542968#issuecomment-5018170875
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542953#issuecomment-5018209892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
-
-Command: `nixpkgs-review pr 542968`
-Commit: [`dce865327e584956b365cb14da32c2d270e119a7`](https://github.com/NixOS/nixpkgs/commit/dce865327e584956b365cb14da32c2d270e119a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dce865327e584956b365cb14da32c2d270e119a7..pull/542968/head))
-Merge: [`a5639529fa3c034eeda53c4c1438a5bb08c0e0f6`](https://github.com/NixOS/nixpkgs/commit/a5639529fa3c034eeda53c4c1438a5bb08c0e0f6)
-
-Triggered by @AWildLeon (114652332)
-Logs: https://github.com/AWildLeon/nixpkgs-review-gha/actions/runs/29712117763/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-542953-to-release-26.05 origin/release-26.05
+cd .worktree/backport-542953-to-release-26.05
+git switch --create backport-542953-to-release-26.05
+git cherry-pick -x 55f82a3cd9c0e59aa71e17a205e90dfafbe98093
+```
