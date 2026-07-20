@@ -1,15 +1,19 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickup: 3.5.185 -> 3.5.230 (and fix upgrade script)
-Date: Mon, 20 Jul 2026 18:58:56 +0000
-Message-ID: <542610.closed.1784573936@nixpkgs.nixlore.dev>
-In-Reply-To: <542610@nixpkgs.nixlore.dev>
-References: <542610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opentabletdriver: Match OTD Upstream systemd environment checks
+Date: Mon, 20 Jul 2026 18:59:51 +0000
+Message-ID: <543033.r4738048567@nixpkgs.nixlore.dev>
+In-Reply-To: <543033@nixpkgs.nixlore.dev>
+References: <543033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542610
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543033#pullrequestreview-4738048567
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Didn't test but LGTM.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
