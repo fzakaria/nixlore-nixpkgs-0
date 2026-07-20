@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.resend: 2.32.2 -> 2.34.0
-Date: Mon, 20 Jul 2026 15:01:16 +0000
-Message-ID: <543794.merged.1784559676@nixpkgs.nixlore.dev>
-In-Reply-To: <543794@nixpkgs.nixlore.dev>
-References: <543794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swagger: 0.35.0 -> 0.35.1
+Date: Mon, 20 Jul 2026 15:01:38 +0000
+Message-ID: <543840.r4736147985@nixpkgs.nixlore.dev>
+In-Reply-To: <543840@nixpkgs.nixlore.dev>
+References: <543840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543840#pullrequestreview-4736147985
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f88f8ebc89ed6b12c861f79a125711d3205b3b97.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
