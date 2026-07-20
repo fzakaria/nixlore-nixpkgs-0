@@ -1,15 +1,61 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "ajbalik" <ajbalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] bbot: 2.7.2 -> 2.8.6
-Date: Mon, 20 Jul 2026 18:18:49 +0000
-Message-ID: <543876.c5025660674@nixpkgs.nixlore.dev>
-In-Reply-To: <543876@nixpkgs.nixlore.dev>
-References: <543876@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_eternal-terminal_6.2.11_=E2=86=92_7.0.0?=
+Date: Mon, 20 Jul 2026 18:19:31 +0000
+Message-ID: <543927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543876#issuecomment-5025660674
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543927
+X-GitHub-Login: ajbalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+eternal-terminal
+
+### Upstream version
+
+7.0.0
+
+### Nixpkgs version
+
+6.2.11
+
+### Changelog
+
+https://github.com/MisterTea/EternalTerminal/releases/tag/et-v7.0.0
+
+### Additional context
+
+eternal-terminal 7.0.0 was released on 2026-07-07.
+
+### Notify maintainers
+
+@jshort 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/543927
