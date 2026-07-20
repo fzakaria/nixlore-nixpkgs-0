@@ -1,12 +1,12 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/userborn: import legacy /var/lib/nixos state on first run
-Date: Sat, 18 Jul 2026 13:08:54 +0000
-Message-ID: <510342.rc3608418913@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 21:56:51 +0000
+Message-ID: <510342.rc3617836916@nixpkgs.nixlore.dev>
 In-Reply-To: <510342.rc3096133872@nixpkgs.nixlore.dev>
 References: <510342@nixpkgs.nixlore.dev> <510342.rc3096133872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510342#discussion_r3608418913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510342#discussion_r3617836916
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Remove once the perl path has been dropped for two releases.
 > +      services.userborn-import-legacy = lib.mkIf (!cfg.static) {
 
-Yeah OK, that makes sense. I can add an enable option that defaults to true then.
+done
