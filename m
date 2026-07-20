@@ -1,57 +1,71 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.grip: modernize
-Date: Mon, 20 Jul 2026 12:34:26 +0000
-Message-ID: <543835.patch.624bfc3588eb@nixpkgs.nixlore.dev>
-In-Reply-To: <543835@nixpkgs.nixlore.dev>
-References: <543835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnbd: remove unused fuse
+Date: Mon, 20 Jul 2026 12:35:34 +0000
+Message-ID: <543809.c5022285832@nixpkgs.nixlore.dev>
+In-Reply-To: <543809@nixpkgs.nixlore.dev>
+References: <543809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543835/commits/624bfc3588eb246352778fd16a30ff037c919a2f
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543809#issuecomment-5022285832
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grip/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/grip/default.nix b/pkgs/development/python-modules/grip/default.nix
-index 0177921aab79..56f25b285b23 100644
---- a/pkgs/development/python-modules/grip/default.nix
-+++ b/pkgs/development/python-modules/grip/default.nix
-@@ -16,15 +16,17 @@
-   tabulate,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "grip";
-   version = "4.6.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "joeyespo";
-     repo = "grip";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-CHL2dy0H/i0pLo653F7aUHFvZHTeZA6jC/rwn1KrEW4=";
-   };
- 
-@@ -59,6 +61,8 @@ buildPythonPackage rec {
-     py.test -xm "not assumption"
-   '';
- 
-+  pythonImportsCheck = [ "grip" ];
-+
-   meta = {
-     description = "Preview GitHub Markdown files like Readme locally before committing them";
-     mainProgram = "grip";
-@@ -66,4 +70,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ koral ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 543809`
+Commit: [`7f9d0310c08c549c750f16994e8221df3b81981a`](https://github.com/NixOS/nixpkgs/commit/7f9d0310c08c549c750f16994e8221df3b81981a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f9d0310c08c549c750f16994e8221df3b81981a..pull/543809/head))
+Merge: [`c7b5baf134ac8339399dfcec8983e9681502387f`](https://github.com/NixOS/nixpkgs/commit/c7b5baf134ac8339399dfcec8983e9681502387f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29737057503/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- ceph (ceph-client, ceph-dev, libceph)
+- ceph-csi
+- qemu_full
+- sambaFull (samba4Full)
+
+  :white_check_mark: 12 packages built:
+
+- fio
+- kdiskmark
+- libnbd
+- nbdkit
+- ocamlPackages.nbd
+- ocamlPackages_latest.nbd
+- poke
+- python313Packages.libnbd
+- python314Packages.libnbd
+- virt-v2v
+- virtnbdbackup
+- xfstests
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- ceph (ceph-client, ceph-dev, libceph)
+- ceph-csi
+- qemu_full
+
+  :white_check_mark: 11 packages built:
+
+- fio
+- kdiskmark
+- libnbd
+- nbdkit
+- ocamlPackages.nbd
+- ocamlPackages_latest.nbd
+- poke
+- python313Packages.libnbd
+- python314Packages.libnbd
+- virtnbdbackup
+- xfstests
