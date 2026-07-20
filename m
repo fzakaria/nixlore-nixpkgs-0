@@ -1,29 +1,24 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-rs: 0.14.4 -> 0.15.3
-Date: Mon, 20 Jul 2026 17:37:29 +0000
-Message-ID: <534714.rc3616285523@nixpkgs.nixlore.dev>
-In-Reply-To: <534714.rc3612840266@nixpkgs.nixlore.dev>
-References: <534714@nixpkgs.nixlore.dev> <534714.rc3612840266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
+Date: Mon, 20 Jul 2026 18:33:41 +0000
+Message-ID: <534884.rc3616653860@nixpkgs.nixlore.dev>
+In-Reply-To: <534884.rc3543297261@nixpkgs.nixlore.dev>
+References: <534884@nixpkgs.nixlore.dev> <534884.rc3543297261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534714#discussion_r3616285523
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#discussion_r3616653860
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-> @@ -126,7 +161,43 @@ let
-> [...]
-> +    "png"
-> +    "rtp"
-> +    "rtsp"
-> +    "tracers"
-> +    "videofx"
-> +    "webp"
-> +    "webrtc"
-> +  ];
+> diff --git a/pkgs/by-name/gi/github-copilot-cli/update.sh b/pkgs/by-name/gi/github-copilot-cli/update.sh
+> @@ -0,0 +1,26 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p bash nix-update common-updater-scripts nix jq
 
-gstrsflv is a special case handled in the if below. Some parts of gst-plugins-rs call it flavors, some call it flv/rsflv.
+I think this is a bad argument:
 
-validate apparently is an internal plugin not intended for external use, as far as I can tell, so I excluded it.
+- Following the lead of other scripts without understanding why they do it is [cargo cult programming](https://en.wikipedia.org/wiki/Cargo_cult_programming).  Either those scripts are actually using `nix-update` and/or `bash`, in which case it's sensible to have them as a dependency, or they're not, in which case the logic of including it because other scripts do is entirely circular.
+
+- `grep` and `sed` might indeed be included by default in the GitHub Actions runner, but that same logic applies to `jq`.  And a key part of the point of Nix is that we know exactly what we're running and we're not dependent on the environment we're running in.
