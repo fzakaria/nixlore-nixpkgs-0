@@ -1,70 +1,70 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vigra: don't depends on Python by default
-Date: Mon, 20 Jul 2026 17:00:47 +0000
-Message-ID: <543907.patch.7753dab1cac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] vigra: add passthru.doc
+Date: Mon, 20 Jul 2026 17:00:48 +0000
+Message-ID: <543907.patch.b8b56187d2fb@nixpkgs.nixlore.dev>
 In-Reply-To: <543907@nixpkgs.nixlore.dev>
 References: <543907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543907/commits/7753dab1cac1d9b2c4edc52c742193cd035bcd60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543907/commits/b8b56187d2fbed7fe6c4b081190de9634304a55c
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vigra/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/by-name/vi/vigra/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
 diff --git a/pkgs/by-name/vi/vigra/package.nix b/pkgs/by-name/vi/vigra/package.nix
-index 9b06562c1485..dc8a1bc896a5 100644
+index dc8a1bc896a5..b893097004b4 100644
 --- a/pkgs/by-name/vi/vigra/package.nix
 +++ b/pkgs/by-name/vi/vigra/package.nix
-@@ -17,9 +17,6 @@
-   nix-update,
- }:
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   boost,
+   cmake,
++  doxygen,
+   fftw,
+   fftwSinglePrec,
+   hdf5,
+@@ -79,10 +80,39 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
--let
--  python = python3.withPackages (py: with py; [ numpy ]);
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vigra";
-   version = "1.12.3";
-@@ -49,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libpng
-     libtiff
-     openexr
--    python
-   ];
- 
-   postPatch = ''
-@@ -59,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     "-DWITH_OPENEXR=1"
--    "-DVIGRANUMPY_INSTALL_DIR=${placeholder "out"}/${python.sitePackages}"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.system == "x86_64-linux") [
-     "-DCMAKE_CXX_FLAGS=-fPIC"
-@@ -68,6 +63,21 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    mkdir -p "$out/bin"
-+    # vigra builds vigra-config unconditionally,
-+    # but somehow won't install vigra-config without the presence of Python3 and NumPy at build time.
-+    # Let's install it manually as needed.
-+    if [[ ! -e "''$out/bin/vigra-config" ]] && [[ ! -e "''${!outputDev}/bin/vigra-config" ]]; then
-+      install -m755 bin/vigra-config "$out/bin/vigra-config"
-+    fi
-+  '';
-+
-+  preFixup = ''
-+    moveToOutput bin/vigra-config "''${!outputDev}"
-+    patchShebangs --build "''${!outputDev}/bin/vigra-config"
-+  '';
-+
    passthru = {
++    doc =
++      (finalAttrs.overrideAttrs (
++        finalAttrs: previousAttrs: {
++          outputs = [
++            "out"
++            "doc"
++          ];
++          cmakeFlags = [
++            (lib.cmakeBool "BUILD_DOCS" true)
++            (lib.cmakeBool "CMAKE_SKIP_INSTALL_ALL_DEPENDENCY" true)
++          ];
++          postPatch = previousAttrs.postPatch or "" + ''
++            substituteInPlace src/impex/CMakeLists.txt \
++              --replace-fail "INSTALL(TARGETS vigraimpex" "INSTALL(TARGETS vigraimpex OPTIONAL"
++          '';
++          nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [
++            doxygen
++            python3
++          ];
++          buildInputs = [
++            python3
++          ];
++          buildFlags = [
++            "doc"
++          ];
++          passthru = removeAttrs previousAttrs.passthru [ "doc" ];
++        }
++      )).doc;
      tests = {
        check = finalAttrs.overrideAttrs (previousAttrs: {
+         doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+       });
++      inherit (finalAttrs.passthru) doc;
+     };
+     updateScript = writeShellScript "update-vigra" ''
+       latestVersion=$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --fail --silent https://api.github.com/repos/ukoethe/vigra/releases/latest | ${lib.getExe jq} --raw-output .tag_name | sed -E 's/Version-([0-9]+)-([0-9]+)-([0-9]+)/\1.\2.\3/')
