@@ -1,39 +1,28 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.5.5 -> 3.5.6
-Date: Mon, 20 Jul 2026 18:15:35 +0000
-Message-ID: <543926.patch.130a91aba6ce@nixpkgs.nixlore.dev>
-In-Reply-To: <543926@nixpkgs.nixlore.dev>
-References: <543926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bbot: 2.7.2 -> 2.8.6
+Date: Mon, 20 Jul 2026 18:18:09 +0000
+Message-ID: <543876.c5025653860@nixpkgs.nixlore.dev>
+In-Reply-To: <543876@nixpkgs.nixlore.dev>
+References: <543876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543926/commits/130a91aba6ce4631307662b0c80cc4ce15145ab0
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543876#issuecomment-5025653860
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bug-fix release with a security fix for ACL evaluation.
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.5.6
-https://lists.nic.cz/hyperkitty/list/knot-dns-users@lists.nic.cz/thread/ONBP3THCXE2QJBOHLM7U2OUR6BIHML7J/
----
- pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index 76486a655421..c3c7743e0aa2 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "knot-dns";
--  version = "3.5.5";
-+  version = "3.5.6";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${finalAttrs.version}.tar.xz";
--    sha256 = "38502c1472247c955aa3329bb5722e61ca765b833e3497d71f891ebf8e77fa04";
-+    sha256 = "8e2dde44c97f8a63ec5e6c11db26099acd5341286af5b6be900b62ccade68898";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543876`
+Commit: `a6be8090117f1c8fbc96e8e0f4a64981691ef837`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bbot
+- bbot.dist
