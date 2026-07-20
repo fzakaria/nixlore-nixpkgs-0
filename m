@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rucio: 40.4.1 -> 41.1.0
-Date: Mon, 20 Jul 2026 13:15:14 +0000
-Message-ID: <543849.patch.ee9b97cb844b@nixpkgs.nixlore.dev>
-In-Reply-To: <543849@nixpkgs.nixlore.dev>
-References: <543849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ld64: fix undefined behavior in fixup iterators
+Date: Mon, 20 Jul 2026 13:16:40 +0000
+Message-ID: <543790.c5022670426@nixpkgs.nixlore.dev>
+In-Reply-To: <543790@nixpkgs.nixlore.dev>
+References: <543790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543849/commits/ee9b97cb844b19f80ce7dfdc81f2b521a0dcabde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543790#issuecomment-5022670426
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rucio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a bit frustrating. I actually fixed this issue in my original PR for https://github.com/NixOS/nixpkgs/pull/307880, but since it was only triggering when ld64 was built with LTO, I dropped the patch in response to feedback. 😓
 
-diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
-index 738acb2de7cd..08bf530cb291 100644
---- a/pkgs/development/python-modules/rucio/default.nix
-+++ b/pkgs/development/python-modules/rucio/default.nix
-@@ -40,13 +40,13 @@
- }:
- 
- let
--  version = "40.4.1";
-+  version = "41.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "rucio";
-     repo = "rucio";
-     tag = version;
--    hash = "sha256-0o4rJbl4GOH0M0sWkNtDqKJgdgrQyCLihao99RVIXqs=";
-+    hash = "sha256-7iIMow3PBwz7WoWRWVxu+pqkAqWPr1jSdnd0JZFy4t4=";
-   };
- in
- buildPythonPackage {
+(There are also unaligned pointer access in several places, which is UB, but those have been an issue … yet.)
+
+Does this also fix the issue with enabling `libcxxhardeningfast` (see https://github.com/NixOS/nixpkgs/pull/536365)? An easy test for that is removing the hardening disable and trying to build Glib. If the issue still exists, the linker should crash during the build.
