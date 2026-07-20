@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiohttp: 3.14.1 -> 3.14.2
-Date: Mon, 20 Jul 2026 20:03:16 +0000
-Message-ID: <543964.closed.1784577796@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 20:03:18 +0000
+Message-ID: <543964.reopened.1784577798@nixpkgs.nixlore.dev>
 In-Reply-To: <543964@nixpkgs.nixlore.dev>
 References: <543964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
