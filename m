@@ -1,29 +1,51 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
-Date: Mon, 20 Jul 2026 12:40:12 +0000
-Message-ID: <543561.r4731709066@nixpkgs.nixlore.dev>
-In-Reply-To: <543561@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.grip: migrate to pyproject
+Date: Mon, 20 Jul 2026 12:40:56 +0000
+Message-ID: <543835.c5022331856@nixpkgs.nixlore.dev>
+In-Reply-To: <543835@nixpkgs.nixlore.dev>
+References: <543835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#pullrequestreview-4731709066
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543835#issuecomment-5022331856
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-Thanks for your work on this!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-It took a while to review the full diff and test everything, but I think I have a good handle on the changes now. :)
+Command: `nixpkgs-review pr 543835`
+Commit: [`624bfc3588eb246352778fd16a30ff037c919a2f`](https://github.com/NixOS/nixpkgs/commit/624bfc3588eb246352778fd16a30ff037c919a2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/624bfc3588eb246352778fd16a30ff037c919a2f..pull/543835/head))
+Merge: [`dfccca3972f33d43387f4b1f010a6a2748c70c16`](https://github.com/NixOS/nixpkgs/commit/dfccca3972f33d43387f4b1f010a6a2748c70c16)
 
-The only thing that's currently blocking imo is `nixosTests.gnome-extensions` failing. This line seems to be a culprit, at least for me locally (it's probably racy):
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/29742727212/attempts/1
 
-https://github.com/NixOS/nixpkgs/blob/843cc709e90f5803e561b69a785ce14700af8fff/nixos/tests/gnome-extensions.nix#L149
+---
+### `x86_64-linux`
 
-The first condition never fires because `getState(extension)` returns something like `"  State: ACTIVATING\n"` (see the regex), so we never actually wait if the status is `ACTIVATING`. Changing this condition to `"ACTIVATING" in getState(extension)` fixes a few subtests for me.
+  :white_check_mark: 2 packages built:
 
-But then there's also `system-monitor-next` failing to activate, which also causes `nixosTests.gnome-extensions` to fail (see my review comment on that for details).
+- python313Packages.grip
+- python314Packages.grip
 
-FYI, someone also mentioned in https://github.com/NixOS/nixpkgs/pull/531963#issuecomment-5006920871 that `gnomeExtensions.user-themes-x` is currently broken at runtime. In case that's a regression, it would be great to fix that as well.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.grip
+- python314Packages.grip
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.grip
+- python314Packages.grip
