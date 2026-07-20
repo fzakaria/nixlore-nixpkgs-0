@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reframe: 1.18.0 -> 1.19.0
-Date: Mon, 20 Jul 2026 23:11:36 +0000
-Message-ID: <544005.patch.473c88afdcbd@nixpkgs.nixlore.dev>
-In-Reply-To: <544005@nixpkgs.nixlore.dev>
-References: <544005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi-ffmpeg-codecs: update from vivaldi 8.1.4087.48 update-ffmpeg
+Date: Mon, 20 Jul 2026 23:13:42 +0000
+Message-ID: <543995.c5028156782@nixpkgs.nixlore.dev>
+In-Reply-To: <543995@nixpkgs.nixlore.dev>
+References: <543995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544005/commits/473c88afdcbd6197526f40cd7a775c4bd26f61ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543995#issuecomment-5028156782
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reframe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reframe/package.nix b/pkgs/by-name/re/reframe/package.nix
-index 2269454b9d5f..72050b356e07 100644
---- a/pkgs/by-name/re/reframe/package.nix
-+++ b/pkgs/by-name/re/reframe/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "reframe";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlynxZhou";
-     repo = "reframe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DXWW1QXgHnfsnH6O3qnVZoioIn+UOePNy1ZPNzVK1ks=";
-+    hash = "sha256-WbF52bXRYKj3q4SqTrICrZgWKFg+YnJt0hXjz4S6aRo=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543995 --checkout commit`
+Commit: `934fb091968f94135fd1464075c3fc1adb5aa9a1`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- exodus
+
+  :white_check_mark: 3 packages built:
+
+- edhm-ui
+- nextcloud-talk-desktop
+- vivaldi-ffmpeg-codecs
