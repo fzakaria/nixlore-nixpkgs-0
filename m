@@ -1,42 +1,59 @@
-From: "Haakon Meihack" <haakon.meihack@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfx: 1.4 -> 1.5.1
-Date: Mon, 20 Jul 2026 18:48:23 +0000
-Message-ID: <543939.patch.c1f5530a1c32@nixpkgs.nixlore.dev>
-In-Reply-To: <543939@nixpkgs.nixlore.dev>
-References: <543939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.android-backup: migrate to pyproject, use tag
+Date: Mon, 20 Jul 2026 18:49:08 +0000
+Message-ID: <543930.c5025954119@nixpkgs.nixlore.dev>
+In-Reply-To: <543930@nixpkgs.nixlore.dev>
+References: <543930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543939/commits/c1f5530a1c325f21e786e7c562b249af0300c4d4
-X-GitHub-Login: programmerHaaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930#issuecomment-5025954119
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See
-https://github.com/AcademySoftwareFoundation/openfx/releases#release-OFX_Release_1.5.1
-for release notes
----
- pkgs/by-name/op/openfx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openfx/package.nix b/pkgs/by-name/op/openfx/package.nix
-index 16aab8c28382..286f2adee795 100644
---- a/pkgs/by-name/op/openfx/package.nix
-+++ b/pkgs/by-name/op/openfx/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation {
-   pname = "openfx";
--  version = "1.4";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openfx";
--    rev = "OFX_Release_1_4_TAG";
--    sha256 = "0k9ggzr6bisn77mipjfvawg3mv4bz50b63v8f7w1jhldi1sfy548";
-+    rev = "OFX_Release_1.5.1";
-+    hash = "sha256-qiY5klmGDiU9cqjfNdFsCcNqSBwV0dVZB2ZIsElRBD4=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 543930`
+Commit: [`22452819f22889aa980df01f18917c6b5f0cb058`](https://github.com/NixOS/nixpkgs/commit/22452819f22889aa980df01f18917c6b5f0cb058) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22452819f22889aa980df01f18917c6b5f0cb058..pull/543930/head))
+Merge: [`2272f3d3707b9f3bf83cc1dcf693f7359b9a08c0`](https://github.com/NixOS/nixpkgs/commit/2272f3d3707b9f3bf83cc1dcf693f7359b9a08c0)
+
+Triggered by @bepz (862532)
+Logs: https://github.com/bepz/nixpkgs-review-gha/actions/runs/29769064526/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 6 packages built:
+
+- home-assistant-custom-components.xiaomi_miot
+- python313Packages.android-backup
+- python313Packages.python-miio
+- python314Packages.android-backup
+- python314Packages.python-miio
+- tests.home-assistant-components.xiaomi_miio
+
+---
+### `aarch64-linux`
+:white_check_mark: 6 packages built:
+
+- home-assistant-custom-components.xiaomi_miot
+- python313Packages.android-backup
+- python313Packages.python-miio
+- python314Packages.android-backup
+- python314Packages.python-miio
+- tests.home-assistant-components.xiaomi_miio
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- python313Packages.android-backup
+- python313Packages.python-miio
+- python314Packages.android-backup
+- python314Packages.python-miio
