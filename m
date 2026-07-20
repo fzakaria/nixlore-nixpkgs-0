@@ -1,15 +1,17 @@
-From: "ItzEmoji" <ItzEmoji@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] aeroflare: init at 1.11.0
-Date: Mon, 20 Jul 2026 07:38:31 +0000
-Message-ID: <543567.c5019859796@nixpkgs.nixlore.dev>
-In-Reply-To: <543567@nixpkgs.nixlore.dev>
-References: <543567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtractor: 1.6.1 -> 1.6.2
+Date: Mon, 20 Jul 2026 14:16:45 +0000
+Message-ID: <543560.r4735746335@nixpkgs.nixlore.dev>
+In-Reply-To: <543560@nixpkgs.nixlore.dev>
+References: <543560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543567#issuecomment-5019859796
-X-GitHub-Login: ItzEmoji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543560#pullrequestreview-4735746335
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, give me some time.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
