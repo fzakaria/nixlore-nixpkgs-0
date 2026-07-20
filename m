@@ -1,19 +1,26 @@
-From: "silicalet" <silicalet@users.noreply.github.com>
+From: "enjeck" <enjeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-verge-rev: 2.5.1 -> 2.5.2
+Subject: [PATCH 00/13] doc: apply styleguide to the Haskell languages-frameworks section
 Date: Mon, 20 Jul 2026 03:13:11 +0000
-Message-ID: <543686@nixpkgs.nixlore.dev>
+Message-ID: <543687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543686
-X-GitHub-Login: silicalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687
+X-GitHub-Login: enjeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Brings `doc/languages-frameworks/haskell.section.md` in line with the [Nixpkgs styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md). The styleguide demands: "Start with the minimal working code. Progressive disclosure. Introduce concepts only when needed."
+
 ## Things done
+- Replace all first-person "we/our/us" and active, imperative voice
+- Condense verbose prose into short, direct sentences across the file
+- Sentence-case headings
+- Replace smart quotes and cut filler
+-
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -21,7 +28,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -43,5 +50,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543686
-base-commit: 3035ece35cb85e8c4b9a8d5d71408c4dc6b0b17b
+GitHub: https://github.com/NixOS/nixpkgs/pull/543687
+base-commit: e013e5eff0ac901bac2e9c85d860bcc3ae53fd31
