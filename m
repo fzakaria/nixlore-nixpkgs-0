@@ -1,19 +1,15 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libressl: Actually utilize custom CA store
-Date: Mon, 20 Jul 2026 16:58:24 +0000
-Message-ID: <540702.r4737085797@nixpkgs.nixlore.dev>
-In-Reply-To: <540702@nixpkgs.nixlore.dev>
-References: <540702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tt-perf-report: 1.2.4 -> 1.5.0
+Date: Mon, 20 Jul 2026 18:24:17 +0000
+Message-ID: <540567.r4737790933@nixpkgs.nixlore.dev>
+In-Reply-To: <540567@nixpkgs.nixlore.dev>
+References: <540567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540702#pullrequestreview-4737085797
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540567#pullrequestreview-4737790933
+X-GitHub-Login: mert-kurttutan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It looks good to me, I verified that it builds on x86-64 Linux. I am slightly worried that this may break Darwin, because similar changes have broken Darwin on the past, but I don’t use it myself and I don’t have access to a machine to test with, so I think we have to rely on a Darwin user to report it in case it breaks.
-
-Reviewed-by: ruuda <ruuda@users.noreply.github.com>
+Will have to wait for ttnn-visualizer update since this is mainly used by ttnn-visualizer and it requires strictly this version
