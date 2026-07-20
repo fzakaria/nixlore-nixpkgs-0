@@ -1,44 +1,49 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "har7an" <har7an@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.39 -> 4.40
-Date: Mon, 20 Jul 2026 09:48:40 +0000
-Message-ID: <543765.c5020904876@nixpkgs.nixlore.dev>
-In-Reply-To: <543765@nixpkgs.nixlore.dev>
-References: <543765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] docs: Mention more shell functions in `stdenv`
+Date: Mon, 20 Jul 2026 09:50:09 +0000
+Message-ID: <543787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543765#issuecomment-5020904876
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787
+X-GitHub-Login: har7an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+which were previously defined but undocumented outside of `setup.sh` itself. Add back-references from the shell functions to the rendered upstream docs so anyone finding these from bash sources can enjoy a prettier and more integrated learning experience.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+## Things done
 
-Command: `nixpkgs-review pr 543765`
-Commit: [`b25ef89f47ccc3e73239a0aaff90d3e377a00869`](https://github.com/NixOS/nixpkgs/commit/b25ef89f47ccc3e73239a0aaff90d3e377a00869) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b25ef89f47ccc3e73239a0aaff90d3e377a00869..pull/543765/head))
-Merge: [`8337b789339db0513ee741de89f88e58ea3e2ea4`](https://github.com/NixOS/nixpkgs/commit/8337b789339db0513ee741de89f88e58ea3e2ea4)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29732255789/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seaweedfs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- seaweedfs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- seaweedfs
+GitHub: https://github.com/NixOS/nixpkgs/pull/543787
+base-commit: 7703e44f1cebdf64bcfbb8fc46e98e7c8c94bbd3
