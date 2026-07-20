@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtractor: 1.6.1 -> 1.6.2
-Date: Mon, 20 Jul 2026 14:22:34 +0000
-Message-ID: <543560.merged.1784557354@nixpkgs.nixlore.dev>
-In-Reply-To: <543560@nixpkgs.nixlore.dev>
-References: <543560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: 2.52.0 -> 2.52.1
+Date: Mon, 20 Jul 2026 15:48:20 +0000
+Message-ID: <543557.c5024200977@nixpkgs.nixlore.dev>
+In-Reply-To: <543557@nixpkgs.nixlore.dev>
+References: <543557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543560
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543557#issuecomment-5024200977
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 041c37817d440b4651e96a9cf86f10822a1e29cb.
+@NixOS/nixpkgs-merge-bot merge
