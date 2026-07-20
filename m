@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nil-vr" <nil-vr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.cx-freeze_8.3.0_=E2=86=92_8?= =?utf-8?q?.4.1?=
-Date: Thu, 09 Jul 2026 06:11:14 +0000
-Message-ID: <459800.closed.1783577474@nixpkgs.nixlore.dev>
-In-Reply-To: <459800@nixpkgs.nixlore.dev>
-References: <459800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Mon, 20 Jul 2026 05:00:12 +0000
+Message-ID: <459868.c5018937353@nixpkgs.nixlore.dev>
+In-Reply-To: <459868@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459800
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#issuecomment-5018937353
+X-GitHub-Login: nil-vr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+opencvsharp needs to be updated to 4.13 to work with 26.05 and unstable.
+
+This opencvsharp derivation doesn't build if your opencv has cuda enabled. I needed to add `cudaPackages.cuda_cudart` and `cudaPackages.cuda_nvcc`. I don't know why it's like that or if there's a standard way that opencv binding packages are supposed to inherit these dependencies.
