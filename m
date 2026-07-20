@@ -1,49 +1,54 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.{RFIF,gridmicrotex}: fix build
-Date: Mon, 20 Jul 2026 21:25:34 +0000
-Message-ID: <543978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.{RFIF,gridmicrotex}: fix build
+Date: Mon, 20 Jul 2026 21:25:35 +0000
+Message-ID: <543978.patch.6afb306f04b4@nixpkgs.nixlore.dev>
+In-Reply-To: <543978@nixpkgs.nixlore.dev>
+References: <543978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543978/commits/6afb306f04b41dd767377a5b5d4f63c75e457ef8
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting https://github.com/NixOS/nixpkgs/pull/539315
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543978
-base-commit: c0f9bcbffcc3bfe98127e4a075d7b9f83235c9ab
+ pkgs/development/r-modules/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 91c6ece57b21..f25cf6df557e 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -441,6 +441,7 @@ let
+     RAppArmor = [ pkgs.pkg-config ];
+     RCurl = [ pkgs.curl ]; # for curl-config
+     RDieHarder = [ pkgs.gsl ]; # for gsl-config
++    RFIF = [ pkgs.pkg-config ];
+     RGtk2 = [ pkgs.pkg-config ];
+     RJMCMCNucleosomes = [ pkgs.gsl ]; # for gsl-config
+     RKHSMetaMod = [ pkgs.gsl ]; # for gsl-config via RcppGSL
+@@ -670,6 +671,7 @@ let
+     ];
+     git2r = [ pkgs.pkg-config ];
+     glpkAPI = [ pkgs.glpk ]; # detects prefix from glpsol binary
++    gridmicrotex = [ pkgs.pkg-config ];
+     gsl = [ pkgs.gsl ]; # for gsl-config
+     gslnls = [ pkgs.gsl ]; # for gsl-config
+     h3o = with pkgs; [
+@@ -1019,6 +1021,7 @@ let
+       freetype
+     ];
+     RAppArmor = lib.optionals stdenv.hostPlatform.isLinux [ pkgs.libapparmor ];
++    RFIF = [ pkgs.fftw ];
+     RGtk2 = [ pkgs.gtk2 ];
+     RITCH = [ pkgs.zlib ];
+     RKHSMetaMod = [ pkgs.gsl ];
+@@ -1278,6 +1281,7 @@ let
+     gpg = [ pkgs.gpgme ];
+     gpuMagic = [ pkgs.ocl-icd ];
+     gridGraphics = [ pkgs.which ];
++    gridmicrotex = [ pkgs.freetype ];
+     h5vc = with pkgs; [
+       zlib
+       bzip2
