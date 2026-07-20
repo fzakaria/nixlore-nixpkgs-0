@@ -1,15 +1,15 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
-Date: Mon, 20 Jul 2026 12:47:48 +0000
-Message-ID: <539709.r4734837494@nixpkgs.nixlore.dev>
-In-Reply-To: <539709@nixpkgs.nixlore.dev>
-References: <539709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.48.0 -> 5.49.0
+Date: Mon, 20 Jul 2026 13:35:00 +0000
+Message-ID: <539590.c5022850123@nixpkgs.nixlore.dev>
+In-Reply-To: <539590@nixpkgs.nixlore.dev>
+References: <539590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#pullrequestreview-4734837494
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539590#issuecomment-5022850123
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge
