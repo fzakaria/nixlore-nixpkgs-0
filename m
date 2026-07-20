@@ -1,21 +1,15 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomuks-desktop: init at 26.07
-Date: Mon, 20 Jul 2026 20:06:15 +0000
-Message-ID: <543940.r4738568790@nixpkgs.nixlore.dev>
-In-Reply-To: <543940@nixpkgs.nixlore.dev>
-References: <543940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
+Date: Mon, 20 Jul 2026 20:06:31 +0000
+Message-ID: <543611.c5026760100@nixpkgs.nixlore.dev>
+In-Reply-To: <543611@nixpkgs.nixlore.dev>
+References: <543611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940#pullrequestreview-4738568790
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5026760100
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't know if my review is worth anything given that I'm a co-author (although @thetayloredman did 99% of the job), but everything works as expected on NixOS (OP is on Debian).
-
-For context, this is heavily based off the `kando` package of @TomaSajt.
-
-Reviewed-by: xaltsc <xaltsc@users.noreply.github.com>
+I think it's been like that. `gamemoded -s` says it's active. The processes show that it is trying to load in the library. Not sure why there's an error message coming back saying it's unsuccessful.
