@@ -1,15 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lint-staged: 17.0.8 -> 17.1.0
-Date: Mon, 20 Jul 2026 07:51:35 +0000
-Message-ID: <543243.merged.1784533895@nixpkgs.nixlore.dev>
-In-Reply-To: <543243@nixpkgs.nixlore.dev>
-References: <543243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-mig-parted: 0.14.3 -> 0.14.4
+Date: Mon, 20 Jul 2026 09:29:39 +0000
+Message-ID: <543113.r4733702536@nixpkgs.nixlore.dev>
+In-Reply-To: <543113@nixpkgs.nixlore.dev>
+References: <543113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543243
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543113#pullrequestreview-4733702536
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8f7804e931d6ed86ab31fa3b448e122c33f3993.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jherland <jherland@users.noreply.github.com>
