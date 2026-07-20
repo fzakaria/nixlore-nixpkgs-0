@@ -1,59 +1,82 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brotab: fix by using Python 3.13
-Date: Mon, 20 Jul 2026 11:07:58 +0000
-Message-ID: <543816.patch.422b402a1885@nixpkgs.nixlore.dev>
-In-Reply-To: <543816@nixpkgs.nixlore.dev>
-References: <543816@nixpkgs.nixlore.dev>
+Subject: Build failure: trurl
+Date: Mon, 20 Jul 2026 11:08:57 +0000
+Message-ID: <543817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543816/commits/422b402a188557869df841b4c3af65081aa7e660
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543817
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brotab/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/br/brotab/package.nix b/pkgs/by-name/br/brotab/package.nix
-index 5d72cf7c057a..10c698ecef3e 100644
---- a/pkgs/by-name/br/brotab/package.nix
-+++ b/pkgs/by-name/br/brotab/package.nix
-@@ -1,10 +1,11 @@
- {
-   lib,
-   fetchFromGitHub,
--  python3Packages,
-+  # https://github.com/balta2ar/brotab/issues/138
-+  python313Packages,
- }:
- 
--python3Packages.buildPythonApplication (finalAttrs: {
-+python313Packages.buildPythonApplication (finalAttrs: {
-   pname = "brotab";
-   version = "1.5.0";
-   pyproject = true;
-@@ -16,11 +17,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-Pv5tEDL11brc/n3TuFcad9kTr7Jb/Bt7JFb29HuX/28=";
-   };
- 
--  build-system = with python3Packages; [
-+  build-system = with python313Packages; [
-     setuptools
-   ];
- 
--  dependencies = with python3Packages; [
-+  dependencies = with python313Packages; [
-     flask
-     psutil
-     requests
-@@ -50,7 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  nativeCheckInputs = with python3Packages; [
-+  nativeCheckInputs = with python313Packages; [
-     pytestCheckHook
-   ];
- 
+- Stable (26.05)
+
+### Steps to reproduce
+
+`nix-build -A trurl`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/338217171
+
+### Relevant log output
+
+```console
+34: failed	--url 'https://example.com/#%2e%61%13%Fa'
+--- stdout --- 
+expected:
+'https://example.com/#.a%13%fa\n'
+got:
+'https://example.com/#.a%13%FA\n'
+--- stderr --- 
+expected:
+''
+got:
+''
+--- returncode --- 
+expected:
+0
+got:
+0
+```
+
+### Additional context
+
+Seems to be failing on master too: https://hydra.nixos.org/build/337070385
+
+### System metadata
+
+not on pc right now
+
+### Notify maintainers
+
+@christoph-heiss
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/543817
