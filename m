@@ -1,47 +1,26 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Merge coq-modules and rocq-modules derivations
-Date: Mon, 20 Jul 2026 22:37:36 +0000
-Message-ID: <541797.c5027944383@nixpkgs.nixlore.dev>
-In-Reply-To: <541797@nixpkgs.nixlore.dev>
-References: <541797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: skip flakey test
+Date: Mon, 20 Jul 2026 23:30:33 +0000
+Message-ID: <542047.c5028292318@nixpkgs.nixlore.dev>
+In-Reply-To: <542047@nixpkgs.nixlore.dev>
+References: <542047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797#issuecomment-5027944383
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542047#issuecomment-5028292318
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are down to two direct failures.
+> Yeah this is a big build, that's probably pushing the limits of your system. I've actually started monitoring it a bit more closely because if it gets much bigger we may have issues in hydra on the default sizing. Out of curiosity how long does it take you to build this? :)
 
-The actual error log from Equations is this one:
+As I said in my previous comment, it takes 3 hours and 10 minutes for me on Aarch64. It takes only 40 minutes on x86_64 (AMD 7940HS, 16 cores @ 5.26 GHz, 64 GiB RAM).
 
-```
-error: builder for '/nix/store/851cd82xfnh0gwmij5phryv7xcys87n5-coq9.1-equations-1.3.1+9.1.drv' failed with exit code 1;
-       last 23 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/rnbiy6db8r36q6k4ycsap9k2926kfc3d-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > Warning: Cache directories could not be created: Permission denied; disabling
-       > cache
-       > Hint: Make sure the directory /homeless-shelter/.cache/dune/db/temp can be
-       > created
-       > File "theories/dune", line 8, characters 11-17:
-       > 8 |  (theories Stdlib))
-       >                ^^^^^^
-       > Theory "Stdlib" has not been found.
-       > -> required by theory Equations in theories/dune:3
-       > -> required by _build/default/theories/CoreTactics.glob
-       > -> required by
-       >    _build/install/default/lib/coq/user-contrib/Equations/CoreTactics.glob
-       > -> required by _build/default/rocq-equations.install
-       > -> required by alias install
-       >
-       For full logs, run:
-        nix log /nix/store/851cd82xfnh0gwmij5phryv7xcys87n5-coq9.1-equations-1.3.1+9.1.drv
-```
+Given that (for now) it still reliably builds for me without `topology::test::reload::topology_reload_reuses_removed_enrichment_table_source_key`, can we skip that with the same logic we used for skipping `topology::test::reload::topology_reload_preserves_enrichment_table_state`? I can send you a PR if you would like.
+
+Incidentally, I did briefly look into why the build is so slow - I think it's because the vast majority of Vector fits into a single package, which cargo builds single-threaded. If the sinks and sources were all broken into their own packages, that would allow more parallelism in the build steps and hopefully reduce the size of each object file. Here are graphs of the CPU and memory usage during a build on Aarch64:
+
+https://github.com/user-attachments/assets/8e29cc2f-5253-4955-823e-8884ae04a7e5
+https://github.com/user-attachments/assets/032d22ac-3635-4b19-bbc9-e21bc5ae4c8a
+
+As you can see, about half the build time is spent single-threaded, and the massive swap usage only really happens during the very end of the build phase (final linking?) and the test phase (Maybe test parallelism needs to be turned down?).
