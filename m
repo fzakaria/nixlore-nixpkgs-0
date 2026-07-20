@@ -1,33 +1,28 @@
 From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
-Date: Mon, 20 Jul 2026 12:20:23 +0000
-Message-ID: <539709.rc3614209326@nixpkgs.nixlore.dev>
-In-Reply-To: <539709.patch.43dc04bfad5e@nixpkgs.nixlore.dev>
-References: <539709@nixpkgs.nixlore.dev> <539709.patch.43dc04bfad5e@nixpkgs.nixlore.dev>
+Date: Mon, 20 Jul 2026 12:24:29 +0000
+Message-ID: <539709.rc3614233055@nixpkgs.nixlore.dev>
+In-Reply-To: <539709.patch.c220c8709b9f@nixpkgs.nixlore.dev>
+References: <539709@nixpkgs.nixlore.dev> <539709.patch.c220c8709b9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#discussion_r3614209326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#discussion_r3614233055
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ancient/package.nix b/pkgs/by-name/an/ancient/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/oc/ocp/package.nix b/pkgs/by-name/oc/ocp/package.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +    pkg-config
-> +    autoconf-archive
-> +  ];
+> +    patchShebangs --build playsndh/psgplay-git/script/tos
+> +  '';
 > +
 > +  meta = {
-> +    description = "Modern decompressor for old data compression formats";
+> +    description = "Text-based music file player";
 > +    longDescription = ''
-> +      This is a collection of decompression routines for old formats popular in the Amiga, Atari computers and some other systems from 80's and 90's as well as some that are currently used which were used in a some specific way in these old systems.
+> +      Open Cubic Player plays and visualizes various tracked music formats (Amiga modules, S3M, IT), chiptunes and other formats related to the demoscene.
+> +      Visual output can be done through nCurses, Linux console (VCSA + FrameBuffer) or SDL.
 
-```
-Collection of decompression routines for old formats 
-popular in the Amiga, Atari, and some other systems from
-the 80's and 90's, as well as some that are currently
-used which were used in some specific way in these old systems.
-```
-Newlines and some grammar things
+Add some newlines here, too. 
+On search.nixos.org newlines are ignored, but having them makes it a lot easier to read the longDescription
