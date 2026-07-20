@@ -1,31 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/62] staging-next-26.05 iteration 3 - 2026-07-20
-Date: Mon, 20 Jul 2026 18:52:43 +0000
-Message-ID: <543944@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/62] libffiReal: 3.5.2 -> 3.6.0
+Date: Mon, 20 Jul 2026 18:52:44 +0000
+Message-ID: <543944.patch.e47f2d529c2e@nixpkgs.nixlore.dev>
+In-Reply-To: <543944@nixpkgs.nixlore.dev>
+References: <543944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543944/commits/e47f2d529c2e20b95114b0bebe05b50652af0d3a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/darwin-tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-26.05-small/tested#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-26.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-26.05: https://github.com/NixOS/nixpkgs/pull/538950
-
-##### Important breakages
-_nothing so far :-)_
-
+(cherry picked from commit 559ec51b02722903e0c8ac6560c9896a7c9a94ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543944
-base-commit: 8623c4c20aa4ca2f5fb81510d2944066c3fb0d96
+ pkgs/by-name/li/libffiReal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
+index 0869a82c1d16..8b91df2f4ebf 100644
+--- a/pkgs/by-name/li/libffiReal/package.nix
++++ b/pkgs/by-name/li/libffiReal/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libffi";
+-  version = "3.5.2";
++  version = "3.6.0";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-86MIKiOzfCk6T80QUxR7Nx8v+R+n6hsqUuM1Z2usgtw=";
++    hash = "sha256-Mf8f4y3q6/uziHJ/Mmd7slS/KkE4LFFGTAsYN8numCg=";
+   };
+ 
+   # Note: this package is used for bootstrapping fetchurl, and thus
