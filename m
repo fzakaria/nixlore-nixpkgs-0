@@ -1,15 +1,15 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visual-paradigm-ce: 18.1.20260623 -> 18.1.20260628
-Date: Mon, 20 Jul 2026 12:47:02 +0000
-Message-ID: <543833.c5022390754@nixpkgs.nixlore.dev>
-In-Reply-To: <543833@nixpkgs.nixlore.dev>
-References: <543833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss_4: remove adamjhf from maintainers
+Date: Mon, 20 Jul 2026 12:48:52 +0000
+Message-ID: <543708.merged.1784551732@nixpkgs.nixlore.dev>
+In-Reply-To: <543708@nixpkgs.nixlore.dev>
+References: <543708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543833#issuecomment-5022390754
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543708
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9580c26481e6ee40f2ee2589d2daf1bcc65f7401.
