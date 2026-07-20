@@ -1,15 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.9.0_=E2=86=92_1.9.1?=
-Date: Mon, 20 Jul 2026 08:35:36 +0000
-Message-ID: <543311.merged.1784536536@nixpkgs.nixlore.dev>
-In-Reply-To: <543311@nixpkgs.nixlore.dev>
-References: <543311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Mon, 20 Jul 2026 08:38:34 +0000
+Message-ID: <543446.rc3612959656@nixpkgs.nixlore.dev>
+In-Reply-To: <543446.patch.885c272a438a@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev> <543446.patch.885c272a438a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543311
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#discussion_r3612959656
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94f12be79cb7f961726a0157b4168bc722befeac.
+> diff --git a/nixos/modules/programs/nushell.nix b/nixos/modules/programs/nushell.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    let
+> +      hasPlugins = cfg.plugins != [ ];
+> +      hasSystemConfig = cfg.shellAliases != { } || cfg.shellInit != "";
+> +
+> +      # Vendor autoload file for system-wide aliases and init.
+> +      # Runs after the user's config.nu, so system config overrides per-user config.
+> +      systemAutoload = pkgs.writeTextDir "share/nushell/vendor/autoload/00-nixos.nu" ''
+> +        # DO NOT EDIT -- this file has been generated automatically.
+
+It's impossible to edit anyway, it's a symlink to `/nix/store`.
