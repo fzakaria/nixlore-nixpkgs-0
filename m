@@ -1,59 +1,37 @@
-From: "RohanHart" <RohanHart@users.noreply.github.com>
+From: "Rohan" <rohan@coinzoom.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: generate metadata correctly for abi variants
-Date: Mon, 20 Jul 2026 10:55:09 +0000
-Message-ID: <543811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv: generate metadata correctly for abi variants
+Date: Mon, 20 Jul 2026 10:55:10 +0000
+Message-ID: <543811.patch.9e22abf3f7d8@nixpkgs.nixlore.dev>
+In-Reply-To: <543811@nixpkgs.nixlore.dev>
+References: <543811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543811/commits/9e22abf3f7d84ed94d2a648d552b48db797c345e
 X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because a single abi such as x86_64 can have multiple variants which are not distinguished by checking only the first tag. Due to package ordering in the source metadata that prevented using non-16kb memory page images for at least Android API 36.1.
+Because a single abi such as x86_64 can have multiple image variants which are not distinguished by checking only the
+first tag. Android API 36x were particularly affected as they have both 4kb and 16kb memory page images.
 
-Also sorts the tags alphanumericly to avoid cases where Google are not consistent.
+Remove the inconsistent use of `tag` to determine the image path and ID. Instead the path is uniquely determined from
+the source XML metadata's location while the `id` uses part of Google's `path` ID.
 
-This does result in additional `systemImageTypes` such as `google_apis_playstore-page_size_16kb` however I don't see where these are documented outside the repo.json.
-
-For some reason when creating or editing a virtual device the system image shows as the "Pre-Release 16KB Page Size" for 36.1 even though it is displayed correctly in the SDK Manager and can be confirmed as a 4kb by running
-```
-adb shell getconf PAGE_SIZE
-```
-`repo.json` has been regenerated based on `6ff5d4adb863` as that was the last commit before the tagging changes appear to have been an issue.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The `repo.json` is updated incrementally and the last version which was not affected by these issues was `a137f263af92`
+so it has been regenerated based on that version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/543811
-base-commit: a1c5a9c7ac62804726caca703d17174e390f9f67
+ doc/languages-frameworks/android.section.md   |     2 +-
+ .../androidenv/compose-android-packages.nix   |     2 +
+ pkgs/development/mobile/androidenv/repo.json  | 14442 +++++-----------
+ pkgs/development/mobile/androidenv/update.rb  |     9 +-
+ 4 files changed, 4180 insertions(+), 10275 deletions(-)
+
+[nixlore: this patch is 1171198 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/languages-frameworks/android.section.md b/doc/languages-frameworks/android.section.md
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
+diff --git a/pkgs/development/mobile/androidenv/update.rb b/pkgs/development/mobile/androidenv/update.rb
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9e22abf3f7d84ed94d2a648d552b48db797c345e.patch
