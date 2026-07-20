@@ -1,83 +1,48 @@
-From: "klea" <klea@iwnp.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pleroma-bot: 0.8.6 -> 1.2.0
-Date: Mon, 20 Jul 2026 21:06:19 +0000
-Message-ID: <543975.patch.c3576a51da92@nixpkgs.nixlore.dev>
-In-Reply-To: <543975@nixpkgs.nixlore.dev>
-References: <543975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.buildPythonPackage: default to `__structuredAttrs = true`
+Date: Mon, 20 Jul 2026 21:07:28 +0000
+Message-ID: <543976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543975/commits/c3576a51da92def325b8188c1071990644cdf450
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543976
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pleroma-bot/default.nix    | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
-index 1589a25cceb2..d4c0cbe987fb 100644
---- a/pkgs/development/python-modules/pleroma-bot/default.nix
-+++ b/pkgs/development/python-modules/pleroma-bot/default.nix
-@@ -9,11 +9,15 @@
-   requests,
-   pyaml,
-   setuptools,
-+  feedparser,
-+  beautifulsoup4,
-+  tqdm,
-+  python,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pleroma-bot";
--  version = "0.8.6";
-+  version = "1.2.0";
-   pyproject = true;
-   build-system = [ setuptools ];
-   __structuredAttrs = true;
-@@ -22,7 +26,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "robertoszek";
-     repo = "pleroma-bot";
-     tag = finalAttrs.version;
--    hash = "sha256-vJxblpf3NMSyYMHeWG7vHP5AeluTtMtVxOsHgvGDHeA=";
-+    hash = "sha256-my42szvkiUg6vGG6yGjDqN5LlDaertj+yA/pIcjdaLk=";
-   };
- 
-   dependencies = [
-@@ -30,13 +34,27 @@ buildPythonPackage (finalAttrs: {
-     requests
-     requests-oauthlib
-     oauthlib
-+    feedparser
-+    beautifulsoup4
-+    tqdm
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pleroma_bot/tests/test_{exceptions,logger}.py --replace-fail 'return' 'assert'
-+  '';
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     requests-mock
-   ];
- 
-+  disabledTestPaths = [
-+    # Tries to connect to api.twitter.com
-+    "pleroma_bot/tests/test_run.py::test_tweet_order"
-+    # Tries to connect to api.twitter.com and pbs.twimg.com
-+    "pleroma_bot/tests/test_run.py::test_main"
-+  ];
-+
-   pythonImportsCheck = [ "pleroma_bot" ];
- 
-   meta = {
-@@ -45,5 +63,6 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://robertoszek.github.io/pleroma-bot/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ robertoszek ];
-+    broken = python.pythonAtLeast "3.15";
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/543976
+base-commit: 8c3cd1a2c2b58afa72d0bcb3b4b6ee5b25811923
