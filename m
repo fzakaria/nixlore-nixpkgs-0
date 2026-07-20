@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
-Date: Mon, 20 Jul 2026 21:09:36 +0000
-Message-ID: <542063.c5027308936@nixpkgs.nixlore.dev>
-In-Reply-To: <542063@nixpkgs.nixlore.dev>
-References: <542063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.user-agents: migrate to pyproject
+Date: Mon, 20 Jul 2026 21:14:56 +0000
+Message-ID: <542079.merged.1784582096@nixpkgs.nixlore.dev>
+In-Reply-To: <542079@nixpkgs.nixlore.dev>
+References: <542079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-5027308936
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542079
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be worth waiting for 1.4.0 atp though :p
+Merged into master as 4975a89f37fd5e13ddd0c6539886a052ce2efc52.
