@@ -1,49 +1,34 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/lint-commits: add more conventional commit prefixes
-Date: Tue, 21 Jul 2026 01:18:14 +0000
-Message-ID: <544032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/lint-commits: add more conventional commit prefixes
+Date: Tue, 21 Jul 2026 01:18:15 +0000
+Message-ID: <544032.patch.1c28135859ae@nixpkgs.nixlore.dev>
+In-Reply-To: <544032@nixpkgs.nixlore.dev>
+References: <544032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544032/commits/1c28135859ae8769e2b1952fe661ca4429179356
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #543681
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544032
-base-commit: 59a411fb82cc028578d3da5bf0fff22cbb1cf278
+ ci/github-script/lint-commits.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+index 0828db23a2bc..51c81332490d 100644
+--- a/ci/github-script/lint-commits.js
++++ b/ci/github-script/lint-commits.js
+@@ -74,8 +74,10 @@ async function checkCommitMessages({ commits, core }) {
+     'fix',
+     'perf',
+     'refactor',
++    'services',
+     'style',
+     'test',
++    'update',
+   ]
+ 
+   /**
