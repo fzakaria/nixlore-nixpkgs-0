@@ -1,53 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dasel: Index-out-of-range panic in dasel selector lexer on trailing backslash in quoted string
-Date: Tue, 21 Jul 2026 11:28:55 +0000
-Message-ID: <544180@nixpkgs.nixlore.dev>
+Subject: HTTP::Date versions before 6.08 for Perl allow CPU exhaustion via polynomial regex backtracking in parse_date
+Date: Tue, 21 Jul 2026 11:28:56 +0000
+Message-ID: <544181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544181
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2223)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2224)
 
-## [CVE-2026-46377](https://nvd.nist.gov/vuln/detail/CVE-2026-46377)
+## [CVE-2026-14741](https://nvd.nist.gov/vuln/detail/CVE-2026-14741)
 
-**6.2 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+**HTTP::Date versions before 6.08 for Perl allow CPU exhaustion via polynomial regex backtracking in parse_date**
+HTTP::Date versions before 6.08 for Perl allow CPU exhaustion via polynomial regex backtracking in parse_date.
 
-**Dasel: Index-out-of-range panic in dasel selector lexer on trailing backslash in quoted string**
-Dasel is a command-line tool and library for querying, modifying, and transforming data structures. From 3.0.0 until 3.10.1, the escape sequence handler in (*Tokenizer).parseCurRune in selector/lexer/tokenize.go increments past a trailing backslash in a quoted string such as "\ or '\ and then reads p.src[pos] without a bounds check, allowing attacker-controlled selector strings to trigger a Go index-out-of-range panic. This issue is fixed in version 3.10.1.
+parse_date() matches the date string against a chain of alternative regexes, and str2time() delegates to it. Several of these patterns place unbounded quantifiers next to each other before a trailing `\s*$` anchor. A valid date prefix followed by a long interior run of digits, letters, or whitespace and a single trailing byte that defeats the final match forces the engine to repartition the run, giving polynomial (about quadratic) backtracking. A header value of a few tens of kilobytes runs for tens of seconds of CPU.
+
+HTTP::Date parses timestamps such as HTTP `Date`, `Expires`, and `Last-Modified` headers, which commonly originate from untrusted sources. Any caller that passes an untrusted date header to str2time() or parse_date() can be driven to consume unbounded CPU, a denial of service.
 
 ### References
 
-- [https://github.com/TomWright/dasel/security/advisories/GHSA-m5j3-4634-c2vq](https://github.com/TomWright/dasel/security/advisories/GHSA-m5j3-4634-c2vq) (`exploit`, `x_refsource_CONFIRM`)
-- [https://github.com/TomWright/dasel/commit/5fc1172287df89860caf139b146007d7ed12178c](https://github.com/TomWright/dasel/commit/5fc1172287df89860caf139b146007d7ed12178c) (`x_refsource_MISC`)
-- [https://github.com/TomWright/dasel/releases/tag/v3.10.1](https://github.com/TomWright/dasel/releases/tag/v3.10.1) (`x_refsource_MISC`)
+- https://github.com/libwww-perl/HTTP-Date/commit/78c20952cdfbf11e03cf1199ad70f13298a84c5c.patch (`patch`)
+- https://github.com/libwww-perl/HTTP-Date/pull/33 (`issue-tracking`)
+- https://metacpan.org/release/OALDERS/HTTP-Date-6.08/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/07/17/10
 
 ### Affected packages
 
-- `dasel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dasel+in%3Atitle+-%3E+in%3Atitle))
-  - 3.8.1@nixos-26.05
-  - 3.8.1@nixos-unstable
-Affected package maintainers: cc @0x4A6F
+- `perlPackages.HTTPDate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.HTTPDate+in%3Atitle+-%3E+in%3Atitle))
+  - 6.06@nixos-26.05
+  - 6.06@nixos-unstable
+- `perl5Packages.HTTPDate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.HTTPDate+in%3Atitle+-%3E+in%3Atitle))
+  - 6.06@nixos-26.05
+  - 6.06@nixos-unstable
 
 # Next steps
 
@@ -55,4 +43,4 @@ Affected package maintainers: cc @0x4A6F
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544180
+GitHub: https://github.com/NixOS/nixpkgs/issues/544181
