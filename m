@@ -1,81 +1,24 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] plakar-plugin-gcs: init at 1.1.0
-Date: Tue, 21 Jul 2026 21:51:20 +0000
-Message-ID: <544227.c5039400760@nixpkgs.nixlore.dev>
-In-Reply-To: <544227@nixpkgs.nixlore.dev>
-References: <544227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nextcloudPackages: add Diagramming app and update apps
+Date: Tue, 21 Jul 2026 21:51:59 +0000
+Message-ID: <544349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544227#issuecomment-5039400760
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #543260.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 544227`
-Commit: [`67b215ee81d569e861bba16198aac0aa6a1cb9e9`](https://github.com/NixOS/nixpkgs/commit/67b215ee81d569e861bba16198aac0aa6a1cb9e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67b215ee81d569e861bba16198aac0aa6a1cb9e9..pull/544227/head))
-Merge: [`c8fd6bfcd4657c9b16c6f9cc8104cd54bc9e4e20`](https://github.com/NixOS/nixpkgs/commit/c8fd6bfcd4657c9b16c6f9cc8104cd54bc9e4e20)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29870179432/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- plakar-plugin-etcd
-- plakar-plugin-ftp
-- plakar-plugin-gcs
-- plakar-plugin-imap
-- plakar-plugin-k8s
-- plakar-plugin-nfs
-- plakar-plugin-proxmox
-- plakar-plugin-rclone
-- plakar-plugin-s3
-- plakar-plugin-sftp
-- plakar-plugin-smb
-- plakar-plugin-sqlite
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- plakar-plugin-etcd
-- plakar-plugin-ftp
-- plakar-plugin-gcs
-- plakar-plugin-imap
-- plakar-plugin-k8s
-- plakar-plugin-nfs
-- plakar-plugin-proxmox
-- plakar-plugin-rclone
-- plakar-plugin-s3
-- plakar-plugin-sftp
-- plakar-plugin-smb
-- plakar-plugin-sqlite
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 12 packages built:
-
-- plakar-plugin-etcd
-- plakar-plugin-ftp
-- plakar-plugin-gcs
-- plakar-plugin-imap
-- plakar-plugin-k8s
-- plakar-plugin-nfs
-- plakar-plugin-proxmox
-- plakar-plugin-rclone
-- plakar-plugin-s3
-- plakar-plugin-sftp
-- plakar-plugin-smb
-- plakar-plugin-sqlite
+GitHub: https://github.com/NixOS/nixpkgs/pull/544349
+base-commit: f16166c8b0952ae3fa148608ccfc752e52033033
