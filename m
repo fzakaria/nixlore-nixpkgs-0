@@ -1,44 +1,47 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "martinkontsek" <martinkontsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.28.0 -> 29.34.0
-Date: Tue, 21 Jul 2026 08:41:19 +0000
-Message-ID: <544100.c5031892094@nixpkgs.nixlore.dev>
-In-Reply-To: <544100@nixpkgs.nixlore.dev>
-References: <544100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] winbox4: 4.2 -> 4.3
+Date: Tue, 21 Jul 2026 08:42:48 +0000
+Message-ID: <544101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544100#issuecomment-5031892094
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544101
+X-GitHub-Login: martinkontsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#544100](https://github.com/NixOS/nixpkgs/pull/544100)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7727b8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/7727b8d88882552f1b339039b6c56c0a7eda8ad6))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 544100`
-Commit: [`bf302d14f5213d86e43f3beecde89906ca8861e0`](https://github.com/NixOS/nixpkgs/commit/bf302d14f5213d86e43f3beecde89906ca8861e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf302d14f5213d86e43f3beecde89906ca8861e0..pull/544100/head))
-Merge: [`b06cdafe690d1326f11fe8d655f232ef028fc527`](https://github.com/NixOS/nixpkgs/commit/b06cdafe690d1326f11fe8d655f232ef028fc527)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/29814645055/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oh-my-posh
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oh-my-posh
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- oh-my-posh
+GitHub: https://github.com/NixOS/nixpkgs/pull/544101
+base-commit: 2f416dd717d78795208be1536301ef1079c189f0
