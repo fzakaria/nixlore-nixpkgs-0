@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ld64 workaround reverts
-Date: Tue, 21 Jul 2026 03:33:14 +0000
-Message-ID: <544049.merged.1784604794@nixpkgs.nixlore.dev>
-In-Reply-To: <544049@nixpkgs.nixlore.dev>
-References: <544049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snip: 0.20.0 -> 0.22.0
+Date: Tue, 21 Jul 2026 03:34:36 +0000
+Message-ID: <543993.merged.1784604876@nixpkgs.nixlore.dev>
+In-Reply-To: <543993@nixpkgs.nixlore.dev>
+References: <543993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544049
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543993
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf965e3371b8c6fc679c162f0ce665885488eeb2.
+Merged into master as 9c905f384f48947d6a8a53faa010b49d17eb3ef6.
