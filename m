@@ -1,17 +1,24 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea-actions-runner: 1.0.3 -> 2.1.0
-Date: Tue, 21 Jul 2026 20:34:39 +0000
-Message-ID: <544221.r4748823756@nixpkgs.nixlore.dev>
-In-Reply-To: <544221@nixpkgs.nixlore.dev>
-References: <544221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] commet-chat: init at 0.4.2+hotfix.2
+Date: Tue, 21 Jul 2026 20:34:52 +0000
+Message-ID: <544332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544221#pullrequestreview-4748823756
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544332
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #491888.
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544332
+base-commit: 82f706b0a05dcd6f7692e5ae3dd57a8ca61e0e38
