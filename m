@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texinfo: 7.2 -> 7.3
-Date: Tue, 21 Jul 2026 15:18:50 +0000
-Message-ID: <495978.c5035811734@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 20:52:30 +0000
+Message-ID: <495978.r4748942107@nixpkgs.nixlore.dev>
 In-Reply-To: <495978@nixpkgs.nixlore.dev>
 References: <495978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495978#issuecomment-5035811734
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495978#pullrequestreview-4748942107
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7281
+Reviewed-by: trofi <trofi@users.noreply.github.com>
