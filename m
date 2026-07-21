@@ -1,54 +1,50 @@
-From: "polyfloyd" <floyd@polyfloyd.net>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencamlib: Fix build failing on deprecated flag
-Date: Tue, 21 Jul 2026 15:59:32 +0000
-Message-ID: <544260.patch.375bbfc79334@nixpkgs.nixlore.dev>
-In-Reply-To: <544260@nixpkgs.nixlore.dev>
-References: <544260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.215 -> 2.1.216
+Date: Tue, 21 Jul 2026 15:59:39 +0000
+Message-ID: <544259.c5036212421@nixpkgs.nixlore.dev>
+In-Reply-To: <544259@nixpkgs.nixlore.dev>
+References: <544259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544260/commits/375bbfc793343a4aca40dd739ae968ed2a645e7d
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544259#issuecomment-5036212421
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/opencamlib/01-build-verbose.patch | 12 ++++++++++++
- .../python-modules/opencamlib/default.nix            |  5 +++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/python-modules/opencamlib/01-build-verbose.patch
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/opencamlib/01-build-verbose.patch b/pkgs/development/python-modules/opencamlib/01-build-verbose.patch
-new file mode 100644
-index 000000000000..7cab8b09999d
---- /dev/null
-+++ b/pkgs/development/python-modules/opencamlib/01-build-verbose.patch
-@@ -0,0 +1,12 @@
-+diff --git i/pyproject.toml w/pyproject.toml
-+index 20be73f..3773051 100644
-+--- i/pyproject.toml
-++++ w/pyproject.toml
-+@@ -36,7 +36,7 @@ requires = ["scikit-build-core"]
-+ build-backend = "scikit_build_core.build"
-+
-+ [tool.scikit-build]
-+-cmake.verbose = true
-++build.verbose = true
-+ logging.level = "DEBUG"
-+ wheel.packages = ["src/pythonlib/opencamlib"]
-diff --git a/pkgs/development/python-modules/opencamlib/default.nix b/pkgs/development/python-modules/opencamlib/default.nix
-index 101482b80711..f9cfc3e55599 100644
---- a/pkgs/development/python-modules/opencamlib/default.nix
-+++ b/pkgs/development/python-modules/opencamlib/default.nix
-@@ -23,6 +23,11 @@ buildPythonPackage rec {
-     hash = "sha256-pUj71PdWo902dqF9O6SLnpvFooFU2OfLBv8hAVsH/iA=";
-   };
- 
-+  patches = [
-+    # Upstream status: https://github.com/aewallin/opencamlib/pull/180
-+    ./01-build-verbose.patch
-+  ];
-+
-   build-system = [
-     scikit-build-core
-   ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544259`
+Commit: [`d9ba3283847e25c51ba3d6e5eef99f50c6b482fd`](https://github.com/NixOS/nixpkgs/commit/d9ba3283847e25c51ba3d6e5eef99f50c6b482fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9ba3283847e25c51ba3d6e5eef99f50c6b482fd..pull/544259/head))
+Merge: [`ad715aa6ee5fa92e1a13bfeb75f5638fb6df7629`](https://github.com/NixOS/nixpkgs/commit/ad715aa6ee5fa92e1a13bfeb75f5638fb6df7629)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/29846097871/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
