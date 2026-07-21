@@ -1,39 +1,30 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/atuin: source bash-preexec for bash integration
-Date: Tue, 21 Jul 2026 15:16:54 +0000
-Message-ID: <544253.patch.3846e382dc1b@nixpkgs.nixlore.dev>
-In-Reply-To: <544253@nixpkgs.nixlore.dev>
-References: <544253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.28.0 -> 29.34.0
+Date: Tue, 21 Jul 2026 15:19:50 +0000
+Message-ID: <544100.c5035821890@nixpkgs.nixlore.dev>
+In-Reply-To: <544100@nixpkgs.nixlore.dev>
+References: <544100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544253/commits/3846e382dc1b78ea306ae8904d719d604139ed97
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544100#issuecomment-5035821890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Atuin no longer bundles bash-preexec itself; it registers its hooks
-into precmd_functions/preexec_functions and relies on bash-preexec
-(or blesh) to actually invoke them. Without sourcing bash-preexec
-first, enableBashIntegration silently does nothing: the init script
-evaluates fine but no command history is ever recorded.
+@olillin wants to merge this PR.
 
-Mirrors what the home-manager atuin module already does.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: olillin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: olillin is a maintainer of all touched packages on the master branch.
 
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
----
- nixos/modules/programs/atuin.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/programs/atuin.nix b/nixos/modules/programs/atuin.nix
-index 51541959606a..218eaa03dfe6 100644
---- a/nixos/modules/programs/atuin.nix
-+++ b/nixos/modules/programs/atuin.nix
-@@ -147,6 +147,7 @@ in
- 
-     programs.bash.interactiveShellInit = lib.mkIf cfg.enableBashIntegration ''
-       if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
-+        source "${pkgs.bash-preexec}/share/bash/bash-preexec.sh"
-         eval "$(${lib.getExe cfg.package} init bash ${escapeShellArgs cfg.flags})"
-       fi
-     '';
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
