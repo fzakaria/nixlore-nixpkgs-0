@@ -1,62 +1,51 @@
-From: "Hobr" <Hobr@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyiceberg: relax cachetools dependency
-Date: Tue, 21 Jul 2026 14:22:44 +0000
-Message-ID: <544231.c5035206000@nixpkgs.nixlore.dev>
-In-Reply-To: <544231@nixpkgs.nixlore.dev>
-References: <544231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ziglint: init at 0.5.3
+Date: Tue, 21 Jul 2026 14:23:06 +0000
+Message-ID: <544238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544231#issuecomment-5035206000
-X-GitHub-Login: Hobr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds [ziglint](https://github.com/rockorager/ziglint) at version 0.5.3.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The upstream build.zig derives the version string from a `git describe`, so a `postPatch` substitutes the packaged version in (so `ziglint --version` and `versionCheckHook` report 0.5.3). The package has no external Zig dependencies.
 
-Command: `nixpkgs-review pr 544231`
-Commit: `8857888b9f50b5f04808021c7a382aa94bf336c9`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at passthru.tests.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran nixpkgs-review on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in ./result/bin/.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- exegol
-- python313Packages.daft
-- python314Packages.daft
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.pyiceberg
-- python313Packages.storage3
-- python313Packages.supabase
-- python314Packages.pyiceberg
-- python314Packages.storage3
-- python314Packages.supabase
-
----
-
-exegol
-<pre> - Adding exegol/utils/__init__.py -&gt; exegol/utils/__init__.py
- - Adding exegol/utils/argParse.py -&gt; exegol/utils/argParse.py
- - Adding exegol/utils/docs/eula.md -&gt; exegol/utils/docs/eula.md
- - Adding exegol/utils/imgsync/ImageScriptSync.py -&gt; exegol/utils/imgsync/ImageScriptSync.py
- - Adding exegol/utils/imgsync/__init__.py -&gt; exegol/utils/imgsync/__init__.py
- - Adding exegol/utils/imgsync/entrypoint.sh -&gt; exegol/utils/imgsync/entrypoint.sh
- - Adding exegol/utils/imgsync/spawn.sh -&gt; exegol/utils/imgsync/spawn.sh
- - Adding exegol-5.1.10.dist-info/RECORD -&gt; exegol-5.1.10.dist-info/RECORD
-Successfully built exegol-5.1.10-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/exegol-5.1.10...OK
-Repacking wheel as ./exegol-5.1.10-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for exegol-5.1.10-py3-none-any.whl
-  - docker~=7.1.0 not satisfied by version 7.2.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/544238
+base-commit: 60159a3b998dd76a48b78a415aea90d7ce41cd18
