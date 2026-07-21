@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pugixml: 1.15 -> 1.16
-Date: Tue, 21 Jul 2026 14:10:29 +0000
-Message-ID: <532481.merged.1784643029@nixpkgs.nixlore.dev>
-In-Reply-To: <532481@nixpkgs.nixlore.dev>
-References: <532481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cuda-modules: surface capability-category helpers into _cuda.db and _cuda.lib
+Date: Tue, 21 Jul 2026 14:22:56 +0000
+Message-ID: <532065.r4745644418@nixpkgs.nixlore.dev>
+In-Reply-To: <532065@nixpkgs.nixlore.dev>
+References: <532065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532481
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532065#pullrequestreview-4745644418
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab4ac8e1623fbb05367edbaef9757c49cbf9e227.
+Approved.
+
+Assuming CI passes, looks good now.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
