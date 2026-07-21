@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Soup Sieve: Memory Exhaustion via Large Comma-Separated Selector Lists in soupsieve
-Date: Tue, 21 Jul 2026 11:25:27 +0000
-Message-ID: <544159@nixpkgs.nixlore.dev>
+Subject: Soupwebsocketextensiondeflate: libsoup: libsoup: websocket permessage-deflate unbounded decompression remote denial of service
+Date: Tue, 21 Jul 2026 11:25:30 +0000
+Message-ID: <544160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544160
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2203)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2204)
 
-## [CVE-2026-49476](https://nvd.nist.gov/vuln/detail/CVE-2026-49476)
+## [CVE-2026-15709](https://nvd.nist.gov/vuln/detail/CVE-2026-15709)
 
 **7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -33,28 +33,32 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**Soup Sieve: Memory Exhaustion via Large Comma-Separated Selector Lists in soupsieve**
-Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 2.8.4, the CSS selector parser in soupsieve allocates unbounded memory when compiling large comma-separated selector lists, allowing an attacker who can supply a crafted selector string to soupsieve.compile() or Beautiful Soup .select() / .select_one() to allocate hundreds of megabytes of heap memory from a relatively small input and cause denial of service. This issue is fixed in version 2.8.4.
+**Soupwebsocketextensiondeflate: libsoup: libsoup: websocket permessage-deflate unbounded decompression remote denial of service**
+A flaw was found in libsoup's WebSocket implementation when using the permessage-deflate extension. The extension's decompression loop (inflate()) processes data in chunks without enforcing an upper boundary limit on the output buffer size. While libsoup limits the incoming compressed frame size via max_incoming_payload_size, it fails to track or limit memory allocation during decompression. A separate check for decompressed size (max_total_message_size) exists but executes only after inflation is complete, and it is entirely disabled by default for client connections. A remote, unauthenticated attacker can exploit this by sending a small, highly compressed payload (a decompression bomb), causing unbounded memory allocation that triggers an Out-of-Memory (OOM) crash and a Denial of Service (DoS).
 
 ### References
 
-- [https://github.com/facelessuser/soupsieve/security/advisories/GHSA-2wc2-fm75-p42x](https://github.com/facelessuser/soupsieve/security/advisories/GHSA-2wc2-fm75-p42x) (`x_refsource_CONFIRM`)
-- [https://github.com/facelessuser/soupsieve/commit/28108ab805818c832d9568142a99844fd95a0d39](https://github.com/facelessuser/soupsieve/commit/28108ab805818c832d9568142a99844fd95a0d39) (`x_refsource_MISC`)
-- [https://github.com/facelessuser/soupsieve/releases/tag/2.8.4](https://github.com/facelessuser/soupsieve/releases/tag/2.8.4) (`x_refsource_MISC`)
+- https://access.redhat.com/security/cve/CVE-2026-15709 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2499922](https://bugzilla.redhat.com/show_bug.cgi?id=2499922) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://gitlab.gnome.org/GNOME/libsoup/-/issues/511
 
 ### Affected packages
 
-- `python313Packages.soupsieve` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.soupsieve+in%3Atitle+-%3E+in%3Atitle))
-  - 2.8.3@nixos-26.05
-  - 2.8.3@nixos-unstable
-- `python314Packages.soupsieve` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.soupsieve+in%3Atitle+-%3E+in%3Atitle))
-  - 2.8.3@nixos-26.05
-  - 2.8.3@nixos-unstable
+- `libsoup_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsoup_3+in%3Atitle+-%3E+in%3Atitle))
+  - 3.6.6@nixos-26.05
+  - 3.6.6@nixos-unstable
+- `libsoup_2_4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsoup_2_4+in%3Atitle+-%3E+in%3Atitle))
+  - 2.74.3@nixos-26.05
+Affected package maintainers: cc @7c6f434c, @bobby285271, @jtojnar
 
+### Additional comment
+```
+Pending MR: https://gitlab.gnome.org/GNOME/libsoup/-/merge_requests/543
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544159
+GitHub: https://github.com/NixOS/nixpkgs/issues/544160
