@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at: substituteInPlace replace with replace-fail
-Date: Tue, 21 Jul 2026 19:58:23 +0000
-Message-ID: <544243.merged.1784663903@nixpkgs.nixlore.dev>
-In-Reply-To: <544243@nixpkgs.nixlore.dev>
-References: <544243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ziglint: init at 0.5.3
+Date: Tue, 21 Jul 2026 20:01:17 +0000
+Message-ID: <544238.r4748577811@nixpkgs.nixlore.dev>
+In-Reply-To: <544238@nixpkgs.nixlore.dev>
+References: <544238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544243
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238#pullrequestreview-4748577811
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c55e032084c9cde0658dad505b391cb53f1aa01a.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
