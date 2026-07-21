@@ -1,31 +1,34 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] splice: splice callable sets
-Date: Tue, 21 Jul 2026 13:50:08 +0000
-Message-ID: <544225.patch.b3a789b549fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] splice: turn newScope into a callable set
+Date: Tue, 21 Jul 2026 13:50:09 +0000
+Message-ID: <544225.patch.6c7c927d4603@nixpkgs.nixlore.dev>
 In-Reply-To: <544225@nixpkgs.nixlore.dev>
 References: <544225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544225/commits/b3a789b549fbc36dd7341c708853794867df7efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544225/commits/6c7c927d4603ceea156dbe1778e66e9daaf2ac2d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/splice.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/splice.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index e68815df0a51..49f786a2670a 100644
+index 49f786a2670a..b59132a8933e 100644
 --- a/pkgs/top-level/splice.nix
 +++ b/pkgs/top-level/splice.nix
-@@ -61,6 +61,8 @@ let
-         # on to splice them together.
-         if lib.isDerivation defaultValue then
-           augmentedValue // lib.genAttrs outputNames (out: outputSplice.${out})
-+        else if defaultValue ? __functor then
-+          augmentedValue // spliceReal value'
-         else if lib.isAttrs defaultValue then
-           spliceReal value'
-         else
+@@ -123,7 +123,10 @@ in
+ 
+   callPackages = lib.callPackagesWith pkgsForCall;
+ 
+-  newScope = extra: lib.callPackageWith (pkgsForCall // extra);
++  # `newScope = extra: ...` but as a callable set that could be spliced
++  newScope = {
++    __functor = _: extra: lib.callPackageWith (pkgsForCall // extra);
++  };
+ 
+   pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
+ 
