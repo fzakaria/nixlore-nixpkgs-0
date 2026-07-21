@@ -1,47 +1,44 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.glytools: migrate to pyproject
-Date: Tue, 21 Jul 2026 22:29:45 +0000
-Message-ID: <544353.patch.2ba1187f6499@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.glyphtools: use finalAttrs
+Date: Tue, 21 Jul 2026 22:29:46 +0000
+Message-ID: <544353.patch.5b8dd6608ec7@nixpkgs.nixlore.dev>
 In-Reply-To: <544353@nixpkgs.nixlore.dev>
 References: <544353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544353/commits/2ba1187f6499015b27190040892fcafe87d29b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544353/commits/5b8dd6608ec7ab08e3f4d1ed6ab4745262e6ded8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glyphtools/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/glyphtools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/glyphtools/default.nix b/pkgs/development/python-modules/glyphtools/default.nix
-index df2ee43ae348..aca7ffcb93bd 100644
+index aca7ffcb93bd..c7ea18f626ad 100644
 --- a/pkgs/development/python-modules/glyphtools/default.nix
 +++ b/pkgs/development/python-modules/glyphtools/default.nix
-@@ -5,19 +5,22 @@
-   beziers,
-   glyphslib,
-   numpy,
-+  setuptools,
+@@ -8,13 +8,13 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "glyphtools";
    version = "0.8.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-PXwXHWMJbsi6ZtN+daaXAnlw3gV5DFAhyRxdBa7UP+M=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     beziers
-     glyphslib
-     numpy
+@@ -38,4 +38,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ danc86 ];
+   };
+-}
++})
