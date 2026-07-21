@@ -1,47 +1,52 @@
-From: "MachXNU" <MachXNU@users.noreply.github.com>
+From: "Jb" <42501418+MachXNU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pico-sdk: from 2.2.0 to 2.3.0
-Date: Tue, 21 Jul 2026 08:51:39 +0000
-Message-ID: <544104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pico-sdk: from 2.2.0 to 2.3.0
+Date: Tue, 21 Jul 2026 08:51:40 +0000
+Message-ID: <544104.patch.15ccfae2b6a8@nixpkgs.nixlore.dev>
+In-Reply-To: <544104@nixpkgs.nixlore.dev>
+References: <544104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544104/commits/15ccfae2b6a8dcfccdaa9d1167ed56ffd65fb665
 X-GitHub-Login: MachXNU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544104
-base-commit: 2f416dd717d78795208be1536301ef1079c189f0
+ pkgs/by-name/pi/pico-sdk/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pico-sdk/package.nix b/pkgs/by-name/pi/pico-sdk/package.nix
+index b478f4914c2a..0782ed223a18 100644
+--- a/pkgs/by-name/pi/pico-sdk/package.nix
++++ b/pkgs/by-name/pi/pico-sdk/package.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pico-sdk";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+       if withSubmodules then
+         "sha256-8ubZW6yQnUTYxQqYI6hi7s3kFVQhe5EaxVvHmo93vgk="
+       else
+-        "sha256-hQdEZD84/cnLSzP5Xr9vbOGROQz4BjeVOnvbyhe6rfM=";
++        "sha256-QFKeOSYDuoSuVQsZ68fyQgVnGxZdBl8sehbQf665suM=";
+   };
+ 
+   cmakeFlags = [
+@@ -61,7 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/raspberrypi/pico-sdk";
+     changelog = "https://github.com/raspberrypi/pico-sdk/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ muscaln ];
++    maintainers = with lib.maintainers; [
++      muscaln
++      mach
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })
