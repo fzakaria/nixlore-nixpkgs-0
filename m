@@ -1,50 +1,24 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-signal: 26.06 -> 26.07
-Date: Tue, 21 Jul 2026 21:53:29 +0000
-Message-ID: <544350.patch.89acd0d6bc9a@nixpkgs.nixlore.dev>
-In-Reply-To: <544350@nixpkgs.nixlore.dev>
-References: <544350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mautrix-whatsapp: 26.06 -> 26.07
+Date: Tue, 21 Jul 2026 21:53:34 +0000
+Message-ID: <544351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544350/commits/89acd0d6bc9ab54e12e550bec9967ac7da9f8c22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544351
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b79b555f448a2d02f9dfec7185bd24aff4d453fe)
----
- pkgs/by-name/ma/mautrix-signal/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542587.
 
-diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
-index a5aa11b57755..27d3f2040855 100644
---- a/pkgs/by-name/ma/mautrix-signal/package.nix
-+++ b/pkgs/by-name/ma/mautrix-signal/package.nix
-@@ -20,14 +20,14 @@ let
- in
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "26.06";
--  tag = "v0.2606.0";
-+  version = "26.07";
-+  tag = "v0.2607.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     inherit tag;
--    hash = "sha256-DSOf6kyNcsknwKM77vUQs6pWX8hMo4mU9dOGai62QR0=";
-+    hash = "sha256-l6IIL2bClC6t5+P0/AkFIjkD/eDpQnnmA8x4i5ROaY4=";
-   };
- 
-   buildInputs =
-@@ -46,7 +46,7 @@ buildGoModule rec {
-     CGO_LDFLAGS = toString [ cppStdLib ];
-   };
- 
--  vendorHash = "sha256-e9Et97QEn12kkiqrQTaDtwECLhwvxwDUF6IcWoL/+Mg=";
-+  vendorHash = "sha256-0ifGza94s4+ED5OrlrqoDKIDZIYJWJhB2q3LJRpKiJs=";
- 
-   ldflags = [
-     "-X"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544351
+base-commit: f16166c8b0952ae3fa148608ccfc752e52033033
