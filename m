@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tornado: security issues < 6.5.6
-Date: Tue, 21 Jul 2026 11:16:53 +0000
-Message-ID: <544151.closed.1784632613@nixpkgs.nixlore.dev>
-In-Reply-To: <544151@nixpkgs.nixlore.dev>
-References: <544151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim.section.md: add note on adding Neovim LuaRocks based plugins
+Date: Tue, 21 Jul 2026 11:17:27 +0000
+Message-ID: <544152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544151
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544152
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544152
+base-commit: 37a83d4d48d49a6ab35caf7a0b47fe6f974b8c4d
