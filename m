@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] godot: 4.7-stable -> 4.7.1-stable
-Date: Tue, 21 Jul 2026 13:43:37 +0000
-Message-ID: <544024.merged.1784641417@nixpkgs.nixlore.dev>
-In-Reply-To: <544024@nixpkgs.nixlore.dev>
-References: <544024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] various: partially apply prefix/suffix/infix checks
+Date: Tue, 21 Jul 2026 13:43:40 +0000
+Message-ID: <543869.r4745246525@nixpkgs.nixlore.dev>
+In-Reply-To: <543869@nixpkgs.nixlore.dev>
+References: <543869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544024
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869#pullrequestreview-4745246525
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b56a92b303b1c56b943d0bd30459480ab5bdbc7e.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
