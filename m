@@ -1,81 +1,22 @@
-From: "phga" <phga@posteo.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidginPackages.pidgin-libnotify: init at 0.14.1
-Date: Tue, 21 Jul 2026 18:14:16 +0000
-Message-ID: <544300.patch.0eda3a3bc65a@nixpkgs.nixlore.dev>
-In-Reply-To: <544300@nixpkgs.nixlore.dev>
-References: <544300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: read test script from store instead of env var
+Date: Tue, 21 Jul 2026 18:15:19 +0000
+Message-ID: <544299.r4747696296@nixpkgs.nixlore.dev>
+In-Reply-To: <544299@nixpkgs.nixlore.dev>
+References: <544299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544300/commits/0eda3a3bc65a0f19edf9fccbac5cccc3c7fed677
-X-GitHub-Login: qhga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544299#pullrequestreview-4747696296
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin/pidgin-plugins/default.nix         |  2 +
- .../pidgin-libnotify/default.nix              | 42 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-libnotify/default.nix
-
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-index e8ec34c01f10..49468ce6c124 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-@@ -30,6 +30,8 @@ lib.makeScope newScope (
- 
-     pidgin-xmpp-receipts = callPackage ./pidgin-xmpp-receipts { };
- 
-+    pidgin-libnotify = callPackage ./pidgin-libnotify { };
-+
-     pidgin-otr = callPackage ./otr { };
- 
-     pidgin-osd = callPackage ./pidgin-osd { };
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-libnotify/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-libnotify/default.nix
-new file mode 100644
-index 000000000000..d7e0a1746643
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-libnotify/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  libotr,
-+  pidgin,
-+  intltool,
-+  fetchFromGitHub,
-+  libnotify,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pidgin-libnotify";
-+  version = "0.14.1";
-+  src = fetchFromGitHub {
-+    owner = "qhga";
-+    repo = "pidgin-libnotify";
-+    rev = version;
-+    sha256 = "sha256-orKYYCa+382Ha5IuYOfBUVPUJZk1l4eQCEFDdR/WPTM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    intltool
-+  ];
-+
-+  buildInputs = [
-+    pidgin
-+    libnotify
-+  ];
-+
-+  makeFlags = [
-+    "gddir=${placeholder "out"}/lib/purple-2"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/qhga/pidgin-libnotify";
-+    description = "Plugin for Pidgin 2.x which implements libnotify notification support";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ ];
-+  };
-+}
+The PR's base branch is set to `master`, but 14 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto c57117faefe035cb5fdc216bf8b7358b65a5091b 091d5fc06b1485a897620c0fbe29d47a80676504
+  git push --force-with-lease
+  ```
