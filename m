@@ -1,15 +1,15 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "raj-magesh" <raj-magesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: support aarch64-darwin
-Date: Tue, 21 Jul 2026 16:12:22 +0000
-Message-ID: <542339.c5036334881@nixpkgs.nixlore.dev>
-In-Reply-To: <542339@nixpkgs.nixlore.dev>
-References: <542339@nixpkgs.nixlore.dev>
+Subject: Re: firefox-syncserver: Support PostgreSQL
+Date: Tue, 21 Jul 2026 16:59:42 +0000
+Message-ID: <542095.c5036780183@nixpkgs.nixlore.dev>
+In-Reply-To: <542095@nixpkgs.nixlore.dev>
+References: <542095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542339#issuecomment-5036334881
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542095#issuecomment-5036780183
+X-GitHub-Login: raj-magesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#542427 (aarch64-linux) merged; rebased onto master. Tested the aarch64-darwin build and the multi-platform update script.
+There's a PR here waiting for review and merge: https://github.com/NixOS/nixpkgs/pull/501943
