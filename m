@@ -1,29 +1,51 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] forgejo: 16.0.0 -> 16.0.1
-Date: Tue, 21 Jul 2026 13:45:02 +0000
-Message-ID: <544216.r4745261102@nixpkgs.nixlore.dev>
-In-Reply-To: <544216@nixpkgs.nixlore.dev>
-References: <544216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/pinned: bump nixpkgs
+Date: Tue, 21 Jul 2026 13:45:10 +0000
+Message-ID: <544224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544216#pullrequestreview-4745261102
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544224
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Make nixdoc 3.1.0 -> 3.2.0 avilable. Required for iterating on docs tooling.
 
-~~~shellSession
-$ nix-build -A forgejo.tests --system x86_64-linux
-/nix/store/q3l8ykbrjznf68fkz7ipwv3dzn69f09p-vm-test-run-forgejo-mysql
-/nix/store/lz7l918s0c2djc7dasxb62s8nx9nndzj-vm-test-run-forgejo-postgres
-/nix/store/b8jng05djv5yd3k8djcqd3jpznz16hji-vm-test-run-forgejo-sqlite3
+Used the (at this time) latest commit from https://github.com/NixOS/nixpkgs/tree/nixpkgs-unstable
 
-$ nix-build -A forgejo.tests --system aarch64-linux
-/nix/store/kfbqffb4vnbi7h8pawm9zs5yzflkkw5y-vm-test-run-forgejo-mysql
-/nix/store/mfi515igchb078zkram71i3nzdn2pszv-vm-test-run-forgejo-postgres
-/nix/store/7xdvmfhmg366hy39gxmcq2yr0pm913wm-vm-test-run-forgejo-sqlite3
-~~~
+## Things done
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544224
+base-commit: c354405a06415151bd4cdad5dd6dbf45a1cec0c0
