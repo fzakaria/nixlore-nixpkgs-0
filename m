@@ -1,42 +1,21 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dblab: 0.44.1 -> 0.46.0
-Date: Tue, 21 Jul 2026 17:31:32 +0000
-Message-ID: <544286.c5037079179@nixpkgs.nixlore.dev>
-In-Reply-To: <544286@nixpkgs.nixlore.dev>
-References: <544286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh: 0.12.0 -> 0.12.1
+Date: Tue, 21 Jul 2026 17:32:11 +0000
+Message-ID: <544211.r4747301137@nixpkgs.nixlore.dev>
+In-Reply-To: <544211@nixpkgs.nixlore.dev>
+References: <544211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544286#issuecomment-5037079179
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544211#pullrequestreview-4747301137
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+https://git.libssh.org/projects/libssh.git/log/?h=libssh-0.12.1
 
-Command: `nixpkgs-review pr 544286`
-Commit: [`1fcd0d95f46e50a15a511a45736c33970e34f69e`](https://github.com/NixOS/nixpkgs/commit/1fcd0d95f46e50a15a511a45736c33970e34f69e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fcd0d95f46e50a15a511a45736c33970e34f69e..pull/544286/head))
-Merge: [`9da86cf4932403dc86412886cc3d9b07f88c39e0`](https://github.com/NixOS/nixpkgs/commit/9da86cf4932403dc86412886cc3d9b07f88c39e0)
+built `libssh` on {x86_64,aarch64}-linux and `libssh.tests` on x86_64-linux, everything built fine. changelogs look good, and a quick skim of the diffs doesn't seem like anything is too out of place.
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/29852815416/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- dblab
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- dblab
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- dblab
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
