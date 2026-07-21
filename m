@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.o2em: 0-unstable-2026-04-20 -> 0-unstable-2026-07-21
-Date: Tue, 21 Jul 2026 17:36:51 +0000
-Message-ID: <544292.patch.717a3614c1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <544292@nixpkgs.nixlore.dev>
-References: <544292@nixpkgs.nixlore.dev>
+Subject: skaware-packages: why not use pkg-config?
+Date: Tue, 21 Jul 2026 17:40:54 +0000
+Message-ID: <544293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544292/commits/717a3614c1b8c37a11a04a76e166829f826b2d7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544293
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/o2em.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/applications/emulators/libretro/cores/o2em.nix b/pkgs/applications/emulators/libretro/cores/o2em.nix
-index 1b5d66d9b473..81ea3edc6e5c 100644
---- a/pkgs/applications/emulators/libretro/cores/o2em.nix
-+++ b/pkgs/applications/emulators/libretro/cores/o2em.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "o2em";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-07-21";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-o2em";
--    rev = "e03d3be88f79fe940b933e53f1515d97313f6c59";
--    hash = "sha256-OSW81RXyXbv4s6hGDdQwE0FEk6xeeA0SM3d47M+mQVw=";
-+    rev = "69bc3429c878929463a7d6fa7630b596dcbcb372";
-+    hash = "sha256-heIFcimiy2QE7Ijo6I1RGw0zPQkJSGmlAD5XLQxghU0=";
-   };
- 
-   makefile = "Makefile";
+Currently, packages in `skaware-packages` explicitly declare all dependency paths in their configure flags:
+
+```nix
+    "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+    "--with-include=${skalibs.dev}/include"
+    "--with-include=${execline.dev}/include"
+    "--with-lib=${skalibs.lib}/lib"
+    "--with-lib=${execline.lib}/lib"
+    "--with-dynlib=${skalibs.lib}/lib"
+    "--with-dynlib=${execline.lib}/lib"
+```
+
+and packages such as `skalibs` are missing `pkg-config` files in their outputs for consumption by other programs.
+
+Is there any reason for this, or should we switch to using `pkg-config` throughout skaware-packages? We should at least expose the `.pc` files for `skalibs` and other libraries.
+
+Found this when helping @Dr-McFish out with polishing up [`s6-overlay-nix`](https://github.com/Dr-McFish/s6-overlay-nix).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/544293
