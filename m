@@ -1,31 +1,24 @@
-From: "Hobr" <mail@hobr.site>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyiceberg: relax cachetools dependency
-Date: Tue, 21 Jul 2026 13:59:44 +0000
-Message-ID: <544231.patch.8857888b9f50@nixpkgs.nixlore.dev>
-In-Reply-To: <544231@nixpkgs.nixlore.dev>
-References: <544231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] ocamlPackages.lrgrep: init at 0.9
+Date: Tue, 21 Jul 2026 14:00:40 +0000
+Message-ID: <544232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544231/commits/8857888b9f50b5f04808021c7a382aa94bf336c9
-X-GitHub-Login: Hobr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544232
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyiceberg/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #542499.
 
-diff --git a/pkgs/development/python-modules/pyiceberg/default.nix b/pkgs/development/python-modules/pyiceberg/default.nix
-index bbe20d0dd4b3..48a61de54ec9 100644
---- a/pkgs/development/python-modules/pyiceberg/default.nix
-+++ b/pkgs/development/python-modules/pyiceberg/default.nix
-@@ -80,6 +80,8 @@ buildPythonPackage (finalAttrs: {
-   env.CIBUILDWHEEL = "1";
- 
-   pythonRelaxDeps = [
-+    # cachetools<7.0,>=5.5 not satisfied by version 7.1.4
-+    "cachetools"
-     # rich<15.0.0,>=10.11.0 not satisfied by version 15.0.0
-     "rich"
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544232
+base-commit: cf5d758a2566c930a4613384656a037c4cadebcc
