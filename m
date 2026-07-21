@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-xt: enable aarch64-linux build
-Date: Tue, 21 Jul 2026 09:07:00 +0000
-Message-ID: <543782.c5032130457@nixpkgs.nixlore.dev>
-In-Reply-To: <543782@nixpkgs.nixlore.dev>
-References: <543782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] doc: apply styleguide to the JavaScript languages-frameworks section
+Date: Tue, 21 Jul 2026 09:07:14 +0000
+Message-ID: <543682.rc3620828006@nixpkgs.nixlore.dev>
+In-Reply-To: <543682.patch.4cdded4d02b8@nixpkgs.nixlore.dev>
+References: <543682@nixpkgs.nixlore.dev> <543682.patch.4cdded4d02b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543782#issuecomment-5032130457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543682#discussion_r3620828006
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -2,65 +2,91 @@
+> [...]
+> +## General principles {#javascript-general-principles}
+> 
+> -This can be a problem if upstream is using the latest and greatest and you are trying to use an earlier version of node.
+> -Some cryptic errors regarding V8 may appear.
+> +Consider these principles in priority order.
+> 
+> -### Try to respect the package manager originally used by upstream (and use the upstream lock file) {#javascript-upstream-package-manager}
+> +### Match upstream's Node.js version {#javascript-upstream-node-version}
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Avoid the term upstream.
