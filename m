@@ -1,17 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] netboxPlugins: add passthru.pluginName
-Date: Tue, 21 Jul 2026 15:04:31 +0000
-Message-ID: <531178.c5035661260@nixpkgs.nixlore.dev>
-In-Reply-To: <531178@nixpkgs.nixlore.dev>
-References: <531178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.61
+Date: Tue, 21 Jul 2026 15:36:51 +0000
+Message-ID: <531383.closed.1784648211@nixpkgs.nixlore.dev>
+In-Reply-To: <531383@nixpkgs.nixlore.dev>
+References: <531383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531178#issuecomment-5035661260
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531383
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this the python import name? Maybe reuse that? not sure though
-
-We only have it in the import check. The package name differs, which is the reason we'd like to add this in the first place.
+Closed without merging.
