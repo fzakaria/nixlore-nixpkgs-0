@@ -1,25 +1,80 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.41.0-unstable-2026-07-06 -> 0.44.0
-Date: Tue, 21 Jul 2026 16:22:51 +0000
-Message-ID: <544140.c5036433407@nixpkgs.nixlore.dev>
-In-Reply-To: <544140@nixpkgs.nixlore.dev>
-References: <544140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astal.source: 0-unstable-2026-07-03 -> 0-unstable-2026-07-19
+Date: Tue, 21 Jul 2026 16:22:53 +0000
+Message-ID: <544127.c5036433704@nixpkgs.nixlore.dev>
+In-Reply-To: <544127@nixpkgs.nixlore.dev>
+References: <544127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544140#issuecomment-5036433407
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544127#issuecomment-5036433704
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tested.
+## `nixpkgs-review` result
 
-Thanks, @vonfry!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> As commented in the original pr, I suggest to wait 0.45.0 release for another zig deps hash update to avoid creating new a pr. IMO, it may be release recently because of the rapid release period in the past.
+Command: `nixpkgs-review pr 544127`
+Commit: `88268866763a5068fc0b410bd743e90082e12121`
 
-I hear you. My personal preference would be to get 0.44.0 into nixpkgs ASAP followed by 0.45.0 whenever upstream decides to cut that release. The existing version of the package in nixpkgs is broken in some pretty substantial ways (e.g. creating a ghostel buffer fails outright if the included evil-ghostel mode is enabled). 
+---
+### `x86_64-linux`
 
-> By the way, it is a good idea to add original pr's author into co-auther in the commit.
+  :white_check_mark: 24 packages built:
 
-Good call! Original PR author has been credited as a co-author in the most recent commit I pushed.
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.brightness
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.quarrel
+- astal.river
+- astal.source
+- astal.tray
+- astal.wireplumber
+- astal.wl
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.brightness
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.quarrel
+- astal.river
+- astal.source
+- astal.tray
+- astal.wireplumber
+- astal.wl
+- hyprpanel
