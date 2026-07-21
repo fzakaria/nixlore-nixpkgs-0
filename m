@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.9.dev5 -> 1.9.dev6
-Date: Mon, 20 Jul 2026 23:58:09 +0000
-Message-ID: <543209.merged.1784591889@nixpkgs.nixlore.dev>
-In-Reply-To: <543209@nixpkgs.nixlore.dev>
-References: <543209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] electron_43: init at 43.1.0
+Date: Tue, 21 Jul 2026 07:12:19 +0000
+Message-ID: <543163.c5031154379@nixpkgs.nixlore.dev>
+In-Reply-To: <543163@nixpkgs.nixlore.dev>
+References: <543163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543209
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543163#issuecomment-5031154379
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4aec92ef402e340e99b5f9b025e04d71479c9d7.
+Built `electron_41`, `electron_42`, `electron_43` on `aarch64-linux`.
