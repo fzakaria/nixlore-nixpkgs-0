@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_140: 140.9.0 -> 140.11.0
-Date: Tue, 21 Jul 2026 12:58:22 +0000
-Message-ID: <522108.c5034324071@nixpkgs.nixlore.dev>
-In-Reply-To: <522108@nixpkgs.nixlore.dev>
-References: <522108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] antigravity: rename to antigravity-ide; 1.23.2 -> 2.1.1
+Date: Tue, 21 Jul 2026 16:34:46 +0000
+Message-ID: <522168.r4746817392@nixpkgs.nixlore.dev>
+In-Reply-To: <522168@nixpkgs.nixlore.dev>
+References: <522168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522108#issuecomment-5034324071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522168#pullrequestreview-4746817392
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #544210
+Approved.
+
+Removed duplicate parameters.
+
+```nix
+    strictDeps = true;
+    __structuredAttrs = true;
+```
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
