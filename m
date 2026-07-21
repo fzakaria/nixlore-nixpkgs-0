@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/treewide: use security.pam.pam_unixModulePath everywhere
-Date: Tue, 21 Jul 2026 17:51:27 +0000
-Message-ID: <535402.merged.1784656287@nixpkgs.nixlore.dev>
-In-Reply-To: <535402@nixpkgs.nixlore.dev>
-References: <535402@nixpkgs.nixlore.dev>
+Subject: Re: nixos/bentopdf: nginx vhost options results in conflicts during eval
+Date: Tue, 21 Jul 2026 18:56:23 +0000
+Message-ID: <535407.closed.1784660183@nixpkgs.nixlore.dev>
+In-Reply-To: <535407@nixpkgs.nixlore.dev>
+References: <535407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535402
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535407
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26426a9ad1c5cebe35b163a94152065a7b9d1413.
+Closed.
