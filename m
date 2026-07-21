@@ -1,15 +1,19 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: python3Packages.sqlalchemy<2.0 EOL
-Date: Tue, 21 Jul 2026 12:28:01 +0000
-Message-ID: <541099.c5033984152@nixpkgs.nixlore.dev>
-In-Reply-To: <541099@nixpkgs.nixlore.dev>
-References: <541099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elmPackages.elm: 0.19.1 -> 0.19.2
+Date: Tue, 21 Jul 2026 14:14:44 +0000
+Message-ID: <541199.r4745570182@nixpkgs.nixlore.dev>
+In-Reply-To: <541199@nixpkgs.nixlore.dev>
+References: <541199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541099#issuecomment-5033984152
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541199#pullrequestreview-4745570182
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyfa-org/Pyfa/issues/2788
+Approved.
+
+I would cherry-pick the elm-test bump commit. The rest looks fine.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
