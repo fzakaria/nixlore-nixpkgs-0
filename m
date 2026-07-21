@@ -1,49 +1,44 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] secretspec: 0.14.0 -> 0.16.0
-Date: Tue, 21 Jul 2026 17:18:03 +0000
-Message-ID: <544288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] secretspec: 0.14.0 -> 0.16.0
+Date: Tue, 21 Jul 2026 17:18:04 +0000
+Message-ID: <544288.patch.68fbcd4c8996@nixpkgs.nixlore.dev>
+In-Reply-To: <544288@nixpkgs.nixlore.dev>
+References: <544288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544288/commits/68fbcd4c8996bd43a0746bb2d0cb7d934bccc8c9
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/544271
+Release: https://github.com/cachix/secretspec/releases/tag/v0.16.0
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-fable-5)
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544288
-base-commit: 6fca7073db4b529fb1db75cb03e8dc8c76b1a260
+ pkgs/by-name/se/secretspec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/secretspec/package.nix b/pkgs/by-name/se/secretspec/package.nix
+index 46e798244fab..2e9b6f5429b3 100644
+--- a/pkgs/by-name/se/secretspec/package.nix
++++ b/pkgs/by-name/se/secretspec/package.nix
+@@ -9,14 +9,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "secretspec";
+-  version = "0.14.0";
++  version = "0.16.0";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-PlI2+cQbP/CfilYX2fJnQv8yw4euxvqYT0XqlYsU0QI=";
++    hash = "sha256-YiKud3dfw6QmZbKVCY9FD5vrxJs9bE6++BvEeaDUiEs=";
+   };
+ 
+-  cargoHash = "sha256-UfeVqZaH04Ucu+FgXX2bqgqiHJNpN3OIN0lKhWFn1j0=";
++  cargoHash = "sha256-tXZ1KUjZWgddh8wD3oyeZWDe5XqdknyEQ0eu4LXPrf0=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ dbus ];
