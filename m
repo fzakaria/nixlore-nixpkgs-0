@@ -1,53 +1,54 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] Revert "gst_all_1.gst-plugins-bad: work around `ld64` hardening issue"
+Subject: [PATCH 3/3] concord-tui: remove ld64 hardening workaround
 Date: Tue, 21 Jul 2026 02:28:45 +0000
-Message-ID: <544048.patch.16477632da77@nixpkgs.nixlore.dev>
-In-Reply-To: <544048@nixpkgs.nixlore.dev>
-References: <544048@nixpkgs.nixlore.dev>
+Message-ID: <544049.patch.018df009f10a@nixpkgs.nixlore.dev>
+In-Reply-To: <544049@nixpkgs.nixlore.dev>
+References: <544049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544048/commits/16477632da77c1bb7469dbeb24298c7420d9bb2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544049/commits/018df009f10aec269120e3319cd46b198162646e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9315b841a7c7ee27b2be453a641ee79b76eddf5c.
+partial revert of 2f852c210864ef1483e4d3f813d05016d7b17b11
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/by-name/co/concord-tui/package.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 743c769e2047..463e73d32190 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -112,8 +112,6 @@
-   guiSupport ? false,
-   gst-plugins-bad,
-   apple-sdk_gstreamer,
--  # TODO: Clean up on `staging`.
--  llvmPackages,
+diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
+index f2ea41311f2e..4b074f9052d5 100644
+--- a/pkgs/by-name/co/concord-tui/package.nix
++++ b/pkgs/by-name/co/concord-tui/package.nix
+@@ -7,8 +7,6 @@
+   opus,
+   lib,
+   stdenv,
+-  # TODO: Clean up on `staging`
+-  lld,
+   nix-update-script,
  }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -158,10 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.hostPlatform.isLinux) [
-     wayland-scanner
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -33,21 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     pkg-config
+     cmake
 -  ]
--  # TODO: Clean up on `staging`.
+-  # TODO: Clean up on `staging`
 -  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    llvmPackages.lld
+-    lld
    ];
  
-   buildInputs = [
-@@ -414,9 +408,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # that trip up clang with format security enabled.
-   hardeningDisable = [ "format" ];
+   __darwinAllowLocalNetworking = true;
  
--  # TODO: Clean up on `staging`.
--  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
+   __structuredAttrs = true;
+ 
+-  # TODO: Clean up on `staging`
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NIX_CFLAGS_LINK = "-fuse-ld=${lib.getExe' lld "ld64.lld"}";
+-  };
 -
-   doCheck = false; # fails 20 out of 58 tests, expensive
+   passthru.updateScript = nix-update-script { };
  
-   preFixup = ''
+   meta = {
