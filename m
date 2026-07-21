@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-moegirl: 20260712 -> 20260713
-Date: Tue, 21 Jul 2026 18:37:31 +0000
-Message-ID: <544018.merged.1784659051@nixpkgs.nixlore.dev>
-In-Reply-To: <544018@nixpkgs.nixlore.dev>
-References: <544018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: increase UDP buffer size to match linked recommendation
+Date: Tue, 21 Jul 2026 18:41:12 +0000
+Message-ID: <544042.merged.1784659272@nixpkgs.nixlore.dev>
+In-Reply-To: <544042@nixpkgs.nixlore.dev>
+References: <544042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544042
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 985cad6b52d5df6d316988c0d2107c74856afa09.
+Merged into master as e4f115708c01b4492e24a6aa048ba75b7a36209a.
