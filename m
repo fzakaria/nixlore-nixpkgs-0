@@ -1,109 +1,150 @@
 From: "Jacek Galowicz" <jacek@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] linux-builder-vz: Add release notes and documentation
-Date: Tue, 21 Jul 2026 11:33:52 +0000
-Message-ID: <544193.patch.7e947577046e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] linux-builder-vz: reuse vsock comms from test vms
+Date: Tue, 21 Jul 2026 11:33:53 +0000
+Message-ID: <544193.patch.c08c053f2691@nixpkgs.nixlore.dev>
 In-Reply-To: <544193@nixpkgs.nixlore.dev>
 References: <544193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544193/commits/7e947577046ea75c07be8ce7f9f9b47c0aa49b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544193/commits/c08c053f26918096fecc23dfaaae53b1f6aa099c
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/packages/darwin-builder.section.md        | 51 +++++++++++++++++++
- doc/redirects.json                            |  3 ++
- .../manual/release-notes/rl-2611.section.md   |  2 +
- 3 files changed, 56 insertions(+)
+ nixos/modules/profiles/nix-builder-vz-vm.nix |  9 ++-
+ nixos/modules/virtualisation/vz-vm.nix       | 66 +++++---------------
+ 2 files changed, 22 insertions(+), 53 deletions(-)
 
-diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
-index 6dc598fbcc88..5d2efc51ffa9 100644
---- a/doc/packages/darwin-builder.section.md
-+++ b/doc/packages/darwin-builder.section.md
-@@ -83,6 +83,57 @@ $ sudo launchctl kickstart -k system/org.nixos.nix-daemon
+diff --git a/nixos/modules/profiles/nix-builder-vz-vm.nix b/nixos/modules/profiles/nix-builder-vz-vm.nix
+index 5d8ddf1d3d12..19e3e689a31e 100644
+--- a/nixos/modules/profiles/nix-builder-vz-vm.nix
++++ b/nixos/modules/profiles/nix-builder-vz-vm.nix
+@@ -37,8 +37,8 @@ in
+       {
+         host.address = "127.0.0.1";
+         host.port = cfg.hostPort;
+-        # Must track the port the guest serves SSH on, or the host forwards nowhere.
+-        guest.port = config.virtualisation.vz.vsockSSH.port;
++        # `systemd-ssh-generator` serves SSH on vsock port 22 in the guest.
++        guest.port = 22;
+       }
+     ];
  
- Note that if the builder is running and you have created the above ssh conf file, you can ssh into the builder with `sudo ssh builder@linux-builder`.
+@@ -71,8 +71,11 @@ in
+     };
  
-+## Using the Virtualization.framework backend {#sec-darwin-builder-vz}
-+
-+`darwin.linux-builder-vz` is a variant of `darwin.linux-builder` that runs the same
-+NixOS guest on Apple's Virtualization.framework (via `pkgs.vzvm`) instead of QEMU.
-+Instead of emulating x86_64, it exposes Rosetta to the guest, so `x86_64-linux`
-+builds are translated rather than emulated, which is substantially faster. It
-+requires an Apple silicon host (`aarch64-darwin`) running macOS 13 or newer, with
-+Rosetta installed:
-+
-+```ShellSession
-+$ softwareupdate --install-rosetta --agree-to-license
-+```
-+
-+The builder refuses to start when Rosetta is missing, rather than silently dropping
-+`x86_64-linux` support; set `virtualisation.vz.rosetta.enable = false` to run
-+without it.
-+
-+It is a drop-in replacement: it listens on the same host port (31022) and presents
-+the same host key as the QEMU builder, so the `nix.conf` and SSH configuration
-+described above apply unchanged; only the transport behind the port changes, from
-+TCP forwarding to vsock. Since a single builder VM handles both architectures
-+through Rosetta, list both systems in your `builders` entry
-+(`aarch64-linux,x86_64-linux`), or with nix-darwin:
-+
-+```nix
-+{
-+  nix.linux-builder = {
-+    enable = true;
-+    package = pkgs.darwin.linux-builder-vz;
-+    systems = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+  };
-+}
-+```
-+
-+When switching an existing QEMU builder over, delete its data disk first (e.g.
-+`sudo rm /var/lib/linux-builder/nixos.qcow2`): the vz builder reuses the file name
-+but writes a raw image, and refuses to misread a genuine qcow2 left behind.
-+
-+The guest console goes to the macOS unified log by default; read it with:
-+
-+```ShellSession
-+$ /usr/bin/log show --last 5m --predicate 'subsystem == "systems.applicative.vzvm"'
-+```
-+
-+The `virtualisation.vz.*` NixOS options configure the backend further, e.g.
-+`virtualisation.vz.nestedVirtualization` gives the guest a working `/dev/kvm` for
-+running NixOS integration tests on the builder (macOS 15+, M3 or newer).
-+
- ## Example flake usage {#sec-darwin-builder-example-flake}
+     # The dependency belongs on the per-connection service, not on the socket.
+-    systemd.services."vzvm-ssh@" = {
++    systemd.services."sshd-vsock@" = {
++      overrideStrategy = "asDropin";
+       requires = [ "copy-builder-keys.service" ];
++      # ssh works before DHCP finishes
++      # don't accept build requests when substitution would still fail
+       wants = [ "network-online.target" ];
+       after = [
+         "copy-builder-keys.service"
+diff --git a/nixos/modules/virtualisation/vz-vm.nix b/nixos/modules/virtualisation/vz-vm.nix
+index a2791649a58c..61670d8f6bc4 100644
+--- a/nixos/modules/virtualisation/vz-vm.nix
++++ b/nixos/modules/virtualisation/vz-vm.nix
+@@ -179,28 +179,6 @@ in
+       '';
+     };
  
- ```nix
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 19ac1ce89977..9a72f1f97e62 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -440,6 +440,9 @@
-   "sec-darwin-availability-checks": [
-     "index.html#sec-darwin-availability-checks"
-   ],
-+  "sec-darwin-builder-vz": [
-+    "index.html#sec-darwin-builder-vz"
-+  ],
-   "sec-darwin-libcxx-deployment-targets": [
-     "index.html#sec-darwin-libcxx-deployment-targets"
-   ],
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 848ec7504431..fe80f976998b 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -112,6 +112,8 @@
+-    virtualisation.vz.vsockSSH = {
+-      enable = lib.mkOption {
+-        type = lib.types.bool;
+-        default = config.services.openssh.enable;
+-        defaultText = lib.literalExpression "config.services.openssh.enable";
+-        description = ''
+-          Serve SSH on a vsock port in addition to any TCP listeners.
+-
+-          Inbound connections arrive over vsock rather than TCP because NAT
+-          networking gives the guest no stable inbound address. Each connection
+-          is handed to its own `sshd -i`, same way a socket-activated `sshd`
+-          works over TCP.
+-        '';
+-      };
+-
+-      port = lib.mkOption {
+-        type = lib.types.port;
+-        default = 22;
+-        description = "vsock port that SSH is served on.";
+-      };
+-    };
+-
+     virtualisation.vz.extraConfig = lib.mkOption {
+       type = lib.types.attrs;
+       default = { };
+@@ -248,8 +226,8 @@ in
+         "overlay"
+       ];
  
- - The `shell_interact()` function on interactive runs of NixOS VM tests has been deprecated. Use the SSH backdoor instead.
+-      # All inbound connections go via vsock
+-      boot.kernelModules = [ "vmw_vsock_virtio_transport" ];
++      # Inbound connections go via vsock; loaded in the initrd so `systemd-ssh-generator` finds `/dev/vsock`.
++      boot.initrd.kernelModules = [ "vmw_vsock_virtio_transport" ];
  
-+- `darwin.linux-builder-vz` has been added: a variant of `darwin.linux-builder` that runs the builder guest on Apple's Virtualization.framework via the new `vzvm` package, translating `x86_64-linux` builds with Rosetta instead of emulating them. Apple silicon hosts only. As part of this, the `nixos/modules/profiles/nix-builder-vm.nix` profile has been split into the backend-neutral `nixos/modules/profiles/nix-builder.nix` and a QEMU-specific part. Existing imports of `nix-builder-vm.nix` keep working unchanged.
+       boot.initrd.systemd.enable = lib.mkDefault true;
+ 
+@@ -401,44 +379,32 @@ in
+           '';
+     }
+ 
+-    (lib.mkIf vzCfg.vsockSSH.enable {
+-      # sshd has no vsock listener, so systemd owns the socket and hands it each connection.
+-      systemd.sockets.vzvm-ssh = {
+-        description = "SSH vsock socket";
+-        wantedBy = [ "sockets.target" ];
++    (lib.mkIf config.services.openssh.enable {
++      # `systemd-ssh-generator` serves SSH on vsock:22; retune its socket for `ssh-ng://` build traffic.
++      systemd.sockets.sshd-vsock = {
++        overrideStrategy = "asDropin";
+         socketConfig = {
+-          ListenStream = "vsock::${toString vzCfg.vsockSSH.port}";
+-          Accept = true;
+-
+-          # The default 64 suits interactive logins, not `ssh-ng://`; past the limit systemd
+-          # stops accepting and connections hang without a banner or a log line anywhere.
++          # past the default 64 concurrent connections, systemd stops accepting and ssh hangs silently
+           MaxConnections = 512;
+ 
+-          # stop the socket unit outright once exceeded
++          # don't stop the socket unit outright when connections arrive in bursts
+           TriggerLimitIntervalSec = 0;
+         };
+       };
+ 
++      systemd.services."sshd-vsock@" = {
++        overrideStrategy = "asDropin";
++        # don't race host key generation on first boot
++        wants = [ "sshd-keygen.service" ];
++        after = [ "sshd-keygen.service" ];
++        serviceConfig.TimeoutStopSec = 10;
++      };
 +
- - [services.netbox](#opt-services.netbox.enable) has received a number of updates:
-   - Default settings can now be introspected at [](#opt-services.netbox.settings).
-   - Environment files can now be passed at [](#opt-services.netbox.environmentFiles).
+       # vsock delivers no RST, so without keepalives a session whose peer vanished never dies.
+       services.openssh.settings = {
+         ClientAliveInterval = lib.mkDefault 60;
+         ClientAliveCountMax = lib.mkDefault 3;
+       };
+-
+-      systemd.services."vzvm-ssh@" = {
+-        description = "SSH per-connection daemon (vsock)";
+-        after = [ "sshd-keygen.service" ];
+-        serviceConfig = {
+-          ExecStart = "-${lib.getExe' config.services.openssh.package "sshd"} -i -f /etc/ssh/sshd_config";
+-          StandardInput = "socket";
+-          StandardOutput = "socket";
+-          StandardError = "journal";
+-
+-          # Not `KillMode = "process"`: sshd's `nix-daemon` child would outlive the connection
+-          # and leak instances against MaxConnections until the guest stops accepting SSH.
+-          TimeoutStopSec = 10;
+-        };
+-      };
+     })
+ 
+     (lib.mkIf cfg.useHostCerts {
