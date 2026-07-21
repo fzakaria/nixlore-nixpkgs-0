@@ -1,27 +1,17 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
-Date: Tue, 21 Jul 2026 08:35:40 +0000
-Message-ID: <542504.rc3620620547@nixpkgs.nixlore.dev>
-In-Reply-To: <542504.rc3615577466@nixpkgs.nixlore.dev>
-References: <542504@nixpkgs.nixlore.dev> <542504.rc3615577466@nixpkgs.nixlore.dev>
+Subject: Re: vivaldi: 26.05 8.1.4087.48 undefined symbol: av_dynamic_hdr_smpte2094_app5_to_t35
+Date: Tue, 21 Jul 2026 09:37:07 +0000
+Message-ID: <542284.c5032409433@nixpkgs.nixlore.dev>
+In-Reply-To: <542284@nixpkgs.nixlore.dev>
+References: <542284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504#discussion_r3620620547
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542284#issuecomment-5032409433
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dspy/default.nix b/pkgs/development/python-modules/dspy/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    datamodel-code-generator
-> +    pillow
-> +  ];
-> +
-> +  # skip tests that need network access
-> +  preCheck = ''
-> +    rm tests/signatures/test_adapter_image.py
-> +  '';
+vivaldi-ffmpeg-codecs is essentially a package that provides a customized libffmpeg.so, so upgrading it resolves the issue.
 
-Thanks! My search-fu somehow failed me when I searched for a way to _skip_ test files. Will make sure to read up on these docs.
+Also, its pname, chromium-codecs-ffmpeg-extra, is a bit odd.
