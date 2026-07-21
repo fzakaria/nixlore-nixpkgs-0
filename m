@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stylelint-lsp: migrate from pnpm_9 to pnpm_11
-Date: Sun, 19 Jul 2026 16:48:09 +0000
-Message-ID: <530554.r4731116571@nixpkgs.nixlore.dev>
-In-Reply-To: <530554@nixpkgs.nixlore.dev>
-References: <530554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-bio: 0.7.2 -> 0.7.3
+Date: Tue, 21 Jul 2026 00:01:35 +0000
+Message-ID: <530221.merged.1784592095@nixpkgs.nixlore.dev>
+In-Reply-To: <530221@nixpkgs.nixlore.dev>
+References: <530221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530554#pullrequestreview-4731116571
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530221
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as c3d7bab8cbf774744a403352a776cb392617d22e.
