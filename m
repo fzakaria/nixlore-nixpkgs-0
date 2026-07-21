@@ -1,150 +1,133 @@
 From: "Jacek Galowicz" <jacek@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] linux-builder-vz: reuse vsock comms from test vms
-Date: Tue, 21 Jul 2026 11:33:53 +0000
-Message-ID: <544193.patch.c08c053f2691@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] qemu-vm and vz-vm: deduplicate erofs image creation
+Date: Tue, 21 Jul 2026 11:33:54 +0000
+Message-ID: <544193.patch.325e6b233175@nixpkgs.nixlore.dev>
 In-Reply-To: <544193@nixpkgs.nixlore.dev>
 References: <544193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544193/commits/c08c053f26918096fecc23dfaaae53b1f6aa099c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544193/commits/325e6b23317592181bb966b7f082d3f6f797a7a4
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/profiles/nix-builder-vz-vm.nix |  9 ++-
- nixos/modules/virtualisation/vz-vm.nix       | 66 +++++---------------
- 2 files changed, 22 insertions(+), 53 deletions(-)
+ nixos/lib/erofs-store-image.nix          | 30 ++++++++++++++++++++++++
+ nixos/modules/virtualisation/qemu-vm.nix | 25 ++++++--------------
+ nixos/modules/virtualisation/vz-vm.nix   | 23 +++++-------------
+ 3 files changed, 43 insertions(+), 35 deletions(-)
+ create mode 100644 nixos/lib/erofs-store-image.nix
 
-diff --git a/nixos/modules/profiles/nix-builder-vz-vm.nix b/nixos/modules/profiles/nix-builder-vz-vm.nix
-index 5d8ddf1d3d12..19e3e689a31e 100644
---- a/nixos/modules/profiles/nix-builder-vz-vm.nix
-+++ b/nixos/modules/profiles/nix-builder-vz-vm.nix
-@@ -37,8 +37,8 @@ in
-       {
-         host.address = "127.0.0.1";
-         host.port = cfg.hostPort;
--        # Must track the port the guest serves SSH on, or the host forwards nowhere.
--        guest.port = config.virtualisation.vz.vsockSSH.port;
-+        # `systemd-ssh-generator` serves SSH on vsock port 22 in the guest.
-+        guest.port = 22;
-       }
-     ];
+diff --git a/nixos/lib/erofs-store-image.nix b/nixos/lib/erofs-store-image.nix
+new file mode 100644
+index 000000000000..bbd22c0c50a1
+--- /dev/null
++++ b/nixos/lib/erofs-store-image.nix
+@@ -0,0 +1,30 @@
++# Shell-script fragment that packs a Nix store closure into a read-only erofs
++# image, built on the host when the VM starts. Shared by the VM backends
++# `qemu-vm.nix` and `vz-vm.nix`
++{
++  hostPkgs,
++  # path to a file listing the store paths to pack, one per line
++  storePaths,
++  # filesystem label of the image
++  label,
++  # shell word the image is written to
++  destination,
++}:
++''
++  ${hostPkgs.gnutar}/bin/tar --create \
++    --absolute-names \
++    --verbatim-files-from \
++    --transform 'flags=rSh;s|/nix/store/||' \
++    --transform 'flags=rSh;s|~nix~case~hack~[[:digit:]]\+||g' \
++    --files-from ${storePaths} \
++    | ${hostPkgs.erofs-utils}/bin/mkfs.erofs \
++      --quiet \
++      --force-uid=0 \
++      --force-gid=0 \
++      -L ${label} \
++      -U eb176051-bd15-49b7-9e6b-462e0b467019 \
++      -T 0 \
++      --hard-dereference \
++      --tar=f \
++      ${destination}
++''
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 59645757575f..a269f6e1d115 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -172,30 +172,19 @@ let
+     ${lib.optionalString (cfg.useNixStoreImage) ''
+       echo "Creating Nix store image..."
  
-@@ -71,8 +71,11 @@ in
-     };
+-      ${hostPkgs.gnutar}/bin/tar --create \
+-        --absolute-names \
+-        --verbatim-files-from \
+-        --transform 'flags=rSh;s|/nix/store/||' \
+-        --transform 'flags=rSh;s|~nix~case~hack~[[:digit:]]\+||g' \
+-        --files-from ${
++      ${import ../../lib/erofs-store-image.nix {
++        inherit hostPkgs;
++        storePaths = "${
+           hostPkgs.closureInfo {
+             rootPaths = [
+               config.system.build.toplevel
+               regInfo
+             ];
+           }
+-        }/store-paths \
+-        | ${hostPkgs.erofs-utils}/bin/mkfs.erofs \
+-          --quiet \
+-          --force-uid=0 \
+-          --force-gid=0 \
+-          -L ${nixStoreFilesystemLabel} \
+-          -U eb176051-bd15-49b7-9e6b-462e0b467019 \
+-          -T 0 \
+-          --hard-dereference \
+-          --tar=f \
+-          "$TMPDIR"/store.img
+-
++        }/store-paths";
++        label = nixStoreFilesystemLabel;
++        destination = ''"$TMPDIR"/store.img'';
++      }}
+       echo "Created Nix store image."
+     ''}
  
-     # The dependency belongs on the per-connection service, not on the socket.
--    systemd.services."vzvm-ssh@" = {
-+    systemd.services."sshd-vsock@" = {
-+      overrideStrategy = "asDropin";
-       requires = [ "copy-builder-keys.service" ];
-+      # ssh works before DHCP finishes
-+      # don't accept build requests when substitution would still fail
-       wants = [ "network-online.target" ];
-       after = [
-         "copy-builder-keys.service"
 diff --git a/nixos/modules/virtualisation/vz-vm.nix b/nixos/modules/virtualisation/vz-vm.nix
-index a2791649a58c..61670d8f6bc4 100644
+index 61670d8f6bc4..5d1fa1a23ae2 100644
 --- a/nixos/modules/virtualisation/vz-vm.nix
 +++ b/nixos/modules/virtualisation/vz-vm.nix
-@@ -179,28 +179,6 @@ in
-       '';
-     };
+@@ -323,23 +323,12 @@ in
+                 # shellcheck disable=SC2064
+                 trap "rm -f '$storeImageTmp'" EXIT
  
--    virtualisation.vz.vsockSSH = {
--      enable = lib.mkOption {
--        type = lib.types.bool;
--        default = config.services.openssh.enable;
--        defaultText = lib.literalExpression "config.services.openssh.enable";
--        description = ''
--          Serve SSH on a vsock port in addition to any TCP listeners.
+-                ${hostPkgs.gnutar}/bin/tar --create \
+-                  --absolute-names \
+-                  --verbatim-files-from \
+-                  --transform 'flags=rSh;s|/nix/store/||' \
+-                  --transform 'flags=rSh;s|~nix~case~hack~[[:digit:]]\+||g' \
+-                  --files-from ${storeClosureInfo}/store-paths \
+-                  | ${hostPkgs.erofs-utils}/bin/mkfs.erofs \
+-                    --quiet \
+-                    --force-uid=0 \
+-                    --force-gid=0 \
+-                    -L nix-store \
+-                    -U eb176051-bd15-49b7-9e6b-462e0b467019 \
+-                    -T 0 \
+-                    --hard-dereference \
+-                    --tar=f \
+-                    "$storeImageTmp"
 -
--          Inbound connections arrive over vsock rather than TCP because NAT
--          networking gives the guest no stable inbound address. Each connection
--          is handed to its own `sshd -i`, same way a socket-activated `sshd`
--          works over TCP.
--        '';
--      };
--
--      port = lib.mkOption {
--        type = lib.types.port;
--        default = 22;
--        description = "vsock port that SSH is served on.";
--      };
--    };
--
-     virtualisation.vz.extraConfig = lib.mkOption {
-       type = lib.types.attrs;
-       default = { };
-@@ -248,8 +226,8 @@ in
-         "overlay"
-       ];
++                ${import ../../lib/erofs-store-image.nix {
++                  inherit hostPkgs;
++                  storePaths = "${storeClosureInfo}/store-paths";
++                  label = "nix-store";
++                  destination = ''"$storeImageTmp"'';
++                }}
+                 mv "$storeImageTmp" "$storeImage"
+                 trap - EXIT
  
--      # All inbound connections go via vsock
--      boot.kernelModules = [ "vmw_vsock_virtio_transport" ];
-+      # Inbound connections go via vsock; loaded in the initrd so `systemd-ssh-generator` finds `/dev/vsock`.
-+      boot.initrd.kernelModules = [ "vmw_vsock_virtio_transport" ];
- 
-       boot.initrd.systemd.enable = lib.mkDefault true;
- 
-@@ -401,44 +379,32 @@ in
-           '';
-     }
- 
--    (lib.mkIf vzCfg.vsockSSH.enable {
--      # sshd has no vsock listener, so systemd owns the socket and hands it each connection.
--      systemd.sockets.vzvm-ssh = {
--        description = "SSH vsock socket";
--        wantedBy = [ "sockets.target" ];
-+    (lib.mkIf config.services.openssh.enable {
-+      # `systemd-ssh-generator` serves SSH on vsock:22; retune its socket for `ssh-ng://` build traffic.
-+      systemd.sockets.sshd-vsock = {
-+        overrideStrategy = "asDropin";
-         socketConfig = {
--          ListenStream = "vsock::${toString vzCfg.vsockSSH.port}";
--          Accept = true;
--
--          # The default 64 suits interactive logins, not `ssh-ng://`; past the limit systemd
--          # stops accepting and connections hang without a banner or a log line anywhere.
-+          # past the default 64 concurrent connections, systemd stops accepting and ssh hangs silently
-           MaxConnections = 512;
- 
--          # stop the socket unit outright once exceeded
-+          # don't stop the socket unit outright when connections arrive in bursts
-           TriggerLimitIntervalSec = 0;
-         };
-       };
- 
-+      systemd.services."sshd-vsock@" = {
-+        overrideStrategy = "asDropin";
-+        # don't race host key generation on first boot
-+        wants = [ "sshd-keygen.service" ];
-+        after = [ "sshd-keygen.service" ];
-+        serviceConfig.TimeoutStopSec = 10;
-+      };
-+
-       # vsock delivers no RST, so without keepalives a session whose peer vanished never dies.
-       services.openssh.settings = {
-         ClientAliveInterval = lib.mkDefault 60;
-         ClientAliveCountMax = lib.mkDefault 3;
-       };
--
--      systemd.services."vzvm-ssh@" = {
--        description = "SSH per-connection daemon (vsock)";
--        after = [ "sshd-keygen.service" ];
--        serviceConfig = {
--          ExecStart = "-${lib.getExe' config.services.openssh.package "sshd"} -i -f /etc/ssh/sshd_config";
--          StandardInput = "socket";
--          StandardOutput = "socket";
--          StandardError = "journal";
--
--          # Not `KillMode = "process"`: sshd's `nix-daemon` child would outlive the connection
--          # and leak instances against MaxConnections until the guest stops accepting SSH.
--          TimeoutStopSec = 10;
--        };
--      };
-     })
- 
-     (lib.mkIf cfg.useHostCerts {
