@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiddit: 3.9.5 -> 3.9.7
-Date: Tue, 21 Jul 2026 04:34:26 +0000
-Message-ID: <544066.patch.759dad1d3769@nixpkgs.nixlore.dev>
-In-Reply-To: <544066@nixpkgs.nixlore.dev>
-References: <544066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/syncthing: fix unix socket curl address
+Date: Tue, 21 Jul 2026 04:43:05 +0000
+Message-ID: <544067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544066/commits/759dad1d37690407d3836ca9a9fc088789c9086d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tiddit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #540735.
 
-diff --git a/pkgs/by-name/ti/tiddit/package.nix b/pkgs/by-name/ti/tiddit/package.nix
-index 562f44a65f2e..5bb402ec8d61 100644
---- a/pkgs/by-name/ti/tiddit/package.nix
-+++ b/pkgs/by-name/ti/tiddit/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tiddit";
--  version = "3.9.5";
-+  version = "3.9.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SciLifeLab";
-     repo = "TIDDIT";
-     tag = "TIDDIT-${finalAttrs.version}";
--    hash = "sha256-6uJZzetqRS0czX4qjjPgiSaPun7BkrPYllDdFWNK84k=";
-+    hash = "sha256-B3vUxLEnOdX733iGOfMmueVaSEqMmlp6fN4M8oElNNQ=";
-   };
- 
-   build-system = with python3Packages; [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544067
+base-commit: 40d5bb52a3ff4f3b522f6f297a5f7c1b37b20d0c
