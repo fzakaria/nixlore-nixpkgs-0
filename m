@@ -1,16 +1,15 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zrok Python ProxyShare can be used as an SSRF proxy through absolute URL paths
-Date: Tue, 21 Jul 2026 15:00:35 +0000
-Message-ID: <544174.c5035619522@nixpkgs.nixlore.dev>
-In-Reply-To: <544174@nixpkgs.nixlore.dev>
-References: <544174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centrifugo: 6.6.2 -> 6.9.1
+Date: Tue, 21 Jul 2026 15:03:23 +0000
+Message-ID: <544214.merged.1784646203@nixpkgs.nixlore.dev>
+In-Reply-To: <544214@nixpkgs.nixlore.dev>
+References: <544214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544174#issuecomment-5035619522
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544214
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone with maintainer rights could unblock #479197 (draft PR) or help out there with actual write rights?
-The PR was dormant for awhile which is why it now conflicts, because of I assume https://github.com/NixOS/nixpkgs/commit/fdb820602ba46f2f08019e0629c65073675b32e3
+Merged into master as bc6d4a3a73db1ebac6166ed159e644310d030770.
