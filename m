@@ -1,15 +1,26 @@
-From: "alberand" <alberand@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsdump: fix buffer overflow crash
-Date: Tue, 21 Jul 2026 12:46:38 +0000
-Message-ID: <533325.c5034189123@nixpkgs.nixlore.dev>
-In-Reply-To: <533325@nixpkgs.nixlore.dev>
-References: <533325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: migrate to meta.problems
+Date: Tue, 21 Jul 2026 13:33:25 +0000
+Message-ID: <533181.rc3622575585@nixpkgs.nixlore.dev>
+In-Reply-To: <533181.patch.10841d384bac@nixpkgs.nixlore.dev>
+References: <533181@nixpkgs.nixlore.dev> <533181.patch.10841d384bac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533325#issuecomment-5034189123
-X-GitHub-Login: alberand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533181#discussion_r3622575585
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated PR to use patch instead of disabling fortification. Seems to not crash anymore.
+> diff --git a/pkgs/development/cuda-modules/packages/nsight_compute.nix b/pkgs/development/cuda-modules/packages/nsight_compute.nix
+> @@ -135,6 +124,20 @@ buildRedist (
+>        changelog = "https://docs.nvidia.com/nsight-compute/ReleaseNotes";
+>  
+>        mainProgram = "ncu";
+> +
+> +      problems =
+> +        lib.optionalAttrs (lib.versionOlder finalAttrs.version "2022.2.0" && qt5 == null) {
+> +          qt5Missing = {
+> +            kind = "broken";
+
+Why not `unsupported` here?
