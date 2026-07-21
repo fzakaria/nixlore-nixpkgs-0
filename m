@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bentopdf: map vhost via lib.mkDefault
-Date: Tue, 21 Jul 2026 18:56:22 +0000
-Message-ID: <543983.merged.1784660182@nixpkgs.nixlore.dev>
-In-Reply-To: <543983@nixpkgs.nixlore.dev>
-References: <543983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/lint-commits: add more conventional commit prefixes
+Date: Tue, 21 Jul 2026 19:18:12 +0000
+Message-ID: <544032.c5038105988@nixpkgs.nixlore.dev>
+In-Reply-To: <544032@nixpkgs.nixlore.dev>
+References: <544032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543983
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544032#issuecomment-5038105988
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23d55b2809f0f249d419193d2cc1ca16a80cc802.
+I don't think the oh-my-fish bump was intended to be included in this.
