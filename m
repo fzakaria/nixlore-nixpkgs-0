@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoprism: 251130-b3068414c -> 260601-a7d098548
-Date: Tue, 21 Jul 2026 01:02:25 +0000
-Message-ID: <543391.merged.1784595745@nixpkgs.nixlore.dev>
-In-Reply-To: <543391@nixpkgs.nixlore.dev>
-References: <543391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
+Date: Tue, 21 Jul 2026 03:46:12 +0000
+Message-ID: <543470.c5029923584@nixpkgs.nixlore.dev>
+In-Reply-To: <543470@nixpkgs.nixlore.dev>
+References: <543470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543391
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543470#issuecomment-5029923584
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94948cac48b7f008e3b243782c0a262c6a73ab4a.
+I'm curious of why not just use the generic electron version instead of specifying it, Electron rarely introduces breaking changes and it would prevent updating this package ever so often. I don't see the harm of vesktop being in a newer electron version than upstream :p
