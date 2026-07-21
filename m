@@ -1,23 +1,27 @@
-From: "julien-noblet" <julien-noblet@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openscad-unstable
-Date: Tue, 21 Jul 2026 20:50:45 +0000
-Message-ID: <543373.c5038917801@nixpkgs.nixlore.dev>
-In-Reply-To: <543373@nixpkgs.nixlore.dev>
-References: <543373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellModules.darcs: drop unused fgl
+Date: Tue, 21 Jul 2026 21:07:25 +0000
+Message-ID: <543351.rc3625713835@nixpkgs.nixlore.dev>
+In-Reply-To: <543351.rc3610430320@nixpkgs.nixlore.dev>
+References: <543351@nixpkgs.nixlore.dev> <543351.rc3610430320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543373#issuecomment-5038917801
-X-GitHub-Login: julien-noblet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543351#discussion_r3625713835
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same issue! As a temporary workaround, I used the following override in my Nix configuration:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2042,14 +2042,29 @@ with haskellLib;
+> [...]
+> +  darcs =
+> +    overrideCabal
+> +      (drv: {
+> +        # fgl isn’t used; removing it avoids Template Haskell & its
+> +        # cross-compilation failures.
+> +        #
+> +        # See: https://hub.darcs.net/darcs/darcs-reviewed/patch/3a8e57ef9fed776f62a3538f8842b6593546e368
+> +        libraryHaskellDepends = builtins.filter (x: x.pname or "" != "fgl") drv.libraryHaskellDepends;
 
-```nix
-    pkgs.openscad-unstable.overrideAttrs (oldAttrs: {
-      cmakeFlags =
-        (builtins.filter (flag: !(lib.hasPrefix "-DCMAKE_EXE_LINKER_FLAGS=" flag)) (oldAttrs.cmakeFlags or [ ]))
-        ++ [ "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=bfd" ];
-    })
-```
+Yes, it has to, but it's better to set the input to `null` than filter the inputs.
