@@ -1,30 +1,15 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.40.2 -> 1.42.4
-Date: Tue, 21 Jul 2026 14:13:06 +0000
-Message-ID: <544097.c5035104617@nixpkgs.nixlore.dev>
-In-Reply-To: <544097@nixpkgs.nixlore.dev>
-References: <544097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] ocamlPackages.lrgrep: init at 0.9
+Date: Tue, 21 Jul 2026 14:15:40 +0000
+Message-ID: <544232.merged.1784643340@nixpkgs.nixlore.dev>
+In-Reply-To: <544232@nixpkgs.nixlore.dev>
+References: <544232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544097#issuecomment-5035104617
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544232
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 1.42.4
-https://github.com/praetorian-inc/nerva/releases#release-v1.42.4
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544097`
-Commit: `34b208501bcbfbe6f39407b8034417c33c9854ce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nerva
+Merged into release-26.05 as 77d62ab821b6a3c9d67a6a8d7dead2a4feddde2e.
