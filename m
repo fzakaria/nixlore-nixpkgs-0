@@ -1,16 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox: 152.0.6 -> 153.0; 140.12.0esr -> 140.13.0esr; init at 153.0esr
-Date: Tue, 21 Jul 2026 13:57:36 +0000
-Message-ID: <543798.c5034941720@nixpkgs.nixlore.dev>
-In-Reply-To: <543798@nixpkgs.nixlore.dev>
-References: <543798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantor: fix dependencies
+Date: Tue, 21 Jul 2026 13:59:13 +0000
+Message-ID: <544033.rc3622770344@nixpkgs.nixlore.dev>
+In-Reply-To: <544033.rc3620094656@nixpkgs.nixlore.dev>
+References: <544033@nixpkgs.nixlore.dev> <544033.rc3620094656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543798#issuecomment-5034941720
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#discussion_r3622770344
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/security/advisories/mfsa2026-68/
-https://www.mozilla.org/security/advisories/mfsa2026-70/
+> diff --git a/pkgs/kde/gear/cantor/default.nix b/pkgs/kde/gear/cantor/default.nix
+
+Will fix. glib is necessary tho. I don't know why, but it's present in the [source build](https://github.com/KDE/cantor/blob/master/snapcraft.yaml) too.
