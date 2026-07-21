@@ -1,41 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/40] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.07.1 -> 2026.07.3
-Date: Tue, 21 Jul 2026 19:10:02 +0000
-Message-ID: <544312.patch.b40c6aaf31da@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/40] home-assistant-custom-lovelace-modules.custom-sidebar: 16.0.0 -> 16.1.0
+Date: Tue, 21 Jul 2026 19:10:03 +0000
+Message-ID: <544312.patch.27198f3b937d@nixpkgs.nixlore.dev>
 In-Reply-To: <544312@nixpkgs.nixlore.dev>
 References: <544312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312/commits/b40c6aaf31dafbde08afcd183a23261fc508162b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312/commits/27198f3b937d7d39bdf85a7c4091abb726210316
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elax46/custom-brand-icons/compare/2026.07.1...2026.07.3
+Diff: https://github.com/elchininet/custom-sidebar/compare/v16.0.0...v16.1.0
 
-Changelog: https://github.com/elax46/custom-brand-icons/releases/tag/2026.07.3
+Changelog: https://github.com/elchininet/custom-sidebar/releases/tag/v16.1.0
 ---
- .../custom-lovelace-modules/custom-brand-icons/package.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/custom-sidebar/package.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-index c8fc97bcc002..04599c79577c 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "custom-brand-icons";
--  version = "2026.07.1";
-+  version = "2026.07.3";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
+index d5041e4d3e38..eef080bdbef1 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
+@@ -12,20 +12,20 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "custom-sidebar";
+-  version = "16.0.0";
++  version = "16.1.0";
  
    src = fetchFromGitHub {
-     owner = "elax46";
-     repo = "custom-brand-icons";
-     tag = finalAttrs.version;
--    hash = "sha256-nWoZ6tArSGmZY9pn2G/2jXGEM7ip8LGQ5+1FnYFI5SI=";
-+    hash = "sha256-CDqrvY+Gcys1PE7aASfMVqgbw7BNsimCsTh6AkfFdys=";
+     owner = "elchininet";
+     repo = "custom-sidebar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ST7wgxl9bpsHvguYbZQYYWO1KkinSrNCrbugVBJGvJo=";
++    hash = "sha256-41q0GxwX8jQEX9TOjSqLw9VU4wA/7D7tM0CTgKBYNcg=";
    };
  
-   npmDepsHash = "sha256-+Kn2WQ1MQMKTJ0He/k9NxUpoac9sB61zWRt2wha6c7g=";
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-SbjE9u2RZ8M6GHxk7NkvyihGDiO6v/1LHywvaP8OcQM=";
++    hash = "sha256-cwyhL2fC4j7XDayS/kaVCTOTdQ0BqfUgC7kp+l1fk8M=";
+   };
+ 
+   nativeBuildInputs = [
