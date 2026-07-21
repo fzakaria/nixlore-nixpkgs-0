@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] afew: 3.0.1 -> 4.0.1
-Date: Tue, 21 Jul 2026 15:41:00 +0000
-Message-ID: <541691.c5036033646@nixpkgs.nixlore.dev>
-In-Reply-To: <541691@nixpkgs.nixlore.dev>
-References: <541691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nocturne: add versionCheckHook
+Date: Tue, 21 Jul 2026 15:56:16 +0000
+Message-ID: <541586.r4746488485@nixpkgs.nixlore.dev>
+In-Reply-To: <541586@nixpkgs.nixlore.dev>
+References: <541586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541691#issuecomment-5036033646
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541586#pullrequestreview-4746488485
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This got fixed upstream, bump PR to 4.0.2 is in https://github.com/NixOS/nixpkgs/pull/544256.
+Approved.
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
