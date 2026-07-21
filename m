@@ -1,129 +1,121 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: h2o: security issues before June 4
-Date: Tue, 21 Jul 2026 10:54:52 +0000
-Message-ID: <544146@nixpkgs.nixlore.dev>
+Subject: crowdsec: security issues < 1.7.8
+Date: Tue, 21 Jul 2026 10:55:34 +0000
+Message-ID: <544147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544147
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2195)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2196)
 
-## [CVE-2026-44452](https://nvd.nist.gov/vuln/detail/CVE-2026-44452)
+## [CVE-2026-44981](https://nvd.nist.gov/vuln/detail/CVE-2026-44981)
 
-**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
+**8.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**h2o is vulnerable to heap overrun**
-h2o is an HTTP server with support for HTTP/1.x, HTTP/2 and HTTP/3. Prior to commit 8dc37cb, when h2o receives a ClientHello message over TLS or QUIC and it contains a zero-length SNI extension, the h2o server runs over the zero-length hostname while trying to copy the hostname, assuming that it is NULL-terminated. This is a potential denial-of-service attack vector in sense that it might trigger segmentation violation. This issue has been fixed by commit 8dc37cb.
+**CrowdSec LAPI: Denial of Service via Unbounded Gzip Decompression**
+CrowdSec offers crowdsourced protection against malicious IPs. From 1.7.0 until 1.7.8, the LAPI router used gin-contrib/gzip with DefaultDecompressHandle globally in pkg/apiserver/controllers/controller.go, causing /v1/watchers and /v1/watchers/login to decompress unauthenticated gzip-compressed JSON request bodies without enforcing a maximum decompressed size and allowing excessive heap allocation that can make LAPI unreachable. This issue is fixed in version 1.7.8.
 
 ### References
 
-- [https://github.com/h2o/h2o/security/advisories/GHSA-w68q-rqwx-7wvq](https://github.com/h2o/h2o/security/advisories/GHSA-w68q-rqwx-7wvq) (`x_refsource_CONFIRM`)
-- [https://github.com/h2o/h2o/commit/8dc37cb1e6171f7f772667618ea440696fed82c3](https://github.com/h2o/h2o/commit/8dc37cb1e6171f7f772667618ea440696fed82c3) (`x_refsource_MISC`)
+- [https://github.com/crowdsecurity/crowdsec/security/advisories/GHSA-273h-gvwr-c3qj](https://github.com/crowdsecurity/crowdsec/security/advisories/GHSA-273h-gvwr-c3qj) (`x_refsource_CONFIRM`)
+- [https://github.com/crowdsecurity/crowdsec/commit/54a0dfe6c16b7687b0da6634e0b19ef0f5d9bb30](https://github.com/crowdsecurity/crowdsec/commit/54a0dfe6c16b7687b0da6634e0b19ef0f5d9bb30) (`x_refsource_MISC`)
+- [https://github.com/crowdsecurity/crowdsec/commit/56d0d6915f7f25941dc5b4f484028646f6601a37](https://github.com/crowdsecurity/crowdsec/commit/56d0d6915f7f25941dc5b4f484028646f6601a37) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `h2o` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+h2o+in%3Atitle+-%3E+in%3Atitle))
-  - 2.3.0-rolling-2026-05-15@nixos-26.05
-  - 2.3.0-rolling-2026-06-25@nixos-unstable
-Affected package maintainers: cc @toastal, @thoughtpolice
+- `crowdsec` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crowdsec+in%3Atitle+-%3E+in%3Atitle))
+  - 1.7.7@nixos-26.05
+  - 1.7.8@nixos-unstable
+Affected package maintainers: cc @06kellyjac, @TornaxO7
 
-## [CVE-2026-44453](https://nvd.nist.gov/vuln/detail/CVE-2026-44453)
+### Additional comment
+```
+Needs a backport
+```
+## [CVE-2026-44982](https://nvd.nist.gov/vuln/detail/CVE-2026-44982)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+**7.2 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
 
-**h2o is vulnerable to musl libc stack overflow**
-h2o is an HTTP server with support for HTTP/1.x, HTTP/2 and HTTP/3. Prior to commit 6b5370d, h2o is vulnerable to a Denial of Service attack when calling alloca under certain conditions. When serving static files, h2o builds the file path on stack, by calling alloca. The maximum size of the memory allocated using alloca can be as huge as ~600KB, which exceeds the default pthread stack size used by musl libc (128KB). If the amount of memory allocated by alloca exceeds the stack size, the h2o server crashes with a segmentation fault, while it tries to touch the guard page. This issue has been fixed by commit 6b5370d.
-
-### References
-
-- [https://github.com/h2o/h2o/security/advisories/GHSA-rf9v-m59p-mq84](https://github.com/h2o/h2o/security/advisories/GHSA-rf9v-m59p-mq84) (`x_refsource_CONFIRM`)
-- [https://github.com/h2o/h2o/commit/6b5370d9d09fcf83aa7620ddf77de1954a192181](https://github.com/h2o/h2o/commit/6b5370d9d09fcf83aa7620ddf77de1954a192181) (`x_refsource_MISC`)
-
-### Affected packages
-
-- `h2o` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+h2o+in%3Atitle+-%3E+in%3Atitle))
-  - 2.3.0-rolling-2026-05-15@nixos-26.05
-  - 2.3.0-rolling-2026-06-25@nixos-unstable
-Affected package maintainers: cc @toastal, @thoughtpolice
-
-## [CVE-2026-54340](https://nvd.nist.gov/vuln/detail/CVE-2026-54340)
-
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**h2o has HTTP/2 state amplification**
-h2o is an HTTP server with support for HTTP/1.x, HTTP/2 and HTTP/3. Prior to commit 9265bdd, there is an HTTP/2 state amplification issue that combines HPACK decompression amplification with Slowloris-style stream stalling. Amplified decoded header state can be retained by stalled HTTP/2 streams, and depending on the configuration, additional limits are needed to bound decoded header state and prevent attack. This issue has been fixed by commit 9265bdd.
+**CrowdSec AppSec silently drops request body for chunked / HTTP-2 requests**
+CrowdSec offers crowdsourced protection against malicious IPs. From 1.5.0 until 1.7.8, pkg/appsec/request.go NewParsedRequestFromRequest allocated a request body buffer from max(r.ContentLength, 0), so HTTP/1.1 requests using Transfer-Encoding: chunked and HTTP/2 requests without a content-length header produced an empty body and caused WAF rules targeting REQUEST_BODY, BODY_ARGS, ARGS_POST, JSON, or XML to be skipped. This issue is fixed in version 1.7.8.
 
 ### References
 
-- [https://github.com/h2o/h2o/security/advisories/GHSA-qcrr-wrhc-pgq9](https://github.com/h2o/h2o/security/advisories/GHSA-qcrr-wrhc-pgq9) (`x_refsource_CONFIRM`)
-- [https://github.com/h2o/h2o/commit/9265bdd9a996ed992681055e3996baf3e09d2063](https://github.com/h2o/h2o/commit/9265bdd9a996ed992681055e3996baf3e09d2063) (`x_refsource_MISC`)
+- [https://github.com/crowdsecurity/crowdsec/security/advisories/GHSA-rw47-hm26-6wr7](https://github.com/crowdsecurity/crowdsec/security/advisories/GHSA-rw47-hm26-6wr7) (`x_refsource_CONFIRM`)
+- [https://github.com/crowdsecurity/crowdsec/pull/4355](https://github.com/crowdsecurity/crowdsec/pull/4355) (`x_refsource_MISC`)
+- [https://github.com/crowdsecurity/crowdsec/commit/3d5c4d9b127091e9063b9b5eb785372a599a4435](https://github.com/crowdsecurity/crowdsec/commit/3d5c4d9b127091e9063b9b5eb785372a599a4435) (`x_refsource_MISC`)
+- [https://github.com/crowdsecurity/crowdsec/commit/57a793548671e6bbd2cde5562fe87b856ec9c642](https://github.com/crowdsecurity/crowdsec/commit/57a793548671e6bbd2cde5562fe87b856ec9c642) (`x_refsource_MISC`)
+- [https://github.com/crowdsecurity/crowdsec/releases/tag/v1.7.8](https://github.com/crowdsecurity/crowdsec/releases/tag/v1.7.8) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `h2o` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+h2o+in%3Atitle+-%3E+in%3Atitle))
-  - 2.3.0-rolling-2026-05-15@nixos-26.05
-  - 2.3.0-rolling-2026-06-25@nixos-unstable
-Affected package maintainers: cc @toastal, @thoughtpolice
+- `crowdsec` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crowdsec+in%3Atitle+-%3E+in%3Atitle))
+  - 1.7.7@nixos-26.05
+  - 1.7.8@nixos-unstable
+Affected package maintainers: cc @06kellyjac, @TornaxO7
 
+### Additional comment
+```
+Needs a backport
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544146
+GitHub: https://github.com/NixOS/nixpkgs/issues/544147
