@@ -1,41 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: django-oauth django-oauth-toolkit oauth2_validators.py _load_id_token session expiration
-Date: Tue, 21 Jul 2026 11:29:17 +0000
-Message-ID: <544188@nixpkgs.nixlore.dev>
+Subject: WCOW cache mount source selector resolves NTFS junctions outside of cache root
+Date: Tue, 21 Jul 2026 11:29:20 +0000
+Message-ID: <544189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544189
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2231)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2232)
 
-## [CVE-2026-16206](https://nvd.nist.gov/vuln/detail/CVE-2026-16206)
+## [CVE-2026-15788](https://nvd.nist.gov/vuln/detail/CVE-2026-15788)
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X
+**5.6 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): Not Defined (X)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -48,28 +47,30 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**django-oauth django-oauth-toolkit oauth2_validators.py _load_id_token session expiration**
-A security vulnerability has been detected in django-oauth django-oauth-toolkit 3.3.0. This issue affects the function _load_id_token of the file oauth2_provider/oauth2_validators.py. The manipulation leads to session expiration. The attack can be initiated remotely. The project was informed of the problem early through an issue report but has not responded yet.
+**WCOW cache mount source selector resolves NTFS junctions outside of cache root**
+BuildKit's cache mount source= selector on Windows Container on Windows (WCOW) workers does not detect NTFS directory junctions placed inside the cache root. A build authored by an untrusted user on a WCOW-configured BuildKit daemon can read arbitrary host files reachable to the BuildKit daemon process.
 
 ### References
 
-- [VDB-380022 | django-oauth django-oauth-toolkit oauth2_validators.py _load_id_token session expiration](https://vuldb.com/vuln/380022) (`technical-description`, `vdb-entry`)
-- https://github.com/django-oauth/django-oauth-toolkit/issues/1715 (`issue-tracking`)
+- https://github.com/moby/buildkit/security/advisories/GHSA-388v-wmr2-g2v2 (`vendor-advisory`)
 
 ### Affected packages
 
-- `python313Packages.django-oauth-toolkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.django-oauth-toolkit+in%3Atitle+-%3E+in%3Atitle))
-  - 3.2.0@nixos-26.05
-  - 3.3.0@nixos-unstable
-- `python314Packages.django-oauth-toolkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.django-oauth-toolkit+in%3Atitle+-%3E+in%3Atitle))
-  - 3.2.0@nixos-26.05
-  - 3.3.0@nixos-unstable
+- `buildkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+buildkit+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.0@nixos-26.05
+  - 0.31.1@nixos-unstable
+Affected package maintainers: cc @vdemeester, @developer-guy
 
+### Additional comment
+```
+Needs a port to stable
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544188
+GitHub: https://github.com/NixOS/nixpkgs/issues/544189
