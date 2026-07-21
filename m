@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-xt: enable aarch64-linux build
-Date: Tue, 21 Jul 2026 18:08:36 +0000
-Message-ID: <543782.r4747632334@nixpkgs.nixlore.dev>
-In-Reply-To: <543782@nixpkgs.nixlore.dev>
-References: <543782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-runner-exec: drop
+Date: Tue, 21 Jul 2026 18:09:33 +0000
+Message-ID: <543796.c5037441535@nixpkgs.nixlore.dev>
+In-Reply-To: <543796@nixpkgs.nixlore.dev>
+References: <543796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543782#pullrequestreview-4747632334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543796#issuecomment-5037441535
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Uhh, I shouldn't have put a release note, or should I?
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Do you expect anyone to be still using it?
