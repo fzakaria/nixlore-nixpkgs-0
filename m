@@ -1,53 +1,46 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "Willy Hille" <willy.hille@intenta.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headlamp-server: also update headlamp-frontend and headlamp hashes in updateScript
-Date: Tue, 21 Jul 2026 15:12:56 +0000
-Message-ID: <544251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headlamp-server: also update headlamp-frontend and headlamp hashes in updateScript
+Date: Tue, 21 Jul 2026 15:12:57 +0000
+Message-ID: <544251.patch.c1c95a9090f5@nixpkgs.nixlore.dev>
+In-Reply-To: <544251@nixpkgs.nixlore.dev>
+References: <544251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544251/commits/c1c95a9090f58c06cb932955517f79ac874c81ab
 X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested by running
-```
-nix-shell maintainers/scripts/update.nix --argstr package headlamp-server
-```
-and verifying that it produces the same output as #544250
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544251
-base-commit: 9699a4042d6c963fb5b4e63d41cde65b3dd2b00f
+ pkgs/by-name/he/headlamp-server/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/he/headlamp-server/package.nix b/pkgs/by-name/he/headlamp-server/package.nix
+index ce86de1ab9a9..df124169ad84 100644
+--- a/pkgs/by-name/he/headlamp-server/package.nix
++++ b/pkgs/by-name/he/headlamp-server/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update,
++  writeShellScript,
+ }:
+ 
+ buildGoModule rec {
+@@ -38,6 +40,14 @@ buildGoModule rec {
+     mv $out/bin/cmd $out/bin/headlamp-server
+   '';
+ 
++  # headlamp-frontend and headlamp inherit src (and version) from here, update their hashes aswell
++  passthru.updateScript = writeShellScript "headlamp-update" ''
++    set -euo pipefail
++    ${lib.getExe nix-update} headlamp-server
++    ${lib.getExe nix-update} --version=skip --no-src headlamp-frontend
++    ${lib.getExe nix-update} --version=skip --no-src headlamp
++  '';
++
+   meta = {
+     description = "An easy-to-use and extensible Kubernetes web UI";
+     homepage = "https://headlamp.dev";
