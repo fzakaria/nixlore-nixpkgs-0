@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 2.53.0 -> 2.55.0
-Date: Tue, 21 Jul 2026 00:17:39 +0000
-Message-ID: <543901.r4740000219@nixpkgs.nixlore.dev>
-In-Reply-To: <543901@nixpkgs.nixlore.dev>
-References: <543901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] weechat: 4.9.3 -> 4.9.4
+Date: Tue, 21 Jul 2026 00:23:15 +0000
+Message-ID: <544015.merged.1784593395@nixpkgs.nixlore.dev>
+In-Reply-To: <544015@nixpkgs.nixlore.dev>
+References: <544015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543901#pullrequestreview-4740000219
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544015
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into release-26.05 as fa8b203b619648f52c936aa921a8bed8bb4e9f46.
