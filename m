@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] search-vulns: 1.2.1 -> 1.2.3
-Date: Tue, 21 Jul 2026 19:11:05 +0000
-Message-ID: <544313.patch.4c675f0e2fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <544313@nixpkgs.nixlore.dev>
-References: <544313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-cmd: 1.0.0 -> 1.0.1
+Date: Tue, 21 Jul 2026 19:11:51 +0000
+Message-ID: <544258.merged.1784661111@nixpkgs.nixlore.dev>
+In-Reply-To: <544258@nixpkgs.nixlore.dev>
+References: <544258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544313/commits/4c675f0e2fcb98510d0264c77d8f739a72524299
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544258
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/search-vulns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/search-vulns/package.nix b/pkgs/by-name/se/search-vulns/package.nix
-index 5e4919ee1ce8..6b1e1943be61 100644
---- a/pkgs/by-name/se/search-vulns/package.nix
-+++ b/pkgs/by-name/se/search-vulns/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "search-vulns";
--  version = "1.2.1";
-+  version = "1.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ra1nb0rn";
-     repo = "search_vulns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w4kK0/bAbWPHK6Nllhb8vCReJwiBUL6EpX/Cnt3aplg=";
-+    hash = "sha256-YSnBM0nTjQSNh7eDqAeu58J1DuyG7tRjOX+6zlUVH+I=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as d77999f594a185166accd1836ab44cf5af808402.
