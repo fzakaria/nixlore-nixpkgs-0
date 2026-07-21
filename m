@@ -1,15 +1,19 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mill: fails to launch
-Date: Tue, 21 Jul 2026 17:50:29 +0000
-Message-ID: <544267.closed.1784656229@nixpkgs.nixlore.dev>
-In-Reply-To: <544267@nixpkgs.nixlore.dev>
-References: <544267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dblab: 0.44.1 -> 0.46.0
+Date: Tue, 21 Jul 2026 17:51:39 +0000
+Message-ID: <544286.r4747465198@nixpkgs.nixlore.dev>
+In-Reply-To: <544286@nixpkgs.nixlore.dev>
+References: <544286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544267
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544286#pullrequestreview-4747465198
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+https://github.com/danvergara/dblab/compare/v0.44.1...v0.46.0
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
