@@ -1,63 +1,47 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] Revert "pango: fix build on darwin"
+Subject: [PATCH 0/3] ld64 workaround reverts
 Date: Tue, 21 Jul 2026 02:28:42 +0000
-Message-ID: <544048.patch.5b28e90f97ef@nixpkgs.nixlore.dev>
-In-Reply-To: <544048@nixpkgs.nixlore.dev>
-References: <544048@nixpkgs.nixlore.dev>
+Message-ID: <544049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544048/commits/5b28e90f97ef01e14859bef4e3d8fa07534ea522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544049
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e00f711fb217048d938c5583a59d100b4c1d6b44.
----
- pkgs/by-name/pa/pango/package.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
-index 90028c86166a..ccb3082f70f6 100644
---- a/pkgs/by-name/pa/pango/package.nix
-+++ b/pkgs/by-name/pa/pango/package.nix
-@@ -25,8 +25,6 @@
-   buildPackages,
-   gobject-introspection,
-   testers,
--  # TODO: Clean up on `staging`.
--  llvmPackages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -60,10 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals withIntrospection [
-     gi-docgen
-     gobject-introspection
--  ]
--  # TODO: Clean up on `staging`.
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    llvmPackages.lld
-   ];
- 
-   buildInputs = [
-@@ -89,17 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   # Fontconfig error: Cannot load default config file
--  env = {
--    FONTCONFIG_FILE = makeFontsConf {
--      fontDirectories = [ freefont_ttf ];
--    };
--  }
--  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    # workaround for ld64 hardening issue
--    #
--    # TODO: Clean up on `staging`
--    CC_LD = "lld";
--    OBJC_LD = "lld";
-+  env.FONTCONFIG_FILE = makeFontsConf {
-+    fontDirectories = [ freefont_ttf ];
-   };
- 
-   # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544049
+base-commit: 99f0fe13bba09ed48ef760e474b3f063695b574b
