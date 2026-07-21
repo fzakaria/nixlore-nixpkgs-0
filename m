@@ -1,55 +1,67 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] plakar-plugin-gcs: init at 1.1.0
-Date: Tue, 21 Jul 2026 13:52:51 +0000
-Message-ID: <544227@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] plakar-plugin-etcd: init at 1.1.0
+Date: Tue, 21 Jul 2026 13:52:52 +0000
+Message-ID: <544227.patch.b1cd9634f135@nixpkgs.nixlore.dev>
+In-Reply-To: <544227@nixpkgs.nixlore.dev>
+References: <544227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544227/commits/b1cd9634f135bac445843abce1cd14b3034c8368
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-This PR add all plugins for Plakar.
-This will enable advanced use of Plakar on NixOS.
-Also module is currently in development, which I am working on in collaboration with the Plakar team, with the aim of achieving the best possible integration.
-
-Best Regards
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544227
-base-commit: 9e7cc25459bbe613917b8e4c2b1c51a837f08ab0
+ .../by-name/pl/plakar-plugin-etcd/package.nix | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plakar-plugin-etcd/package.nix
+
+diff --git a/pkgs/by-name/pl/plakar-plugin-etcd/package.nix b/pkgs/by-name/pl/plakar-plugin-etcd/package.nix
+new file mode 100644
+index 000000000000..7d21af208c8b
+--- /dev/null
++++ b/pkgs/by-name/pl/plakar-plugin-etcd/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "plakar-plugin-etcd";
++  version = "1.1.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "PlakarKorp";
++    repo = "integrations";
++    tag = "etcd/v${finalAttrs.version}";
++    hash = "sha256-8yFfZgHmMrYSUgj9BP6YyYGh76VOcNOcLNlU1aoOsgA=";
++  };
++
++  vendorHash = "sha256-Aujoj2xbPBIgeKQrmu0snVMr8MoWpuD2jEBQcuR60Q4=";
++
++  sourceRoot = "${finalAttrs.src.name}/etcd";
++
++  subPackages = [
++    "cmd/importer"
++  ];
++
++  postInstall = ''
++    dest="$out/share/plakar/plugins/v1.1.0/etcd_v${finalAttrs.version}_$(go env GOOS)_$(go env GOARCH)"
++    mkdir -p "$dest"
++    install -m0644 manifest.yaml "$dest/manifest.yaml"
++    mv "$out/bin/importer" "$dest/etcd-importer"
++    rmdir "$out/bin" 2>/dev/null || true
++  '';
++
++  meta = {
++    description = "Plakar etcd integration (importer)";
++    homepage = "https://github.com/PlakarKorp/integrations";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ liberodark ];
++  };
++})
