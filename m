@@ -1,270 +1,407 @@
-From: "Winter" <winter@winter.cafe>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/development/compilers/rust, top-level: stop explicitly naming the single version of rust we have
-Date: Tue, 21 Jul 2026 00:40:30 +0000
-Message-ID: <544022.patch.6ba5d78ca519@nixpkgs.nixlore.dev>
-In-Reply-To: <544022@nixpkgs.nixlore.dev>
-References: <544022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] dotnet: july 2026 releases
+Date: Tue, 21 Jul 2026 00:41:07 +0000
+Message-ID: <543938.c5028868547@nixpkgs.nixlore.dev>
+In-Reply-To: <543938@nixpkgs.nixlore.dev>
+References: <543938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544022/commits/6ba5d78ca519984c2472e9469b49999063834576
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543938#issuecomment-5028868547
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We only support one version of Rust at any given time, so there's no reason to have:
-- a file named after the version constantly being renamed
-- or a constantly-shifting-and-never-used `rust_1_X` alias.
+## `nixpkgs-review` result
 
-(I picked the name `release.nix` somewhat arbitrarily, as it's just The File that contains the versioning
-metadata for our Rust toolchain.)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543938`
+Commit: `d1324d3cab590ff54f49860edf9b75a89e083703`
+
 ---
- pkgs/development/compilers/rust/1_97.nix    | 104 --------------------
- pkgs/development/compilers/rust/release.nix | 104 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |   6 +-
- 3 files changed, 106 insertions(+), 108 deletions(-)
- delete mode 100644 pkgs/development/compilers/rust/1_97.nix
- create mode 100644 pkgs/development/compilers/rust/release.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/development/compilers/rust/1_97.nix b/pkgs/development/compilers/rust/1_97.nix
-deleted file mode 100644
-index 3105bef9f841..000000000000
---- a/pkgs/development/compilers/rust/1_97.nix
-+++ /dev/null
-@@ -1,104 +0,0 @@
--# New rust versions should first go to staging.
--# Things to check after updating:
--# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
--#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
--#    This testing can be also done by other volunteers as part of the pull
--#    request review, in case platforms cannot be covered.
--# 2. The LLVM version used for building should match with rust upstream.
--#    Check the version number in the src/llvm-project git submodule in:
--#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
--
--# Note: The way this is structured is:
--# 1. Import default.nix, and apply arguments as needed for the file-defined function
--# 2. Implicitly, all arguments to this file are applied to the function that is imported.
--#    if you want to add an argument to default.nix's top-level function, but not the function
--#    it instantiates, add it to the `removeAttrs` call below.
--{
--  stdenv,
--  lib,
--  newScope,
--  callPackage,
--  pkgsBuildTarget,
--  pkgsBuildBuild,
--  pkgsBuildHost,
--  pkgsHostTarget,
--  pkgsTargetTarget,
--  makeRustPlatform,
--  wrapRustcWith,
--  llvmPackages,
--  llvm,
--  cargo-auditable,
--  wrapCCWith,
--  overrideCC,
--  fetchpatch,
--}@args:
--let
--  llvmSharedFor =
--    pkgSet:
--    pkgSet.llvmPackages.libllvm.override (
--      {
--        enableSharedLibraries = true;
--      }
--      // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
--        # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
--        stdenv = pkgSet.stdenv.override {
--          allowedRequisites = null;
--          cc = pkgSet.pkgsBuildHost.llvmPackages.clangUseLLVM;
--        };
--      }
--    );
--in
--import ./default.nix
--  {
--    rustcVersion = "1.97.0";
--    rustcSha256 = "sha256-HAhV2JgqD7HQMhtgVLVbcy07HRfIRoQet/0Ks3vydvg=";
--
--    llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
--    llvmSharedForHost = llvmSharedFor pkgsBuildHost;
--    llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
--
--    inherit llvmPackages cargo-auditable;
--
--    # For use at runtime
--    llvmShared = llvmSharedFor pkgsHostTarget;
--
--    # Note: the version MUST be the same version that we are building. Upstream
--    # ensures that each released compiler can compile itself:
--    # https://github.com/NixOS/nixpkgs/pull/351028#issuecomment-2438244363
--    bootstrapVersion = "1.97.0";
--
--    # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
--    bootstrapHashes = {
--      i686-unknown-linux-gnu = "d066e5dd59c15fc1c793173d53b41719162de4470b5c34041a8bc664542df375";
--      x86_64-unknown-linux-gnu = "eb89b20287153391c49ebcdb7fd91b683a12438d129bfb92eadcc495545af3a7";
--      x86_64-unknown-linux-musl = "675bb2d574efc64da0563a9cb70cc017560394c5938e04c92987cad383299e8d";
--      arm-unknown-linux-gnueabihf = "180e487a1f7abaeda374b942d369dd7faa4364b1267629d48552d9a17a5bc4ab";
--      armv7-unknown-linux-gnueabihf = "2f9dfd76694efcf391f6d4947e97be17d1f469c9e989ed194660ddd85877ca60";
--      aarch64-unknown-linux-gnu = "70fb01b4894d56fad34c260ce63aee647589be57a26ab33730110d8228cbcf02";
--      aarch64-unknown-linux-musl = "28efcf4ee31235eb5f7820dadba46400ab9dbbb030719e7a2ab284b02c8cbf82";
--      x86_64-apple-darwin = "3dc9ad8ec35a9f0acd2c5ae2c80c36baf5c7010423bf339ca55709fc995885d4";
--      aarch64-apple-darwin = "c2e6a5ef480f5715ae9874188c1fa749b6a6f90d8d911f5a3a5d768f0ac70427";
--      powerpc64-unknown-linux-gnu = "62c9f9b7887505fc4dcda40784469f23909657d245e53025a7a8124b016d6631";
--      powerpc64le-unknown-linux-gnu = "a8d3f487d07cebc48ce03ad66a970a5f5138a5c1e7c7cec12fb9b6e47a24bf1a";
--      powerpc64le-unknown-linux-musl = "09fee3b9ede1e94ff6c3bad3918dc231be909c74bb182e0acd583c03a9f1df5f";
--      riscv64gc-unknown-linux-gnu = "be239392f7112f6a81f20c9e715d5743319a8b773592e027ad800d73527d8fae";
--      s390x-unknown-linux-gnu = "fee699e31d0a0034f46669c473e61a88af6734f8c5902d77329ac236fcd9b538";
--      loongarch64-unknown-linux-gnu = "37ad9d55b98cc680a2d75c7184e6457b632ce82690a56be7a2044e32c91176ce";
--      loongarch64-unknown-linux-musl = "bfba202bae252ac372026171d9bc98e5eb80578d576546f56e8aee2e9d64ecf0";
--      x86_64-unknown-freebsd = "77101232e3769395e99c0e663d2c8beb3d4127857945cf7c812c1886ba823b8f";
--    };
--
--    selectRustPackage = pkgs: pkgs.rust_1_97;
--  }
--
--  (
--    removeAttrs args [
--      "llvmPackages"
--      "llvm"
--      "wrapCCWith"
--      "overrideCC"
--      "pkgsHostTarget"
--      "fetchpatch"
--      "cargo-auditable"
--    ]
--  )
-diff --git a/pkgs/development/compilers/rust/release.nix b/pkgs/development/compilers/rust/release.nix
-new file mode 100644
-index 000000000000..db26050fb785
---- /dev/null
-+++ b/pkgs/development/compilers/rust/release.nix
-@@ -0,0 +1,104 @@
-+# New rust versions should first go to staging.
-+# Things to check after updating:
-+# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
-+#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
-+#    This testing can be also done by other volunteers as part of the pull
-+#    request review, in case platforms cannot be covered.
-+# 2. The LLVM version used for building should match with rust upstream.
-+#    Check the version number in the src/llvm-project git submodule in:
-+#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
-+
-+# Note: The way this is structured is:
-+# 1. Import default.nix, and apply arguments as needed for the file-defined function
-+# 2. Implicitly, all arguments to this file are applied to the function that is imported.
-+#    if you want to add an argument to default.nix's top-level function, but not the function
-+#    it instantiates, add it to the `removeAttrs` call below.
-+{
-+  stdenv,
-+  lib,
-+  newScope,
-+  callPackage,
-+  pkgsBuildTarget,
-+  pkgsBuildBuild,
-+  pkgsBuildHost,
-+  pkgsHostTarget,
-+  pkgsTargetTarget,
-+  makeRustPlatform,
-+  wrapRustcWith,
-+  llvmPackages,
-+  llvm,
-+  cargo-auditable,
-+  wrapCCWith,
-+  overrideCC,
-+  fetchpatch,
-+}@args:
-+let
-+  llvmSharedFor =
-+    pkgSet:
-+    pkgSet.llvmPackages.libllvm.override (
-+      {
-+        enableSharedLibraries = true;
-+      }
-+      // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
-+        # Force LLVM to compile using clang + LLVM libs when targeting pkgsLLVM
-+        stdenv = pkgSet.stdenv.override {
-+          allowedRequisites = null;
-+          cc = pkgSet.pkgsBuildHost.llvmPackages.clangUseLLVM;
-+        };
-+      }
-+    );
-+in
-+import ./default.nix
-+  {
-+    rustcVersion = "1.97.0";
-+    rustcSha256 = "sha256-HAhV2JgqD7HQMhtgVLVbcy07HRfIRoQet/0Ks3vydvg=";
-+
-+    llvmSharedForBuild = llvmSharedFor pkgsBuildBuild;
-+    llvmSharedForHost = llvmSharedFor pkgsBuildHost;
-+    llvmSharedForTarget = llvmSharedFor pkgsBuildTarget;
-+
-+    inherit llvmPackages cargo-auditable;
-+
-+    # For use at runtime
-+    llvmShared = llvmSharedFor pkgsHostTarget;
-+
-+    # Note: the version MUST be the same version that we are building. Upstream
-+    # ensures that each released compiler can compile itself:
-+    # https://github.com/NixOS/nixpkgs/pull/351028#issuecomment-2438244363
-+    bootstrapVersion = "1.97.0";
-+
-+    # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
-+    bootstrapHashes = {
-+      i686-unknown-linux-gnu = "d066e5dd59c15fc1c793173d53b41719162de4470b5c34041a8bc664542df375";
-+      x86_64-unknown-linux-gnu = "eb89b20287153391c49ebcdb7fd91b683a12438d129bfb92eadcc495545af3a7";
-+      x86_64-unknown-linux-musl = "675bb2d574efc64da0563a9cb70cc017560394c5938e04c92987cad383299e8d";
-+      arm-unknown-linux-gnueabihf = "180e487a1f7abaeda374b942d369dd7faa4364b1267629d48552d9a17a5bc4ab";
-+      armv7-unknown-linux-gnueabihf = "2f9dfd76694efcf391f6d4947e97be17d1f469c9e989ed194660ddd85877ca60";
-+      aarch64-unknown-linux-gnu = "70fb01b4894d56fad34c260ce63aee647589be57a26ab33730110d8228cbcf02";
-+      aarch64-unknown-linux-musl = "28efcf4ee31235eb5f7820dadba46400ab9dbbb030719e7a2ab284b02c8cbf82";
-+      x86_64-apple-darwin = "3dc9ad8ec35a9f0acd2c5ae2c80c36baf5c7010423bf339ca55709fc995885d4";
-+      aarch64-apple-darwin = "c2e6a5ef480f5715ae9874188c1fa749b6a6f90d8d911f5a3a5d768f0ac70427";
-+      powerpc64-unknown-linux-gnu = "62c9f9b7887505fc4dcda40784469f23909657d245e53025a7a8124b016d6631";
-+      powerpc64le-unknown-linux-gnu = "a8d3f487d07cebc48ce03ad66a970a5f5138a5c1e7c7cec12fb9b6e47a24bf1a";
-+      powerpc64le-unknown-linux-musl = "09fee3b9ede1e94ff6c3bad3918dc231be909c74bb182e0acd583c03a9f1df5f";
-+      riscv64gc-unknown-linux-gnu = "be239392f7112f6a81f20c9e715d5743319a8b773592e027ad800d73527d8fae";
-+      s390x-unknown-linux-gnu = "fee699e31d0a0034f46669c473e61a88af6734f8c5902d77329ac236fcd9b538";
-+      loongarch64-unknown-linux-gnu = "37ad9d55b98cc680a2d75c7184e6457b632ce82690a56be7a2044e32c91176ce";
-+      loongarch64-unknown-linux-musl = "bfba202bae252ac372026171d9bc98e5eb80578d576546f56e8aee2e9d64ecf0";
-+      x86_64-unknown-freebsd = "77101232e3769395e99c0e663d2c8beb3d4127857945cf7c812c1886ba823b8f";
-+    };
-+
-+    selectRustPackage = pkgs: pkgs.rust;
-+  }
-+
-+  (
-+    removeAttrs args [
-+      "llvmPackages"
-+      "llvm"
-+      "wrapCCWith"
-+      "overrideCC"
-+      "pkgsHostTarget"
-+      "fetchpatch"
-+      "cargo-auditable"
-+    ]
-+  )
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c060e513bf17..e22551215820 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4064,15 +4064,13 @@ with pkgs;
-   wrapRustcWith = { rustc-unwrapped, ... }@args: callPackage ../build-support/rust/rustc-wrapper args;
-   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
- 
--  rust_1_97 = callPackage ../development/compilers/rust/1_97.nix { };
--  rust = rust_1_97;
-+  rust = callPackage ../development/compilers/rust/release.nix { };
- 
-   mrustc = callPackage ../development/compilers/mrustc { };
-   mrustc-minicargo = callPackage ../development/compilers/mrustc/minicargo.nix { };
-   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
- 
--  rustPackages_1_97 = rust_1_97.packages.stable;
--  rustPackages = rustPackages_1_97;
-+  rustPackages = rust.packages.stable;
- 
-   inherit (rustPackages)
-     cargo
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- nexusmods-app
+- nexusmods-app-unfree
+
+  :x: 3 packages failed to build:
+
+- tt-smi
+- tt-smi.dist
+- tt-system-tools
+
+  :white_check_mark: 344 packages built:
+
+- alttpr-opentracker
+- arcdps-log-manager
+- archisteamfarm
+- assetripper
+- audiothekar
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- avalonia
+- avalonia-ilspy
+- avdump3
+- azure-artifacts-credprovider
+- azure-functions-core-tools
+- bicep
+- bicep-lsp
+- bililiverecorder
+- binary-object-scanner
+- blendfarm
+- bms-to-osu
+- boogie (dotnetPackages.Boogie)
+- bs-manager
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- changedetection-io
+- changedetection-io.dist
+- ciderpress2
+- clps2c-compiler
+- crossmacro
+- crossmacro-daemon
+- crosspatch
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- discordchatexporter-desktop
+- docfx
+- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
+- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
+- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10_0_3xx.aspnetcore)
+- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10_0_3xx.aspnetcore.man)
+- dotnet-aspnetcore_11 (dotnetCorePackages.aspnetcore_11_0, dotnetCorePackages.dotnet_11.aspnetcore)
+- dotnet-aspnetcore_11.man (dotnetCorePackages.aspnetcore_11_0.man, dotnetCorePackages.dotnet_11.aspnetcore.man)
+- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
+- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
+- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
+- dotnet-runtime_10 (dotnetCorePackages.dotnet_10_0_3xx.runtime, dotnetCorePackages.runtime_10_0)
+- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10_0_3xx.runtime.man, dotnetCorePackages.runtime_10_0.man)
+- dotnet-runtime_11 (dotnetCorePackages.dotnet_11.runtime, dotnetCorePackages.runtime_11_0)
+- dotnet-runtime_11.man (dotnetCorePackages.dotnet_11.runtime.man, dotnetCorePackages.runtime_11_0.man)
+- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
+- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
+- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
+- dotnet-sdk_10 (dotnetCorePackages.dotnet_10_0_3xx.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_3xx)
+- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10_0_3xx.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_3xx.man)
+- dotnet-sdk_11 (dotnetCorePackages.dotnet_11.sdk, dotnetCorePackages.sdk_11_0, dotnetCorePackages.sdk_11_0-source, dotnetCorePackages.sdk_11_0_1xx)
+- dotnet-sdk_11.man (dotnetCorePackages.dotnet_11.sdk.man, dotnetCorePackages.sdk_11_0-source.man, dotnetCorePackages.sdk_11_0.man, dotnetCorePackages.sdk_11_0_1xx.man)
+- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_3xx)
+- dotnetCorePackages.aspnetcore_10_0-bin
+- dotnetCorePackages.aspnetcore_11_0-bin
+- dotnetCorePackages.aspnetcore_8_0-bin
+- dotnetCorePackages.aspnetcore_9_0-bin
+- dotnetCorePackages.dotnet_10.aspnetcore
+- dotnetCorePackages.dotnet_10.aspnetcore.man
+- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_10.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10.runtime
+- dotnetCorePackages.dotnet_10.runtime.man
+- dotnetCorePackages.sdk_10_0_1xx (dotnetCorePackages.dotnet_10.sdk)
+- dotnetCorePackages.sdk_10_0_1xx.man (dotnetCorePackages.dotnet_10.sdk.man)
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.debug
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_10_0_3xx.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10_0_3xx.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_10_0_3xx.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_10_0_3xx.vmr
+- dotnetCorePackages.dotnet_10_0_3xx.vmr.debug
+- dotnetCorePackages.dotnet_10_0_3xx.vmr.man
+- dotnetCorePackages.dotnet_11.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_11.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Runtime-NativeAOT-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_11.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_11.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_11.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_11.vmr
+- dotnetCorePackages.dotnet_11.vmr.debug
+- dotnetCorePackages.dotnet_11.vmr.man
+- dotnetCorePackages.dotnet_8.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_8.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHost
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHostPolicy
+- dotnetCorePackages.dotnet_8.packages.Microsoft-NETCore-DotNetHostResolver
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHost
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHostPolicy
+- dotnetCorePackages.dotnet_8.packages.runtime-linux-x64-Microsoft-NETCore-DotNetHostResolver
+- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
+- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.debug
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.dotnet_9.packages.Microsoft-AspNetCore-App-Ref
+- dotnetCorePackages.dotnet_9.packages.Microsoft-AspNetCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NET-ILLink-Tasks
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Crossgen2-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Host-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Ref
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-App-Runtime-linux-x64
+- dotnetCorePackages.dotnet_9.packages.Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.dotnet_9.packages.runtime-linux-x64-Microsoft-DotNet-ILCompiler
+- dotnetCorePackages.dotnet_9.packages.runtime-linux-x64-Microsoft-NETCore-DotNetAppHost
+- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
+- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.debug
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.runtime_10_0-bin
+- dotnetCorePackages.runtime_11_0-bin
+- dotnetCorePackages.runtime_8_0-bin
+- dotnetCorePackages.runtime_9_0-bin
+- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_3xx-bin)
+- dotnetCorePackages.sdk_10_0_1xx-bin
+- dotnetCorePackages.sdk_11_0-bin (dotnetCorePackages.sdk_11_0_1xx-bin)
+- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
+- dotnetCorePackages.sdk_8_0_1xx-bin
+- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_3xx-bin)
+- dotnetCorePackages.sdk_9_0_1xx-bin
+- downkyicore
+- duplicati
+- eddie
+- empire-compiler
+- ersatztv
+- eventstore
+- everest
+- fable
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- godot-mono (godotPackages.godot-mono, godotPackages_4.godot-mono, godotPackages_4_6.godot-mono, godot_4-mono, godot_4_6-mono)
+- godot-mono.debug (godotPackages.godot-mono.debug, godotPackages_4.godot-mono.debug, godotPackages_4_6.godot-mono.debug, godot_4-mono.debug, godot_4_6-mono.debug)
+- godot-mono.man (godotPackages.godot-mono.man, godotPackages_4.godot-mono.man, godotPackages_4_6.godot-mono.man, godot_4-mono.man, godot_4_6-mono.man)
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot_4_3-mono (godotPackages_4_3.godot-mono)
+- godot_4_3-mono.debug (godotPackages_4_3.godot-mono.debug)
+- godot_4_3-mono.man (godotPackages_4_3.godot-mono.man)
+- godot_4_4-mono (godotPackages_4_4.godot-mono)
+- godot_4_4-mono.debug (godotPackages_4_4.godot-mono.debug)
+- godot_4_4-mono.man (godotPackages_4_4.godot-mono.man)
+- godot_4_5-mono (godotPackages_4_5.godot-mono)
+- godot_4_5-mono.debug (godotPackages_4_5.godot-mono.debug)
+- godot_4_5-mono.man (godotPackages_4_5.godot-mono.man)
+- godot_4_7-mono (godotPackages_4_7.godot-mono)
+- godot_4_7-mono.debug (godotPackages_4_7.godot-mono.debug)
+- godot_4_7-mono.man (godotPackages_4_7.godot-mono.man)
+- grayjay
+- grooveauthor
+- hedgemodmanager
+- ilspycmd
+- imewlconverter
+- immichframe
+- inklecate
+- interlude
+- jackett
+- jellyfin
+- jetbrains.clion
+- jetbrains.rider
+- jj-pre-push
+- jj-pre-push.dist
+- juniper
+- kavita
+- knossosnet
+- kryptor
+- libation
+- liborbispkg-pkgtool
+- lidarr
+- luarenamer
+- lubelogger
+- lumafly
+- marksman
+- melonloader-installer
+- mesen
+- min-ed-launcher
+- mqttmultimeter
+- msbuild
+- msbuild-structured-log-viewer
+- msgraph-cli
+- n-m3u8dl-re
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- obj2tiles
+- officecli
+- olympus
+- olympus-unwrapped
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- openutau
+- osu-lazer
+- pablodraw
+- patchcil
+- pbm
+- pinta
+- pixieditor
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps2patchelf
+- ps3-disc-dumper
+- pupdate
+- python313Packages.clr-loader
+- python313Packages.clr-loader.dist
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
+- python313Packages.pythonnet
+- python313Packages.pythonnet.dist
+- python314Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng.dist
+- qbittorrent-cli
+- radarr
+- readarr
+- recyclarr
+- renode
+- renode-bin
+- renode-unstable
+- renode-unstable-bin
+- retrospy
+- rockstarlang
+- roslyn
+- roslyn-ls
+- ryubing
+- rzls
+- sbom-tool
+- scarab
+- seq-cli
+- shoko
+- skeditor
+- slsk-batchdl
+- slskd
+- smtp4dev
+- sonarr
+- source2viewer-cli
+- sourcegit
+- space-station-14-launcher
+- spotlight-downloader
+- steam-lancache-prefill
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.nuget-deps.derivation
+- tests.dotnet.nuget-deps.json-file
+- tests.dotnet.nuget-deps.list
+- tests.dotnet.nuget-deps.nix-file
+- tests.dotnet.nuget-deps.null
+- tests.dotnet.project-references
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.structured-attrs.no-structured-attrs
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.dotnet.use-dotnet-from-env.without-fallback
+- tests.writers.simple.fsharpNoNugetDeps
+- tkmm
+- tone
+- torrentstream
+- tshock
+- ultimate-doom-builder
+- undercut-f1
+- upgrade-assistant
+- v2rayn
+- vintagestory
+- vrcadvert
+- vrcvideocacher
+- vrcx
+- vscode-extensions.ms-azuretools.vscode-bicep
+- wasabibackend
+- wheelwizard
+- whisparr
+- windmill
+- wiseunpacker
+- xivlauncher
+- yafc-ce
+
+---
+
+Error logs: `x86_64-linux`
+
+tt-smi
+<pre>adding &#x27;tt_smi/log.py&#x27;
+adding &#x27;tt_smi/tt_smi.py&#x27;
+adding &#x27;tt_smi/tt_smi_backend.py&#x27;
+adding &#x27;tt_smi/tt_smi_style.css&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/licenses/LICENSE_understanding.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/METADATA&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/WHEEL&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/entry_points.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/top_level.txt&#x27;
+adding &#x27;tt_smi-3.0.30.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built tt_smi-3.0.30-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for tt_smi-3.0.30-py3-none-any.whl
+  - tt-tools-common==1.4.28 not satisfied by version 1.6.0</pre>
