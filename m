@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sumo: 1.27.0 -> 1.27.1
-Date: Tue, 21 Jul 2026 09:25:28 +0000
-Message-ID: <544109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sumo: 1.27.0 -> 1.27.1
+Date: Tue, 21 Jul 2026 09:25:29 +0000
+Message-ID: <544109.patch.b766517d8a0f@nixpkgs.nixlore.dev>
+In-Reply-To: <544109@nixpkgs.nixlore.dev>
+References: <544109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544109/commits/b766517d8a0f96796953ba3d14e28a163da8c687
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535278.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 66602d0d6d396a3509f850fffe85437e0055ebbc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544109
-base-commit: d29aede2a7e60a8a61dde8f0bd44ed14b74885ac
+ pkgs/by-name/su/sumo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/su/sumo/package.nix b/pkgs/by-name/su/sumo/package.nix
+index 24ffb06f0232..631ab932a842 100644
+--- a/pkgs/by-name/su/sumo/package.nix
++++ b/pkgs/by-name/su/sumo/package.nix
+@@ -37,13 +37,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sumo";
+-  version = "1.27.0";
++  version = "1.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "eclipse-sumo";
+     repo = "sumo";
+     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+-    hash = "sha256-fi/36vgnxRezqkEEPRNxz/PBjg2hvwI9XpaN6IT7298=";
++    hash = "sha256-8yYm6HIVTmDoHrlMw5cUjxh6QtN5p8G+fGA/XTl/UnI=";
+     fetchSubmodules = true;
+   };
+ 
