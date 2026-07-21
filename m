@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ziglint: init at 0.5.3
-Date: Tue, 21 Jul 2026 20:01:17 +0000
-Message-ID: <544238.r4748577811@nixpkgs.nixlore.dev>
-In-Reply-To: <544238@nixpkgs.nixlore.dev>
-References: <544238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: 4.2 -> 4.3
+Date: Tue, 21 Jul 2026 20:02:24 +0000
+Message-ID: <544101.merged.1784664144@nixpkgs.nixlore.dev>
+In-Reply-To: <544101@nixpkgs.nixlore.dev>
+References: <544101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238#pullrequestreview-4748577811
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544101
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 9323b400a8363f4637afda53be60cfecaad9534f.
