@@ -1,15 +1,26 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhanko-certvalidator: 0.29.1 -> 0.30.2
-Date: Sun, 05 Jul 2026 18:42:53 +0000
-Message-ID: <498105.closed.1783276973@nixpkgs.nixlore.dev>
-In-Reply-To: <498105@nixpkgs.nixlore.dev>
-References: <498105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jwtcat: init at 0-unstable-2022-10-15
+Date: Tue, 21 Jul 2026 15:19:37 +0000
+Message-ID: <498143.rc3623388065@nixpkgs.nixlore.dev>
+In-Reply-To: <498143.patch.b14f8fbb74ac@nixpkgs.nixlore.dev>
+References: <498143@nixpkgs.nixlore.dev> <498143.patch.b14f8fbb74ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498105
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498143#discussion_r3623388065
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -93,6 +93,11 @@
+>      github = "0x120581f";
+>      githubId = 130835755;
+>    };
+> +  _0x2B = {
+> +    name = "0x2B";
+> +    github = "BeastieNate5";
+
+```suggestion
+    github = "0x2B-bin";
+```
