@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PeerTube: Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)
-Date: Tue, 21 Jul 2026 11:25:23 +0000
-Message-ID: <544157@nixpkgs.nixlore.dev>
+Subject: CrewAI < 1.15.1 SSRF Filter Bypass via HTTP Redirect in Scrape Tools
+Date: Tue, 21 Jul 2026 11:25:25 +0000
+Message-ID: <544158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544158
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2201)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2202)
 
-## [CVE-2026-57167](https://nvd.nist.gov/vuln/detail/CVE-2026-57167)
+## [CVE-2026-62240](https://nvd.nist.gov/vuln/detail/CVE-2026-62240)
 
-**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N
+**8.3 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,21 +49,35 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PeerTube: Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)**
-PeerTube is an ActivityPub-federated video streaming platform. Prior to 8.2.2, server-side-rendered video watch pages embed a schema.org JSON-LD block by JSON.stringify-ing video metadata without escaping less-than, greater-than, or slash characters, allowing a value containing the byte sequence that closes a script element to inject arbitrary HTML or JavaScript that executes in the instance origin for visitors to the attacker's videos. This issue is fixed in version 8.2.2.
+**CrewAI < 1.15.1 SSRF Filter Bypass via HTTP Redirect in Scrape Tools**
+CrewAI before 1.15.1 contains a server-side request forgery vulnerability in the validate_url function that performs one-shot DNS resolution and blocklist checks before returning the original URL unchanged. Attackers can bypass the security filter by supplying URLs that redirect to internal addresses or use DNS rebinding techniques to access internal services and cloud metadata endpoints.
 
 ### References
 
-- [https://github.com/Chocobozzz/PeerTube/security/advisories/GHSA-jxwq-h9xv-hr28](https://github.com/Chocobozzz/PeerTube/security/advisories/GHSA-jxwq-h9xv-hr28) (`x_refsource_CONFIRM`)
-- [https://github.com/Chocobozzz/PeerTube/commit/45394d701b08e87d72b8f0c1866b881f2becbde3](https://github.com/Chocobozzz/PeerTube/commit/45394d701b08e87d72b8f0c1866b881f2becbde3) (`x_refsource_MISC`)
-- [https://github.com/Chocobozzz/PeerTube/releases/tag/v8.2.2](https://github.com/Chocobozzz/PeerTube/releases/tag/v8.2.2) (`x_refsource_MISC`)
+- [Release Notes](https://github.com/crewAIInc/crewAI/releases/tag/1.15.1) (`release-notes`)
+- [Researcher Disclosure](https://github.com/crewAIInc/crewAI/issues/6520) (`technical-description`, `exploit`)
+- [Pull Request](https://github.com/crewAIInc/crewAI/pull/6331) (`issue-tracking`)
+- [Patch Commit](https://github.com/crewAIInc/crewAI/commit/5d4851eac797cafc45b726f65747fe2c9520fc42) (`patch`)
+- https://www.vulncheck.com/advisories/crewai-ssrf-filter-bypass-via-http-redirect-in-scrape-tools (`third-party-advisory`)
 
 ### Affected packages
 
-- `peertube` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+peertube+in%3Atitle+-%3E+in%3Atitle))
-  - 8.1.8@nixos-26.05
-  - 8.1.8@nixos-unstable
-Affected package maintainers: cc @phanirithvij, @Izorkin, @immae, @ethancedwards8, @eljamm, @Prince213, @stevenroose
+- `crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crewai+in%3Atitle+-%3E+in%3Atitle))
+  - 1.14.4@nixos-26.05
+  - 1.14.4@nixos-unstable
+- `pkgsRocm.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.crewai+in%3Atitle+-%3E+in%3Atitle))
+  - 1.14.4@nixos-26.05
+  - 1.14.4@nixos-unstable
+- `python313Packages.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.crewai+in%3Atitle+-%3E+in%3Atitle))
+  - 1.14.4@nixos-26.05
+  - 1.14.4@nixos-unstable
+- `python314Packages.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.crewai+in%3Atitle+-%3E+in%3Atitle))
+  - 1.14.4@nixos-26.05
+  - 1.14.4@nixos-unstable
+- `pkgsRocm.python3Packages.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.crewai+in%3Atitle+-%3E+in%3Atitle))
+  - 1.14.4@nixos-26.05
+  - 1.14.4@nixos-unstable
+Affected package maintainers: cc @liberodark
 
 # Next steps
 
@@ -71,4 +85,4 @@ Affected package maintainers: cc @phanirithvij, @Izorkin, @immae, @ethancedwards
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544157
+GitHub: https://github.com/NixOS/nixpkgs/issues/544158
