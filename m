@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Glance 0.8.5 IP Spoofing Authentication Brute-Force Protection Bypass
-Date: Tue, 21 Jul 2026 11:29:06 +0000
-Message-ID: <544187@nixpkgs.nixlore.dev>
+Subject: django-oauth django-oauth-toolkit oauth2_validators.py _load_id_token session expiration
+Date: Tue, 21 Jul 2026 11:29:17 +0000
+Message-ID: <544188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544188
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2230)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2231)
 
-## [CVE-2026-63770](https://nvd.nist.gov/vuln/detail/CVE-2026-63770)
+## [CVE-2026-16206](https://nvd.nist.gov/vuln/detail/CVE-2026-16206)
 
-**8.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): Not Defined (X)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,23 +48,23 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Glance 0.8.5 IP Spoofing Authentication Brute-Force Protection Bypass**
-Glance through 0.8.5 contains an IP address spoofing vulnerability in the authentication handler that allows unauthenticated attackers to bypass brute-force lockout protections by supplying arbitrary values in the X-Forwarded-For request header when the server proxied option is enabled. Attackers can manipulate the leftmost value of the X-Forwarded-For header to make each login attempt appear to originate from a distinct IP address, preventing the per-IP failed-login counter from reaching the lockout threshold and enabling unlimited credential guessing against the authentication endpoint.
+**django-oauth django-oauth-toolkit oauth2_validators.py _load_id_token session expiration**
+A security vulnerability has been detected in django-oauth django-oauth-toolkit 3.3.0. This issue affects the function _load_id_token of the file oauth2_provider/oauth2_validators.py. The manipulation leads to session expiration. The attack can be initiated remotely. The project was informed of the problem early through an issue report but has not responded yet.
 
 ### References
 
-- [Researcher Disclosure](https://github.com/glanceapp/glance/issues/1031) (`technical-description`, `exploit`)
-- [Pull Request](https://github.com/glanceapp/glance/pull/1033) (`issue-tracking`)
-- https://www.vulncheck.com/advisories/glance-ip-spoofing-authentication-brute-force-protection-bypass (`third-party-advisory`)
+- [VDB-380022 | django-oauth django-oauth-toolkit oauth2_validators.py _load_id_token session expiration](https://vuldb.com/vuln/380022) (`technical-description`, `vdb-entry`)
+- https://github.com/django-oauth/django-oauth-toolkit/issues/1715 (`issue-tracking`)
 
 ### Affected packages
 
-- `glance` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+glance+in%3Atitle+-%3E+in%3Atitle))
-  - 0.8.5@nixos-26.05
-  - 0.8.5@nixos-unstable
-Affected package maintainers: cc @Defelo, @dvn0
+- `python313Packages.django-oauth-toolkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.django-oauth-toolkit+in%3Atitle+-%3E+in%3Atitle))
+  - 3.2.0@nixos-26.05
+  - 3.3.0@nixos-unstable
+- `python314Packages.django-oauth-toolkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.django-oauth-toolkit+in%3Atitle+-%3E+in%3Atitle))
+  - 3.2.0@nixos-26.05
+  - 3.3.0@nixos-unstable
 
 # Next steps
 
@@ -71,4 +72,4 @@ Affected package maintainers: cc @Defelo, @dvn0
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544187
+GitHub: https://github.com/NixOS/nixpkgs/issues/544188
