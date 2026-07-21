@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minikube: set libvirt to LD_LIBRARY_PATH to avoid 'Failed to open libvirt.so.0' error
-Date: Thu, 16 Jul 2026 21:02:52 +0000
-Message-ID: <515059.merged.1784235772@nixpkgs.nixlore.dev>
-In-Reply-To: <515059@nixpkgs.nixlore.dev>
-References: <515059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] addchain: init at 0.4.0
+Date: Tue, 21 Jul 2026 21:22:17 +0000
+Message-ID: <515093.r4749131391@nixpkgs.nixlore.dev>
+In-Reply-To: <515093@nixpkgs.nixlore.dev>
+References: <515093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515059
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515093#pullrequestreview-4749131391
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a57ced24074d23e7cda375130cbebf41f6b0e153.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
