@@ -1,27 +1,17 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalamine: add setup hook and helper functions
-Date: Tue, 21 Jul 2026 03:14:41 +0000
-Message-ID: <542443.rc3619182755@nixpkgs.nixlore.dev>
-In-Reply-To: <542443.rc3615033756@nixpkgs.nixlore.dev>
-References: <542443@nixpkgs.nixlore.dev> <542443.rc3615033756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fsnav: enable darwin support
+Date: Tue, 21 Jul 2026 06:29:37 +0000
+Message-ID: <542392.c5030848639@nixpkgs.nixlore.dev>
+In-Reply-To: <542392@nixpkgs.nixlore.dev>
+References: <542392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542443#discussion_r3619182755
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542392#issuecomment-5030848639
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kalamine/setup-hook.sh b/pkgs/by-name/ka/kalamine/setup-hook.sh
-> @@ -0,0 +1,37 @@
-> [...]
-> +  if [ -z "${buildPhase-}" ]; then
-> +    buildPhase=kalamineBuildPhase
-> +  fi
-> +
-> +  if [ -z "${installPhase-}" ]; then
-> +    installPhase=kalamineInstallPhase
-> +  fi
-> +fi
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7280
