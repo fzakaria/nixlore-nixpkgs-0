@@ -1,44 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.git-sweep: use finalAttrs
-Date: Tue, 21 Jul 2026 22:31:54 +0000
-Message-ID: <544354.patch.161c5db429e7@nixpkgs.nixlore.dev>
-In-Reply-To: <544354@nixpkgs.nixlore.dev>
-References: <544354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.4_=E2=86=92_1.22.5?=
+Date: Tue, 21 Jul 2026 22:33:36 +0000
+Message-ID: <544306.c5039706629@nixpkgs.nixlore.dev>
+In-Reply-To: <544306@nixpkgs.nixlore.dev>
+References: <544306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544354/commits/161c5db429e77b29988663e5738358d7f1392002
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544306#issuecomment-5039706629
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/git-sweep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/git-sweep/default.nix b/pkgs/development/python-modules/git-sweep/default.nix
-index 686099d50fee..421f385da4a4 100644
---- a/pkgs/development/python-modules/git-sweep/default.nix
-+++ b/pkgs/development/python-modules/git-sweep/default.nix
-@@ -6,13 +6,13 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "git-sweep";
-   version = "0.1.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-zSnxw3JHsFru9fOZSJZX+XOu144uJ0DaIKYlAtoHV7M=";
-   };
- 
-@@ -32,4 +32,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ pSub ];
-   };
--}
-+})
+@donovanglover, would you be so nice to merge this one, too?
