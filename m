@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Chartrux" <Chartrux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmux: init at 0.60.0
-Date: Thu, 25 Jun 2026 22:25:21 +0000
-Message-ID: <493537.closed.1782426321@nixpkgs.nixlore.dev>
-In-Reply-To: <493537@nixpkgs.nixlore.dev>
-References: <493537@nixpkgs.nixlore.dev>
+Subject: Re: joplin-cli: Cannot find module './package.json'
+Date: Tue, 21 Jul 2026 07:27:33 +0000
+Message-ID: <493469.c5031271523@nixpkgs.nixlore.dev>
+In-Reply-To: <493469@nixpkgs.nixlore.dev>
+References: <493469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493537
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493469#issuecomment-5031271523
+X-GitHub-Login: Chartrux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi,
+Does anyone have news on this bug ?
+I experienced it today on 3.5.1
