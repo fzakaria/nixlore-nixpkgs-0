@@ -1,38 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "AWildLeon" <AWildLeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.144.4 -> 0.145.0
-Date: Tue, 21 Jul 2026 22:34:10 +0000
-Message-ID: <544345.c5039713625@nixpkgs.nixlore.dev>
-In-Reply-To: <544345@nixpkgs.nixlore.dev>
-References: <544345@nixpkgs.nixlore.dev>
+Subject: Enable CONFIG_TCP_AO (TCP Authentication Option, RFC 5925) in the default kernel config
+Date: Tue, 21 Jul 2026 22:34:41 +0000
+Message-ID: <544355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544345#issuecomment-5039713625
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544355
+X-GitHub-Login: AWildLeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The default NixOS kernel has `CONFIG_TCP_AO` turned off, and I'd like to see it
+enabled in `common-config.nix`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+My use case: I'm running BIRD and want to authenticate my BGP sessions with
+TCP-AO (RFC 5925) instead of the old, deprecated TCP-MD5. BIRD supports it, but
+it needs the kernel compiled with `CONFIG_TCP_AO`. Right now the only way to get
+that on NixOS is to override the kernel config, which throws away the binary
+cache and makes me compile the whole kernel from source (which takes hours on gha).
 
-Command: `nixpkgs-review pr 544345`
-Commit: [`fa905e6a7245802fb54f3ebe02c31293d7ad3a49`](https://github.com/NixOS/nixpkgs/commit/fa905e6a7245802fb54f3ebe02c31293d7ad3a49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa905e6a7245802fb54f3ebe02c31293d7ad3a49..pull/544345/head))
-Merge: [`9a97d0ae9e1c7b3ac1912af54ffb9d879abdfb94`](https://github.com/NixOS/nixpkgs/commit/9a97d0ae9e1c7b3ac1912af54ffb9d879abdfb94)
-
-Triggered by @jeafleohj (26931381)
-Logs: https://github.com/jeafleohj/nixpkgs-review-gha/actions/runs/29869329352/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- codex
-- t3code
+Both Debian and Arch already enable it in their stock kernels:
+- https://salsa.debian.org/kernel-team/linux/-/blob/debian/latest/debian/config/config#L6915
+- https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/blob/main/config.x86_64#L1482
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- codex
-- t3code
+GitHub: https://github.com/NixOS/nixpkgs/issues/544355
