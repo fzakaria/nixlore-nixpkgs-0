@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] home-assistant-custom-components.prometheus_sensor: 1.3.0 -> 1.3.1
-Date: Tue, 21 Jul 2026 19:09:54 +0000
-Message-ID: <544312.patch.2ce9e6975e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] home-assistant-custom-components.scene_presets: 2.3.2 -> 2.3.3
+Date: Tue, 21 Jul 2026 19:09:55 +0000
+Message-ID: <544312.patch.6a93e7a951f5@nixpkgs.nixlore.dev>
 In-Reply-To: <544312@nixpkgs.nixlore.dev>
 References: <544312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312/commits/2ce9e6975e2d869abcaaa94c153cdf0390c2c84f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312/commits/6a93e7a951f59c48e9b9a611409d7bb17dc37ed3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mweinelt/ha-prometheus-sensor/compare/1.3.0...1.3.1
+Diff: https://github.com/Hypfer/hass-scene_presets/compare/2.3.2...2.3.3
 
-Changelog: https://github.com/mweinelt/ha-prometheus-sensor/blob/1.3.1/CHANGELOG.md
+Changelog: https://github.com/Hypfer/hass-scene_presets/releases/tag/2.3.3
 ---
- .../custom-components/prometheus_sensor/package.nix           | 4 ++--
+ .../custom-components/scene_presets/package.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-index bc43a7c2a036..919028421a2d 100644
---- a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix b/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix
+index cfe76b89fa11..82db92d3743e 100644
+--- a/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix
+@@ -11,13 +11,13 @@
  buildHomeAssistantComponent rec {
-   owner = "mweinelt";
-   domain = "prometheus_sensor";
--  version = "1.3.0";
-+  version = "1.3.1";
+   owner = "Hypfer";
+   domain = "scene_presets";
+-  version = "2.3.2";
++  version = "2.3.3";
  
    src = fetchFromGitHub {
-     owner = "mweinelt";
-     repo = "ha-prometheus-sensor";
+     owner = "Hypfer";
+     repo = "hass-scene_presets";
      tag = version;
--    hash = "sha256-uIC/yGqjigVURZYVMMLY33VqRbadSCqTtT0Qtaq71uc=";
-+    hash = "sha256-o/bGSqD6b0o3f/b/al+eGg/LqwrWi1deB53NOTNkb8Q=";
+-    hash = "sha256-Vhowtosxgx7yDprm2ziBe3fSUqNxfP3ULmhP7ETsbzY=";
++    hash = "sha256-ZK51JPvKSWAman3nVV6W4JcmZG4DWb6VRNeFjAQ4kgs=";
    };
  
-   meta = {
+   npmDeps = fetchNpmDeps {
