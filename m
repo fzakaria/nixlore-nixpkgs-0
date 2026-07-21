@@ -1,15 +1,15 @@
 From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Tue, 21 Jul 2026 23:46:24 +0000
-Message-ID: <542319.closed.1784677584@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 23:47:34 +0000
+Message-ID: <542319.c5040222228@nixpkgs.nixlore.dev>
 In-Reply-To: <542319@nixpkgs.nixlore.dev>
 References: <542319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542319#issuecomment-5040222228
 X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+idk why the issue got closed, I was just force-pushing an amend+rebase with magit :/
