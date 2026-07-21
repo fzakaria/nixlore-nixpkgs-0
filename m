@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "duckysocks22" <duckysocks22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfs: install userspace utils for the new NTFS(NTFSPLUS) driver
-Date: Mon, 20 Jul 2026 22:00:51 +0000
-Message-ID: <521502.closed.1784584851@nixpkgs.nixlore.dev>
-In-Reply-To: <521502@nixpkgs.nixlore.dev>
-References: <521502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
+Date: Tue, 21 Jul 2026 15:17:15 +0000
+Message-ID: <521460.c5035794992@nixpkgs.nixlore.dev>
+In-Reply-To: <521460@nixpkgs.nixlore.dev>
+References: <521460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521502
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#issuecomment-5035794992
+X-GitHub-Login: duckysocks22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bumping for re-review @SuperSandro2000
