@@ -1,10 +1,12 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: 16.0.0 -> 16.0.1
-Date: Tue, 21 Jul 2026 12:06:14 +0000
-Message-ID: <544199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo: 16.0.0 -> 16.0.1
+Date: Tue, 21 Jul 2026 12:06:15 +0000
+Message-ID: <544199.patch.fb4c98518c2d@nixpkgs.nixlore.dev>
+In-Reply-To: <544199@nixpkgs.nixlore.dev>
+References: <544199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544199/commits/fb4c98518c2db17ea0898ee2ab20cff9cfee73bb
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,23 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/16.0.1.md
 Diff: https://codeberg.org/forgejo/forgejo/compare/v16.0.0...v16.0.1
 See also: https://codeberg.org/forgejo/forgejo/releases/tag/v16.0.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544199
-base-commit: 407aa2d6c5a87e800587d4f7ac2b382f66f35fc7
+ pkgs/by-name/fo/forgejo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index a192df6c43b6..3fb1a5e7275b 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+-  version = "16.0.0";
+-  hash = "sha256-BZawFbrtcxftX4/Yk32aoVRQ6Kg+k1FhN9IoH6dxvVY=";
++  version = "16.0.1";
++  hash = "sha256-fMAOmYh21nMyd9b8e6cXlh7ArJtIys3N6sbTJNV1oyw=";
+   npmDepsHash = "sha256-UhivpUqNJvc3zHxdRVAWT9x68jG1KnQa8yS4KkL2W5g=";
+-  vendorHash = "sha256-cb6f7ZX3pG95EEZotGXn6+YUJN59SFNVHFTejFJ6y28=";
++  vendorHash = "sha256-elbuQxUtbuDTJV686ZqiFgxWlIYrWDZ4fUet2QY/sJ8=";
+   lts = false;
+   nixUpdateExtraArgs = [
+     "--override-filename"
