@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
-Date: Tue, 21 Jul 2026 15:04:09 +0000
-Message-ID: <543561.rc3623272188@nixpkgs.nixlore.dev>
-In-Reply-To: <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev> <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdav: 5.13.0 -> 5.14.0
+Date: Tue, 21 Jul 2026 15:07:58 +0000
+Message-ID: <543928.merged.1784646478@nixpkgs.nixlore.dev>
+In-Reply-To: <543928@nixpkgs.nixlore.dev>
+References: <543928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3623272188
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543928
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-> @@ -2,25 +2,13 @@
-> [...]
-> -  "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
->    "pop-shell@system76.com" = callPackage ./pop-shell { };
-> -  "sound-output-device-chooser@kgshank.net" = callPackage ./sound-output-device-chooser { };
->    "systemd-manager@hardpixel.eu" = callPackage ./systemd-manager { };
-> -  "taskwhisperer-extension@infinicode.de" = callPackage ./taskwhisperer { };
-> -  "tilingnome@rliang.github.com" = callPackage ./tilingnome { };
-> -  "TopIcons@phocean.net" = callPackage ./topicons-plus { };
-> -  # Can be removed when https://github.com/hardpixel/unite-shell/issues/353 resolved
-
-This comment is still relevant?
+Merged into master as 6f3368b2be2e5ba6d9d46ca51e200475e7bbace2.
