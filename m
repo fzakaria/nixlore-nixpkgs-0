@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ramalama: wrap all deps when withPodman==false, except podman
-Date: Tue, 21 Jul 2026 01:15:36 +0000
-Message-ID: <544030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ramalama: wrap all deps when withPodman==false, except podman
+Date: Tue, 21 Jul 2026 01:15:37 +0000
+Message-ID: <544030.patch.ff3574c816ee@nixpkgs.nixlore.dev>
+In-Reply-To: <544030@nixpkgs.nixlore.dev>
+References: <544030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544030/commits/ff3574c816eefa896d6fd9172243771d21f38da5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #471892.
+Before the change, ramalama erroneously excluded all deps from
+wrapProgram if withPodman was false. Now only podman inclusion in the
+closure is controlled by withPodman argument; other deps are always
+included.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 328e46f2d512c281fa139e52981228793605120d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544030
-base-commit: 0e6f56bbb800f2e1c24170aaa3080cd1fd103a57
+ pkgs/by-name/ra/ramalama/package.nix | 30 ++++++++++++++--------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
+index d3ca8cfaded3..af3af90d36c3 100644
+--- a/pkgs/by-name/ra/ramalama/package.nix
++++ b/pkgs/by-name/ra/ramalama/package.nix
+@@ -50,21 +50,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     make docs
+   '';
+ 
+-  postInstall = lib.optionalString withPodman ''
+-    wrapProgram $out/bin/ramalama \
+-      --prefix PATH : ${
+-        lib.makeBinPath (
+-          [
+-            llama-cpp-vulkan
+-            podman
+-          ]
+-          ++ (with python3Packages; [
+-            huggingface-hub
+-            mlx-lm
+-          ])
+-        )
+-      }
+-  '';
++  postInstall =
++    let
++      binPackages = [
++        llama-cpp-vulkan
++      ]
++      ++ (with python3Packages; [
++        huggingface-hub
++        mlx-lm
++      ])
++      ++ lib.optional withPodman podman;
++    in
++    ''
++      wrapProgram $out/bin/ramalama \
++        --prefix PATH : ${lib.makeBinPath binPackages}
++    '';
+ 
+   pythonImportsCheck = [
+     "ramalama"
