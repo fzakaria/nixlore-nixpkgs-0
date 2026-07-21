@@ -1,15 +1,33 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spectral-cube: 0.6.6-unstable-2025-06-11 -> 0.6.6
-Date: Mon, 06 Jul 2026 01:14:30 +0000
-Message-ID: <443096.closed.1783300470@nixpkgs.nixlore.dev>
-In-Reply-To: <443096@nixpkgs.nixlore.dev>
-References: <443096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma-applet-resources-monitor: init at 3.1.1
+Date: Tue, 21 Jul 2026 21:26:58 +0000
+Message-ID: <443059.rc3625820176@nixpkgs.nixlore.dev>
+In-Reply-To: <443059.patch.b48ae6214252@nixpkgs.nixlore.dev>
+References: <443059@nixpkgs.nixlore.dev> <443059.patch.b48ae6214252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443096
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443059#discussion_r3625820176
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pl/plasma-applet-resources-monitor/package.nix b/pkgs/by-name/pl/plasma-applet-resources-monitor/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  cmake,
+> +  kdePackages,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "plasma-applet-resources-monitor";
+> +  version = "3.1.1";
+> +
+
+```suggestion
+
+ __structuredAttrs = true;
+ strictDeps = true;
+
+```
+This is required for new packages.
