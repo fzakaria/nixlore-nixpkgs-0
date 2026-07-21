@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon-ui: 3.4.0 -> 3.4.2
-Date: Tue, 21 Jul 2026 11:48:46 +0000
-Message-ID: <543527.merged.1784634526@nixpkgs.nixlore.dev>
-In-Reply-To: <543527@nixpkgs.nixlore.dev>
-References: <543527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] middleclick: init at 3.2.0
+Date: Tue, 21 Jul 2026 12:27:24 +0000
+Message-ID: <543327.c5033977648@nixpkgs.nixlore.dev>
+In-Reply-To: <543327@nixpkgs.nixlore.dev>
+References: <543327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543527
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543327#issuecomment-5033977648
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2fa18da9a18146b22e68edcea9e98d958093baa.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543327`
+Commit: `5895f7512cd7f6fc23a916a1d94fdbe36d67f414`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- middleclick
