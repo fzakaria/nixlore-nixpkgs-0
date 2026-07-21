@@ -1,27 +1,15 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "as3ii" <as3ii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coolify-cli: init at 1.4.0
-Date: Sat, 18 Jul 2026 17:03:09 +0000
-Message-ID: <500295.rc3608795757@nixpkgs.nixlore.dev>
-In-Reply-To: <500295.rc3599958318@nixpkgs.nixlore.dev>
-References: <500295@nixpkgs.nixlore.dev> <500295.rc3599958318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayback_machine_downloader: 2.3.1 -> 2.4.6, use StrawberryMaster fork
+Date: Tue, 21 Jul 2026 14:02:11 +0000
+Message-ID: <500293.c5034989253@nixpkgs.nixlore.dev>
+In-Reply-To: <500293@nixpkgs.nixlore.dev>
+References: <500293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500295#discussion_r3608795757
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500293#issuecomment-5034989253
+X-GitHub-Login: as3ii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coolify-cli/package.nix b/pkgs/by-name/co/coolify-cli/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  env.CGO_ENABLED = 0;
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/coollabsio/coolify-cli/internal/version.version=${finalAttrs.version}"
-> +  ];
-> +
-
-Feedback addressed. Thanks.
+can you update it to 2.4.8? Next I'll test and review it, and hope someone merge this PR
