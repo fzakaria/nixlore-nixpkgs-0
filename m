@@ -1,17 +1,15 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-cli: test lua and server features are enabled by default
-Date: Tue, 21 Jul 2026 22:33:02 +0000
-Message-ID: <540913.c5039702841@nixpkgs.nixlore.dev>
-In-Reply-To: <540913@nixpkgs.nixlore.dev>
-References: <540913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libnfs: `__structuredAtts`, `strictDeps`, `meta.license`, `outputs`
+Date: Tue, 21 Jul 2026 23:04:02 +0000
+Message-ID: <541055.r4709138550@nixpkgs.nixlore.dev>
+In-Reply-To: <541055@nixpkgs.nixlore.dev>
+References: <541055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540913#issuecomment-5039702841
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541055#pullrequestreview-4709138550
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If i remember correct, it was with the patch of this PR. I applied it with `git am` and then ran  `nix-build -A {package-that-depends-on-pandoc}`
-
-Edit: I just tried to build it again and everything seemed to check out, so feel free to ignore (maybe I accidentally built the previous build without the PR?)
+Changes requested.
