@@ -1,26 +1,16 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] b4: expose misc/ source tree via passthru.src-misc & emacs & vim plugin
-Date: Tue, 21 Jul 2026 09:50:36 +0000
-Message-ID: <543347.rc3621103534@nixpkgs.nixlore.dev>
-In-Reply-To: <543347.rc3610176554@nixpkgs.nixlore.dev>
-References: <543347@nixpkgs.nixlore.dev> <543347.rc3610176554@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openscad-unstable
+Date: Tue, 21 Jul 2026 10:13:35 +0000
+Message-ID: <543373.c5032739909@nixpkgs.nixlore.dev>
+In-Reply-To: <543373@nixpkgs.nixlore.dev>
+References: <543373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543347#discussion_r3621103534
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543373#issuecomment-5032739909
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/b4/b4/package.nix b/pkgs/by-name/b4/b4/package.nix
-> @@ -31,6 +32,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      textual
->    ];
->  
-> +  passthru = {
-> +    src-misc = fetchgit {
-> +      url = "https://git.kernel.org/pub/scm/utils/b4/b4.git";
-> +      rev = "v${finalAttrs.version}";
-> +      hash = "sha256-NjYL3RKQpjDkU98qbXyl/cvLTJYVAfIowm8E2Rg8AgI=";
-
-OK, I can get your hash _after_ setting `fetchSubmodules = false;`, please add it then.
+It seems that removing the `-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld` fixes the build. And I cannot reproduce it in an Ubuntu Docker, so probably something specific to nix? From the error messages, it seems that the issue is in `.debug_gdb_scripts`, which I wouldn't worry too much.
+Not sure if this is a good fix though.
