@@ -1,62 +1,90 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapzap: add Hunspell dictionaries for spellcheck
-Date: Tue, 21 Jul 2026 08:10:37 +0000
-Message-ID: <544093.patch.6f508907ef5e@nixpkgs.nixlore.dev>
-In-Reply-To: <544093@nixpkgs.nixlore.dev>
-References: <544093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rns: 1.3.9 -> 1.4.0
+Date: Tue, 21 Jul 2026 08:15:10 +0000
+Message-ID: <544092.c5031667817@nixpkgs.nixlore.dev>
+In-Reply-To: <544092@nixpkgs.nixlore.dev>
+References: <544092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544093/commits/6f508907ef5e43e97214da9ea0405bae7303f0d1
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544092#issuecomment-5031667817
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapzap/package.nix | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
-index 7a6d8ff0fead..4e8e9c41f6cb 100644
---- a/pkgs/by-name/za/zapzap/package.nix
-+++ b/pkgs/by-name/za/zapzap/package.nix
-@@ -4,8 +4,25 @@
-   fetchpatch,
-   python3Packages,
-   qt6,
-+  linkFarm,
-+  hunspellDictsChromium,
-+  dictionaries ? [
-+    hunspellDictsChromium.en-us
-+    hunspellDictsChromium.en-gb
-+    hunspellDictsChromium.de-de
-+    hunspellDictsChromium.fr-fr
-+    hunspellDictsChromium.sv-se
-+  ],
- }:
- 
-+let
-+  qtwebengineDictionaries = linkFarm "zapzap-qtwebengine-dictionaries" (
-+    map (d: {
-+      name = d.dictFileName;
-+      path = d;
-+    }) dictionaries
-+  );
-+in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zapzap";
-   version = "7.0";
-@@ -55,7 +72,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   dontWrapQtApps = true;
-   preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+    makeWrapperArgs+=(
-+      "''${qtWrapperArgs[@]}"
-+      ${lib.optionalString (dictionaries != [ ]) ''
-+        --set-default QTWEBENGINE_DICTIONARIES_PATH "${qtwebengineDictionaries}"
-+      ''}
-+    )
-   '';
- 
-   # has no tests
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544092`
+Commit: [`3b13af4309bc43d51d3c942942667faa3d535c58`](https://github.com/NixOS/nixpkgs/commit/3b13af4309bc43d51d3c942942667faa3d535c58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b13af4309bc43d51d3c942942667faa3d535c58..pull/544092/head))
+Merge: [`5006babaaefdab451bc681d3db0e85ca1a798edf`](https://github.com/NixOS/nixpkgs/commit/5006babaaefdab451bc681d3db0e85ca1a798edf)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29813040340/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- lxmf
+- nomadnet
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
+- sideband
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- lxmf
+- nomadnet
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
+- sideband
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 15 packages built:
+
+- lxmf
+- nomadnet
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
+- sideband
