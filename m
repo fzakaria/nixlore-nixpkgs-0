@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] godot: 4.7-stable -> 4.7.1-stable
-Date: Tue, 21 Jul 2026 00:46:58 +0000
-Message-ID: <544024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: 4.7-stable -> 4.7.1-stable
+Date: Tue, 21 Jul 2026 00:46:59 +0000
+Message-ID: <544024.patch.6f375af028e1@nixpkgs.nixlore.dev>
+In-Reply-To: <544024@nixpkgs.nixlore.dev>
+References: <544024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544024/commits/6f375af028e1ff6204ae38f4e1d61ed877ee0a0e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543397.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f9420fcd14f603376af87f82d9b864ef605d60cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544024
-base-commit: 0e6f56bbb800f2e1c24170aaa3080cd1fd103a57
+ pkgs/development/tools/godot/4.7/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/4.7/default.nix b/pkgs/development/tools/godot/4.7/default.nix
+index 81ccf416ba37..3d411ed36a14 100644
+--- a/pkgs/development/tools/godot/4.7/default.nix
++++ b/pkgs/development/tools/godot/4.7/default.nix
+@@ -1,11 +1,11 @@
+ {
+-  version = "4.7-stable";
+-  hash = "sha256-ur9bQ6DTUxeTRqFITAgjpyoOEHgYnjEAQY3sSNNtr0c=";
++  version = "4.7.1-stable";
++  hash = "sha256-3JzJuFbicIJ4AiEVxh5t1/q9mjxwFXZvTAfEBdrIzsc=";
+   default = {
+-    exportTemplatesHash = "sha256-lxRFncBxkHwPPV8X1gj69p582iEzH8XTnEUD/6Tpnuw=";
++    exportTemplatesHash = "sha256-hkCdtiALb4/TIwmJwtIAKFHz3Ris8R1726/d9aDdD3I=";
+   };
+   mono = {
+-    exportTemplatesHash = "sha256-TAKguZrZxbwkPC55RoYo2z34k1DZ24/JlZiPadEm4Gk=";
++    exportTemplatesHash = "sha256-75pwi+UezZdM19zNyv16GHDaPT4cJMByvbuYGMen22M=";
+     nugetDeps = ./deps.json;
+   };
+ }
