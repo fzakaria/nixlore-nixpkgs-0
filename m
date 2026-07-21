@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] spamassassin: set __darwinAllowLocalNetworking
-Date: Tue, 21 Jul 2026 13:01:21 +0000
-Message-ID: <544212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spamassassin: set __darwinAllowLocalNetworking
+Date: Tue, 21 Jul 2026 13:01:22 +0000
+Message-ID: <544212.patch.ae1c2dacc736@nixpkgs.nixlore.dev>
+In-Reply-To: <544212@nixpkgs.nixlore.dev>
+References: <544212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544212/commits/ae1c2dacc73640506d7f12185b1f389fac1ef34b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544040.
+Otherwise tests fail to connect to spamd.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 64c7f08959e55ae96b493f4d23f99e1d000e73ef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544212
-base-commit: 21ec29173f006d9c0f8383f16d723d0f490141df
+ pkgs/by-name/sp/spamassassin/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/sp/spamassassin/package.nix b/pkgs/by-name/sp/spamassassin/package.nix
+index 0a2031455183..38246bbf77e4 100644
+--- a/pkgs/by-name/sp/spamassassin/package.nix
++++ b/pkgs/by-name/sp/spamassassin/package.nix
+@@ -74,6 +74,8 @@ perlPackages.buildPerlPackage rec {
+ 
+   makeMakerFlags = [ "SYSCONFDIR=/etc LOCALSTATEDIR=/var/lib/spamassassin" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   checkInputs =
+     (with perlPackages; [
+       TextDiff # t/strip2.t
