@@ -1,16 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gnupg_2.4.8_=E2=86=92_2.5.11?=
-Date: Sun, 28 Jun 2026 02:28:53 +0000
-Message-ID: <435270.c4824232386@nixpkgs.nixlore.dev>
-In-Reply-To: <435270@nixpkgs.nixlore.dev>
-References: <435270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: pass kernel build flags correctly
+Date: Tue, 21 Jul 2026 17:33:41 +0000
+Message-ID: <435553.c5037102032@nixpkgs.nixlore.dev>
+In-Reply-To: <435553@nixpkgs.nixlore.dev>
+References: <435553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435270#issuecomment-4824232386
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435553#issuecomment-5037102032
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile 2.5.20 has been released. Here's the changelog: https://dev.gnupg.org/source/gnupg/browse/master/NEWS;gnupg-2.5.20
-We also have an up-to-date patchset: https://gitlab.com/freepg/gnupg/-/tags/gnupg-2.5.20-freepg
+> although I'm not sure what the original intention behind giving the unprefixed flags to configure was — the commit adding that doesn't say,
+
+https://github.com/NixOS/nixpkgs/commit/cfe5a79639c826fe507b5eb54ebfe08d6191d10b#diff-65503e1f59ebff07b9456a6616fc40d19f831947faf6323991e4ceb94a6a7a59R142 of #230498
