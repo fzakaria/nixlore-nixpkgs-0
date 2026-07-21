@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-postfix-exporter: 0.20.0 -> 0.20.4
-Date: Tue, 21 Jul 2026 18:43:18 +0000
-Message-ID: <544051.merged.1784659398@nixpkgs.nixlore.dev>
-In-Reply-To: <544051@nixpkgs.nixlore.dev>
-References: <544051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bentopdf: map vhost via lib.mkDefault
+Date: Tue, 21 Jul 2026 18:56:22 +0000
+Message-ID: <543983.merged.1784660182@nixpkgs.nixlore.dev>
+In-Reply-To: <543983@nixpkgs.nixlore.dev>
+References: <543983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544051
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543983
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8f3fccaaf183887a06d090ef1f656fcec7297c9.
+Merged into master as 23d55b2809f0f249d419193d2cc1ca16a80cc802.
