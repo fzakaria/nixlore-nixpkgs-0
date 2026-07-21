@@ -1,15 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "julien-noblet" <julien-noblet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
-Date: Tue, 21 Jul 2026 20:28:32 +0000
-Message-ID: <543270.merged.1784665712@nixpkgs.nixlore.dev>
-In-Reply-To: <543270@nixpkgs.nixlore.dev>
-References: <543270@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openscad-unstable
+Date: Tue, 21 Jul 2026 20:50:45 +0000
+Message-ID: <543373.c5038917801@nixpkgs.nixlore.dev>
+In-Reply-To: <543373@nixpkgs.nixlore.dev>
+References: <543373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543373#issuecomment-5038917801
+X-GitHub-Login: julien-noblet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffe3e2347efc127b6e34e64a37cc2182471a6674.
+I ran into the same issue! As a temporary workaround, I used the following override in my Nix configuration:
+
+```nix
+    pkgs.openscad-unstable.overrideAttrs (oldAttrs: {
+      cmakeFlags =
+        (builtins.filter (flag: !(lib.hasPrefix "-DCMAKE_EXE_LINKER_FLAGS=" flag)) (oldAttrs.cmakeFlags or [ ]))
+        ++ [ "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=bfd" ];
+    })
+```
