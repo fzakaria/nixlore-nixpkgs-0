@@ -1,52 +1,32 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "sketchybar: fix darwin build"
-Date: Tue, 21 Jul 2026 02:28:43 +0000
-Message-ID: <544049.patch.85d32c6e5f70@nixpkgs.nixlore.dev>
-In-Reply-To: <544049@nixpkgs.nixlore.dev>
-References: <544049@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] Revert "gst_all_1.gst-plugins-bad: only set NIX_CLAGS_LINK on darwin"
+Date: Tue, 21 Jul 2026 02:28:44 +0000
+Message-ID: <544048.patch.2698646a86aa@nixpkgs.nixlore.dev>
+In-Reply-To: <544048@nixpkgs.nixlore.dev>
+References: <544048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544049/commits/85d32c6e5f70c9fa243b2578731d5bf082e7de62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544048/commits/2698646a86aa3c5a33f4718baa472559d8d35554
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 174bd66b7677fa2dae76e6c3c4047125f5f35bb5.
+This reverts commit 3aa415b2f4736271edd90b696054a4c179d189c3.
 ---
- pkgs/by-name/sk/sketchybar/package.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
-index 139b02922412..df0ae0a33d14 100644
---- a/pkgs/by-name/sk/sketchybar/package.nix
-+++ b/pkgs/by-name/sk/sketchybar/package.nix
-@@ -5,7 +5,6 @@
-   nix-update-script,
-   apple-sdk_15,
-   versionCheckHook,
--  llvmPackages,
- }:
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 46b703ddfd34..743c769e2047 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -415,7 +415,7 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" ];
  
- let
-@@ -22,20 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-5tyc/yYzdV/3JTtujuj7le/14XkC7TlN/nZg7tOZsNg=";
-   };
+   # TODO: Clean up on `staging`.
+-  env.NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isDarwin "-fuse-ld=lld";
++  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
  
--  nativeBuildInputs = [
--    # TODO: Remove once #536365 reaches this branch
--    llvmPackages.lld
--  ];
--
-   buildInputs = [
-     apple-sdk_15
-   ];
- 
-   makeFlags = [ "arm64" ];
- 
--  # TODO: Remove once #536365 reaches this branch
--  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
--
-   installPhase = ''
-     runHook preInstall
+   doCheck = false; # fails 20 out of 58 tests, expensive
  
