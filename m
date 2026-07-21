@@ -1,41 +1,82 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.42.4 -> 1.42.6
-Date: Tue, 21 Jul 2026 20:42:25 +0000
-Message-ID: <544337.patch.ecd6960e8f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <544337@nixpkgs.nixlore.dev>
-References: <544337@nixpkgs.nixlore.dev>
+Subject: discord: corrupted app on macOS
+Date: Tue, 21 Jul 2026 20:42:30 +0000
+Message-ID: <544338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544337/commits/ecd6960e8f2bda64c216fed49d5e4ab14f2adf3a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544338
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/praetorian-inc/nerva/compare/v1.42.4...v1.42.6
+### Nixpkgs version
 
-Changelog: https://github.com/praetorian-inc/nerva/blob/v1.42.6/CHANGELOG.md
+- Unstable (26.11)
+
+### Describe the bug
+
+Since [ff36900ebeebee157762ef16afe72aa3f3bd140d](https://github.com/NixOS/nixpkgs/commit/ff36900ebeebee157762ef16afe72aa3f3bd140d), I can't open the resulting macOS app, with the system complaining that the app is damaged.
+
+### Steps to reproduce
+
+1. Build any `discord` version after [ff36900ebeebee157762ef16afe72aa3f3bd140d](https://github.com/NixOS/nixpkgs/commit/ff36900ebeebee157762ef16afe72aa3f3bd140d) was applied.
+2. Launch it.
+
+### Expected behaviour
+
+Successful application launch.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.35.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/7j1q60m17gf95k3s0gk2qvjqygnp1q36-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@Artturin @4evy @Infinidoge @jopejoe1 @Scrumplex
+
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index c839334e2d91..c661088f72a9 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nerva";
--  version = "1.42.4";
-+  version = "1.42.6";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NAvyH6XziDz8M+0qLKfPU7Fa5uORRA3mnvMerOuFpJs=";
-+    hash = "sha256-TNl+/ikQWsS4hBU5m+zkfVg+KF5YwsZ6Ge3YNarbvmE=";
-   };
- 
-   vendorHash = "sha256-Z0MSD+1/1VzrJ+pz5x0JvxrCxtJe59ckaTqHK/+TVN8=";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/544338
