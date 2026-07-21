@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jwtcat: init at 0-unstable-2022-10-15
-Date: Tue, 21 Jul 2026 15:21:33 +0000
-Message-ID: <498143.r4746176026@nixpkgs.nixlore.dev>
-In-Reply-To: <498143@nixpkgs.nixlore.dev>
-References: <498143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deff: init at 0.2.4
+Date: Tue, 21 Jul 2026 23:41:11 +0000
+Message-ID: <498191.c5040184695@nixpkgs.nixlore.dev>
+In-Reply-To: <498191@nixpkgs.nixlore.dev>
+References: <498191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498143#pullrequestreview-4746176026
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498191#issuecomment-5040184695
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please squash your commits
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7284
