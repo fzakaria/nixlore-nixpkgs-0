@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: fix cross-compile by adding bootstrapping ocaml
-Date: Tue, 21 Jul 2026 01:04:11 +0000
-Message-ID: <542468.c5029017763@nixpkgs.nixlore.dev>
-In-Reply-To: <542468@nixpkgs.nixlore.dev>
-References: <542468@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: drawterm
+Date: Tue, 21 Jul 2026 02:58:59 +0000
+Message-ID: <542252.c5029677597@nixpkgs.nixlore.dev>
+In-Reply-To: <542252@nixpkgs.nixlore.dev>
+References: <542252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542468#issuecomment-5029017763
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542252#issuecomment-5029677597
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems `ocamlc` is needed for some bootstrapping bit of the cross-compilation for OCaml, but it isn’t provided (yet).
+https://hydra.nixos.org/job/nixpkgs/unstable/drawterm.aarch64-darwin
+
+drawterm is building again on master, the channel should advance in a few hours.
