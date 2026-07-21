@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-runner-exec: drop
-Date: Tue, 21 Jul 2026 18:09:33 +0000
-Message-ID: <543796.c5037441535@nixpkgs.nixlore.dev>
-In-Reply-To: <543796@nixpkgs.nixlore.dev>
-References: <543796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiortc: 1.14.0 -> 1.15.0
+Date: Tue, 21 Jul 2026 18:11:10 +0000
+Message-ID: <543804.r4747658170@nixpkgs.nixlore.dev>
+In-Reply-To: <543804@nixpkgs.nixlore.dev>
+References: <543804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543796#issuecomment-5037441535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543804#pullrequestreview-4747658170
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uhh, I shouldn't have put a release note, or should I?
+Approved.
 
-Do you expect anyone to be still using it?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
