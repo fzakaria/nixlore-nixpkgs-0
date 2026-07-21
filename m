@@ -1,47 +1,63 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ld64 workaround reverts
-Date: Tue, 21 Jul 2026 02:28:42 +0000
-Message-ID: <544049@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Revert "tk: fix build on darwin"
+Date: Tue, 21 Jul 2026 02:28:43 +0000
+Message-ID: <544048.patch.9da838c81aba@nixpkgs.nixlore.dev>
+In-Reply-To: <544048@nixpkgs.nixlore.dev>
+References: <544048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544048/commits/9da838c81aba8fb132f07223d1274be6aaca28aa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 80748a6ce4444826c0fa3deb3c23aab7d88563eb.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544049
-base-commit: 99f0fe13bba09ed48ef760e474b3f063695b574b
+ pkgs/development/libraries/tk/generic.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 7088a60468cc..65270be3e345 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -9,8 +9,6 @@
+   zlib,
+   patches ? [ ],
+   enableAqua ? stdenv.hostPlatform.isDarwin,
+-  # TODO: Clean up on `staging`.
+-  llvmPackages,
+   ...
+ }:
+ 
+@@ -76,10 +74,6 @@ tcl.mkTclDerivation {
+   ++ lib.optionals (lib.versionAtLeast tcl.version "9.0") [
+     # Only used to detect the presence of zlib. Could be replaced with a stub.
+     zip
+-  ]
+-  # TODO: Clean up on `staging`.
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    llvmPackages.lld
+   ];
+   buildInputs = lib.optionals (lib.versionAtLeast tcl.version "9.0") [
+     zlib
+@@ -95,16 +89,9 @@ tcl.mkTclDerivation {
+ 
+   inherit tcl;
+ 
+-  env =
+-    lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
+-      NIX_CFLAGS_COMPILE = "-std=gnu17";
+-    }
+-    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-      # workaround for ld64 hardening issue
+-      #
+-      # TODO: Clean up on `staging`
+-      NIX_CFLAGS_COMPILE = "-fuse-ld=lld";
+-    };
++  env = lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
++    NIX_CFLAGS_COMPILE = "-std=gnu17";
++  };
+ 
+   passthru = rec {
+     inherit (tcl) release version;
