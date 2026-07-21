@@ -1,17 +1,19 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: patch CVE-2025-15661, CVE-2026-55199, and CVE-2026-55200
-Date: Mon, 20 Jul 2026 18:57:17 +0000
-Message-ID: <537250.c5026027282@nixpkgs.nixlore.dev>
-In-Reply-To: <537250@nixpkgs.nixlore.dev>
-References: <537250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civicrm init at 6.15.3
+Date: Tue, 21 Jul 2026 12:01:23 +0000
+Message-ID: <537513.r4744292351@nixpkgs.nixlore.dev>
+In-Reply-To: <537513@nixpkgs.nixlore.dev>
+References: <537513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537250#issuecomment-5026027282
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537513#pullrequestreview-4744292351
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @whispersofthedawn do you have a PR for [CVE-2026-58050](https://github.com/advisories/GHSA-mf77-5hj2-98w9) as well? #537002
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/543937
+builds on linux x66_64 :+1:
+
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
