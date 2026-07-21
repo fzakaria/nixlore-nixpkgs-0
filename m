@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: WCOW cache mount source selector resolves NTFS junctions outside of cache root
-Date: Tue, 21 Jul 2026 11:29:20 +0000
-Message-ID: <544189@nixpkgs.nixlore.dev>
+Subject: Sipeed PicoClaw Group Message wecom.go dispatchIncoming authorization
+Date: Tue, 21 Jul 2026 11:29:27 +0000
+Message-ID: <544190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544190
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2232)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2233)
 
-## [CVE-2026-15788](https://nvd.nist.gov/vuln/detail/CVE-2026-15788)
+## [CVE-2026-16195](https://nvd.nist.gov/vuln/detail/CVE-2026-16195)
 
-**5.6 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,30 +48,26 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**WCOW cache mount source selector resolves NTFS junctions outside of cache root**
-BuildKit's cache mount source= selector on Windows Container on Windows (WCOW) workers does not detect NTFS directory junctions placed inside the cache root. A build authored by an untrusted user on a WCOW-configured BuildKit daemon can read arbitrary host files reachable to the BuildKit daemon process.
+**Sipeed PicoClaw Group Message wecom.go dispatchIncoming authorization**
+A security flaw has been discovered in Sipeed PicoClaw up to 0.2.9. This issue affects the function dispatchIncoming of the file pkg/channels/wecom/wecom.go of the component Group Message Handler. The manipulation results in incorrect authorization. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks. The reported GitHub issue was closed automatically due to inactivity.
 
 ### References
 
-- https://github.com/moby/buildkit/security/advisories/GHSA-388v-wmr2-g2v2 (`vendor-advisory`)
+- [VDB-380011 | Sipeed PicoClaw Group Message wecom.go dispatchIncoming authorization](https://vuldb.com/vuln/380011) (`technical-description`, `vdb-entry`)
+- https://github.com/sipeed/picoclaw/issues/3076 (`issue-tracking`, `exploit`)
 
 ### Affected packages
 
-- `buildkit` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+buildkit+in%3Atitle+-%3E+in%3Atitle))
-  - 0.30.0@nixos-26.05
-  - 0.31.1@nixos-unstable
-Affected package maintainers: cc @vdemeester, @developer-guy
+- `picoclaw` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+picoclaw+in%3Atitle+-%3E+in%3Atitle))
+  - 0.2.1@nixos-26.05
+  - 0.2.9@nixos-unstable
+Affected package maintainers: cc @manfredmacx, @drupol
 
-### Additional comment
-```
-Needs a port to stable
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544189
+GitHub: https://github.com/NixOS/nixpkgs/issues/544190
