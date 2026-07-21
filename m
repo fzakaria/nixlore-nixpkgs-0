@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyoverkiz: 2.0.5 -> 2.1.0
-Date: Tue, 21 Jul 2026 18:58:11 +0000
-Message-ID: <544198.r4748103074@nixpkgs.nixlore.dev>
-In-Reply-To: <544198@nixpkgs.nixlore.dev>
-References: <544198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nvbandwidth: 0.9 -> 0.10.0
+Date: Tue, 21 Jul 2026 18:58:14 +0000
+Message-ID: <544310.c5037922198@nixpkgs.nixlore.dev>
+In-Reply-To: <544310@nixpkgs.nixlore.dev>
+References: <544310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544198#pullrequestreview-4748103074
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544310#issuecomment-5037922198
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544310`
+Commit: `8ca96b178a02c0bfe30a9c8fad4733c6641eb4a7`
