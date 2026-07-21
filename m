@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] commet-chat: init at 0.4.2+hotfix.2
-Date: Tue, 21 Jul 2026 18:09:52 +0000
-Message-ID: <491888.merged.1784657392@nixpkgs.nixlore.dev>
-In-Reply-To: <491888@nixpkgs.nixlore.dev>
-References: <491888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dtach: 0.9 -> 0.9-unstable-2025-06-20 (and adopt)
+Date: Tue, 21 Jul 2026 18:15:07 +0000
+Message-ID: <491583.rc3624616730@nixpkgs.nixlore.dev>
+In-Reply-To: <491583.rc3624182884@nixpkgs.nixlore.dev>
+References: <491583@nixpkgs.nixlore.dev> <491583.rc3624182884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491888
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491583#discussion_r3624616730
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a666cc0e846e4dc5b1492698020db3178accc344.
+> diff --git a/pkgs/by-name/dt/dtach/package.nix b/pkgs/by-name/dt/dtach/package.nix
+> @@ -1,31 +1,31 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    install -D dtach $out/bin/dtach
+> +
+> +    runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+
+removed
