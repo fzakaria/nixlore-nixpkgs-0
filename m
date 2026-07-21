@@ -1,38 +1,41 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dblab: 0.44.1 -> 0.46.0
-Date: Tue, 21 Jul 2026 16:51:26 +0000
-Message-ID: <544286.patch.1fcd0d95f46e@nixpkgs.nixlore.dev>
-In-Reply-To: <544286@nixpkgs.nixlore.dev>
-References: <544286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kazumi: 2.2.0 -> 2.2.3
+Date: Tue, 21 Jul 2026 16:51:39 +0000
+Message-ID: <544283.c5036700845@nixpkgs.nixlore.dev>
+In-Reply-To: <544283@nixpkgs.nixlore.dev>
+References: <544283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544286/commits/1fcd0d95f46e50a15a511a45736c33970e34f69e
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544283#issuecomment-5036700845
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dblab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/db/dblab/package.nix b/pkgs/by-name/db/dblab/package.nix
-index c58488066f67..b7d17431c713 100644
---- a/pkgs/by-name/db/dblab/package.nix
-+++ b/pkgs/by-name/db/dblab/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dblab";
--  version = "0.44.1";
-+  version = "0.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "danvergara";
-     repo = "dblab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zf/51s9RoK59XLYWHSuZEt8/KfuZtZkRAfH6UCDHH6A=";
-+    hash = "sha256-BxGw3vWBpPlzRtP0IRXZUJrsp0hN9yBrvNp+Mk2q7aM=";
-   };
- 
-   vendorHash = "sha256-widzVKA85qslxuuO/ledG+IUvr+vw2HUiD3kVbe2D2A=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e300437`](https://github.com/Defelo/nixpkgs-review-gha/commit/e30043740aeeff851dcb0d8734ff76d659fd046c))
+
+Command: `nixpkgs-review pr 544283`
+Commit: [`ae1cba57983e4169d5d6033bb81a2881166ec5e9`](https://github.com/NixOS/nixpkgs/commit/ae1cba57983e4169d5d6033bb81a2881166ec5e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae1cba57983e4169d5d6033bb81a2881166ec5e9..pull/544283/head))
+Merge: [`e725371f748e8451770836ebd9881e1ccf23a163`](https://github.com/NixOS/nixpkgs/commit/e725371f748e8451770836ebd9881e1ccf23a163)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/29850096544/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kazumi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kazumi
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
