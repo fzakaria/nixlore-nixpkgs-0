@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zrok Python ProxyShare can be used as an SSRF proxy through absolute URL paths
-Date: Tue, 21 Jul 2026 11:26:11 +0000
-Message-ID: <544174@nixpkgs.nixlore.dev>
+Subject: Argo Workflows: Incomplete fix for CVE-2026-31892: ArtifactGC.PodSpecPatch bypass of Strict/Secure templateReferencing
+Date: Tue, 21 Jul 2026 11:26:16 +0000
+Message-ID: <544175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544175
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2217)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2218)
 
-## [CVE-2026-45568](https://nvd.nist.gov/vuln/detail/CVE-2026-45568)
+## [CVE-2026-54526](https://nvd.nist.gov/vuln/detail/CVE-2026-54526)
 
-**9.9 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:L
+**8.9 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:H
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): High (H)
 - Subsequent System Impact Integrity (SI): High (H)
-- Subsequent System Impact Availability (SA): Low (L)
+- Subsequent System Impact Availability (SA): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): High (H)
 - Modified Subsequent System Impact Integrity (MSI): High (H)
-- Modified Subsequent System Impact Availability (MSA): Low (L)
+- Modified Subsequent System Impact Availability (MSA): High (H)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,21 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**zrok Python ProxyShare can be used as an SSRF proxy through absolute URL paths**
-zrok is software for sharing web services, files, and network resources. Prior to 2.0.3, zrok's Python SDK ProxyShare Flask proxy route accepts an absolute URL in the request path and passes it to urllib.parse.urljoin, allowing the requested path to replace the configured target host and causing requests.request to return a server-side response from an attacker-chosen URL. This issue is fixed in version 2.0.3.
+**Argo Workflows: Incomplete fix for CVE-2026-31892: ArtifactGC.PodSpecPatch bypass of Strict/Secure templateReferencing**
+Argo Workflows is an open source container-native workflow engine for orchestrating parallel jobs on Kubernetes. Prior to 3.7.15 and 4.0.6, the allow-list fix for CVE-2026-31892 is incomplete because workflow/util/merge.go ValidateUserOverrides and SanitizeUserWorkflowSpec walk only the top-level fields of WorkflowSpec via reflection, and WorkflowSpec.ArtifactGC is allow-listed wholesale; the struct behind that field, WorkflowLevelArtifactGC, has a PodSpecPatch sub-field whose contents flow unmodified into util.ApplyPodSpecPatch on the artifact-GC pod, the same sink the original fix closed for WorkflowSpec.PodSpecPatch, so a user submitting a Workflow under templateReferencing: Strict or Secure (against a referenced WorkflowTemplate that declares an output artifact and setting spec.artifactGC.strategy: OnWorkflowCompletion) can still inject an arbitrary strategic merge patch into the artifact-GC pod, including hostPath volumes, privileged: true, arbitrary image and command, and hostNetwork: true, defeating the stated purpose of Strict/Secure reference mode. This issue is fixed in versions 3.7.15 and 4.0.6.
 
 ### References
 
-- [https://github.com/openziti/zrok/security/advisories/GHSA-jh67-hwqw-m5r7](https://github.com/openziti/zrok/security/advisories/GHSA-jh67-hwqw-m5r7) (`x_refsource_CONFIRM`)
-- [https://github.com/openziti/zrok/commit/7c1dc3ecd1c89d8cd2e845a72c3878bd2d31b4fe](https://github.com/openziti/zrok/commit/7c1dc3ecd1c89d8cd2e845a72c3878bd2d31b4fe) (`x_refsource_MISC`)
-- [https://github.com/openziti/zrok/releases/tag/v2.0.3](https://github.com/openziti/zrok/releases/tag/v2.0.3) (`x_refsource_MISC`)
+- [https://github.com/argoproj/argo-workflows/security/advisories/GHSA-48p8-g2fx-3wwm](https://github.com/argoproj/argo-workflows/security/advisories/GHSA-48p8-g2fx-3wwm) (`x_refsource_CONFIRM`)
+- [https://github.com/argoproj/argo-workflows/commit/277e9cef0ad16d7eaaab253573d0695951a65dbd](https://github.com/argoproj/argo-workflows/commit/277e9cef0ad16d7eaaab253573d0695951a65dbd) (`x_refsource_MISC`)
+- [https://github.com/argoproj/argo-workflows/commit/358cc3968c8f06f1be0967e41df191088db0b662](https://github.com/argoproj/argo-workflows/commit/358cc3968c8f06f1be0967e41df191088db0b662) (`x_refsource_MISC`)
+- [https://github.com/argoproj/argo-workflows/releases/tag/v3.7.15](https://github.com/argoproj/argo-workflows/releases/tag/v3.7.15) (`x_refsource_MISC`)
+- [https://github.com/argoproj/argo-workflows/releases/tag/v4.0.6](https://github.com/argoproj/argo-workflows/releases/tag/v4.0.6) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `zrok` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+zrok+in%3Atitle+-%3E+in%3Atitle))
-  - 2.0.1@nixos-26.05
-  - 2.0.1@nixos-unstable
-Affected package maintainers: cc @bennyandresen
+- `argo-workflows` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+argo-workflows+in%3Atitle+-%3E+in%3Atitle))
+  - 3.6.10@nixos-26.05
+  - 3.6.10@nixos-unstable
+Affected package maintainers: cc @Joibel, @groodt
 
 # Next steps
 
@@ -71,4 +73,4 @@ Affected package maintainers: cc @bennyandresen
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544174
+GitHub: https://github.com/NixOS/nixpkgs/issues/544175
