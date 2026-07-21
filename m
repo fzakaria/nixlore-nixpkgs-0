@@ -1,15 +1,25 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "MathisWellmann" <MathisWellmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/errbot: Use systemd-tmpfiles instead of ExecPreStart to create directories
-Date: Mon, 20 Jul 2026 19:30:41 +0000
-Message-ID: <497959.merged.1784575841@nixpkgs.nixlore.dev>
-In-Reply-To: <497959@nixpkgs.nixlore.dev>
-References: <497959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hongdown: 0.3.4 -> 0.5.1
+Date: Tue, 21 Jul 2026 17:03:24 +0000
+Message-ID: <497570.r4747059370@nixpkgs.nixlore.dev>
+In-Reply-To: <497570@nixpkgs.nixlore.dev>
+References: <497570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497959
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497570#pullrequestreview-4747059370
+X-GitHub-Login: MathisWellmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b51d07438fc7507117948d182ee6013c98d79774.
+Approved.
+
+LGTM
+
+Checked with:
+```
+nix run github:NixOS/nixpkgs/cd1ed7d80e813dc87e925e854b4937516fa22748#hongdown
+```
+Which has the commit hash in it.
+
+Reviewed-by: MathisWellmann <MathisWellmann@users.noreply.github.com>
