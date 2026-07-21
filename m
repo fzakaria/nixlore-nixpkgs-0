@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.multiaddr: 0.0.11 -> 0.2.0
-Date: Tue, 21 Jul 2026 00:48:26 +0000
-Message-ID: <544025.patch.ddea021c67c9@nixpkgs.nixlore.dev>
-In-Reply-To: <544025@nixpkgs.nixlore.dev>
-References: <544025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.evdev: enable tests
+Date: Tue, 21 Jul 2026 00:49:11 +0000
+Message-ID: <544000.c5028927763@nixpkgs.nixlore.dev>
+In-Reply-To: <544000@nixpkgs.nixlore.dev>
+References: <544000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544025/commits/ddea021c67c923b8fa52f3f14ddc7a1cca7692a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544000#issuecomment-5028927763
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/multiaddr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/multiaddr/default.nix b/pkgs/development/python-modules/multiaddr/default.nix
-index 7f9849778956..514e669c0116 100644
---- a/pkgs/development/python-modules/multiaddr/default.nix
-+++ b/pkgs/development/python-modules/multiaddr/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "multiaddr";
--  version = "0.0.11";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "multiformats";
-     repo = "py-multiaddr";
-     tag = "v${version}";
--    hash = "sha256-mlHcuLVtczp3APXJFkWbjeY7xU39eFERa8hhiOEwBSU=";
-+    hash = "sha256-F9qklMQ3YWJUYnnHNV4Hdmu0UDnWZtdKYHGhFvf2gtI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544000 --package python313Packages.evdev --package python314Packages.evdev`
+Commit: `adff968646ae4f2269cfb3fcabcc84102ae326c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.evdev
+- python314Packages.evdev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.evdev
+- python314Packages.evdev
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python313Packages.evdev
+- python314Packages.evdev
