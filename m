@@ -1,73 +1,54 @@
-From: "xqtc" <tila@heroin.trade>
+From: "unlsycn" <unlsycn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ziglint: init at 0.5.3
-Date: Tue, 21 Jul 2026 14:23:08 +0000
-Message-ID: <544238.patch.6a1273d665a1@nixpkgs.nixlore.dev>
-In-Reply-To: <544238@nixpkgs.nixlore.dev>
-References: <544238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/headscale: align settings with upstream config schema
+Date: Tue, 21 Jul 2026 14:23:56 +0000
+Message-ID: <544239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238/commits/6a1273d665a1e94eb0e3fbdc87fd5b2895327375
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544239
+X-GitHub-Login: unlsycn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/ziglint/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/zi/ziglint/package.nix
+Align the Headscale module options with the configuration schema used by the packaged Headscale 0.29.2:
 
-diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
-new file mode 100644
-index 000000000000..36de1a77f914
---- /dev/null
-+++ b/pkgs/by-name/zi/ziglint/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  zig_0_16,
-+  versionCheckHook,
-+}:
-+
-+let
-+  zig = zig_0_16;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ziglint";
-+  version = "0.5.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "rockorager";
-+    repo = "ziglint";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kLcUIFMDJHuCA0rn3l5a3h/E6TUwNWA5mWRADCDB1cw=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace build.zig \
-+      --replace-fail "getVersion(b)" '"${finalAttrs.version}"'
-+  '';
-+
-+  nativeBuildInputs = [ zig.hook ];
-+
-+  strictDeps = true;
-+
-+  __structuredAttrs = true;
-+
-+  doCheck = true;
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    homepage = "https://github.com/rockorager/ziglint";
-+    description = "Linter for Zig source code";
-+    changelog = "https://github.com/rockorager/ziglint/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xqtc161 ];
-+    mainProgram = "ziglint";
-+    inherit (zig.meta) platforms;
-+  };
-+})
+- Move split DNS configuration from `dns.split` to `dns.nameservers.split`.
+- Move `ephemeral_node_inactivity_timeout` to `node.ephemeral.inactivity_timeout`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Assisted-by: OpenAI Codex (GPT-5)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544239
+base-commit: 84a667504ccd3bd2c11b801a179b299aa4214bdb
