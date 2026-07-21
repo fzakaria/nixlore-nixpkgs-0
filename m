@@ -1,35 +1,54 @@
 From: "Martin Fischer" <martin@push-f.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add push-f
-Date: Tue, 21 Jul 2026 03:34:32 +0000
-Message-ID: <544059.patch.bbc8f0ccf8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rego-query: 0.0.14 -> 0.0.16
+Date: Tue, 21 Jul 2026 03:34:33 +0000
+Message-ID: <544059.patch.4c22c11cedc3@nixpkgs.nixlore.dev>
 In-Reply-To: <544059@nixpkgs.nixlore.dev>
 References: <544059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544059/commits/bbc8f0ccf8da9a82a36d5f5d6ee95dc218944c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544059/commits/4c22c11cedc38c4fba49da2c2979aeb4cb523950
 X-GitHub-Login: not-my-profile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://git.sr.ht/~charles/rq/tree/master/item/CHANGELOG.md
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/re/rego-query/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 122ea9f1f499..b4d77b489b63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22942,6 +22942,12 @@
-     githubId = 142632643;
-     name = "purrpurrn";
+diff --git a/pkgs/by-name/re/rego-query/package.nix b/pkgs/by-name/re/rego-query/package.nix
+index d7a5f0cf5ab8..ea546d336659 100644
+--- a/pkgs/by-name/re/rego-query/package.nix
++++ b/pkgs/by-name/re/rego-query/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "rego-query";
+-  version = "0.0.14";
++  version = "0.0.16";
+ 
+   src = fetchFromSourcehut {
+     owner = "~charles";
+     repo = "rq";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SZnbjPiXW6mw3abyL2475sNq3s5Jw12D9ZqbLfvaHN8=";
++    hash = "sha256-MTUuNIw8HD9LV/Q678M1xH7VzKViwMkPlz/LicLMNWY=";
    };
-+  push-f = {
-+    name = "Martin Fischer";
-+    email = "martin@push-f.com";
-+    github = "not-my-profile";
-+    githubId = 73739153;
-+  };
-   putchar = {
-     email = "slim.cadoux@gmail.com";
-     matrix = "@putch4r:matrix.org";
+ 
+-  vendorHash = "sha256-fOq62QRx7BoE7RJielTnu1dtvkLy2FkzG59uuMQVLc4=";
++  vendorHash = "sha256-APmEsnfJ07ENzdIebrfNPSxypzTuRpCNhTvNK9n1Gmk=";
+ 
+   subPackages = [ "cmd/rq" ];
+ 
+@@ -36,6 +36,9 @@ buildGoModule (finalAttrs: {
+     homepage = "https://sr.ht/~charles/rq";
+     changelog = "https://git.sr.ht/~charles/rq/tree/${finalAttrs.src.rev}/item/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ refi64 ];
++    maintainers = with lib.maintainers; [
++      refi64
++      push-f
++    ];
+   };
+ })
