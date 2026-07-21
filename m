@@ -1,53 +1,75 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xmlrpc_c: enable __structuredAttrs, strictDeps
-Date: Tue, 21 Jul 2026 14:48:30 +0000
-Message-ID: <544244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xmlrpc_c: enable __structuredAttrs, strictDeps
+Date: Tue, 21 Jul 2026 14:48:31 +0000
+Message-ID: <544244.patch.0a97deac0ea0@nixpkgs.nixlore.dev>
+In-Reply-To: <544244@nixpkgs.nixlore.dev>
+References: <544244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544244/commits/0a97deac0ea04392855fad93f60026845daaebc8
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also disable parallel building (fails randomly), enable __structuredAttrs, strictDeps (#178468)
-
-I didn't update to the latest release because it breaks `tlf`.
-
-## Things done
-
-Checked output is equivalent using diffoscope.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Also disable parallel building (fails randomly).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544244
-base-commit: 86909a608007f7b882eecdbf56b0e3ec625b0073
+ pkgs/by-name/xm/xmlrpc_c/package.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/xm/xmlrpc_c/package.nix b/pkgs/by-name/xm/xmlrpc_c/package.nix
+index 587598ceda78..8ea61dd31875 100644
+--- a/pkgs/by-name/xm/xmlrpc_c/package.nix
++++ b/pkgs/by-name/xm/xmlrpc_c/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   fetchDebianPatch,
+   pkg-config,
++  bashNonInteractive,
+   curl,
+   libxml2,
+ }:
+@@ -12,6 +13,9 @@ stdenv.mkDerivation rec {
+   pname = "xmlrpc-c";
+   version = "1.60.05";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchurl {
+     url = "mirror://sourceforge/xmlrpc-c/xmlrpc-c-${version}.tgz";
+     hash = "sha256-Z9hgBiRZ6ieEwHtNeRMxnZU5+nKfU0N46OQciRjyrfY=";
+@@ -31,6 +35,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
++    bashNonInteractive
+     pkg-config
+   ];
+ 
+@@ -43,12 +48,24 @@ stdenv.mkDerivation rec {
+     "--enable-libxml2-backend"
+   ];
+ 
++  preConfigure = ''
++    export PATH="${
++      lib.makeBinPath [
++        (lib.getDev curl)
++        (lib.getDev libxml2)
++      ]
++    }:$PATH"
++  '';
++
+   # Build and install the "xmlrpc" tool (like the Debian package)
+   postInstall = ''
+     (cd tools/xmlrpc && make && make install)
++    patchShebangs --build $out/bin/xmlrpc-c-config
+   '';
+ 
+-  enableParallelBuilding = true;
++  # parallel make sometimes fails with:
++  # ln: failed to create symbolic link 'libxmlrpc_util.so.4': File exists
++  enableParallelBuilding = false;
+ 
+   # ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
