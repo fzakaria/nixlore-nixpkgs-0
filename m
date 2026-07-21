@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
-Date: Mon, 20 Jul 2026 23:12:36 +0000
-Message-ID: <532402.rc3618141786@nixpkgs.nixlore.dev>
-In-Reply-To: <532402.patch.a0a29c9ac6af@nixpkgs.nixlore.dev>
-References: <532402@nixpkgs.nixlore.dev> <532402.patch.a0a29c9ac6af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.22.0 -> 7.23.0
+Date: Tue, 21 Jul 2026 02:05:46 +0000
+Message-ID: <532169.c5029396855@nixpkgs.nixlore.dev>
+In-Reply-To: <532169@nixpkgs.nixlore.dev>
+References: <532169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402#discussion_r3618141786
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532169#issuecomment-5029396855
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/szurubooru/server.nix b/pkgs/servers/web-apps/szurubooru/server.nix
-
-```suggestion
-    sqlalchemy
-```
+Replaced with https://github.com/NixOS/nixpkgs/pull/544044
