@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantor: fix dependencies
-Date: Tue, 21 Jul 2026 13:45:48 +0000
-Message-ID: <544033.rc3622667486@nixpkgs.nixlore.dev>
-In-Reply-To: <544033.patch.d1e64daf7486@nixpkgs.nixlore.dev>
-References: <544033@nixpkgs.nixlore.dev> <544033.patch.d1e64daf7486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] lemmy: 0.19.18 -> 0.19.19, use pnpm_11
+Date: Tue, 21 Jul 2026 13:46:24 +0000
+Message-ID: <544036.c5034824567@nixpkgs.nixlore.dev>
+In-Reply-To: <544036@nixpkgs.nixlore.dev>
+References: <544036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#discussion_r3622667486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544036#issuecomment-5034824567
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/cantor/default.nix b/pkgs/kde/gear/cantor/default.nix
-> @@ -12,14 +12,55 @@
-> [...]
-> +    lua = false;
-> +    python = false;
-> +    R = false;
-> +  },
-> +
-> +  texliveScheme ? texliveSmall,
-> +  pythonEnv ? python3, # Replace with python3.withPackages
-> +  rEnv ? R, # Replace with rPackages.rWrapper
-
-```suggestion
-```
-I would just do that and add a comment that people should just overwrite R, python3 or textliveSmall itself to get more packages.
+Should this not contain a commit with the update of lemmy itself?
