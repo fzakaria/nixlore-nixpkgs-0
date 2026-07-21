@@ -1,76 +1,30 @@
-From: "emilylange" <git@emilylange.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium: remove warnObsoleteVersionConditional
-Date: Tue, 21 Jul 2026 16:33:34 +0000
-Message-ID: <544281.patch.2213bc070c67@nixpkgs.nixlore.dev>
-In-Reply-To: <544281@nixpkgs.nixlore.dev>
-References: <544281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inngest: 1.36.0 -> 1.37.0
+Date: Tue, 21 Jul 2026 16:39:22 +0000
+Message-ID: <544065.c5036583378@nixpkgs.nixlore.dev>
+In-Reply-To: <544065@nixpkgs.nixlore.dev>
+References: <544065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544281/commits/2213bc070c67753bfee08241b6e934b6b78d4033
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544065#issuecomment-5036583378
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been 5 years[^1] since this feature has been added and 1 year[^2]
-since it has been muted by default.
+@albertchae wants to merge this PR.
 
-I don't think we need this anymore. This rather simple implementation
-has some deficiencies with more complex conditionals, and it is also
-just surprisingly easy to run into infinite recursions caused by it.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: albertchae is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: albertchae is a maintainer of all touched packages on the master branch.
 
-And while I can only really speculate what the motivation behind its
-addition was, the maintainer situation has drastically changed since
-then, and it's just not that useful anymore.
-
-[^1]: eb335f697eb7fd4e8f10e6d3ec1467a2e7dc0ead
-[^2]: 8f16c0955ec3918f2b68ec9081633952e9155a5c
----
- .../networking/browsers/chromium/default.nix  | 25 +++----------------
- 1 file changed, 3 insertions(+), 22 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 3c058a84ed64..6071ae2f850b 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -22,7 +22,6 @@
-   lib,
-   libkrb5,
-   widevine-cdm,
--  electron-source, # for warnObsoleteVersionConditional
- 
-   # package customization
-   # Note: enable* flags should not require full rebuilds (i.e. only affect the wrapper)
-@@ -42,29 +41,11 @@ let
-   stdenv = pkgs.rustc.llvmPackages.stdenv;
- 
-   # Helper functions for changes that depend on specific versions:
--  warnObsoleteVersionConditional =
--    min-version: result:
--    let
--      min-supported-version = (lib.head (lib.attrValues electron-source)).unwrapped.info.chromium.version;
--      # Warning can be toggled by changing the value of enabled:
--      enabled = false;
--    in
--    lib.warnIf (enabled && lib.versionAtLeast min-supported-version min-version)
--      "chromium: min-supported-version ${min-supported-version} is newer than a conditional bounded at ${min-version}. You can safely delete it."
--      result;
--  chromiumVersionAtLeast =
--    min-version:
--    let
--      result = lib.versionAtLeast upstream-info.version min-version;
--    in
--    warnObsoleteVersionConditional min-version result;
-+  chromiumVersionAtLeast = min-version: lib.versionAtLeast upstream-info.version min-version;
-   versionRange =
-     min-version: upto-version:
--    let
--      inherit (upstream-info) version;
--      result = lib.versionAtLeast version min-version && lib.versionOlder version upto-version;
--    in
--    warnObsoleteVersionConditional upto-version result;
-+    lib.versionAtLeast upstream-info.version min-version
-+    && lib.versionOlder upstream-info.version upto-version;
- 
-   callPackage = newScope chromium;
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
