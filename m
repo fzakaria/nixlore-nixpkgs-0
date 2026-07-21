@@ -1,34 +1,42 @@
 From: "vitto4" <128498605+vitto4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add vitto4
-Date: Tue, 21 Jul 2026 09:29:37 +0000
-Message-ID: <544112.patch.aefea9178515@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] scholarsome: init at 1.2.0-unstable-2024-07-24
+Date: Tue, 21 Jul 2026 09:29:38 +0000
+Message-ID: <544112.patch.0a4827039cdf@nixpkgs.nixlore.dev>
 In-Reply-To: <544112@nixpkgs.nixlore.dev>
 References: <544112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544112/commits/aefea917851550b4ec8cf17f4ac23a025a2b2074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544112/commits/0a4827039cdf331168065fa347c9ffa9e53d3ea1
 X-GitHub-Login: vitto4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../0001-scripts-disable-husky.patch          |    12 +
+ .../scholarsome/0002-package-json-deps.patch  |    24 +
+ .../scholarsome/0003-api-spec-and-exit.patch  |    54 +
+ .../sc/scholarsome/package-lock-fixed.json    | 33821 ++++++++++++++++
+ pkgs/by-name/sc/scholarsome/package.nix       |   135 +
+ .../0001-prisma-rustc-ambiguous-name.patch    |    21 +
+ .../prisma-engines_4/prisma-engines_4.nix     |    78 +
+ 7 files changed, 34145 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scholarsome/0001-scripts-disable-husky.patch
+ create mode 100644 pkgs/by-name/sc/scholarsome/0002-package-json-deps.patch
+ create mode 100644 pkgs/by-name/sc/scholarsome/0003-api-spec-and-exit.patch
+ create mode 100644 pkgs/by-name/sc/scholarsome/package-lock-fixed.json
+ create mode 100644 pkgs/by-name/sc/scholarsome/package.nix
+ create mode 100644 pkgs/by-name/sc/scholarsome/prisma-engines_4/0001-prisma-rustc-ambiguous-name.patch
+ create mode 100644 pkgs/by-name/sc/scholarsome/prisma-engines_4/prisma-engines_4.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 974b6277c138..e7ed43456367 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -31231,6 +31231,11 @@
-     githubId = 63205921;
-     name = "Bryant Collins";
-   };
-+  vitto4 = {
-+    github = "vitto4";
-+    githubId = 128498605;
-+    name = "vitto";
-+  };
-   vizid = {
-     email = "mail@vizqq.cc";
-     github = "ViZiD";
+[nixlore: this patch is 1349211 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/sc/scholarsome/0001-scripts-disable-husky.patch b/pkgs/by-name/sc/scholarsome/0001-scripts-disable-husky.patch
+diff --git a/pkgs/by-name/sc/scholarsome/0002-package-json-deps.patch b/pkgs/by-name/sc/scholarsome/0002-package-json-deps.patch
+diff --git a/pkgs/by-name/sc/scholarsome/0003-api-spec-and-exit.patch b/pkgs/by-name/sc/scholarsome/0003-api-spec-and-exit.patch
+diff --git a/pkgs/by-name/sc/scholarsome/package-lock-fixed.json b/pkgs/by-name/sc/scholarsome/package-lock-fixed.json
+diff --git a/pkgs/by-name/sc/scholarsome/package.nix b/pkgs/by-name/sc/scholarsome/package.nix
+diff --git a/pkgs/by-name/sc/scholarsome/prisma-engines_4/0001-prisma-rustc-ambiguous-name.patch b/pkgs/by-name/sc/scholarsome/prisma-engines_4/0001-prisma-rustc-ambiguous-name.patch
+diff --git a/pkgs/by-name/sc/scholarsome/prisma-engines_4/prisma-engines_4.nix b/pkgs/by-name/sc/scholarsome/prisma-engines_4/prisma-engines_4.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0a4827039cdf331168065fa347c9ffa9e53d3ea1.patch
