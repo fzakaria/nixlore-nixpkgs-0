@@ -1,52 +1,51 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openapi-generator-cli: 7.22.0 -> 7.24.0
-Date: Tue, 21 Jul 2026 02:05:36 +0000
-Message-ID: <544044.patch.61eb228815c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] warpgate: fix build with openapi-generator 7.24
+Date: Tue, 21 Jul 2026 02:05:37 +0000
+Message-ID: <544044.patch.da7b2a24fa51@nixpkgs.nixlore.dev>
 In-Reply-To: <544044@nixpkgs.nixlore.dev>
 References: <544044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544044/commits/61eb228815c461dc67d9ef033715388d1dbb02f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544044/commits/da7b2a24fa51d9d1eacbee1eacb6587fd9f6b406
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.23.0
-https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.24.0
+openapi-generator-cli removed "moduleResolution": "node" from the
+generated typescript-fetch tsconfig. With Warpgate's config, TypeScript
+then fails to find Node packages and directory imports.
+
+Pass Node resolution explicitly when compiling each generated client.
+Compile both CommonJS and ES module outputs, since the generated package
+advertises both and Vite selects the ES module entry.
+
+https://github.com/OpenAPITools/openapi-generator/commit/d70d82a3eeac75952011c7211c563145753e2a73
+
+Assisted-by: Codex gpt-5.6-sol xhigh
 ---
- pkgs/by-name/op/openapi-generator-cli/package.nix | 6 +++---
+ pkgs/by-name/wa/warpgate/web-ui-package-json.patch | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openapi-generator-cli/package.nix b/pkgs/by-name/op/openapi-generator-cli/package.nix
-index a60cffc52fa1..93394e162040 100644
---- a/pkgs/by-name/op/openapi-generator-cli/package.nix
-+++ b/pkgs/by-name/op/openapi-generator-cli/package.nix
-@@ -30,7 +30,7 @@ let
-       "jdk.unsupported"
-     ];
-   };
--  version = "7.22.0";
-+  version = "7.24.0";
-   mainProgram = "openapi-generator-cli";
-   this = maven.buildMavenPackage {
-     inherit version;
-@@ -41,7 +41,7 @@ let
-       owner = "OpenAPITools";
-       repo = "openapi-generator";
-       tag = "v${version}";
--      hash = "sha256-G3MuOJFXVpKNG9Y3JEVMJFxt2wWv1I1dSGuxni4JYdc=";
-+      hash = "sha256-LUJmC82d8efH5vIxM9r+5HmypmX/OPFrCMSTk6kE5lY=";
-     };
- 
-     patches = [
-@@ -52,7 +52,7 @@ let
-       })
-     ];
- 
--    mvnHash = "sha256-oJnXNHAYZxWi9YDHw+RR1HWf7hlTKoZmnDIHxXNpp1M=";
-+    mvnHash = "sha256-pgTBxCtLGs7NRNugiYSrAH3/BsNuI9EYwhqHwnh40iU=";
-     mvnParameters = "-Duser.home=$TMPDIR";
-     doCheck = false;
- 
+diff --git a/pkgs/by-name/wa/warpgate/web-ui-package-json.patch b/pkgs/by-name/wa/warpgate/web-ui-package-json.patch
+index 4799dea3dd1b..973c19a97f8b 100644
+--- a/pkgs/by-name/wa/warpgate/web-ui-package-json.patch
++++ b/pkgs/by-name/wa/warpgate/web-ui-package-json.patch
+@@ -1,5 +1,5 @@
+ diff --git a/package.json b/package.json
+-index 54125c3..6942dfb 100644
++index 0f1d768..c070a59 100644
+ --- a/package.json
+ +++ b/package.json
+ @@ -12,8 +12,8 @@
+@@ -8,8 +8,8 @@ index 54125c3..6942dfb 100644
+      "openapi:schema:admin": "cargo run -p warpgate-admin > src/admin/lib/openapi-schema.json",
+ -    "openapi:client:gateway": "openapi-generator-cli generate -g typescript-fetch -i src/gateway/lib/openapi-schema.json -o src/gateway/lib/api-client -p npmName=warpgate-gateway-api-client -p useSingleRequestParameter=true && cd src/gateway/lib/api-client && npm i typescript@5 && npm i && npx tsc --target esnext --module esnext && rm -rf src tsconfig.json",
+ -    "openapi:client:admin": "openapi-generator-cli generate -g typescript-fetch -i src/admin/lib/openapi-schema.json -o src/admin/lib/api-client -p npmName=warpgate-admin-api-client -p useSingleRequestParameter=true && cd src/admin/lib/api-client && npm i typescript@5 && npm i && npx tsc --target esnext --module esnext && rm -rf src tsconfig.json",
+-+    "openapi:client:gateway": "openapi-generator-cli generate -g typescript-fetch -i src/gateway/lib/openapi-schema.json -o src/gateway/lib/api-client -p npmName=warpgate-gateway-api-client -p useSingleRequestParameter=true && ln -sr node_modules src/gateway/lib/api-client/node_modules && cd src/gateway/lib/api-client && npx tsc --target esnext --module esnext && rm -rf src tsconfig.json",
+-+    "openapi:client:admin": "openapi-generator-cli generate -g typescript-fetch -i src/admin/lib/openapi-schema.json -o src/admin/lib/api-client -p npmName=warpgate-admin-api-client -p useSingleRequestParameter=true && ln -sr node_modules src/admin/lib/api-client/node_modules && cd src/admin/lib/api-client && npx tsc --target esnext --module esnext && rm -rf src tsconfig.json",
+++    "openapi:client:gateway": "openapi-generator-cli generate -g typescript-fetch -i src/gateway/lib/openapi-schema.json -o src/gateway/lib/api-client -p npmName=warpgate-gateway-api-client -p useSingleRequestParameter=true && ln -sr node_modules src/gateway/lib/api-client/node_modules && cd src/gateway/lib/api-client && npx tsc --target esnext --moduleResolution node && npx tsc -p tsconfig.esm.json --target esnext --moduleResolution node && rm -rf src tsconfig.json tsconfig.esm.json",
+++    "openapi:client:admin": "openapi-generator-cli generate -g typescript-fetch -i src/admin/lib/openapi-schema.json -o src/admin/lib/api-client -p npmName=warpgate-admin-api-client -p useSingleRequestParameter=true && ln -sr node_modules src/admin/lib/api-client/node_modules && cd src/admin/lib/api-client && npx tsc --target esnext --moduleResolution node && npx tsc -p tsconfig.esm.json --target esnext --moduleResolution node && rm -rf src tsconfig.json tsconfig.esm.json",
+      "openapi:tests-sdk": "openapi-generator-cli generate -g python -i src/admin/lib/openapi-schema.json -o ../tests/api_sdk",
+      "openapi": "npm run openapi:schema:admin && npm run openapi:schema:gateway && npm run openapi:client:admin && npm run openapi:client:gateway"
+    },
