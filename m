@@ -1,33 +1,61 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "NectoT" <NectoT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 16.0.0 -> 16.0.1
-Date: Tue, 21 Jul 2026 12:19:28 +0000
-Message-ID: <544199.c5033889939@nixpkgs.nixlore.dev>
-In-Reply-To: <544199@nixpkgs.nixlore.dev>
-References: <544199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_logseq_0.10.15_=E2=86=92_2.0.1?=
+Date: Tue, 21 Jul 2026 12:21:48 +0000
+Message-ID: <544203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544199#issuecomment-5033889939
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544203
+X-GitHub-Login: NectoT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 544199 --additional-package nixosTests.forgejo`
-Commit: `fb4c98518c2db17ea0898ee2ab20cff9cfee73bb`
+### Package name
+
+logseq
+
+### Upstream version
+
+2.0.1
+
+### Nixpkgs version
+
+0.10.15
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Logseq development has now been [split in two](https://logseq.io/p/e3YDyX5AYr), with the main repository hosting the codebase for the DB version, and a new [logseq/og](https://github.com/logseq/og) repository hosting the plain markdown version. So it seems besides updating the current nix package there should be a new one for the markdown version (or vice versa).
+
+### Notify maintainers
+
+@TomaSajt 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 3 tests built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- nixosTests.forgejo.mysql
-- nixosTests.forgejo.postgres
-- nixosTests.forgejo.sqlite3
 
-  :white_check_mark: 1 package built:
+### I assert that this issue is relevant for Nixpkgs
 
-- forgejo
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/544203
