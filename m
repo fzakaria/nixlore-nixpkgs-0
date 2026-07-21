@@ -1,75 +1,61 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adminer < 5.4.3 Cookie Injection via X-Forwarded-Prefix Header
-Date: Tue, 21 Jul 2026 10:35:34 +0000
-Message-ID: <544132@nixpkgs.nixlore.dev>
+Subject: Kronosnet: kronosnet: memory corruption and out-of-bounds access via malformed network packet defragmentation
+Date: Tue, 21 Jul 2026 10:36:39 +0000
+Message-ID: <544133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544133
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2185)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2186)
 
-## [CVE-2026-63771](https://nvd.nist.gov/vuln/detail/CVE-2026-63771)
+## [CVE-2026-15813](https://nvd.nist.gov/vuln/detail/CVE-2026-15813)
 
-**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): High (H)
 
-**Adminer < 5.4.3 Cookie Injection via X-Forwarded-Prefix Header**
-Adminer before 5.4.3 contains a cookie injection vulnerability that allows attackers to manipulate cookie attributes by injecting arbitrary values through the unsanitized X-Forwarded-Prefix HTTP header used in Set-Cookie path attributes. Attackers can exploit a misconfigured reverse proxy to downgrade SameSite protection and enable cross-origin authenticated requests, bypassing cookie security controls.
+**Kronosnet: kronosnet: memory corruption and out-of-bounds access via malformed network packet defragmentation**
+A vulnerability was found in the network packet de-fragmentation engine of kronosnet (Version affected <= 1.34). The internal reassembly code does not properly validate sequence numbers of incoming payload fragments. An attacker can exploit this lack of verification by transmitting malformed packets with corrupted sequence parameters. Under specific conditions, this forces the packet processing layer to parse data outside the designated bounds of the internal memory structures, causing an out-of-bounds memory access or heap corruption. This behavior can result in sudden application crashes or system instability.
 
 ### References
 
-- [Researcher Disclosure](https://github.com/vrana/adminer/issues/1298) (`technical-description`, `exploit`)
-- [GitHub Security Advisory (GHSA--c533-9qwm-8w5h)](https://github.com/vrana/adminer/security/advisories/GHSA-c533-9qwm-8w5h) (`vendor-advisory`)
-- [Release Notes](https://github.com/vrana/adminer/releases#release-v5.4.3) (`release-notes`)
-- https://www.vulncheck.com/advisories/adminer-cookie-injection-via-x-forwarded-prefix-header (`third-party-advisory`)
+- https://access.redhat.com/security/cve/CVE-2026-15813 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2500854](https://bugzilla.redhat.com/show_bug.cgi?id=2500854) (`issue-tracking`, `x_refsource_REDHAT`)
 
 ### Affected packages
 
-- `adminer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+adminer+in%3Atitle+-%3E+in%3Atitle))
-  - 5.4.2@nixos-26.05
-  - 5.4.2@nixos-unstable
-Affected package maintainers: cc @haskelious, @jtojnar
+- `kronosnet` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kronosnet+in%3Atitle+-%3E+in%3Atitle))
+  - 1.33@nixos-26.05
+  - 1.33@nixos-unstable
+Affected package maintainers: cc @ryantm
 
+### Additional comment
+```
+Fix in 1.35 https://github.com/kronosnet/kronosnet/releases/tag/v1.35
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544132
+GitHub: https://github.com/NixOS/nixpkgs/issues/544133
