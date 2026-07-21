@@ -1,41 +1,40 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teleport_18: 18.9.2 -> 18.10.0
-Date: Tue, 21 Jul 2026 06:43:51 +0000
-Message-ID: <544081.patch.77c6c27bd4c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teleport_17: 17.7.25 -> 17.7.26
+Date: Tue, 21 Jul 2026 06:43:52 +0000
+Message-ID: <544081.patch.df22be26dcbf@nixpkgs.nixlore.dev>
 In-Reply-To: <544081@nixpkgs.nixlore.dev>
 References: <544081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544081/commits/77c6c27bd4c6eb2392f4bc0c41898088ac53ffc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544081/commits/df22be26dcbf1e6c77a3968000fcf0ce8ce566a3
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gravitational/teleport/releases/tag/v18.10.0
-Diff: https://github.com/gravitational/teleport/compare/v18.9.2...v18.10.0
+Changelog: https://github.com/gravitational/teleport/releases/tag/v17.7.26
+Diff: https://github.com/gravitational/teleport/compare/v17.7.25...v17.7.26
 ---
- pkgs/by-name/te/teleport_18/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/te/teleport_17/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
-index 31e2be061ec6..a691659160fa 100644
---- a/pkgs/by-name/te/teleport_18/package.nix
-+++ b/pkgs/by-name/te/teleport_18/package.nix
+diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
+index 2cb02d9f5f87..a2314bead65f 100644
+--- a/pkgs/by-name/te/teleport_17/package.nix
++++ b/pkgs/by-name/te/teleport_17/package.nix
 @@ -7,11 +7,11 @@
  }:
  
  buildTeleport {
--  version = "18.9.2";
--  hash = "sha256-w6qCH57L2rwClbSpZeG01eekzj3JRNijwSdfl+wx8v8=";
--  vendorHash = "sha256-LJmpFHvFsBsneq1Cl3vvqxBGB94gSjaikNDZtQfwNjM=";
--  pnpmHash = "sha256-8tKVv5SPJlS89EsHhF8qpThkh4n47qRBbHDCgX17Cdg=";
--  cargoHash = "sha256-+B5fGIzCpiYmqVcM4iy+PTIdtvuvtufQiXMHNzHTDlQ=";
-+  version = "18.10.0";
-+  hash = "sha256-df2VEtMTsnB72WIQj7iButC3b/U7tpv2e6dQEZm5zVA=";
-+  vendorHash = "sha256-5uTZuWOSgL4319iUg8QuIqY4rACr4xBUHzdLXyG6Xo0=";
-+  pnpmHash = "sha256-Fvp2ROOcr7g0yqjQheiLTaBEMysmyLLyzir6pYh09SQ=";
-+  cargoHash = "sha256-cjks+Gv4CdlqWaJFFeyFsIuc3KsE7A/1MEDQB36pTkk=";
+-  version = "17.7.25";
+-  hash = "sha256-IrelrkTvOBcTkO7cHf572MU5KkOQq3we53dgFsDCSRo=";
+-  vendorHash = "sha256-ERwCdWdp230wkqsRUCnd1hbO4PqXo+gDPsoGbxQqt04=";
++  version = "17.7.26";
++  hash = "sha256-JwPW+w2ZS4jGWxf0GZgf3UMUrxKcIthnvZT8nImtE2c=";
++  vendorHash = "sha256-YX0HC+cU3YpAdToALJa/FeCc8ANEq7E+zExzX42lk9c=";
+   cargoHash = "sha256-BE/TBZoOaB3Th14E+t3qJ+0Uww56TtRA1sRQ+usFo+Y=";
+-  pnpmHash = "sha256-TARwHswSWbKk2eoyynuaOm7pvt2CwbjtklqnM+9/YXM=";
++  pnpmHash = "sha256-oVQF+Ba7zLCr86pPzFydVOBzA3GSzvtIfoggtiO2oFQ=";
  
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_122;
-   buildGoModule = buildGo125Module;
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
+   inherit buildGoModule withRdpClient extPatches;
