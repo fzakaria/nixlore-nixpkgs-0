@@ -1,16 +1,30 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Qt apps on macOS
-Date: Tue, 21 Jul 2026 14:35:08 +0000
-Message-ID: <543468.c5035339538@nixpkgs.nixlore.dev>
-In-Reply-To: <543468@nixpkgs.nixlore.dev>
-References: <543468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefighter: init at 1.2.0
+Date: Tue, 21 Jul 2026 15:42:51 +0000
+Message-ID: <543521.rc3623553136@nixpkgs.nixlore.dev>
+In-Reply-To: <543521.patch.7f0c62387878@nixpkgs.nixlore.dev>
+References: <543521@nixpkgs.nixlore.dev> <543521.patch.7f0c62387878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543468#issuecomment-5035339538
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543521#discussion_r3623553136
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be related to this: https://github.com/NixOS/nixpkgs/pull/536365
- I'm on nixpkgs-unstable so I'll wait for it to land to see if it fixes anything.
+> diff --git a/pkgs/by-name/fi/firefighter/package.nix b/pkgs/by-name/fi/firefighter/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  pname = "firefighter";
+> +  version = "1.2.0";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "esr";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
+
+```suggestion
+    tag = finalAttrs.version;
+```
+This is the preferred pattern.
