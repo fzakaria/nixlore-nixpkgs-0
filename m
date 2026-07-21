@@ -1,27 +1,42 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] earthly: move to earthbuild 0.8.17
-Date: Tue, 21 Jul 2026 07:13:35 +0000
-Message-ID: <463269.rc3620141346@nixpkgs.nixlore.dev>
-In-Reply-To: <463269.rc3224790329@nixpkgs.nixlore.dev>
-References: <463269@nixpkgs.nixlore.dev> <463269.rc3224790329@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 07:20:17 +0000
+Message-ID: <463269.c5031215873@nixpkgs.nixlore.dev>
+In-Reply-To: <463269@nixpkgs.nixlore.dev>
+References: <463269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463269#discussion_r3620141346
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463269#issuecomment-5031215873
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earthbuild/package.nix b/pkgs/by-name/ea/earthbuild/package.nix
-> @@ -4,24 +4,26 @@
-> [...]
-> +    hash = "sha256-ATdNA9KjAXsxMiez3AF6TxK7OujNDABY8jB6hXeSNpc=";
->    };
->  
-> -  vendorHash = "sha256-kEgg7zrT69X4yrsGtLyvnrGQ7+sXaEzdqd4Fz7rpFyg=";
-> +  vendorHash = "sha256-49FWzLHEbgwWOXT1uPshdY5risFHInA541Mfhu7v08A=";
-> +
-> +  # when true, just one subPackage is built even though two are listed
-> +  __structuredAttrs = false;
+## :white_check_mark: `nixpkgs-review` result
 
-ok, the fix now landed on master. Using stucturedAttrs properly here.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 463269`
+Commit: [`5209fd4a8974cfa93a52ecfbe0d03d5eaafe3ed3`](https://github.com/NixOS/nixpkgs/commit/5209fd4a8974cfa93a52ecfbe0d03d5eaafe3ed3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5209fd4a8974cfa93a52ecfbe0d03d5eaafe3ed3..pull/463269/head))
+Merge: [`21d637f36990120954fe4c495b6583eadf701248`](https://github.com/NixOS/nixpkgs/commit/21d637f36990120954fe4c495b6583eadf701248)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/29809720385/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- earthbuild
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- earthbuild
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- earthbuild
