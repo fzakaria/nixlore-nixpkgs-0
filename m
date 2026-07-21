@@ -1,17 +1,20 @@
 From: "Chartrux" <Chartrux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: joplin-cli: Cannot find module './package.json'
-Date: Tue, 21 Jul 2026 07:27:33 +0000
-Message-ID: <493469.c5031271523@nixpkgs.nixlore.dev>
-In-Reply-To: <493469@nixpkgs.nixlore.dev>
-References: <493469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-cli: resolve module failure and remove myself from maintainers
+Date: Tue, 21 Jul 2026 07:36:10 +0000
+Message-ID: <493501.c5031339342@nixpkgs.nixlore.dev>
+In-Reply-To: <493501@nixpkgs.nixlore.dev>
+References: <493501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493469#issuecomment-5031271523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493501#issuecomment-5031339342
 X-GitHub-Login: Chartrux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-Does anyone have news on this bug ?
-I experienced it today on 3.5.1
+Hi @UlyssesZh 
+Could you please provide a little help so that i can try the fix you used ?
+I cannot find the package.json you are moving.
+I encountered the problem today and i am stuck.
+
+Thanks a lot
