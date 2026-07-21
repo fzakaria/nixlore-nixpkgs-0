@@ -1,13 +1,13 @@
-From: "TwoUnderscorez" <TwoUnderscorez@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add mfcj4540dw driver
-Date: Tue, 21 Jul 2026 06:26:36 +0000
-Message-ID: <483119.rc3619907300@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 06:45:00 +0000
+Message-ID: <483119.rc3619992845@nixpkgs.nixlore.dev>
 In-Reply-To: <483119.rc3610538009@nixpkgs.nixlore.dev>
 References: <483119@nixpkgs.nixlore.dev> <483119.rc3610538009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3619907300
-X-GitHub-Login: TwoUnderscorez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119#discussion_r3619992845
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    perl -pi -e 's|/opt/brother/Printers/|lopt/brother/Printers/|g' ${LPDDIR}/${ARCH}/br${MODEL}filter
 > +    perl -pi -e 's|/opt/brother/Printers/|lopt/brother/Printers/|g' ${LPDDIR}/${ARCH}/brprintconf_${MODEL}
 
-Cool, I'll replace this `sed` with `bbe`, fix everything else and push. It'll take me a few days because I want to verify that the driver will work after my modifications which is a bit cumbersome with my setup.
-
-https://github.com/user-attachments/assets/51b8ff89-80a2-406a-a178-432b5b373b67
-
-Here is the link.
-
-https://unix.stackexchange.com/questions/346291/editing-binary-streams-containing-x00-bytes
+Thank you! If _Stéphane Chazelas_ thinks you should use Perl rather than sed, then I would listen to him rather than me. But using a tool explicitly intended for replacing in binaries is probably better than both.
