@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkmon: init at 0.3.1
-Date: Tue, 21 Jul 2026 10:55:52 +0000
-Message-ID: <539112.merged.1784631352@nixpkgs.nixlore.dev>
-In-Reply-To: <539112@nixpkgs.nixlore.dev>
-References: <539112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] R updates
+Date: Tue, 21 Jul 2026 11:04:13 +0000
+Message-ID: <539315.c5033173225@nixpkgs.nixlore.dev>
+In-Reply-To: <539315@nixpkgs.nixlore.dev>
+References: <539315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539112
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539315#issuecomment-5033173225
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c0905fe7e32f7d7f4ffe35db6d0f93782cb7a9e.
+Opened a followup to the auto-patchShebang PR: https://github.com/NixOS/nixpkgs/pull/544148/
