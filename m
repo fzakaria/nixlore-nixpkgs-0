@@ -1,40 +1,57 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_14/16]_h2o:_2.3.0-rolling-2026-06-25_=E2=86=92_2.3.0-rol?= =?utf-8?q?ling-2026-06-26?=
-Date: Tue, 21 Jul 2026 14:43:23 +0000
-Message-ID: <544241.patch.9ebd5073cde1@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] h2o: optionally add Zstandard support
+Date: Tue, 21 Jul 2026 14:43:24 +0000
+Message-ID: <544241.patch.8d8b25be199e@nixpkgs.nixlore.dev>
 In-Reply-To: <544241@nixpkgs.nixlore.dev>
 References: <544241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241/commits/9ebd5073cde169e14fb7a7f9e56c856744254e72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241/commits/8d8b25be199e58bef316d169f07802be85a23628
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 789715ba5b2f432b70aaab1bc56ee2d15b43e204)
+(cherry picked from commit 58db73c1953898286aa270e417e0388b0cd68cd6)
 ---
- pkgs/by-name/h2/h2o/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/h2/h2o/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index 595bb7bef992..6cb9d4a64ab7 100644
+index 6cb9d4a64ab7..32aa6ad16fbc 100644
 --- a/pkgs/by-name/h2/h2o/package.nix
 +++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -25,13 +25,13 @@
+@@ -20,6 +20,8 @@
+   ruby,
+   withUring ? stdenv.hostPlatform.isLinux,
+   liburing,
++  withZstandard ? true,
++  zstd,
+   nixosTests,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "h2o";
--  version = "2.3.0-rolling-2026-06-25";
-+  version = "2.3.0-rolling-2026-06-26";
+@@ -53,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+     bison
+     ruby
+   ]
+-  ++ lib.optional withUring liburing;
++  ++ lib.optional withUring liburing
++  ++ lib.optional withZstandard zstd;
  
-   src = fetchFromGitHub {
-     owner = "h2o";
-     repo = "h2o";
--    rev = "58a9a054300a09235df52954101a49573762e0fc";
--    hash = "sha256-TofY3JzWM4XNiMqna5KnmtBJETndJ/YY0sFY/0X99GA=";
-+    rev = "428a48f16cb3d6035dee3c333ca14b1466b3f3ff";
-+    hash = "sha256-DOVDElUOY+IuavcLR4KYwFYrBkooVmUbT8WUNao7Bwk=";
-   };
+   buildInputs = [
+     brotli
+@@ -64,11 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+     wslay
+   ]
+-  ++ lib.optional withBrotli brotli;
++  ++ lib.optional withBrotli brotli
++  ++ lib.optional withZstandard zstd;
  
-   outputs = [
+   cmakeFlags = [
+     "-DWITH_BROTLI=${if withBrotli then "ON" else "OFF"}"
+     "-DWITH_MRUBY=${if withMruby then "ON" else "OFF"}"
++    "-DWITH_ZSTD=${if withZstandard then "ON" else "OFF"}"
+   ];
+ 
+   postInstall = ''
