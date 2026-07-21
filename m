@@ -1,63 +1,52 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] Revert "tk: fix build on darwin"
+Subject: [PATCH 1/3] Revert "sketchybar: fix darwin build"
 Date: Tue, 21 Jul 2026 02:28:43 +0000
-Message-ID: <544048.patch.9da838c81aba@nixpkgs.nixlore.dev>
-In-Reply-To: <544048@nixpkgs.nixlore.dev>
-References: <544048@nixpkgs.nixlore.dev>
+Message-ID: <544049.patch.85d32c6e5f70@nixpkgs.nixlore.dev>
+In-Reply-To: <544049@nixpkgs.nixlore.dev>
+References: <544049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544048/commits/9da838c81aba8fb132f07223d1274be6aaca28aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544049/commits/85d32c6e5f70c9fa243b2578731d5bf082e7de62
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 80748a6ce4444826c0fa3deb3c23aab7d88563eb.
+This reverts commit 174bd66b7677fa2dae76e6c3c4047125f5f35bb5.
 ---
- pkgs/development/libraries/tk/generic.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ pkgs/by-name/sk/sketchybar/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
-index 7088a60468cc..65270be3e345 100644
---- a/pkgs/development/libraries/tk/generic.nix
-+++ b/pkgs/development/libraries/tk/generic.nix
-@@ -9,8 +9,6 @@
-   zlib,
-   patches ? [ ],
-   enableAqua ? stdenv.hostPlatform.isDarwin,
--  # TODO: Clean up on `staging`.
+diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
+index 139b02922412..df0ae0a33d14 100644
+--- a/pkgs/by-name/sk/sketchybar/package.nix
++++ b/pkgs/by-name/sk/sketchybar/package.nix
+@@ -5,7 +5,6 @@
+   nix-update-script,
+   apple-sdk_15,
+   versionCheckHook,
 -  llvmPackages,
-   ...
  }:
  
-@@ -76,10 +74,6 @@ tcl.mkTclDerivation {
-   ++ lib.optionals (lib.versionAtLeast tcl.version "9.0") [
-     # Only used to detect the presence of zlib. Could be replaced with a stub.
-     zip
--  ]
--  # TODO: Clean up on `staging`.
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+ let
+@@ -22,20 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-5tyc/yYzdV/3JTtujuj7le/14XkC7TlN/nZg7tOZsNg=";
+   };
+ 
+-  nativeBuildInputs = [
+-    # TODO: Remove once #536365 reaches this branch
 -    llvmPackages.lld
+-  ];
+-
+   buildInputs = [
+     apple-sdk_15
    ];
-   buildInputs = lib.optionals (lib.versionAtLeast tcl.version "9.0") [
-     zlib
-@@ -95,16 +89,9 @@ tcl.mkTclDerivation {
  
-   inherit tcl;
+   makeFlags = [ "arm64" ];
  
--  env =
--    lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
--      NIX_CFLAGS_COMPILE = "-std=gnu17";
--    }
--    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--      # workaround for ld64 hardening issue
--      #
--      # TODO: Clean up on `staging`
--      NIX_CFLAGS_COMPILE = "-fuse-ld=lld";
--    };
-+  env = lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
-+    NIX_CFLAGS_COMPILE = "-std=gnu17";
-+  };
+-  # TODO: Remove once #536365 reaches this branch
+-  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
+-
+   installPhase = ''
+     runHook preInstall
  
-   passthru = rec {
-     inherit (tcl) release version;
