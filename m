@@ -1,39 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.scaleway: use pyprojectVersionPatchHook
-Date: Tue, 21 Jul 2026 20:37:32 +0000
-Message-ID: <544334.patch.c80cdad3f879@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.linode-api4: use pyprojectVersionPatchHook
+Date: Tue, 21 Jul 2026 20:37:33 +0000
+Message-ID: <544334.patch.e679b2391722@nixpkgs.nixlore.dev>
 In-Reply-To: <544334@nixpkgs.nixlore.dev>
 References: <544334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544334/commits/c80cdad3f8792b64b1a6890c62a9da82d57e3bac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544334/commits/e679b23917221b7162f68fca3b823f7654867008
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scaleway/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/linode-api4/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/scaleway/default.nix b/pkgs/development/python-modules/scaleway/default.nix
-index 2d855b7ff6b9..b84b1d38c9f7 100644
---- a/pkgs/development/python-modules/scaleway/default.nix
-+++ b/pkgs/development/python-modules/scaleway/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/linode-api4/default.nix b/pkgs/development/python-modules/linode-api4/default.nix
+index 153d1d207cf8..602a16888bdf 100644
+--- a/pkgs/development/python-modules/linode-api4/default.nix
++++ b/pkgs/development/python-modules/linode-api4/default.nix
+@@ -7,6 +7,7 @@
+   mock,
    nix-update-script,
-   poetry-core,
+   polling,
 +  pyprojectVersionPatchHook,
-   scaleway-core,
- }:
+   pytestCheckHook,
+   requests,
+   setuptools,
+@@ -16,6 +17,7 @@ buildPythonPackage (finalAttrs: {
+   pname = "linode-api4";
+   version = "5.45.0";
+   pyproject = true;
++
+   __structuredAttrs = true;
  
-@@ -25,6 +26,8 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
+@@ -27,6 +29,8 @@ buildPythonPackage (finalAttrs: {
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools ];
  
 +  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-   dependencies = [ scaleway-core ];
- 
-   # Tests require credentials
+   dependencies = [
+     deprecated
+     polling
