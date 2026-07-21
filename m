@@ -1,54 +1,80 @@
-From: "unlsycn" <unlsycn@users.noreply.github.com>
+From: "unlsycn" <unlsycn@unlsycn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/headscale: align settings with upstream config schema
-Date: Tue, 21 Jul 2026 14:23:56 +0000
-Message-ID: <544239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/headscale: fix split DNS option path
+Date: Tue, 21 Jul 2026 14:23:57 +0000
+Message-ID: <544239.patch.6df3905cd551@nixpkgs.nixlore.dev>
+In-Reply-To: <544239@nixpkgs.nixlore.dev>
+References: <544239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544239/commits/6df3905cd551c9708481ee83b9e7e0d1b39cbb9c
 X-GitHub-Login: unlsycn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Align the Headscale module options with the configuration schema used by the packaged Headscale 0.29.2:
-
-- Move split DNS configuration from `dns.split` to `dns.nameservers.split`.
-- Move `ephemeral_node_inactivity_timeout` to `node.ephemeral.inactivity_timeout`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Assisted-by: OpenAI Codex (GPT-5)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544239
-base-commit: 84a667504ccd3bd2c11b801a179b299aa4214bdb
+ .../modules/services/networking/headscale.nix | 36 +++++++++++++------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+index be868cfff8a6..7bd21230ccad 100644
+--- a/nixos/modules/services/networking/headscale.nix
++++ b/nixos/modules/services/networking/headscale.nix
+@@ -92,6 +92,17 @@ in
+       };
+ 
+       settings = lib.mkOption {
++        apply =
++          settings:
++          lib.showWarnings settings.warnings (
++            (lib.removeAttrs settings [
++              "assertions"
++              "warnings"
++            ])
++            // {
++              dns = lib.removeAttrs settings.dns [ "split" ];
++            }
++          );
+         description = ''
+           Overrides to {file}`config.yaml` as a Nix attribute set.
+           Check the [example config](https://github.com/juanfont/headscale/blob/main/config-example.yaml)
+@@ -100,6 +111,11 @@ in
+         type = lib.types.submodule {
+           freeformType = settingsFormat.type;
+ 
++          imports = [
++            ../../misc/assertions.nix
++            (lib.mkRenamedOptionModule [ "dns" "split" ] [ "dns" "nameservers" "split" ])
++          ];
++
+           options = {
+             server_url = lib.mkOption {
+               type = lib.types.str;
+@@ -346,17 +362,17 @@ in
+                     List of nameservers to pass to Tailscale clients.
+                   '';
+                 };
+-              };
+ 
+-              split = lib.mkOption {
+-                type = lib.types.attrsOf (lib.types.listOf lib.types.str);
+-                default = { };
+-                description = ''
+-                  Split DNS configuration (map of domains and which DNS server to use for each).
+-                  See <https://tailscale.com/kb/1054/dns/>.
+-                '';
+-                example = {
+-                  "foo.bar.com" = [ "1.1.1.1" ];
++                split = lib.mkOption {
++                  type = lib.types.attrsOf (lib.types.listOf lib.types.str);
++                  default = { };
++                  description = ''
++                    Split DNS configuration (map of domains and which DNS server to use for each).
++                    See <https://tailscale.com/kb/1054/dns/>.
++                  '';
++                  example = {
++                    "foo.bar.com" = [ "1.1.1.1" ];
++                  };
+                 };
+               };
+ 
