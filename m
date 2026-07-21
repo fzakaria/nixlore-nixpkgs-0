@@ -1,40 +1,30 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nixtamal:_1.9.1_=E2=86=92_1.9.2?=
-Date: Tue, 21 Jul 2026 14:29:28 +0000
-Message-ID: <544240.patch.43537c774af2@nixpkgs.nixlore.dev>
-In-Reply-To: <544240@nixpkgs.nixlore.dev>
-References: <544240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-statuses: 0.8.1 -> 0.8.2
+Date: Tue, 21 Jul 2026 14:32:11 +0000
+Message-ID: <544230.c5035307334@nixpkgs.nixlore.dev>
+In-Reply-To: <544230@nixpkgs.nixlore.dev>
+References: <544230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544240/commits/43537c774af2c7dc9d616a9159738107cbb015d9
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544230#issuecomment-5035307334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nim65s wants to merge this PR.
 
-diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-index 057f38aeb3b2..8b66c70997fb 100644
---- a/pkgs/by-name/ni/nixtamal/package.nix
-+++ b/pkgs/by-name/ni/nixtamal/package.nix
-@@ -21,7 +21,7 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "nixtamal";
--  version = "1.9.1";
-+  version = "1.9.2";
-   release_year = 2026;
- 
-   minimalOCamlVersion = "5.3";
-@@ -30,7 +30,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     url = "https://darcs.toastal.in.th/nixtamal/stable/";
-     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
-     rev = finalAttrs.version;
--    hash = "sha256-Fadyi8BbGnQe/r84ZHXtuOEs+aZVwuQ/eTVlqLVN/KE=";
-+    hash = "sha256-Df5I5zibVGNLJtJi2j4pWD+x5yu2rO9KSWyVhcus/HU=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
