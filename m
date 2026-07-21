@@ -1,48 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "bjsowa" <bjsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 1.9.1 -> 1.9.2
-Date: Tue, 21 Jul 2026 16:33:05 +0000
-Message-ID: <544279.patch.f0af23a2a35c@nixpkgs.nixlore.dev>
-In-Reply-To: <544279@nixpkgs.nixlore.dev>
-References: <544279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysconfig: init at 1.28.0.4712
+Date: Tue, 21 Jul 2026 16:33:28 +0000
+Message-ID: <544280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544279/commits/f0af23a2a35c4b19ca9c620418e42ed52652f2de
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544280
+X-GitHub-Login: bjsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/outline/outline/releases/v1.9.2
----
- pkgs/by-name/ou/outline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+CCStudio SysConfig is part of TI's extensive [CCStudio development ecosystem](https://www.ti.com/design-development/ccstudio-development-ecosystem.html). It provides an intuitive graphical user interface for configuring pins, peripherals, radios, software stacks, RTOS, clock trees and other components, and automatically detects, exposes and resolves conflicts to speed software development.
 
-diff --git a/pkgs/by-name/ou/outline/package.nix b/pkgs/by-name/ou/outline/package.nix
-index b8ed986bc21b..be0800e50df1 100644
---- a/pkgs/by-name/ou/outline/package.nix
-+++ b/pkgs/by-name/ou/outline/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "outline";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-F9JdeCuzmYeV2hxk0b1thQgo4cRl+aeUbBjK0MLzKH8=";
-+    hash = "sha256-6w4Pso7I0ojbsbACEZrYuJsW9J2W38jY9uiErMQNeXE=";
-   };
- 
-   patches = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes patches;
--    hash = "sha256-xj6IBvANRQr2C/R47KrsSacPXqwtrAGv4ZeidJ4T5Hc=";
-+    hash = "sha256-7nREE+sGd6ZUGfZ+YSIIGUaysMSEdap189koFQcV+hs=";
-   };
- 
-   buildPhase = ''
+Related to: #535605
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544280
+base-commit: 84413300ddf9e05ac3b08979eb9a958d5cf34d81
