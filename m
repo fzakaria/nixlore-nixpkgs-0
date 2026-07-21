@@ -1,17 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ciscomobilityexpress: remove hardcoded checkPhase
-Date: Tue, 21 Jul 2026 06:05:06 +0000
-Message-ID: <543379.r4741689867@nixpkgs.nixlore.dev>
-In-Reply-To: <543379@nixpkgs.nixlore.dev>
-References: <543379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapzap: 6.5.2.5 -> 7.0
+Date: Tue, 21 Jul 2026 07:53:02 +0000
+Message-ID: <543474.c5031478695@nixpkgs.nixlore.dev>
+In-Reply-To: <543474@nixpkgs.nixlore.dev>
+References: <543474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543379#pullrequestreview-4741689867
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543474#issuecomment-5031478695
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+I think it makes sense to apply the patch for the path to dict, and then I will do a separate PR for the dict packages.
