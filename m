@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: drawterm
-Date: Tue, 21 Jul 2026 02:58:59 +0000
-Message-ID: <542252.closed.1784602739@nixpkgs.nixlore.dev>
-In-Reply-To: <542252@nixpkgs.nixlore.dev>
-References: <542252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalamine: add setup hook and helper functions
+Date: Tue, 21 Jul 2026 03:14:41 +0000
+Message-ID: <542443.rc3619182755@nixpkgs.nixlore.dev>
+In-Reply-To: <542443.rc3615033756@nixpkgs.nixlore.dev>
+References: <542443@nixpkgs.nixlore.dev> <542443.rc3615033756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542252
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542443#discussion_r3619182755
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ka/kalamine/setup-hook.sh b/pkgs/by-name/ka/kalamine/setup-hook.sh
+> @@ -0,0 +1,37 @@
+> [...]
+> +  if [ -z "${buildPhase-}" ]; then
+> +    buildPhase=kalamineBuildPhase
+> +  fi
+> +
+> +  if [ -z "${installPhase-}" ]; then
+> +    installPhase=kalamineInstallPhase
+> +  fi
+> +fi
+
+Done.
