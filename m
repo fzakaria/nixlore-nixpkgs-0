@@ -1,73 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Grafana OnCall 1.16.11 Unauthenticated Token Hijack via Plugin Install Endpoint
-Date: Tue, 21 Jul 2026 11:28:43 +0000
-Message-ID: <544176@nixpkgs.nixlore.dev>
+Subject: PyMdown Extensions: Regression in pymdownx.snippets reintroduces sibling-prefix path traversal bypass despite restrict_base_path
+Date: Tue, 21 Jul 2026 11:28:46 +0000
+Message-ID: <544177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544177
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2219)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2220)
 
-## [CVE-2026-63087](https://nvd.nist.gov/vuln/detail/CVE-2026-63087)
+## [CVE-2026-46338](https://nvd.nist.gov/vuln/detail/CVE-2026-46338)
 
-**9.3 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Grafana OnCall 1.16.11 Unauthenticated Token Hijack via Plugin Install Endpoint**
-Grafana OnCall through 1.16.11 contains an unauthenticated access vulnerability that allows remote attackers to obtain a valid PluginAuthToken by sending a POST request to the internal plugin install endpoint using hardcoded default stack_id and org_id values present in the public source tree. Attackers can leverage the acquired token to authenticate against all internal API endpoints, create arbitrary Admin users via the user-context header bootstrap path, revoke the legitimate plugin token, and redirect OnCall-to-Grafana API calls to an attacker-controlled host by overwriting the organization's grafana_url and api_token.
+**PyMdown Extensions: Regression in pymdownx.snippets reintroduces sibling-prefix path traversal bypass despite restrict_base_path**
+PyMdown Extensions is a set of extensions for the Python-Markdown markdown project. From 10.0.1 until 10.21.3, pymdownx.snippets uses a string-prefix containment check in SnippetPreprocessor.get_snippet_path() in pymdownx/snippets.py when `restrict_base_path: True`, allowing markdown snippet directives to read files from sibling paths that share the same base_path prefix, such as docs and docs_internal. This is a regression of CVE-2023-32309. This issue is fixed in version 10.21.3.
 
 ### References
 
-- [Researcher Disclosure](https://github.com/geo-chen/oss/blob/main/oncall.md) (`technical-description`, `exploit`)
-- https://www.vulncheck.com/advisories/grafana-oncall-unauthenticated-token-hijack-via-plugin-install-endpoint (`third-party-advisory`)
+- [https://github.com/facelessuser/pymdown-extensions/security/advisories/GHSA-62q4-447f-wv8h](https://github.com/facelessuser/pymdown-extensions/security/advisories/GHSA-62q4-447f-wv8h) (`x_refsource_CONFIRM`)
+- [https://github.com/facelessuser/pymdown-extensions/commit/63b7835776d703d6c339cf2110d9888f676efc0c](https://github.com/facelessuser/pymdown-extensions/commit/63b7835776d703d6c339cf2110d9888f676efc0c) (`x_refsource_MISC`)
+- [https://github.com/facelessuser/pymdown-extensions/releases/tag/10.21.3](https://github.com/facelessuser/pymdown-extensions/releases/tag/10.21.3) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `grafanaPlugins.grafana-oncall-app` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+grafanaPlugins.grafana-oncall-app+in%3Atitle+-%3E+in%3Atitle))
-  - 1.16.11@nixos-26.05
-  - 1.16.11@nixos-unstable
-Affected package maintainers: cc @loispostula
+- `python313Packages.pymdown-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pymdown-extensions+in%3Atitle+-%3E+in%3Atitle))
+  - 10.21.2@nixos-26.05
+  - 10.21.3@nixos-unstable
+- `python314Packages.pymdown-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pymdown-extensions+in%3Atitle+-%3E+in%3Atitle))
+  - 10.21.2@nixos-26.05
+  - 10.21.3@nixos-unstable
+Affected package maintainers: cc @cpcloud
 
+### Additional comment
+```
+Needs a backport
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544176
+GitHub: https://github.com/NixOS/nixpkgs/issues/544177
