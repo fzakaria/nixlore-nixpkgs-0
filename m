@@ -1,15 +1,15 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-syncserver: Support PostgreSQL
-Date: Tue, 21 Jul 2026 16:59:42 +0000
-Message-ID: <542095.c5036780183@nixpkgs.nixlore.dev>
-In-Reply-To: <542095@nixpkgs.nixlore.dev>
-References: <542095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.101.0 -> 1.101.2
+Date: Tue, 21 Jul 2026 19:13:20 +0000
+Message-ID: <542404.c5038062199@nixpkgs.nixlore.dev>
+In-Reply-To: <542404@nixpkgs.nixlore.dev>
+References: <542404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542095#issuecomment-5036780183
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542404#issuecomment-5038062199
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a PR here waiting for review and merge: https://github.com/NixOS/nixpkgs/pull/501943
+build failures are unrelated
