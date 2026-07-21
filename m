@@ -1,28 +1,15 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.144.4 -> 0.145.0
-Date: Tue, 21 Jul 2026 21:28:57 +0000
-Message-ID: <544345.c5039232129@nixpkgs.nixlore.dev>
-In-Reply-To: <544345@nixpkgs.nixlore.dev>
-References: <544345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: add polkit support
+Date: Tue, 21 Jul 2026 21:33:53 +0000
+Message-ID: <544333.closed.1784669633@nixpkgs.nixlore.dev>
+In-Reply-To: <544333@nixpkgs.nixlore.dev>
+References: <544333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544345#issuecomment-5039232129
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544345`
-Commit: `fa905e6a7245802fb54f3ebe02c31293d7ad3a49`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- codex
-- t3code
+Closed without merging.
