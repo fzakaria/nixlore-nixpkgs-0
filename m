@@ -1,51 +1,36 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/pinned: bump nixpkgs
-Date: Tue, 21 Jul 2026 13:45:10 +0000
-Message-ID: <544224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/pinned: bump nixpkgs
+Date: Tue, 21 Jul 2026 13:45:11 +0000
+Message-ID: <544224.patch.3154ec454273@nixpkgs.nixlore.dev>
+In-Reply-To: <544224@nixpkgs.nixlore.dev>
+References: <544224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544224/commits/3154ec4542736a6e17178a43dc50d587b01848df
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make nixdoc 3.1.0 -> 3.2.0 avilable. Required for iterating on docs tooling.
-
-Used the (at this time) latest commit from https://github.com/NixOS/nixpkgs/tree/nixpkgs-unstable
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nixdoc 3.1.0 -> 3.2.0, required for iterating on docs tooling
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544224
-base-commit: c354405a06415151bd4cdad5dd6dbf45a1cec0c0
+ ci/pinned.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/ci/pinned.json b/ci/pinned.json
+index 0b3d817d1b06..6f50e7e09f51 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -9,9 +9,9 @@
+       },
+       "branch": "nixpkgs-unstable",
+       "submodules": false,
+-      "revision": "6edbf1a6a03e75886a6609c088801a0856449e88",
+-      "url": "https://github.com/NixOS/nixpkgs/archive/6edbf1a6a03e75886a6609c088801a0856449e88.tar.gz",
+-      "hash": "sha256-0lkauQbtrljJqwtzTCILPAiHAJyMvn6XDo264moDv30="
++      "revision": "421eebfd0ec7bccd4abe826ce62d7e6e83129493",
++      "url": "https://github.com/NixOS/nixpkgs/archive/421eebfd0ec7bccd4abe826ce62d7e6e83129493.tar.gz",
++      "hash": "sha256:1lxfhfgiv1sz2v7fg43gny57sa6wf59n98q7ldsyb2p06f4sal7w"
+     }
+   },
+   "version": 8
