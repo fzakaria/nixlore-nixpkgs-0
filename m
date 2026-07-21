@@ -1,22 +1,30 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.81.0 -> 0.86.0
-Date: Tue, 21 Jul 2026 17:02:19 +0000
-Message-ID: <543913.c5036804954@nixpkgs.nixlore.dev>
-In-Reply-To: <543913@nixpkgs.nixlore.dev>
-References: <543913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-07-03 -> 0-unstable-2026-07-12
+Date: Tue, 21 Jul 2026 17:13:21 +0000
+Message-ID: <543871.c5036909295@nixpkgs.nixlore.dev>
+In-Reply-To: <543871@nixpkgs.nixlore.dev>
+References: <543871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543913#issuecomment-5036804954
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543871#issuecomment-5036909295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM
-> 
-> we really need to implement bump script or what it was called for crush
+@vmfunc wants to merge this PR.
 
-If this hasn't been merged by the day after tomorrow, I'll close this PR and wait for the bot to update it.
-The last check was on the 15th, and given the recent ~10-day interval, I manually bumped it in advance.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: vmfunc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vmfunc is a maintainer of all touched packages on the master branch.
 
-https://nixpkgs-update-logs.nix-community.org/crush/
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
