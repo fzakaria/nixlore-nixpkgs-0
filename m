@@ -1,58 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GD::SecurityImage versions through 1.75 for Perl use rand to generate secrets
-Date: Tue, 21 Jul 2026 11:28:59 +0000
-Message-ID: <544183@nixpkgs.nixlore.dev>
+Subject: Mojo::JWT versions before 1.02 for Perl verify HMAC signatures with a non-constant-time string comparison
+Date: Tue, 21 Jul 2026 11:29:01 +0000
+Message-ID: <544184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544184
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2226)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2227)
 
-## [CVE-2026-13082](https://nvd.nist.gov/vuln/detail/CVE-2026-13082)
+## [CVE-2026-9537](https://nvd.nist.gov/vuln/detail/CVE-2026-9537)
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+**Mojo::JWT versions before 1.02 for Perl verify HMAC signatures with a non-constant-time string comparison**
+Mojo::JWT versions before 1.02 for Perl verify HMAC signatures with a non-constant-time string comparison.
 
-**GD::SecurityImage versions through 1.75 for Perl use rand to generate secrets**
-GD::SecurityImage versions through 1.75 for Perl use rand to generate secrets.
+The decode() method compares the supplied signature to the recomputed HMAC with Perl's eq operator, which stops at the first differing byte, so the comparison time varies with the number of matching leading bytes.
 
-The random method creates the challenge text used for the CAPTCHA by sampling characters from an array using Perl's built-in rand function, and generates a (by default) six-character string.
-
-The built-in rand function is unsuitable for security applications because it is predictable and reversible.
+A caller that decodes attacker supplied tokens leaks the expected signature through this timing variation, which can be aggregated over many requests to recover the signature and forge a token.
 
 ### References
 
-- https://www.cve.org/CVERecord?id=CVE-2025-40916 (`related`)
-- https://security.metacpan.org/patches/G/GD-SecurityImage/1.75/CVE-2026-13082-r1.patch (`patch`)
+- https://github.com/jberger/Mojo-JWT/commit/b8aefb846613e44b5b12bc170898ffd5b05094a2.patch (`patch`)
+- http://www.openwall.com/lists/oss-security/2026/07/17/11
 
 ### Affected packages
 
-- `perlPackages.GDSecurityImage` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.GDSecurityImage+in%3Atitle+-%3E+in%3Atitle))
-  - 1.75@nixos-26.05
-  - 1.75@nixos-unstable
-- `perl5Packages.GDSecurityImage` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.GDSecurityImage+in%3Atitle+-%3E+in%3Atitle))
-  - 1.75@nixos-26.05
-  - 1.75@nixos-unstable
+- `perlPackages.MojoJWT` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.MojoJWT+in%3Atitle+-%3E+in%3Atitle))
+  - 0.09@nixos-26.05
+  - 0.09@nixos-unstable
+- `perl5Packages.MojoJWT` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.MojoJWT+in%3Atitle+-%3E+in%3Atitle))
+  - 0.09@nixos-26.05
+  - 0.09@nixos-unstable
+Affected package maintainers: cc @stigtsp
 
 # Next steps
 
@@ -60,4 +42,4 @@ The built-in rand function is unsuitable for security applications because it is
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544183
+GitHub: https://github.com/NixOS/nixpkgs/issues/544184
