@@ -1,15 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.101.0 -> 1.101.2
-Date: Tue, 21 Jul 2026 19:14:25 +0000
-Message-ID: <542404.c5038071720@nixpkgs.nixlore.dev>
-In-Reply-To: <542404@nixpkgs.nixlore.dev>
-References: <542404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tools: 5.7 -> 5.8
+Date: Tue, 21 Jul 2026 19:15:35 +0000
+Message-ID: <542325.c5038082221@nixpkgs.nixlore.dev>
+In-Reply-To: <542325@nixpkgs.nixlore.dev>
+References: <542325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542404#issuecomment-5038071720
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542325#issuecomment-5038082221
+X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@ofborg test tpm2
