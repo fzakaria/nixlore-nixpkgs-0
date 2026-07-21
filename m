@@ -1,23 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] doc: apply styleguide to the JavaScript languages-frameworks section
-Date: Tue, 21 Jul 2026 09:27:07 +0000
-Message-ID: <543682.rc3620951724@nixpkgs.nixlore.dev>
-In-Reply-To: <543682.rc3620789115@nixpkgs.nixlore.dev>
-References: <543682@nixpkgs.nixlore.dev> <543682.rc3620789115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.15.3 -> 0.15.4
+Date: Tue, 21 Jul 2026 09:31:47 +0000
+Message-ID: <544055.c5032361387@nixpkgs.nixlore.dev>
+In-Reply-To: <544055@nixpkgs.nixlore.dev>
+References: <544055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543682#discussion_r3620951724
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544055#issuecomment-5032361387
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -2,65 +2,91 @@
->  
->  ## Introduction {#javascript-introduction}
->  
-> -This contains instructions on how to package JavaScript applications.
-> +Package a Node.js application in Nixpkgs by matching the tool to the lock file that upstream ships. Use `buildNpmPackage` for `package-lock.json`, the pnpm hooks for `pnpm-lock.yaml`, and the Yarn helpers for `yarn.lock`.
-
-In general I think we can assume people are somewhat familiar with node / npm and so on. So we don't need to explain the lockfiles
+@NixOS/nixpkgs-merge-bot merge
