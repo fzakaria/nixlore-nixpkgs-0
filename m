@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash: 0.5.13.4 -> 0.5.13.5
-Date: Tue, 21 Jul 2026 01:38:23 +0000
-Message-ID: <543847.reopened.1784597903@nixpkgs.nixlore.dev>
-In-Reply-To: <543847@nixpkgs.nixlore.dev>
-References: <543847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srt: 1.5.5 -> 1.5.6
+Date: Tue, 21 Jul 2026 01:40:00 +0000
+Message-ID: <543953.merged.1784598000@nixpkgs.nixlore.dev>
+In-Reply-To: <543953@nixpkgs.nixlore.dev>
+References: <543953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543847
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543953
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as 85f3793b05bc3fb562789a5c7d24a7a505ec277e.
