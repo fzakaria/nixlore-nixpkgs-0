@@ -1,11 +1,11 @@
-From: "giancarlopernudisegura" <giancarlopernudisegura@users.noreply.github.com>
+From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_secretspec_0.14.0_=E2=86=92_0.16.0?=
-Date: Tue, 21 Jul 2026 16:17:05 +0000
-Message-ID: <544271@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_positron-bin_2026.06.1-6_=E2=86=92_2026.07.1-5?=
+Date: Tue, 21 Jul 2026 16:17:09 +0000
+Message-ID: <544272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544271
-X-GitHub-Login: giancarlopernudisegura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544272
+X-GitHub-Login: gregorywaynepower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-secretspec
+positron-bin
 
 ### Upstream version
 
-0.16.0
+2026.07.1-5
 
 ### Nixpkgs version
 
-0.14.0
+2026.06.1-6
 
 ### Changelog
 
-https://github.com/cachix/secretspec/releases/tag/v0.16.0
+https://github.com/posit-dev/positron/releases#release-2026.07.1-5
 
 ### Additional context
 
-This newer version includes support for new providers and SDKs.
+_No response_
 
 ### Notify maintainers
 
-@domenkozar @sandydoo
+@b-rodrigues @detroyejr
 
 ---
 
@@ -58,4 +58,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544271
+GitHub: https://github.com/NixOS/nixpkgs/issues/544272
