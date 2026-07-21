@@ -1,61 +1,40 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] h2o: make Brotli optional
-Date: Tue, 21 Jul 2026 14:43:22 +0000
-Message-ID: <544241.patch.736c3efd16db@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_14/16]_h2o:_2.3.0-rolling-2026-06-25_=E2=86=92_2.3.0-rol?= =?utf-8?q?ling-2026-06-26?=
+Date: Tue, 21 Jul 2026 14:43:23 +0000
+Message-ID: <544241.patch.9ebd5073cde1@nixpkgs.nixlore.dev>
 In-Reply-To: <544241@nixpkgs.nixlore.dev>
 References: <544241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241/commits/736c3efd16db1cec4edd1058e46d0aec578cda43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241/commits/9ebd5073cde169e14fb7a7f9e56c856744254e72
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2026-06-25 updates made Brotli optional
-
-(cherry picked from commit 39e152cdbf81fe552a1cc478fdc050ef39306eb1)
+(cherry picked from commit 789715ba5b2f432b70aaab1bc56ee2d15b43e204)
 ---
- pkgs/by-name/h2/h2o/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/h2/h2o/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index 72d314ae5c26..595bb7bef992 100644
+index 595bb7bef992..6cb9d4a64ab7 100644
 --- a/pkgs/by-name/h2/h2o/package.nix
 +++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -8,12 +8,13 @@
-   ninja,
-   perl,
-   perlPackages,
--  brotli,
-   openssl,
-   libcap,
-   libuv,
-   wslay,
-   zlib,
-+  withBrotli ? true,
-+  brotli,
-   withMruby ? true,
-   bison,
-   ruby,
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     perlPackages.JSON
-   ]
-+  ++ lib.optional withBrotli brotli
-   ++ lib.optionals withMruby [
-     bison
-     ruby
-@@ -61,9 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-     zlib
-     wslay
--  ];
-+  ]
-+  ++ lib.optional withBrotli brotli;
+@@ -25,13 +25,13 @@
  
-   cmakeFlags = [
-+    "-DWITH_BROTLI=${if withBrotli then "ON" else "OFF"}"
-     "-DWITH_MRUBY=${if withMruby then "ON" else "OFF"}"
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "h2o";
+-  version = "2.3.0-rolling-2026-06-25";
++  version = "2.3.0-rolling-2026-06-26";
  
+   src = fetchFromGitHub {
+     owner = "h2o";
+     repo = "h2o";
+-    rev = "58a9a054300a09235df52954101a49573762e0fc";
+-    hash = "sha256-TofY3JzWM4XNiMqna5KnmtBJETndJ/YY0sFY/0X99GA=";
++    rev = "428a48f16cb3d6035dee3c333ca14b1466b3f3ff";
++    hash = "sha256-DOVDElUOY+IuavcLR4KYwFYrBkooVmUbT8WUNao7Bwk=";
+   };
+ 
+   outputs = [
