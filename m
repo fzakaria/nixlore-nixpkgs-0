@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libsoup: soupwebsocketconnection: libsoup: websocket remote denial of service via oversized control frame protocol violation
-Date: Tue, 21 Jul 2026 11:25:35 +0000
-Message-ID: <544163@nixpkgs.nixlore.dev>
+Subject: Soup Sieve: Regular Expression Denial of Service (ReDoS) in soupsieve Selector Parser
+Date: Tue, 21 Jul 2026 11:25:37 +0000
+Message-ID: <544164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544164
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2206)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2207)
 
-## [CVE-2026-15711](https://nvd.nist.gov/vuln/detail/CVE-2026-15711)
+## [CVE-2026-49477](https://nvd.nist.gov/vuln/detail/CVE-2026-49477)
 
 **7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
@@ -33,32 +33,28 @@ Content-Transfer-Encoding: 8bit
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**Libsoup: soupwebsocketconnection: libsoup: websocket remote denial of service via oversized control frame protocol violation**
-A vulnerability was found in libsoup's WebSocket frame parsing implementation. The library fails to validate length rules specified in RFC 6455 §5.5, which mandates that all WebSocket control frames (e.g., PING, PONG, CLOSE) contain a payload of 125 bytes or less. A remote, unauthenticated attacker can exploit this by sending a non-compliant, oversized control frame. Because the parser handles this protocol violation improperly instead of throwing an immediate connection termination error, it triggers a internal processing crash, resulting in a remote denial of service (DoS) for applications utilizing libsoup WebSockets.
+**Soup Sieve: Regular Expression Denial of Service (ReDoS) in soupsieve Selector Parser**
+Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 2.8.4, the CSS selector parser in soupsieve contains a regular expression vulnerable to catastrophic backtracking when processing an attribute selector with an unterminated quoted value in soupsieve/css_parser.py, allowing an attacker who can supply untrusted CSS selector strings to soupsieve.compile() or Beautiful Soup .select() / .select_one() to cause CPU exhaustion and denial of service. This issue is fixed in version 2.8.4.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-15711 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2499924](https://bugzilla.redhat.com/show_bug.cgi?id=2499924) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://gitlab.gnome.org/GNOME/libsoup/-/issues/515
+- [https://github.com/facelessuser/soupsieve/security/advisories/GHSA-836r-79rf-4m37](https://github.com/facelessuser/soupsieve/security/advisories/GHSA-836r-79rf-4m37) (`x_refsource_CONFIRM`)
+- [https://github.com/facelessuser/soupsieve/commit/eb4397618709186c109400448c6043b728217dc3](https://github.com/facelessuser/soupsieve/commit/eb4397618709186c109400448c6043b728217dc3) (`x_refsource_MISC`)
+- [https://github.com/facelessuser/soupsieve/releases/tag/2.8.4](https://github.com/facelessuser/soupsieve/releases/tag/2.8.4) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `libsoup_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsoup_3+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.6@nixos-26.05
-  - 3.6.6@nixos-unstable
-- `libsoup_2_4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsoup_2_4+in%3Atitle+-%3E+in%3Atitle))
-  - 2.74.3@nixos-26.05
-Affected package maintainers: cc @7c6f434c, @bobby285271, @jtojnar
+- `python313Packages.soupsieve` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.soupsieve+in%3Atitle+-%3E+in%3Atitle))
+  - 2.8.3@nixos-26.05
+  - 2.8.3@nixos-unstable
+- `python314Packages.soupsieve` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.soupsieve+in%3Atitle+-%3E+in%3Atitle))
+  - 2.8.3@nixos-26.05
+  - 2.8.3@nixos-unstable
 
-### Additional comment
-```
-Pending MR: https://gitlab.gnome.org/GNOME/libsoup/-/merge_requests/542
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544163
+GitHub: https://github.com/NixOS/nixpkgs/issues/544164
