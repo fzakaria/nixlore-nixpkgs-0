@@ -1,19 +1,47 @@
-From: "ad-si" <ad-si@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woxi: init at 0.3.0
-Date: Tue, 21 Jul 2026 09:00:02 +0000
-Message-ID: <542702.c5032065764@nixpkgs.nixlore.dev>
-In-Reply-To: <542702@nixpkgs.nixlore.dev>
-References: <542702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.46.0 -> 1.48.0
+Date: Tue, 21 Jul 2026 12:24:01 +0000
+Message-ID: <542637.c5033947676@nixpkgs.nixlore.dev>
+In-Reply-To: <542637@nixpkgs.nixlore.dev>
+References: <542637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542702#issuecomment-5032065764
-X-GitHub-Login: ad-si
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542637#issuecomment-5033947676
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a really cool project. I haven't used WolframScript (for software freedom reasons) since I was required to use Mathematica in college, so I'm excited to see where this goes.
+## :white_check_mark: `nixpkgs-review` result
 
-Thanks! 😊 It's actually already quite usable, so if you have some time, maybe check it out and try out a few things. I'd appreciate any feedback!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Btw, what are the next steps for this PR? Is there anything I need to do to move it ahead?
+Command: `nixpkgs-review pr 542637`
+Commit: [`b79215f652592bae8e51a292d9ee7c6b09f23873`](https://github.com/NixOS/nixpkgs/commit/b79215f652592bae8e51a292d9ee7c6b09f23873) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b79215f652592bae8e51a292d9ee7c6b09f23873..pull/542637/head))
+Merge: [`57218517384a56eca2d451e7741ad181696bce65`](https://github.com/NixOS/nixpkgs/commit/57218517384a56eca2d451e7741ad181696bce65)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/29829196613/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bomly
+- syft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bomly
+- syft
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- bomly
+- syft
