@@ -1,15 +1,23 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
-Date: Tue, 21 Jul 2026 15:27:51 +0000
-Message-ID: <473262.reopened.1784647671@nixpkgs.nixlore.dev>
-In-Reply-To: <473262@nixpkgs.nixlore.dev>
-References: <473262@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 15:33:10 +0000
+Message-ID: <473262.rc3623487085@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r3623487085
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+
+```suggestion
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+```
+Required for new packages. LGTM otherwise
