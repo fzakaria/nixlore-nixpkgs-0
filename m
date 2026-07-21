@@ -1,46 +1,17 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-podman-exporter: init at 2.0.0
-Date: Sun, 19 Jul 2026 14:59:16 +0000
-Message-ID: <507097.c5016188241@nixpkgs.nixlore.dev>
-In-Reply-To: <507097@nixpkgs.nixlore.dev>
-References: <507097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3: fall back to packaged schemas for internal settings
+Date: Tue, 21 Jul 2026 15:27:10 +0000
+Message-ID: <507455.c5035897093@nixpkgs.nixlore.dev>
+In-Reply-To: <507455@nixpkgs.nixlore.dev>
+References: <507455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507097#issuecomment-5016188241
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507455#issuecomment-5035897093
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SuperSandro2000, can you (as you've already commented on draft PR #271037) take a look at this one (PR #507455)?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 507097`
-Commit: `b859cd0bd7be2b0ea7d5810dab7c537e9c650a59`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- prometheus-podman-exporter
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- prometheus-podman-exporter
+It'd be quite nice to be able to use file chooser dialogs in Qt applications (such as KMyMoney) also on GNOME.
