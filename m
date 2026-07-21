@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd_0_9_77: drop
-Date: Tue, 21 Jul 2026 13:17:20 +0000
-Message-ID: <543843.merged.1784639840@nixpkgs.nixlore.dev>
-In-Reply-To: <543843@nixpkgs.nixlore.dev>
-References: <543843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-runner-exec: drop
+Date: Tue, 21 Jul 2026 13:18:03 +0000
+Message-ID: <543796.r4744979089@nixpkgs.nixlore.dev>
+In-Reply-To: <543796@nixpkgs.nixlore.dev>
+References: <543796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543796#pullrequestreview-4744979089
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a61e7ba89f9e31a64e7283aa6ec75baef944efa.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
