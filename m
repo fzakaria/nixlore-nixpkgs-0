@@ -1,10 +1,12 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick: Generic GCC arch
-Date: Tue, 21 Jul 2026 10:32:11 +0000
-Message-ID: <544129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: Generic GCC arch
+Date: Tue, 21 Jul 2026 10:32:12 +0000
+Message-ID: <544129.patch.737bea02912e@nixpkgs.nixlore.dev>
+In-Reply-To: <544129@nixpkgs.nixlore.dev>
+References: <544129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544129/commits/737bea02912e74362cb257b1254d97b2a9823d53
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,47 @@ Content-Transfer-Encoding: 8bit
 The architectures for `x86_64` and `aarch64` have been deprecated.
 
 [This comment](https://github.com/NixOS/nixpkgs/pull/195766#issuecomment-1478981292) suggests doing so, and I've found that `--with-gcc-arch=generic` is already used, whilst `--without-gcc-arch` isn't used.
-Closes https://github.com/NixOS/nixpkgs/pull/195766
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544129
-base-commit: 1ea19ce3dabe92a2746a08af354ffd6c26cfeeba
+ pkgs/by-name/im/imagemagick/package.nix | 22 +---------------------
+ 1 file changed, 1 insertion(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index 918d97c640fa..8a49dde61858 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -67,26 +67,6 @@
+ assert libXtSupport -> libX11Support;
+ assert libraqmSupport -> freetypeSupport;
+ 
+-let
+-  arch =
+-    if stdenv.hostPlatform.system == "i686-linux" then
+-      "i686"
+-    else if
+-      stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "x86_64-darwin"
+-    then
+-      "x86-64"
+-    else if stdenv.hostPlatform.system == "armv7l-linux" then
+-      "armv7l"
+-    else if
+-      stdenv.hostPlatform.system == "aarch64-linux" || stdenv.hostPlatform.system == "aarch64-darwin"
+-    then
+-      "aarch64"
+-    else if stdenv.hostPlatform.system == "powerpc64le-linux" then
+-      "ppc64le"
+-    else
+-      null;
+-in
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+   version = "7.1.2-27";
+@@ -113,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "MVDelegate=${lib.getExe' coreutils "mv"}"
+     "RMDelegate=${lib.getExe' coreutils "rm"}"
+     "--with-frozenpaths"
+-    (lib.withFeatureAs (arch != null) "gcc-arch" arch)
++    "--with-gcc-arch=generic"
+     (lib.withFeature librsvgSupport "rsvg")
+     (lib.withFeature librsvgSupport "pango")
+     (lib.withFeature liblqr1Support "lqr")
