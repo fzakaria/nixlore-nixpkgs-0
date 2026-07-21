@@ -1,29 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenClaw < 2026.6.6 Environment Variable Injection via rustup
-Date: Tue, 21 Jul 2026 10:39:27 +0000
-Message-ID: <544136@nixpkgs.nixlore.dev>
+Subject: OpenClaw < 2026.6.9 Authentication Bypass via Moderation Actions
+Date: Tue, 21 Jul 2026 10:40:01 +0000
+Message-ID: <544137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544137
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2188)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2189)
 
-## [CVE-2026-62203](https://nvd.nist.gov/vuln/detail/CVE-2026-62203)
+## [CVE-2026-62206](https://nvd.nist.gov/vuln/detail/CVE-2026-62206)
 
-**7.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -32,9 +32,9 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,13 +49,13 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**OpenClaw < 2026.6.6 Environment Variable Injection via rustup**
-OpenClaw versions before 2026.6.6 contain an environment variable filtering vulnerability in host exec that fails to properly sanitize rustup startup variables. Attackers with lower-trust caller access or configured input paths can execute or persist actions beyond their intended authorization level.
+**OpenClaw < 2026.6.9 Authentication Bypass via Moderation Actions**
+OpenClaw versions before 2026.6.9 contain a missing authorization vulnerability in Discord moderation actions. In affected versions, a lower-trust caller or configured input path could perform moderation actions that should have required a stronger authorization or policy check. Practical impact depends on the operator's configuration and whether lower-trust input can reach the affected path.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-wxh3-g47h-q3mc)](https://github.com/openclaw/openclaw/security/advisories/GHSA-wxh3-g47h-q3mc) (`vendor-advisory`)
-- [VulnCheck Advisory: OpenClaw < 2026.6.6 Environment Variable Injection via rustup](https://www.vulncheck.com/advisories/openclaw-environment-variable-injection-via-rustup) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-f6p7-6326-vf7v)](https://github.com/openclaw/openclaw/security/advisories/GHSA-f6p7-6326-vf7v) (`vendor-advisory`)
+- [VulnCheck Advisory: OpenClaw < 2026.6.9 Authentication Bypass via Moderation Actions](https://www.vulncheck.com/advisories/openclaw-authentication-bypass-via-moderation-actions) (`third-party-advisory`)
 
 ### Affected packages
 
@@ -70,4 +70,4 @@ Affected package maintainers: cc @nikhilmaddirala, @mkg20001, @chrisportela
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544136
+GitHub: https://github.com/NixOS/nixpkgs/issues/544137
