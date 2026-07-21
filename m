@@ -1,15 +1,18 @@
-From: "rxda" <rxda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili-video-downloader: init at 0.2.1
-Date: Thu, 16 Jul 2026 14:54:45 +0000
-Message-ID: <508525.c4993333401@nixpkgs.nixlore.dev>
-In-Reply-To: <508525@nixpkgs.nixlore.dev>
-References: <508525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.1 fix sheetmetal workbench addon
+Date: Tue, 21 Jul 2026 18:00:58 +0000
+Message-ID: <508506.r4747557472@nixpkgs.nixlore.dev>
+In-Reply-To: <508506@nixpkgs.nixlore.dev>
+References: <508506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508525#issuecomment-4993333401
-X-GitHub-Login: rxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508506#pullrequestreview-4747557472
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for the review! All suggestions have been incorporated and rebased onto the latest master. CI has passed all automated checks. Since this is a GUI application, I've also manually verified the UI flows on my local development environment to catch any visual/interaction issues that CI wouldn't cover.
+Changes requested.
+
+Other than the commit description, this looks reasonable to me (though i have yet to test this fully).
+Commit should probably just say `freecad: fix sheetmetal workbench addon`, the 1.1 is unnecessary. And "reformat" as the commit body makes no sense either.
