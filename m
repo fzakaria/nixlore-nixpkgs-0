@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-zfs: 1.2.30 -> 1.2.33
-Date: Tue, 21 Jul 2026 08:05:46 +0000
-Message-ID: <544002.c5031584279@nixpkgs.nixlore.dev>
-In-Reply-To: <544002@nixpkgs.nixlore.dev>
-References: <544002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-xt: enable aarch64-linux build
+Date: Tue, 21 Jul 2026 08:11:36 +0000
+Message-ID: <543782.c5031637788@nixpkgs.nixlore.dev>
+In-Reply-To: <543782@nixpkgs.nixlore.dev>
+References: <543782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544002#issuecomment-5031584279
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543782#issuecomment-5031637788
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 543782`
+Commit: [`819dca268d4811620d6a9a75c54bbb970dba20c2`](https://github.com/NixOS/nixpkgs/commit/819dca268d4811620d6a9a75c54bbb970dba20c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/819dca268d4811620d6a9a75c54bbb970dba20c2..pull/543782/head))
+Merge: [`941e8500297143b1e0e8b2fd18fac49fc4205d77`](https://github.com/NixOS/nixpkgs/commit/941e8500297143b1e0e8b2fd18fac49fc4205d77)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/29812449262/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- surge-xt
