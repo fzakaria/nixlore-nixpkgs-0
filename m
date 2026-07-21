@@ -1,15 +1,27 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim.section.md: add note on adding Neovim LuaRocks based plugins
-Date: Tue, 21 Jul 2026 13:34:08 +0000
-Message-ID: <544152.merged.1784640848@nixpkgs.nixlore.dev>
-In-Reply-To: <544152@nixpkgs.nixlore.dev>
-References: <544152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbde: fuse -> fuse3
+Date: Tue, 21 Jul 2026 13:37:11 +0000
+Message-ID: <544222.c5034729136@nixpkgs.nixlore.dev>
+In-Reply-To: <544222@nixpkgs.nixlore.dev>
+References: <544222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544152
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544222#issuecomment-5034729136
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98089f0292103ac8aecc9bf871616a9c5a35297e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544222`
+Commit: `33bde6ec96327b2a2b5979781fc04dc90b09c1d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libbde
