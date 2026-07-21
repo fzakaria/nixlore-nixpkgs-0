@@ -1,34 +1,33 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ZeroEcks" <ZeroEcks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/lint-commits: add more conventional commit prefixes
-Date: Tue, 21 Jul 2026 01:18:15 +0000
-Message-ID: <544032.patch.1c28135859ae@nixpkgs.nixlore.dev>
-In-Reply-To: <544032@nixpkgs.nixlore.dev>
-References: <544032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.103.0 -> 0.104.0
+Date: Tue, 21 Jul 2026 01:22:53 +0000
+Message-ID: <544031.c5029133748@nixpkgs.nixlore.dev>
+In-Reply-To: <544031@nixpkgs.nixlore.dev>
+References: <544031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544032/commits/1c28135859ae8769e2b1952fe661ca4429179356
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544031#issuecomment-5029133748
+X-GitHub-Login: ZeroEcks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #543681
----
- ci/github-script/lint-commits.js | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
-index 0828db23a2bc..51c81332490d 100644
---- a/ci/github-script/lint-commits.js
-+++ b/ci/github-script/lint-commits.js
-@@ -74,8 +74,10 @@ async function checkCommitMessages({ commits, core }) {
-     'fix',
-     'perf',
-     'refactor',
-+    'services',
-     'style',
-     'test',
-+    'update',
-   ]
- 
-   /**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544031`
+Commit: `76ea999e3c57ae0f8be72c42d335d53fbcfda72d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- trilium-desktop
+- trilium-server
