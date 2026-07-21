@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
-Date: Tue, 21 Jul 2026 11:44:35 +0000
-Message-ID: <543561.rc3621791873@nixpkgs.nixlore.dev>
-In-Reply-To: <543561.rc3616772454@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev> <543561.rc3616772454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reader: 0.5.0 -> 0.6.0
+Date: Tue, 21 Jul 2026 11:48:46 +0000
+Message-ID: <544052.merged.1784634526@nixpkgs.nixlore.dev>
+In-Reply-To: <544052@nixpkgs.nixlore.dev>
+References: <544052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3621791873
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544052
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/system-monitor-next_at_paradoxxx.zero.gmail.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/system-monitor-next_at_paradoxxx.zero.gmail.com.patch
-> @@ -1,30 +1,113 @@
-> -diff --git a/extension.js b/extension.js
-
-Yup.
+Merged into master as 7ff81dad9a0c758c6335fc9c5b06ad957dda168c.
