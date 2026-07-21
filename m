@@ -1,28 +1,30 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] doc: apply styleguide to the JavaScript languages-frameworks section
-Date: Tue, 21 Jul 2026 09:06:14 +0000
-Message-ID: <543682.rc3620821597@nixpkgs.nixlore.dev>
-In-Reply-To: <543682.patch.4cdded4d02b8@nixpkgs.nixlore.dev>
-References: <543682@nixpkgs.nixlore.dev> <543682.patch.4cdded4d02b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-xt: enable aarch64-linux build
+Date: Tue, 21 Jul 2026 09:07:00 +0000
+Message-ID: <543782.c5032130457@nixpkgs.nixlore.dev>
+In-Reply-To: <543782@nixpkgs.nixlore.dev>
+References: <543782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543682#discussion_r3620821597
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543782#issuecomment-5032130457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -2,65 +2,91 @@
-> [...]
-> +| `package-lock.json` | [`importNpmLock`](#javascript-buildNpmPackage-importNpmLock) | Reuse the integrity hashes in `package-lock.json` instead of computing a separate `npmDepsHash`. Also enables a `nix-shell` workflow with a pre-built `node_modules`. |
-> +| `pnpm-lock.yaml` | [`pnpmConfigHook`](#javascript-pnpm) with `fetchPnpmDeps` | Any pnpm project. Pin a major version such as `pnpm_10` or `pnpm_11`. |
-> +| `yarn.lock` starting with `# yarn lockfile v1` | [`yarnConfigHook`](#javascript-yarn-v1) with `fetchYarnDeps` | Yarn Classic (v1) projects. |
-> +| `yarn.lock` starting with `__metadata:` | [`yarn-berry_4.yarnBerryConfigHook`](#javascript-yarn-v3-v4) with `fetchYarnBerryDeps` | Yarn Berry v3 or v4 projects. |
-> +| any | [Tools outside Nixpkgs](#javascript-outside-nixpkgs) | Packaging outside Nixpkgs only. These tools require [Import From Derivation](#ssec-import-from-derivation), which Nixpkgs does not allow. |
-> 
-> -### Try to use the same node version used upstream {#javascript-upstream-node-version}
-> +Match upstream's package manager. Switching tools ships a different `node_modules`, forces you to commit a converted lock file, and hides bugs. Only switch when the matching Nix helper has a known bug or the upstream lock file references a package that has been pulled from the registry; see [general principles](#javascript-general-principles).
+@magnetophon wants to merge this PR.
 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
 
-The package manager is orthogonal to the node version
+:x: Pull Request could not be merged (#305350)
