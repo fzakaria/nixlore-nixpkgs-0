@@ -1,19 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] various: partially apply prefix/suffix/infix checks
-Date: Tue, 21 Jul 2026 06:17:33 +0000
-Message-ID: <543869.r4741772397@nixpkgs.nixlore.dev>
-In-Reply-To: <543869@nixpkgs.nixlore.dev>
-References: <543869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.103.0 -> 0.104.0
+Date: Tue, 21 Jul 2026 06:18:09 +0000
+Message-ID: <544031.merged.1784614689@nixpkgs.nixlore.dev>
+In-Reply-To: <544031@nixpkgs.nixlore.dev>
+References: <544031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869#pullrequestreview-4741772397
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544031
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+Merged into master as 47a83a674e15e1930253f31322002e5c8b921078.
