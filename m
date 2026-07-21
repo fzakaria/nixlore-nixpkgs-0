@@ -1,19 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] modular-services: allow running as user-level systemd services
-Date: Tue, 21 Jul 2026 18:07:06 +0000
-Message-ID: <524517.c5037417714@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 19:35:02 +0000
+Message-ID: <524517.c5038253605@nixpkgs.nixlore.dev>
 In-Reply-To: <524517@nixpkgs.nixlore.dev>
 References: <524517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524517#issuecomment-5037417714
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524517#issuecomment-5038253605
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's technically a +453 -12, but practically, it will very probably end up decreasing the amount of duplicated code in HM (and the whole ecosystem) as a result
+i think over at modular services we've wanted this, yeah - https://nixos.org/manual/nixos/stable/#modular-services had a mention of:
 
-Haven't checked the implementation, but the idea behind it is really good.
-I'm surprised there is no issue linked?
-Aren't there any long-standing issue talking about it?
+> - an option for user services (TBD)
