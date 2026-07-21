@@ -1,15 +1,25 @@
-From: "jrwdexter" <jrwdexter@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickup: 3.5.185 -> 3.5.230
-Date: Tue, 21 Jul 2026 15:25:59 +0000
-Message-ID: <542323.c5035884902@nixpkgs.nixlore.dev>
-In-Reply-To: <542323@nixpkgs.nixlore.dev>
-References: <542323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: remove fuse
+Date: Tue, 21 Jul 2026 15:40:33 +0000
+Message-ID: <542244.c5036029588@nixpkgs.nixlore.dev>
+In-Reply-To: <542244@nixpkgs.nixlore.dev>
+References: <542244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542323#issuecomment-5035884902
-X-GitHub-Login: jrwdexter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542244#issuecomment-5036029588
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it - thank you for the feedback. Will take a look, and definitely didn't mean to mislead. Will do better next time!
+Hi,
+
+I fixed the issue at the source.
+I also alerted the Plakar teams about the fuse2 problem.
+I am now waiting for the next Plakar release that fixes this, and I will update this PR in parallel.
+
+Links : 
+- https://github.com/anacrolix/fuse/pull/13
+- https://github.com/PlakarKorp/plakar/issues/2275
+
+Best Regards
