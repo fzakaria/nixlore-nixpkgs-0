@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "ad-si" <ad-si@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.7.5 -> 2026.7.8
-Date: Tue, 21 Jul 2026 07:32:33 +0000
-Message-ID: <542688.closed.1784619153@nixpkgs.nixlore.dev>
-In-Reply-To: <542688@nixpkgs.nixlore.dev>
-References: <542688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woxi: init at 0.3.0
+Date: Tue, 21 Jul 2026 09:00:02 +0000
+Message-ID: <542702.c5032065764@nixpkgs.nixlore.dev>
+In-Reply-To: <542702@nixpkgs.nixlore.dev>
+References: <542702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542688
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542702#issuecomment-5032065764
+X-GitHub-Login: ad-si
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> This is a really cool project. I haven't used WolframScript (for software freedom reasons) since I was required to use Mathematica in college, so I'm excited to see where this goes.
+
+Thanks! 😊 It's actually already quite usable, so if you have some time, maybe check it out and try out a few things. I'd appreciate any feedback!
+
+Btw, what are the next steps for this PR? Is there anything I need to do to move it ahead?
