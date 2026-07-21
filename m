@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nvbandwidth: 0.9 -> 0.10.0
-Date: Tue, 21 Jul 2026 18:58:14 +0000
-Message-ID: <544310.c5037922198@nixpkgs.nixlore.dev>
-In-Reply-To: <544310@nixpkgs.nixlore.dev>
-References: <544310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.40.2 -> 1.42.4
+Date: Tue, 21 Jul 2026 18:59:55 +0000
+Message-ID: <544097.merged.1784660395@nixpkgs.nixlore.dev>
+In-Reply-To: <544097@nixpkgs.nixlore.dev>
+References: <544097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544310#issuecomment-5037922198
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544097
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544310`
-Commit: `8ca96b178a02c0bfe30a9c8fad4733c6641eb4a7`
+Merged into master as 22deabeb0d6ca8c1903f26a04df8c95b79cb1e69.
