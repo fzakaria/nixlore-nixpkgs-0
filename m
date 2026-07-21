@@ -1,63 +1,51 @@
-From: "Bram Duvigneau" <bram@bramd.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brltty: add polkit support
-Date: Tue, 21 Jul 2026 20:36:34 +0000
-Message-ID: <544333.patch.43e45601c197@nixpkgs.nixlore.dev>
-In-Reply-To: <544333@nixpkgs.nixlore.dev>
-References: <544333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python313Packages.iamdata: 0.1.202607201 -> 0.1.202607211
+Date: Tue, 21 Jul 2026 20:37:29 +0000
+Message-ID: <544334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544333/commits/43e45601c19708944a73f0a37aa9aa6f09875b5f
-X-GitHub-Login: bramd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544334
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BRLTTY enables Polkit support by default (--enable-polkit), but detects it
-solely via `pkg-config --exists polkit-gobject-1`. Since polkit was not in
-buildInputs, detection silently failed and BRLTTY was built without it, while
-still installing its Polkit policy (org.a11y.brlapi.policy).
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202607201...v0.1.202607211
 
-Without Polkit support, BrlAPI clients such as Orca cannot authorize against
-BRLTTY, so a braille display is unusable from the desktop.
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202607211
 
-Polkit is Linux-only, so this follows the existing alsaSupport/systemdSupport
-pattern and gates on lib.meta.availableOn. The configure flag is passed
-explicitly rather than relying on pkg-config detection, so the feature can no
-longer be dropped silently.
+## Things done
 
-Fixes #540757
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Assisted-by: Claude Code (Claude Opus 4.8, claude-opus-4-8)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/br/brltty/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
-index 58e67756ba8f..a66caaf297d9 100644
---- a/pkgs/by-name/br/brltty/package.nix
-+++ b/pkgs/by-name/br/brltty/package.nix
-@@ -7,6 +7,8 @@
-   bluez,
-   tcl,
-   acl,
-+  polkitSupport ? lib.meta.availableOn stdenv.hostPlatform polkit,
-+  polkit,
-   kmod,
-   coreutils,
-   shadow,
-@@ -42,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tcl # For TCL bindings
-   ]
-   ++ lib.optional alsaSupport alsa-lib
-+  ++ lib.optional polkitSupport polkit
-   ++ lib.optional systemdSupport systemdMinimal;
- 
-   doInstallCheck = true;
-@@ -76,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-writable-directory=/run/brltty"
-     "--with-updatable-directory=/var/lib/brltty"
-     "--with-api-socket-path=/var/lib/BrlAPI"
-+    (lib.enableFeature polkitSupport "polkit")
-   ];
-   installFlags = [
-     "install-systemd"
+GitHub: https://github.com/NixOS/nixpkgs/pull/544334
+base-commit: ffe3e2347efc127b6e34e64a37cc2182471a6674
