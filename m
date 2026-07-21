@@ -1,35 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-moegirl: 20260712 -> 20260713
-Date: Tue, 21 Jul 2026 00:09:52 +0000
-Message-ID: <544018.patch.ad16d67df66f@nixpkgs.nixlore.dev>
-In-Reply-To: <544018@nixpkgs.nixlore.dev>
-References: <544018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.expiring-dict: enable tests
+Date: Tue, 21 Jul 2026 00:13:57 +0000
+Message-ID: <544003.c5028691011@nixpkgs.nixlore.dev>
+In-Reply-To: <544003@nixpkgs.nixlore.dev>
+References: <544003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544018/commits/ad16d67df66f6271c173953f1f794894acc2e2ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544003#issuecomment-5028691011
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-moegirl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rime-moegirl/package.nix b/pkgs/by-name/ri/rime-moegirl/package.nix
-index b21c9a9f334b..7ba321506998 100644
---- a/pkgs/by-name/ri/rime-moegirl/package.nix
-+++ b/pkgs/by-name/ri/rime-moegirl/package.nix
-@@ -5,10 +5,10 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-moegirl";
--  version = "20260712";
-+  version = "20260713";
-   src = fetchurl {
-     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict.yaml";
--    hash = "sha256-d4I2xyyWh9vry7vMkE1E19G55w/uenqbTspymdy0dqw=";
-+    hash = "sha256-Fca5vWdmqaRnP6id4TqVGFsTxnynAoQTMgAWntF5eY0=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544003`
+Commit: `cd096fe274476e562cfc820f4a4be84adf274a0c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.expiring-dict
+- python314Packages.expiring-dict
+- unifi-protect-backup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.expiring-dict
+- python314Packages.expiring-dict
+- unifi-protect-backup
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.expiring-dict
+- python314Packages.expiring-dict
+- unifi-protect-backup
