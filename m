@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.7.5 -> 2026.7.10
-Date: Tue, 21 Jul 2026 03:54:38 +0000
-Message-ID: <543969.c5029965759@nixpkgs.nixlore.dev>
-In-Reply-To: <543969@nixpkgs.nixlore.dev>
-References: <543969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.5 -> 1.0.6
+Date: Tue, 21 Jul 2026 03:59:25 +0000
+Message-ID: <544041.c5029990317@nixpkgs.nixlore.dev>
+In-Reply-To: <544041@nixpkgs.nixlore.dev>
+References: <544041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543969#issuecomment-5029965759
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544041#issuecomment-5029990317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@debtquity wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 543969`
-Commit: [`e839d2252707ca85e2c903285962b02b8c1a89f0`](https://github.com/NixOS/nixpkgs/commit/e839d2252707ca85e2c903285962b02b8c1a89f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e839d2252707ca85e2c903285962b02b8c1a89f0..pull/543969/head))
-Merge: [`bdada62ce182e9df7986a4c0221ac3f08ae65b46`](https://github.com/NixOS/nixpkgs/commit/bdada62ce182e9df7986a4c0221ac3f08ae65b46)
-
-Triggered by @0xgsvs (161702876)
-Logs: https://github.com/0xgsvs/nixpkgs-review-gha/actions/runs/29798316100/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mise
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mise
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mise
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
