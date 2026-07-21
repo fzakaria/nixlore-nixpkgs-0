@@ -1,38 +1,19 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lib.makeScopeWithSplicing': make otherSplices optional
-Date: Tue, 21 Jul 2026 13:50:10 +0000
-Message-ID: <544225.patch.5eb60d94f053@nixpkgs.nixlore.dev>
-In-Reply-To: <544225@nixpkgs.nixlore.dev>
-References: <544225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] spidermonkey_140: 140.9.0 -> 140.11.0
+Date: Tue, 21 Jul 2026 13:50:11 +0000
+Message-ID: <544210.r4745316522@nixpkgs.nixlore.dev>
+In-Reply-To: <544210@nixpkgs.nixlore.dev>
+References: <544210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544225/commits/5eb60d94f053e91fcda1a38ca8c2c3be3dd61f24
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544210#pullrequestreview-4745316522
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 5fa7a0a863ac..3f9f94776263 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -717,7 +717,14 @@ rec {
-       isNewScopeSpliced = removeAttrs (newScope.__spliced or { }) [ "hostTarget" ] != { };
-     in
-     {
--      otherSplices,
-+      otherSplices ? {
-+        selfBuildBuild = { };
-+        selfBuildHost = { };
-+        selfBuildTarget = { };
-+        selfHostHost = { };
-+        selfHostTarget = { };
-+        selfTargetTarget = { };
-+      },
-       # Attrs from `self` which won't be spliced.
-       # Avoid using keep, it's only used for a python hook workaround, added in PR #104201.
-       # ex: `keep = (self: { inherit (self) aAttr; })`
+seems very reasonable to backport (mostly just security fixes). built `spidermonkey_140`, `spidermonkey_140.tests`, and all direct dependents (`gjs`, `cjs`, `libpeas2`, `plowshare`) on x86_64-linux just fine.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
