@@ -1,15 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osslsigncode: 2.13 -> 2.14
-Date: Tue, 21 Jul 2026 08:13:00 +0000
-Message-ID: <544050.merged.1784621580@nixpkgs.nixlore.dev>
-In-Reply-To: <544050@nixpkgs.nixlore.dev>
-References: <544050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.26.1 -> 1.27.0
+Date: Tue, 21 Jul 2026 08:14:14 +0000
+Message-ID: <543989.r4742579900@nixpkgs.nixlore.dev>
+In-Reply-To: <543989@nixpkgs.nixlore.dev>
+References: <543989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544050
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543989#pullrequestreview-4742579900
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f100fcd3c8b679cadf453ca214fc31e151c9fe.
+Approved.
+
+Looks good, tests show no issues.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543989`
+Commit: `8a3f38adfad7756ba185e442b1be8e354f16ed0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
