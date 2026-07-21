@@ -1,39 +1,53 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "edoars" <edoars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.YAMLSyck: 1.45 -> 1.47
-Date: Tue, 21 Jul 2026 19:39:58 +0000
-Message-ID: <544317.patch.8c22e94dcd25@nixpkgs.nixlore.dev>
-In-Reply-To: <544317@nixpkgs.nixlore.dev>
-References: <544317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] practrand: init at 0.96
+Date: Tue, 21 Jul 2026 19:42:33 +0000
+Message-ID: <544318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544317/commits/8c22e94dcd256ed298b9cdd3f72dfafd5ca6b926
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544318
+X-GitHub-Login: edoars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://metacpan.org/release/TODDR/YAML-Syck-1.47/changes
+Add PractRand 0.96, a C++ suite of statistical tests and pseudo-random number generators.
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+The package installs the `RNG_test`, `RNG_benchmark`, and `RNG_output` tools, together with the static library, headers, and documentation. The build also runs PractRand's upstream self-test.
+
+Upstream homepage: https://sourceforge.net/projects/pracrand/
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d958bac0e5c3..2527abb759c3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -39499,10 +39499,10 @@ with self;
- 
-   YAMLSyck = buildPerlPackage {
-     pname = "YAML-Syck";
--    version = "1.45";
-+    version = "1.47";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.45.tar.gz";
--      hash = "sha256-8t4a+08MVsNubVJgqgvSyPGOTYUAnc9YQiBOoqf7w98=";
-+      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.47.tar.gz";
-+      hash = "sha256-ZyGWyhwCHjxo9LX3tK7DBa1HG7v0SMU8fkADTW67fh0=";
-     };
-     env.NIX_CFLAGS_COMPILE = "-std=gnu11";
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/544318
+base-commit: 41f076d2ed280b124621c0ac60f91f3c7a0eb904
