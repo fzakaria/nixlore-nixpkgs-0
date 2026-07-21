@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PumpedSardines" <PumpedSardines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.albucore: 0.0.24 -> 0.2.4; python3Packages.albumentations: drop; python3Packages.albumentationx: init at 2.3.3; python3Packages.insightface: cleanup
-Date: Tue, 21 Jul 2026 13:48:07 +0000
-Message-ID: <543270.c5034842316@nixpkgs.nixlore.dev>
-In-Reply-To: <543270@nixpkgs.nixlore.dev>
-References: <543270@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Qt apps on macOS
+Date: Tue, 21 Jul 2026 13:51:36 +0000
+Message-ID: <543468.c5034878768@nixpkgs.nixlore.dev>
+In-Reply-To: <543468@nixpkgs.nixlore.dev>
+References: <543468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543270#issuecomment-5034842316
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543468#issuecomment-5034878768
+X-GitHub-Login: PumpedSardines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, there was a typo. Should be good to go now!
+I get the same error when trying to add `moon`. #492984 doesn't fix it either
