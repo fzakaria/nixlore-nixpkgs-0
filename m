@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb-zed: 1.1.1 -> 1.2.0
-Date: Tue, 21 Jul 2026 18:30:43 +0000
-Message-ID: <543961.merged.1784658643@nixpkgs.nixlore.dev>
-In-Reply-To: <543961@nixpkgs.nixlore.dev>
-References: <543961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-moegirl: 20260712 -> 20260713
+Date: Tue, 21 Jul 2026 18:31:41 +0000
+Message-ID: <544018.r4747851493@nixpkgs.nixlore.dev>
+In-Reply-To: <544018@nixpkgs.nixlore.dev>
+References: <544018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544018#pullrequestreview-4747851493
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa995a1cb1fcea869b6dd1f2d8540b670944e9f7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
