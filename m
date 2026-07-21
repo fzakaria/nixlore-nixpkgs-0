@@ -1,36 +1,42 @@
-From: "Nicholas Malcolm" <bubylou@pm.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vintagestory:_1.22.4_=E2=86=92_1.22.5?=
-Date: Tue, 21 Jul 2026 18:36:03 +0000
-Message-ID: <544306.patch.828854381747@nixpkgs.nixlore.dev>
-In-Reply-To: <544306@nixpkgs.nixlore.dev>
-References: <544306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc-danmaku: 2.0.0 -> 2.1.0
+Date: Tue, 21 Jul 2026 18:36:09 +0000
+Message-ID: <544305.c5037692108@nixpkgs.nixlore.dev>
+In-Reply-To: <544305@nixpkgs.nixlore.dev>
+References: <544305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544306/commits/828854381747498c0f1f8ec8ed54cb8125c24149
-X-GitHub-Login: bubylou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544305#issuecomment-5037692108
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index ec8b5d38fb15..8aff7773f6f1 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -27,11 +27,11 @@ assert waylandSupport -> libxkbcommon != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vintagestory";
--  version = "1.22.4";
-+  version = "1.22.5";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
--    hash = "sha256-6efnjDUXMweOzN1mnkwVyQzQjs1QlFHBss1qb62Z2o0=";
-+    hash = "sha256-ozpjsnqJKFdzKeJuOSuurYN8UEvLrBw17quGZeMN8PY=";
-   };
- 
-   __structuredAttrs = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 544305`
+Commit: [`4c345f2aeea660b39c056e60ba79b08c918eefe5`](https://github.com/NixOS/nixpkgs/commit/4c345f2aeea660b39c056e60ba79b08c918eefe5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c345f2aeea660b39c056e60ba79b08c918eefe5..pull/544305/head))
+Merge: [`5e51954da53268bba6cadb58283b9e6d3adbe9b1`](https://github.com/NixOS/nixpkgs/commit/5e51954da53268bba6cadb58283b9e6d3adbe9b1)
+
+Triggered by @puiyq (96353706)
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/29857566938/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
