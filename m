@@ -1,15 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.28.0 -> 29.34.0
-Date: Tue, 21 Jul 2026 15:27:20 +0000
-Message-ID: <544100.merged.1784647640@nixpkgs.nixlore.dev>
-In-Reply-To: <544100@nixpkgs.nixlore.dev>
-References: <544100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tine: init at 0.6.2
+Date: Tue, 21 Jul 2026 15:31:37 +0000
+Message-ID: <544077.rc3623475917@nixpkgs.nixlore.dev>
+In-Reply-To: <544077.patch.a8add3580ccd@nixpkgs.nixlore.dev>
+References: <544077@nixpkgs.nixlore.dev> <544077.patch.a8add3580ccd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544077#discussion_r3623475917
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60159a3b998dd76a48b78a415aea90d7ce41cd18.
+> diff --git a/pkgs/by-name/ti/tine/package.nix b/pkgs/by-name/ti/tine/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  pkg-config,
+> +  webkitgtk_4_1,
+> +  wrapGAppsHook4,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "tine";
+> +  version = "0.6.2";
+
+```suggestion
+  version = "0.6.2";
+  
+  __structuredAttrs = true;
+```
+We try to set this on all new (and most old) packages.
