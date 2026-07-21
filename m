@@ -1,51 +1,51 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetube: 0.25.0 -> 0.25.1
-Date: Tue, 21 Jul 2026 06:38:41 +0000
-Message-ID: <544080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.25.0 -> 0.25.1
+Date: Tue, 21 Jul 2026 06:38:42 +0000
+Message-ID: <544080.patch.4888a1d66d05@nixpkgs.nixlore.dev>
+In-Reply-To: <544080@nixpkgs.nixlore.dev>
+References: <544080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544080/commits/4888a1d66d05b891d4d7e0bf69c9e70ed3c57a42
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.1-beta
-Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.25.0-beta...v0.25.1-beta
-
-This should fix darwin codesigning.
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.1-beta
+Diff:
+https://github.com/FreeTubeApp/FreeTube/compare/v0.25.0-beta...v0.25.1-beta
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544080
-base-commit: 2dfcc495414d8572005be944db6d73724dcad6ff
+ pkgs/by-name/fr/freetube/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index efe62d5ca082..ed4e7f35e84e 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.25.0";
++  version = "0.25.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-oXa+3BXLVDTaLUzt0imgTtZ4/NywibFzul/y0wymnWk=";
++    hash = "sha256-CQiwAoOJoAZpcDIwqcOfUAvJHLWTdj8fIInlR3qyjg8=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -57,7 +57,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-xHlxmeMtMd9/ImheeMH1K22MC0zmIzzgAHXzK+tLnQc=";
++    hash = "sha256-NWCgUjBuSeEl65mmAeJzOyIxCi2ha0Nr5qjOQq+CtMQ=";
+   };
+ 
+   nativeBuildInputs = [
