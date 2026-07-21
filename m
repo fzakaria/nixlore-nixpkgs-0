@@ -1,33 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zizmor: 1.26.1 -> 1.27.0
-Date: Tue, 21 Jul 2026 08:14:14 +0000
-Message-ID: <543989.r4742579900@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 08:19:42 +0000
+Message-ID: <543989.merged.1784621982@nixpkgs.nixlore.dev>
 In-Reply-To: <543989@nixpkgs.nixlore.dev>
 References: <543989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543989#pullrequestreview-4742579900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543989
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, tests show no issues.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543989`
-Commit: `8a3f38adfad7756ba185e442b1be8e354f16ed0e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zizmor
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as cef4676620c56970b253c6baf7229948c38ec226.
