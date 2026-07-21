@@ -1,136 +1,53 @@
-From: "Ali Heydari" <aliheidary1381@gmail.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkward: init at 0.8.3
-Date: Tue, 21 Jul 2026 01:33:45 +0000
-Message-ID: <544035.patch.89865e0e3111@nixpkgs.nixlore.dev>
-In-Reply-To: <544035@nixpkgs.nixlore.dev>
-References: <544035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] lemmy: 0.19.18 -> 0.19.19, use pnpm_11
+Date: Tue, 21 Jul 2026 01:33:51 +0000
+Message-ID: <544036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544035/commits/89865e0e311194a442221d528d79a63b6a62463a
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544036
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rk/rkward/package.nix | 111 +++++++++++++++++++++++++++++
- 1 file changed, 111 insertions(+)
- create mode 100644 pkgs/by-name/rk/rkward/package.nix
+Manual backport of https://github.com/NixOS/nixpkgs/pull/531402 + https://github.com/NixOS/nixpkgs/pull/535914.
 
-diff --git a/pkgs/by-name/rk/rkward/package.nix b/pkgs/by-name/rk/rkward/package.nix
-new file mode 100644
-index 000000000000..4523a219b95f
---- /dev/null
-+++ b/pkgs/by-name/rk/rkward/package.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  cmake,
-+  pkg-config,
-+  gettext,
-+  rWrapper,
-+  rPackages,
-+  pandoc,
-+  kdePackages,
-+  qt6,
-+  kdsingleapplication,
-+  shared-mime-info,
-+  rEnv ? rWrapper.override {
-+    packages = with rPackages; [
-+      R2HTML
-+      rmarkdown
-+    ];
-+  },
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rkward";
-+  version = "0.8.3";
-+
-+  src = fetchurl {
-+    url = "mirror://kde/stable/rkward/${finalAttrs.version}/rkward-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-QNKmtt3HfLImzNlwNzUCNcoS06Qi8xsfmuPAG+Qn9eU=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    shared-mime-info
-+    kdePackages.extra-cmake-modules
-+    gettext
-+    kdePackages.kdoctools
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    rEnv
-+    kdePackages.qtbase
-+    kdePackages.qtdeclarative
-+    kdePackages.qtwebengine
-+    kdePackages.qtwebview
-+    kdePackages.qtsvg
-+    kdePackages.breeze-icons
-+    kdePackages.karchive
-+    kdePackages.kcompletion
-+    kdePackages.kconfig
-+    kdePackages.kconfigwidgets
-+    kdePackages.kcoreaddons
-+    kdePackages.kcrash
-+    kdePackages.ki18n
-+    kdePackages.kio
-+    kdePackages.kjobwidgets
-+    kdePackages.knotifications
-+    kdePackages.kparts
-+    kdePackages.kservice
-+    kdePackages.ktexteditor
-+    kdePackages.kwidgetsaddons
-+    kdePackages.kwindowsystem
-+    kdePackages.kxmlgui
-+    kdsingleapplication
-+  ];
-+
-+  cmakeFlags = [
-+    "-DDLOPEN_RLIB=OFF"
-+    "-DR_EXECUTABLE=${lib.getExe rEnv}"
-+  ];
-+
-+  qtWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    "${lib.makeBinPath [ pandoc ]}"
-+    # Also missing KBibTeX as runtime dep, but it's deprecated in NixOS
-+  ];
-+
-+  meta = {
-+    description = "Easily extensible and easy-to-use IDE/GUI for R";
-+    longDescription = ''
-+      RKWard aims to become an easy to use, transparent frontend to R,
-+      a powerful system for statistical computation and graphics.
-+      Besides a convenient GUI for the most important statistical functions,
-+      future versions will also provide seamless integration with an office-suite.
-+    '';
-+    homepage = "https://rkward.kde.org/";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        gpl2Plus
-+        (AND [
-+          gpl2Plus
-+          lgpl21Plus
-+          mit
-+          bsd3
-+          cc0
-+          fdl12Plus
-+        ])
-+      ];
-+    maintainers = with lib.maintainers; [ aliheidary1381 ];
-+    mainProgram = "rkward";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544036
+base-commit: 77d62ab821b6a3c9d67a6a8d7dead2a4feddde2e
