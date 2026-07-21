@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kopatz" <7265381+Kropatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/syncthing: fix unix socket curl address
-Date: Tue, 21 Jul 2026 04:43:05 +0000
-Message-ID: <544067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: fix unix socket curl address
+Date: Tue, 21 Jul 2026 04:43:06 +0000
+Message-ID: <544067.patch.8ab3a0801ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <544067@nixpkgs.nixlore.dev>
+References: <544067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544067/commits/8ab3a0801ef34bcac5a643e8bb02b033cc321680
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540735.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cf6ae51a0fbc8d7eed994a192b1fed9bcf1e16b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544067
-base-commit: 40d5bb52a3ff4f3b522f6f297a5f7c1b37b20d0c
+ nixos/modules/services/networking/syncthing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index dc338f783858..6d9bb7fa71cb 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -27,10 +27,10 @@ let
+     if
+       isUnixGui
+     # if cfg.guiAddress is a unix socket, tell curl explicitly about it
+-    # note that the dot in front of `${path}` is the hostname, which is
++    # note that the syncthing.local in front of `${path}` is the hostname, which is
+     # required.
+     then
+-      "--unix-socket ${lib.strings.removePrefix "unix://" cfg.guiAddress} http://.${path}"
++      "--unix-socket ${lib.strings.removePrefix "unix://" cfg.guiAddress} http://syncthing.local${path}"
+     # no adjustments are needed if cfg.guiAddress is a network address
+     else
+       "${cfg.guiAddress}${path}";
