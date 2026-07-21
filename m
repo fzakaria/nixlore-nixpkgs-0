@@ -1,17 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.7.5 -> 2026.7.10
-Date: Tue, 21 Jul 2026 07:33:07 +0000
-Message-ID: <543969.r4742288939@nixpkgs.nixlore.dev>
-In-Reply-To: <543969@nixpkgs.nixlore.dev>
-References: <543969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenroom: enable tests
+Date: Tue, 21 Jul 2026 07:34:05 +0000
+Message-ID: <543911.r4742295406@nixpkgs.nixlore.dev>
+In-Reply-To: <543911@nixpkgs.nixlore.dev>
+References: <543911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543969#pullrequestreview-4742288939
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543911#pullrequestreview-4742295406
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Looks good. Thanks.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
