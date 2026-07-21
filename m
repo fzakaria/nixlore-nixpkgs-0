@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] houdini: update link to download requireFile
-Date: Mon, 20 Jul 2026 14:13:43 +0000
-Message-ID: <519775.c5023228710@nixpkgs.nixlore.dev>
-In-Reply-To: <519775@nixpkgs.nixlore.dev>
-References: <519775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] future-cursors: init
+Date: Tue, 21 Jul 2026 15:14:57 +0000
+Message-ID: <519926.c5035770773@nixpkgs.nixlore.dev>
+In-Reply-To: <519926@nixpkgs.nixlore.dev>
+References: <519926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519775#issuecomment-5023228710
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519926#issuecomment-5035770773
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Please check the CI results to see what needs to be fixed.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3168
+- commits need to be squashed
+- `nixfmt` must be run on the package file
+- `__structuredAttrs = true;` and `strictDeps = true;` need to be added to the package
