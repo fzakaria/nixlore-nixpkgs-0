@@ -1,83 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CrewAI < 1.15.1 SSRF Filter Bypass via HTTP Redirect in Scrape Tools
-Date: Tue, 21 Jul 2026 11:25:25 +0000
-Message-ID: <544158@nixpkgs.nixlore.dev>
+Subject: Soup Sieve: Memory Exhaustion via Large Comma-Separated Selector Lists in soupsieve
+Date: Tue, 21 Jul 2026 11:25:27 +0000
+Message-ID: <544159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544159
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2202)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2203)
 
-## [CVE-2026-62240](https://nvd.nist.gov/vuln/detail/CVE-2026-62240)
+## [CVE-2026-49476](https://nvd.nist.gov/vuln/detail/CVE-2026-49476)
 
-**8.3 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**CrewAI < 1.15.1 SSRF Filter Bypass via HTTP Redirect in Scrape Tools**
-CrewAI before 1.15.1 contains a server-side request forgery vulnerability in the validate_url function that performs one-shot DNS resolution and blocklist checks before returning the original URL unchanged. Attackers can bypass the security filter by supplying URLs that redirect to internal addresses or use DNS rebinding techniques to access internal services and cloud metadata endpoints.
+**Soup Sieve: Memory Exhaustion via Large Comma-Separated Selector Lists in soupsieve**
+Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 2.8.4, the CSS selector parser in soupsieve allocates unbounded memory when compiling large comma-separated selector lists, allowing an attacker who can supply a crafted selector string to soupsieve.compile() or Beautiful Soup .select() / .select_one() to allocate hundreds of megabytes of heap memory from a relatively small input and cause denial of service. This issue is fixed in version 2.8.4.
 
 ### References
 
-- [Release Notes](https://github.com/crewAIInc/crewAI/releases/tag/1.15.1) (`release-notes`)
-- [Researcher Disclosure](https://github.com/crewAIInc/crewAI/issues/6520) (`technical-description`, `exploit`)
-- [Pull Request](https://github.com/crewAIInc/crewAI/pull/6331) (`issue-tracking`)
-- [Patch Commit](https://github.com/crewAIInc/crewAI/commit/5d4851eac797cafc45b726f65747fe2c9520fc42) (`patch`)
-- https://www.vulncheck.com/advisories/crewai-ssrf-filter-bypass-via-http-redirect-in-scrape-tools (`third-party-advisory`)
+- [https://github.com/facelessuser/soupsieve/security/advisories/GHSA-2wc2-fm75-p42x](https://github.com/facelessuser/soupsieve/security/advisories/GHSA-2wc2-fm75-p42x) (`x_refsource_CONFIRM`)
+- [https://github.com/facelessuser/soupsieve/commit/28108ab805818c832d9568142a99844fd95a0d39](https://github.com/facelessuser/soupsieve/commit/28108ab805818c832d9568142a99844fd95a0d39) (`x_refsource_MISC`)
+- [https://github.com/facelessuser/soupsieve/releases/tag/2.8.4](https://github.com/facelessuser/soupsieve/releases/tag/2.8.4) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+crewai+in%3Atitle+-%3E+in%3Atitle))
-  - 1.14.4@nixos-26.05
-  - 1.14.4@nixos-unstable
-- `pkgsRocm.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.crewai+in%3Atitle+-%3E+in%3Atitle))
-  - 1.14.4@nixos-26.05
-  - 1.14.4@nixos-unstable
-- `python313Packages.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.crewai+in%3Atitle+-%3E+in%3Atitle))
-  - 1.14.4@nixos-26.05
-  - 1.14.4@nixos-unstable
-- `python314Packages.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.crewai+in%3Atitle+-%3E+in%3Atitle))
-  - 1.14.4@nixos-26.05
-  - 1.14.4@nixos-unstable
-- `pkgsRocm.python3Packages.crewai` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.crewai+in%3Atitle+-%3E+in%3Atitle))
-  - 1.14.4@nixos-26.05
-  - 1.14.4@nixos-unstable
-Affected package maintainers: cc @liberodark
+- `python313Packages.soupsieve` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.soupsieve+in%3Atitle+-%3E+in%3Atitle))
+  - 2.8.3@nixos-26.05
+  - 2.8.3@nixos-unstable
+- `python314Packages.soupsieve` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.soupsieve+in%3Atitle+-%3E+in%3Atitle))
+  - 2.8.3@nixos-26.05
+  - 2.8.3@nixos-unstable
 
 # Next steps
 
@@ -85,4 +57,4 @@ Affected package maintainers: cc @liberodark
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544158
+GitHub: https://github.com/NixOS/nixpkgs/issues/544159
