@@ -1,47 +1,31 @@
-From: "Edoardo Piscitelli" <haxagd@gmail.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] throttled: update to latest upstream
-Date: Tue, 21 Jul 2026 22:52:02 +0000
-Message-ID: <544364.patch.730185276dde@nixpkgs.nixlore.dev>
-In-Reply-To: <544364@nixpkgs.nixlore.dev>
-References: <544364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.22.0 -> 0.22.1
+Date: Tue, 21 Jul 2026 22:54:44 +0000
+Message-ID: <544339.c5039902394@nixpkgs.nixlore.dev>
+In-Reply-To: <544339@nixpkgs.nixlore.dev>
+References: <544339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544364/commits/730185276dde2edc821989cab5211c4679776c83
-X-GitHub-Login: crispdark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544339#issuecomment-5039902394
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/throttled/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/throttled/package.nix b/pkgs/by-name/th/throttled/package.nix
-index 4d8736e28d0c..8473e2027248 100644
---- a/pkgs/by-name/th/throttled/package.nix
-+++ b/pkgs/by-name/th/throttled/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "throttled";
--  version = "0.11";
-+  version = "unstable-2026-07-22";
- 
-   src = fetchFromGitHub {
-     owner = "erpalma";
-     repo = "throttled";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-+3ktDkr5hvOfHcch4+mjgJqcuw24UgWTkJqTyDQumyk=";
-+    rev = "c8ec0470697b81426a6e96f15e0c55d5757afcc8";
-+    hash = "sha256-Kku6AtwNzyp99GD3PyGhNATPp0tNuQ+lPoTrf/B0gBg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pythonPath = with python3Packages; [
-     configparser
-     dbus-python
-+    dbus-next
-     pygobject3
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544339 --additional-package nixosTests.gotosocial`
+Commit: `dc5da543ffac41127079a7a25f6fe01e7df1c80b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gotosocial
+
+  :white_check_mark: 1 package built:
+
+- gotosocial
