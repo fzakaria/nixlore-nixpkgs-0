@@ -1,41 +1,41 @@
-From: "Ali Heydari" <aliheidary1381@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patool: refactor
-Date: Tue, 21 Jul 2026 01:35:05 +0000
-Message-ID: <544037.patch.bd8965bbb2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <544037@nixpkgs.nixlore.dev>
-References: <544037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ramalama: wrap all deps when withPodman==false, except podman
+Date: Tue, 21 Jul 2026 01:37:09 +0000
+Message-ID: <544030.c5029220152@nixpkgs.nixlore.dev>
+In-Reply-To: <544030@nixpkgs.nixlore.dev>
+References: <544030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544037/commits/bd8965bbb2f9ff92fa6077f2a8c78498e1936d10
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544030#issuecomment-5029220152
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/patool/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
-index 72015ea22c5d..530bcae60427 100644
---- a/pkgs/development/python-modules/patool/default.nix
-+++ b/pkgs/development/python-modules/patool/default.nix
-@@ -77,6 +77,18 @@ buildPythonPackage rec {
-     "test_7z_file"
-     "test_7za_file"
-     "test_p7azip"
-+    "test_py_tarfile_bz2"
-+    "test_py_tarfile_bz2_file"
-+    "test_tar_bz2"
-+    "test_tar_bz2_file"
-+    "test_tar_lzip"
-+    "test_tar_lzma"
-+    "test_tar_xz"
-+    "test_tar_xz_file"
-+    "test_tar_lzma"
-+    "test_tar_xz"
-+    "test_mime_file"
-+    "test_mime_file_bzip"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_ar" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544030`
+Commit: `ff3574c816eefa896d6fd9172243771d21f38da5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ramalama
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ramalama
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ramalama
