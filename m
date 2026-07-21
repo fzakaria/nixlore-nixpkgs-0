@@ -1,74 +1,30 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Revert "python3Packages.pygraphviz: unbreak on Darwin"
-Date: Tue, 21 Jul 2026 23:00:53 +0000
-Message-ID: <544366.patch.f81eb0b260fd@nixpkgs.nixlore.dev>
-In-Reply-To: <544366@nixpkgs.nixlore.dev>
-References: <544366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] teleport_18: 18.9.2 -> 18.10.0; teleport_17: 17.7.25 -> 17.7.26
+Date: Tue, 21 Jul 2026 23:02:48 +0000
+Message-ID: <544290.c5039952483@nixpkgs.nixlore.dev>
+In-Reply-To: <544290@nixpkgs.nixlore.dev>
+References: <544290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544366/commits/f81eb0b260fd873750cb2e2e5523c9c2126c6a9c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544290#issuecomment-5039952483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5cefe928eef1f37ea02cd31a03bf313853ef10a3.
----
- .../python-modules/pygraphviz/default.nix           | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+@JuliusFreudenberger wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pygraphviz/default.nix b/pkgs/development/python-modules/pygraphviz/default.nix
-index e32c63e89ef4..c6b365bf23f1 100644
---- a/pkgs/development/python-modules/pygraphviz/default.nix
-+++ b/pkgs/development/python-modules/pygraphviz/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   replaceVars,
--  stdenv,
-   graphviz,
-   coreutils,
-   pkg-config,
-@@ -12,10 +11,6 @@
-   pytest,
- }:
- 
--let
--  # TODO: remove once #540793 makes it to master
--  graphviz' = graphviz.override { withQuartz = stdenv.hostPlatform.isDarwin; };
--in
- buildPythonPackage (finalAttrs: {
-   pname = "pygraphviz";
-   version = "2.0";
-@@ -32,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     # pygraphviz depends on graphviz executables and wc being in PATH
-     (replaceVars ./path.patch {
-       path = lib.makeBinPath [
--        graphviz'
-+        graphviz
-         coreutils
-       ];
-     })
-@@ -43,19 +38,19 @@ buildPythonPackage (finalAttrs: {
-       --replace-fail ', "swig>4.1.0"' ""
-   '';
- 
--  env.GRAPHVIZ_PREFIX = graphviz';
-+  env.GRAPHVIZ_PREFIX = graphviz;
- 
-   build-system = [
-     setuptools
-   ];
- 
-   nativeBuildInputs = [
--    graphviz' # for dot
-+    graphviz # for dot
-     pkg-config
-     swig
-   ];
- 
--  buildInputs = [ graphviz' ];
-+  buildInputs = [ graphviz ];
- 
-   nativeCheckInputs = [ pytest ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JuliusFreudenberger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JuliusFreudenberger is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
