@@ -1,19 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] [Backport release-26.05] telegram-desktop (and forks): 6.8.1 -> 7.1.5
-Date: Tue, 21 Jul 2026 19:32:23 +0000
-Message-ID: <543925.c5038229670@nixpkgs.nixlore.dev>
-In-Reply-To: <543925@nixpkgs.nixlore.dev>
-References: <543925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-runner-exec: drop
+Date: Tue, 21 Jul 2026 19:32:55 +0000
+Message-ID: <543796.c5038234366@nixpkgs.nixlore.dev>
+In-Reply-To: <543796@nixpkgs.nixlore.dev>
+References: <543796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925#issuecomment-5038229670
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543796#issuecomment-5038234366
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like libdispatch is still used by these:
+> > Uhh, I shouldn't have put a release note, or should I?
+> 
+> Do you expect anyone to be still using it?
 
-```
-  ayugram-desktop-unwrapped> /build/source/Telegram/ThirdParty/dispatch/src/event/event_epoll.c:92:27: error: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Werror,-Wsign-conversion]
-```
+Not really, no.
