@@ -1,55 +1,81 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/misskey: map vhost via lib.mkDefault
-Date: Tue, 21 Jul 2026 21:34:46 +0000
-Message-ID: <544348.patch.fee7c1b66985@nixpkgs.nixlore.dev>
-In-Reply-To: <544348@nixpkgs.nixlore.dev>
-References: <544348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] plakar-plugin-gcs: init at 1.1.0
+Date: Tue, 21 Jul 2026 21:51:20 +0000
+Message-ID: <544227.c5039400760@nixpkgs.nixlore.dev>
+In-Reply-To: <544227@nixpkgs.nixlore.dev>
+References: <544227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544348/commits/fee7c1b66985c4738b6d6af1da3522ad1e01010e
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544227#issuecomment-5039400760
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/misskey.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/misskey.nix b/nixos/modules/services/web-apps/misskey.nix
-index e02e4106a5ad..e6cb0881eb48 100644
---- a/nixos/modules/services/web-apps/misskey.nix
-+++ b/nixos/modules/services/web-apps/misskey.nix
-@@ -388,9 +388,9 @@ in
-     services.caddy = lib.mkIf (cfg.reverseProxy.enable && cfg.reverseProxy.webserver ? caddy) {
-       enable = true;
-       virtualHosts.${cfg.settings.url} = lib.mkMerge [
--        cfg.reverseProxy.webserver.caddy
-+        (lib.mapAttrsRecursive (_: lib.mkDefault) cfg.reverseProxy.webserver.caddy)
-         {
--          hostName = lib.mkDefault cfg.settings.url;
-+          hostName = lib.mkForce cfg.settings.url;
-           extraConfig = ''
-             reverse_proxy localhost:${toString cfg.settings.port}
-           '';
-@@ -401,15 +401,15 @@ in
-     services.nginx = lib.mkIf (cfg.reverseProxy.enable && cfg.reverseProxy.webserver ? nginx) {
-       enable = true;
-       virtualHosts.${cfg.reverseProxy.host} = lib.mkMerge [
--        cfg.reverseProxy.webserver.nginx
-+        (lib.mapAttrsRecursive (_: lib.mkDefault) cfg.reverseProxy.webserver.nginx)
-         {
-           locations."/" = {
--            proxyPass = lib.mkDefault "http://localhost:${toString cfg.settings.port}";
--            proxyWebsockets = lib.mkDefault true;
--            recommendedProxySettings = lib.mkDefault true;
-+            proxyPass = "http://localhost:${toString cfg.settings.port}";
-+            proxyWebsockets = true;
-+            recommendedProxySettings = true;
-           };
-         }
--        (lib.mkIf (cfg.reverseProxy.ssl != null) { forceSSL = lib.mkDefault cfg.reverseProxy.ssl; })
-+        (lib.mkIf (cfg.reverseProxy.ssl != null) { forceSSL = cfg.reverseProxy.ssl; })
-       ];
-     };
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544227`
+Commit: [`67b215ee81d569e861bba16198aac0aa6a1cb9e9`](https://github.com/NixOS/nixpkgs/commit/67b215ee81d569e861bba16198aac0aa6a1cb9e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67b215ee81d569e861bba16198aac0aa6a1cb9e9..pull/544227/head))
+Merge: [`c8fd6bfcd4657c9b16c6f9cc8104cd54bc9e4e20`](https://github.com/NixOS/nixpkgs/commit/c8fd6bfcd4657c9b16c6f9cc8104cd54bc9e4e20)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29870179432/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- plakar-plugin-etcd
+- plakar-plugin-ftp
+- plakar-plugin-gcs
+- plakar-plugin-imap
+- plakar-plugin-k8s
+- plakar-plugin-nfs
+- plakar-plugin-proxmox
+- plakar-plugin-rclone
+- plakar-plugin-s3
+- plakar-plugin-sftp
+- plakar-plugin-smb
+- plakar-plugin-sqlite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- plakar-plugin-etcd
+- plakar-plugin-ftp
+- plakar-plugin-gcs
+- plakar-plugin-imap
+- plakar-plugin-k8s
+- plakar-plugin-nfs
+- plakar-plugin-proxmox
+- plakar-plugin-rclone
+- plakar-plugin-s3
+- plakar-plugin-sftp
+- plakar-plugin-smb
+- plakar-plugin-sqlite
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- plakar-plugin-etcd
+- plakar-plugin-ftp
+- plakar-plugin-gcs
+- plakar-plugin-imap
+- plakar-plugin-k8s
+- plakar-plugin-nfs
+- plakar-plugin-proxmox
+- plakar-plugin-rclone
+- plakar-plugin-s3
+- plakar-plugin-sftp
+- plakar-plugin-smb
+- plakar-plugin-sqlite
