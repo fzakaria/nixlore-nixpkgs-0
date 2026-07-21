@@ -1,19 +1,28 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: enable assembly for aarch64-darwin
-Date: Mon, 20 Jul 2026 21:34:46 +0000
-Message-ID: <521132.r4739171200@nixpkgs.nixlore.dev>
-In-Reply-To: <521132@nixpkgs.nixlore.dev>
-References: <521132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerion: init at 0.3.2
+Date: Tue, 21 Jul 2026 08:49:19 +0000
+Message-ID: <521267.c5031965222@nixpkgs.nixlore.dev>
+In-Reply-To: <521267@nixpkgs.nixlore.dev>
+References: <521267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521132#pullrequestreview-4739171200
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521267#issuecomment-5031965222
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-This looks fine.  What you got lines up pretty well with GMP's published benchmark results (found [here](https://gmplib.org/gmpbench)).  Since the issue with the X18 register has been addressed, there's no *obvious* reason why Mx processors should be treated any differently now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Command: `nixpkgs-review pr 521267`
+Commit: `6f542178213c3834d589f6493e718d37d55dcf24`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- aerion
+- aerion-creds
