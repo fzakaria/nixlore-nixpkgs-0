@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.talib: fix build
-Date: Tue, 21 Jul 2026 23:42:19 +0000
-Message-ID: <543630.c5040190841@nixpkgs.nixlore.dev>
-In-Reply-To: <543630@nixpkgs.nixlore.dev>
-References: <543630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vegafusion: patch failing tests
+Date: Tue, 21 Jul 2026 23:44:17 +0000
+Message-ID: <543893.merged.1784677457@nixpkgs.nixlore.dev>
+In-Reply-To: <543893@nixpkgs.nixlore.dev>
+References: <543893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543630#issuecomment-5040190841
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543893
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are conflicts, can you rebase?
+Merged into master as f409ff181e62784069b605507f9f6c9fbec0a822.
