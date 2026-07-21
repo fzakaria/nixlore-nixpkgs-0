@@ -1,19 +1,15 @@
-From: "asimpson" <asimpson@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcx: 0.4.4 -> 0.5.0
-Date: Tue, 21 Jul 2026 23:53:35 +0000
-Message-ID: <544195.r4749875772@nixpkgs.nixlore.dev>
-In-Reply-To: <544195@nixpkgs.nixlore.dev>
-References: <544195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] practrand: init at 0.96
+Date: Tue, 21 Jul 2026 23:55:37 +0000
+Message-ID: <544318.r4749884108@nixpkgs.nixlore.dev>
+In-Reply-To: <544318@nixpkgs.nixlore.dev>
+References: <544318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544195#pullrequestreview-4749875772
-X-GitHub-Login: asimpson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544318#pullrequestreview-4749884108
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks 🏆
-
-Reviewed-by: asimpson <asimpson@users.noreply.github.com>
+Thanks for making your first contribution to Nixpkgs!  One small thing is that the final executables are named in a pretty generic way.  It might not be a bad idea to prefix them with `PractRand-` to avoid any confusion (`pkgs.topcom` does something similar).  For example, `pkgs.rng-tools` provides a program called `rngtest`, which isn't the same as the one here, but is close enough that it might cause a mixup.  That's kind of a nitpick, though.
