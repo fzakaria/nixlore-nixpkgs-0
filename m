@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
-Date: Tue, 21 Jul 2026 03:46:12 +0000
-Message-ID: <543470.c5029923584@nixpkgs.nixlore.dev>
-In-Reply-To: <543470@nixpkgs.nixlore.dev>
-References: <543470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: add Diagramming app and update apps
+Date: Tue, 21 Jul 2026 04:48:44 +0000
+Message-ID: <543260.c5030267884@nixpkgs.nixlore.dev>
+In-Reply-To: <543260@nixpkgs.nixlore.dev>
+References: <543260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543470#issuecomment-5029923584
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543260#issuecomment-5030267884
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm curious of why not just use the generic electron version instead of specifying it, Electron rarely introduces breaking changes and it would prevent updating this package ever so often. I don't see the harm of vesktop being in a newer electron version than upstream :p
+I'm not sure if there is a formal or informal policy about this, but since this is your first PR for Nextcloud that I'm aware of I would ask you to please not add yourself to the list of maintainers. We can still do that later, if you help on a regular basis.
