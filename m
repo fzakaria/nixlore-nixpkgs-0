@@ -1,25 +1,33 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.41.0-unstable-2026-07-06 -> 0.44.0
-Date: Tue, 21 Jul 2026 12:16:17 +0000
-Message-ID: <544140.r4744422642@nixpkgs.nixlore.dev>
-In-Reply-To: <544140@nixpkgs.nixlore.dev>
-References: <544140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 16.0.0 -> 16.0.1
+Date: Tue, 21 Jul 2026 12:19:28 +0000
+Message-ID: <544199.c5033889939@nixpkgs.nixlore.dev>
+In-Reply-To: <544199@nixpkgs.nixlore.dev>
+References: <544199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544140#pullrequestreview-4744422642
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544199#issuecomment-5033889939
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-builds on all 3 systems.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544199 --additional-package nixosTests.forgejo`
+Commit: `fb4c98518c2db17ea0898ee2ab20cff9cfee73bb`
 
 ---
+### `x86_64-linux`
 
-> emacsPackages.ghostel: 0.41.0-UNSTABLE-2026-07-06 -> 0.44.0
+  :white_check_mark: 3 tests built:
 
-Why use uppercase unstable here?
+- nixosTests.forgejo.mysql
+- nixosTests.forgejo.postgres
+- nixosTests.forgejo.sqlite3
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- forgejo
