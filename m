@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.61
-Date: Tue, 21 Jul 2026 12:09:02 +0000
-Message-ID: <543950.c5033770974@nixpkgs.nixlore.dev>
-In-Reply-To: <543950@nixpkgs.nixlore.dev>
-References: <543950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sqlalchemy_1_3: drop
+Date: Tue, 21 Jul 2026 12:14:02 +0000
+Message-ID: <543999.merged.1784636042@nixpkgs.nixlore.dev>
+In-Reply-To: <543999@nixpkgs.nixlore.dev>
+References: <543999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543950#issuecomment-5033770974
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543999
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544201
+Merged into master as 1066fedd30d3037f66ee268c84e058104186c672.
