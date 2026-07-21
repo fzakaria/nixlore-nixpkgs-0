@@ -1,21 +1,27 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.81.0 -> 0.86.0
-Date: Tue, 21 Jul 2026 15:01:30 +0000
-Message-ID: <543913.r4746014107@nixpkgs.nixlore.dev>
-In-Reply-To: <543913@nixpkgs.nixlore.dev>
-References: <543913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Date: Tue, 21 Jul 2026 15:04:09 +0000
+Message-ID: <543561.rc3623272188@nixpkgs.nixlore.dev>
+In-Reply-To: <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
+References: <543561@nixpkgs.nixlore.dev> <543561.patch.4e626fe7e5fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543913#pullrequestreview-4746014107
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561#discussion_r3623272188
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+> @@ -2,25 +2,13 @@
+> [...]
+> -  "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
+>    "pop-shell@system76.com" = callPackage ./pop-shell { };
+> -  "sound-output-device-chooser@kgshank.net" = callPackage ./sound-output-device-chooser { };
+>    "systemd-manager@hardpixel.eu" = callPackage ./systemd-manager { };
+> -  "taskwhisperer-extension@infinicode.de" = callPackage ./taskwhisperer { };
+> -  "tilingnome@rliang.github.com" = callPackage ./tilingnome { };
+> -  "TopIcons@phocean.net" = callPackage ./topicons-plus { };
+> -  # Can be removed when https://github.com/hardpixel/unite-shell/issues/353 resolved
 
-LGTM
-
-we really need to implement bump script or what it was called for crush
-
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+This comment is still relevant?
