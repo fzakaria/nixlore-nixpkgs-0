@@ -1,104 +1,44 @@
-From: "Ali Heydari" <aliheidary1381@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varia: 2025.10.14-1 -> 2026.3.27
-Date: Tue, 21 Jul 2026 01:26:16 +0000
-Message-ID: <544034.patch.f2363d3c3549@nixpkgs.nixlore.dev>
-In-Reply-To: <544034@nixpkgs.nixlore.dev>
-References: <544034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pdfding: fix build
+Date: Tue, 21 Jul 2026 01:26:31 +0000
+Message-ID: <543805.c5029156957@nixpkgs.nixlore.dev>
+In-Reply-To: <543805@nixpkgs.nixlore.dev>
+References: <543805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544034/commits/f2363d3c3549e3469e40115fe0b54765afbef679
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543805#issuecomment-5029156957
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/varia/package.nix | 36 +++++++++++++++++++++----------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/varia/package.nix b/pkgs/by-name/va/varia/package.nix
-index 582ed8c48934..0a4b3a1e56bb 100644
---- a/pkgs/by-name/va/varia/package.nix
-+++ b/pkgs/by-name/va/varia/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  makeWrapper,
-+  appstream,
-   aria2,
-   meson,
-   ninja,
-@@ -11,18 +13,19 @@
-   desktop-file-utils,
-   libadwaita,
-   ffmpeg,
-+  p7zip,
-+  deno,
- }:
--
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "varia";
--  version = "2025.10.14-1";
-+  version = "2026.3.27";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "giantpinkrobots";
-     repo = "varia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Spx9boNNeOXGr82uVKSpHCbimflKKjbjur+aKsNZFhY=";
-+    hash = "sha256-9BH9LL7eSGtjYJKveiJTuC/kWFGmEjNU4qy6JEGpG/4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,6 +35,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     gobject-introspection
-     wrapGAppsHook4
-     desktop-file-utils
-+    makeWrapper
-+    appstream
-   ];
- 
-   buildInputs = [
-@@ -43,23 +48,32 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     aria2p
-     yt-dlp
-     emoji-country-flag
-+    dbus-next
-   ];
- 
-   postInstall = ''
-     rm $out/bin/varia
--    mv $out/bin/varia-py.py $out/bin/varia
-   '';
- 
-   dontWrapGApps = true;
- 
--  # This replaces original varia wrapper
-   preFixup = ''
--    makeWrapperArgs+=(
--      "''${gappsWrapperArgs[@]}"
--      --add-flag "${lib.getExe aria2}"
--      --add-flag "${lib.getExe ffmpeg}"
--      --add-flag "NOSNAP"
--    )
-+    makeWrapper "$out/bin/varia-py.py" "$out/bin/varia" \
-+      ''${gappsWrapperArgs[@]} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          aria2
-+          ffmpeg
-+          p7zip
-+          deno
-+        ]
-+      } \
-+      --add-flags "${lib.getExe aria2}" \
-+      --add-flags "${lib.getExe ffmpeg}" \
-+      --add-flags "${lib.getExe p7zip}" \
-+      --add-flags "deno" \
-+      --add-flags "${lib.getExe deno}" \
-+      --add-flags "NOSNAP"
-   '';
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 543805`
+Commit: [`a5d3bb2ef7715c29dca6c8d135b8a3dbedcb6209`](https://github.com/NixOS/nixpkgs/commit/a5d3bb2ef7715c29dca6c8d135b8a3dbedcb6209) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5d3bb2ef7715c29dca6c8d135b8a3dbedcb6209..pull/543805/head))
+Merge: [`b5a6c0ead7a79cc1c428c1c7598419f20350d6a7`](https://github.com/NixOS/nixpkgs/commit/b5a6c0ead7a79cc1c428c1c7598419f20350d6a7)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/29792829633/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pdfding
