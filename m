@@ -1,77 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.lrgrep: init at 0.9
-Date: Tue, 21 Jul 2026 14:00:43 +0000
-Message-ID: <544232.patch.494d1760400f@nixpkgs.nixlore.dev>
-In-Reply-To: <544232@nixpkgs.nixlore.dev>
-References: <544232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiceberg: relax cachetools dependency
+Date: Tue, 21 Jul 2026 14:01:37 +0000
+Message-ID: <544231.r4745442926@nixpkgs.nixlore.dev>
+In-Reply-To: <544231@nixpkgs.nixlore.dev>
+References: <544231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544232/commits/494d1760400ff6acf18089f5362adc14cda8d945
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544231#pullrequestreview-4745442926
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37e7405d97d295f5f67c1d1c957ccb7d4e202b1e)
----
- .../ocaml-modules/lrgrep/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/lrgrep/default.nix
+## Pull request overview
 
-diff --git a/pkgs/development/ocaml-modules/lrgrep/default.nix b/pkgs/development/ocaml-modules/lrgrep/default.nix
-new file mode 100644
-index 000000000000..7a51a78d623f
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/lrgrep/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchurl,
-+  buildDunePackage,
-+  menhir,
-+  cmon,
-+  menhirLib,
-+  menhirSdk,
-+}:
-+
-+buildDunePackage (finalAttrs: {
-+  pname = "lrgrep";
-+  version = "0.9";
-+
-+  minimalOCamlVersion = "4.14";
-+
-+  src = fetchurl {
-+    url = "https://github.com/let-def/lrgrep/releases/download/v${finalAttrs.version}/lrgrep-${finalAttrs.version}.tbz";
-+    hash = "sha256-5T3hLkxcvmvKAGQ1kyZrT5+i4/ahOBle7/ekMp9cHHU=";
-+  };
-+
-+  nativeBuildInputs = [ menhir ];
-+
-+  propagatedBuildInputs = [
-+    cmon
-+    menhirLib
-+    menhirSdk
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    license = lib.licenses.isc;
-+    description = "Detailed error messages for Menhir-generated parsers";
-+    homepage = "https://github.com/let-def/lrgrep";
-+  };
-+})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index cd5d7b34f066..a2221f074e57 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1155,6 +1155,8 @@ let
- 
-         lreplay = callPackage ../development/ocaml-modules/lreplay { };
- 
-+        lrgrep = callPackage ../development/ocaml-modules/lrgrep { };
-+
-         lru = callPackage ../development/ocaml-modules/lru { };
- 
-         lsp = callPackage ../development/ocaml-modules/ocaml-lsp/lsp.nix { };
+Relaxes `pyiceberg`’s Python dependency constraints in nixpkgs so the package can build with nixpkgs’ newer `cachetools` release, until upstream resolves the overly strict pin (noted as fixed from `pyiceberg` v0.12).
+
+**Changes:**
+- Add `cachetools` to `pythonRelaxDeps` for `pyiceberg` to ignore the upstream `<7.0` constraint against nixpkgs’ `cachetools` 7.1.4.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
