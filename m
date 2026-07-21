@@ -1,43 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
-Date: Tue, 21 Jul 2026 07:18:53 +0000
-Message-ID: <524210.c5031204924@nixpkgs.nixlore.dev>
-In-Reply-To: <524210@nixpkgs.nixlore.dev>
-References: <524210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: Add missing dependencies for the old 2017 and 2018 releases of Unity
+Date: Tue, 21 Jul 2026 08:51:50 +0000
+Message-ID: <524422.c5031990076@nixpkgs.nixlore.dev>
+In-Reply-To: <524422@nixpkgs.nixlore.dev>
+References: <524422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524210#issuecomment-5031204924
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524422#issuecomment-5031990076
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Yeah i dont know honestly. Im not knowledgeable enough to know what is acceptable and what isnt, i dont know exactly where things should go, there doesnt seem to be a guide on this kind of thing anywhere i could find, and the person telling me this isnt acceptable in its current form is not responding. 
+So.. i dont know. And i dont think i have a way to know whats best here unless someone with some amount of authority guides me. 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+I also just disagree with the idea of leaving a package broken because of a policy so to say. The package exists, its not gone yet, it can be removed again if another way is found or its just time to remove it, and yet this package will instead just stay broken, and that is so non sensical to me. Not that my opinion has any weight here, but still. 
 
-Command: `nixpkgs-review pr 524210`
-Commit: [`886e007f97bcb84fe03f5abe9a2ef266c2dbb3b3`](https://github.com/NixOS/nixpkgs/commit/886e007f97bcb84fe03f5abe9a2ef266c2dbb3b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/886e007f97bcb84fe03f5abe9a2ef266c2dbb3b3..pull/524210/head))
-Merge: [`6cf0b56d4d43c201c8250f5847b791f2fc6e735e`](https://github.com/NixOS/nixpkgs/commit/6cf0b56d4d43c201c8250f5847b791f2fc6e735e)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/29808936906/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- shadps4
-- shadps4-qtlauncher
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Im stumped.
