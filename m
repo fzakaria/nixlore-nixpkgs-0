@@ -1,50 +1,38 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotosocial: 0.22.0 -> 0.22.1
-Date: Tue, 21 Jul 2026 20:47:46 +0000
-Message-ID: <544339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotosocial: 0.22.0 -> 0.22.1
+Date: Tue, 21 Jul 2026 20:47:47 +0000
+Message-ID: <544339.patch.dc5da543ffac@nixpkgs.nixlore.dev>
+In-Reply-To: <544339@nixpkgs.nixlore.dev>
+References: <544339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544339/commits/dc5da543ffac41127079a7a25f6fe01e7df1c80b
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.22.1
-Diff: https://codeberg.org/superseriousbusiness/gotosocial/compare/v0.22.0...v0.22.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544339
-base-commit: ad4b3fbc95b43d8912b7e34b75a14397c60f5044
+ pkgs/by-name/go/gotosocial/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
+index 779772adaa5a..e27130db606e 100644
+--- a/pkgs/by-name/go/gotosocial/package.nix
++++ b/pkgs/by-name/go/gotosocial/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ buildGo125Module (finalAttrs: {
+   pname = "gotosocial";
+-  version = "0.22.0";
++  version = "0.22.1";
+ 
+   src = fetchFromCodeberg {
+     owner = "superseriousbusiness";
+     repo = "gotosocial";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rslzi9WqPqN/wm9PN6SWdXtLdMRJJV6Hhb3whJ0RicU=";
++    hash = "sha256-fRMQISOYf0rGcnNBpdlDeYWO0vvVwW0UPXdeT1y0+Ec=";
+   };
+ 
+   vendorHash = null;
