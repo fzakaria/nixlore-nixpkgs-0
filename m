@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/40] home-assistant-custom-components.ecoflow_ble: 1.0.1 -> 1.0.2
-Date: Tue, 21 Jul 2026 19:09:45 +0000
-Message-ID: <544312.patch.70cc034bb0e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/40] home-assistant-custom-components.elegoo_printer: 2.10.2 -> 2.11.0
+Date: Tue, 21 Jul 2026 19:09:46 +0000
+Message-ID: <544312.patch.df1e86833db9@nixpkgs.nixlore.dev>
 In-Reply-To: <544312@nixpkgs.nixlore.dev>
 References: <544312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312/commits/70cc034bb0e7745594a5afe87ab752dca79d4733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312/commits/df1e86833db9f4f4b0c52fb5cdabb68263b60d62
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rabits/ha-ef-ble/compare/v1.0.1...v1.0.2
+Diff: https://github.com/danielcherubini/elegoo-homeassistant/compare/v2.10.2...v2.11.0
 
-Changelog: https://github.com/rabits/ha-ef-ble/releases/tag/v1.0.2
+Changelog: https://github.com/danielcherubini/elegoo-homeassistant/releases/tag/v2.11.0
 ---
- .../home-assistant/custom-components/ecoflow_ble/package.nix  | 4 ++--
+ .../custom-components/elegoo_printer/package.nix              | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
-index 7714ce87a959..47115b02edb4 100644
---- a/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
+index e39b8c68bccf..998fabdbe762 100644
+--- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
+@@ -19,13 +19,13 @@
  buildHomeAssistantComponent rec {
-   owner = "rabits";
-   domain = "ef_ble";
--  version = "1.0.1";
-+  version = "1.0.2";
+   owner = "danielcherubini";
+   domain = "elegoo_printer";
+-  version = "2.10.2";
++  version = "2.11.0";
  
    src = fetchFromGitHub {
-     owner = "rabits";
-     repo = "ha-ef-ble";
+     owner = "danielcherubini";
+     repo = "elegoo-homeassistant";
      tag = "v${version}";
--    hash = "sha256-LPu4Autma/1MOrfs6FG9cQZFL3kRofVPbScEEZjAi6w=";
-+    hash = "sha256-ZLJi+gQRAZFDqZT86ntxA2/mNiuLPRi4hr5mESxLSz0=";
+-    hash = "sha256-+bL43ACj/8dI7dNVNQ+3n2WvDaYhuh3tiwX98yXmTm4=";
++    hash = "sha256-UrmgWCY1U52LCt2O/HXOwbcIzTYX/TrnGxvW2S0iB7M=";
    };
  
    dependencies = [
