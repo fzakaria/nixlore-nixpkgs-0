@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-postfix-exporter: 0.20.0 -> 0.20.4
-Date: Tue, 21 Jul 2026 02:41:22 +0000
-Message-ID: <544051.patch.5be1379cfdb9@nixpkgs.nixlore.dev>
-In-Reply-To: <544051@nixpkgs.nixlore.dev>
-References: <544051@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.clipboard:_0-unstable-2026-07-14_?= =?utf-8?q?=E2=86=92_0-unstable-2026-07-19?=
+Date: Tue, 21 Jul 2026 02:43:54 +0000
+Message-ID: <543945.c5029601804@nixpkgs.nixlore.dev>
+In-Reply-To: <543945@nixpkgs.nixlore.dev>
+References: <543945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544051/commits/5be1379cfdb98d238983595efeba11078700daf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543945#issuecomment-5029601804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-postfix-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@XYenon wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix b/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix
-index cb70fb6958fe..4495b8c30878 100644
---- a/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-postfix-exporter/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "postfix_exporter";
--  version = "0.20.0";
-+  version = "0.20.4";
- 
-   src = fetchFromGitHub {
-     owner = "Hsn723";
-     repo = "postfix_exporter";
-     tag = "v${version}";
--    sha256 = "sha256-tW86lnSLQdyZwvRiqTU1oExZ/zDIrZUraeoAOjs35yY=";
-+    sha256 = "sha256-LCjTw5nL8xP6ODwVJxj4Zg99CiFvqbzjb931fmhtk0M=";
-   };
- 
--  vendorHash = "sha256-T8fTvrpBKm+wDqf+iBeBJh9H1HEebAf0lOnnuF0W5fI=";
-+  vendorHash = "sha256-6lqUygsV1pPGKN9SOZIouPVSZWuSOlPhqFbm16HfzGk=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
