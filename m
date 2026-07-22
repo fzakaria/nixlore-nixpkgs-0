@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: 0.15.0 -> 0.16.0
-Date: Wed, 22 Jul 2026 21:28:01 +0000
-Message-ID: <544662.merged.1784755681@nixpkgs.nixlore.dev>
-In-Reply-To: <544662@nixpkgs.nixlore.dev>
-References: <544662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] perlPackages.YAMLSyck: 1.45 -> 1.47
+Date: Wed, 22 Jul 2026 21:28:25 +0000
+Message-ID: <544663.merged.1784755705@nixpkgs.nixlore.dev>
+In-Reply-To: <544663@nixpkgs.nixlore.dev>
+References: <544663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544662
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544663
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d293b600a34d741b178a761f54812631cbcb6225.
+Merged into release-26.05 as 2b7a84e696b76759b60bea1eafd62fa34fb96a6e.
