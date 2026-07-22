@@ -1,48 +1,59 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libghostty-vt: 0.1.0-unstable-2026-05-03 -> 0.1.0-unstable-2026-07-20
-Date: Wed, 22 Jul 2026 05:00:16 +0000
-Message-ID: <544438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libghostty-vt: 0.1.0-unstable-2026-05-03 -> 0.1.0-unstable-2026-07-20
+Date: Wed, 22 Jul 2026 05:00:17 +0000
+Message-ID: <544438.patch.567bc19e1009@nixpkgs.nixlore.dev>
+In-Reply-To: <544438@nixpkgs.nixlore.dev>
+References: <544438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544438/commits/567bc19e1009cf1fa8457f1a966a316ff01c3fad
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544438
-base-commit: ca7a48bfdd1db4c07e15b40ac5b6014d44f580f7
+ pkgs/by-name/li/libghostty-vt/deps.nix    | 6 +++---
+ pkgs/by-name/li/libghostty-vt/package.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/libghostty-vt/deps.nix b/pkgs/by-name/li/libghostty-vt/deps.nix
+index d4bbdf97a44c..1229b3fe8d8c 100644
+--- a/pkgs/by-name/li/libghostty-vt/deps.nix
++++ b/pkgs/by-name/li/libghostty-vt/deps.nix
+@@ -192,11 +192,11 @@ linkFarm name [
+     };
+   }
+   {
+-    name = "N-V-__8AAL6FAwBDPampKgDjoxlJYDIn2jv0VaINS4W6CXJN";
++    name = "N-V-__8AALZGBAAS5NLVH-c8eC-6VtCdcH-9nUvVfUSkWS__";
+     path = fetchZigArtifact {
+       name = "iterm2_themes";
+-      url = "https://deps.files.ghostty.org/ghostty-themes-release-20260323-152405-a2c7b60.tgz";
+-      hash = "sha256-fWgXdUXh2/dNZqERzEu9hz4xyy4nl+GUjLMpUMrsRnA=";
++      url = "https://deps.files.ghostty.org/ghostty-themes-release-20260713-155359-c3968b3.tgz";
++      hash = "sha256-FLMES+9no8uDUjlzvRbTqg+wCW3dHg7Lo5FtFNbWfyA=";
+       unpack = false;
+     };
+   }
+diff --git a/pkgs/by-name/li/libghostty-vt/package.nix b/pkgs/by-name/li/libghostty-vt/package.nix
+index b6e629a50634..5132cad9839f 100644
+--- a/pkgs/by-name/li/libghostty-vt/package.nix
++++ b/pkgs/by-name/li/libghostty-vt/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libghostty-vt";
+-  version = "0.1.0-unstable-2026-05-03";
++  version = "0.1.0-unstable-2026-07-20";
+ 
+   src = fetchFromGitHub {
+     owner = "ghostty-org";
+     repo = "ghostty";
+-    rev = "1547dd667ab6d1f4ebcdc7282adc54c95752ee67";
+-    hash = "sha256-dZFc+8az7BUIs8+v45XqNnY5G6oXEwVfVVHZQuATSGQ=";
++    rev = "88b4cd047fa627cdca6781bc7e7dc8b75a2cecb9";
++    hash = "sha256-298x90knBUWX5GHGXh2SKsAKvStjU2ri9UgOGoF79/8=";
+   };
+ 
+   # Zig's build runner computes relative paths from `cwd` to the build directory.
