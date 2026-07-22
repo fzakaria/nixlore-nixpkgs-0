@@ -1,27 +1,17 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: drop gtk-engine-murrine
-Date: Wed, 22 Jul 2026 20:15:56 +0000
-Message-ID: <544668.c5051005186@nixpkgs.nixlore.dev>
-In-Reply-To: <544668@nixpkgs.nixlore.dev>
-References: <544668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-06-29 -> 0-unstable-2026-07-20
+Date: Wed, 22 Jul 2026 20:16:40 +0000
+Message-ID: <544666.r4758401354@nixpkgs.nixlore.dev>
+In-Reply-To: <544666@nixpkgs.nixlore.dev>
+References: <544666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544668#issuecomment-5051005186
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544666#pullrequestreview-4758401354
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544668`
-Commit: `10d5cd9553f644e5d08ac3681601ae4a42663003`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- juno-theme
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
