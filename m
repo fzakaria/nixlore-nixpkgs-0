@@ -1,30 +1,30 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: wrap with kubectl in PATH
-Date: Wed, 22 Jul 2026 17:33:04 +0000
-Message-ID: <543780.rc3632400695@nixpkgs.nixlore.dev>
-In-Reply-To: <543780.patch.ed261f75ee1c@nixpkgs.nixlore.dev>
-References: <543780@nixpkgs.nixlore.dev> <543780.patch.ed261f75ee1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 150.0.4078.65 -> 150.0.4078.83
+Date: Wed, 22 Jul 2026 17:39:50 +0000
+Message-ID: <543583.c5049435330@nixpkgs.nixlore.dev>
+In-Reply-To: <543583@nixpkgs.nixlore.dev>
+References: <543583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543780#discussion_r3632400695
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543583#issuecomment-5049435330
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
-> @@ -4,9 +4,11 @@
->    buildGoModule,
->    fetchFromGitHub,
->    installShellFiles,
-> +  makeWrapper,
->    testers,
->    nix-update-script,
->    k9s,
-> +  kubectl,
+@Daholli wants to merge this PR.
 
-what do you think about an `withKubectl ? true` gate for this?  For example to allow users that pin a kubectl to a fixed version?  Might be handled by `--suffix`, but for example `bilibili-tui` does this for `withMpv`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the master branch.
 
-https://github.com/NixOS/nixpkgs/blob/d4334910758429a4752d1bf638835a207844ed7e/pkgs/by-name/bi/bilibili-tui/package.nix#L14
-
-This one is purely optional, take it or leave it 😄
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
