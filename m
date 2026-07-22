@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.setFunctionArgs: preserve existing callable set attributes
-Date: Wed, 22 Jul 2026 12:57:07 +0000
-Message-ID: <544370.rc3630365162@nixpkgs.nixlore.dev>
-In-Reply-To: <544370.rc3629989202@nixpkgs.nixlore.dev>
-References: <544370@nixpkgs.nixlore.dev> <544370.rc3629989202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 9.1.0 -> 9.1.1
+Date: Wed, 22 Jul 2026 12:58:08 +0000
+Message-ID: <544489.merged.1784725088@nixpkgs.nixlore.dev>
+In-Reply-To: <544489@nixpkgs.nixlore.dev>
+References: <544489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544370#discussion_r3630365162
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/q b/q
-
-Seems like a detailed copy of Git commit log. Not sure what it was.
-
-Anyway, the file is deleted.
+Merged into staging as e51f60deb25d138c1eb47122f9eafb1c58d2f3a0.
