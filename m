@@ -1,17 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
-Date: Wed, 22 Jul 2026 03:59:49 +0000
-Message-ID: <540488.c5041705658@nixpkgs.nixlore.dev>
-In-Reply-To: <540488@nixpkgs.nixlore.dev>
-References: <540488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-spawn: 0.2.7 -> 0.2.14
+Date: Wed, 22 Jul 2026 06:58:14 +0000
+Message-ID: <540221.c5042859982@nixpkgs.nixlore.dev>
+In-Reply-To: <540221@nixpkgs.nixlore.dev>
+References: <540221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#issuecomment-5041705658
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540221#issuecomment-5042859982
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse   you seen to test and merge brave updates sometimes, would you, by any chance, have a moment to check this one out?
-
-There was a new chromium update today, so brave will most likely update soon/tomorrow and conflict the merge again :(
+@sikmir I'll sort out 0.2.15. After that we are hoping to complete the work to automate so that when an Incus Spawn release is made, a PR is made here.
