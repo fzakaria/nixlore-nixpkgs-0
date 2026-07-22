@@ -1,23 +1,35 @@
-From: "xilec" <xilec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handy: 0.9.0 -> 0.9.1
-Date: Wed, 22 Jul 2026 07:45:44 +0000
-Message-ID: <540425.c5043242785@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 07:58:02 +0000
+Message-ID: <540425.c5043346605@nixpkgs.nixlore.dev>
 In-Reply-To: <540425@nixpkgs.nixlore.dev>
 References: <540425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540425#issuecomment-5043242785
-X-GitHub-Login: xilec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540425#issuecomment-5043346605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@faukah @philocalyst
+@xilec wants to merge this PR.
 
-The `aarch64-linux` failure in the `nixpkgs-review` output is a local environment issue — the reviewer’s rustup installation is missing the `aarch64-unknown-linux-gnu` target (`Error: Target aarch64-unknown-linux-gnu does not exist`). This is not a package build failure.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: xilec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: xilec is a maintainer of all touched packages on the master branch.
 
-The previous bump PR #537725 also did not test `aarch64-linux`, and `x86_64-linux` builds fine here. This is a straightforward patch-level update with updated `hash` and `cargoHash`.
+> [!TIP]
+> Maintainers eligible to merge are:
+> - faukah
+> - philocalyst
 
-Since this PR is labeled `merge-bot eligible`, could one of the maintainers please trigger the merge:
-
-@NixOS/nixpkgs-merge-bot merge
+:x: Pull Request could not be merged (#305350)
