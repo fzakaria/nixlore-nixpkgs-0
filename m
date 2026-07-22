@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] draupnir: add patch for package-lock.json
-Date: Wed, 22 Jul 2026 12:33:49 +0000
-Message-ID: <544522.merged.1784723629@nixpkgs.nixlore.dev>
-In-Reply-To: <544522@nixpkgs.nixlore.dev>
-References: <544522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dn42-registry-wizard: 0.4.20 -> 0.4.21
+Date: Wed, 22 Jul 2026 12:34:00 +0000
+Message-ID: <544527.merged.1784723640@nixpkgs.nixlore.dev>
+In-Reply-To: <544527@nixpkgs.nixlore.dev>
+References: <544527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544522
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544527
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 73d0a9b49d14962bd0e40e99caeee84ea2164399.
+Merged into master as a0630e83abc2685eafd090ee943e304a475c5f5b.
