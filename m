@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: 1.27.0 -> 1.28.0
-Date: Wed, 22 Jul 2026 02:17:54 +0000
-Message-ID: <543200.merged.1784686674@nixpkgs.nixlore.dev>
-In-Reply-To: <543200@nixpkgs.nixlore.dev>
-References: <543200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: run Fish profile integration only in login shells
+Date: Wed, 22 Jul 2026 06:43:03 +0000
+Message-ID: <543129.c5042747938@nixpkgs.nixlore.dev>
+In-Reply-To: <543129@nixpkgs.nixlore.dev>
+References: <543129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543200
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543129#issuecomment-5042747938
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d85a0d7413f776e7f86a1cf9738b314bea83181e.
+I didn't notice any issues.
