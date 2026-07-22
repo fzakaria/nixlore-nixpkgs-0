@@ -1,30 +1,42 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Wed, 22 Jul 2026 14:48:24 +0000
-Message-ID: <544428.rc3631234782@nixpkgs.nixlore.dev>
-In-Reply-To: <544428@nixpkgs.nixlore.dev>
-References: <544428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] practrand: init at 0.96
+Date: Wed, 22 Jul 2026 14:48:38 +0000
+Message-ID: <544318.c5047662202@nixpkgs.nixlore.dev>
+In-Reply-To: <544318@nixpkgs.nixlore.dev>
+References: <544318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544428#discussion_r3631234782
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544318#issuecomment-5047662202
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diesel-guard/package.nix b/pkgs/by-name/di/diesel-guard/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "Linter for dangerous Postgres migration patterns in Diesel and SQLx";
-> +    homepage = "https://github.com/ayarotsky/diesel-guard";
-> +    changelog = "https://github.com/ayarotsky/diesel-guard/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    platforms = with lib.platforms; darwin ++ linux ++ windows;
+## :x: `nixpkgs-review` result
 
-```suggestion
-    platforms = lib.platforms.all;
-```
-Unless I'm missing something, this might be an easier way to write this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 544318`
+Commit: [`734314a27aae39309c02b5e3084d08db311a1642`](https://github.com/NixOS/nixpkgs/commit/734314a27aae39309c02b5e3084d08db311a1642) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/734314a27aae39309c02b5e3084d08db311a1642..pull/544318/head))
+Merge: [`2d1df6ba227603da8b19a91598432ad01aaebf09`](https://github.com/NixOS/nixpkgs/commit/2d1df6ba227603da8b19a91598432ad01aaebf09)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/29929982850/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- practrand
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- practrand
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- practrand
