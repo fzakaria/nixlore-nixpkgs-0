@@ -1,51 +1,107 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: 18.11.6 -> 18.11.7
-Date: Wed, 22 Jul 2026 11:35:46 +0000
-Message-ID: <544519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: 18.11.6 -> 18.11.7
+Date: Wed, 22 Jul 2026 11:35:47 +0000
+Message-ID: <544519.patch.ec5836368941@nixpkgs.nixlore.dev>
+In-Reply-To: <544519@nixpkgs.nixlore.dev>
+References: <544519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544519/commits/ec5836368941c7fc54664c734d5a66688540fca3
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.com/gitlab-org/gitlab/-/blob/v18.11.7-ee/CHANGELOG.md
-
-Closes #539870
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544519
-base-commit: 29ace22f1c33b1e63209205bd17f9c3600b47d21
+ pkgs/by-name/gi/gitaly/package.nix                 |  4 ++--
+ pkgs/by-name/gi/gitlab-pages/package.nix           |  4 ++--
+ pkgs/by-name/gi/gitlab/data.json                   | 14 +++++++-------
+ .../by-name/gi/gitlab/gitlab-workhorse/default.nix |  2 +-
+ 4 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitaly/package.nix b/pkgs/by-name/gi/gitaly/package.nix
+index ce1fbf8d160e..c4e01515718d 100644
+--- a/pkgs/by-name/gi/gitaly/package.nix
++++ b/pkgs/by-name/gi/gitaly/package.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  version = "18.11.6";
++  version = "18.11.7";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ 
+@@ -21,7 +21,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      hash = "sha256-fsr8ttV2q2iedTA5yn4iHry92Mgu775K1GW3JBz5N1U=";
++      hash = "sha256-CupoX+Jv/4JDn50T7KF4+k9dd2bL+1zWd+3BsFIKOM8=";
+     };
+ 
+     vendorHash = "sha256-/RJnCcmUoqGy08MSGEVM/taV1qZK65kiZw19n6S3ZQ0=";
+diff --git a/pkgs/by-name/gi/gitlab-pages/package.nix b/pkgs/by-name/gi/gitlab-pages/package.nix
+index 0c6ae216ff5c..3ca2ef8a06e4 100644
+--- a/pkgs/by-name/gi/gitlab-pages/package.nix
++++ b/pkgs/by-name/gi/gitlab-pages/package.nix
+@@ -6,14 +6,14 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-pages";
+-  version = "18.11.6";
++  version = "18.11.7";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-pages";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-D/AlIXbcgvPyP2TX/lXVYlnG2HXKZlxOhqRTfTXsaew=";
++    hash = "sha256-AW/zzQiiGz8JBw1c5JAwo2boWKoeD1wx0dUA4nOyARA=";
+   };
+ 
+   vendorHash = "sha256-PUW4cgAiM1GTtvja894OZ4pe0SWChf5JsL4/fkns2kI=";
+diff --git a/pkgs/by-name/gi/gitlab/data.json b/pkgs/by-name/gi/gitlab/data.json
+index 2f8606e66e98..9001efd1dd54 100644
+--- a/pkgs/by-name/gi/gitlab/data.json
++++ b/pkgs/by-name/gi/gitlab/data.json
+@@ -1,17 +1,17 @@
+ {
+-  "version": "18.11.6",
+-  "repo_hash": "sha256-bdnBX6M4BtuA03CP/N0teKnuey3V9qHseBoxTIGXE5Q=",
++  "version": "18.11.7",
++  "repo_hash": "sha256-LSrdAz4bt5h3Z2V4vlazH5hKoq3LNvoRz02AyUb4Ka4=",
+   "yarn_hash": "sha256-og09R28lwYvDk4pe7z1dRMaanYiTsUSx+SUKoWc53do=",
+   "frontend_islands_yarn_hash": "sha256-EvGQin+5DqqIgM36jlVkVI49WcJzVvceYnkSS9ybfcY=",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v18.11.6-ee",
++  "rev": "v18.11.7-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "18.11.6",
+-    "GITLAB_KAS_VERSION": "18.11.6",
+-    "GITLAB_PAGES_VERSION": "18.11.6",
++    "GITALY_SERVER_VERSION": "18.11.7",
++    "GITLAB_KAS_VERSION": "18.11.7",
++    "GITLAB_PAGES_VERSION": "18.11.7",
+     "GITLAB_SHELL_VERSION": "14.50.0",
+     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.14.7",
+-    "GITLAB_WORKHORSE_VERSION": "18.11.6"
++    "GITLAB_WORKHORSE_VERSION": "18.11.7"
+   }
+ }
+diff --git a/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix b/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
+index 1e60673586d2..6aa8bbbc513a 100644
+--- a/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
+@@ -10,7 +10,7 @@ in
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-workhorse";
+ 
+-  version = "18.11.6";
++  version = "18.11.7";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
