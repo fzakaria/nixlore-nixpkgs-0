@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dblab: 0.44.1 -> 0.46.0
-Date: Wed, 22 Jul 2026 19:40:45 +0000
-Message-ID: <544286.r4758127715@nixpkgs.nixlore.dev>
-In-Reply-To: <544286@nixpkgs.nixlore.dev>
-References: <544286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.2.27 -> 0.2.29
+Date: Wed, 22 Jul 2026 19:41:51 +0000
+Message-ID: <544289.r4758136989@nixpkgs.nixlore.dev>
+In-Reply-To: <544289@nixpkgs.nixlore.dev>
+References: <544289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544286#pullrequestreview-4758127715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544289#pullrequestreview-4758136989
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
