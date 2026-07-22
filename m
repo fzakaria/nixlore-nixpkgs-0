@@ -1,15 +1,15 @@
-From: "jjwatt" <jjwatt@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deps-fnl: fix interpreter execution path
-Date: Wed, 22 Jul 2026 12:19:09 +0000
-Message-ID: <522737.c5045682150@nixpkgs.nixlore.dev>
-In-Reply-To: <522737@nixpkgs.nixlore.dev>
-References: <522737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/phosh: move out of x11
+Date: Wed, 22 Jul 2026 17:28:40 +0000
+Message-ID: <523022.c5049328965@nixpkgs.nixlore.dev>
+In-Reply-To: <523022@nixpkgs.nixlore.dev>
+References: <523022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522737#issuecomment-5045682150
-X-GitHub-Login: jjwatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523022#issuecomment-5049328965
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else I need to do here?
+@ArmelClo Want to update the release notes so this can be merged? :) Like in the PR you referred to.
