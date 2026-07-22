@@ -1,15 +1,27 @@
-From: "mvitale1989" <mvitale1989@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netplan: 0.106.1 -> 1.2.2
-Date: Tue, 21 Jul 2026 17:51:53 +0000
-Message-ID: <521006.c5037267380@nixpkgs.nixlore.dev>
-In-Reply-To: <521006@nixpkgs.nixlore.dev>
-References: <521006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nym vpn app init
+Date: Wed, 22 Jul 2026 21:41:31 +0000
+Message-ID: <520938.rc3634016191@nixpkgs.nixlore.dev>
+In-Reply-To: <520938.patch.7bbe665628ac@nixpkgs.nixlore.dev>
+References: <520938@nixpkgs.nixlore.dev> <520938.patch.7bbe665628ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521006#issuecomment-5037267380
-X-GitHub-Login: mvitale1989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520938#discussion_r3634016191
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bumped the version, and ran `nix-build -A nixosTests.netplan` locally to verify that the tests still run successfully
+> diff --git a/pkgs/by-name/ny/nym-vpn-app/package.nix b/pkgs/by-name/ny/nym-vpn-app/package.nix
+> @@ -0,0 +1,152 @@
+> [...]
+> +    name = "${pname}-${version}-npm-deps";
+> +    inherit src;
+> +    sourceRoot = "${src.name}/nym-vpn-app";
+> +    hash = "sha256-6itLxZprZTL0LyB51CIjOLLRQYKEmjQY1SKxY4Nf/DQ=";
+> +  };
+> +  npmRoot = "nym-vpn-app";
+> +
+> +  # Cargo.lock contains two git dependencies that need explicit hashes.
+
+I think the new fetcher can take care of this, did you try with just `cargoHash`?
