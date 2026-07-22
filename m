@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsolv: 0.7.37 -> 0.7.39
-Date: Wed, 22 Jul 2026 21:04:26 +0000
-Message-ID: <543929.r4758755474@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 21:05:32 +0000
+Message-ID: <543929.r4758763082@nixpkgs.nixlore.dev>
 In-Reply-To: <543929@nixpkgs.nixlore.dev>
 References: <543929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543929#pullrequestreview-4758755474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543929#pullrequestreview-4758763082
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine.
+Looks good.
 
 ## `nixpkgs-review` result
 
