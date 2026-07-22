@@ -1,17 +1,30 @@
-From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 4.3.4 -> 4.4.2
-Date: Wed, 22 Jul 2026 14:00:15 +0000
-Message-ID: <540343.c5046955156@nixpkgs.nixlore.dev>
-In-Reply-To: <540343@nixpkgs.nixlore.dev>
-References: <540343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: 0.9.0 -> 0.9.1
+Date: Wed, 22 Jul 2026 14:21:27 +0000
+Message-ID: <540425.c5047339146@nixpkgs.nixlore.dev>
+In-Reply-To: <540425@nixpkgs.nixlore.dev>
+References: <540425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540343#issuecomment-5046955156
-X-GitHub-Login: OneDeuxTriSeiGo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540425#issuecomment-5047339146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, it looks like the CI checks failed thanks to github being awful (500s). 
+@faukah wants to merge this PR.
 
-Is this PR ready/does it need CI rerun or is there more work pending? (sorry don't mean to be a nag, just curious because I'm excited to play with 4.4.0)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: faukah is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
