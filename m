@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pytelegrambotapi: 4.33.0 -> 4.36.1
-Date: Mon, 13 Jul 2026 17:20:19 +0000
-Message-ID: <482418.c4960672376@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 17:35:47 +0000
+Message-ID: <482418.c5049397379@nixpkgs.nixlore.dev>
 In-Reply-To: <482418@nixpkgs.nixlore.dev>
 References: <482418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482418#issuecomment-4960672376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482418#issuecomment-5049397379
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.pytelegrambotapi is: Python implementation 
 
 meta.homepage for python3Packages.pytelegrambotapi is: https://github.com/eternnoir/pyTelegramBotAPI
 
-meta.changelog for python3Packages.pytelegrambotapi is: https://github.com/eternnoir/pyTelegramBotAPI/releases/tag/4.35.0
+meta.changelog for python3Packages.pytelegrambotapi is: https://github.com/eternnoir/pyTelegramBotAPI/releases/tag/4.36.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.pytelegrambotapi is: https://github.com/etern
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.35.0 with grep in /nix/store/sfkpkk0n2r5w7wl5w509fd41knkn1d3w-python3.14-pytelegrambotapi-4.35.0
-- found 4.35.0 in filename of file in /nix/store/sfkpkk0n2r5w7wl5w509fd41knkn1d3w-python3.14-pytelegrambotapi-4.35.0
+- found 4.36.0 with grep in /nix/store/yabx76v0lyz72bky6nck7iqaabjsnvrz-python3.14-pytelegrambotapi-4.36.0
+- found 4.36.0 in filename of file in /nix/store/yabx76v0lyz72bky6nck7iqaabjsnvrz-python3.14-pytelegrambotapi-4.36.0
 
 ---
 
@@ -54,7 +54,7 @@ python314Packages.pytelegrambotapi
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/sfkpkk0n2r5w7wl5w509fd41knkn1d3w-python3.14-pytelegrambotapi-4.35.0 \
+nix-store -r /nix/store/yabx76v0lyz72bky6nck7iqaabjsnvrz-python3.14-pytelegrambotapi-4.36.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -66,16 +66,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.pytelegrambotapi https://github.com/r-ryantm/nixpkgs/archive/bf9d7ae466dd997da810baaf775da0316728f70b.tar.gz
+nix-build -A python3Packages.pytelegrambotapi https://github.com/r-ryantm/nixpkgs/archive/929dd8e1016e1bf88c5a5fa30562305063033b69.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/bf9d7ae466dd997da810baaf775da0316728f70b#python3Packages.pytelegrambotapi
+nix build github:r-ryantm/nixpkgs/929dd8e1016e1bf88c5a5fa30562305063033b69#python3Packages.pytelegrambotapi
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/sfkpkk0n2r5w7wl5w509fd41knkn1d3w-python3.14-pytelegrambotapi-4.35.0
-ls -la /nix/store/sfkpkk0n2r5w7wl5w509fd41knkn1d3w-python3.14-pytelegrambotapi-4.35.0/bin
+ls -la /nix/store/yabx76v0lyz72bky6nck7iqaabjsnvrz-python3.14-pytelegrambotapi-4.36.0
+ls -la /nix/store/yabx76v0lyz72bky6nck7iqaabjsnvrz-python3.14-pytelegrambotapi-4.36.0/bin
 ```
 ---
 
@@ -93,15 +93,15 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `bf9d7ae466dd997da810baaf775da0316728f70b`
+Commit: `929dd8e1016e1bf88c5a5fa30562305063033b69`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.pytelegrambotapi
 - python314Packages.pytelegrambotapi
+- python313Packages.pytelegrambotapi
 
 ---
 
