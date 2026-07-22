@@ -1,30 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: 0.17.0 -> 0.17.3
-Date: Wed, 22 Jul 2026 07:05:48 +0000
-Message-ID: <544425.c5042920508@nixpkgs.nixlore.dev>
-In-Reply-To: <544425@nixpkgs.nixlore.dev>
-References: <544425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.2.2 -> 8.2.3; add changelog
+Date: Wed, 22 Jul 2026 07:06:56 +0000
+Message-ID: <544447.c5042929574@nixpkgs.nixlore.dev>
+In-Reply-To: <544447@nixpkgs.nixlore.dev>
+References: <544447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544425#issuecomment-5042920508
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544447#issuecomment-5042929574
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik wants to merge this PR.
+## `nixpkgs-review` result for [#544447](https://github.com/NixOS/nixpkgs/pull/544447)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 544447`
+Commit: [`79da3f01739b0710355633af4baf04da111277ed`](https://github.com/NixOS/nixpkgs/commit/79da3f01739b0710355633af4baf04da111277ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/79da3f01739b0710355633af4baf04da111277ed..pull/544447/head))
+Merge: [`a4dd8c8b1e5bbf3ffad1934d703bf59b6bd2dc61`](https://github.com/NixOS/nixpkgs/commit/a4dd8c8b1e5bbf3ffad1934d703bf59b6bd2dc61)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/29896948822
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- peertube
+- peertube.cli
+- peertube.runner
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- peertube
+- peertube.cli
+- peertube.runner
