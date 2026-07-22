@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium,chromedriver: 150.0.7871.128 -> 150.0.7871.181
-Date: Wed, 22 Jul 2026 16:58:23 +0000
-Message-ID: <544581.merged.1784739503@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 16:59:06 +0000
+Message-ID: <544581.c5049043816@nixpkgs.nixlore.dev>
 In-Reply-To: <544581@nixpkgs.nixlore.dev>
 References: <544581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544581
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544581#issuecomment-5049043816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2599fa9847bb93f8792c1c74ddfe2b99b8926111.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-544581-to-release-26.05 origin/release-26.05
+cd .worktree/backport-544581-to-release-26.05
+git switch --create backport-544581-to-release-26.05
+git cherry-pick -x eab52df2790bd4eb73942b8ce63174710b6c27b6
+```
