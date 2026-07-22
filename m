@@ -1,51 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devin-cli: 3000.1.27 -> 3000.2.17
+Subject: [PATCH 0/1] md2conf: init at 0.6.1
 Date: Wed, 22 Jul 2026 16:29:37 +0000
-Message-ID: <544602.patch.a8340d6475f7@nixpkgs.nixlore.dev>
-In-Reply-To: <544602@nixpkgs.nixlore.dev>
-References: <544602@nixpkgs.nixlore.dev>
+Message-ID: <544603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544602/commits/a8340d6475f7cc6003d2aa9b634bb1c163529ef4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544603
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devin-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+md2conf converts Markdown files to Confluence Storage Format (XHTML) and publishes them to Confluence via the REST API. It supports sections, links, code blocks, images, tables, draw.io/Mermaid/PlantUML diagrams, LaTeX formulas and Confluence labels. Homepage: https://github.com/hunyadi/md2conf
 
-diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
-index 02bfc1cbf3f5..9b125290d17c 100644
---- a/pkgs/by-name/de/devin-cli/package.nix
-+++ b/pkgs/by-name/de/devin-cli/package.nix
-@@ -7,24 +7,24 @@
- }:
- 
- let
--  version = "3000.1.27";
-+  version = "3000.2.17";
- 
-   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://static.devin.ai/cli/${version}/devin-${version}-x86_64-unknown-linux.tar.gz";
--      hash = "sha256-y0kHpKT2wZvquR0EOIpFN2EMC84BpOOOKLXWwE0nygo=";
-+      hash = "sha256-8OHpNjr8buaMTvh7q0rrf/XMCKX6g4NQ7zzu/bsqK+I=";
-     };
- 
-     aarch64-linux = fetchurl {
-       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-unknown-linux.tar.gz";
--      hash = "sha256-gyWbCpfLNphBjoSGVIhi7hgGToBKceavEKn//yDA1uw=";
-+      hash = "sha256-EW3HHvCFqSK8P/DqA3fUsmxSmkMdWCRuNlcpE+LSViQ=";
-     };
- 
-     aarch64-darwin = fetchurl {
-       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-apple-darwin.tar.gz";
--      hash = "sha256-OnpANdMh9ws9FHwfwWR63OSaC/P3MB+eAV33JxQNUaQ=";
-+      hash = "sha256-YOLt0yH1zV4c/fPW1eEgZPJTJsqONqitcfQ9AAdF3/g=";
-     };
-   };
- in
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544603
+base-commit: d5bf3451a732b5296c5b8cc86dbcb9121c5ea07d
