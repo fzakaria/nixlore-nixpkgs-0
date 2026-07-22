@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] edhm-ui: 3.0.69 -> 3.0.70
-Date: Wed, 22 Jul 2026 18:47:42 +0000
-Message-ID: <544639.patch.a878ade22dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] tilt: 0.37.3 -> 0.37.5
+Date: Wed, 22 Jul 2026 18:47:43 +0000
+Message-ID: <544639.patch.77c668ae2db8@nixpkgs.nixlore.dev>
 In-Reply-To: <544639@nixpkgs.nixlore.dev>
 References: <544639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/a878ade22dbb2e99859ece3607115cd906360c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/77c668ae2db89f7bfd1eee5b6790f5fab036a168
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0943d5cbff6148c9ec942f2bf0b1edba5d7367e1)
----
- pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/tilt-dev/tilt/releases/tag/v0.37.4
+https://github.com/tilt-dev/tilt/releases/tag/v0.37.5
 
-diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
-index c3e9f4aebc30..cfd0561164b6 100644
---- a/pkgs/by-name/ed/edhm-ui/package.nix
-+++ b/pkgs/by-name/ed/edhm-ui/package.nix
-@@ -28,13 +28,13 @@
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit 50a76acaf9e42c4a6e3c1f6abb9cd05f77128598)
+---
+ pkgs/by-name/ti/tilt/assets.nix  | 2 +-
+ pkgs/by-name/ti/tilt/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tilt/assets.nix b/pkgs/by-name/ti/tilt/assets.nix
+index a167d1a57773..61b5cfccc096 100644
+--- a/pkgs/by-name/ti/tilt/assets.nix
++++ b/pkgs/by-name/ti/tilt/assets.nix
+@@ -77,7 +77,7 @@ stdenvNoCC.mkDerivation {
+     dontInstall = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edhm-ui";
--  version = "3.0.69";
-+  version = "3.0.70";
- 
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
--    hash = "sha256-t/K8VohJjjP/VgreHZWYtlsMXp1gp9Gme/joHywfeH4=";
-+    hash = "sha256-jAvUWrjQl8dmXxd99ONYqgdnPkzDQwdSEf8ar2nLEds=";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-3P42xJ1tBVRpe1hNDy4ax9bUmiaPnSZolTGmsKpzYUA=";
++    outputHash = "sha256-nPbIFUBbbgaFpKBky5FXFBopZd4IxvTGbYXfC3SfaUE=";
+     outputHashMode = "recursive";
    };
  
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ti/tilt/package.nix b/pkgs/by-name/ti/tilt/package.nix
+index 0a2872f88f13..c041b515d910 100644
+--- a/pkgs/by-name/ti/tilt/package.nix
++++ b/pkgs/by-name/ti/tilt/package.nix
+@@ -9,13 +9,13 @@ let
+       running in development environment and try to serve assets from the
+       source tree, which is not there once build completes.
+     */
+-    version = "0.37.3";
++    version = "0.37.5";
+ 
+     src = fetchFromGitHub {
+       owner = "tilt-dev";
+       repo = "tilt";
+       tag = "v${version}";
+-      hash = "sha256-gJQ9ECGsJ4VBASxmNewOhA3zLl7YjMm5GRDuAefmFYE=";
++      hash = "sha256-aa5ZPheqRZDgcIuuI/tXRHxMtB2RH0yITwvA2SMN9Ec=";
+     };
+   };
+ 
