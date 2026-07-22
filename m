@@ -1,48 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nezha-theme-user: 2.4.0 -> 2.4.2
-Date: Wed, 22 Jul 2026 18:47:18 +0000
-Message-ID: <544639.patch.5c146096fe46@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] lockbook-desktop: 26.7.4 -> 26.7.16
+Date: Wed, 22 Jul 2026 18:47:19 +0000
+Message-ID: <544639.patch.c8c8294c07aa@nixpkgs.nixlore.dev>
 In-Reply-To: <544639@nixpkgs.nixlore.dev>
 References: <544639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/5c146096fe466bc8f76e9214db3ab8a77a23ea8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/c8c8294c07aab5b4bdaeee901f9b9e4b0786e207
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80f00642e0cad742c1a855634ee7337919e9ddab)
+(cherry picked from commit d2e3cbf2757bf60d21129239663ceb892f1ee3fc)
 ---
- pkgs/by-name/ne/nezha-theme-user/package.nix | 6 +++---
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
-index ab249772459c..291081db0722 100644
---- a/pkgs/by-name/ne/nezha-theme-user/package.nix
-+++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
-@@ -13,13 +13,13 @@ let
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 977b507059fa..d68cd95826b9 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,16 +18,16 @@ let
  in
- buildNpmPackage (finalAttrs: {
-   pname = "nezha-theme-user";
--  version = "2.4.0";
-+  version = "2.4.2";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lockbook-desktop";
+-  version = "26.7.4";
++  version = "26.7.16";
  
    src = fetchFromGitHub {
-     owner = "hamster1963";
-     repo = "nezha-dash-v2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ikrRkYrJnTRaBk3u6Ju0csRW9K3Udydh/JFTi/GxVOs=";
-+    hash = "sha256-n1q9mjheW2J500mEPhBaGHuMAEVtddxXCyLC+Au/8Ts=";
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = finalAttrs.version;
+-    hash = "sha256-gwpobBTugTTTtd/mWVoyiU0E/NjWCTfMnMF0reWLKrA=";
++    hash = "sha256-/aZNHeE0bfW5bYOFEboWUMIl0b4FbkdOKXxMEPUqJF0=";
    };
  
-   postPatch = ''
-@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-5lzMFY+PYHSQTWSewfLaspgeRq5PwWnU0ZzHYPzSMwE=";
-+    hash = "sha256-OPI4xMOJA5TJ1XAAFqawXPUQePgNKe2ES+g2MsIstFo=";
-   };
-   npmConfigHook = pnpmConfigHook;
+-  cargoHash = "sha256-EH3uIjz2M+Ytkx/gD0gwslUrDVPvm5+hwOGoDtAdblg=";
++  cargoHash = "sha256-1cbsmCHNEiN0qxSa+5v5I1/WpFuVgAWuNfMERFviSmU=";
  
+   nativeBuildInputs = [
+     pkg-config
