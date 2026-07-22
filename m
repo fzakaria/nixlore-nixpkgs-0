@@ -1,36 +1,20 @@
-From: "Subhrajyoti Sen" <subhrajyoti12@gmail.com>
+From: "vollate" <vollate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestro: 2.6.1 -> 2.7.0
-Date: Wed, 22 Jul 2026 18:18:54 +0000
-Message-ID: <544631.patch.0d35eb61ce79@nixpkgs.nixlore.dev>
-In-Reply-To: <544631@nixpkgs.nixlore.dev>
-References: <544631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-singbox: 1.25.4 -> 1.26.1
+Date: Wed, 22 Jul 2026 18:19:33 +0000
+Message-ID: <544628.c5049825690@nixpkgs.nixlore.dev>
+In-Reply-To: <544628@nixpkgs.nixlore.dev>
+References: <544628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544631/commits/0d35eb61ce791a63613f7ea9633817eebb1ca62e
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544628#issuecomment-5049825690
+X-GitHub-Login: vollate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maestro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/maestro/package.nix b/pkgs/by-name/ma/maestro/package.nix
-index 1b1a62b24543..be52c8c47431 100644
---- a/pkgs/by-name/ma/maestro/package.nix
-+++ b/pkgs/by-name/ma/maestro/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "maestro";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${finalAttrs.version}/maestro.zip";
--    hash = "sha256-NECCX1FPU3xqlrz13plXgMKkp/g6QyCP3JXU8f7PrTs=";
-+    hash = "sha256-pMyra2BGF+eu9ttPiFZmBW6r5c+jK++qO8mUBBuPy7U=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544628`
+Commit: `9e52eb44000183ef8b035babb8cea042a4a81b3e`
