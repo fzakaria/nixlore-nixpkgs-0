@@ -1,38 +1,49 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flameshot: toctou symlink attack fix (CVE-2026-62294)
-Date: Wed, 22 Jul 2026 20:09:48 +0000
-Message-ID: <544600.r4758348957@nixpkgs.nixlore.dev>
-In-Reply-To: <544600@nixpkgs.nixlore.dev>
-References: <544600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scap-security-guide: 0.1.79 -> 0.1.81
+Date: Wed, 22 Jul 2026 20:14:57 +0000
+Message-ID: <544670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544600#pullrequestreview-4758348957
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544670
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changelog: https://github.com/ComplianceAsCode/content/releases/tag/v0.1.81
 
-I am really confused about this "vulnerability". I think it might not have been properly patched upstream, or I didn't understand it at all.
+## Things done
 
-I have tried the following:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-```sh
-ln -s $HOME/testingflameshot /tmp/2026-07-22_21-03.png # change to current date
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-where `$HOME/testingflameshot` does not exist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Then I ran
-```sh
-flameshot screen -n 0 --path /tmp
-```
-
-And watched the `$HOME/testingflameshot` file being created.
-
-I tried unpatched 13.3.0, patched 13.3.0, and 14.0.0, all did this behaviour.
-
-Anyway, this PR seems to patch it properly (as far as upstream is concerned), I just might not be grasping the vulnerability details.
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544670
+base-commit: d47348e680e9f346e72be17bf30694be1408f3c7
