@@ -1,15 +1,27 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: 1.22.0 -> 1.23.0
-Date: Wed, 22 Jul 2026 18:42:05 +0000
-Message-ID: <544517.reopened.1784745725@nixpkgs.nixlore.dev>
-In-Reply-To: <544517@nixpkgs.nixlore.dev>
-References: <544517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ziglint: init at 0.5.3
+Date: Wed, 22 Jul 2026 18:53:17 +0000
+Message-ID: <544238.c5050175420@nixpkgs.nixlore.dev>
+In-Reply-To: <544238@nixpkgs.nixlore.dev>
+References: <544238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544517
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238#issuecomment-5050175420
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544238`
+Commit: `6a1273d665a1e94eb0e3fbdc87fd5b2895327375`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ziglint
