@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/67] vimix-gtk-themes: remove
-Date: Wed, 22 Jul 2026 15:58:04 +0000
-Message-ID: <544598.patch.bcdf2b8cacfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/67] yaru-theme: remove
+Date: Wed, 22 Jul 2026 15:58:05 +0000
+Message-ID: <544598.patch.399153218eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/bcdf2b8cacfcbaf7334e1d14d70ba36375e5fc63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/399153218eaf897c6f286327ad91d8faddae5699
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,120 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/vi/vimix-gtk-themes/package.nix | 94 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- 2 files changed, 1 insertion(+), 94 deletions(-)
- delete mode 100644 pkgs/by-name/vi/vimix-gtk-themes/package.nix
+ pkgs/by-name/ya/yaru-theme/package.nix | 63 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/ya/yaru-theme/package.nix
 
-diff --git a/pkgs/by-name/vi/vimix-gtk-themes/package.nix b/pkgs/by-name/vi/vimix-gtk-themes/package.nix
+diff --git a/pkgs/by-name/ya/yaru-theme/package.nix b/pkgs/by-name/ya/yaru-theme/package.nix
 deleted file mode 100644
-index a26020a691cd..000000000000
---- a/pkgs/by-name/vi/vimix-gtk-themes/package.nix
+index 9474dfbdde83..000000000000
+--- a/pkgs/by-name/ya/yaru-theme/package.nix
 +++ /dev/null
-@@ -1,94 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
--  stdenvNoCC,
+-  stdenv,
 -  fetchFromGitHub,
--  gnome-shell,
--  gtk-engine-murrine,
--  gtk_engines,
--  jdupes,
+-  meson,
 -  sassc,
--  gitUpdater,
--  themeVariants ? [ ], # default: doder (blue)
--  colorVariants ? [ ], # default: all
--  sizeVariants ? [ ], # default: standard
--  tweaks ? [ ],
+-  pkg-config,
+-  glib,
+-  ninja,
+-  python3,
+-  gtk3,
+-  gnome-themes-extra,
+-  gtk-engine-murrine,
+-  humanity-icon-theme,
+-  hicolor-icon-theme,
 -}:
 -
--lib.checkListOfEnum "vimix-gtk-themes: theme variants"
--  [
--    "doder"
--    "beryl"
--    "ruby"
--    "amethyst"
--    "jade"
--    "grey"
--    "all"
--  ]
--  themeVariants
--  lib.checkListOfEnum
--  "vimix-gtk-themes: color variants"
--  [ "standard" "light" "dark" ]
--  colorVariants
--  lib.checkListOfEnum
--  "vimix-gtk-themes: size variants"
--  [ "standard" "compact" "all" ]
--  sizeVariants
--  lib.checkListOfEnum
--  "vimix-gtk-themes: tweaks"
--  [ "flat" "grey" "mix" "translucent" ]
--  tweaks
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "yaru";
+-  version = "25.10.3";
 -
--  stdenvNoCC.mkDerivation
--  rec {
--    pname = "vimix-gtk-themes";
--    version = "2025-06-20";
+-  src = fetchFromGitHub {
+-    owner = "ubuntu";
+-    repo = "yaru";
+-    rev = finalAttrs.version;
+-    hash = "sha256-3cSVPObfmr62S6yTD2c8AO3s7lxb9KFVuYSydTIJ1jE=";
+-  };
 -
--    src = fetchFromGitHub {
--      owner = "vinceliuice";
--      repo = "vimix-gtk-themes";
--      rev = version;
--      sha256 = "uRm6v+Zag4FO7nFVcHhZjVhOfdOeYBZYQym0IBR8+HU=";
--    };
+-  nativeBuildInputs = [
+-    meson
+-    sassc
+-    pkg-config
+-    glib
+-    ninja
+-    python3
+-  ];
+-  buildInputs = [
+-    gtk3
+-    gnome-themes-extra
+-  ];
+-  propagatedBuildInputs = [
+-    humanity-icon-theme
+-    hicolor-icon-theme
+-  ];
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
 -
--    nativeBuildInputs = [
--      gnome-shell # needed to determine the gnome-shell version
--      jdupes
--      sassc
+-  dontDropIconThemeCache = true;
+-
+-  postPatch = "patchShebangs .";
+-
+-  meta = {
+-    description = "Ubuntu community theme 'yaru' - default Ubuntu theme since 18.10";
+-    homepage = "https://github.com/ubuntu/yaru";
+-    license = with lib.licenses; [
+-      cc-by-sa-40
+-      gpl3Plus
+-      lgpl21Only
+-      lgpl3Only
 -    ];
--
--    buildInputs = [
--      gtk_engines
--    ];
--
--    propagatedUserEnvPkgs = [
--      gtk-engine-murrine
--    ];
--
--    postPatch = ''
--      patchShebangs install.sh
--    '';
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out/share/themes
--      name= HOME="$TMPDIR" ./install.sh \
--        ${lib.optionalString (themeVariants != [ ]) "--theme " + toString themeVariants} \
--        ${lib.optionalString (colorVariants != [ ]) "--color " + toString colorVariants} \
--        ${lib.optionalString (sizeVariants != [ ]) "--size " + toString sizeVariants} \
--        ${lib.optionalString (tweaks != [ ]) "--tweaks " + toString tweaks} \
--        --dest $out/share/themes
--      rm $out/share/themes/*/{AUTHORS,LICENSE}
--      jdupes --quiet --link-soft --recurse $out/share
--      runHook postInstall
--    '';
--
--    passthru.updateScript = gitUpdater { };
--
--    meta = {
--      description = "Flat Material Design theme for GTK based desktop environments";
--      homepage = "https://github.com/vinceliuice/vimix-gtk-themes";
--      license = lib.licenses.gpl3Only;
--      platforms = lib.platforms.unix;
--      maintainers = [ lib.maintainers.romildo ];
--    };
--  }
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ moni ];
+-  };
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5c9bfc813f74..61e5b029f048 100644
+index 61e5b029f048..17871193af70 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2457,6 +2457,7 @@ mapAliases {
-   vim_configurable = throw "'vim_configurable' has been renamed to/replaced by 'vim-full'"; # Converted to throw 2025-10-27
-   vimacs = throw "'vimacs' has been removed due to lack of maintenance"; # Added 2026-07-07
-   vimHugeX = throw "'vimHugeX' has been renamed to/replaced by 'vim-full'"; # Converted to throw 2025-10-27
-+  vimix-gtk-themes = throw "'vimix-gtk-themes' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   vimpc = throw "'vimpc' has been removed as it is unmaintained and depends on pcre, which is deprecated"; # Added 2026-06-06
-   virt-manager-qt = throw "'virt-manager-qt' has been dropped as it depends on KDE Gear 5, and is unmaintained"; # Added 2025-08-20
-   virtkey = throw "'virtkey' has been removed, as it was unmaintained, abandoned upstream, and relied on gtk2."; # Added 2025-10-12
+@@ -2907,6 +2907,7 @@ mapAliases {
+   yarGen = warnAlias "'yarGen' has been renamed to 'yargen'" yargen; # Added 2026-02-12
+   yarn2nix = throw "'yarn2nix' and its tooling has been removed as it was unusable within nodePackages. Use the standard yarn v1 hooks available in nixpkgs instead."; # Added 2026-04-25
+   yarn2nix-moretea = throw "'yarn2nix' and its tooling has been removed as it was unusable within nodePackages. Use the standard yarn v1 hooks available in nixpkgs instead."; # Added 2026-04-25
++  yaru-theme = throw "'yaru-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   yeahwm = throw "'yeahwm' has been removed, as it was broken and unmaintained upstream."; # Added 2025-06-12
+   yojimbo = throw "'yojimbo' has been removed as it used an EOL TLS library and was broken."; # Added 2026-05-06
+   yosys-synlig = throw "yosys-synlig has been removed because it is unmaintained upstream and incompatible with current Yosys versions."; # Added 2026-01-06
