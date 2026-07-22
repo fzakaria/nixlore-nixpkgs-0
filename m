@@ -1,35 +1,37 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/oo7: enable pam module for passwd
-Date: Wed, 22 Jul 2026 00:00:10 +0000
-Message-ID: <544377.patch.f36a759fc057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pam: improve oo7 module description
+Date: Wed, 22 Jul 2026 00:00:11 +0000
+Message-ID: <544377.patch.577812d11a78@nixpkgs.nixlore.dev>
 In-Reply-To: <544377@nixpkgs.nixlore.dev>
 References: <544377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544377/commits/f36a759fc057298aa719590a2210449dd086b137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544377/commits/577812d11a788b95dd62a6672fb3f9e091570a73
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables the service to update the keyring's login pasword whenever the user's password is updated
+The previous description was not coherent with the text that is added by `lib.mkEnableOption`
 ---
- nixos/modules/services/desktops/oo7.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/security/pam.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
-index 0c71553cf6b9..0ab15761118c 100644
---- a/nixos/modules/services/desktops/oo7.nix
-+++ b/nixos/modules/services/desktops/oo7.nix
-@@ -23,7 +23,10 @@ in
-     };
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index f79d7fdafea7..db800be0dcce 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -686,9 +686,10 @@ let
  
-     security = {
--      pam.services.login.oo7.enable = true;
-+      pam.services = {
-+        login.oo7.enable = true;
-+        passwd.oo7.enable = true;
-+      };
+         oo7 = {
+           enable = lib.mkEnableOption ''
+-            automatically unlock the user's default Session Keyring using pam_oo7.
+-            If the user's login password does not match their keyring password,
+-            oo7 will prompt separately after login.
++            oo7's pam module, which automatically unlocks the user's default
++            Session Keyring using pam_oo7. If the user's login password does
++            not match their keyring password, oo7 may prompt separately
++            after login
+           '';
+         };
  
-       wrappers.oo7-daemon = {
-         owner = "root";
