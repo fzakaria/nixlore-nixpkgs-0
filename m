@@ -1,21 +1,30 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] practrand: init at 0.96
-Date: Wed, 22 Jul 2026 15:06:30 +0000
-Message-ID: <544318.c5047873289@nixpkgs.nixlore.dev>
-In-Reply-To: <544318@nixpkgs.nixlore.dev>
-References: <544318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.35.11 -> 1.35.13
+Date: Wed, 22 Jul 2026 15:10:03 +0000
+Message-ID: <544514.c5047912948@nixpkgs.nixlore.dev>
+In-Reply-To: <544514@nixpkgs.nixlore.dev>
+References: <544514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544318#issuecomment-5047873289
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544514#issuecomment-5047912948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source format makes it hard to link to files, but in `src/platform_specifics.cpp` is
-```c
-#ifdef __GNUC__
-#include <x86intrin.h>
-#endif
-```
-This library doesn't exist on ARM machines.  You can maybe patch it here, but it's definitely more of an upstream issue.
+@rissson wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rissson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rissson is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
