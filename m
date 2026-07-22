@@ -1,20 +1,21 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/php: don't override meta.platforms
-Date: Wed, 22 Jul 2026 21:24:32 +0000
-Message-ID: <544690.c5051732067@nixpkgs.nixlore.dev>
-In-Reply-To: <544690@nixpkgs.nixlore.dev>
-References: <544690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libsolv: 0.7.37 -> 0.7.39
+Date: Wed, 22 Jul 2026 21:24:51 +0000
+Message-ID: <544685.r4758900976@nixpkgs.nixlore.dev>
+In-Reply-To: <544685@nixpkgs.nixlore.dev>
+References: <544685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544690#issuecomment-5051732067
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544685#pullrequestreview-4758900976
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Verified as an exact patch-equivalent cherry-pick of #543929 onto the current `release-26.05` tip. The pre- and post-change libsolv package expressions match the source PR. The exact backport head builds successfully on x86_64-linux, and all 113 upstream test cases pass.
 
-Command: `nixpkgs-review pr 544690`
-Commit: `7bf6274c72ac333404d4f721855928ec3952f4d4`
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
