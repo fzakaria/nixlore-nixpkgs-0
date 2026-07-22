@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireproxy: 1.1.2 -> 1.1.3
-Date: Fri, 17 Jul 2026 17:19:39 +0000
-Message-ID: <502008.merged.1784308779@nixpkgs.nixlore.dev>
-In-Reply-To: <502008@nixpkgs.nixlore.dev>
-References: <502008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
+Date: Wed, 22 Jul 2026 03:57:11 +0000
+Message-ID: <501943.c5041689963@nixpkgs.nixlore.dev>
+In-Reply-To: <501943@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502008
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#issuecomment-5041689963
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dd07bd2ddc075836f277632b3a952f0caccd98a.
+rebased
