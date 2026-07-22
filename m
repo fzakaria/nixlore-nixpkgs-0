@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 2.2.0 -> 2.3.0
+Subject: Re: [PATCH 0/1] python3Packages.types-aiobotocore: 3.7.0 -> 3.8.0
 Date: Wed, 22 Jul 2026 20:33:27 +0000
-Message-ID: <544424.merged.1784752407@nixpkgs.nixlore.dev>
-In-Reply-To: <544424@nixpkgs.nixlore.dev>
-References: <544424@nixpkgs.nixlore.dev>
+Message-ID: <544429.merged.1784752407@nixpkgs.nixlore.dev>
+In-Reply-To: <544429@nixpkgs.nixlore.dev>
+References: <544429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544429
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33fe6e86b7ed3708f47f489653dfd36d3313aac4.
+Merged into master as 41c9acb3eaaa2382e4ab363669699418fae51638.
