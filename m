@@ -1,54 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxst: 0.4.4 -> 0.5.0
-Date: Wed, 22 Jul 2026 09:02:11 +0000
-Message-ID: <544481.c5043929101@nixpkgs.nixlore.dev>
-In-Reply-To: <544481@nixpkgs.nixlore.dev>
-References: <544481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumps: 5.9.0 -> 5.9.1
+Date: Wed, 22 Jul 2026 09:03:03 +0000
+Message-ID: <544257.c5043936684@nixpkgs.nixlore.dev>
+In-Reply-To: <544257@nixpkgs.nixlore.dev>
+References: <544257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544481#issuecomment-5043929101
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544257#issuecomment-5043936684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@nim65s wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 544481`
-Commit: [`e8f3271c6d1cba862774de6451af5331f833edc4`](https://github.com/NixOS/nixpkgs/commit/e8f3271c6d1cba862774de6451af5331f833edc4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8f3271c6d1cba862774de6451af5331f833edc4..pull/544481/head))
-Merge: [`4a274c9f264dfb84521638d41935399cfb7a121f`](https://github.com/NixOS/nixpkgs/commit/4a274c9f264dfb84521638d41935399cfb7a121f)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/29905692821/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.lxst
-- python314Packages.lxst
-- sideband
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.lxst
-- python314Packages.lxst
-- sideband
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.lxst
-- python314Packages.lxst
-- sideband
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
