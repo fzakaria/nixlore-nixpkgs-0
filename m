@@ -1,39 +1,30 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyflipper: 0.21 -> 0.22
-Date: Wed, 22 Jul 2026 19:11:27 +0000
-Message-ID: <544652.patch.9d913ca8663d@nixpkgs.nixlore.dev>
-In-Reply-To: <544652@nixpkgs.nixlore.dev>
-References: <544652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacompanion: 1.0.30 -> 1.1.0
+Date: Wed, 22 Jul 2026 19:15:01 +0000
+Message-ID: <544644.c5050397920@nixpkgs.nixlore.dev>
+In-Reply-To: <544644@nixpkgs.nixlore.dev>
+References: <544644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544652/commits/9d913ca8663d4408804e5a4279c1e3cdbffa05c8
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544644#issuecomment-5050397920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyflipper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Ramblurr wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyflipper/default.nix b/pkgs/development/python-modules/pyflipper/default.nix
-index 113ebc4d7b5b..69025a821f32 100644
---- a/pkgs/development/python-modules/pyflipper/default.nix
-+++ b/pkgs/development/python-modules/pyflipper/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyflipper";
--  version = "0.21";
-+  version = "0.22";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wh00hw";
-     repo = "pyFlipper";
-     tag = "v${version}";
--    hash = "sha256-IMd9RzGblfsyDH4TC+ip5a2zx4gzXbzjIaWMldEy5xk=";
-+    hash = "sha256-dLJxhbWKBRL6MGGXPfgY2cKS/IwxCMM7y73Iak+Sdo0=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Ramblurr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Ramblurr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
