@@ -1,31 +1,24 @@
-From: "Simon Shine" <simon@simonshine.dk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-readme: add sshine as maintainer
-Date: Wed, 22 Jul 2026 07:25:12 +0000
-Message-ID: <544460.patch.a0c6b7f034a4@nixpkgs.nixlore.dev>
-In-Reply-To: <544460@nixpkgs.nixlore.dev>
-References: <544460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] anytype: fix build that may not be deterministic
+Date: Wed, 22 Jul 2026 07:30:20 +0000
+Message-ID: <544461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544460/commits/a0c6b7f034a4120d98304ea63dc5923b2aefaa78
-X-GitHub-Login: sshine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sshine is also the upstream co-maintainer for cargo-readme
----
- pkgs/by-name/ca/cargo-readme/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #539472.
 
-diff --git a/pkgs/by-name/ca/cargo-readme/package.nix b/pkgs/by-name/ca/cargo-readme/package.nix
-index 0bd0b9c113d6..afa1575584df 100644
---- a/pkgs/by-name/ca/cargo-readme/package.nix
-+++ b/pkgs/by-name/ca/cargo-readme/package.nix
-@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       baloo
-       matthiasbeyer
-+      sshine
-     ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544461
+base-commit: 477077a4ffaa838aefbfa70b8caa37a6d5f127b2
