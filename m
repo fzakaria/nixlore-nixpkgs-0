@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmake: 4.3.4 -> 4.4.2
-Date: Wed, 22 Jul 2026 14:38:01 +0000
-Message-ID: <540343.closed.1784731081@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 14:38:05 +0000
+Message-ID: <540343.reopened.1784731085@nixpkgs.nixlore.dev>
 In-Reply-To: <540343@nixpkgs.nixlore.dev>
 References: <540343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
