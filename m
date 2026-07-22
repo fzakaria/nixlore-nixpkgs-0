@@ -1,60 +1,67 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vivaldi-ffmpeg-codecs: (mixed) -> 123075
-Date: Wed, 22 Jul 2026 17:30:03 +0000
-Message-ID: <544617.patch.8ecbac7ad252@nixpkgs.nixlore.dev>
-In-Reply-To: <544617@nixpkgs.nixlore.dev>
-References: <544617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12 -> 1.2.12-unstable-2026-05-11
+Date: Wed, 22 Jul 2026 17:31:08 +0000
+Message-ID: <544613.c5049352532@nixpkgs.nixlore.dev>
+In-Reply-To: <544613@nixpkgs.nixlore.dev>
+References: <544613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544617/commits/8ecbac7ad252e82078134bbe6562a847d3d44387
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544613#issuecomment-5049352532
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix b/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-index e6dd2eef3663..d9e83ed91b10 100644
---- a/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-+++ b/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-@@ -9,21 +9,23 @@
- # downloads at https://vivaldi.com/download/
- 
- let
-+  # IMPORTANT: Use the maintainer's update script to update these. The build number suffixes are unique to
-+  # each platform and must be updated together. The actual version number requires unpacking the snap.
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_117.snap";
--      hash = "sha256-YEE7oF8NLGDCQ3gpY5z6B+7xDxcOumjOzwUztJUM+/s=";
-+      url = "https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_118.snap";
-+      hash = "sha256-NYSbCLPCr2oxrVUokEC8g1BiZfIcQLaNKeMBkMNCsaI=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_116.snap";
--      hash = "sha256-4RmVOQ9emlRyzAGxeiSLwvkGv+7R/mKLVYm5IWXqLpo=";
-+      url = "https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_119.snap";
-+      hash = "sha256-ehepMMrt0GO9zoi40fFbO4sEQSgRJjbQax6efQnmF60=";
-     };
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "chromium-codecs-ffmpeg-extra";
- 
--  version = "2026-05-18";
-+  version = "123075"; # Do not update by hand, use the update script
- 
-   src = sources."${stdenv.hostPlatform.system}";
- 
-@@ -34,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   installPhase = ''
--    install -vD chromium-ffmpeg-git-${finalAttrs.version}/chromium-ffmpeg/libffmpeg.so $out/lib/libffmpeg.so
-+    install -vD chromium-ffmpeg-${finalAttrs.version}/chromium-ffmpeg/libffmpeg.so $out/lib/libffmpeg.so
-   '';
- 
-   passthru = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544613`
+Commit: `d5a6c65feffba0f0ed0c16cf3ffe52b5fc7d20ce`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 41 packages built:
+
+- SDL_mixer
+- armagetronad
+- asc
+- barrage
+- crrcsim
+- cuyo
+- egoboo
+- fish-fillets-ng
+- freedroid
+- freedroidrpg
+- gav
+- gl117
+- gnujump
+- hase
+- haskellPackages.SDL-mixer
+- hex-a-hop
+- hheretic
+- hhexen
+- hyperrogue
+- lbreakout2
+- liquidwar
+- meritous
+- njam
+- onscripter
+- openlierox
+- openxcom
+- pokerth
+- pokerth-server
+- powermanga
+- rrootage
+- simutrans_binaries
+- sparrow3d
+- t4kcommon
+- tecnoballz
+- teetertorture
+- titanion
+- torus-trooper
+- tumiki-fighters
+- tuxtype
+- zatackax
+- zod
