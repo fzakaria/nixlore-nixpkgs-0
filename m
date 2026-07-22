@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.40 -> 1.0.44
-Date: Mon, 20 Jul 2026 18:54:08 +0000
-Message-ID: <518770.c5025998558@nixpkgs.nixlore.dev>
-In-Reply-To: <518770@nixpkgs.nixlore.dev>
-References: <518770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schedctl: init at 1.2.1
+Date: Wed, 22 Jul 2026 20:55:45 +0000
+Message-ID: <518782.rc3633741873@nixpkgs.nixlore.dev>
+In-Reply-To: <518782.patch.a63be6657fc2@nixpkgs.nixlore.dev>
+References: <518782@nixpkgs.nixlore.dev> <518782.patch.a63be6657fc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518770#issuecomment-5025998558
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518782#discussion_r3633741873
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/sc/schedctl/package.nix b/pkgs/by-name/sc/schedctl/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+> +    btrfs-progs
+> +    gpgme
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-518770-to-release-26.05 origin/release-26.05
-cd .worktree/backport-518770-to-release-26.05
-git switch --create backport-518770-to-release-26.05
-git cherry-pick -x 8ef691ba0c78f8c47247c4d6a8dcce4335328d58
-```
+It seems this is required for Darwin, too. (Looking at the last nixpkgs-review)
