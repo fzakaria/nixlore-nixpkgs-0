@@ -1,48 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] speech-to-phrase: init at 1.4.3
-Date: Wed, 22 Jul 2026 16:46:31 +0000
-Message-ID: <544252.c5048926096@nixpkgs.nixlore.dev>
-In-Reply-To: <544252@nixpkgs.nixlore.dev>
-References: <544252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moonshine: init
+Date: Wed, 22 Jul 2026 16:51:35 +0000
+Message-ID: <544393.c5048974058@nixpkgs.nixlore.dev>
+In-Reply-To: <544393@nixpkgs.nixlore.dev>
+References: <544393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544252#issuecomment-5048926096
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#issuecomment-5048974058
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 544252`
-Commit: [`e3ca9af8095687fb08a0e82b6bcca82767180853`](https://github.com/NixOS/nixpkgs/commit/e3ca9af8095687fb08a0e82b6bcca82767180853) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3ca9af8095687fb08a0e82b6bcca82767180853..pull/544252/head))
-Merge: [`aad6a7f67dfce65d1682c41b721040ba851e46ba`](https://github.com/NixOS/nixpkgs/commit/aad6a7f67dfce65d1682c41b721040ba851e46ba)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/29934898311/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kaldi
-- phonetisaurus
-- speech-to-phrase
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- kaldi
-- phonetisaurus
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- kaldi
-- phonetisaurus
+I now opened #544596 regardless since this one contains a bunch of LLMisms and unnecessary dependencies. I've been testing mine for the last 2 weeks and was waiting for upstream to release 0.12.0, so it's a bit unfortunate it's overlapping with this PR. (Feel free to cherry-pick my patch though -- I just don't feel like reviewing virtually the same LLM output *again*.)
