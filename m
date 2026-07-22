@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipeweaver: 0.1.6 -> 0.1.9
-Date: Wed, 22 Jul 2026 04:26:15 +0000
-Message-ID: <542727.c5041850187@nixpkgs.nixlore.dev>
-In-Reply-To: <542727@nixpkgs.nixlore.dev>
-References: <542727@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pdfding
+Date: Wed, 22 Jul 2026 06:24:31 +0000
+Message-ID: <542916.c5042606061@nixpkgs.nixlore.dev>
+In-Reply-To: <542916@nixpkgs.nixlore.dev>
+References: <542916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542727#issuecomment-5041850187
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542916#issuecomment-5042606061
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544431
+Closed by: https://github.com/NixOS/nixpkgs/pull/543805
