@@ -1,38 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elasticsearch: tag with knownVulnerabililities
-Date: Wed, 22 Jul 2026 21:13:48 +0000
-Message-ID: <544687.patch.b170e54faa77@nixpkgs.nixlore.dev>
-In-Reply-To: <544687@nixpkgs.nixlore.dev>
-References: <544687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] protozero: 1.8.1 -> 1.8.2
+Date: Wed, 22 Jul 2026 21:14:03 +0000
+Message-ID: <544688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544687/commits/b170e54faa77fa54746dff88e5304396575eb408
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544688
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/544682
----
- pkgs/servers/search/elasticsearch/7.x.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #537161.
 
-diff --git a/pkgs/servers/search/elasticsearch/7.x.nix b/pkgs/servers/search/elasticsearch/7.x.nix
-index 54c6ece2bb53..2d87b17951be 100644
---- a/pkgs/servers/search/elasticsearch/7.x.nix
-+++ b/pkgs/servers/search/elasticsearch/7.x.nix
-@@ -93,5 +93,14 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [
-       basvandijk
-     ];
-+    knownVulnerabilities = [
-+      "Elasticsearch 7 is EOL since January 15 2026"
-+      "CVE-2026-63144"
-+      "CVE-2026-56145"
-+      "CVE-2026-63263"
-+      "CVE-2026-56144"
-+      "CVE-2026-63140"
-+      "CVE-2026-63136"
-+    ];
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544688
+base-commit: 04c83a648c9a5dfa2840375c13815655b5393480
