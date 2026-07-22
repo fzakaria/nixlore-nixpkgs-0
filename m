@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Quincunx271" <Quincunx271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah-unwrapped: 1.44.0 -> 1.44.1
-Date: Wed, 22 Jul 2026 01:08:57 +0000
-Message-ID: <544397.patch.3c55c82d1b79@nixpkgs.nixlore.dev>
-In-Reply-To: <544397@nixpkgs.nixlore.dev>
-References: <544397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/borgbackup: allow long-running backups
+Date: Wed, 22 Jul 2026 01:11:27 +0000
+Message-ID: <544398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544397/commits/3c55c82d1b7959a21332788578887387029ebace
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544398
+X-GitHub-Login: Quincunx271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildah-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The default systemd service type has a max time limit of a minute. We should use the oneshot type.
 
-diff --git a/pkgs/by-name/bu/buildah-unwrapped/package.nix b/pkgs/by-name/bu/buildah-unwrapped/package.nix
-index fd809eab061b..9ebd8a0799b1 100644
---- a/pkgs/by-name/bu/buildah-unwrapped/package.nix
-+++ b/pkgs/by-name/bu/buildah-unwrapped/package.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buildah";
--  version = "1.44.0";
-+  version = "1.44.1";
- 
-   src = fetchFromGitHub {
-     owner = "podman-container-tools";
-     repo = "buildah";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/Rv5la54ikmP4qVT19tg0sv0kM+xpQO6w9XU1PpGFk4=";
-+    hash = "sha256-EGoH+PvePNw7I28Vq1kH9W0x4lYuUTSa1Rd+fEE8fkc=";
-   };
- 
-   outputs = [
+Fixes #544395 .
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+    - Ran `nix-build -A borgbackup`.
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+    - Not 100% sure what tests I ran, but I ran `nix-build -A borgbackup.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - Output:
+
+    ```
+    --------- Impacted packages on 'x86_64-linux' ---------
+    2 packages updated:
+    nixos-install-tools nixos-system-nixos-test
+    ```
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544398
+base-commit: 708ff47f5d6531bdb4fcd651d7783e1c82adc553
