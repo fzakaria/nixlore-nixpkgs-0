@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.11.6 -> 18.11.7
-Date: Wed, 22 Jul 2026 13:13:31 +0000
-Message-ID: <544519.c5046200437@nixpkgs.nixlore.dev>
-In-Reply-To: <544519@nixpkgs.nixlore.dev>
-References: <544519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switchfin: 0.9.1 -> 0.9.2
+Date: Wed, 22 Jul 2026 13:15:36 +0000
+Message-ID: <544550.merged.1784726136@nixpkgs.nixlore.dev>
+In-Reply-To: <544550@nixpkgs.nixlore.dev>
+References: <544550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544519#issuecomment-5046200437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544550
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544553
+Merged into master as ccc14fad7d90049953f07ae3c519e1d2fccee212.
