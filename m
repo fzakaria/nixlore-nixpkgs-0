@@ -1,15 +1,19 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: strip dynamic libraries
-Date: Wed, 22 Jul 2026 13:32:48 +0000
-Message-ID: <542871.c5046489080@nixpkgs.nixlore.dev>
-In-Reply-To: <542871@nixpkgs.nixlore.dev>
-References: <542871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/grub: add test cases
+Date: Wed, 22 Jul 2026 13:51:11 +0000
+Message-ID: <542581.r4755054197@nixpkgs.nixlore.dev>
+In-Reply-To: <542581@nixpkgs.nixlore.dev>
+References: <542581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871#issuecomment-5046489080
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542581#pullrequestreview-4755054197
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're busy working on a big update and cleanup of the R atm, which is a higher priority. I'll get to reviewing this after that's merged. This should not be merged until reviewed.
+Approved.
+
+Looks good and all tests are passing.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
