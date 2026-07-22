@@ -1,70 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] orion: remove
-Date: Wed, 22 Jul 2026 14:17:05 +0000
-Message-ID: <544573.patch.6b51ea181fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <544573@nixpkgs.nixlore.dev>
-References: <544573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
+Date: Wed, 22 Jul 2026 14:17:19 +0000
+Message-ID: <544574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544573/commits/6b51ea181fd2ad4c4d21a2e11565906cfd9980ad
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTK2 is deprecated and this theme was last updated in 2014.
----
- pkgs/by-name/or/orion/package.nix | 31 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 31 deletions(-)
- delete mode 100644 pkgs/by-name/or/orion/package.nix
+General grab-bag of changes to try to make the package less cursed. `space-station-14-launcher` is now only the name in nixpkgs and isn't used anywhere in the derivation, being replaced entirely with the actual name (`SS14.Launcher`).
 
-diff --git a/pkgs/by-name/or/orion/package.nix b/pkgs/by-name/or/orion/package.nix
-deleted file mode 100644
-index f449aef5c875..000000000000
---- a/pkgs/by-name/or/orion/package.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  gtk-engine-murrine,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "orion";
--  version = "1.5";
--
--  src = fetchFromGitHub {
--    owner = "shimmerproject";
--    repo = "Orion";
--    tag = "v${finalAttrs.version}";
--    sha256 = "1116yawv3fspkiq1ykk2wj0gza3l04b5nhldy0bayzjaj0y6fd89";
--  };
--
--  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
--
--  installPhase = ''
--    mkdir -p $out/share/themes/orion
--    cp -r gtk-2.0 gtk-3.0 metacity-1 openbox-3 xfwm4 $out/share/themes/orion
--  '';
--
--  meta = {
--    homepage = "https://github.com/shimmerproject/Orion";
--    license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6b61c67fd663..a17e4f92eea7 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1767,6 +1767,7 @@ mapAliases {
-   openzwave = throw "openzwave was removed because upstream is no longer maintained. Consider using zwave-js-server"; # Added 2026-05-14
-   opera = throw "'opera' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-05-19
-   opusTools = warnAlias "'opusTools' has been renamed to 'opus-tools'" opus-tools; # Added 2026-02-12
-+  orion = throw "'orion' was removed because it depended on the deprecated GTK2 engine."; # Added 2026-07-22
-   orogene = throw "'orogene' uses a wasm-specific fork of async-tar that is vulnerable to CVE-2025-62518, which is not supported by its upstream"; # Added 2025-10-24
-   ortp = throw "'ortp' has been moved to 'linphonePackages.ortp'"; # Added 2025-09-20
-   OSCAR = throw "'OSCAR' has been renamed to/replaced by 'oscar'"; # Converted to throw 2025-10-27
+Moved around atttributes to at least somewhat be ordered by the phases of packaging it.
+
+Add version onto the derivation finally by using a hack in `preBuild` to make it work. I'm not really happy with this but I think `overrideAttrs` would be even worse to use (`InformationalVersion` also still needs to not be added as far as I've tested) and I cannot think of another way of fixing this without changing `buildDotnetModule`.
+
+Changed the site to the one that actually exists right now and removed the recursive attribute.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544574
+base-commit: 1ae226cc7fe34be4316a5ea64280cbe130673fad
