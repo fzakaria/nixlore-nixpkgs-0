@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/67] ant-theme: remove
-Date: Wed, 22 Jul 2026 15:57:06 +0000
-Message-ID: <544598.patch.4d4196eae193@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/67] arc-theme: remove
+Date: Wed, 22 Jul 2026 15:57:07 +0000
+Message-ID: <544598.patch.3d175adfa0ac@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/4d4196eae193366141dab2fc99331df07aeb8267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/3d175adfa0acf07bfdaf343c57077d586f69a319
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,100 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/an/ant-theme/package.nix | 39 ---------------------------
+ pkgs/by-name/ar/arc-theme/package.nix | 74 ---------------------------
  pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/an/ant-theme/package.nix
+ 2 files changed, 1 insertion(+), 74 deletions(-)
+ delete mode 100644 pkgs/by-name/ar/arc-theme/package.nix
 
-diff --git a/pkgs/by-name/an/ant-theme/package.nix b/pkgs/by-name/an/ant-theme/package.nix
+diff --git a/pkgs/by-name/ar/arc-theme/package.nix b/pkgs/by-name/ar/arc-theme/package.nix
 deleted file mode 100644
-index 37f41f15c3b8..000000000000
---- a/pkgs/by-name/an/ant-theme/package.nix
+index 7fa0cea66af9..000000000000
+--- a/pkgs/by-name/ar/arc-theme/package.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,74 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
+-  fetchFromGitHub,
+-  sassc,
+-  meson,
+-  ninja,
+-  glib,
+-  gnome-shell,
+-  gnome-themes-extra,
 -  gtk-engine-murrine,
+-  inkscape,
+-  cinnamon,
+-  makeFontsConf,
+-  python3,
 -}:
 -
--let
--  themeName = "Ant";
--in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "ant-theme";
--  version = "1.3.0";
+-  pname = "arc-theme";
+-  version = "20221218";
 -
--  src = fetchurl {
--    url = "https://github.com/EliverLara/${themeName}/releases/download/v${finalAttrs.version}/${themeName}.tar";
--    hash = "sha256-vx2iwnJIB+JhFaEwZsYTQ0VXV3MCI4AbWexzb9Iu6eQ=";
+-  src = fetchFromGitHub {
+-    owner = "jnsh";
+-    repo = "arc-theme";
+-    tag = finalAttrs.version;
+-    hash = "sha256-7VmqsUCeG5GwmrVdt9BJj0eZ/1v+no/05KwGFb7E9ns=";
 -  };
 -
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    sassc
+-    inkscape
+-    glib # for glib-compile-resources
+-    python3
+-  ];
+-
 -  propagatedUserEnvPkgs = [
+-    gnome-themes-extra
 -    gtk-engine-murrine
 -  ];
 -
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share/themes/${themeName}
--    cp -a * $out/share/themes/${themeName}
--    rm -r $out/share/themes/${themeName}/{Art,LICENSE,README.md,gtk-2.0/render-assets.sh}
--    runHook postInstall
+-  postPatch = ''
+-    patchShebangs meson/install-file.py
 -  '';
 -
+-  preBuild = ''
+-    # Shut up inkscape's warnings about creating profile directory
+-    export HOME="$TMPDIR"
+-  '';
+-
+-  # Fontconfig error: Cannot load default config file: No such file: (null)
+-  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+-
+-  mesonFlags = [
+-    # "-Dthemes=cinnamon,gnome-shell,gtk2,gtk3,plank,xfwm,metacity"
+-    # "-Dvariants=light,darker,dark,lighter"
+-    "-Dcinnamon_version=${cinnamon.version}"
+-    "-Dgnome_shell_version=${gnome-shell.version}"
+-    # You will need to patch gdm to make use of this.
+-    "-Dgnome_shell_gresource=true"
+-  ];
+-
 -  meta = {
--    description = "Flat and light theme with a modern look";
--    homepage = "https://github.com/EliverLara/${themeName}";
+-    description = "Flat theme with transparent elements for GTK 3, GTK 2 and Gnome Shell";
+-    homepage = "https://github.com/jnsh/arc-theme";
 -    license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ alexarice ];
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [
+-      simonvandel
+-      romildo
+-    ];
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 516b292490c7..6ea9f1e9ed27 100644
+index 6ea9f1e9ed27..032fa63bd5b3 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -311,6 +311,7 @@ mapAliases {
-   ansible_2_19 = throw "ansible_2_19 has been removed; use overridePythonAttrs if you need a specific version"; # Added 2025-11-10
-   ant-bloody-theme = throw "'ant-bloody-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   ant-nebula-theme = throw "'ant-nebula-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-+  ant-theme = throw "'ant-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   antibody = throw "antibody has been removed because it was deprecated and archived upstream. Consider using antidote instead"; # Added 2026-01-16
-   antigravity = warnAlias "'antigravity' has been renamed to 'antigravity-ide'" antigravity-ide; # Added 2026-05-20
-   antigravity-fhs = warnAlias "'antigravity-fhs' has been renamed to 'antigravity-ide-fhs'" antigravity-ide-fhs; # Added 2026-05-20
+@@ -331,6 +331,7 @@ mapAliases {
+   appthreat-depscan = throw "'appthreat-depscan' has been renamed to/replaced by 'dep-scan'"; # Converted to throw 2025-10-27
+   arangodb = throw "arangodb has been removed, as it was unmaintained and the packaged version does not build with supported GCC versions"; # Added 2025-08-12
+   arc-browser = throw "arc-browser was removed due to being unmaintained"; # Added 2025-09-03
++  arc-theme = throw "'arc-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   archi = throw "'archi' has been removed, since its upstream maintainers do not want it packaged"; # Added 2025-11-18
+   archipelago-minecraft = throw "archipelago-minecraft has been removed, as upstream no longer ships minecraft as a default APWorld."; # Added 2025-07-15
+   ArchiSteamFarm = warnAlias "ArchiSteamFarm has been renamed to/replaced by 'archisteamfarm'" archisteamfarm; # Added 2026-01-31
