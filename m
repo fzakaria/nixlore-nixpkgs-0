@@ -1,15 +1,23 @@
-From: "galderz" <galderz@users.noreply.github.com>
+From: "xilec" <xilec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: 0.2.7 -> 0.2.14
-Date: Wed, 22 Jul 2026 06:58:14 +0000
-Message-ID: <540221.c5042859982@nixpkgs.nixlore.dev>
-In-Reply-To: <540221@nixpkgs.nixlore.dev>
-References: <540221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: 0.9.0 -> 0.9.1
+Date: Wed, 22 Jul 2026 07:45:44 +0000
+Message-ID: <540425.c5043242785@nixpkgs.nixlore.dev>
+In-Reply-To: <540425@nixpkgs.nixlore.dev>
+References: <540425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540221#issuecomment-5042859982
-X-GitHub-Login: galderz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540425#issuecomment-5043242785
+X-GitHub-Login: xilec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir I'll sort out 0.2.15. After that we are hoping to complete the work to automate so that when an Incus Spawn release is made, a PR is made here.
+@faukah @philocalyst
+
+The `aarch64-linux` failure in the `nixpkgs-review` output is a local environment issue — the reviewer’s rustup installation is missing the `aarch64-unknown-linux-gnu` target (`Error: Target aarch64-unknown-linux-gnu does not exist`). This is not a package build failure.
+
+The previous bump PR #537725 also did not test `aarch64-linux`, and `x86_64-linux` builds fine here. This is a straightforward patch-level update with updated `hash` and `cargoHash`.
+
+Since this PR is labeled `merge-bot eligible`, could one of the maintainers please trigger the merge:
+
+@NixOS/nixpkgs-merge-bot merge
