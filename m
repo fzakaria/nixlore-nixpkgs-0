@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyexploitdb: 0.3.35 -> 0.3.36
-Date: Wed, 22 Jul 2026 07:09:29 +0000
-Message-ID: <544458.patch.cb1cdb2b01ea@nixpkgs.nixlore.dev>
-In-Reply-To: <544458@nixpkgs.nixlore.dev>
-References: <544458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitignore: add AGENTS.md and CLAUDE.md
+Date: Wed, 22 Jul 2026 07:09:40 +0000
+Message-ID: <544374.r4751888992@nixpkgs.nixlore.dev>
+In-Reply-To: <544374@nixpkgs.nixlore.dev>
+References: <544374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544458/commits/cb1cdb2b01ea570bbf14b3740a765af38b9b9571
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544374#pullrequestreview-4751888992
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
----
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please note that my comment below is for a general, future discussion. I am not immediately opposed to adding these files to our `.gitignore`.
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index 3092d9a37cd4..4c01adef4e50 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyexploitdb";
--  version = "0.3.35";
-+  version = "0.3.36";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-/yt39/XaLzqxlviFRzk+JR4TM8PHZYLYpNP0i9N4tvI=";
-+    hash = "sha256-qZc4+s2L5uRJIsHyfsWkjVrifBtiaJCzj90SrUQ5fQo=";
-   };
- 
-   build-system = [ setuptools ];
+I feel as though we should revise our `.gitignore` and remove references to proprietary tools used by a minority of the community, as things like `CLAUDE.md`, `.vscode` or `.idea` should really be in a user's personal, global `.gitignore`, and not in our repo. This is similar to having `.jj` in one's gitignore. Jujutsu is smart enough to set up its own `.gitignore` entry and not bother the repository with its own paths. We really need to stop bending the knee to proprietary tooling that can't or won't get their shit together, but in the interest of not blocking this, I would be fine with merging a `CLAUDE.md` entry so long as there are no blockers to removing it later alongside the other proprietary tools, per our stance of "tolerating but not encouraging".
