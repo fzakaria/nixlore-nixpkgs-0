@@ -1,15 +1,24 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvfs: init at 0.1.0
-Date: Wed, 22 Jul 2026 23:40:38 +0000
-Message-ID: <544691.c5052738450@nixpkgs.nixlore.dev>
-In-Reply-To: <544691@nixpkgs.nixlore.dev>
-References: <544691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pycapnp: 2.2.2 -> 2.2.3
+Date: Wed, 22 Jul 2026 23:42:22 +0000
+Message-ID: <544716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544691#issuecomment-5052738450
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Guibi1, are you also volunteering to maintain this package?  We've got a lot of packages and too many of them already don't have maintainers.  If you want to add yourself as a maintainer, see [`maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer).
+Bot-based backport to `release-26.05`, triggered by a label in #527345.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544716
+base-commit: b863aaf4f52ac6cedf544e1b71840da6faeba7d4
