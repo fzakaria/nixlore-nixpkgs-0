@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pycapnp: 2.2.2 -> 2.2.3
-Date: Wed, 22 Jul 2026 23:42:22 +0000
-Message-ID: <544716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycapnp: 2.2.2 -> 2.2.3
+Date: Wed, 22 Jul 2026 23:42:23 +0000
+Message-ID: <544716.patch.d12488e103d2@nixpkgs.nixlore.dev>
+In-Reply-To: <544716@nixpkgs.nixlore.dev>
+References: <544716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544716/commits/d12488e103d227b95c8590ff55f0387eeb113ca5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527345.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4818e8d3420c675dbb83c5248215f5955fb638c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544716
-base-commit: b863aaf4f52ac6cedf544e1b71840da6faeba7d4
+ pkgs/development/python-modules/pycapnp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
+index 2a60d3958e18..d60a1b28d4b3 100644
+--- a/pkgs/development/python-modules/pycapnp/default.nix
++++ b/pkgs/development/python-modules/pycapnp/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pycapnp";
+-  version = "2.2.2";
++  version = "2.2.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "capnproto";
+     repo = "pycapnp";
+     tag = "v${version}";
+-    hash = "sha256-oRgO/FuNxNMSUla+jIypD/dAvFi27TkEfCHbqovhq9I=";
++    hash = "sha256-WM0DR1lTlgsKpTU8QlquL0RhrqPU/cUQav6p8EP7x9o=";
+   };
+ 
+   patches = [
