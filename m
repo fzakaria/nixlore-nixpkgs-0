@@ -1,98 +1,50 @@
-From: "Samiser" <github@me.samiser.xyz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hyprmagnifier: remove
-Date: Wed, 22 Jul 2026 10:05:49 +0000
-Message-ID: <544497.patch.0717381b1415@nixpkgs.nixlore.dev>
-In-Reply-To: <544497@nixpkgs.nixlore.dev>
-References: <544497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] knot-resolver*: security updates
+Date: Wed, 22 Jul 2026 10:06:14 +0000
+Message-ID: <544498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544497/commits/0717381b1415c9490bcd48cbd52503637ea4932d
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544498
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprmagnifier/package.nix | 60 -----------------------
- pkgs/top-level/aliases.nix                |  1 +
- 2 files changed, 1 insertion(+), 60 deletions(-)
- delete mode 100644 pkgs/by-name/hy/hyprmagnifier/package.nix
+https://gitlab.nic.cz/knot/knot-resolver/-/releases/v5.7.7
+https://gitlab.nic.cz/knot/knot-resolver/-/releases/v6.4.1
 
-diff --git a/pkgs/by-name/hy/hyprmagnifier/package.nix b/pkgs/by-name/hy/hyprmagnifier/package.nix
-deleted file mode 100644
-index 48042f069a6c..000000000000
---- a/pkgs/by-name/hy/hyprmagnifier/package.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  wayland,
--  wayland-protocols,
--  wayland-scanner,
--  hyprwayland-scanner,
--  libxkbcommon,
--  pango,
--  libjpeg,
--  hyprutils,
--  nix-update-script,
--}:
--
--stdenv.mkDerivation {
--  pname = "hyprmagnifier";
--  version = "0.0.1-unstable-2025-05-16";
--
--  src = fetchFromGitHub {
--    owner = "st0rmbtw";
--    repo = "hyprmagnifier";
--    rev = "ce05ed35a1a7f9df976be7ee604d291ddad9c91c";
--    hash = "sha256-vsQnL3R7lPKsUlDQKXirWMj/3qI377g7PkKlN+eVDTI=";
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    hyprwayland-scanner
--  ];
--
--  buildInputs = [
--    wayland
--    wayland-protocols
--    wayland-scanner
--    hyprwayland-scanner
--    libxkbcommon
--    pango
--    libjpeg
--    hyprutils
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "wlroots-compatible Wayland magnifier that does not suck";
--    homepage = "https://github.com/st0rmbtw/hyprmagnifier";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [
--      matthewcroughan
--    ];
--    mainProgram = "hyprmagnifier";
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cedd0218e0ee..4810f50f723a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1055,6 +1055,7 @@ mapAliases {
-   hydra_unstable = throw "'hydra_unstable' has been renamed to/replaced by 'hydra'"; # Converted to throw 2025-10-27
-   hydraAntLogger = warnAlias "'hydraAntLogger' has been renamed to 'hydra-ant-logger'" hydra-ant-logger; # Added 2026-02-08
-   hyprfreeze = warnAlias "'hyprfreeze' has been renamed to 'wl-freeze'" wl-freeze; # Added 2026-04-10
-+  hyprmagnifier = throw "'hyprmagnifier' has been removed as it was unmaintained, consider using 'hyprmag' instead"; # Added 2026-07-22
-   hyprpanel = throw "'hyprpanel' has been archived, consider using 'wayle' instead"; # Added 2026-07-21
-   i3-gaps = throw "'i3-gaps' has been renamed to/replaced by 'i3'"; # Converted to throw 2025-10-27
-   i3lock-pixeled = throw "'i3lock-pixeled' has been unmaintained for several years now."; # Converted to throw 2026-01-24
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544498
+base-commit: 9b3e5bcb19694b8420a78a87757742414d4eb918
