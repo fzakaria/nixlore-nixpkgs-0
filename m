@@ -1,40 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
-Date: Wed, 22 Jul 2026 22:04:08 +0000
-Message-ID: <501943.c5052094073@nixpkgs.nixlore.dev>
-In-Reply-To: <501943@nixpkgs.nixlore.dev>
-References: <501943@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 22:17:11 +0000
+Message-ID: <501943.rc3634194891@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.rc3633959033@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.rc3633959033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#issuecomment-5052094073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3634194891
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```patch
-diff --git a/nixos/tests/firefox-syncserver.nix b/nixos/tests/firefox-syncserver.nix
-index 89110928d1e9..2e03d8cd8f9b 100644
---- a/nixos/tests/firefox-syncserver.nix
-+++ b/nixos/tests/firefox-syncserver.nix
-@@ -9,7 +9,7 @@ let
-       {
-         name = "firefox-syncserver-${name}";
- 
--        nodes.machine =
-+        containers.machine =
-           { pkgs, ... }:
-           lib.mkMerge [
-             {
-@@ -43,7 +43,7 @@ let
-         testScript = ''
-           machine.wait_for_unit("multi-user.target")
-           machine.wait_until_succeeds("systemctl is-active firefox-syncserver.service", timeout=120)
--          machine.wait_until_succeeds("curl -s http://127.0.0.1:5000/__heartbeat__ | jq -e '.database == \"Ok\" and .status == \"OK\"'")
-+          machine.wait_until_succeeds("curl -s http://127.0.0.1:5000/__heartbeat__ | jq -e '.database == \"Ok\" and .status == \"Ok\"'")
-         '';
-       }
-     );
-```
+> diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
 
-nspawn container tests and the test fix
+I am currently not in the maintainers file but will be once #399463 is merged (I am still working on that PR).
+Should I open a PR against you branch adding myself to the maintainers file?
