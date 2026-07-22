@@ -1,19 +1,15 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
-Date: Tue, 21 Jul 2026 22:37:11 +0000
-Message-ID: <539810.r4749547728@nixpkgs.nixlore.dev>
-In-Reply-To: <539810@nixpkgs.nixlore.dev>
-References: <539810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 10.4.6 -> 10.4.12
+Date: Wed, 22 Jul 2026 06:57:59 +0000
+Message-ID: <539921.c5042858008@nixpkgs.nixlore.dev>
+In-Reply-To: <539921@nixpkgs.nixlore.dev>
+References: <539921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#pullrequestreview-4749547728
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539921#issuecomment-5042858008
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-cant dismiss my request for changes, so im just gonna approve
-
-Reviewed-by: ninelore <ninelore@users.noreply.github.com>
+The followup PR was merged, this one is safe to close.
