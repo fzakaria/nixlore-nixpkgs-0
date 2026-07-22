@@ -1,17 +1,29 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Tue, 21 Jul 2026 22:30:32 +0000
-Message-ID: <538641.c5039685492@nixpkgs.nixlore.dev>
-In-Reply-To: <538641@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtme-ng: init at 1.41
+Date: Wed, 22 Jul 2026 01:13:40 +0000
+Message-ID: <538709.rc3626739065@nixpkgs.nixlore.dev>
+In-Reply-To: <538709.patch.af50e095861c@nixpkgs.nixlore.dev>
+References: <538709@nixpkgs.nixlore.dev> <538709.patch.af50e095861c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-5039685492
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538709#discussion_r3626739065
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld, this nitpicking stance seems hostile or at least counterproductive considering you are not giving any technical feedback, but are rather trying to interpret rules for maintainers of a repository that you have never contributed to.
+> diff --git a/pkgs/by-name/vi/virtme-ng/package.nix b/pkgs/by-name/vi/virtme-ng/package.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +    installShellCompletion --cmd vng --bash vng-prompt
+> +    installShellCompletion --cmd virtme-ng --bash virtme-ng-prompt
+> +  '';
+> +
+> +  meta = {
+> +    description = "Quickly build and run kernels inside a virtualized snapshot of your live system";
+> +    homepage = "https://github.com/arighi/virtme-ng";
+> +    changelog = "https://github.com/arighi/virtme-ng/releases/tag/v${finalAttrs.version}";
 
-I replied only because this is the first distasteful feedback that has no merit (except for the dash nitpick, thanks), and will not respond to such feedback on this thread again. Using words like "never" and "block"; these are explosive words that provide no value, but rather escalate the entire situation.
+```suggestion
+    changelog = "https://github.com/arighi/virtme-ng/releases/tag/${finalAttrs.src.tag}";
+```
