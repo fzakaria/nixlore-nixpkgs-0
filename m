@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsolv: 0.7.37 -> 0.7.39
-Date: Wed, 22 Jul 2026 21:12:55 +0000
-Message-ID: <543929.c5051624557@nixpkgs.nixlore.dev>
-In-Reply-To: <543929@nixpkgs.nixlore.dev>
-References: <543929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 12.11.0 -> 13.0.0
+Date: Wed, 22 Jul 2026 21:58:27 +0000
+Message-ID: <543799.r4759118171@nixpkgs.nixlore.dev>
+In-Reply-To: <543799@nixpkgs.nixlore.dev>
+References: <543799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543929#issuecomment-5051624557
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543799#pullrequestreview-4759118171
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544685
+Approved.
+
+CLI starts correctly.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543799`
+Commit: `d73a035db12d6482d46774d62db47d66c666cb78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flyway
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
