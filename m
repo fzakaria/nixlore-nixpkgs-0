@@ -1,15 +1,24 @@
-From: "different-name" <different-name@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spinshare: init at 3.32.1
-Date: Wed, 22 Jul 2026 07:51:34 +0000
-Message-ID: <544462.closed.1784706694@nixpkgs.nixlore.dev>
-In-Reply-To: <544462@nixpkgs.nixlore.dev>
-References: <544462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] freecad: 1.1 fix sheetmetal workbench addon
+Date: Wed, 22 Jul 2026 07:54:36 +0000
+Message-ID: <544466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544462
-X-GitHub-Login: different-name
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-26.05`, triggered by a label in #508506.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544466
+base-commit: 477077a4ffaa838aefbfa70b8caa37a6d5f127b2
