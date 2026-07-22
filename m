@@ -1,17 +1,27 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.ron: init
-Date: Wed, 22 Jul 2026 02:43:17 +0000
-Message-ID: <440544.r4750500303@nixpkgs.nixlore.dev>
-In-Reply-To: <440544@nixpkgs.nixlore.dev>
-References: <440544@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 03:07:27 +0000
+Message-ID: <440544.rc3627143886@nixpkgs.nixlore.dev>
+In-Reply-To: <440544.rc3627020504@nixpkgs.nixlore.dev>
+References: <440544@nixpkgs.nixlore.dev> <440544.rc3627020504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440544#pullrequestreview-4750500303
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440544#discussion_r3627143886
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/lib/ron.nix b/lib/ron.nix
+> @@ -0,0 +1,741 @@
+> [...]
+> +    ```
+> +
+> +    # Arguments
+> +
+> +    str
+> +    : The RON format string to parse
+> +  */
+> +  fromRON =
 
-Sorry to spoil the fun on this one, but as it stands, this would be a maintenance nightmare.
+I wouldn't say complicated, it is somewhat hacky though. I don't mind keeping it out
