@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotify-cli: 2.3.2 -> 2.4.0
-Date: Wed, 22 Jul 2026 20:18:28 +0000
-Message-ID: <544375.merged.1784751508@nixpkgs.nixlore.dev>
-In-Reply-To: <544375@nixpkgs.nixlore.dev>
-References: <544375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runpodctl: 2.6.1 -> 2.7.2
+Date: Wed, 22 Jul 2026 20:19:26 +0000
+Message-ID: <544421.r4758423469@nixpkgs.nixlore.dev>
+In-Reply-To: <544421@nixpkgs.nixlore.dev>
+References: <544421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544421#pullrequestreview-4758423469
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92f7fbc23217b82b3452d326ceb79dccc2d5ca19.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
