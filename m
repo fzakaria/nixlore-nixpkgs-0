@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: 1.5.5 -> 1.5.6
-Date: Wed, 22 Jul 2026 20:23:36 +0000
-Message-ID: <543418.c5051088189@nixpkgs.nixlore.dev>
-In-Reply-To: <543418@nixpkgs.nixlore.dev>
-References: <543418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdk-aac-encoder: 1.0.7 -> 1.0.8
+Date: Wed, 22 Jul 2026 22:36:28 +0000
+Message-ID: <543375.r4759306155@nixpkgs.nixlore.dev>
+In-Reply-To: <543375@nixpkgs.nixlore.dev>
+References: <543375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543418#issuecomment-5051088189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543375#pullrequestreview-4759306155
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544672
+Approved.
+
+Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
