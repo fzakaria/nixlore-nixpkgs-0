@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: 0-unstable-2025-10-13 -> 0-unstable-2026-07-15
-Date: Wed, 22 Jul 2026 12:41:00 +0000
-Message-ID: <544107.closed.1784724060@nixpkgs.nixlore.dev>
-In-Reply-To: <544107@nixpkgs.nixlore.dev>
-References: <544107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putzen: 3.3.2 -> 3.3.3
+Date: Wed, 22 Jul 2026 12:41:01 +0000
+Message-ID: <544531.r4754381035@nixpkgs.nixlore.dev>
+In-Reply-To: <544531@nixpkgs.nixlore.dev>
+References: <544531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544107
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544531#pullrequestreview-4754381035
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
