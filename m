@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] putzen: 3.3.2 -> 3.3.3
-Date: Wed, 22 Jul 2026 12:25:29 +0000
-Message-ID: <544531.patch.f8300dea9489@nixpkgs.nixlore.dev>
-In-Reply-To: <544531@nixpkgs.nixlore.dev>
-References: <544531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
+Date: Wed, 22 Jul 2026 12:25:34 +0000
+Message-ID: <544340.r4754264528@nixpkgs.nixlore.dev>
+In-Reply-To: <544340@nixpkgs.nixlore.dev>
+References: <544340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544531/commits/f8300dea948997b06fbb10b300e4af08d87c737a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#pullrequestreview-4754264528
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/putzen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pu/putzen/package.nix b/pkgs/by-name/pu/putzen/package.nix
-index 45b0110038e4..b6e347e1f644 100644
---- a/pkgs/by-name/pu/putzen/package.nix
-+++ b/pkgs/by-name/pu/putzen/package.nix
-@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "putzen";
--  version = "3.3.2";
-+  version = "3.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "sassman";
-     repo = "putzen-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OYWsylJo7odN0BCUbM2hrrsiRbvMIapYeSBwCfY0srk=";
-+    hash = "sha256-lxMePdG8R8JHI1Rn7RkrSZK2Od/AGjsQNr9DxFbjR6U=";
-   };
- 
--  cargoHash = "sha256-RqTBJCCJnvqujknJp7tK4oXMfBir9McfLaA5dtgYU90=";
-+  cargoHash = "sha256-kp1p2JxcQnLfRA4utiKm7uWjZ1RbbV1uGDf6jO5GCQg=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Looks like automatic updates are broken, I'll look into the error when I have the time. Maybe the ASP package will fix it. Thanks for the update!
+
+Reviewed-by: melvyn2 <melvyn2@users.noreply.github.com>
