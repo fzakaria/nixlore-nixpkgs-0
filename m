@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha: 2.2.10 -> 2.3.0
-Date: Wed, 22 Jul 2026 03:37:27 +0000
-Message-ID: <544420.patch.1fe77c95b1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <544420@nixpkgs.nixlore.dev>
-References: <544420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.41.0-unstable-2026-07-06 -> 0.44.0
+Date: Wed, 22 Jul 2026 03:40:40 +0000
+Message-ID: <544140.c5041581621@nixpkgs.nixlore.dev>
+In-Reply-To: <544140@nixpkgs.nixlore.dev>
+References: <544140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544420/commits/1fe77c95b1f10ba3a315d1617d58404045c19f5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544140#issuecomment-5041581621
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > As commented in the original pr, I suggest to wait 0.45.0 release for another zig deps hash update to avoid creating new a pr. IMO, it may be release recently because of the rapid release period in the past.
+> 
+> I hear you. My personal preference would be to get 0.44.0 into nixpkgs ASAP followed by 0.45.0 whenever upstream decides to cut that release. The existing version of the package in nixpkgs is broken in some pretty substantial ways (e.g. creating a ghostel buffer fails outright if the included evil-ghostel mode is enabled).
 
-diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
-index 691b09c2a228..5daa8fd5d48c 100644
---- a/pkgs/by-name/ne/nezha/package.nix
-+++ b/pkgs/by-name/ne/nezha/package.nix
-@@ -49,13 +49,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "nezha";
--  version = "2.2.10";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "nezha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eAJj+R3tSaZNa7aSfwLg8fS9grbGJRoBUBXdQpncqdI=";
-+    hash = "sha256-wlGDNsh67pAuPPgae56bXrtDsgwuviLxiaZ6CrOi3go=";
-   };
- 
-   proxyVendor = true;
-@@ -95,7 +95,7 @@ buildGoModule (finalAttrs: {
-     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
-   '';
- 
--  vendorHash = "sha256-rYzkaJqk5r31Uagn1FRFDeICUeK392o1fyP6IBk9zgk=";
-+  vendorHash = "sha256-U2rZVluYM+XcI8e9TBXAlb9sKz4IL+FMEj1CTDcH6qM=";
- 
-   ldflags = [
-     "-s"
+What about fixing the updateScript so that it can update `emacs.pkgs.ghostel.module.deps`?  I have a working patch already, will create a PR later.
