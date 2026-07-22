@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-aiobotocore: 3.7.0 -> 3.8.0
-Date: Wed, 22 Jul 2026 20:33:27 +0000
-Message-ID: <544429.merged.1784752407@nixpkgs.nixlore.dev>
-In-Reply-To: <544429@nixpkgs.nixlore.dev>
-References: <544429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdiag: 2.9.3 -> 2.9.4
+Date: Wed, 22 Jul 2026 20:33:29 +0000
+Message-ID: <544445.r4758532434@nixpkgs.nixlore.dev>
+In-Reply-To: <544445@nixpkgs.nixlore.dev>
+References: <544445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544445#pullrequestreview-4758532434
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41c9acb3eaaa2382e4ab363669699418fae51638.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
