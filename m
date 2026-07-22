@@ -1,40 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pydantic-ai-slim: 2.13.0 -> 2.14.1
-Date: Wed, 22 Jul 2026 00:16:56 +0000
-Message-ID: <544382.patch.989e7ccc8f90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pydantic-ai-slim: add update script
+Date: Wed, 22 Jul 2026 00:16:57 +0000
+Message-ID: <544382.patch.c9f0136e590b@nixpkgs.nixlore.dev>
 In-Reply-To: <544382@nixpkgs.nixlore.dev>
 References: <544382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544382/commits/989e7ccc8f90dd18db8ace5698c9ac3f27e724ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544382/commits/c9f0136e590b6113909e9127163d386107171bcb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-ai/releases/tag/v2.14.1
+Requires updates to pydantic-graph at least, and maybe genai-prices.
 ---
- pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pydantic-ai-slim/default.nix    | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-index 40929339f835..8a1ebfde8078 100644
+index 8a1ebfde8078..882fdcfb150c 100644
 --- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
 +++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
-@@ -20,14 +20,14 @@
+@@ -2,6 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  nix-update,
++  writeShellApplication,
  
- buildPythonPackage (finalAttrs: {
-   pname = "pydantic-ai-slim";
--  version = "2.13.0";
-+  version = "2.14.1";
-   pyproject = true;
+   # build-system
+   hatchling,
+@@ -53,6 +55,18 @@ buildPythonPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-ai";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mp0LYmqh2AsXXCXkDFDv+eIEaPFqvtwsK2DZ2N3RMTs=";
-+    hash = "sha256-pqgNRwe3PeBUtMX9evYze6oKUeQJwEO5x9/XS8f9ago=";
-   };
+   doCheck = false;
  
-   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "pydantic-ai-updater";
++    runtimeInputs = [
++      nix-update
++    ];
++    text = ''
++      nix-update --build --commit python3Packages.genai-prices
++      nix-update --build --commit python3Packages.pydantic-graph
++      nix-update --build --commit python3Packages.pydantic-ai-slim
++    '';
++  });
++
+   meta = {
+     changelog = "https://github.com/pydantic/pydantic-ai/releases/tag/${finalAttrs.src.tag}";
+     description = "GenAI Agent Framework, the Pydantic way";
