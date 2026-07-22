@@ -1,36 +1,23 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.interegular: migrate to pyproject
-Date: Wed, 22 Jul 2026 05:10:47 +0000
-Message-ID: <544365.c5042091143@nixpkgs.nixlore.dev>
-In-Reply-To: <544365@nixpkgs.nixlore.dev>
-References: <544365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: allow long-running backups
+Date: Wed, 22 Jul 2026 05:15:17 +0000
+Message-ID: <544398.rc3627638624@nixpkgs.nixlore.dev>
+In-Reply-To: <544398.rc3626857203@nixpkgs.nixlore.dev>
+References: <544398@nixpkgs.nixlore.dev> <544398.rc3626857203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544365#issuecomment-5042091143
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544398#discussion_r3627638624
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -166,6 +166,8 @@ let
+>        serviceConfig = {
+>          User = cfg.user;
+>          Group = cfg.group;
+> +        # Allow the job to run as long as it needs to.
+> +        Type = "oneshot";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544365`
-Commit: `f9f053f9468efced73d3eb8cf41cb7a75f014c27`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- python313Packages.outlines
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.interegular
-- python313Packages.lm-format-enforcer
-- python313Packages.outlines-core
-- python314Packages.interegular
-- python314Packages.lm-format-enforcer
-- python314Packages.outlines-core
+But the service doesn't specify a timeout, does it?
