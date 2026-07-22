@@ -1,41 +1,55 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flameshot: toctou symlink attack fix (CVE-2026-62294)
-Date: Wed, 22 Jul 2026 22:44:31 +0000
-Message-ID: <544600.c5052373417@nixpkgs.nixlore.dev>
-In-Reply-To: <544600@nixpkgs.nixlore.dev>
-References: <544600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.blink-pairs 0.5.0 -> 0.6.0
+Date: Wed, 22 Jul 2026 23:02:15 +0000
+Message-ID: <544711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544600#issuecomment-5052373417
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544711
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am really confused about this "vulnerability". I think it might not have been properly patched upstream, or I didn't understand it at all.
-> 
-> I have tried the following:
-> 
-> ```shell
-> ln -s $HOME/testingflameshot /tmp/2026-07-22_21-03.png # change to current date
-> ```
-> 
-> where `$HOME/testingflameshot` does not exist
-> 
-> Then I ran
-> 
-> ```shell
-> flameshot screen -n 0 --path /tmp
-> ```
-> 
-> And watched the `$HOME/testingflameshot` file being created.
-> 
-> I tried unpatched 13.3.0, patched 13.3.0, and 14.0.0, all did this behaviour.
-> 
-> Anyway, this PR seems to patch it properly (as far as upstream is concerned), I just might not be grasping the vulnerability details.
+Diff: https://github.com/saghen/blink.pairs/compare/v0.5.0...v0.6.0
+Changelog: [Saghen/blink.pairs@v0.6.0/CHANGELOG.md](https://github.com/saghen/blink.pairs/blob/main/CHANGELOG.md#060---2026-06-11)
 
-You'd need to test it with more than one local user essentially:
-The vulnerability specifically targets "Open With..." because that route would always put files in `/tmp`, accessible to all local users. This feature is used in GUI editor mode, where users can press Ctrl+O to open a screenshot in another application. 
-Following predictable naming convention, one user could create a symlink in `/tmp` targeting a specific name. That symlink would point to another user's personal file. As far as I understand, that's supposed to happen right after a screenshot file with that exact filename is created by the victim. Then, on saving the image, it would use victim's permissions and overwrite their original file by following that link (say, someone's ssh config).
+- Added myself as maintainer
+- Added `blink-cmp` as a dependency
+- Reflect upstream rust crate rername from `blink_pairs` to `blink_pairs_parser`
+- Moved native lib from `target/release` to `lib` since `blink.cmp` expects them there
 
-(Edited; re-reading the original vulnerability note to explain it made me more confused honestly)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544711
+base-commit: da6ddce0c19ed8ca6e09a7da575ceccccf25f409
