@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hacompanion: 1.0.30 -> 1.1.0
-Date: Wed, 22 Jul 2026 19:00:02 +0000
-Message-ID: <544644.patch.487ed283b177@nixpkgs.nixlore.dev>
-In-Reply-To: <544644@nixpkgs.nixlore.dev>
-References: <544644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
+Date: Wed, 22 Jul 2026 19:00:10 +0000
+Message-ID: <544574.rc3633009940@nixpkgs.nixlore.dev>
+In-Reply-To: <544574.rc3631081292@nixpkgs.nixlore.dev>
+References: <544574@nixpkgs.nixlore.dev> <544574.rc3631081292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544644/commits/487ed283b17774bfdad74976c4e9e9acbd3fa575
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#discussion_r3633009940
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hacompanion/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
+> @@ -57,33 +55,32 @@ buildDotnetModule rec {
+> [...]
+> -  ];
+> +  # Workaround to prevent buildDotnetModule from overriding assembly versions.
+> +  # If this is not done it will break Robust.LoaderApi when connecting to a server!
+> +  # I do not believe there is any way in nix (apart from overrideAttrs) to do this
+> +  preBuild = ''
+> +    export version=""
+> +    export versionForDotnet=""
+> +  '';
 
-diff --git a/pkgs/by-name/ha/hacompanion/package.nix b/pkgs/by-name/ha/hacompanion/package.nix
-index e381c07c3c8e..33a2daa389b3 100644
---- a/pkgs/by-name/ha/hacompanion/package.nix
-+++ b/pkgs/by-name/ha/hacompanion/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hacompanion";
--  version = "1.0.30";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "tobias-kuendig";
-     repo = "hacompanion";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TC1ZnYT5WGbKP2Y2pOKaLj8Hmr3lU+LShkNV2DpcyDk=";
-+    hash = "sha256-WwzfRsRfDMiK7V9XH/G86+illsbQdTw+MEXNmW5MLLg=";
-   };
- 
-   vendorHash = "sha256-SohjueM0DwSuh7XVClYiWA/5d0V6x2vmp5aPxgmIJYY=";
+> sorry if this mention is impolite
+
+not at all
+
+I'm sure we could come up with some sort of way to allow this in `buildDotnetModule`.
+
+Do both `InformationalVersion` and `Version` cause a problem if set individually?  What if we rearranged things so the user provided args were last, and you could specify them multiple times?  Would setting them a second time to an empty string solve the problem?
