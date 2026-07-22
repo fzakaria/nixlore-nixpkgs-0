@@ -1,35 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-node-unstable: 1.10.0-rc.1 -> 1.10.0-rc.2
-Date: Wed, 22 Jul 2026 12:13:50 +0000
-Message-ID: <544526.patch.d8242388cbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <544526@nixpkgs.nixlore.dev>
-References: <544526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-01-09 -> 0-unstable-2026-07-23
+Date: Wed, 22 Jul 2026 12:14:14 +0000
+Message-ID: <544525.c5045636318@nixpkgs.nixlore.dev>
+In-Reply-To: <544525@nixpkgs.nixlore.dev>
+References: <544525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544526/commits/d8242388cbe18e762fae7014d83506836f05ecfa
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544525#issuecomment-5045636318
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
----
- pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
-index ddfa98d76c4f..1d95b885137a 100644
---- a/pkgs/by-name/ra/radicle-node/unstable.nix
-+++ b/pkgs/by-name/ra/radicle-node/unstable.nix
-@@ -1,8 +1,8 @@
- { radicle-node }:
- 
- radicle-node.override {
--  version = "1.10.0-rc.1";
--  srcHash = "sha256-20dW6KcbeB6Xi5aWsIfV71CtEj37LIUpKbFWMjMF+g8=";
--  cargoHash = "sha256-cmsunitIfD6guWI1tIJCrL5WRHJDfmEO3+Xs4bv6IOw=";
-+  version = "1.10.0-rc.2";
-+  srcHash = "sha256-8cFYsR5fGiChBduBmNcYp0MLVqlY2KnfieFa+yzbL7E=";
-+  cargoHash = "sha256-E5CDlHcdFFwRw3S+wLcRLpLzrGVn43z4FznJrYemYP4=";
-   updateScript = ./update-unstable.sh;
- }
+I think this could be backported safely, maybe ?
