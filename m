@@ -1,60 +1,23 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Gabgobie" <Gabgobie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.YAMLSyck: 1.45 -> 1.47
-Date: Wed, 22 Jul 2026 19:31:11 +0000
-Message-ID: <544317.c5050561600@nixpkgs.nixlore.dev>
-In-Reply-To: <544317@nixpkgs.nixlore.dev>
-References: <544317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `proton-pass-cli`: Update license
+Date: Wed, 22 Jul 2026 19:32:10 +0000
+Message-ID: <544324.rc3633219970@nixpkgs.nixlore.dev>
+In-Reply-To: <544324.rc3626676241@nixpkgs.nixlore.dev>
+References: <544324@nixpkgs.nixlore.dev> <544324.rc3626676241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544317#issuecomment-5050561600
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544324#discussion_r3633219970
+X-GitHub-Login: Gabgobie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/269dd2d6c1572d8ebd9008210773387a11b3e484) · fe51cafc23ab7c226b1201d6c17713232bbfafc7 → 8c22e94dcd256ed298b9cdd3f72dfafd5ca6b926
+> diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
+> @@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "Command-line interface for managing your Proton Pass vaults, items, and secrets";
+>      homepage = "https://github.com/protonpass/pass-cli";
+> -    license = lib.licenses.unfree;
+> +    license = lib.licenses.gpl3Only;
 
-Expand this for a reproducible command.
-```sh
-npb --base fe51cafc23ab7c226b1201d6c17713232bbfafc7 --head 8c6175f1d9ffb15fb1f5b8db0ba0ecfb78983f0f --patch 8c6175f1d9ffb15fb1f5b8db0ba0ecfb78983f0f...8c22e94dcd256ed298b9cdd3f72dfafd5ca6b926 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ⏩ = didn't try to build
-- ❔ = couldn't try to build
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 13 packages (7 unique)
-- `perlPackages.BeanstalkClient` = `perl5Packages.BeanstalkClient`
-- `perlPackages.CPAN` = `perl5Packages.CPAN`
-- `perlPackages.GraphicsColor` = `perl5Packages.GraphicsColor`
-- `perlPackages.MooseXStorageFormatJSONpm` = `perl5Packages.MooseXStorageFormatJSONpm`
-- `perlPackages.MooseXStorage` = `perl5Packages.MooseXStorage`
-- `perlPackages.YAMLSyck` = `perl5Packages.YAMLSyck`
-- `shelldap`
-
-### `aarch64-linux`
-
-✅ → ✅ · 13 packages (7 unique)
-- `perlPackages.BeanstalkClient` = `perl5Packages.BeanstalkClient`
-- `perlPackages.CPAN` = `perl5Packages.CPAN`
-- `perlPackages.GraphicsColor` = `perl5Packages.GraphicsColor`
-- `perlPackages.MooseXStorageFormatJSONpm` = `perl5Packages.MooseXStorageFormatJSONpm`
-- `perlPackages.MooseXStorage` = `perl5Packages.MooseXStorage`
-- `perlPackages.YAMLSyck` = `perl5Packages.YAMLSyck`
-- `shelldap`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 13 packages (7 unique)
-- `perlPackages.BeanstalkClient` = `perl5Packages.BeanstalkClient`
-- `perlPackages.CPAN` = `perl5Packages.CPAN`
-- `perlPackages.GraphicsColor` = `perl5Packages.GraphicsColor`
-- `perlPackages.MooseXStorageFormatJSONpm` = `perl5Packages.MooseXStorageFormatJSONpm`
-- `perlPackages.MooseXStorage` = `perl5Packages.MooseXStorage`
-- `perlPackages.YAMLSyck` = `perl5Packages.YAMLSyck`
-- `shelldap`
+@GraysonTinker I applied your suggestion locally and made a note about it in the extended commit message. I think using the web accept would have triggered the invalid commit message CI/conflicted with contributing guidelines about one commit per logical unit.
