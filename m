@@ -1,75 +1,53 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages: regenerate hackage packages after cwiid drop
-Date: Wed, 22 Jul 2026 15:48:03 +0000
-Message-ID: <544595.patch.d6d0c1a3a42e@nixpkgs.nixlore.dev>
-In-Reply-To: <544595@nixpkgs.nixlore.dev>
-References: <544595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] moonshine: init at 0.13.5
+Date: Wed, 22 Jul 2026 15:55:49 +0000
+Message-ID: <544596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544595/commits/d6d0c1a3a42e5d56ba5065945a7351f99b8a7ffc
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544596
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/transitive-broken.yaml  |  1 -
- .../development/haskell-modules/configuration-nix.nix | 11 -----------
- pkgs/development/haskell-modules/hackage-packages.nix |  3 +--
- 3 files changed, 1 insertion(+), 14 deletions(-)
+Adds [Moonshine](https://github.com/hgaiser/moonshine), a game streaming server for Moonlight clients. In contrast to Sunshine it uses headless operation, so it can be used without a physical display connected.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 3c0778f58658..1a2ff4b293bb 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -1320,7 +1320,6 @@ dont-distribute-packages:
-  - Hashell
-  - hashflare
-  - hask-home
-- - haskanoid
-  - haskdeep
-  - haskeem
-  - haskell-admin
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a7a440c32513..870f2fac7cf2 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -877,17 +877,6 @@ builtins.intersectAttrs super {
-     "--extra-include-dirs=${pkgs.smpeg.dev}/include/smpeg"
-   ] super.SDL-mpeg;
- 
--  # https://github.com/ivanperez-keera/hcwiid/pull/4
--  hcwiid = overrideCabal (drv: {
--    configureFlags = (drv.configureFlags or [ ]) ++ [
--      "--extra-lib-dirs=${pkgs.bluez.out}/lib"
--      "--extra-lib-dirs=${pkgs.cwiid}/lib"
--      "--extra-include-dirs=${pkgs.cwiid}/include"
--      "--extra-include-dirs=${pkgs.bluez.dev}/include"
--    ];
--    prePatch = ''sed -i -e "/Extra-Lib-Dirs/d" -e "/Include-Dirs/d" "hcwiid.cabal"'';
--  }) super.hcwiid;
--
-   # cabal2nix doesn't pick up some of the dependencies.
-   ginsu =
-     let
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index e4046f6bc884..757ef24339fd 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -309381,7 +309381,6 @@ self: {
-       ];
-       description = "A breakout game written in Yampa using SDL";
-       license = "unknown";
--      hydraPlatforms = lib.platforms.none;
-       mainProgram = "haskanoid";
-     }
-   ) { };
-@@ -325423,7 +325422,7 @@ self: {
-       )
-       {
-         bluetooth = null;
--        inherit (pkgs) cwiid;
-+        cwiid = null;
-       };
- 
-   hdaemonize = callPackage (
+I started with a Claude-generated derivation on July 5 and revised it quite heavily, since a lot of its output was non-idiomatic or straight up unnecessary. **Every line submitted for review has a well-understood purpose and is required for proper Moonshine operation**, and generated comments have been replaced in favor of human-written ones. The package output has been regularly tested in the last 2 weeks against Moonlight running on an Android phone (verifying that both the `moonshine` binary and its Vulkan helper layer function correctly).
+
+Sadly *after* cleaning up I noticed that #544393 was submitted in parallel, which seems to have taken the first output of an LLM and stuck with it. As mentioned this output has shortcomings, so I'm submitting mine as a partial alternative (my NixOS module is not part of the PR as I have only partially cleaned it up).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - ~~[ ] [NixOS tests] in [nixos/tests].~~
+  - ~~[ ] [Package tests] at `passthru.tests`.~~
+  - ~~[ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.~~
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544596
+base-commit: 8c1317b5f7dafc4582aed1bd003bb42e827c21a4
