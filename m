@@ -1,35 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: 0.9.0 -> 0.9.1
-Date: Wed, 22 Jul 2026 07:58:02 +0000
-Message-ID: <540425.c5043346605@nixpkgs.nixlore.dev>
-In-Reply-To: <540425@nixpkgs.nixlore.dev>
-References: <540425@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: draupnir
+Date: Wed, 22 Jul 2026 11:56:52 +0000
+Message-ID: <540414.c5045479258@nixpkgs.nixlore.dev>
+In-Reply-To: <540414@nixpkgs.nixlore.dev>
+References: <540414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540425#issuecomment-5043346605
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540414#issuecomment-5045479258
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xilec wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: xilec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: xilec is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - faukah
-> - philocalyst
-
-:x: Pull Request could not be merged (#305350)
+NixOS 26.05 is also affected: https://hydra.nixos.org/build/338090924. Let's try to backport the fix.
