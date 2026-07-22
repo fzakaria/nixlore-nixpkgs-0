@@ -1,17 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geode-cli: init at 3.9.0
-Date: Wed, 22 Jul 2026 02:13:56 +0000
-Message-ID: <467688.r4750397865@nixpkgs.nixlore.dev>
-In-Reply-To: <467688@nixpkgs.nixlore.dev>
-References: <467688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Justfile: Initialise Justfile with common commands
+Date: Wed, 22 Jul 2026 17:41:41 +0000
+Message-ID: <467740.closed.1784742101@nixpkgs.nixlore.dev>
+In-Reply-To: <467740@nixpkgs.nixlore.dev>
+References: <467740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467688#pullrequestreview-4750397865
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467740
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Closed without merging.
