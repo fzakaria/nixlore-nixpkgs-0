@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tv42" <tv42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cormorant: init at 4.002
-Date: Thu, 09 Jul 2026 16:58:17 +0000
-Message-ID: <434347.merged.1783616297@nixpkgs.nixlore.dev>
-In-Reply-To: <434347@nixpkgs.nixlore.dev>
-References: <434347@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zfs: boot fails if encrypted subdataset's encryption key isn't available
+Date: Wed, 22 Jul 2026 19:31:52 +0000
+Message-ID: <434524.c5050568471@nixpkgs.nixlore.dev>
+In-Reply-To: <434524@nixpkgs.nixlore.dev>
+References: <434524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434347
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434524#issuecomment-5050568471
+X-GitHub-Login: tv42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38a3664e5ad15df673342919388f46b73f52de87.
+I didn't do anything about missing keys, but you might be interested in `canmount=noauto` support in this PR: #544658
