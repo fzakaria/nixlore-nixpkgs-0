@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/grub: add test cases
-Date: Wed, 22 Jul 2026 13:56:44 +0000
-Message-ID: <542581.merged.1784728604@nixpkgs.nixlore.dev>
-In-Reply-To: <542581@nixpkgs.nixlore.dev>
-References: <542581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
+Date: Wed, 22 Jul 2026 16:54:12 +0000
+Message-ID: <542689.rc3632150693@nixpkgs.nixlore.dev>
+In-Reply-To: <542689.rc3598532738@nixpkgs.nixlore.dev>
+References: <542689@nixpkgs.nixlore.dev> <542689.rc3598532738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542581
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3632150693
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 487b2a26cfa6bfefe2065e3594ae42709c7fd886.
+> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
+> @@ -1,48 +1,54 @@
+> [...]
+> +  nim,
+> +  useSystemNim ? true,
+> +}:
+> +buildNimPackage (finalAttrs: {
+> +
+> +  pname = "nimble";
+> +  version = "0.24.1";
+> +
+
+Did you want me to remove it?
