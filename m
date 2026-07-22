@@ -1,31 +1,30 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Wed, 22 Jul 2026 14:29:58 +0000
-Message-ID: <544574.rc3631081292@nixpkgs.nixlore.dev>
-In-Reply-To: <544574.patch.d0a8d87dce12@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev> <544574.patch.d0a8d87dce12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha: 2.2.10 -> 2.3.0
+Date: Wed, 22 Jul 2026 14:30:28 +0000
+Message-ID: <544578.c5047455639@nixpkgs.nixlore.dev>
+In-Reply-To: <544578@nixpkgs.nixlore.dev>
+References: <544578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#discussion_r3631081292
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544578#issuecomment-5047455639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-> @@ -57,33 +55,32 @@ buildDotnetModule rec {
-> [...]
-> -  ];
-> +  # Workaround to prevent buildDotnetModule from overriding assembly versions.
-> +  # If this is not done it will break Robust.LoaderApi when connecting to a server!
-> +  # I do not believe there is any way in nix (apart from overrideAttrs) to do this
-> +  preBuild = ''
-> +    export version=""
-> +    export versionForDotnet=""
-> +  '';
+@Moraxyc wants to merge this PR.
 
-@corngood (sorry if this mention is impolite, but you seem to be the maintainer of `buildDotnetModule`)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
 
-Is there any easier way to avoid `-p:InformationalVersion` and `-p:Version` being set by `buildDotnetModule`. I was considering just trying to set `versionForDotnet` but that would only impact `-p:Version` and also cannot be replaced except for by using `overrideAttrs`.
-
-Otherwise if there isn't, would that could be contributed to `buildDotnetModule` to allow it, or is it a bit too niche of a hack to be needed in it? I imagine at least allowing for `versionForDotnet`to be set separately _might_ be useful?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
