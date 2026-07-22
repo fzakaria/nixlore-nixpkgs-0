@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deterministic-uname: set pname and version
-Date: Wed, 22 Jul 2026 10:22:17 +0000
-Message-ID: <544494.closed.1784715737@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 10:22:18 +0000
+Message-ID: <544494.reopened.1784715738@nixpkgs.nixlore.dev>
 In-Reply-To: <544494@nixpkgs.nixlore.dev>
 References: <544494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
