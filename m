@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitte: 0.8.1 -> 0.9.0
-Date: Wed, 22 Jul 2026 02:06:58 +0000
-Message-ID: <543942.c5041011108@nixpkgs.nixlore.dev>
-In-Reply-To: <543942@nixpkgs.nixlore.dev>
-References: <543942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
+Date: Wed, 22 Jul 2026 03:17:37 +0000
+Message-ID: <543611.c5041426276@nixpkgs.nixlore.dev>
+In-Reply-To: <543611@nixpkgs.nixlore.dev>
+References: <543611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543942#issuecomment-5041011108
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5041426276
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you please check the automation box attesting that this follows the policy (or add the appropriate disclosure and then check the box)? Will merge after that.
+Running `nix-tree` shows that it makes its way into the nix store. Ideally it should just be the path since we don't include it as a dependency. It is only ~2MB more so not sure it's that big of a deal.
