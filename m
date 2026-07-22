@@ -1,15 +1,15 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Wed, 22 Jul 2026 00:26:26 +0000
-Message-ID: <544376.c5040451717@nixpkgs.nixlore.dev>
-In-Reply-To: <544376@nixpkgs.nixlore.dev>
-References: <544376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pydantic-{ai,graph}: 2.13.0 -> 2.14.1
+Date: Wed, 22 Jul 2026 00:26:51 +0000
+Message-ID: <544382.merged.1784680011@nixpkgs.nixlore.dev>
+In-Reply-To: <544382@nixpkgs.nixlore.dev>
+References: <544382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544376#issuecomment-5040451717
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544382
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-omfg, are the `--force-with-lease` pushes closing the issues? I don't know another way of amending commits :/
+Merged into master as b741adfcfdcd9425fc526eaf47584243c9fe65ec.
