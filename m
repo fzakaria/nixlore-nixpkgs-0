@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yoquec" <Yoquec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olivetin-3k: 3000.17.0 -> 3000.17.3
-Date: Wed, 22 Jul 2026 12:52:34 +0000
-Message-ID: <544524.c5045986082@nixpkgs.nixlore.dev>
-In-Reply-To: <544524@nixpkgs.nixlore.dev>
-References: <544524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] smithy-language-server: init at 0.9.0
+Date: Wed, 22 Jul 2026 12:53:05 +0000
+Message-ID: <544533.c5045991053@nixpkgs.nixlore.dev>
+In-Reply-To: <544533@nixpkgs.nixlore.dev>
+References: <544533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544524#issuecomment-5045986082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544533#issuecomment-5045991053
+X-GitHub-Login: Yoquec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544541
+@SigmaSquadron since this PR also adds me as a maintainer (i.e. touches the `maintainers-list.nix` file), how can I get this merged if its not through the @NixOS/nixpkgs-merge-bot?
