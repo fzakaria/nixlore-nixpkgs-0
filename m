@@ -1,38 +1,24 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] test-webhook: init
-Date: Wed, 22 Jul 2026 14:25:13 +0000
-Message-ID: <544577.patch.679724645707@nixpkgs.nixlore.dev>
-In-Reply-To: <544577@nixpkgs.nixlore.dev>
-References: <544577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha: 2.2.10 -> 2.3.0
+Date: Wed, 22 Jul 2026 14:25:37 +0000
+Message-ID: <544578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544577/commits/6797246457075ab20d19d74a6f2aaf86d32df88b
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/test-webhook/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
- create mode 100644 pkgs/by-name/te/test-webhook/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #544420.
 
-diff --git a/pkgs/by-name/te/test-webhook/package.nix b/pkgs/by-name/te/test-webhook/package.nix
-new file mode 100644
-index 000000000000..ea6533244c16
---- /dev/null
-+++ b/pkgs/by-name/te/test-webhook/package.nix
-@@ -0,0 +1,13 @@
-+{
-+  lib,
-+  runCommand,
-+  magma,
-+  cudaSupport,
-+}:
-+runCommand "test-webhook"
-+  {
-+    buildInputs = lib.optional cudaSupport magma;
-+  }
-+  ''
-+    exit 1
-+  ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544578
+base-commit: 5a4b7f8fcceea6abd27440ca5c360ec04d04be43
