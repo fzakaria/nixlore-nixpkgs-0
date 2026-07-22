@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igsc: 1.3.0 -> 1.3.1
-Date: Wed, 22 Jul 2026 09:55:30 +0000
-Message-ID: <544493.patch.8574ae1a413a@nixpkgs.nixlore.dev>
-In-Reply-To: <544493@nixpkgs.nixlore.dev>
-References: <544493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.19.4 -> 1.21.0
+Date: Wed, 22 Jul 2026 09:59:34 +0000
+Message-ID: <544263.c5044466024@nixpkgs.nixlore.dev>
+In-Reply-To: <544263@nixpkgs.nixlore.dev>
+References: <544263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544493/commits/8574ae1a413ac8e6433a1049b931fb69b5b265de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544263#issuecomment-5044466024
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igsc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jackrosenberg wants to merge this PR.
 
-diff --git a/pkgs/by-name/ig/igsc/package.nix b/pkgs/by-name/ig/igsc/package.nix
-index ee77e5944f1f..10bf6e7df33d 100644
---- a/pkgs/by-name/ig/igsc/package.nix
-+++ b/pkgs/by-name/ig/igsc/package.nix
-@@ -9,12 +9,12 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "igsc";
--  version = "1.3.0";
-+  version = "1.3.1";
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "igsc";
-     tag = "V${finalAttrs.version}";
--    hash = "sha256-GdeGGrnkxJQlg+vVQan5rJW/rxlStD4TAmWxfloX0+k=";
-+    hash = "sha256-NSNLiUMJBGtnfWUDIPIukyjgcI1YX9cfDDWphW8uSWs=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
