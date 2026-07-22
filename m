@@ -1,15 +1,21 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olivetin-3k: 3000.17.0 -> 3000.17.3
-Date: Wed, 22 Jul 2026 12:51:06 +0000
-Message-ID: <544524.merged.1784724666@nixpkgs.nixlore.dev>
-In-Reply-To: <544524@nixpkgs.nixlore.dev>
-References: <544524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.setFunctionArgs: preserve existing callable set attributes
+Date: Wed, 22 Jul 2026 12:51:46 +0000
+Message-ID: <544370.rc3630328208@nixpkgs.nixlore.dev>
+In-Reply-To: <544370.rc3629989202@nixpkgs.nixlore.dev>
+References: <544370@nixpkgs.nixlore.dev> <544370.rc3629989202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544524
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544370#discussion_r3630328208
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d52fed30877d4b95ed082178f5a8c723ca57f61.
+> diff --git a/q b/q
+
+~I checked locally and found nothing.~
+~This file doesn't appear locally (both in-tree and out-of-tree), and my local Git repository tells me that the local feature branch is in sync with that in my fork (in this PR).~
+
+Update:
+Nevermind, I checked out the wrong branch.
