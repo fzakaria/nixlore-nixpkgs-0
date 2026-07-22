@@ -1,34 +1,50 @@
-From: "Josh Hoffer" <jhoffer@sansorgan.es>
+From: "kentario" <kentario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-boot: use correct flag for EFI variables
-Date: Wed, 22 Jul 2026 16:51:43 +0000
-Message-ID: <544611.patch.8f9c7e519ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <544611@nixpkgs.nixlore.dev>
-References: <544611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ankiAddons.jisho-kanji-stroke-order: init at 1.1.3
+Date: Wed, 22 Jul 2026 16:52:01 +0000
+Message-ID: <544612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544611/commits/8f9c7e519ec3fdc70f8a91645f2c2bd08299b3c9
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544612
+X-GitHub-Login: kentario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd 258 changed this flag to a form that takes a boolean.
-This can be used to force EFI variable enrollment inside
-chroot and container environments.
----
- .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Add the anki addon that makes hovering over kanji show their stroke order in the style of jisho.org
+https://github.com/soleuniverse101/anki-jisho-strokes
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 3e917a7cf48f..6ee42b7957d7 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -496,7 +496,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
-         bootctl_flags.append(f"--boot-path={BOOT_MOUNT_POINT}")
- 
-     if not CAN_TOUCH_EFI_VARIABLES:
--        bootctl_flags.append("--no-variables")
-+        bootctl_flags.append("--variables=no")
- 
-     if GRACEFUL:
-         bootctl_flags.append("--graceful")
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544612
+base-commit: fe4217175e9fb63025236abaa55a4fdd8056f80e
