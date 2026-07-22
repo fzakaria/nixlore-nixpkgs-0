@@ -1,15 +1,15 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pipeweaver: 0.1.6 -> 0.1.9
-Date: Wed, 22 Jul 2026 04:50:45 +0000
-Message-ID: <544431.c5041980719@nixpkgs.nixlore.dev>
-In-Reply-To: <544431@nixpkgs.nixlore.dev>
-References: <544431@nixpkgs.nixlore.dev>
+Subject: Re: nixos/borgbackup: long-running backups time out, leaving the repo in a bad state
+Date: Wed, 22 Jul 2026 04:51:54 +0000
+Message-ID: <544395.c5041986961@nixpkgs.nixlore.dev>
+In-Reply-To: <544395@nixpkgs.nixlore.dev>
+References: <544395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544431#issuecomment-5041980719
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544395#issuecomment-5041986961
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Unless you can figure out the actual reason or at least show as some logs I don't see any actionable items here.
