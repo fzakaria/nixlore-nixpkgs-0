@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 5.1.0 -> 5.4.0
-Date: Wed, 22 Jul 2026 06:43:22 +0000
-Message-ID: <544416.merged.1784702602@nixpkgs.nixlore.dev>
-In-Reply-To: <544416@nixpkgs.nixlore.dev>
-References: <544416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nextcloudPackages: add Diagramming app and update apps
+Date: Wed, 22 Jul 2026 06:43:26 +0000
+Message-ID: <544349.c5042750759@nixpkgs.nixlore.dev>
+In-Reply-To: <544349@nixpkgs.nixlore.dev>
+References: <544349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544416
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544349#issuecomment-5042750759
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b6ae71b2916d0e3356b91b60b9aae3e67d3395e.
+@Ma27 since I am not maintainer of nextcloud, I cannot ask the bot to merge.
